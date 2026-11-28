@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-11-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-28T07:56Z";
+  export const liveChartsBuiltAt = "2026-11-28T20:11Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Spotify Albums","iTunes"];
@@ -65,7 +65,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 31,
-            "movement": 0
+            "movement": 1
           },
           {
             "country": "GM",
@@ -77,19 +77,19 @@
             "country": "CV",
             "name": "Cape Verde",
             "position": 67,
-            "movement": -10
+            "movement": 2
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 80,
+            "position": 82,
             "movement": 2
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 191,
-            "movement": 1
+            "position": 197,
+            "movement": 0
           }
         ]
       },
@@ -98,10 +98,11 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 10,
-            "movement": 11
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 93,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -120,8 +121,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 167,
-            "movement": -16
+            "position": 165,
+            "movement": 2
           }
         ]
       },
@@ -132,7 +133,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 71,
+            "position": 124,
             "movement": null,
             "status": "new"
           }
@@ -153,7 +154,7 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 12,
+            "position": 14,
             "movement": -2
           }
         ]
@@ -182,27 +183,6 @@
     "kind": "album",
     "firstSeen": "2026-11-20",
     "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Jabole",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 180,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bc0d04683a3ba1691887cf597749de93/500x500-000000-80-0-0.jpg"
   }
 ];
   
