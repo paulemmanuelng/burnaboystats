@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-11-28";
+  export const liveChartsUpdated = "2026-11-29";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-28T20:10Z";
+  export const liveChartsBuiltAt = "2026-11-29T07:33Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -82,8 +82,8 @@
           {
             "country": "UK",
             "name": "United Kingdom",
-            "position": 48,
-            "movement": -7
+            "position": 47,
+            "movement": -4
           },
           {
             "country": "SL",
@@ -136,32 +136,14 @@
           {
             "country": "CA",
             "name": "Canada",
-            "position": 176,
-            "movement": -14
+            "position": 184,
+            "movement": -5
           },
           {
             "country": "AE",
             "name": "United Arab Emirates",
             "position": 186,
             "movement": -110
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 57,
-            "movement": -9
-          },
-          {
-            "country": "MY",
-            "name": "Malaysia",
-            "position": 193,
-            "movement": -39
           }
         ]
       },
@@ -174,6 +156,18 @@
             "name": "Nigeria",
             "position": 4,
             "movement": 0
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 58,
+            "movement": -6
           }
         ]
       }
@@ -350,8 +344,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 67,
-            "movement": -64
+            "position": 137,
+            "movement": -127
           }
         ]
       },
@@ -904,8 +898,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 132,
-            "movement": -3
+            "position": 122,
+            "movement": 5
           }
         ]
       }
@@ -1075,6 +1069,48 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/fe507c621f9c8d35a93398415c261b2a/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Love No Go Die",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 73,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-29",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a4596878cb4107907c748ad8ee978a17/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Illegal",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 42,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-29",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2458431e9aa10ff9d0d8716553b47785/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Metaverse",
     "platforms": [
       {
@@ -1145,8 +1181,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 81,
-            "movement": -27
+            "position": 87,
+            "movement": -14
           }
         ]
       }
@@ -1185,8 +1221,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 138,
-            "movement": -3
+            "position": 129,
+            "movement": 4
           }
         ]
       }
@@ -1205,8 +1241,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 173,
-            "movement": -3
+            "position": 164,
+            "movement": 4
           }
         ]
       }
