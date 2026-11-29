@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-11-29";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-29T07:33Z";
+  export const liveChartsBuiltAt = "2026-11-29T20:37Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -59,19 +59,19 @@
     "platforms": [
       {
         "platform": "iTunes",
-        "numberOnes": 1,
+        "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 1,
-            "movement": 0
+            "position": 4,
+            "movement": -3
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 4,
-            "movement": -3
+            "position": 6,
+            "movement": -4
           }
         ]
       },
@@ -82,8 +82,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 68,
-            "movement": 18
+            "position": 67,
+            "movement": 1
           }
         ]
       }
@@ -103,7 +103,7 @@
             "country": "UG",
             "name": "Uganda",
             "position": 5,
-            "movement": 1
+            "movement": 0
           }
         ]
       },
@@ -114,8 +114,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 126,
-            "movement": -5
+            "position": 144,
+            "movement": -18
           }
         ]
       }
@@ -153,6 +153,39 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/d810fadc02c818d3ed7d6af2d6c8d2de/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "African Baddie",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 35,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 135,
+            "movement": 9
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Santorini",
     "platforms": [
       {
@@ -162,8 +195,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 28,
-            "movement": -3
+            "position": 43,
+            "movement": -15
           }
         ]
       }
@@ -193,36 +226,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "African Baddie",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 144,
-            "movement": 45
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Salkana",
+    "title": "Eminado",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "LY",
-            "name": "Libya",
-            "position": 135,
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 169,
             "movement": null,
             "status": "new"
           }
@@ -230,8 +243,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-11-28",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/9dab45cce5e1ddb6499c01517cacdb85/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-11-29",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/556df097d6c975617e593855e293e4e7/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "All Over",
@@ -243,8 +256,9 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 195,
-            "movement": 1
+            "position": 196,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
