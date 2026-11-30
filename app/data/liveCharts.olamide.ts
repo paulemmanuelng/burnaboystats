@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-11-29";
+  export const liveChartsUpdated = "2026-11-30";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-29T20:37Z";
+  export const liveChartsBuiltAt = "2026-11-30T08:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -88,7 +88,7 @@
           {
             "country": "UK",
             "name": "United Kingdom",
-            "position": 56,
+            "position": 55,
             "movement": -8
           },
           {
@@ -135,12 +135,6 @@
             "movement": -2
           },
           {
-            "country": "CA",
-            "name": "Canada",
-            "position": 179,
-            "movement": -3
-          },
-          {
             "country": "TZ",
             "name": "Tanzania",
             "position": 179,
@@ -174,8 +168,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 68,
-            "movement": -11
+            "position": 80,
+            "movement": -22
           }
         ]
       }
@@ -330,13 +324,20 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 2,
-            "movement": 1
+            "movement": 0
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 91,
-            "movement": 25
+            "position": 78,
+            "movement": 13
+          },
+          {
+            "country": "NO",
+            "name": "Norway",
+            "position": 162,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -349,18 +350,6 @@
             "name": "Nigeria",
             "position": 2,
             "movement": 1
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 191,
-            "movement": -124
           }
         ]
       },
@@ -478,8 +467,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 68,
-            "movement": -6
+            "position": 80,
+            "movement": -12
           }
         ]
       }
@@ -616,8 +605,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 86,
-            "movement": -14
+            "position": 92,
+            "movement": -6
           }
         ]
       }
@@ -661,7 +650,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 11,
+            "position": 12,
             "movement": null,
             "status": "new"
           }
@@ -951,8 +940,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 132,
-            "movement": 0
+            "position": 123,
+            "movement": -1
           }
         ]
       }
@@ -1042,27 +1031,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d54453224f17a5f5271d50f793fca7b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Love No Go Die",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 127,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-29",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/a4596878cb4107907c748ad8ee978a17/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Vision 2020",
     "platforms": [
       {
@@ -1072,8 +1040,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 88,
-            "movement": -7
+            "position": 95,
+            "movement": -8
           }
         ]
       }
@@ -1081,27 +1049,6 @@
     "kind": "song",
     "firstSeen": "2026-11-25",
     "cover": "https://cdn-images.dzcdn.net/images/cover/76de8ef033e732b4d9c499b469fec313/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Illegal",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 96,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-29",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/2458431e9aa10ff9d0d8716553b47785/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Fada Fada",
@@ -1113,8 +1060,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 170,
-            "movement": -53
+            "position": 190,
+            "movement": -20
           }
         ]
       }
@@ -1173,8 +1120,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 139,
-            "movement": -1
+            "position": 129,
+            "movement": 0
           }
         ]
       }
@@ -1193,7 +1140,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 174,
+            "position": 165,
             "movement": -1
           }
         ]
