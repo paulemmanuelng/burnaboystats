@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-11-30";
+  export const liveChartsUpdated = "2026-12-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-30T08:30Z";
+  export const liveChartsBuiltAt = "2026-12-01T02:14Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
@@ -64,94 +64,65 @@
           {
             "country": "ZA",
             "name": "South Africa",
-            "position": 31,
-            "movement": 0
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 33,
-            "movement": 139
+            "position": 30,
+            "movement": 1
           },
           {
             "country": "BW",
             "name": "Botswana",
-            "position": 49,
-            "movement": -6
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 72,
-            "movement": -16
+            "position": 46,
+            "movement": 3
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 80,
-            "movement": -28
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 84,
-            "movement": -9
+            "position": 50,
+            "movement": 30
           },
           {
             "country": "BB",
             "name": "Barbados",
-            "position": 112,
-            "movement": 15
+            "position": 64,
+            "movement": 48
           },
           {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 136,
-            "movement": 37
+            "country": "NA",
+            "name": "Namibia",
+            "position": 64,
+            "movement": 8
           },
           {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 139,
-            "movement": -100
-          },
-          {
-            "country": "AI",
-            "name": "Anguilla",
-            "position": 156,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "SZ",
-            "name": "Eswatini",
-            "position": 156,
-            "movement": -107
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 178,
-            "movement": -14
-          },
-          {
-            "country": "TT",
-            "name": "Trinidad and Tobago",
-            "position": 180,
+            "country": "MW",
+            "name": "Malawi",
+            "position": 137,
             "movement": null,
             "status": "new"
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 192,
-            "movement": -48
+            "position": 147,
+            "movement": 45
           },
           {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 194,
-            "movement": -116
+            "country": "AO",
+            "name": "Angola",
+            "position": 155,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 175,
+            "movement": -91
+          },
+          {
+            "country": "BG",
+            "name": "Bulgaria",
+            "position": 191,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -174,8 +145,8 @@
           {
             "country": "PH",
             "name": "Philippines",
-            "position": 62,
-            "movement": -32
+            "position": 87,
+            "movement": -33
           }
         ]
       }
@@ -192,51 +163,27 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "AU",
-            "name": "Australia",
-            "position": 22,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "IT",
             "name": "Italy",
-            "position": 32,
-            "movement": null,
-            "status": "new"
+            "position": 90,
+            "movement": -58
           },
           {
-            "country": "CH",
-            "name": "Switzerland",
-            "position": 51,
-            "movement": null,
-            "status": "new"
-          },
+            "country": "AU",
+            "name": "Australia",
+            "position": 91,
+            "movement": -69
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "NO",
-            "name": "Norway",
-            "position": 68,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NL",
-            "name": "Netherlands",
-            "position": 80,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "SE",
-            "name": "Sweden",
-            "position": 85,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BE",
-            "name": "Belgium",
-            "position": 88,
+            "country": "DZ",
+            "name": "Algeria",
+            "position": 171,
             "movement": null,
             "status": "new"
           }
@@ -257,22 +204,14 @@
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 54,
-            "movement": null,
-            "status": "new"
+            "position": 103,
+            "movement": -49
           },
           {
             "country": "FM",
             "name": "Micronesia",
-            "position": 84,
-            "movement": -9
-          },
-          {
-            "country": "MV",
-            "name": "Maldives",
-            "position": 102,
-            "movement": null,
-            "status": "new"
+            "position": 129,
+            "movement": -45
           }
         ]
       },
@@ -294,28 +233,29 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Water",
+    "title": "SHE DID IT AGAIN",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 129,
-            "movement": -40
+            "country": "IN",
+            "name": "India",
+            "position": 37,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
       {
-        "platform": "Deezer",
+        "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "IT",
-            "name": "Italy",
-            "position": 100,
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 188,
             "movement": null,
             "status": "new"
           }
@@ -323,28 +263,7 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-11-12",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "I DON'T CARE",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "PH",
-            "name": "Philippines",
-            "position": 21,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-29",
+    "firstSeen": "2026-12-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
@@ -357,8 +276,21 @@
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 60,
-            "movement": -3
+            "position": 55,
+            "movement": 5
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "AU",
+            "name": "Australia",
+            "position": 52,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -366,6 +298,76 @@
     "kind": "song",
     "firstSeen": "2026-11-24",
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "TYLA",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BB",
+            "name": "Barbados",
+            "position": 99,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 185,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Show Me Love",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "IN",
+            "name": "India",
+            "position": 127,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/33cc78686fd6ca7863758a5408d6eabe/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Priorities",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 17,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "THAT GIRL",
@@ -377,8 +379,8 @@
           {
             "country": "MY",
             "name": "Malaysia",
-            "position": 62,
-            "movement": 2
+            "position": 61,
+            "movement": 1
           }
         ]
       }
@@ -388,7 +390,28 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Butterflies",
+    "title": "BLISS",
+    "platforms": [
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 62,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6614157bd80488fdd3dbb466867ab066/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Truth or Dare",
     "platforms": [
       {
         "platform": "iTunes",
@@ -397,7 +420,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 99,
+            "position": 60,
             "movement": null,
             "status": "new"
           }
@@ -405,8 +428,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-11-29",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1ae9486180d1f50e7dbbb099b1e66825/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Talk to Me",
@@ -418,8 +441,8 @@
           {
             "country": "RO",
             "name": "Romania",
-            "position": 188,
-            "movement": -11
+            "position": 181,
+            "movement": 7
           }
         ]
       }
@@ -427,6 +450,26 @@
     "kind": "song",
     "firstSeen": "2026-11-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cd07d0b83bcc8a17928619b3771e42df/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Butterflies",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 197,
+            "movement": -113
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-29",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   }
 ];
   

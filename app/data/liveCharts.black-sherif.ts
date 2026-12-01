@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-11-30";
+  export const liveChartsUpdated = "2026-12-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-30T08:30Z";
+  export const liveChartsBuiltAt = "2026-12-01T02:15Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -62,6 +62,12 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 4,
+            "movement": 32
+          },
+          {
             "country": "GH",
             "name": "Ghana",
             "position": 8,
@@ -70,46 +76,26 @@
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 8,
-            "movement": 3
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 36,
-            "movement": -28
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 58,
-            "movement": 70
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 133,
-            "movement": -4
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 160,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 167,
-            "movement": 23
+            "position": 9,
+            "movement": -1
           },
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 179,
-            "movement": null,
-            "status": "new"
+            "position": 125,
+            "movement": 54
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 130,
+            "movement": -72
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 131,
+            "movement": 2
           }
         ]
       },
@@ -140,27 +126,33 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 21,
-            "movement": 0
+            "position": 20,
+            "movement": 1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 28,
-            "movement": 103
+            "position": 22,
+            "movement": 6
           },
           {
             "country": "TC",
             "name": "Turks and Caicos",
-            "position": 29,
+            "position": 35,
+            "movement": -6
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 39,
             "movement": null,
             "status": "new"
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 137,
-            "movement": 19
+            "position": 146,
+            "movement": -9
           }
         ]
       },
@@ -184,7 +176,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 114,
-            "movement": 4
+            "movement": 0
           }
         ]
       }
@@ -203,27 +195,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 6,
-            "movement": 0
+            "position": 5,
+            "movement": 1
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 21,
-            "movement": -9
+            "position": 86,
+            "movement": -65
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 116,
-            "movement": -88
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 123,
-            "movement": null,
-            "status": "new"
+            "position": 178,
+            "movement": -62
           }
         ]
       },
@@ -235,7 +220,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 7,
-            "movement": -2
+            "movement": -1
           }
         ]
       }
@@ -254,8 +239,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 23,
-            "movement": -2
+            "position": 20,
+            "movement": 3
           }
         ]
       },
@@ -266,8 +251,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 92,
-            "movement": -10
+            "position": 115,
+            "movement": -27
           }
         ]
       },
@@ -301,32 +286,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/24d45a5e1b5b9aad5a7bb7271ac61540/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Sacrifice",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 35,
-            "movement": -3
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 61,
-            "movement": -11
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Soma Obi",
     "platforms": [
       {
@@ -336,8 +295,15 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 46,
-            "movement": 12
+            "position": 48,
+            "movement": -2
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 158,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -348,34 +314,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 34,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Top of the Morning",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 43,
-            "movement": 2
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 164,
+            "position": 56,
             "movement": null,
             "status": "new"
           }
@@ -396,14 +335,21 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 63,
-            "movement": 7
+            "position": 77,
+            "movement": -14
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 163,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 178,
-            "movement": -54
+            "position": 198,
+            "movement": -20
           }
         ]
       }
@@ -411,6 +357,32 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/3fe94d046b5097983f35fcc47037c799/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Sacrifice",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 36,
+            "movement": -1
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 42,
+            "movement": 19
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "PopStar",
@@ -422,13 +394,13 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 73,
-            "movement": 4
+            "position": 78,
+            "movement": -5
           },
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 152,
+            "country": "LR",
+            "name": "Liberia",
+            "position": 170,
             "movement": null,
             "status": "new"
           }
@@ -450,7 +422,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 71,
-            "movement": 12
+            "movement": 0
           }
         ]
       },
@@ -461,8 +433,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 190,
-            "movement": 6
+            "position": 194,
+            "movement": -8
           }
         ]
       }
@@ -479,16 +451,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 10,
-            "movement": -7
-          },
-          {
             "country": "GM",
             "name": "Gambia",
             "position": 18,
             "movement": 0
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 32,
+            "movement": -24
           }
         ]
       }
@@ -508,7 +480,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 58,
-            "movement": -3
+            "movement": 0
           }
         ]
       }
@@ -528,7 +500,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 24,
-            "movement": 4
+            "movement": 0
           }
         ]
       }
@@ -547,8 +519,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 31,
-            "movement": -1
+            "position": 27,
+            "movement": 4
           }
         ]
       }
@@ -556,6 +528,26 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/24d45a5e1b5b9aad5a7bb7271ac61540/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Top of the Morning",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 45,
+            "movement": -2
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Expresso",
@@ -587,8 +579,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 66,
-            "movement": -1
+            "position": 60,
+            "movement": 6
           }
         ]
       }
@@ -596,26 +588,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/24d45a5e1b5b9aad5a7bb7271ac61540/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Soja",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 69,
-            "movement": 2
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6c62324aa93ed6be667929a5ab922f65/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Rebel Music",
@@ -627,7 +599,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 72,
+            "position": 68,
             "movement": 4
           }
         ]
@@ -636,6 +608,26 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Soja",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 70,
+            "movement": -1
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6c62324aa93ed6be667929a5ab922f65/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Jesus Christ 2",
@@ -647,7 +639,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 33,
+            "position": 31,
             "movement": 2
           }
         ]
@@ -667,8 +659,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 93,
-            "movement": 7
+            "position": 94,
+            "movement": -1
           }
         ]
       }
@@ -676,27 +668,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/9e217d2c845c86a0395cedfcd893d0b2/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Lord I'm Amazed",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 36,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-30",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f32b4f877cb5c1458d1b552593d20810/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Run Around",
@@ -708,8 +679,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 118,
-            "movement": 3
+            "position": 110,
+            "movement": 8
           }
         ]
       }
@@ -717,6 +688,27 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/24d45a5e1b5b9aad5a7bb7271ac61540/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Lord I'm Amazed",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 58,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-30",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f32b4f877cb5c1458d1b552593d20810/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Dreamer",
@@ -728,28 +720,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 148,
-            "movement": 6
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Eye Open",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 165,
-            "movement": 8
+            "position": 136,
+            "movement": 12
           }
         ]
       }
@@ -768,8 +740,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 171,
-            "movement": 0
+            "position": 158,
+            "movement": 13
           }
         ]
       }
@@ -779,23 +751,23 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Changes",
+    "title": "Eye Open",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 96,
-            "movement": -10
+            "position": 173,
+            "movement": -8
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-11-24",
+    "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
@@ -808,8 +780,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 180,
-            "movement": 18
+            "position": 187,
+            "movement": -7
           }
         ]
       }
@@ -828,8 +800,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 194,
-            "movement": -5
+            "position": 190,
+            "movement": 4
           }
         ]
       }
@@ -848,9 +820,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 170,
-            "movement": null,
-            "status": "new"
+            "position": 173,
+            "movement": -3
           }
         ]
       }
@@ -858,6 +829,26 @@
     "kind": "song",
     "firstSeen": "2026-11-29",
     "cover": "https://cdn-images.dzcdn.net/images/cover/8cbdf2202137ed965826a417dd88e821/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Changes",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 117,
+            "movement": -25
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-24",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Ade Akye",
@@ -869,8 +860,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 127,
-            "movement": -7
+            "position": 156,
+            "movement": -32
           }
         ]
       }

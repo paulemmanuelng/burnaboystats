@@ -575,6 +575,12 @@
     "release": "SLICK",
     "platform": "Shazam",
     "position": 132
+  },
+  {
+    "date": "2026-12-01",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 132
   }
 ];
   

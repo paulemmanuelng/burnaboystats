@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-11-30";
+  export const liveChartsUpdated = "2026-12-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-11-30T08:30Z";
+  export const liveChartsBuiltAt = "2026-12-01T02:15Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -64,8 +64,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 39,
-            "movement": -7
+            "position": 40,
+            "movement": -8
           },
           {
             "country": "GM",
@@ -82,14 +82,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 74,
+            "position": 72,
             "movement": -1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 183,
-            "movement": 8
+            "position": 190,
+            "movement": -12
           }
         ]
       }
@@ -108,8 +108,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 147,
-            "movement": 18
+            "position": 162,
+            "movement": -15
           }
         ]
       },
@@ -140,8 +140,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 18,
-            "movement": -4
+            "position": 19,
+            "movement": -1
           }
         ]
       }
@@ -169,27 +169,6 @@
     "kind": "album",
     "firstSeen": "2026-11-20",
     "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "KU LO SA",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 179,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-29",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/81015160c51d43ed5f8e15f07f39e9c0/500x500-000000-80-0-0.jpg"
   }
 ];
   

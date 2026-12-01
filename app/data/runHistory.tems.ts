@@ -1271,6 +1271,18 @@
     "release": "Raindance",
     "platform": "Spotify",
     "position": 113
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 72
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 117
   }
 ];
   
