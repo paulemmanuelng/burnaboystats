@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-01";
+  export const liveChartsUpdated = "2026-12-02";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-01T02:15Z";
+  export const liveChartsBuiltAt = "2026-12-02T02:42Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -65,7 +65,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 40,
-            "movement": -8
+            "movement": 0
           },
           {
             "country": "GM",
@@ -74,22 +74,22 @@
             "movement": 0
           },
           {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 66,
-            "movement": 0
-          },
-          {
             "country": "UG",
             "name": "Uganda",
-            "position": 72,
-            "movement": -1
+            "position": 66,
+            "movement": 6
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 69,
+            "movement": -3
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 190,
-            "movement": -12
+            "position": 176,
+            "movement": 14
           }
         ]
       }
@@ -108,8 +108,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 162,
-            "movement": -15
+            "position": 147,
+            "movement": 15
           }
         ]
       },
@@ -120,8 +120,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 111,
-            "movement": 24
+            "position": 98,
+            "movement": 13
           }
         ]
       }
@@ -140,8 +140,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 19,
-            "movement": -1
+            "position": 25,
+            "movement": -6
           }
         ]
       }
