@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { RUNS_HEADING, RUNS_LEDE, runYear, runsCountLine, shortDates } from "../app/lib/multiNightRuns";
 import { RUNS_VIEW, chipOrder, nightCounts, railChips } from "../app/lib/showsChips";
@@ -244,7 +244,7 @@ describe("the standalone runs section is gone from both layouts", () => {
   });
 
   it("the sources no longer carry it", () => {
-    const src = read("app/records/tours/revenue/page.tsx");
+    const src = read("app/records/tours/revenue/FullBoard.tsx");
     expect(src).not.toMatch(/styles\.stands\b|styles\.standsList|aria-labelledby="runs-title"/);
     expect(read("app/components/MobileRevenue.tsx")).not.toMatch(/styles\.runsList|styles\.runsTitle/);
     expect(read("app/records/tours/revenue/revenue.module.css")).not.toMatch(/\.standsList\s*\{/);

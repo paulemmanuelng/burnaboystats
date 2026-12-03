@@ -44,7 +44,8 @@ const prints = (line: string, n: number) => new RegExp(`(^|[^\\d,])(${n}|${n.toL
 
 const CARDS = [
   { href: "/on-this-day", n: onThisDayDays.length, unit: "dates", desc: "Dates in the calendar, each with a milestone on it" },
-  { href: "/records/tours/revenue", n: revenueShows.length, unit: "shows ranked", desc: "Every verified single-show gross by an African artist" },
+  // His own box office since launch day (S2).
+  { href: "/records/tours/revenue", n: revenueShows.filter((s) => s.artist === "Burna Boy").length, unit: "shows ranked", desc: "Every verified single-show gross of his" },
 ] as const;
 
 describe.each(LAYOUTS)("recordsCardDescNoRepeatedCount · $name", (L) => {

@@ -257,13 +257,14 @@ describe("the phone audit's fixes stay fixed", () => {
     // foot of the table put the reader back at the top (scrollY 1600 → 43).
     const src = readFileSync(join(process.cwd(), "app/compare/page.tsx"), "utf8");
     for (const marker of ["{ feat: includeFeatures", "{ ng: ngOn", "{ all: \"1\" }"]) {
-      const i = src.indexOf(`href={href(sp, ${marker}`);
+      // Wrapped in go() since launch day (S2), which maps a staying page's links.
+      const i = src.indexOf(`href={go(href(sp, ${marker}`);
       expect(i, marker).toBeGreaterThan(-1);
       expect(src.slice(i, i + 220), `${marker} should keep scroll position`).toContain("scroll={false}");
     }
     // "Show fewer" is the exception: collapsing the table above the reader
     // clamped the page under the header, so it lands on the folded table.
-    const j = src.indexOf("href={`${href(sp, { all: null })}#country-table`}");
+    const j = src.indexOf("href={go(`${href(sp, { all: null })}#country-table`)}");
     expect(j).toBeGreaterThan(-1);
   });
 
@@ -415,7 +416,14 @@ describe("the pair pages", () => {
   it("the checked-in reverse-order redirects match the data", async () => {
     const { allPairs } = await import("../app/lib/comparePairs");
     const rows = JSON.parse(readFileSync(join(process.cwd(), "app/data/comparePairRedirects.json"), "utf8")) as { source: string; destination: string; permanent: boolean }[];
-    const expected = allPairs().map(([a, b]) => ({ source: `/compare/${b.slug}-vs-${a.slug}`, destination: `/compare/${a.slug}-vs-${b.slug}`, permanent: true }));
+    // Launch day (S2): a Burna Boy pair's reverse order still redirects here;
+    // every other pair's goes straight to its canonical order on FaveIQ.
+    const burna = (x: { slug: string }) => x.slug === "burna-boy";
+    const expected = allPairs().map(([a, b]) => ({
+      source: `/compare/${b.slug}-vs-${a.slug}`,
+      destination: `${burna(a) || burna(b) ? "" : "https://faveiq.com/afrobeats"}/compare/${a.slug}-vs-${b.slug}`,
+      permanent: true,
+    }));
     expect(rows, "run: npx tsx scripts/build-compare-redirects.mjs").toEqual(expected);
   });
 

@@ -36,6 +36,7 @@ import { faqs } from "../data/faqs";
 import { stats as byTheNumbers } from "../data/byTheNumbers";
 import { JUMP as visualizedCharts } from "./visualizedSections";
 import { enGbDate } from "./dates";
+import { siteHref } from "./faveiqMove";
 
 export interface NavRow {
   label: string;
@@ -80,10 +81,10 @@ export const navGroups: NavGroup[] = [
       // The board's own count: the swept artists plus Burna Boy, as /afrobeats
       // prints "One rule, <N> verified artists". This read 15 beside Compare's
       // "16 artists" until 24 Sep 2026.
-      { label: "The Afrobeats Board", href: "/afrobeats", meta: String(sweptArtists.length + 1) },
+      { label: "The Afrobeats Board", href: siteHref("/afrobeats"), meta: String(sweptArtists.length + 1) },
       // 12 Sep 2026: +/compare. Paul asked for it in the mobile nav; the row
       // advertises the artists it can set against each other, derived.
-      { label: "Compare", href: "/compare", meta: `${comparableArtists.length} artists` },
+      { label: "Compare", href: siteHref("/compare"), meta: `${comparableArtists.length} artists` },
       { label: "Updates", href: "/updates", meta: String(updates.length) },
     ],
   },

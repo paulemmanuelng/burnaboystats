@@ -26,7 +26,8 @@ import { footerColumns } from "../../app/lib/links";
  */
 
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
-const WANTED = ["/compare", "/press"];
+// The tool moved to FaveIQ on launch day (S2); the footer and the menu link it there.
+const WANTED = ["https://faveiq.com/afrobeats/compare", "/press"];
 const missing = (grid: ParentNode) => {
   const hrefs = new Set([...grid.querySelectorAll("a")].map((a) => a.getAttribute("href")));
   return WANTED.filter((h) => !hrefs.has(h));
@@ -47,7 +48,7 @@ describe("SH-07: the home footer's sitemap carries Compare and the press kit", (
 
   it("each in its column: Compare beside Certifications, the press kit beside the API", () => {
     const data = footerColumns.find((c) => c.label === "The data")!.links.map((l) => l.href);
-    expect(data.indexOf("/compare")).toBe(data.indexOf("/certifications") + 1);
+    expect(data.indexOf("https://faveiq.com/afrobeats/compare")).toBe(data.indexOf("/certifications") + 1);
     const site = footerColumns.find((c) => c.label === "The site")!.links;
     const i = site.findIndex((l) => l.href === "/press");
     expect(site[i - 1].href).toBe("/api");
@@ -59,6 +60,6 @@ describe("SH-07: the home footer's sitemap carries Compare and the press kit", (
   it("negative control: the shipped sitemap, without either, is caught", () => {
     const SHIPPED = ["https://www.tiktok.com/@paulemmanuelng", "/certifications", "/live-charts", "/records/charts", "/music", "/music/listeners", "/records/by-the-numbers", "/records/visualized", "/analysis", "/records", "/records/awards", "/records/tours", "/records/tours/revenue", "/records/tours/festivals", "/records/tours/map", "/records/firsts", "/records/africas-biggest", "/afrobeats", "/records/cars", "/dai-dai", "/dai-dai/es", "/updates", "/timeline", "/on-this-day", "/about", "/music", "/rss.xml", "/methodology", "/curator", "/api", "/search", "/share", "/embed", "/faq", "/contact"];
     const shipped = parse(`<div class="footerGrid">${SHIPPED.map((h) => `<a href="${h}">x</a>`).join("")}</div>`).querySelector("div")!;
-    expect(missing(shipped)).toEqual(["/compare", "/press"]);
+    expect(missing(shipped)).toEqual(["https://faveiq.com/afrobeats/compare", "/press"]);
   });
 });

@@ -88,6 +88,9 @@ export default function MobileRevenue({
   note,
   data,
   p1,
+  kicker = "Reported box office",
+  heroLink = { href: "/records/tours/revenue/countries", label: "Artists by country" },
+  actionLink = { href: "/records/tours/revenue/countries", label: "Highest-grossing by country" },
 }: {
   /** The record night, No. 1 on the board. */
   record: { gross: string; his: boolean; artist: string; venue: string; city: string; year: string; tickets?: string };
@@ -118,6 +121,11 @@ export default function MobileRevenue({
   data?: DataLine;
   /** The hero's P1 (J1-12), built by the server page (provenanceSpecs revenueP1). */
   p1?: P1Spec;
+  /** Launch day (S2): his own box office says it is his and links out to
+   *  FaveIQ's lists; the defaults are the full board's, as it was drawn. */
+  kicker?: string;
+  heroLink?: { href: string; label: string };
+  actionLink?: { href: string; label: string };
 }) {
   const counts = nightCounts(rows.map((r) => r.artist));
   // null: every single night; an artist's name: theirs; RUNS_VIEW: the runs.
@@ -174,7 +182,7 @@ export default function MobileRevenue({
       <div className={styles.showHero}>
         <div className={styles.showKicker}>
           <span className={styles.showKickerRule} aria-hidden="true" />
-          Reported box office
+          {kicker}
         </div>
         {/* The page's <h1>. Both layouts sit in the DOM at once, so the document
             carries two — one per layout, and only ever one is visible. The SEO
@@ -238,8 +246,8 @@ export default function MobileRevenue({
 
         {/* Highest-Grossing Artists by Country. A secondary button: the action
             bar is this screen's one gold action (item 13; k6, 3 Oct 2026). */}
-        <Link href="/records/tours/revenue/countries" className={`btn btnSecondary ${styles.countriesLink}`}>
-          <span>Artists by country</span>
+        <Link href={heroLink.href} className={`btn btnSecondary ${styles.countriesLink}`}>
+          <span>{heroLink.label}</span>
           <span aria-hidden="true">↗</span>
         </Link>
         {/* P1 (J1-12, fix 24): the only addition to the approved hero. */}
@@ -384,8 +392,8 @@ export default function MobileRevenue({
           2026: "change the button here so it can lead to the highest gross by
           country"; no stat card on this screen). */}
       <div className={styles.actionBar}>
-        <Link href="/records/tours/revenue/countries" className={styles.actionPrimary}>
-          Highest-grossing by country
+        <Link href={actionLink.href} className={styles.actionPrimary}>
+          {actionLink.label}
         </Link>
       </div>
     </div>

@@ -726,7 +726,8 @@ describe("/press offers the downloads", () => {
         expect(downloadBySlug("certifications").header).toContain(c);
       }
       expect(text, tree).toContain("Units are blank only where a body publishes no threshold at all");
-      expect(section.querySelector('a[href="/compare"]'), tree).not.toBeNull();
+      // The tool moved to FaveIQ on launch day (S2, app/lib/faveiqMove.ts).
+      expect(section.querySelector('a[href="https://faveiq.com/afrobeats/compare"]'), tree).not.toBeNull();
     }
   });
 

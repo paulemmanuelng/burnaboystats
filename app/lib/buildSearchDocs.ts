@@ -25,7 +25,7 @@ import { albumPages } from "../data/albumPages";
 import { garage } from "../data/cars";
 import { titleKey } from "./titleKey";
 import { allPairs, pairSlug } from "./comparePairs";
-import { certCountryCodes, countrySlug, priceCountry, pricingPhrase } from "./certCountry";
+import { pairStays } from "./faveiqMove";
 import { onThisDayDays, MONTHS } from "./onThisDay";
 import { tours } from "../data/tours";
 import type { SearchDoc } from "./searchIndex";
@@ -223,41 +223,18 @@ export function buildSearchDocs(): SearchDoc[] {
   }
 
   // ── Head to head ────────────────────────────────────────────────────────
-  // Every pairing that has a page under /compare — not only the curated nine,
-  // which left "burna boy vs davido" returning nothing (17 Sep 2026).
-  for (const [x, y] of allPairs()) {
+  // Every pairing that has a page under /compare here — not only the curated
+  // nine, which left "burna boy vs davido" returning nothing (17 Sep 2026).
+  // Since launch day (S2) that is Burna Boy's 19: every other pair, and the
+  // country boards that followed this loop, moved to FaveIQ
+  // (app/lib/faveiqMove.ts), and the search finds this site's pages only.
+  for (const [x, y] of allPairs().filter(([a, b]) => pairStays(pairSlug(a, b)))) {
     add({
       title: `${x.name} vs ${y.name}`,
       path: `/compare/${pairSlug(x, y)}`,
       section: "Compare",
       description: `${x.name} against ${y.name} by certified units — every plaque priced at its own body's threshold, country by country.`,
       keywords: [x.name.toLowerCase(), y.name.toLowerCase(), "vs", "versus", "compare", "certified units", "head to head", "who has more"],
-    });
-  }
-
-  // ── Certified units, market by market ───────────────────────────────────
-  // "certified units in canada" found nothing: the country docs above point at
-  // the CHART table, which is a different question about the same place.
-  for (const code of certCountryCodes()) {
-    const board = priceCountry(code);
-    add({
-      // "the United Kingdom", as the page names it (inSentence).
-      title: `Certified units in ${board.inSentence}`,
-      path: `/compare/in/${countrySlug(code)}`,
-      section: "Compare",
-      description: pricingPhrase(board)
-        ? `Every Afrobeats plaque awarded in ${board.inSentence}, priced at ${pricingPhrase(board)} and ranked by artist.`
-        : `Every Afrobeats plaque awarded in ${board.inSentence}, listed, not priced: ${board.body} publishes no unit threshold.`,
-      keywords: [
-        board.name.toLowerCase(),
-        code.toLowerCase(),
-        board.body.toLowerCase(),
-        "certified units",
-        "certifications",
-        `certifications in ${board.name.toLowerCase()}`,
-        "plaques",
-        "by country",
-      ],
     });
   }
 

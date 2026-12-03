@@ -2,6 +2,7 @@ import rosterJson from "./african500m.artists.json";
 import snapshotJson from "./african500m.snapshot.json";
 import { afrobeatsArtists } from "./afrobeats";
 import { cardinalWord, count, ordinalWord } from "../lib/plural";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * "Most 500M-stream songs on Spotify" — African artists ranked by how many
@@ -310,7 +311,8 @@ export function rank500(
         spotifyId: a.spotifyId,
         country: a.country,
         flag: a.flag,
-        ...(slug ? { href: `/afrobeats/${slug}` } : {}),
+        // On FaveIQ since launch day (S2, app/lib/faveiqMove.ts).
+        ...(slug ? { href: siteHref(`/afrobeats/${slug}`) } : {}),
         updated: reading?.updated ?? "",
         ...(reading?.page ? { page: reading.page } : {}),
         songs,

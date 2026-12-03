@@ -1,4 +1,5 @@
 import { updates, type Update } from "../data/updates";
+import { siteHref } from "./faveiqMove";
 
 /**
  * The live band's headline — whatever moved last, in the band's own words.
@@ -191,6 +192,7 @@ export function bandFact(): BandFact | null {
     kicker: entry.category,
     headline: openingClause(entry.text),
     date: entry.date,
-    href: entry.href,
+    // An entry's href is kept as written, so its RSS guid holds; where it points into a page that moved to FaveIQ (S2), it is drawn as FaveIQ's address (app/lib/faveiqMove.ts).
+    href: siteHref(entry.href),
   };
 }
