@@ -23,7 +23,9 @@ import { updates } from "../app/data/updates";
 import { SHIPPED_NFL_HALFTIME } from "./fixtures/shippedOctoberShows";
 import { tourKey } from "../app/lib/onThisDay";
 import { byYearDesc, PHONE_SOURCE_NOTE } from "../app/lib/festivalOrder";
-import RevenuePage from "../app/records/tours/revenue/page";
+// The full board, every artist's nights, kept as FaveIQ's reference since
+// launch day (S2); the route is his own box office.
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 
 // The tours and box-office findings of the debug pass of 5 Oct 2026: each one
 // a sentence or a figure the site printed that its own data contradicted.
