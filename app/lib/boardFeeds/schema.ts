@@ -713,43 +713,83 @@ const compareData = obj({
 
 const mCountry = { code: str, country: str, flag: str, body: str };
 const mSection = { id: str, title: str, href: str };
+/** A date at a note's own precision — a day, a month, an ISO week or a year —
+ *  with the note's own words for it. */
+const noteDate = obj({ iso: { type: "string", pattern: "^\\d{4}(-\\d{2}(-\\d{2})?|-W\\d{2})?$" }, long: str });
+const mTier = oneOfValues("silver", "gold", "platinum", "diamond");
+const mFormat = oneOfValues("single", "album");
 const methodologyData = obj({
   order: arr(str),
   principles: obj({ ...mSection, rules: arr(obj({ n: int, title: str })) }),
   registers: obj({
     ...mSection,
     bodies: arr(obj({ body: str, url: nullable(str), flags: arr(str), countries: arr(str) })),
-    programmes: arr(obj({ name: str, platinoUnits: int, standardPlatinumUnits: int, shareOfStandardPct: int })),
+    programmes: arr(obj({ name: str, platinoUnits: int, standardPlatinumUnits: int })),
   }),
-  sources: obj({
-    ...mSection,
-    areas: arr(
-      obj(
-        {
-          area: str,
-          count: nullable(int),
-          tag: str,
-          split: obj({ nationalBody: int, airplayMonitor: int, billboardCountry: int, global: int }),
-        },
-        ["split"],
-      ),
-    ),
-  }),
+  sources: obj({ ...mSection, areas: arr(obj({ area: str, labels: arr(str) })) }),
   "certified-units": obj({
     ...mSection,
     bodies: int,
     levelsMoved: int,
     singlesPriced: int,
-    streams: obj({ bodies: int, ownRatio: int, assumedRatio: arr(obj(mCountry)) }),
+    singlesInUnits: int,
+    streams: obj({
+      bodies: int,
+      ownRatio: int,
+      assumedRatio: arr(obj(mCountry)),
+      ratios: arr(obj({ ...mCountry, streamsPerUnit: int, assumed: bool })),
+    }),
     historic: arr(obj(mCountry)),
     zloty: arr(obj({ ...mCountry, perSingle: num, goldZloty: nullable(num), goldUnits: nullable(num) })),
-    labelLevels: arr(obj({ ...mCountry, level: str })),
+    labelPriced: arr(obj(mCountry)),
     unpricedSingles: arr(obj(mCountry)),
   }),
   "threshold-history": obj({
     ...mSection,
-    raised: arr(obj({ ...mCountry, format: oneOfValues("single", "album"), note: str }, ["format"])),
-    historic: arr(obj({ ...mCountry, note: str })),
+    raised: arr(
+      obj({
+        ...mCountry,
+        format: nullable(mFormat),
+        changes: arr(
+          obj({
+            on: nullable(noteDate),
+            format: mFormat,
+            repertoire: nullable(oneOfValues("international", "foreign")),
+            byReleaseDate: bool,
+            steps: int,
+            measure: oneOfValues("units", "streams", "zloty"),
+            streamsPerUnit: nullable(int),
+            tiers: arr(obj({ tier: mTier, from: nullable(int), to: nullable(int) })),
+          }),
+        ),
+        ratio: nullable(obj({ on: noteDate, from: int, to: int, revisionsBetween: int })),
+        measureBefore: nullable(obj({ until: noteDate, measure: str })),
+      }),
+    ),
+    historic: arr(
+      obj({
+        ...mCountry,
+        format: nullable(mFormat),
+        lastPublished: nullable(
+          obj({
+            by: str,
+            list: str,
+            on: noteDate,
+            levels: arr(obj({ format: mFormat, repertoire: nullable(oneOfValues("international")), tiers: arr(obj({ tier: mTier, units: int })) })),
+          }),
+        ),
+        rate: nullable(
+          obj({
+            zlotyPerSingle: num,
+            printedFrom: noteDate,
+            printedUntil: noteDate,
+            singleLevels: arr(obj({ tier: mTier, zloty: int })),
+            goldSingleUnits: nullable(int),
+            albumRate: obj({ on: noteDate, from: num, to: num }),
+          }),
+        ),
+      }),
+    ),
   }),
   lastModified: day,
 });
