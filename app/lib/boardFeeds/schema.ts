@@ -709,6 +709,51 @@ const compareData = obj({
   share: nullable(obj({ title: str, sub: str, totals: arr(int), scope: str })),
 });
 
+// ── S1c: /methodology's facts ───────────────────────────────────────────────
+
+const mCountry = { code: str, country: str, flag: str, body: str };
+const mSection = { id: str, title: str, href: str };
+const methodologyData = obj({
+  order: arr(str),
+  principles: obj({ ...mSection, rules: arr(obj({ n: int, title: str })) }),
+  registers: obj({
+    ...mSection,
+    bodies: arr(obj({ body: str, url: nullable(str), flags: arr(str), countries: arr(str) })),
+    programmes: arr(obj({ name: str, platinoUnits: int, standardPlatinumUnits: int, shareOfStandardPct: int })),
+  }),
+  sources: obj({
+    ...mSection,
+    areas: arr(
+      obj(
+        {
+          area: str,
+          count: nullable(int),
+          tag: str,
+          split: obj({ nationalBody: int, airplayMonitor: int, billboardCountry: int, global: int }),
+        },
+        ["split"],
+      ),
+    ),
+  }),
+  "certified-units": obj({
+    ...mSection,
+    bodies: int,
+    levelsMoved: int,
+    singlesPriced: int,
+    streams: obj({ bodies: int, ownRatio: int, assumedRatio: arr(obj(mCountry)) }),
+    historic: arr(obj(mCountry)),
+    zloty: arr(obj({ ...mCountry, perSingle: num, goldZloty: nullable(num), goldUnits: nullable(num) })),
+    labelLevels: arr(obj({ ...mCountry, level: str })),
+    unpricedSingles: arr(obj(mCountry)),
+  }),
+  "threshold-history": obj({
+    ...mSection,
+    raised: arr(obj({ ...mCountry, format: oneOfValues("single", "album"), note: str }, ["format"])),
+    historic: arr(obj({ ...mCountry, note: str })),
+  }),
+  lastModified: day,
+});
+
 // ── The document ────────────────────────────────────────────────────────────
 
 /** Each endpoint's body schema, by the name its pattern below points at. */
@@ -721,6 +766,7 @@ export const FEED_SCHEMAS: Readonly<Record<string, Schema>> = {
   "box-office": envelope(boxOfficeData),
   "box-office-countries": envelope(boxOfficeCountriesData),
   compare: envelope(compareData),
+  methodology: envelope(methodologyData),
   "not-found": obj({ error: { const: "not-found" }, endpoint: str }),
 };
 
@@ -737,6 +783,7 @@ export const FEED_ENDPOINTS: readonly { path: string; schema: keyof typeof FEED_
   { path: "/api/v1/compare/{a}-vs-{b}", schema: "compare" },
   { path: "/api/v1/compare/in", schema: "compare" },
   { path: "/api/v1/compare/in/{country}", schema: "compare" },
+  { path: "/api/v1/methodology", schema: "methodology" },
 ];
 
 export function feedSchemaDocument() {
