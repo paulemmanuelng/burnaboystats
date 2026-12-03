@@ -175,6 +175,7 @@ describe("the board feeds: the schema (spec 4.9, §8)", () => {
       "/api/v1/compare/{a}-vs-{b}",
       "/api/v1/compare/in",
       "/api/v1/compare/in/{country}",
+      "/api/v1/methodology",
     ]);
     for (const e of doc.endpoints) expect(doc.$defs[e.schema.replace("#/$defs/", "")]).toBeTruthy();
   });

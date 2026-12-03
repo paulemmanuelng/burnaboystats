@@ -709,6 +709,91 @@ const compareData = obj({
   share: nullable(obj({ title: str, sub: str, totals: arr(int), scope: str })),
 });
 
+// ── S1c: /methodology's facts ───────────────────────────────────────────────
+
+const mCountry = { code: str, country: str, flag: str, body: str };
+const mSection = { id: str, title: str, href: str };
+/** A date at a note's own precision — a day, a month, an ISO week or a year —
+ *  with the note's own words for it. */
+const noteDate = obj({ iso: { type: "string", pattern: "^\\d{4}(-\\d{2}(-\\d{2})?|-W\\d{2})?$" }, long: str });
+const mTier = oneOfValues("silver", "gold", "platinum", "diamond");
+const mFormat = oneOfValues("single", "album");
+const methodologyData = obj({
+  order: arr(str),
+  principles: obj({ ...mSection, rules: arr(obj({ n: int, title: str })) }),
+  registers: obj({
+    ...mSection,
+    bodies: arr(obj({ body: str, url: nullable(str), flags: arr(str), countries: arr(str) })),
+    programmes: arr(obj({ name: str, platinoUnits: int, standardPlatinumUnits: int })),
+  }),
+  sources: obj({ ...mSection, areas: arr(obj({ area: str, labels: arr(str) })) }),
+  "certified-units": obj({
+    ...mSection,
+    bodies: int,
+    levelsMoved: int,
+    singlesPriced: int,
+    singlesInUnits: int,
+    streams: obj({
+      bodies: int,
+      ownRatio: int,
+      assumedRatio: arr(obj(mCountry)),
+      ratios: arr(obj({ ...mCountry, streamsPerUnit: int, assumed: bool })),
+    }),
+    historic: arr(obj(mCountry)),
+    zloty: arr(obj({ ...mCountry, perSingle: num, goldZloty: nullable(num), goldUnits: nullable(num) })),
+    labelPriced: arr(obj(mCountry)),
+    unpricedSingles: arr(obj(mCountry)),
+  }),
+  "threshold-history": obj({
+    ...mSection,
+    raised: arr(
+      obj({
+        ...mCountry,
+        format: nullable(mFormat),
+        changes: arr(
+          obj({
+            on: nullable(noteDate),
+            format: mFormat,
+            repertoire: nullable(oneOfValues("international", "foreign")),
+            byReleaseDate: bool,
+            steps: int,
+            measure: oneOfValues("units", "streams", "zloty"),
+            streamsPerUnit: nullable(int),
+            tiers: arr(obj({ tier: mTier, from: nullable(int), to: nullable(int) })),
+          }),
+        ),
+        ratio: nullable(obj({ on: noteDate, from: int, to: int, revisionsBetween: int })),
+        measureBefore: nullable(obj({ until: noteDate, measure: str })),
+      }),
+    ),
+    historic: arr(
+      obj({
+        ...mCountry,
+        format: nullable(mFormat),
+        lastPublished: nullable(
+          obj({
+            by: str,
+            list: str,
+            on: noteDate,
+            levels: arr(obj({ format: mFormat, repertoire: nullable(oneOfValues("international")), tiers: arr(obj({ tier: mTier, units: int })) })),
+          }),
+        ),
+        rate: nullable(
+          obj({
+            zlotyPerSingle: num,
+            printedFrom: noteDate,
+            printedUntil: noteDate,
+            singleLevels: arr(obj({ tier: mTier, zloty: int })),
+            goldSingleUnits: nullable(int),
+            albumRate: obj({ on: noteDate, from: num, to: num }),
+          }),
+        ),
+      }),
+    ),
+  }),
+  lastModified: day,
+});
+
 // ── The document ────────────────────────────────────────────────────────────
 
 /** Each endpoint's body schema, by the name its pattern below points at. */
@@ -721,6 +806,7 @@ export const FEED_SCHEMAS: Readonly<Record<string, Schema>> = {
   "box-office": envelope(boxOfficeData),
   "box-office-countries": envelope(boxOfficeCountriesData),
   compare: envelope(compareData),
+  methodology: envelope(methodologyData),
   "not-found": obj({ error: { const: "not-found" }, endpoint: str }),
 };
 
@@ -737,6 +823,7 @@ export const FEED_ENDPOINTS: readonly { path: string; schema: keyof typeof FEED_
   { path: "/api/v1/compare/{a}-vs-{b}", schema: "compare" },
   { path: "/api/v1/compare/in", schema: "compare" },
   { path: "/api/v1/compare/in/{country}", schema: "compare" },
+  { path: "/api/v1/methodology", schema: "methodology" },
 ];
 
 export function feedSchemaDocument() {

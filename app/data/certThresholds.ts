@@ -121,6 +121,58 @@ export interface TierUnits {
   diamond: number | null;
 }
 
+/** A date as a threshold note gives it: `iso` at the note's own precision — a
+ *  day (2018-04-27), a month (2025-04), an ISO week (2020-W01) or a year
+ *  (2016) — and `long`, the note's own words for it ("mid-2016"). */
+export interface NoteDate {
+  iso: string;
+  long: string;
+}
+
+/** One dated change to a programme's levels, as the body's ‡ note prints it.
+ *  Only what no other field holds is written here: `from` falls back to the
+ *  previous change's `to` in the same format and measure, then (units) to
+ *  `floor`; `to` falls back to today's level in the measure — `single` or
+ *  `album` (units), `singleRaw` or `albumRaw` (streams), `singleRawPln`
+ *  (złoty). */
+export interface LevelChange {
+  /** null where the note dates the change only as "inside the window". */
+  on: NoteDate | null;
+  format: CertFormat;
+  measure: "units" | "streams" | "zloty";
+  /** A narrower programme than the format, where the note names one. */
+  repertoire?: "international" | "foreign";
+  /** The body keys the change to a record's release date. */
+  byReleaseDate?: true;
+  /** Raised this many times from `on` (FIMI: three, from week 01/2020). */
+  steps?: number;
+  from?: Partial<TierUnits>;
+  to?: Partial<TierUnits>;
+  /** The tiers the note speaks to, where it names fewer than `to` holds. */
+  tiers?: readonly (keyof TierUnits)[];
+}
+
+/** /methodology's threshold history for one body — its ‡ and ¶ notes — as
+ *  data, for the methodology feed (S1c), which carries the notes' facts and
+ *  never their words. tests/methodologyFeed.test.tsx fails if a figure or
+ *  date here is not in the note the page prints, or if the note prints a
+ *  figure that is not here. */
+export interface ThresholdHistory {
+  /** The dated level changes, in the note's order. */
+  levels?: readonly LevelChange[];
+  /** A change to the body's own download-equivalence, in streams to a
+   *  download; today's is `singleRaw` over `single`. */
+  ratio?: { on: NoteDate; from: number; revisionsBetween?: number };
+  /** What the body certified on before streams. */
+  measureBefore?: { until: NoteDate; measure: string };
+  /** ¶ — the list a body that publishes no level now is priced at, and its
+   *  date; the levels themselves are `single` and `album`. */
+  lastPublished?: { by: string; list: string; on: NoteDate; albumRepertoire?: "international" };
+  /** ¶ — when the body's own tables printed `plnPerSingle`, and the album
+   *  rate set by the rules that dropped it. */
+  rate?: { printedFrom: NoteDate; printedUntil: NoteDate; albumRate: { on: NoteDate; from: number; to: number } };
+}
+
 export interface CountryThresholds {
   code: string;
   body: string;
@@ -206,6 +258,8 @@ export interface CountryThresholds {
    *  «o wartości 2 zł», printed in its rules from 1 March 2017 to the end of
    *  2024 and in none since. */
   plnPerSingle?: number;
+  /** The ‡ and ¶ notes as data — see `ThresholdHistory`. */
+  history?: ThresholdHistory;
 }
 
 export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
@@ -276,6 +330,10 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
       "ČNS IFPI states no multiplier rule. An N× certification is priced here as N × Platinum.",
     vintage:
       "ČNS IFPI's stream thresholds have not moved, but its download equivalence fell from 225 to 222 subscription streams on 9 March 2026, so the same threshold is worth slightly more units today than in 2025. Priced at today's ratio. Before July 2025 Czech certification ran on CZK revenue — a different measure.",
+    history: {
+      ratio: { on: { iso: "2026-03-09", long: "9 March 2026" }, from: 225 },
+      measureBefore: { until: { iso: "2025-07", long: "July 2025" }, measure: "CZK revenue" },
+    },
     body: "ČNS IFPI — Česká národní skupina IFPI",
     sourceUrl: "https://ifpicr.cz/files/page/c3/7a/c37a8df18b916ffe6a7a40db48f8000f/Pravidla-pro-udelovani-oceneni-od-9.3.2026-CR-2084.pdf",
     single: { silver: null, gold: 11_261, platinum: 22_522, diamond: null },
@@ -293,6 +351,19 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://www.musikindustrie.de/fileadmin/bvmi/upload/01_Der_BVMI/Dokumente-zum-Download/Richtlinien_BVMI_Gold_Platin_3_0_FINAL.pdf",
     vintage:
       "BVMI raised its single levels on 30 June 2023 from 200,000 / 400,000 / 1,000,000 to 300,000 / 600,000 / 1,500,000. Albums moved the other way on the same date, keyed to release date: Gold 100,000 / Platin 200,000 for albums first released 1 January 2003 to 29 June 2023, 75,000 / 150,000 for releases from 30 June 2023 — the table prints the newer band, and no German album certification is on the site. Priced at today's level; a certification awarded before then may have cleared the lower bar. BVMI keys bands to release date and every German single here was released 2016 or later.",
+    history: {
+      levels: [
+        { on: { iso: "2023-06-30", long: "30 June 2023" }, format: "single", measure: "units", byReleaseDate: true },
+        {
+          on: { iso: "2023-06-30", long: "30 June 2023" },
+          format: "album",
+          measure: "units",
+          byReleaseDate: true,
+          from: { gold: 100_000, platinum: 200_000 },
+          tiers: ["gold", "platinum"],
+        },
+      ],
+    },
     single: { silver: null, gold: 300_000, platinum: 600_000, diamond: 1_500_000 },
     floor: { single: { silver: null, gold: 200_000, platinum: 400_000, diamond: 1_000_000 } },
     album: { silver: null, gold: 75_000, platinum: 150_000, diamond: 750_000 },
@@ -316,6 +387,7 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://www.elportaldemusica.es/awards/index",
     vintage:
       "Promusicae raised its song thresholds in April 2025 from 20,000 / 40,000 to 50,000 / 100,000. Priced at today's level; a certification awarded before then may have cleared the lower bar.",
+    history: { levels: [{ on: { iso: "2025-04", long: "April 2025" }, format: "single", measure: "units" }] },
     single: { silver: null, gold: 50_000, platinum: 100_000, diamond: null },
     floor: { single: { silver: null, gold: 20_000, platinum: 40_000, diamond: null } },
     album: { silver: null, gold: 20_000, platinum: 40_000, diamond: null },
@@ -327,6 +399,17 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://snepmusique.com/les-certifications/a-propos-des-certifications/",
     vintage:
       "SNEP raised its single levels on 27 April 2018 from 10, 20 and 35 million équivalent streams to 15, 30 and 50 million — 66,666 / 133,333 / 233,333 units to 100,000 / 200,000 / 333,333 at its 150:1 ratio. Priced at today's level; a certification awarded before then may have cleared the lower bar.",
+    history: {
+      levels: [
+        {
+          on: { iso: "2018-04-27", long: "27 April 2018" },
+          format: "single",
+          measure: "streams",
+          from: { gold: 10_000_000, platinum: 20_000_000, diamond: 35_000_000 },
+        },
+        { on: { iso: "2018-04-27", long: "27 April 2018" }, format: "single", measure: "units" },
+      ],
+    },
     normalised:
       "SINGLES normalised: SNEP publishes them in streams (Gold 15,000,000). Divided by the body's own «1 téléchargement = 150 streams». Albums were already units.",
     single: { silver: null, gold: 100_000, platinum: 200_000, diamond: 333_333 },
@@ -352,6 +435,14 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     pricedAt: "IFPI's last published level (June 2013)",
     historic:
       "IFPI Greece publishes no current level. Priced at IFPI's own International Certification Award levels list, updated June 2013 — the last figure ever published for Greece (singles Gold 3,000 / Platinum 6,000 unit sales; international-repertoire albums the same). The body now certifies from its streaming Digital Singles chart and states no ratio, so a certification awarded today may sit on a different bar.",
+    history: {
+      lastPublished: {
+        by: "IFPI",
+        list: "International Certification Award levels",
+        on: { iso: "2013-06", long: "June 2013" },
+        albumRepertoire: "international",
+      },
+    },
     caveat:
       "IFPI’s June 2013 list sets Gold and Platinum only and gives no formula for multiples, although IFPI Greece’s own Digital Singles chart prints 2P and 3P in its Award column. An N× certification is priced here as N × Platinum.",
   },
@@ -361,6 +452,12 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://slagerlistak.hu/arany-es-platinalemezek/mi-szamit-arany-es-platinalemeznek",
     vintage:
       "MAHASZ raised singles from 1,500 / 3,000 to 5,000 / 10,000 and international albums from 1,000 / 2,000 to 2,000 / 4,000 inside the window, keying the changes to release date. Priced at today's level; a certification on an earlier release may have cleared the lower bar.",
+    history: {
+      levels: [
+        { on: null, format: "single", measure: "units", byReleaseDate: true },
+        { on: null, format: "album", measure: "units", byReleaseDate: true, repertoire: "international" },
+      ],
+    },
     single: { silver: null, gold: 5_000, platinum: 10_000, diamond: null },
     album: { silver: null, gold: 2_000, platinum: 4_000, diamond: null },
     floor: { single: { silver: null, gold: 1_500, platinum: 3_000, diamond: null }, album: { silver: null, gold: 1_000, platinum: 2_000, diamond: null } },
@@ -372,6 +469,7 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://www.fimi.it/top-of-the-music/certificazioni/",
     vintage:
       "FIMI raised its single levels three times from week 01/2020 — 15,000 / 30,000 / 300,000 to today's 100,000 / 200,000 / 2,000,000. Albums never moved. Priced at today's level; a certification awarded before 2020 may have cleared a bar as low as a seventh of this.",
+    history: { levels: [{ on: { iso: "2020-W01", long: "week 01/2020" }, format: "single", measure: "units", steps: 3 }] },
     single: { silver: null, gold: 100_000, platinum: 200_000, diamond: 2_000_000 },
     floor: { single: { silver: null, gold: 15_000, platinum: 30_000, diamond: 300_000 } },
     album: { silver: null, gold: 25_000, platinum: 50_000, diamond: 500_000 },
@@ -383,6 +481,18 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://amprofon.com.mx/es/media/documentos/antecedentes_criterios_certificaciones.pdf",
     vintage:
       "AMPROFON raised album levels from 30,000 / 60,000 / 300,000 to 70,000 / 140,000 / 700,000, and single levels from 9.3 / 18.6 / 93 million to 22 / 44 / 220 million audio streams, for releases from 1 November 2020. Priced at today's level; a certification on an earlier release may have cleared the lower bar.",
+    history: {
+      levels: [
+        { on: { iso: "2020-11-01", long: "1 November 2020" }, format: "album", measure: "units", byReleaseDate: true },
+        {
+          on: { iso: "2020-11-01", long: "1 November 2020" },
+          format: "single",
+          measure: "streams",
+          byReleaseDate: true,
+          from: { gold: 9_300_000, platinum: 18_600_000, diamond: 93_000_000 },
+        },
+      ],
+    },
     // Singles: «Niveles medidos en audio streams — Oro 22,000,000 / Platino
     // 44,000,000 / Diamante 220,000,000» for releases from 1 November 2020,
     // 9.3 / 18.6 / 93 million before (the body's criteria PDF, read 12 Sep
@@ -417,6 +527,14 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://www.goudplatina.nl/informatie",
     vintage:
       "NVPI's singles were 15,000 / 30,000 units before mid-2016 and are 10, 20 and 50 million streams at 215 streams per sale today — 46,511 / 93,023 / 232,558 units. Priced at today's level; a certification awarded under an earlier regime may have cleared a lower bar.",
+    // Before mid-2016 the levels were units, so the streams change has no
+    // `from`, and today's Diamond (232,558) had no earlier level.
+    history: {
+      levels: [
+        { on: { iso: "2016", long: "mid-2016" }, format: "single", measure: "units" },
+        { on: { iso: "2016", long: "mid-2016" }, format: "single", measure: "streams" },
+      ],
+    },
     normalised:
       "BOTH normalised: NVPI is the reverse of everyone else — it converts sales INTO streams and states thresholds in streams. Divided by its own «1 singleverkoop = 215 streams» and «1 albumverkoop = 2150 streams».",
     single: { silver: null, gold: 46_511, platinum: 93_023, diamond: 232_558 },
@@ -480,6 +598,24 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     historicFormat: "single",
     vintage:
       "ZPAV raised its single levels on 1 August 2021, from 20,000 / 40,000 / 200,000 zł to 50,000 / 100,000 / 500,000 zł, and on 1 January 2025, to 125,000 / 250,000 / 1,000,000 zł; foreign-repertoire albums rose from 10,000 / 20,000 / 100,000 to 15,000 / 30,000 / 150,000 on the same 2025 date. Priced at today's level; a certification awarded before a rise may have cleared a lower bar.",
+    history: {
+      levels: [
+        {
+          on: { iso: "2021-08-01", long: "1 August 2021" },
+          format: "single",
+          measure: "zloty",
+          from: { gold: 20_000, platinum: 40_000, diamond: 200_000 },
+          to: { gold: 50_000, platinum: 100_000, diamond: 500_000 },
+        },
+        { on: { iso: "2025-01-01", long: "1 January 2025" }, format: "single", measure: "zloty" },
+        { on: { iso: "2025-01-01", long: "1 January 2025" }, format: "album", measure: "units", repertoire: "foreign" },
+      ],
+      rate: {
+        printedFrom: { iso: "2017", long: "2017" },
+        printedUntil: { iso: "2024-12-31", long: "the end of 2024" },
+        albumRate: { on: { iso: "2025", long: "2025" }, from: 20, to: 35 },
+      },
+    },
     single: { silver: null, gold: 62_500, platinum: 125_000, diamond: 500_000 },
     singleRawPln: { gold: 125_000, platinum: 250_000, diamond: 1_000_000 },
     plnPerSingle: 2,
@@ -496,6 +632,7 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://audiogest.pt/documents/files/Regulamento%20_%20TOP%20e%20Galard%C3%A3o_novas%20altera%C3%A7%C3%B5es%20_%202025%281%29.pdf",
     vintage:
       "AFP/Audiogest raised its single levels from 5,000 / 10,000 / 100,000 to 12,000 / 25,000 / 250,000 on 1 January 2024. Albums did not move. Priced at today's level; a certification awarded before 2024 may have cleared the lower bar.",
+    history: { levels: [{ on: { iso: "2024-01-01", long: "1 January 2024" }, format: "single", measure: "units" }] },
     single: { silver: null, gold: 12_000, platinum: 25_000, diamond: 250_000 },
     floor: { single: { silver: null, gold: 5_000, platinum: 10_000, diamond: 100_000 } },
     album: { silver: null, gold: 3_500, platinum: 7_000, diamond: 70_000 },
@@ -522,6 +659,17 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
       "IFPI Sverige counts songs in capped streams only (since 1 January 2018) and publishes no stream-to-unit ratio. Its certifications are converted at 100 streams to a unit, the ratio IFPI Denmark and IFPI Norway publish for the same measure; capped streams undercount plays, so the figure is a floor.",
     vintage:
       "IFPI Sverige raised its song levels on 1 January 2024 from 4 and 8 million streams to 6 and 12 million — 40,000 / 80,000 to 60,000 / 120,000 units at 100 streams to a unit. Priced at today's level; a certification awarded before then may have cleared the lower bar.",
+    history: {
+      levels: [
+        {
+          on: { iso: "2024-01-01", long: "1 January 2024" },
+          format: "single",
+          measure: "streams",
+          from: { gold: 4_000_000, platinum: 8_000_000 },
+        },
+        { on: { iso: "2024-01-01", long: "1 January 2024" }, format: "single", measure: "units" },
+      ],
+    },
     single: { silver: null, gold: 60_000, platinum: 120_000, diamond: null },
     singleRaw: { gold: 6_000_000, platinum: 12_000_000 },
     floor: { single: { silver: null, gold: 40_000, platinum: 80_000, diamond: null } },
@@ -535,6 +683,10 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
       "ČNS IFPI's Slovak rules state no multiplier rule. An N× certification is priced here as N × Platinum.",
     vintage:
       "ČNS IFPI's Slovak stream thresholds have not moved, but its download equivalence fell from 240 to 217 subscription streams on 9 March 2026, with two unarchived revisions between, so the same threshold is worth more units today than in 2025. Priced at today's ratio. Until 2022 the Slovak certifications ran on euro revenue — a different measure.",
+    history: {
+      ratio: { on: { iso: "2026-03-09", long: "9 March 2026" }, from: 240, revisionsBetween: 2 },
+      measureBefore: { until: { iso: "2022", long: "2022" }, measure: "euro revenue" },
+    },
     body: "ČNS IFPI — Česká národní skupina IFPI (which administers the Slovak certifications; SNS IFPI / ifpi.sk is the Slovak national group)",
     // The file Wayback captured on 21 May 2026 is "oceneni…-SR-2084.pdf" (the
     // same 386,006-byte PDF ifpicr.cz serves today, re-read 24 Sep 2026). The
@@ -602,6 +754,12 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://risa.org.za/certification-levels/",
     vintage:
       "RiSA roughly doubled its thresholds for sales after 1 January 2024 — singles Gold 10,000 → 20,000, Platinum 20,000 → 40,000; albums Gold 15,000 → 25,000, Platinum 30,000 → 50,000 — and prints both regimes side by side. Priced at today's level; a certification awarded before 2024 may have cleared the lower bar.",
+    history: {
+      levels: [
+        { on: { iso: "2024-01-01", long: "1 January 2024" }, format: "single", measure: "units" },
+        { on: { iso: "2024-01-01", long: "1 January 2024" }, format: "album", measure: "units" },
+      ],
+    },
     single: { silver: null, gold: 20_000, platinum: 40_000, diamond: null },
     album: { silver: null, gold: 25_000, platinum: 50_000, diamond: null },
     floor: { single: { silver: null, gold: 10_000, platinum: 20_000, diamond: null }, album: { silver: null, gold: 15_000, platinum: 30_000, diamond: null } },
