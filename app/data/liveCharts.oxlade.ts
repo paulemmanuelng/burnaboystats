@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-02";
+  export const liveChartsUpdated = "2026-12-03";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-02T02:42Z";
+  export const liveChartsBuiltAt = "2026-12-03T07:31Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -64,8 +64,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 40,
-            "movement": 0
+            "position": 44,
+            "movement": -4
           },
           {
             "country": "GM",
@@ -76,20 +76,33 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 66,
-            "movement": 6
+            "position": 62,
+            "movement": 4
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 69,
-            "movement": -3
+            "position": 75,
+            "movement": -6
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 176,
-            "movement": 14
+            "position": 186,
+            "movement": -9
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 28,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -108,8 +121,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 147,
-            "movement": 15
+            "position": 169,
+            "movement": -22
           }
         ]
       },
@@ -120,8 +133,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 98,
-            "movement": 13
+            "position": 92,
+            "movement": 6
           }
         ]
       }
@@ -140,8 +153,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 25,
-            "movement": -6
+            "position": 28,
+            "movement": -3
           }
         ]
       }
@@ -169,6 +182,47 @@
     "kind": "album",
     "firstSeen": "2026-11-20",
     "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "KU LO SA",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 149,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-03",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/81015160c51d43ed5f8e15f07f39e9c0/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "How Many Times",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 118,
+            "movement": -106
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-03",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b2cd8b6ebe59722997ea6e34decfdec3/500x500-000000-80-0-0.jpg"
   }
 ];
   
