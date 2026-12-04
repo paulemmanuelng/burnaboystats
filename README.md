@@ -94,3 +94,9 @@ app/
   <route>/page.tsx # one folder per page
 tests/             # Vitest data-integrity + UI tests
 ```
+
+## Licence
+
+- **Code:** MIT, see [LICENSE](LICENSE).
+- **Data:** CC BY 4.0. Reuse it with the credit line "Data from Burna Boy Stats (burnaboystats.com)".
+- **Images and artwork** (artist photos, album covers, logos) belong to their owners and are not covered by either licence.
