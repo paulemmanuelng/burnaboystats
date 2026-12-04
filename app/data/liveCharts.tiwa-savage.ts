@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-03";
+  export const liveChartsUpdated = "2026-12-04";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-03T07:31Z";
+  export const liveChartsBuiltAt = "2026-12-04T08:00Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -64,15 +64,14 @@
           {
             "country": "BW",
             "name": "Botswana",
-            "position": 6,
-            "movement": null,
-            "status": "new"
+            "position": 13,
+            "movement": -7
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 64,
-            "movement": -25
+            "position": 79,
+            "movement": -15
           }
         ]
       },
@@ -84,7 +83,7 @@
             "country": "TZ",
             "name": "Tanzania",
             "position": 9,
-            "movement": 3
+            "movement": 0
           }
         ]
       },
@@ -95,8 +94,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 33,
-            "movement": 35
+            "position": 20,
+            "movement": 2
           }
         ]
       }
@@ -115,7 +114,7 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 13,
+            "position": 19,
             "movement": -6
           }
         ]
@@ -127,8 +126,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 160,
-            "movement": -2
+            "position": 173,
+            "movement": 0
           }
         ]
       }
@@ -136,47 +135,6 @@
     "kind": "song",
     "firstSeen": "2026-10-29",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf6ef6a0ff87376e90afb8fe01235ae4/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "I'M OK",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "PG",
-            "name": "Papua New Guinea",
-            "position": 93,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-03",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ce4277e03a5b88cc40761c56f24043ae/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Santorini",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 114,
-            "movement": -41
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/9dab45cce5e1ddb6499c01517cacdb85/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Dorobucci",
@@ -199,25 +157,44 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Woju",
+    "title": "Santorini",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 100,
-            "movement": null,
-            "status": "new"
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 145,
+            "movement": -31
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/9dab45cce5e1ddb6499c01517cacdb85/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "I'M OK",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "PG",
+            "name": "Papua New Guinea",
+            "position": 158,
+            "movement": -65
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-03",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/8a3b9ed1c337fcd1a130b48778c708b2/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ce4277e03a5b88cc40761c56f24043ae/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "African Baddie",
@@ -229,8 +206,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 126,
-            "movement": 6
+            "position": 123,
+            "movement": 3
           }
         ]
       }
@@ -249,8 +226,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 190,
-            "movement": -9
+            "position": 194,
+            "movement": -4
           }
         ]
       }
