@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-04";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-04T08:00Z";
+  export const liveChartsBuiltAt = "2026-12-04T20:55Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -64,32 +64,32 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 49,
-            "movement": -3
+            "position": 50,
+            "movement": -4
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 57,
-            "movement": 6
+            "position": 58,
+            "movement": 8
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 65,
-            "movement": -4
+            "movement": 0
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 75,
-            "movement": 0
+            "position": 69,
+            "movement": 7
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 190,
-            "movement": -4
+            "position": 192,
+            "movement": 5
           }
         ]
       }
@@ -108,7 +108,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 163,
+            "position": 157,
             "movement": 6
           }
         ]
@@ -120,7 +120,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 88,
+            "position": 84,
             "movement": 4
           }
         ]
@@ -140,8 +140,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 45,
-            "movement": -17
+            "position": 49,
+            "movement": -4
           }
         ]
       }
@@ -160,9 +160,8 @@
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 63,
-            "movement": null,
-            "status": "new"
+            "position": 57,
+            "movement": 6
           }
         ]
       }
@@ -172,24 +171,24 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/ff1bfcaaccfe7d1c2b792bc503461c3a/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "OFA",
+    "title": "KU LO SA",
     "platforms": [
       {
-        "platform": "Spotify Albums",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 183,
-            "movement": 10
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 134,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-11-20",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-04"
   }
 ];
   
