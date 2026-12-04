@@ -15,7 +15,9 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../../app/records/tours/revenue/page";
+// The full board, every artist's chip, kept as FaveIQ's reference since
+// launch day (S2); the route is his own box office.
+import RevenuePage from "../../app/records/tours/revenue/FullBoard";
 import { revenueShows } from "../../app/data/tourRevenue";
 import { shownLine } from "../../app/lib/showsChips";
 import { dropDeepLink } from "../../app/lib/deepLink";

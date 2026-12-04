@@ -289,7 +289,8 @@ describe("E-07: a pair page's way onward belongs to the main landmark", () => {
     expect(d.querySelector(".compareBoardBar")).toBeNull();
     const next = d.querySelector('section[aria-label="Next"]');
     expect(next?.closest("main")).toBeTruthy();
-    expect(next!.querySelector('a[href="/afrobeats"]')).toBeTruthy();
+    // His pair page stays; its onward link is the board on FaveIQ since launch day (S2).
+    expect(next!.querySelector('a[href="https://faveiq.com/afrobeats"]')).toBeTruthy();
   });
 
   it("negative control: the live pair page closed <main> before the bar", () => {

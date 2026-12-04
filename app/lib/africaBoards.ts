@@ -2,6 +2,7 @@ import { statBoxes, HIGHLIGHT, rankOf, isJointRank, asOfLabel, type BoardScope, 
 import { afrobeatsArtists } from "../data/afrobeats";
 import { methodParts, type P2Spec } from "./provenance";
 import { othersLead } from "./africaBoardFilter";
+import { siteHref } from "./faveiqMove";
 
 /**
  * Every board in app/data/africasBiggest.ts, shaped for mobile screen 16.
@@ -222,7 +223,8 @@ function listBoard(box: LeaderboardBox): Board {
 export function artistPageHref(name: string): string | undefined {
   if (name === HIGHLIGHT) return "/";
   const artist = afrobeatsArtists.find((a) => a.name === name);
-  return artist ? `/afrobeats/${artist.slug}` : undefined;
+  // The board pages moved to FaveIQ on launch day (S2, app/lib/faveiqMove.ts).
+  return artist ? siteHref(`/afrobeats/${artist.slug}`) : undefined;
 }
 
 export const africaBoards: Board[] = statBoxes.map((box) => {

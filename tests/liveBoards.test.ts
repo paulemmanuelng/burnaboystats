@@ -292,12 +292,14 @@ describe("the board's live charts", () => {
     for (const b of LIVE_BOARDS) expect(b.api).toBe(`/api/v1/live-charts/${b.slug}`);
   });
 
-  it("is in the sitemap and the search index", async () => {
-    const routes = (await sitemap()).map((e) => e.url);
+  // Launch day (S2): the live boards moved to faveiq.com/afrobeats with the
+  // rest of the board, so this site's sitemap and search list none of them.
+  it("is in neither this site's sitemap nor its search, since the board moved to FaveIQ", async () => {
+    const routes = (await sitemap()).map((e) => new URL(e.url).pathname);
     const paths = new Set(searchIndex.map((d) => d.path));
     for (const b of LIVE_BOARDS) {
-      expect(routes.some((u) => u.endsWith(`/afrobeats/${b.slug}/live`)), b.slug).toBe(true);
-      expect(paths.has(`/afrobeats/${b.slug}/live`), b.slug).toBe(true);
+      expect(routes, b.slug).not.toContain(`/afrobeats/${b.slug}/live`);
+      expect(paths.has(`/afrobeats/${b.slug}/live`), b.slug).toBe(false);
     }
   });
 

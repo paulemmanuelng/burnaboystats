@@ -309,11 +309,12 @@ describe("the nav's Afrobeats Board count matches the board (A-45)", () => {
 
 describe("no surface promises a weekly board review (A-46)", () => {
   it("llms.txt and the Afrobeats API say what /afrobeats says", () => {
-    for (const f of ["app/llms.txt/route.ts", "app/api/v1/afrobeats/route.ts"]) {
-      const src = read(f);
-      expect(src, f).not.toMatch(/Reviewed weekly/);
-      expect(src, f).toContain("Re-read at each register sweep");
-    }
+    // Launch day (S2): llms.txt's board section moved to FaveIQ with the board,
+    // so only the open API, whose data stays here, still describes it.
+    expect(read("app/llms.txt/route.ts")).not.toMatch(/Reviewed weekly/);
+    const api = read("app/api/v1/afrobeats/route.ts");
+    expect(api).not.toMatch(/Reviewed weekly/);
+    expect(api).toContain("Re-read at each register sweep");
     expect(read("app/api/v1/afrobeats/route.ts")).not.toContain('board: "weekly"');
   });
 });

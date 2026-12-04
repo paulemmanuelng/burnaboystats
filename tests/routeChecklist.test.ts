@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { SEGMENT_LABELS, hasOwnBreadcrumb } from "../app/lib/seo";
+import { movedTo } from "../app/lib/faveiqMove";
 
 /**
  * The route checklist, enforced mechanically.
@@ -90,7 +91,14 @@ const asPattern = (path: string) =>
 const asTemplate = (path: string) =>
   "`" + path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\[[^\]]+\\\]/g, "\\$\\{[^}]+\\}") + "`";
 
-const indexed = routes.filter((r) => !r.noindex);
+/** A route launch day (S2) answers with a 308 to FaveIQ before its page
+ *  renders (app/lib/faveiqMove.ts): it owes this site no sitemap entry, search
+ *  doc or inbound link. The pair route is sampled with a Burna Boy pair,
+ *  because his 19 stay here and still owe all three. */
+const movedRoute = (r: Route) =>
+  movedTo(r.path.replace("[pair]", "burna-boy-vs-wizkid").replace(/\[[^\]]+\]/g, "x")) !== null;
+
+const indexed = routes.filter((r) => !r.noindex && !movedRoute(r));
 
 /** Whether anything in app/ outside the route's own directory links to it. */
 function hasInboundLink(r: Route): boolean {

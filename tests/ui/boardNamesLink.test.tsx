@@ -37,7 +37,8 @@ import { afrobeatsArtists } from "../../app/data/afrobeats";
 const pageOf = (name: string): string | null => {
   if (name === HIGHLIGHT) return "/";
   const a = afrobeatsArtists.find((x) => x.name === name);
-  return a ? `/afrobeats/${a.slug}` : null;
+  // The board moved to FaveIQ on launch day (S2, app/lib/faveiqMove.ts).
+  return a ? `https://faveiq.com/afrobeats/${a.slug}` : null;
 };
 const norm = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 /** A phone row's name: the year board's rows lead with the flag ("🇳🇬 Wizkid"). */
@@ -135,8 +136,8 @@ describe("R-12: artist names link on every Africa's Biggest board", () => {
     shipped.innerHTML =
       `<span class="africas-biggest-module__mRA60W__entryName ">CKay</span>` +
       `<span class="africas-biggest-module__mRA60W__chip "><span class="africas-biggest-module__mRA60W__chipRank">2</span>Wizkid<span class="africas-biggest-module__mRA60W__chipValue">1.914B</span></span>`;
-    expect(nameProblems([shipped.children[0]], norm)).toEqual(["CKay: want /afrobeats/ckay, got no link"]);
+    expect(nameProblems([shipped.children[0]], norm)).toEqual(["CKay: want https://faveiq.com/afrobeats/ckay, got no link"]);
     const chipName = (c: Element) => [...c.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
-    expect(nameProblems([shipped.children[1]], chipName)).toEqual(["Wizkid: want /afrobeats/wizkid, got no link"]);
+    expect(nameProblems([shipped.children[1]], chipName)).toEqual(["Wizkid: want https://faveiq.com/afrobeats/wizkid, got no link"]);
   });
 });

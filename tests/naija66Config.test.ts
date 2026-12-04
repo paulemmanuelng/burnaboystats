@@ -144,7 +144,9 @@ describe("the hunt's machinery is gone", () => {
 
 describe("what is left names no page and holds no code", () => {
   it("walks every hunt file that is left, so the guards below are not vacuous", () => {
-    expect(ROUTES.length).toBeGreaterThan(300);
+    // Fewer since launch day (S2) moved the board's pages, and their sitemap
+    // rows, to FaveIQ.
+    expect(ROUTES.length).toBeGreaterThan(100);
     for (const f of [DATA_FILE, "app/lib/naija66/copy.ts", "app/naija66/page.tsx", "app/components/Naija66Play.tsx", "app/components/MobileNaija66.tsx"]) {
       expect(HUNT_FILES).toContain(f);
     }

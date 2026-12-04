@@ -77,10 +77,11 @@ describe("question 5: the masthead lights the section on its sub-pages", () => {
     for (const i of navItems) expect(masthead(i.href), i.href).toEqual({ lit: [i.label], current: [i.label] });
   });
 
-  it("a page with a masthead link of its own lights that link alone: Afrobeats on the board, Compare on a pair", () => {
-    expect(masthead("/afrobeats/wizkid/charts")).toEqual({ lit: ["Afrobeats"], current: [] });
-    expect(masthead("/afrobeats/wizkid")).toEqual({ lit: ["Afrobeats"], current: [] });
-    expect(masthead("/compare/burna-boy-vs-wizkid").lit).toEqual(["Compare"]);
+  // Launch day (S2): the board and the tool moved to FaveIQ, so their masthead
+  // links lead there and light no page of this site. Burna Boy's pairs stay,
+  // filed under Certifications, as their trail files them.
+  it("a pair page that stays lights Certifications, where its trail files it", () => {
+    expect(masthead("/compare/burna-boy-vs-wizkid").lit).toEqual(["Certifications"]);
   });
 
   it("/dai-dai and /dai-dai/es stay unlit, as on the phone; so do home and the pages about the site", () => {
@@ -89,7 +90,8 @@ describe("question 5: the masthead lights the section on its sub-pages", () => {
   });
 
   it("on every route in the sitemap: at most one link lit, and the tab bar's section wherever the masthead has that link", () => {
-    expect(paths.length).toBeGreaterThan(200);
+    // 141 since launch day (S2) moved the board's ~240 pages to FaveIQ.
+    expect(paths.length).toBeGreaterThan(100);
     const wrong: string[] = [];
     for (const p of paths) {
       const { lit } = masthead(p);

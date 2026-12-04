@@ -27,6 +27,8 @@ import { concerts, festivals, otherShows } from "../app/data/tours";
 import { pageMetadata } from "../app/lib/seo";
 import { metadata as updatesMetadata } from "../app/updates/page";
 import manifest from "../app/manifest";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 /**
  * Group F of the full-site debug of 24 Sep 2026: the feeds, the API, the
@@ -94,7 +96,9 @@ describe("F-12: no date is stamped ahead of the thing it dates", () => {
 
   it("dates a live board by the minute it was rebuilt", () => {
     for (const [path, builtAt] of pipeline) {
-      const row = rows.find((r) => r.url === `${siteUrl}${path}`);
+      // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+      // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+      const row = movedTo(path) ? { lastModified: lastModFor(path) } : rows.find((r) => r.url === `${siteUrl}${path}`);
       expect(row, path).toBeDefined();
       const said = (row!.lastModified as Date).getTime();
       // A later feed entry about the page may still win; nothing earlier may.

@@ -32,6 +32,7 @@ import DaiDaiPageES from "../app/dai-dai/es/page";
 import AnalysisPage from "../app/analysis/page";
 import { songSlugs } from "../app/data/songs";
 import { albumPageSlugs } from "../app/data/albumPages";
+import { siteHref } from "../app/lib/faveiqMove";
 
 /**
  * The SEO audit of 26 Sep 2026: four of its six fixes, each held to the markup
@@ -168,7 +169,8 @@ describe("/certifications does not call plaques awards", () => {
 
 // ── 4. The country boards are linked from /certifications ──────────────────
 describe("every country board is linked from /certifications, in both layouts", () => {
-  const boards = certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`);
+  // The boards moved to FaveIQ on launch day (S2); /certifications links them there.
+  const boards = certCountryCodes().map((c) => siteHref(`/compare/in/${countrySlug(c)}`));
   const missing = (html: string) => boards.filter((h) => !html.includes(`href="${h}"`));
 
   it("the rule refuses the onward links /certifications shipped", () => {

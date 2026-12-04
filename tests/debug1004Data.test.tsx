@@ -48,6 +48,8 @@ import { tourDateNote } from "../app/lib/tourMeta";
 import ToursExplorer from "../app/components/ToursExplorer";
 import { provenanceTileSentence } from "../app/lib/offRegister";
 import { generateImageMetadata as afrobeatsOgMetadata } from "../app/afrobeats/opengraph-image";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 /**
  * The live-debug findings of 4–5 Oct 2026 on data and sourcing, one block per
@@ -367,7 +369,9 @@ describe("C-07: a map line names no more nights than the card counts; Love, Dami
 describe("D-04: /certifications, /records/tours and the map are dated by their data", () => {
   const rows = sitemap();
   const day = (path: string) => {
-    const r = rows.find((x) => x.url === `${siteUrl}${path}`);
+    // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+    // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+    const r = movedTo(path) ? { lastModified: lastModFor(path) } : rows.find((x) => x.url === `${siteUrl}${path}`);
     return r?.lastModified ? new Date(r.lastModified).toISOString().slice(0, 10) : undefined;
   };
   const later = (...ds: string[]) => ds.sort().at(-1)!;
@@ -550,7 +554,9 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
 describe("D-04 (review): /methodology, /afrobeats and the box-office routes are dated by their data", () => {
   const rows = sitemap();
   const day = (path: string) => {
-    const r = rows.find((x) => x.url === `${siteUrl}${path}`);
+    // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+    // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+    const r = movedTo(path) ? { lastModified: lastModFor(path) } : rows.find((x) => x.url === `${siteUrl}${path}`);
     return r?.lastModified ? new Date(r.lastModified).toISOString().slice(0, 10) : undefined;
   };
   const print = (data: unknown) => createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);
@@ -716,7 +722,9 @@ describe("D-05: a board artist page's Dataset dateModified is the sitemap's last
   it("every swept artist: page and sitemap agree", () => {
     const rows = sitemap();
     for (const a of afrobeatsArtists.filter((x) => x.swept)) {
-      const r = rows.find((x) => x.url === `${siteUrl}/afrobeats/${a.slug}`)!;
+      // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+      // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+      const r = { lastModified: lastModFor(`/afrobeats/${a.slug}`) };
       expect(new Date(r.lastModified!).toISOString().slice(0, 10) >= pageStamp(a), a.slug).toBe(true);
     }
     expect(comparableArtists.length).toBeGreaterThan(afrobeatsArtists.filter((x) => x.swept).length - 1);

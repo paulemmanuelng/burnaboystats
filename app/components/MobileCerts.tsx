@@ -39,6 +39,7 @@ import MobileProvenance from "./MobileProvenance";
 import type { DataLine, P2Spec } from "../lib/provenance";
 import MobileArtistSwitcher from "./MobileArtistSwitcher";
 import type { ArtistPageSegment } from "../lib/artistPages";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * The mobile certifications screen.
@@ -1063,7 +1064,10 @@ export default function MobileCerts({
             box-office board opened on this artist's nights — only where they
             have one. On Burna Boy's screen it took the Stat card's place (the
             owner, 4 Oct 2026: phone only; the desktop keeps its stat card). */}
-        <Link href={`/compare?a=${compareSlug}`} className={styles.actionPrimary}>
+        {/* Burna Boy's own page stays here and the compare tool moved to
+            FaveIQ (S2); a board artist's page moved with it, so its link is
+            left as the page was. */}
+        <Link href={compareSlug === "burna-boy" ? siteHref(`/compare?a=${compareSlug}`) : `/compare?a=${compareSlug}`} className={styles.actionPrimary}>
           {compareSlug === "burna-boy" ? "Compare ↗" : `Compare ${subject} ↗`}
         </Link>
         {showsHref && (
