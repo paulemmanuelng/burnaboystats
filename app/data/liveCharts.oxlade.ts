@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-05";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-05T07:55Z";
+  export const liveChartsBuiltAt = "2026-12-05T20:35Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -65,13 +65,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 51,
-            "movement": -2
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 63,
-            "movement": -4
+            "movement": -1
           },
           {
             "country": "GM",
@@ -80,16 +74,22 @@
             "movement": -1
           },
           {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 69,
+            "movement": -11
+          },
+          {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 73,
-            "movement": 2
+            "position": 74,
+            "movement": -5
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 185,
-            "movement": 6
+            "position": 192,
+            "movement": 0
           }
         ]
       }
@@ -108,8 +108,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 157,
-            "movement": 6
+            "position": 166,
+            "movement": -9
           }
         ]
       },
@@ -120,8 +120,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 84,
-            "movement": 4
+            "position": 144,
+            "movement": -60
           }
         ]
       }
@@ -140,8 +140,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 49,
-            "movement": -4
+            "position": 52,
+            "movement": -3
           }
         ]
       }
@@ -151,25 +151,25 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/64cd5d649bd10f7dcf668855c75ba4be/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "KU LO SA",
+    "title": "OFA: Deluxe Edition",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 134,
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 98,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-12-04",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/81015160c51d43ed5f8e15f07f39e9c0/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-12-05",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/39dff396e3a352f6b78dfdfc3cc652bd/500x500-000000-80-0-0.jpg"
   }
 ];
   

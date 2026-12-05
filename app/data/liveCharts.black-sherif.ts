@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-05";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-05T07:55Z";
+  export const liveChartsBuiltAt = "2026-12-05T20:35Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","YouTube","iTunes"];
@@ -65,31 +65,52 @@
             "country": "GH",
             "name": "Ghana",
             "position": 4,
-            "movement": 3
+            "movement": 0
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 13,
-            "movement": -5
+            "position": 15,
+            "movement": -2
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 34,
-            "movement": -30
+            "country": "BH",
+            "name": "Bahrain",
+            "position": 61,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "ML",
+            "name": "Mali",
+            "position": 73,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "SC",
+            "name": "Seychelles",
+            "position": 81,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 129,
-            "movement": 2
+            "position": 128,
+            "movement": 1
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 144,
+            "movement": -110
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 170,
-            "movement": -63
+            "position": 148,
+            "movement": 22
           }
         ]
       },
@@ -120,27 +141,27 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 19,
-            "movement": 0
+            "position": 16,
+            "movement": 3
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 41,
-            "movement": -32
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 105,
-            "movement": null,
-            "status": "new"
+            "position": 54,
+            "movement": -13
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 143,
-            "movement": -7
+            "position": 145,
+            "movement": -2
+          },
+          {
+            "country": "TC",
+            "name": "Turks and Caicos",
+            "position": 196,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -163,8 +184,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 119,
-            "movement": -5
+            "position": 114,
+            "movement": 1
           }
         ]
       }
@@ -183,14 +204,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 35,
-            "movement": 2
+            "position": 34,
+            "movement": 1
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 198,
-            "movement": -60
+            "position": 136,
+            "movement": 62
           }
         ]
       },
@@ -201,8 +222,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 108,
-            "movement": -3
+            "position": 116,
+            "movement": -8
           }
         ]
       }
@@ -221,14 +242,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 8,
-            "movement": -4
+            "position": 6,
+            "movement": 2
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 66,
-            "movement": -31
+            "position": 92,
+            "movement": -26
           }
         ]
       },
@@ -240,7 +261,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 86,
-            "movement": -73
+            "movement": -72
           }
         ]
       }
@@ -259,8 +280,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 26,
-            "movement": -2
+            "position": 27,
+            "movement": -1
           }
         ]
       },
@@ -271,8 +292,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 83,
-            "movement": 0
+            "position": 89,
+            "movement": -6
           }
         ]
       },
@@ -303,14 +324,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 30,
-            "movement": 2
+            "position": 29,
+            "movement": 1
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 105,
-            "movement": -19
+            "position": 77,
+            "movement": 28
           }
         ]
       }
@@ -329,14 +350,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 55,
-            "movement": 19
+            "position": 50,
+            "movement": 5
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 78,
-            "movement": 45
+            "position": 67,
+            "movement": 11
           }
         ]
       }
@@ -355,7 +376,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 29,
+            "position": 30,
             "movement": -1
           }
         ]
@@ -367,8 +388,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 124,
-            "movement": 0
+            "position": 118,
+            "movement": 6
           }
         ]
       }
@@ -387,8 +408,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 68,
-            "movement": 10
+            "position": 63,
+            "movement": 5
           }
         ]
       },
@@ -399,8 +420,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 188,
-            "movement": 7
+            "position": 196,
+            "movement": 1
           }
         ]
       }
@@ -419,8 +440,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 168,
-            "movement": 2
+            "position": 160,
+            "movement": 8
           }
         ]
       },
@@ -431,8 +452,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 110,
-            "movement": -3
+            "position": 118,
+            "movement": -8
           }
         ]
       }
@@ -457,8 +478,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 87,
-            "movement": -9
+            "position": 95,
+            "movement": -13
           }
         ]
       }
@@ -477,8 +498,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 53,
-            "movement": 0
+            "position": 52,
+            "movement": 1
           }
         ]
       }
@@ -498,7 +519,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 21,
-            "movement": 1
+            "movement": 0
           }
         ]
       }
@@ -517,8 +538,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 34,
-            "movement": 0
+            "position": 32,
+            "movement": 2
           }
         ]
       }
@@ -537,8 +558,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 43,
-            "movement": 0
+            "position": 45,
+            "movement": -2
           }
         ]
       }
@@ -557,8 +578,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 48,
-            "movement": 0
+            "position": 49,
+            "movement": -1
           }
         ]
       }
@@ -578,7 +599,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 58,
-            "movement": 7
+            "movement": 0
           }
         ]
       }
@@ -597,8 +618,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 63,
-            "movement": -1
+            "position": 61,
+            "movement": 2
           }
         ]
       }
@@ -617,8 +638,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 70,
-            "movement": -3
+            "position": 67,
+            "movement": 3
           }
         ]
       }
@@ -637,8 +658,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 81,
-            "movement": 3
+            "position": 79,
+            "movement": 2
           }
         ]
       }
@@ -658,7 +679,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 31,
-            "movement": -2
+            "movement": 0
           }
         ]
       }
@@ -677,8 +698,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 100,
-            "movement": -1
+            "position": 97,
+            "movement": 3
           }
         ]
       }
@@ -697,8 +718,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 104,
-            "movement": 11
+            "position": 102,
+            "movement": 2
           }
         ]
       }
@@ -717,8 +738,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 120,
-            "movement": 4
+            "position": 119,
+            "movement": 1
           }
         ]
       }
@@ -737,8 +758,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 129,
-            "movement": 3
+            "position": 120,
+            "movement": 9
           }
         ]
       }
@@ -757,34 +778,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 140,
-            "movement": 17
+            "position": 142,
+            "movement": -2
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "One",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 146,
-            "movement": 14
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-03",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
@@ -797,8 +798,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 158,
-            "movement": 7
+            "position": 152,
+            "movement": 6
           }
         ]
       }
@@ -806,6 +807,26 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/87118306c311ac9408e937346f922f56/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "One",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 157,
+            "movement": -11
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-03",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Fallen Angel",
@@ -817,8 +838,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 173,
-            "movement": 12
+            "position": 168,
+            "movement": 5
           }
         ]
       }
@@ -837,9 +858,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 184,
-            "movement": null,
-            "status": "new"
+            "position": 182,
+            "movement": 2
           }
         ]
       }
@@ -858,9 +878,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 84,
-            "movement": null,
-            "status": "new"
+            "position": 195,
+            "movement": -137
           }
         ]
       }
