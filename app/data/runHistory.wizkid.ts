@@ -629,6 +629,12 @@
     "release": "One Dance",
     "platform": "Spotify",
     "position": 96
+  },
+  {
+    "date": "2026-12-05",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 96
   }
 ];
   

@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-04";
+  export const liveChartsUpdated = "2026-12-05";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-04T20:55Z";
+  export const liveChartsBuiltAt = "2026-12-05T07:55Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -174,8 +174,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 62,
-            "movement": -13
+            "position": 68,
+            "movement": -8
           }
         ]
       }
@@ -192,15 +192,15 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 6,
+            "movement": 3
+          },
+          {
             "country": "NG",
             "name": "Nigeria",
             "position": 8,
-            "movement": -1
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 10,
             "movement": -1
           },
           {
@@ -267,8 +267,8 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 161,
-            "movement": 3
+            "position": 165,
+            "movement": -4
           }
         ]
       },
@@ -377,8 +377,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 200,
-            "movement": -2
+            "position": 197,
+            "movement": 1
           }
         ]
       },
@@ -447,14 +447,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 63,
-            "movement": -7
+            "position": 60,
+            "movement": -4
           },
           {
             "country": "GH",
             "name": "Ghana",
             "position": 188,
-            "movement": -27
+            "movement": 0
           }
         ]
       },
@@ -522,8 +522,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 46,
-            "movement": 6
+            "position": 48,
+            "movement": 4
           }
         ]
       },
@@ -541,7 +541,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-04"
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "PANSA",
@@ -589,8 +590,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 69,
-            "movement": 0
+            "position": 70,
+            "movement": -1
           }
         ]
       },
@@ -612,7 +613,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Volume",
+    "title": "GOD",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -621,14 +622,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 81,
-            "movement": -16
+            "position": 87,
+            "movement": -19
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 116,
-            "movement": -20
+            "position": 151,
+            "movement": -34
           }
         ]
       },
@@ -639,8 +640,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 44,
-            "movement": -15
+            "position": 65,
+            "movement": -1
           }
         ]
       },
@@ -651,7 +652,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 199,
+            "position": 50,
             "movement": null,
             "status": "new"
           }
@@ -664,8 +665,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 155,
-            "movement": -1
+            "position": 86,
+            "movement": -4
           }
         ]
       },
@@ -676,15 +677,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 62,
-            "movement": -5
+            "position": 90,
+            "movement": -10
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-04",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3f47680977ad5f31c014b7d49127ce8a/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "MY HEALER",
@@ -744,7 +745,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/ff869559b2b6b876cc2b7811bb7e4436/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "GOD",
+    "title": "VOLUME",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -753,14 +754,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 87,
-            "movement": -19
+            "position": 81,
+            "movement": -16
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 151,
-            "movement": -34
+            "position": 116,
+            "movement": -20
           }
         ]
       },
@@ -771,8 +772,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 65,
-            "movement": -1
+            "position": 44,
+            "movement": -15
           }
         ]
       },
@@ -783,8 +784,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 86,
-            "movement": -4
+            "position": 156,
+            "movement": -2
           }
         ]
       },
@@ -795,15 +796,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 90,
-            "movement": -10
+            "position": 62,
+            "movement": -5
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3f47680977ad5f31c014b7d49127ce8a/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-05",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "AKPAN AKPARI",
@@ -852,8 +853,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 66,
-            "movement": -4
+            "position": 69,
+            "movement": -7
           }
         ]
       }
@@ -1207,7 +1208,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-04"
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/44b6b558a027125f253bbf9538541db4/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Alubarika",
@@ -1235,39 +1237,6 @@
     "kind": "song",
     "firstSeen": "2026-11-24",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "99",
-    "platforms": [
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 125,
-            "movement": 16
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 156,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "NSNV",
@@ -1331,8 +1300,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 72,
-            "movement": 5
+            "position": 68,
+            "movement": 9
           }
         ]
       }
@@ -1422,6 +1391,26 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/65338596d2138717cab1e115fd412599/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "99",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 125,
+            "movement": 16
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Alafia",
     "platforms": [
       {
@@ -1459,7 +1448,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-04"
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/7f89da381e2508e30a82f7dc2d18287f/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Apala Disco",
@@ -1471,7 +1461,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 66,
+            "position": 93,
             "movement": null,
             "status": "new"
           }
@@ -1479,26 +1469,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-04"
-  },
-  {
-    "title": "Gang",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 150,
-            "movement": 10
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-04"
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/4e44b886a595181a9bc06efabd864b89/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Big Big Things",
