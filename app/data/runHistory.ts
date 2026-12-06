@@ -1972,7 +1972,7 @@
     "date": "2026-12-06",
     "release": "Dai Dai",
     "platform": "Shazam",
-    "position": 136
+    "position": 147
   },
   {
     "date": "2026-12-06",
