@@ -45,13 +45,13 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-05";
+  export const liveChartsUpdated = "2026-12-06";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-05T20:35Z";
+  export const liveChartsBuiltAt = "2026-12-06T07:41Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -109,14 +109,14 @@
           {
             "country": "BW",
             "name": "Botswana",
-            "position": 23,
-            "movement": -8
+            "position": 26,
+            "movement": -6
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 96,
-            "movement": -13
+            "position": 104,
+            "movement": -16
           }
         ]
       }
@@ -158,6 +158,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf6ef6a0ff87376e90afb8fe01235ae4/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Dangerous Love",
+    "platforms": [
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 99,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-06",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/37b5cfa018880aae09528f1250ae3067/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Dorobucci",
     "platforms": [
       {
@@ -167,8 +188,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 13,
-            "movement": 0
+            "position": 15,
+            "movement": -2
           }
         ]
       }
@@ -198,27 +219,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/9dab45cce5e1ddb6499c01517cacdb85/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "African Baddie",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 146,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-11-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "All Over",
     "platforms": [
       {
@@ -228,7 +228,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 195,
+            "position": 186,
             "movement": 1
           }
         ]
