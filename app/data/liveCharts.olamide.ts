@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-08";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-08T02:06Z";
+  export const liveChartsBuiltAt = "2026-12-08T18:35Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -70,8 +70,8 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 15,
-            "movement": 12
+            "position": 14,
+            "movement": 1
           },
           {
             "country": "GM",
@@ -92,6 +92,12 @@
             "movement": 49
           },
           {
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 119,
+            "movement": -8
+          },
+          {
             "country": "NE",
             "name": "Niger",
             "position": 121,
@@ -99,16 +105,10 @@
             "status": "new"
           },
           {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 129,
-            "movement": -15
-          },
-          {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 137,
-            "movement": -33
+            "position": 141,
+            "movement": -4
           },
           {
             "country": "SL",
@@ -151,8 +151,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 57,
-            "movement": -9
+            "position": 69,
+            "movement": -17
           }
         ]
       }
@@ -294,13 +294,13 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 4,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 126,
-            "movement": -14
+            "position": 139,
+            "movement": -13
           }
         ]
       },
@@ -323,7 +323,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 18,
+            "position": 4,
             "movement": null,
             "status": "new"
           }
@@ -336,8 +336,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 12,
-            "movement": 78
+            "position": 70,
+            "movement": -58
           }
         ]
       }
@@ -437,21 +437,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 137,
-            "movement": -15
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 33,
-            "movement": null,
-            "status": "new"
+            "position": 139,
+            "movement": -2
           }
         ]
       }
@@ -488,19 +475,6 @@
         ]
       },
       {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 31,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
         "platform": "YouTube",
         "numberOnes": 0,
         "entries": [
@@ -518,45 +492,41 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/9845edd8e1ec43db85c278dde9e3737d/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Olamidé",
+    "title": "Dope Money",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 89,
-            "movement": -3
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 131,
+            "movement": 21
           },
           {
-            "country": "IS",
-            "name": "Iceland",
-            "position": 148,
-            "movement": -21
-          }
-        ]
-      },
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 64,
-            "movement": -6
+            "position": 184,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 189,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-06",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/15b2af0e10dba1c44ddbe8b0c587d5e4/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Say Less",
+    "title": "99",
     "platforms": [
       {
         "platform": "Spotify",
@@ -565,20 +535,19 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 172,
-            "movement": null,
-            "status": "new"
+            "position": 143,
+            "movement": -5
           }
         ]
       },
       {
-        "platform": "Deezer",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 32,
+            "position": 21,
             "movement": null,
             "status": "new"
           }
@@ -586,8 +555,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-11-17",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/eb2f848858956a094d5ce6d4f7296970/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Skoskola",
@@ -622,37 +591,36 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/eb2f848858956a094d5ce6d4f7296970/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Oshey",
+    "title": "Olamidé",
     "platforms": [
       {
-        "platform": "Spotify",
+        "platform": "Spotify Albums",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 158,
-            "movement": -5
+            "position": 64,
+            "movement": -6
           }
         ]
       },
       {
-        "platform": "Deezer",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 91,
-            "movement": null,
-            "status": "new"
+            "position": 90,
+            "movement": -1
           }
         ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-11-17",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d2d18d5af0bb17b7a5a8c975f5d19476/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Carpe Diem",
@@ -676,8 +644,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 70,
-            "movement": 1
+            "position": 68,
+            "movement": 2
           }
         ]
       }
@@ -687,49 +655,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/2f5c91242bfb5ed7be4ccb2b435b6f7f/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Ring",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 42,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-07",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/eb2f848858956a094d5ce6d4f7296970/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Zion",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 21,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-08",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/900ae4fd64955e330abe387d23e31307/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "99",
+    "title": "Oshey",
     "platforms": [
       {
         "platform": "Spotify",
@@ -738,15 +664,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 143,
+            "position": 158,
             "movement": -5
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-11-17",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d2d18d5af0bb17b7a5a8c975f5d19476/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Triumphant",
@@ -769,7 +695,28 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/2f5c91242bfb5ed7be4ccb2b435b6f7f/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "My Dear",
+    "title": "Say Less",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 172,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-11-17",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/eb2f848858956a094d5ce6d4f7296970/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Luvaluvah",
     "platforms": [
       {
         "platform": "iTunes",
@@ -778,7 +725,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 13,
+            "position": 60,
             "movement": null,
             "status": "new"
           }
@@ -787,7 +734,7 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-08",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/80c158c2e038a8e6ded612f6ae1bfefa/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Jogor",
@@ -850,27 +797,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d54453224f17a5f5271d50f793fca7b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Dope Money",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 152,
-            "movement": 30
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-06",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/15b2af0e10dba1c44ddbe8b0c587d5e4/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Fuji Convoy",
+    "title": "Zion",
     "platforms": [
       {
         "platform": "iTunes",
@@ -879,18 +806,18 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 153,
-            "movement": -139
+            "position": 126,
+            "movement": -113
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-07",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/7f6e7ba7ab88545c153b8aad37628ec0/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-08",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/900ae4fd64955e330abe387d23e31307/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Totori",
+    "title": "My Dear",
     "platforms": [
       {
         "platform": "iTunes",
@@ -899,35 +826,16 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 183,
-            "movement": -137
+            "position": 118,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-06",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/75b1090ea3e3c3521e8d82009a8b1b7d/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Woske",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 191,
-            "movement": -137
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-06",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/daf273f278ae479f195e5d6003b9cfca/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-08",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/80c158c2e038a8e6ded612f6ae1bfefa/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Unruly",
@@ -959,8 +867,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 166,
-            "movement": 3
+            "position": 156,
+            "movement": 10
           }
         ]
       }
@@ -979,8 +887,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 174,
-            "movement": -15
+            "position": 160,
+            "movement": 14
           }
         ]
       }
@@ -999,8 +907,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 136,
-            "movement": -8
+            "position": 124,
+            "movement": 8
           }
         ]
       }
@@ -1019,8 +927,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 142,
-            "movement": -8
+            "position": 130,
+            "movement": 8
           }
         ]
       }
@@ -1039,8 +947,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 178,
-            "movement": -8
+            "position": 168,
+            "movement": 6
           }
         ]
       }

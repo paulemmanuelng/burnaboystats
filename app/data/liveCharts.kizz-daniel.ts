@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-08";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-08T02:06Z";
+  export const liveChartsBuiltAt = "2026-12-08T18:35Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -64,7 +64,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 75,
+            "position": 68,
             "movement": null,
             "status": "new"
           },
@@ -101,8 +101,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 135,
-            "movement": 1
+            "position": 128,
+            "movement": 7
           }
         ]
       },
@@ -177,8 +177,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 115,
-            "movement": 54
+            "position": 71,
+            "movement": 44
           }
         ]
       }
@@ -197,14 +197,14 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 155,
-            "movement": -11
+            "position": 156,
+            "movement": -1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 182,
-            "movement": -24
+            "position": 186,
+            "movement": -4
           }
         ]
       },
@@ -236,8 +236,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 28,
-            "movement": -1
+            "position": 29,
+            "movement": -2
           },
           {
             "country": "CV",
@@ -246,10 +246,10 @@
             "movement": 7
           },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 172,
-            "movement": -137
+            "country": "GH",
+            "name": "Ghana",
+            "position": 193,
+            "movement": -1
           }
         ]
       }
@@ -346,8 +346,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 68,
-            "movement": 5
+            "position": 69,
+            "movement": 4
           }
         ]
       }
@@ -447,8 +447,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 169,
-            "movement": -8
+            "position": 158,
+            "movement": 7
           }
         ]
       }
