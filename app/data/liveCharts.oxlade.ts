@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-07";
+  export const liveChartsUpdated = "2026-12-08";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-07T08:22Z";
+  export const liveChartsBuiltAt = "2026-12-08T02:06Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","iTunes"];
@@ -65,13 +65,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 47,
-            "movement": 4
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 65,
-            "movement": -6
+            "movement": 0
           },
           {
             "country": "GM",
@@ -80,16 +74,22 @@
             "movement": 0
           },
           {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 70,
+            "movement": -6
+          },
+          {
             "country": "CV",
             "name": "Cape Verde",
             "position": 72,
-            "movement": 2
+            "movement": 0
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 173,
-            "movement": 7
+            "position": 180,
+            "movement": 10
           }
         ]
       }
@@ -108,8 +108,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 69,
-            "movement": -17
+            "position": 96,
+            "movement": -27
           }
         ]
       }
@@ -128,8 +128,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 174,
-            "movement": -8
+            "position": 172,
+            "movement": 2
           }
         ]
       }

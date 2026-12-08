@@ -1991,6 +1991,18 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 87
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 165
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 122
   }
 ];
   
