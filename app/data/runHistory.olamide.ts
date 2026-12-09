@@ -125,6 +125,12 @@
     "release": "Jaiye",
     "platform": "Shazam",
     "position": 139
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 154
   }
 ];
   
