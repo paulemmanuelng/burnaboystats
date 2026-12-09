@@ -593,6 +593,36 @@
     "release": "SLICK",
     "platform": "Shazam",
     "position": 148
+  },
+  {
+    "date": "2026-12-04",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 160
+  },
+  {
+    "date": "2026-12-05",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 162
+  },
+  {
+    "date": "2026-12-06",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 168
+  },
+  {
+    "date": "2026-12-07",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 177
+  },
+  {
+    "date": "2026-12-08",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 184
   }
 ];
   

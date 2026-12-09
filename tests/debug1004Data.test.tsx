@@ -673,7 +673,11 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     // CERTS_VERIFIED_ON moved; no provenance field, so the fingerprint holds.
     // IFPI Danmark the same day, for the board (Rema's "Calm Down" at 2x
     // Platinum): nothing of his in the batch, so neither stamp moves again.
-    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "f457e9b127125179", stamp: "2026-11-25" });
+    // 2026-12-09: RMNZ's register read in full since 18 Nov ("Bank On It"
+    // New Zealand Gold) and Ultratop's "Dai dai" row by Paul's hand (Belgium
+    // Gold -> Platinum; docs/sweeps/targeted-sweep-2026-12-09.md) — a read, so
+    // CERTS_VERIFIED_ON moved; no provenance field, so the fingerprint holds.
+    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "f457e9b127125179", stamp: "2026-12-09" });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,
     // marked as the body's own chart.

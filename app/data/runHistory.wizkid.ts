@@ -623,6 +623,36 @@
     "release": "One Dance",
     "platform": "Spotify",
     "position": 105
+  },
+  {
+    "date": "2026-12-04",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 96
+  },
+  {
+    "date": "2026-12-05",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 96
+  },
+  {
+    "date": "2026-12-06",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 110
+  },
+  {
+    "date": "2026-12-07",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 106
+  },
+  {
+    "date": "2026-12-08",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 104
   }
 ];
   

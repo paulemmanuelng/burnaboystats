@@ -1307,6 +1307,66 @@
     "release": "Raindance",
     "platform": "Spotify",
     "position": 98
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 45
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 47
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 50
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 80
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 49
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 53
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 112
   }
 ];
   

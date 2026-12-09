@@ -279,10 +279,8 @@ export const singles: Release[] = [
     // "Shakira & Burna Boy | Dai Dai | Single | PLATIN | Sony | 03.09.2026",
     // one row and the credit matches. Austrian Platinum for a single is 30,000.
     { c: "AT", level: "Platinum" },
-    // Ultratop (BRMA) lists it at 10/08/2026: Goud on ultratop.be/nl/goud-platina/2026/singles;
-    // the page sits behind a Cloudflare bot check, so it was read 19 Sep 2026 from
-    // Paul's own browser (screenshot of the body's page, URL in frame).
-    { c: "BE", level: "Gold" },
+    // (Belgium, which sat here between Austria and Sweden, moved to the end of
+    // the list with its 24 Nov 2026 upgrade — see there.)
     // Grammotex record for "SHAKIRA & BURNA BOY — DAI DAI" (ISRC USQX92602558, sart
     // 15311162): "Guld/Platina: Platina - cert.nr 11317 - 2026-09-18", read 20 Sep
     // 2026 at sys2.grammotex.se/netdata/grp006.MBR/artdata?sart=15311162 (http only).
@@ -424,6 +422,17 @@ export const singles: Release[] = [
     // (docs/sweeps/targeted-sweep-2026-11-18.md). RMNZ's single Gold is 15,000
     // units. Twentieth country for the song; New Zealand was already his.
     { c: "NZ", level: "Gold" },
+    // BE upgraded Gold -> Platinum, read 9 Dec 2026 on Ultratop's 2026 singles
+    // award list (ultratop.be/nl/goud-platina/2026/singles), the roster Ultratop
+    // publishes for BRMA: "Shakira x Burna Boy | Dai dai | 10/08/2026: Goud |
+    // 24/11/2026: Platina". The page sits behind a Cloudflare bot check that
+    // this site's tooling never completes, so, like the Gold (read 19 Sep 2026),
+    // it was read from Paul's own browser: his screenshot of the body's page,
+    // URL in frame. The list's only Wayback capture since November (9 Nov 2026)
+    // predates the award. BRMA's single Platinum is 40,000 units. One plaque per
+    // title per country at its CURRENT tier, so the Platinum replaces the Gold;
+    // moved to the end of the list with the upgrade, as the newest award.
+    { c: "BE", level: "Platinum" },
   ] },
   { title: "Last Last", year: 2022, certs: [
     { c: "CA", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 2 },
@@ -722,6 +731,15 @@ export const singles: Release[] = [
   ] },
   { title: "Bank On It", year: 2020, cover: "https://cdn-images.dzcdn.net/images/cover/fd271b2967aa9a67f7cb23f956c58b10/500x500-000000-80-0-0.jpg", certs: [
     { c: "NG", level: "Silver" },
+    // NZ Gold, read 9 Dec 2026 in RMNZ's own register, RadioScope's single
+    // certification search (radioscope.co.nz/2024/00/00/single-cert-search/,
+    // TablePress table 2052): "Burna Boy | Bank On It | Gold | 2026-12-03", the
+    // register's only Bank On It row and its only step, so no lower tier stands
+    // below it. The 3 Dec batch was posted after the 18 Nov read. A fan post on
+    // X (4 Dec) was the lead; the register row is the source
+    // (docs/sweeps/targeted-sweep-2026-12-09.md). RMNZ's single Gold is 15,000
+    // units. The song's first plaque outside Nigeria; New Zealand was already his.
+    { c: "NZ", level: "Gold" },
   ] },
   { title: "If I'm Lying", year: 2023, cover: "https://cdn-images.dzcdn.net/images/cover/1120c9c53e59dcbaffb9d7f77908db16/500x500-000000-80-0-0.jpg", certs: [
     { c: "NG", level: "Silver" },
@@ -1421,6 +1439,16 @@ export const certHistory: CertEvent[] = [
   // 12 Jul 2024. Upgrade rows append, so the earlier Golds (2022, 2020) stay.
   { title: "Gbona", country: "PT", level: "Platinum", year: 2024, date: "2024-07-12" }, // Audiogest: "12/07/2024"
   { title: "Location", credit: "Dave ft. Burna Boy", country: "PT", level: "Platinum", x: 2, year: 2024, date: "2024-07-12" }, // Audiogest: "12/07/2024"
+  // 9 Dec 2026 — Belgium, Gold -> Platinum for "Dai Dai". Ultratop's 2026
+  // singles list, read in Paul's own browser: "Shakira x Burna Boy | Dai dai |
+  // 10/08/2026: Goud | 24/11/2026: Platina" (see the release row). An upgrade,
+  // so the plaque count holds; upgrade rows append, so the Gold row stays.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "BE", level: "Platinum", year: 2026, date: "2026-11-24" }, // Ultratop: "24/11/2026: Platina"
+  // 9 Dec 2026 — New Zealand Gold for "Bank On It", a new plaque. RMNZ's own
+  // register (RadioScope table 2052): "Burna Boy | Bank On It | Gold |
+  // 2026-12-03", its only Bank On It row (see the release row). Dated by the
+  // register; the batch was posted after the 18 Nov read.
+  { title: "Bank On It", country: "NZ", level: "Gold", year: 2026, date: "2026-12-03" }, // RMNZ: "Bank On It | Gold | 2026-12-03"
 ];
 
 // Helpers
@@ -1479,7 +1507,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-11-25";
+export const CERTS_VERIFIED_ON = "2026-12-09";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1669,6 +1697,15 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // (AFROBEATS_VERIFIED_ON_34); nothing for Burna Boy or the other eighteen.
   // docs/sweeps/targeted-sweep-2026-11-25.md.
   { on: "2026-11-25", codes: ["PT", "DK"] },
+  // 9 Dec 2026 — RMNZ: RadioScope's tables 2052 (singles) and 2051 (albums),
+  // their newest rows by date back to the 12 Nov batch where the 18 Nov read
+  // ended. Three batches since, 19 Nov, 26 Nov and 3 Dec (187 single and 36
+  // album rows), read for Burna Boy and every board artist: "Burna Boy | Bank
+  // On It | Gold | 2026-12-03", applied here; no other row for the twenty.
+  // Ultratop (BE) is not logged: Paul's own browser showed the 2026 singles
+  // list's "Dai dai" row (24/11/2026: Platina, applied here), a hand check of
+  // one row, not a read of the list. docs/sweeps/targeted-sweep-2026-12-09.md.
+  { on: "2026-12-09", codes: ["NZ"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a

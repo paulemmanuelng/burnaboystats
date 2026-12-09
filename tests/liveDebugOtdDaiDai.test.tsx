@@ -307,11 +307,14 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     // 22 Oct 2026) is the newest and closes the Platinums; Belgium, which
     // followed Poland's Gold and Austria, is the second Gold. New Zealand's
     // Gold (RMNZ's register, 2026-10-22, read 18 Nov 2026) now closes the
-    // Golds, after Denmark's.
-    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic and Poland, and Gold in Italy, Belgium, .*, the UK, Denmark and New Zealand$/);
-    // Negative controls: neither Czechia nor Poland is among the Golds.
+    // Golds, after Denmark's. Belgium's Platinum (Ultratop, 24/11/2026, read
+    // 9 Dec 2026 from Paul's own browser) is now the newest Platinum and closes
+    // the Platinums, after Poland's; it has left the Golds.
+    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic, Poland and Belgium, and Gold in Italy, .*, the UK, Denmark and New Zealand$/);
+    // Negative controls: neither Czechia, Poland nor Belgium is among the Golds.
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Czech/);
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Poland/);
+    expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Belgium/);
   });
 
   it("Spanish: the same facts, in its own words", () => {

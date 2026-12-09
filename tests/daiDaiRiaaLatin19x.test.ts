@@ -76,8 +76,9 @@ describe("Dai Dai: 19× Platino in the RIAA's Latin programme", () => {
     // Last" Portugal Platinum (Audiogest's card), another song's plaque; − 1 the
     // same day: "Last Last" South Africa Platinum taken off (no source); + 2 on
     // 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
-    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 - 1 + 2);
+    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 - 1 + 2 + 1);
   });
 
   it("the RIAA read moves the sources line's date", () => {

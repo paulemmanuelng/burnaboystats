@@ -394,8 +394,12 @@ describe("/music/bigger", () => {
     const station = updates.find((x) => /AfroBank FM/.test(x.text))!;
     expect(u.category).toBe(station.category);
     expect(u.big).toBe(true);
-    expect(bandEntry()).toBe(u);
-    expect(bandFact()?.href).toBe("/music/bigger");
+    // The band as the feed stood on 21 Nov 2026. It moved on 9 Dec 2026, as
+    // bandEntry says it should, to that week's headliners ("Bank On It" 🇳🇿 Gold
+    // and "Dai Dai" 🇧🇪 Platinum, both `big`).
+    expect(bandEntry(updates.filter((x) => x.date <= "2026-11-21"))).toBe(u);
+    // The band prints what bandEntry picks.
+    expect(bandFact()?.href).toBe(bandEntry()!.href);
     const { headliners, rest } = splitDigest(selectDigest(updates, new Date("2026-11-21T12:00:00Z")));
     expect(headliners.map((h) => `${h.date} ${h.category}`)).toEqual(["2026-11-18 Certifications", "2026-11-16 Awards"]);
     expect(rest[0]).toBe(u);

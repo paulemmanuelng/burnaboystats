@@ -1943,6 +1943,66 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 114
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 135
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 136
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 147
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 109
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 165
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 87
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 172
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 122
   }
 ];
   

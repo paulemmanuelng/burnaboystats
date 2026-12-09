@@ -117,7 +117,10 @@ describe("fix 35: the summary counts every priced market, the fold included", ()
     const page = await pairPage("burna-boy-vs-wizkid");
     const s = counted("burna-boy", "wizkid");
     // The figures are the independent count's; the words are fix 35's.
-    expect(summaryOf(page)).toBe(`Burna Boy leads ${s.a} of the ${s.priced} priced markets; Wizkid leads ${s.b}. Colombia is listed, not priced ¹.`);
+    // Belgium has been level since 9 Dec 2026 (120,000 units each: "Dai Dai"'s
+    // Platinum step, Ultratop 24/11/2026), so the sentence carries fix 35's
+    // level clause, read from the independent count like the rest.
+    expect(summaryOf(page)).toBe(`Burna Boy leads ${s.a} of the ${s.priced} priced markets; Wizkid leads ${s.b}${s.level ? `; ${s.level} level` : ""}. Colombia is listed, not priced ¹.`);
     // No typed figures: a cert sweep moves them, and the line above reads them
     // from the engine. (On 14 Oct 2026 they were fix 35's own example.)
     // The lead clause is the bold one.
@@ -125,7 +128,8 @@ describe("fix 35: the summary counts every priced market, the fold included", ()
     // The row sits directly before the table's heading, and the table follows.
     const row = page.querySelector(`.${styles.summaryRow}`)!;
     expect(row.nextElementSibling?.id).toBe("country-table");
-    expect(row.textContent).not.toMatch(/\blevel\b/);
+    // "level" only when a market is level.
+    expect(/\blevel\b/.test(row.textContent ?? "")).toBe(s.level > 0);
   });
 
   it("on every 10th pair, in all three views, the rendered numbers equal the independent count", async () => {
