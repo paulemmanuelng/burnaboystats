@@ -72,7 +72,7 @@ describe("handoff checklist — data integrity", () => {
     expect(certCountryCount).toBe(Object.keys(CERT_COUNTRIES).length);
   });
 
-  it("splits into 8 Diamond / 111 Platinum / 102 Gold / 35 Silver", () => {
+  it("splits into 8 Diamond / 112 Platinum / 101 Gold / 35 Silver", () => {
     // 6 Aug 2026: “Dai Dai” Portugal upgraded Gold → Platinum (AFP week-31 PDF).
     const byLevel = (level: string) =>
       allItems.reduce((n, i) => n + i.certs.filter((c) => c.level === level).length, 0);
@@ -120,8 +120,10 @@ describe("handoff checklist — data integrity", () => {
     // 108 -> 110, Gold 104 -> 102. Upgrades, so the total is unchanged.
     // 9 Dec 2026: "Dai Dai" Belgium Gold -> Platinum (Ultratop, 24/11/2026):
     // Platinum 110 -> 111, Gold 102 -> 101; "Bank On It" New Zealand Gold
-    // (RMNZ, 2026-12-03), a new plaque: Gold 101 -> 102.
-    expect(byLevel("Platinum")).toBe(111); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026)
+    // (RMNZ, 2026-12-03), a new plaque: Gold 101 -> 102. Later the same day,
+    // "Dai Dai" Italy Gold -> Platinum (FIMI, week 49/2026): Platinum 111 ->
+    // 112, Gold 102 -> 101. An upgrade, so the total is unchanged.
+    expect(byLevel("Platinum")).toBe(112); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026)
     // 23 Sep 2026 (TCSN, 21 Feb 2026 capture): Gold 98 -> 103 — No Panic, Buy
     // You Life, 28 Grams and Born Winner new, "Ye" NG up from Silver. Silver
     // 31 -> 35 — No Sign of Weakness (the song), Change Your Mind, Empty
@@ -135,7 +137,8 @@ describe("handoff checklist — data integrity", () => {
     // 20 Nov 2026: "Ginger" Canada Gold -> Platinum (Music Canada): Gold 104 -> 103.
     // 23 Nov 2026: "On the Low" Portugal Gold, a new plaque (Audiogest's emailed reply to a fan): Gold 103 -> 104.
     // 104 -> 102 on 25 Nov 2026: "Gbona" and "Location" in Portugal moved up to Platinum.
-    expect(byLevel("Gold")).toBe(102); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL, + Dai Dai NZ, − Ginger CA, + On the Low PT, − Gbona PT, − Location PT, − Dai Dai BE, + Bank On It NZ
+    // 102 -> 101 on 9 Dec 2026: "Dai Dai" in Italy moved up to Platinum (FIMI, week 49/2026).
+    expect(byLevel("Gold")).toBe(101); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL, + Dai Dai NZ, − Ginger CA, + On the Low PT, − Gbona PT, − Location PT, − Dai Dai BE, + Bank On It NZ, − Dai Dai IT
     expect(byLevel("Silver")).toBe(35); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold; + Sekkle Down UK (13 Nov 2026)
 
     const sum = byLevel("Diamond") + byLevel("Platinum") + byLevel("Gold") + byLevel("Silver");

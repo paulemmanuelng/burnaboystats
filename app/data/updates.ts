@@ -38,6 +38,7 @@ const plSingle = CERT_THRESHOLDS.PL.single!;
 const ukSingle = CERT_THRESHOLDS.UK.single!;
 const nzSingle = CERT_THRESHOLDS.NZ.single!;
 const beSingle = CERT_THRESHOLDS.BE.single!;
+const itSingle = CERT_THRESHOLDS.IT.single!;
 const esSingle = CERT_THRESHOLDS.ES.single!;
 const ptSingle = CERT_THRESHOLDS.PT.single!;
 const dkSingle = CERT_THRESHOLDS.DK.single!;
@@ -71,6 +72,19 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // FIMI's own register, read 9 Dec 2026 (the search behind
+    // fimi.it/top-of-the-music/certificazioni/): "DAI DAI | SHAKIRA & BURNA BOY
+    // | platino 1° | Settimana 49 | Anno 2026", above the week-33 "oro" row
+    // (certifications.ts, the release row; docs/sweeps/targeted-sweep-2026-12-09.md).
+    // The register prints a week, not a day. An upgrade, so his plaque count
+    // holds; a new tier for the song's story, so it leads too.
+    text: `“Dai Dai” with Shakira is Platinum in Italy: FIMI's register lists the step up from Gold in week 49 of 2026 — ${itSingle.platinum!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
   {
     date: "2026-12-09",
     category: "Certifications",
