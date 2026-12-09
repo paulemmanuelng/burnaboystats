@@ -74,7 +74,9 @@ describe("the Nigeria strip needs a Nigerian plaque on screen", () => {
     // default_455530), + 4,000,000 by RIAA's rule (15 × 1,000,000 less 11 × 1,000,000).
     // 3,204,689 on 9 Dec 2026: Dai Dai's Belgian Gold -> Platinum (Ultratop,
     // 24/11/2026), + 20,000 (BRMA's Platinum 40,000 less its Gold 20,000).
-    ["Dai Dai vs One Dance", DAI_DAI, ["3,204,689", (25_886_333 + (15 - 11) * 1_000_000).toLocaleString("en-US")], 24],
+    // 3,304,689 later on 9 Dec 2026: its Italian Gold -> Platinum (FIMI, week
+    // 49/2026), + 100,000 (FIMI's single Platinum 200,000 less its Gold 100,000).
+    ["Dai Dai vs One Dance", DAI_DAI, ["3,304,689", (25_886_333 + (15 - 11) * 1_000_000).toLocaleString("en-US")], 24],
     ["African Giant vs Rave & Roses", GIANT, ["293,604", "290,000"], 8],
   ] as const) {
     it(`${name}: no strip of zeros, either way round`, async () => {

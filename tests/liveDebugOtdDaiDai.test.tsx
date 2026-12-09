@@ -309,12 +309,15 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     // Gold (RMNZ's register, 2026-10-22, read 18 Nov 2026) now closes the
     // Golds, after Denmark's. Belgium's Platinum (Ultratop, 24/11/2026, read
     // 9 Dec 2026 from Paul's own browser) is now the newest Platinum and closes
-    // the Platinums, after Poland's; it has left the Golds.
-    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic, Poland and Belgium, and Gold in Italy, .*, the UK, Denmark and New Zealand$/);
-    // Negative controls: neither Czechia, Poland nor Belgium is among the Golds.
+    // the Platinums, after Poland's; it has left the Golds. Italy's Platinum
+    // (FIMI's week 49/2026, read 9 Dec 2026) came after Belgium's: it closes
+    // the Platinums and has left the Golds, which Germany now opens.
+    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic, Poland, Belgium and Italy, and Gold in Germany, the UK, Denmark and New Zealand$/);
+    // Negative controls: neither Czechia, Poland, Belgium nor Italy is among the Golds.
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Czech/);
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Poland/);
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Belgium/);
+    expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Italy/);
   });
 
   it("Spanish: the same facts, in its own words", () => {
