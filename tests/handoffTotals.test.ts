@@ -121,7 +121,7 @@ describe("handoff checklist — data integrity", () => {
     // 9 Dec 2026: "Dai Dai" Belgium Gold -> Platinum (Ultratop, 24/11/2026):
     // Platinum 110 -> 111, Gold 102 -> 101; "Bank On It" New Zealand Gold
     // (RMNZ, 2026-12-03), a new plaque: Gold 101 -> 102.
-    expect(byLevel("Platinum")).toBe(111); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026)
+    expect(byLevel("Platinum")).toBe(111); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026)
     // 23 Sep 2026 (TCSN, 21 Feb 2026 capture): Gold 98 -> 103 — No Panic, Buy
     // You Life, 28 Grams and Born Winner new, "Ye" NG up from Silver. Silver
     // 31 -> 35 — No Sign of Weakness (the song), Change Your Mind, Empty
