@@ -173,6 +173,10 @@ describe("body announcements the register omits are exactly the ruled ones", () 
   // for, or a lower one (Paul's ruling; docs/sweeps/targeted-sweep-2026-11-14.md):
   // nine Nigerian records, "With You" on two boards. "Fem" is the cautious
   // reading of two articles (Platinum, not 2×); "Work of Art" the stated 9×.
+  // A third since 9 Dec 2026: SNEP's own X post for Ayra Starr's "No Love"
+  // Diamant (23 Sep 2024), where SNEP's register holds the row at Or (Paul's
+  // ruling; docs/sweeps/targeted-sweep-2026-12-09.md).
+  const SNEP_POSTS: Record<string, string[]> = { tyla: ["Tyla · FR Gold"], "ayra-starr": ["No Love · FR Diamond"] };
   const TCSN_ARTICLES: Record<string, string[]> = {
     tems: ["Raindance · NG 2× Platinum"],
     davido: ["With You · NG 5× Platinum", "Fem · NG Platinum", "B4 B4 · NG Silver"],
@@ -182,10 +186,10 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     asake: ["Mr. Money With The Vibe · NG 9× Platinum", "Work of Art · NG 9× Platinum"],
   };
 
-  it("Tyla's album in France, SNEP's own post of 6 Apr 2026; TurnTable's own articles in Nigeria; and nothing else", () => {
-    expect(announced("tyla")).toEqual(["Tyla · FR Gold"]);
-    for (const [slug, want] of Object.entries(TCSN_ARTICLES)) expect(announced(slug), slug).toEqual(want);
-    const others = afrobeatsArtists.filter((a) => a.slug !== "tyla" && !(a.slug in TCSN_ARTICLES));
+  it("SNEP's own posts in France (Tyla's album, 6 Apr 2026; Ayra Starr's \"No Love\", 23 Sep 2024); TurnTable's own articles in Nigeria; and nothing else", () => {
+    for (const slug of new Set([...Object.keys(SNEP_POSTS), ...Object.keys(TCSN_ARTICLES)]))
+      expect(announced(slug), slug).toEqual([...(TCSN_ARTICLES[slug] ?? []), ...(SNEP_POSTS[slug] ?? [])]);
+    const others = afrobeatsArtists.filter((a) => !(a.slug in SNEP_POSTS) && !(a.slug in TCSN_ARTICLES));
     expect(others.filter((a) => announcementCount(a) > 0).map((a) => a.slug)).toEqual([]);
   });
 
@@ -213,6 +217,10 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     expect(fr).toEqual({ c: "FR", level: "Gold", source: "announcement", announced: { via: "its own X account", on: "2026-04-06" } });
     expect(countryMeta("FR").body).toBe("SNEP");
     expect(certProvenance(fr)).toBe("announced on its own X account, 6 Apr 2026");
+    // "No Love" (9 Dec 2026): the same shape, SNEP's post of 23 Sep 2024.
+    const noLove = artistBySlug("ayra-starr")!.releases.find((r) => r.title === "No Love")!.certs.find((c) => c.c === "FR")!;
+    expect(noLove).toEqual({ c: "FR", level: "Diamond", source: "announcement", announced: { via: "its own X account", on: "2024-09-23" } });
+    expect(certProvenance(noLove)).toBe("announced on its own X account, 23 Sep 2024");
   });
 
   it("the hover reads 'France — SNEP, announced on its own X account, 6 Apr 2026'", () => {
@@ -387,9 +395,11 @@ describe("the hub tile and the methodology card name what stands without a regis
 
   it("the tile counts every off-register plaque on the board, Burna Boy's included", () => {
     const swept = afrobeatsArtists.filter((a) => a.swept).reduce((n, a) => n + offRegisterCount(a), 0);
-    // Tyla 12, Tems 2, Davido 3, BNXN 2, Asake 2, Ayra Starr 1, Omah Lay 1: 13
-    // until 14 Nov 2026, when TurnTable's own articles (Paul's ruling) added ten.
-    expect(swept).toBe(23);
+    // Tyla 12, Tems 2, Davido 3, BNXN 2, Asake 2, Ayra Starr 2, Omah Lay 1: 13
+    // until 14 Nov 2026, when TurnTable's own articles (Paul's ruling) added ten;
+    // 23 until 9 Dec 2026, when SNEP's own post for Ayra Starr's "No Love"
+    // Diamant (Paul's ruling) added one.
+    expect(swept).toBe(24);
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -411,6 +421,8 @@ describe("the hub tile and the methodology card name what stands without a regis
     expect(provenanceTileSentence()).not.toContain("— 14 of the board's plaques");
     expect(provenanceTileSentence()).not.toContain("— 15 of the board's plaques");
     expect(provenanceTileSentence()).not.toContain("— 17 of the board's certifications");
+    // ...and from 14 Nov to 9 Dec 2026, before "No Love".
+    expect(provenanceTileSentence()).not.toContain("— 26 of the board's certifications");
   });
 
   it("the methodology names every one of them", () => {
@@ -435,6 +447,9 @@ describe("the hub tile and the methodology card name what stands without a regis
       tcsn("Tems's", "“Raindance” 2× Platinum", "15 Oct 2026"),
       "Tyla's “Tyla” Gold in France, announced by SNEP on its own X account, 6 Apr 2026, and not in its database",
       tcsn("Ayra Starr's", "“treat u right” Gold", "23 Aug 2026"),
+      // 9 Dec 2026 (Paul's ruling). SNEP's register holds the row at Or, so the
+      // Diamond is what "not in its database" says is missing.
+      "Ayra Starr's “No Love” Diamond in France, announced by SNEP on its own X account, 23 Sep 2024, and not in its database",
       tcsn("Asake's", "“Mr. Money With The Vibe” 9× Platinum", "8 Sep 2026"),
       tcsn("Asake's", "“Work of Art” 9× Platinum", "17 Jun 2026"),
       tcsn("Omah Lay's", "“With You” 5× Platinum", "23 Aug 2026"),

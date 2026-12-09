@@ -40,6 +40,10 @@ Shakira. One row matched:
 
 There was no other row for the twenty artists.
 
+| code | register | newest batch read | result |
+|---|---|---|---|
+| NZ | RMNZ via RadioScope: TablePress tables 2052 (singles) and 2051 (albums), ordered by Date Certified, newest first, the newest 400 rows of each; and table 2052's own search for "Bank On It" | the batch of 3 Dec 2026 (65 single and 14 album rows), then 26 Nov and 19 Nov, down to the 12 Nov batch the 18 Nov read ended on | "Burna Boy \| Bank On It \| Gold \| 2026-12-03", applied; no other row for the twenty board artists |
+
 ## Ultratop (Belgium): the owner's hand check
 
 Ultratop publishes BRMA's awards. Its pages sit behind a Cloudflare "verify

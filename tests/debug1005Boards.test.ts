@@ -270,8 +270,14 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
   it("France's figure is its plaques' exact sum, floored", () => {
     // 11,283,333 since 4 Nov 2026: Ayra Starr's "Commas" Or (SNEP, constat
     // 30/10/2026), one more Gold single at SNEP's level, on 11,183,333.
-    expect(priceCountry("FR").units).toBe(11_183_333 + unitsForCert({ c: "FR", level: "Gold" }, "single").units);
-    expect(priceCountry("FR").units).toBe(11_283_333);
+    // 11,516,666 since 9 Dec 2026: Ayra Starr's "No Love" Or -> Diamant (SNEP's
+    // own X post of 23 Sep 2024, Paul's ruling), a step of 233,333⅓ units
+    // (50,000,000 ÷ 150 less 15,000,000 ÷ 150); the board's sum, floored once,
+    // moves 233,333.
+    const snepGold = unitsForCert({ c: "FR", level: "Gold" }, "single").units!;
+    const snepDiamond = unitsForCert({ c: "FR", level: "Diamond" }, "single").units!;
+    expect(priceCountry("FR").units).toBe(11_183_333 + snepGold + (snepDiamond - snepGold));
+    expect(priceCountry("FR").units).toBe(11_516_666);
   });
 });
 

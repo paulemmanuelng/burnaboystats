@@ -574,7 +574,7 @@ export const searchIndex: SearchDoc[] = [
     title: "Ayra Starr",
     path: "/afrobeats/ayra-starr",
     section: "Afrobeats",
-    description: "Ayra Starr's 47 certifications across 13 countries and her official chart peaks, verified at source, except 1 in Nigeria from TurnTable's own announcement.",
+    description: "Ayra Starr's 47 certifications across 13 countries and her official chart peaks, verified at source, except 2 in Nigeria and France from the certifying bodies' own announcements.",
     keywords: ["ayra starr", "rush", "sability", "commas", "oyinkansola", "ayra starr certifications", "ayra starr plaques", "ayra starr awards"],
   },
   {

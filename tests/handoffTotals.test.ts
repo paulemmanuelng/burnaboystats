@@ -139,7 +139,7 @@ describe("handoff checklist — data integrity", () => {
     expect(byLevel("Silver")).toBe(35); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold; + Sekkle Down UK (13 Nov 2026)
 
     const sum = byLevel("Diamond") + byLevel("Platinum") + byLevel("Gold") + byLevel("Silver");
-    expect(sum).toBe(255);
+    expect(sum).toBe(256); // 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
   });
 
   // A test NAME is not an assertion, which is how this one came to read "280

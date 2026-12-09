@@ -331,7 +331,7 @@ describe("certsInView: the two switches compose", () => {
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "ZA")).toBe(false);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "NG")).toBe(false);
     expect(titles(both).some((x) => burnaFeatured.has(x))).toBe(false);
-    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("129 international certifications as lead artist across 24 countries");
+    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("130 international certifications as lead artist across 24 countries"); // 129 until 9 Dec 2026
     // The order does not matter.
     expect(certsInScope(creditInScope(allItems, burnaFeatured, "lead"), "NG", "intl")).toEqual(both);
   });
