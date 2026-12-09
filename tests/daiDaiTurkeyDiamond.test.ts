@@ -73,8 +73,9 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
     // 2026: "Last Last" Portugal Platinum (Audiogest's card), another song's;
     // − 1 the same day: "Last Last" South Africa Platinum taken off (no source);
     // + 2 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
-    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2);
+    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1);
   });
 
   it("the routes that print his plaques are stamped with the day", () => {
@@ -180,9 +181,12 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     // left it on 15 Oct 2026, when IFPI Danmark's register listed "Dai Dai"'s
     // Danish Gold (29.09.2026) and it became a register row. Ten more joined on
     // 14 Nov 2026: the board's Nigerian plaques from TurnTable's own articles
-    // (Paul's ruling), nine records, "With You" on two boards.
+    // (Paul's ruling), nine records, "With You" on two boards. One more on
+    // 9 Dec 2026: Ayra Starr's "No Love" Diamant in France, from SNEP's own X
+    // post (Paul's ruling), where SNEP's register holds the row at Or.
     const ADDED_14_NOV_ANNOUNCED = 10;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED);
+    const ADDED_9_DEC_ANNOUNCED = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED);
   });
 });
 

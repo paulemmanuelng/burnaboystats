@@ -6685,7 +6685,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 24 November",
     "path": "/on-this-day/24-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 24 November, 2025.",
+    "description": "2 Burna Boy milestones dated 24 November, 2025–2026.",
     "keywords": [
       "november 24",
       "american airlines center",
@@ -7039,7 +7039,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 3 December",
     "path": "/on-this-day/3-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 3 December, 2025.",
+    "description": "2 Burna Boy milestones dated 3 December, 2025–2026.",
     "keywords": [
       "december 3",
       "td garden",
@@ -7702,7 +7702,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Bank On It",
     "path": "/certifications#release=Bank%20On%20It",
     "section": "Release",
-    "description": "1 certification.",
+    "description": "2 certifications.",
     "keywords": [
       "song",
       "release"

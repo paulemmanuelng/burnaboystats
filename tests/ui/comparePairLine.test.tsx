@@ -162,8 +162,9 @@ describe("the line on the pages", () => {
     // at AFP's 25,000; − 1: "Last Last" ZA Platinum (RiSA), a priced plaque on
     // 8 Oct, taken off on 21 Nov 2026 on the owner's word (no source); + 2:
     // "On the Low" PT Gold and "For My Hand" PT Platinum (Audiogest's emailed
-    // reply to a fan, 23 Nov 2026), priced at AFP's 12,000 and 25,000.
-    const SINCE_8_OCT = 1 + 1 + 1 - 1 + 2;
+    // reply to a fan, 23 Nov 2026), priced at AFP's 12,000 and 25,000; + 1:
+    // "Bank On It" NZ Gold (RMNZ, read 9 Dec 2026), priced at 15,000 units.
+    const SINCE_8_OCT = 1 + 1 + 1 - 1 + 2 + 1;
     const counted = Number(live.match(/^(\d+) counted/)![1]) + SINCE_8_OCT;
     const h = held("burna-boy", "wizkid");
     expect(counted).toBe(priceArtist(artistBySlug("burna-boy")!, { includeNigeria: false, includeFeatures: true }).pricedPlaques);

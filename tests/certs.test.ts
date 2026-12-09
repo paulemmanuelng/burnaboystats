@@ -95,7 +95,10 @@ describe("certification data integrity", () => {
     // "For My Hand" Portugal Platinum (12 July 2024), Audiogest's emailed reply
     // to a fan, relayed by Paul and counted on his ruling of 21 Nov 2026.
     // Portugal was his already, and both releases were certified already.
-    expect(totalAwards()).toBe(255);
+    // 255 -> 256 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ,
+    // 2026-12-03). New Zealand was his already, and the release was certified
+    // already (Nigeria, Silver).
+    expect(totalAwards()).toBe(256);
     expect(totalAwards()).not.toBe(253);
     expect(countryCount).toBe(27);
     expect(certifiedReleaseCount).toBe(94); // TaTaTa, Update, Love, Dem Dey join via TCSN; + the eight above; + Sekkle Down (BPI Silver, 13 Nov 2026)
@@ -144,7 +147,7 @@ describe("certHistory (certifications by year)", () => {
     expect(dd.find((e) => e.country === "US" && e.x === 19)?.date).toBe("2026-10-06");
   });
 
-  it("2026 logs 79 international certifications (97 events with Nigeria)", () => {
+  it("2026 logs 81 international certifications (99 events with Nigeria)", () => {
     // The by-year log is international-only: earlier years predate the TCSN
     // register, so Nigeria's 18 events (8 until the 23 Sep 2026 sweep added ten) would skew the comparison. They still
     // count in the totals. The log counts award EVENTS, so a Gold and a later
@@ -155,7 +158,8 @@ describe("certHistory (certifications by year)", () => {
     // 78 -> 79 on 21 Nov 2026: "Last Last" Portugal Platinum (Audiogest's card, October 2026).
     // 79 -> 80 on 23 Nov 2026: "On the Low" Portugal Gold (Audiogest's emailed reply, 2 June 2026).
     // 80 -> 79 on 25 Nov 2026: that "On the Low" Gold moved to 2021 — Audiogest's full list prints its issue date 02/06/2021.
-    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(79);
+    // 79 -> 81 on 9 Dec 2026: "Dai Dai" Belgium Platinum (Ultratop, 24/11/2026) and "Bank On It" New Zealand Gold (RMNZ, 2026-12-03).
+    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(81);
     // 54th and 55th: the French Diamant upgrade and Poland's Gold, both
     // awarded 31 Aug 2026 and both missing from this log until 3 Sep.
     // 56th: Austria's Platinum for "Dai Dai", read in IFPI Austria's own
@@ -222,7 +226,8 @@ describe("certHistory (certifications by year)", () => {
     // the 73rd, 92 with the 74th, 93 with the 75th, 94 with the 76th, 95 with
     // the 77th, 96 with the 78th, 97 with the 79th, 98 with the 80th.
     // 98 -> 97 on 25 Nov 2026: "On the Low" Portugal Gold re-dated to 2021 (Audiogest's full list).
-    expect(certHistory.filter((e) => e.year === 2026).length).toBe(97);
+    // 97 -> 99 on 9 Dec 2026: the 80th and 81st, "Dai Dai" Belgium Platinum and "Bank On It" New Zealand Gold.
+    expect(certHistory.filter((e) => e.year === 2026).length).toBe(99);
   });
 
   it("2025 has the published count of 29 certifications", () => {

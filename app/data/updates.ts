@@ -37,6 +37,7 @@ import { CERT_PROGRAMS, CERT_THRESHOLDS } from "./certThresholds";
 const plSingle = CERT_THRESHOLDS.PL.single!;
 const ukSingle = CERT_THRESHOLDS.UK.single!;
 const nzSingle = CERT_THRESHOLDS.NZ.single!;
+const beSingle = CERT_THRESHOLDS.BE.single!;
 const esSingle = CERT_THRESHOLDS.ES.single!;
 const ptSingle = CERT_THRESHOLDS.PT.single!;
 const dkSingle = CERT_THRESHOLDS.DK.single!;
@@ -70,6 +71,32 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // RMNZ's own register, read 9 Dec 2026 (RadioScope's single certification
+    // search, TablePress table 2052): "Burna Boy | Bank On It | Gold |
+    // 2026-12-03", its only Bank On It row (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-12-09.md). Dated the day it was read: the
+    // batch was not in the register at the 18 Nov read. A new plaque, so the
+    // week's headliner.
+    text: `“Bank On It” is Gold in New Zealand: RMNZ's register dates the award 3 December 2026, the song's first plaque outside Nigeria — ${nzSingle.gold!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // Ultratop's 2026 singles award list, the roster it publishes for BRMA,
+    // read 9 Dec 2026 in Paul's own browser (its Cloudflare check bars this
+    // site's tooling): "Shakira x Burna Boy | Dai dai | 10/08/2026: Goud |
+    // 24/11/2026: Platina" (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-12-09.md). An upgrade, so his plaque count
+    // holds; a new tier for the song's story, so it leads too.
+    text: `“Dai Dai” with Shakira is Platinum in Belgium: Ultratop's list dates the step up from Gold to 24 November 2026 — ${beSingle.platinum!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
   {
     date: "2026-11-25",
     category: "Certifications",

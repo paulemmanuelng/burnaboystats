@@ -362,6 +362,17 @@ describe("every board: one record, counted once — and only one", () => {
     // "On the Low" Gold and "For My Hand" Platinum and Rema's "Soundgasm" Gold
     // (Audiogest's emailed replies to fans, counted on Paul's ruling). It had
     // read 1,279,000 / 1,267,000 / 30 plaques.
+    // NZ +15,000 on 9 Dec 2026: Burna Boy's "Bank On It" Gold (RMNZ's register,
+    // 2026-12-03), a record no other artist holds, so lines and units move alike
+    // and one plaque joins. It had read 2,182,500 / 2,062,500 / 56 plaques.
+    // FR on 9 Dec 2026: Ayra Starr's "No Love" Or -> Diamant (SNEP's own X post
+    // of 23 Sep 2024, counted on Paul's ruling), a record no other artist holds,
+    // plaques unchanged. SNEP's Diamond single is 50,000,000 ÷ 150 = 333,333⅓
+    // units, so the step from Gold is 233,333⅓: the units, floored once over the
+    // board, move 233,333; the lines, each artist's line floored, move one more —
+    // her line now holds three Diamonds, a whole 1,000,000, so the ⅔ her two had
+    // lost to the floor comes back (966,666 -> 1,200,000). It had read
+    // 11,383,329 / 11,283,333 / 60 plaques.
     const tcsn = (level: "Silver" | "Gold" | "Platinum", format: "single" | "album", x?: number) =>
       unitsForCert({ c: "NG", level, ...(x ? { x } : {}) }, format).units!;
     const ngNew =
@@ -372,6 +383,9 @@ describe("every board: one record, counted once — and only one", () => {
     const bpiSilverSingle = unitsForCert({ c: "UK", level: "Silver" }, "single").units!;
     const riaaPlatinum = 1_000_000;
     const snepGoldSingle = unitsForCert({ c: "FR", level: "Gold" }, "single").units;
+    const snepDiamondSingle = unitsForCert({ c: "FR", level: "Diamond" }, "single").units!;
+    // The ⅓ the FR lines' extra unit comes from.
+    expect(unitsForCert({ c: "FR", level: "Diamond" }, "single").exact).toEqual({ num: 50_000_000, den: 150 });
     const risaGoldSingle = unitsForCert({ c: "ZA", level: "Gold" }, "single").units!;
     const risaPlatinumSingle = unitsForCert({ c: "ZA", level: "Platinum" }, "single").units!;
     const rmnzGoldSingle = unitsForCert({ c: "NZ", level: "Gold" }, "single").units!;
@@ -387,10 +401,10 @@ describe("every board: one record, counted once — and only one", () => {
       NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep, units: 70_500_000 + ngNew + ngUp + withYouStep, shared: 71, plaques: 672 + 6 },
       US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum, shared: 4, plaques: 46 + 1 },
       UK: { lines: 43_620_000 + bpiSilverSingle, units: 41_420_000 + bpiSilverSingle, shared: 8, plaques: 93 + 1 },
-      FR: { lines: 11_283_329 + snepGoldSingle, units: 11_183_333 + snepGoldSingle, shared: 1, plaques: 59 + 1 },
+      FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!), shared: 1, plaques: 59 + 1 },
       CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep, shared: 4, plaques: 65 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle, shared: 3, plaques: 36 + 2 - 1 },
-      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep, shared: 3, plaques: 55 + 1 },
+      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, shared: 3, plaques: 55 + 1 + 1 },
       CH: { lines: 755_000, units: 710_000, shared: 2, plaques: 25 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
@@ -550,8 +564,10 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 1,263 since 23 Nov 2026: three more Portuguese records (Audiogest's emailed
     // replies to fans, Paul's ruling) — "On the Low" and "For My Hand" (Burna
     // Boy) and "Soundgasm" (Rema), none shared; "Joro" and "Brown Skin Girl" in
-    // Canada (Wizkid, Music Canada) are upgrades.
-    expect(hub).toBe(1_263);
+    // Canada (Wizkid, Music Canada) are upgrades. 1,264 since 9 Dec 2026:
+    // "Bank On It" in New Zealand (Burna Boy, RMNZ), a record no other artist
+    // holds.
+    expect(hub).toBe(1_264);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
     expect(hub).not.toBe(1_258);

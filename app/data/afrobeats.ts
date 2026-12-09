@@ -238,7 +238,11 @@ export interface AfroCert {
    *  news articles count the same way for a TCSN tier its register shows no row
    *  for, or a lower one: nine records, ten plaques on six boards, each dated by its
    *  article (`announced.via` "its own news site"); where two articles disagree,
-   *  the lower tier stands. */
+   *  the lower tier stands. Since 9 Dec 2026 (Paul's ruling), a body's own post
+   *  also counts where its register lists the same batch at a lower tier: Ninho
+   *  feat. Ayra Starr's "No Love" 🇫🇷 Diamant, announced by SNEP on its X account
+   *  (@snep) on 23 Sep 2024, where snepmusique.com's database lists that week's
+   *  row (date de constat 19/09/2024) at Or. */
   source?: "label" | "announcement";
   /** Where the plaque was announced ("its own X account") and the ISO date of
    *  the post — by the body itself (`source: "announcement"`) or by the label
@@ -738,6 +742,15 @@ export const AFROBEATS_VERIFIED_ON_33 = "2026-11-23";
  *  (Guld 28.02.2023, Platin 08.08.2023), so it is an upgrade: 88 stays 88, no
  *  new country. docs/sweeps/rema-certifications-v1.md carries the row. */
 export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
+
+/** Ayra Starr, 9 Dec 2026. docs/sweeps/targeted-sweep-2026-12-09.md.
+ *  Ninho feat. Ayra Starr's "No Love" 🇫🇷 Gold → Diamond on Paul's ruling of
+ *  that day ("Show Diamond now"): SNEP's own X post of 23 Sep 2024 announces
+ *  it as Single Diamant (50 000 000 équivalents streams), while SNEP's
+ *  register lists the same batch (date de constat 19/09/2024) at Or, read
+ *  9 Dec 2026. Marked `source: "announcement"`. An upgrade: her plaque count
+ *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead. */
+export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -2323,7 +2336,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Ayra_Starr",
     image: "https://i.scdn.co/image/ab6761610000e5ebc2074e9ac0e35662936cde67",
     brand: "starrgirl",
-    verifiedOn: AFROBEATS_VERIFIED_ON_32,
+    verifiedOn: AFROBEATS_VERIFIED_ON_35,
     swept: true,
     chartPublished: { entries: 111, territories: 31, no1s: 10 },
     releases: [
@@ -2372,7 +2385,14 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "treat u right", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a88a32de107d134d181e111b3ae5f780/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold", source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "Fashion Killer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b922c719d3a9901f749140e8f532a8d0/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Goodbye (Warm Up) (with Asake)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
-      { title: "No Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7b49d51e89ff07824c8c62043775a2ab/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }, { c: "CH", level: "Gold" }] },
+      // FR Diamond on Paul's ruling of 9 Dec 2026 (AFROBEATS_VERIFIED_ON_35;
+      // docs/sweeps/targeted-sweep-2026-12-09.md). SNEP's own X post (@snep,
+      // 23 Sep 2024): "Le titre « No love » de Ninho feat. Ayra Starr est
+      // certifié Single Diamant ! … 50 000 000 équivalents streams". Its
+      // register lists the same batch as "NO LOVE | NINHO FEAT. AYRA STARR | Or
+      // | Date de constat 19/09/2024" (read 9 Dec 2026; the same in the Wayback
+      // capture of 14 Dec 2024). Was Gold: an upgrade, so her count holds.
+      { title: "No Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7b49d51e89ff07824c8c62043775a2ab/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond", source: "announcement", announced: { via: "its own X account", on: "2024-09-23" } }, { c: "CH", level: "Gold" }] },
       { title: "2 Sugar", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "CA", level: "Gold" }] },
       { title: "Overloading", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/7861d849c8157fbffc37ccebf0ee75c5/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
       { title: "Ngozi", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/12ca87c2ea2fa9506d6fc562bd8f5a01/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
