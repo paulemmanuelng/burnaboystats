@@ -272,7 +272,9 @@ export const singles: Release[] = [
     // list with its 7 Oct 2026 upgrade — see there.)
     // (Czechia, which sat between Greece and Italy, moved to the end of the
     // list with its 21 Oct 2026 upgrade — see there.)
-    { c: "FR", level: "Diamond" }, { c: "HU", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "GR", level: "Platinum" }, { c: "IT", level: "Gold" },
+    { c: "FR", level: "Diamond" }, { c: "HU", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "GR", level: "Platinum" },
+    // (Italy, which sat here after Greece, moved to the end of the list with
+    // its week-49 2026 upgrade — see there.)
     // (Poland, which sat between Italy and Austria, moved to the end of the
     // list with its 22 Oct 2026 upgrade — see there.)
     // IFPI Austria's own Gold & Platin database, searched by title on 3 Sep 2026:
@@ -433,6 +435,16 @@ export const singles: Release[] = [
     // title per country at its CURRENT tier, so the Platinum replaces the Gold;
     // moved to the end of the list with the upgrade, as the newest award.
     { c: "BE", level: "Platinum" },
+    // IT upgraded Gold -> Platinum, read 9 Dec 2026 in FIMI's own register, the
+    // search behind fimi.it/top-of-the-music/certificazioni/ (POST
+    // fimi.it/ajax/filter-certificazioni.php, formato=2, year 2026, "Dai Dai"):
+    // "DAI DAI | SHAKIRA & BURNA BOY | COLUMBIA / ATLANTIC | SME | platino 1° |
+    // Settimana 49 | Anno 2026 | Singoli Online", above the week-33 "oro" row
+    // read 17 Aug 2026. The register prints a week, not a day. FIMI's single
+    // Platinum is 200,000 units. One plaque per title per country at its
+    // CURRENT tier, so the Platinum replaces the Gold; moved to the end of the
+    // list with the upgrade, as the newest award.
+    { c: "IT", level: "Platinum" },
   ] },
   { title: "Last Last", year: 2022, certs: [
     { c: "CA", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 2 },
@@ -1449,6 +1461,12 @@ export const certHistory: CertEvent[] = [
   // 2026-12-03", its only Bank On It row (see the release row). Dated by the
   // register; the batch was posted after the 18 Nov read.
   { title: "Bank On It", country: "NZ", level: "Gold", year: 2026, date: "2026-12-03" }, // RMNZ: "Bank On It | Gold | 2026-12-03"
+  // 9 Dec 2026 — Italy, Gold -> Platinum for "Dai Dai". FIMI's own register:
+  // "DAI DAI | SHAKIRA & BURNA BOY | platino 1° | Settimana 49 | Anno 2026"
+  // (see the release row). The register prints a week, not a day, so no
+  // `date`. An upgrade, so the plaque count holds; upgrade rows append, so the
+  // Gold row (week 33) stays.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "IT", level: "Platinum", year: 2026 },
 ];
 
 // Helpers
@@ -1704,8 +1722,13 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // On It | Gold | 2026-12-03", applied here; no other row for the twenty.
   // Ultratop (BE) is not logged: Paul's own browser showed the 2026 singles
   // list's "Dai dai" row (24/11/2026: Platina, applied here), a hand check of
-  // one row, not a read of the list. docs/sweeps/targeted-sweep-2026-12-09.md.
-  { on: "2026-12-09", codes: ["NZ"] },
+  // one row, not a read of the list. Later the same day, FIMI (IT): its
+  // register's weekly batches since the 11 Nov read, weeks 46 to 49 of 2026,
+  // both formats (69 awards), read for Burna Boy and every board artist: "DAI
+  // DAI | SHAKIRA & BURNA BOY | platino 1° | Settimana 49", applied here; no
+  // other row for the twenty; week 50 not yet posted.
+  // docs/sweeps/targeted-sweep-2026-12-09.md.
+  { on: "2026-12-09", codes: ["NZ", "IT"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a

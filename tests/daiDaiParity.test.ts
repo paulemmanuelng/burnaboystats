@@ -310,6 +310,9 @@ describe("Dai Dai: Spanish edition matches the English one", () => {
 // assert that no copy types the list again and that the list reads right.
 describe("Dai Dai certification prose stays consistent across all copies", () => {
   const goldList = plaqueSentence("en").match(/Gold in (.*?)(?:, and Silver in .*)?$/)?.[1] ?? "";
+  // The plain single-Platinum clause: ", Platinum in …, and Gold in". The
+  // multiples ("3× Platinum in Portugal") never follow ", " directly.
+  const platinumList = plaqueSentence("en").match(/, Platinum in (.*?), and Gold in /)?.[1] ?? "";
   const typedList = /\b(?:Diamond|Platinum|Gold|Silver) in (?:the )?[A-Z]|\b(?:diamante|platino|oro|plata) en [A-Z]/;
 
   it("builds both FAQ answers from the plaque wall, never a typed list", () => {
@@ -326,8 +329,16 @@ describe("Dai Dai certification prose stays consistent across all copies", () =>
     expect(goldList).not.toMatch(/Hungary/);
   });
 
-  it("lists Italy and the UK among the Golds, and New Zealand's, the newest, last", () => {
-    expect(goldList).toMatch(/Italy/);
+  // Italy sat among the Golds from FIMI's week 33/2026 until its week 49,
+  // which lists the Platinum (read 9 Dec 2026); the newest award closes its
+  // list, as New Zealand's closes the Golds.
+  it("never lists Italy among the Golds — since FIMI's week 49 it is Platinum, the newest last", () => {
+    expect(goldList).not.toMatch(/Italy/);
+    expect(platinumList).toMatch(/Hungary/);
+    expect(platinumList).toMatch(/, Belgium and Italy$/);
+  });
+
+  it("lists the UK among the Golds, and New Zealand's, the newest, last", () => {
     expect(goldList).toMatch(/the UK\b/);
     // Hitlisten's GULD of 4 Oct 2026 closed the list until RMNZ's Gold
     // (2026-10-22, read 18 Nov 2026) joined after it: the newest closes it.

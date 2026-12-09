@@ -8,12 +8,16 @@ owner sent as screenshots. A fan post is a lead, never a source.
 | @BurnaBoyStats, 4 Dec 2026 | *Bank On It* 🇳🇿 Gold, 2026-12-03 |
 | @BurnaBoyStats, 8 Dec 2026 | *Dai Dai* 🇧🇪 Platinum, 24/11/2026 |
 | @mobstarrs1, 29 Nov 2026 | *No Love* (Ninho feat. Ayra Starr) 🇫🇷 Diamond |
+| the owner, in chat, later on 9 Dec 2026 | *Dai Dai* 🇮🇹 Platinum |
 
 **Status:**
 - One new plaque, Burna Boy's: *Bank On It* 🇳🇿 Gold. **Applied.**
 - One upgrade, Burna Boy's: *Dai Dai* 🇧🇪 Gold → Platinum. **Applied.**
 - One board upgrade, Ayra Starr's: *No Love* 🇫🇷 Gold → Diamond, from SNEP's
   own post, on the owner's ruling. **Applied.**
+- Later the same day, one more upgrade, Burna Boy's: *Dai Dai* 🇮🇹 Gold →
+  Platinum, read in FIMI's register (see "Later on 9 Dec: FIMI" below).
+  **Applied.**
 
 ## RMNZ (New Zealand): read in full since the last read
 
@@ -153,3 +157,78 @@ one.
 - `TARGETED_REGISTER_READS` gains `{ on: "2026-12-09", codes: ["NZ"] }`;
 - Ayra Starr's `verifiedOn` moves to `AFROBEATS_VERIFIED_ON_35`
   (2026-12-09).
+
+## Later on 9 Dec: FIMI (Italy), read in full since the last read
+
+The owner wrote "dai dai is now platinum in italy". His word is the lead; the
+register is the source.
+
+FIMI's robots.txt (`*`, `Disallow:` empty) allows every reader. It was read
+first, on its own. The register is the search behind
+`fimi.it/top-of-the-music/certificazioni/`:
+`POST fimi.it/ajax/filter-certificazioni.php`, the same endpoint as the 4 Nov
+and 11 Nov reads, with the honest UA.
+
+**The title search** (`formato=2`, year 2026, `searchtext=Dai Dai`) gives two
+rows:
+
+| Titolo | Artista | Etichetta | Distributore | Certificato | Settimana | Anno | Data di rilascio | Sezione |
+|---|---|---|---|---|---|---|---|---|
+| DAI DAI | SHAKIRA & BURNA BOY | COLUMBIA / ATLANTIC | SME | platino (1°) | 49 | 2026 | 15.05.2026 | Singoli Online |
+| DAI DAI | SHAKIRA & BURNA BOY | COLUMBIA/ATLANTIC | SME | oro (1°) | 33 | 2026 | 15.05.2026 | Singoli Online |
+
+The week-33 Oro is the row read on 17 Aug 2026. "Data di rilascio" is the
+single's release date, not the award's. The register prints the week of the
+award, not a day, so the plaque carries no `date`. FIMI's single Platinum is
+200,000 units (`app/data/certThresholds.ts`).
+
+**The weekly batches.** The last logged FIMI read was 11 Nov, which read weeks
+45 and 46; week 46 had not yet been posted then. So this read took every
+batch from week 46 to week 50 of 2026, for both formats: `formato=1` (Album e
+compilation) and `formato=2` (Singoli).
+
+| Week | Albums | Singles |
+|---|---|---|
+| 46 | 8 | 7 |
+| 47 | 12 | 10 |
+| 48 | 7 | 7 |
+| 49 | 12 | 6 |
+| 50 | none yet | none yet |
+| **Total** | **39** | **30** |
+
+Every row's artist and title fields were searched for Burna Boy, the nineteen
+board artists and Shakira. The only row that matched is *Dai Dai*'s platino, week 49.
+The other five singles in week 49 are Geolier feat. Anuel AA, Artie 5ive,
+Anthony, Rauw Alejandro and Key-Key.
+
+| code | register | newest batch read | result |
+|---|---|---|---|
+| IT | FIMI, POST fimi.it/ajax/filter-certificazioni.php: weeks 46–50 of 2026, both formats, and the 2026 title search for "Dai Dai" | week 49 (12 album and 6 single awards); week 50: none yet | "DAI DAI \| SHAKIRA & BURNA BOY \| platino 1° \| Settimana 49", applied; no other row for the twenty board artists |
+
+### What changes with FIMI
+
+**Burna Boy**, measured before and after this edit from
+`app/data/certifications.ts`:
+
+| Measure | Before | After |
+|---|---|---|
+| Plaques | 256 | 256 |
+| Diamond | 8 | 8 |
+| Platinum | 111 | 112 |
+| Gold | 102 | 101 |
+| Silver | 35 | 35 |
+| Countries | 27 | 27 |
+
+This is an upgrade, so the plaque count holds.
+
+- ***Dai Dai*** stays at 20 plaques in 20 countries. Its "Platinum in N more"
+  note (`daiDaiPlatinumMore`) goes from 12 to 13. Italy moves to the end of its
+  list, as the newest award.
+- **The dated log** goes from 207 to 208 events, 81 to 82 of them
+  international ones in 2026. The upgrade row carries no day.
+- **/compare** prices Italy at 200,000 units, FIMI's Platinum, up from its Gold
+  of 100,000.
+- **/updates** has three lines dated 9 Dec, all `big`. The new one is at the
+  top.
+- **Stamps:** `TARGETED_REGISTER_READS`' 9 Dec entry becomes `codes: ["NZ",
+  "IT"]`. `CERTS_VERIFIED_ON` is already 2026-12-09.
