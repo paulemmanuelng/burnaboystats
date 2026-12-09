@@ -73,8 +73,9 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
     // 2026: "Last Last" Portugal Platinum (Audiogest's card), another song's;
     // − 1 the same day: "Last Last" South Africa Platinum taken off (no source);
     // + 2 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
-    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2);
+    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1);
   });
 
   it("the routes that print his plaques are stamped with the day", () => {

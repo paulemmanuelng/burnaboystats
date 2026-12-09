@@ -418,8 +418,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // same day: "Last Last" in South Africa (Burna Boy) taken off on the owner's
     // word until he finds a source. 1,263 since 23 Nov 2026: three more records
     // in Portugal (Audiogest's emailed replies, Paul's ruling) — "On the Low" and
-    // "For My Hand" (Burna Boy) and "Soundgasm" (Rema), none shared.
-    expect(records).toBe(1_263);
+    // "For My Hand" (Burna Boy) and "Soundgasm" (Rema), none shared. 1,264
+    // since 9 Dec 2026: "Bank On It" in New Zealand (Burna Boy, RMNZ), a record
+    // no other artist holds.
+    expect(records).toBe(1_264);
     expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);
   });

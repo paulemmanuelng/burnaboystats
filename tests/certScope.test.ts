@@ -209,12 +209,14 @@ describe("creditInScope: Burna Boy", () => {
   // 23 Nov 2026: 253 -> 255 and 196 -> 198 — "On the Low" Portugal Gold and
   // "For My Hand" Portugal Platinum (Audiogest's emailed reply to a fan, on
   // Paul's ruling), both his own releases; Portugal was in the lead set already.
-  it("255 plaques in all; 198 as lead artist; the 57 on his 13 featured appearances hidden", () => {
+  // 9 Dec 2026: 255 -> 256 and 198 -> 199 — "Bank On It" New Zealand Gold
+  // (RMNZ, 2026-12-03), his own release; New Zealand was in the lead set already.
+  it("256 plaques in all; 199 as lead artist; the 57 on his 13 featured appearances hidden", () => {
     const lead = creditInScope(allItems, burnaFeatured, "lead");
-    expect(totalAwards()).toBe(255);
+    expect(totalAwards()).toBe(256);
     expect(plaques(features)).toBe(57);
     expect(features).toHaveLength(13);
-    expect(certTotals(lead).total).toBe(198);
+    expect(certTotals(lead).total).toBe(199);
     expect(certTotals(lead).total).toBe(totalAwards() - plaques(features));
     // The lead view is exactly his albums and singles, in order.
     expect(titles(lead)).toEqual(titles([...albums, ...singles]));
@@ -324,7 +326,8 @@ describe("certsInView: the two switches compose", () => {
     // Platinum taken off (no source), the view's only South African plaque.
     // 127 -> 129 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand"
     // Portugal Platinum (Audiogest's emailed reply), his own releases.
-    expect([t.total, t.countries]).toEqual([129, 24]);
+    // 129 -> 130 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), his own release.
+    expect([t.total, t.countries]).toEqual([130, 24]);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "ZA")).toBe(false);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "NG")).toBe(false);
     expect(titles(both).some((x) => burnaFeatured.has(x))).toBe(false);
@@ -464,7 +467,9 @@ describe("every view, pinned per artist", () => {
     // African plaque, so the lead views lose a country; South Africa stays in "all".
     // 23 Nov 2026: + "On the Low" PT Gold and + "For My Hand" PT Platinum (Audiogest's
     // emailed reply, Paul's ruling), lead releases, not Nigerian.
-    "burna-boy": { all: [255, 27], homeOff: [183, 26], featOff: [198, 25], bothOff: [129, 24] },
+    // 9 Dec 2026: + "Bank On It" NZ Gold (RMNZ), a lead release, not Nigerian;
+    // "Dai Dai" BE Gold -> Platinum (Ultratop), an upgrade.
+    "burna-boy": { all: [256, 27], homeOff: [184, 26], featOff: [199, 25], bothOff: [130, 24] },
     tyla: { all: [76, 25], homeOff: [66, 24], featOff: [75, 25], bothOff: [65, 24] },
     // 13 Nov 2026: + "Boom" NO 2× Platinum (IFPI Norway), a featured appearance in a new country.
     // 20 Nov 2026: + "Fever" CA Gold (Music Canada), a lead single, not Nigerian;

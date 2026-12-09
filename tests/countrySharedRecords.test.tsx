@@ -550,8 +550,10 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 1,263 since 23 Nov 2026: three more Portuguese records (Audiogest's emailed
     // replies to fans, Paul's ruling) — "On the Low" and "For My Hand" (Burna
     // Boy) and "Soundgasm" (Rema), none shared; "Joro" and "Brown Skin Girl" in
-    // Canada (Wizkid, Music Canada) are upgrades.
-    expect(hub).toBe(1_263);
+    // Canada (Wizkid, Music Canada) are upgrades. 1,264 since 9 Dec 2026:
+    // "Bank On It" in New Zealand (Burna Boy, RMNZ), a record no other artist
+    // holds.
+    expect(hub).toBe(1_264);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
     expect(hub).not.toBe(1_258);
