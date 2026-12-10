@@ -2015,6 +2015,18 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 130
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 175
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 154
   }
 ];
   
