@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-10";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-10T03:10Z";
+  export const liveChartsBuiltAt = "2026-12-10T22:53Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -64,20 +64,20 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 37,
-            "movement": -5
+            "position": 38,
+            "movement": -1
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 141,
-            "movement": -1
+            "position": 149,
+            "movement": -8
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 166,
-            "movement": -20
+            "position": 168,
+            "movement": -2
           }
         ]
       },
@@ -88,14 +88,14 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 14,
-            "movement": 4
+            "position": 19,
+            "movement": -5
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 92,
-            "movement": -30
+            "position": 73,
+            "movement": 19
           }
         ]
       },
@@ -104,17 +104,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 27,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "BW",
             "name": "Botswana",
-            "position": 50,
-            "movement": -3
+            "position": 51,
+            "movement": -2
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 152,
+            "movement": -135
           }
         ]
       }
@@ -139,22 +138,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 32,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 97,
-            "movement": null,
-            "status": "new"
+            "position": 156,
+            "movement": -131
           }
         ]
       }
@@ -173,7 +158,7 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 22,
+            "position": 21,
             "movement": 1
           }
         ]
@@ -182,6 +167,27 @@
     "kind": "song",
     "firstSeen": "2026-10-29",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf6ef6a0ff87376e90afb8fe01235ae4/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "49-99",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TN",
+            "name": "Tunisia",
+            "position": 83,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-10",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e813037a444769908c06e6b1d8e12c4b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Once Upon A Time",
@@ -193,8 +199,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 66,
-            "movement": -48
+            "position": 141,
+            "movement": -75
           }
         ]
       }
@@ -204,7 +210,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/556df097d6c975617e593855e293e4e7/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Fire",
+    "title": "African Baddie",
     "platforms": [
       {
         "platform": "iTunes",
@@ -213,7 +219,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 103,
+            "position": 17,
             "movement": null,
             "status": "new"
           }
@@ -221,8 +227,29 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-09",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/30bac8b8291d05ab235628840a866117/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-10",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Temptation",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TN",
+            "name": "Tunisia",
+            "position": 184,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-10",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f47dd0eca6e02bef6ce2ae9c50465859/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "All Over",
@@ -234,8 +261,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 175,
-            "movement": 17
+            "position": 182,
+            "movement": 10
           }
         ]
       }
