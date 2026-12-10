@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-09";
+  export const liveChartsUpdated = "2026-12-10";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-09T11:31Z";
+  export const liveChartsBuiltAt = "2026-12-10T03:10Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
@@ -62,131 +62,116 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "KN",
-            "name": "Saint Kitts and Nevis",
-            "position": 30,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "ZA",
             "name": "South Africa",
-            "position": 30,
-            "movement": 5
+            "position": 29,
+            "movement": 1
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 33,
-            "movement": 19
+            "position": 36,
+            "movement": -3
           },
           {
-            "country": "BW",
-            "name": "Botswana",
-            "position": 42,
-            "movement": 9
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 58,
-            "movement": 11
-          },
-          {
-            "country": "SZ",
-            "name": "Eswatini",
-            "position": 73,
-            "movement": -45
-          },
-          {
-            "country": "GD",
-            "name": "Grenada",
-            "position": 80,
-            "movement": 6
-          },
-          {
-            "country": "KW",
-            "name": "Kuwait",
-            "position": 103,
+            "country": "LC",
+            "name": "St. Lucia",
+            "position": 43,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "BS",
-            "name": "The Bahamas",
-            "position": 116,
-            "movement": 17
+            "country": "BW",
+            "name": "Botswana",
+            "position": 74,
+            "movement": -32
           },
           {
-            "country": "LB",
-            "name": "Lebanon",
-            "position": 126,
+            "country": "GD",
+            "name": "Grenada",
+            "position": 82,
+            "movement": -2
+          },
+          {
+            "country": "BH",
+            "name": "Bahrain",
+            "position": 84,
             "movement": null,
             "status": "new"
           },
           {
             "country": "TT",
             "name": "Trinidad and Tobago",
-            "position": 134,
-            "movement": null,
-            "status": "new"
+            "position": 87,
+            "movement": 47
           },
           {
-            "country": "UZ",
-            "name": "Uzbekistan",
-            "position": 154,
-            "movement": -64
-          },
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 155,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 157,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 163,
-            "movement": -29
+            "country": "KN",
+            "name": "Saint Kitts and Nevis",
+            "position": 99,
+            "movement": -69
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 167,
-            "movement": -75
+            "position": 103,
+            "movement": 64
           },
           {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 182,
+            "country": "NA",
+            "name": "Namibia",
+            "position": 113,
+            "movement": -55
+          },
+          {
+            "country": "BS",
+            "name": "The Bahamas",
+            "position": 117,
+            "movement": -1
+          },
+          {
+            "country": "SZ",
+            "name": "Eswatini",
+            "position": 132,
+            "movement": -59
+          },
+          {
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 135,
             "movement": null,
             "status": "new"
           },
           {
             "country": "AO",
             "name": "Angola",
-            "position": 191,
+            "position": 143,
+            "movement": 48
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 152,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 196,
-            "movement": -22
-          },
-          {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 196,
+            "position": 182,
+            "movement": 14
+          },
+          {
+            "country": "BB",
+            "name": "Barbados",
+            "position": 189,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "DM",
+            "name": "Dominica",
+            "position": 200,
             "movement": null,
             "status": "new"
           }
@@ -245,18 +230,6 @@
             "status": "new"
           }
         ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 166,
-            "movement": -83
-          }
-        ]
       }
     ],
     "kind": "song",
@@ -273,15 +246,15 @@
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 5,
+            "position": 12,
             "movement": null,
             "status": "new"
           },
           {
             "country": "MZ",
             "name": "Mozambique",
-            "position": 28,
-            "movement": -3
+            "position": 29,
+            "movement": -2
           }
         ]
       },
@@ -304,7 +277,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Water",
+    "title": "TYLA +",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -313,28 +286,34 @@
           {
             "country": "FM",
             "name": "Micronesia",
-            "position": 88,
-            "movement": 12
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
+            "position": 140,
+            "movement": -24
+          },
           {
-            "country": "BR",
-            "name": "Brazil",
-            "position": 128,
+            "country": "PG",
+            "name": "Papua New Guinea",
+            "position": 152,
             "movement": null,
             "status": "new"
           }
         ]
+      },
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 159,
+            "movement": -8
+          }
+        ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-12-06",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "SHE DID IT AGAIN",
@@ -370,20 +349,8 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "TYLA +",
+    "title": "TYLA",
     "platforms": [
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 159,
-            "movement": -8
-          }
-        ]
-      },
       {
         "platform": "Apple Music",
         "numberOnes": 0,
@@ -391,15 +358,22 @@
           {
             "country": "FM",
             "name": "Micronesia",
-            "position": 116,
-            "movement": -16
+            "position": 114,
+            "movement": -24
+          },
+          {
+            "country": "BB",
+            "name": "Barbados",
+            "position": 125,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "BLISS",
@@ -452,9 +426,8 @@
           {
             "country": "BT",
             "name": "Bhutan",
-            "position": 72,
-            "movement": null,
-            "status": "new"
+            "position": 113,
+            "movement": -41
           }
         ]
       }
@@ -464,24 +437,24 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/8e87690a458cb1629014434230b84001/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Show Me Love",
+    "title": "Water",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "AR",
-            "name": "Argentina",
-            "position": 102,
-            "movement": -82
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 179,
+            "movement": -91
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-08",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/33cc78686fd6ca7863758a5408d6eabe/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-06",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Talk to Me",
@@ -504,24 +477,24 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cd07d0b83bcc8a17928619b3771e42df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "TYLA",
+    "title": "Show Me Love",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 90,
-            "movement": -25
+            "country": "AR",
+            "name": "Argentina",
+            "position": 145,
+            "movement": -95
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-04",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-08",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/33cc78686fd6ca7863758a5408d6eabe/500x500-000000-80-0-0.jpg"
   }
 ];
   
