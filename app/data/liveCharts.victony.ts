@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-10";
+  export const liveChartsUpdated = "2026-12-11";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-10T22:53Z";
+  export const liveChartsBuiltAt = "2026-12-11T15:13Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -275,49 +275,49 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 43,
-            "movement": 3
+            "position": 45,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 98,
-            "movement": 6
+            "position": 99,
+            "movement": -1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 130,
-            "movement": 7
+            "position": 127,
+            "movement": 3
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 135,
-            "movement": -5
+            "position": 141,
+            "movement": -6
           },
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 164,
-            "movement": -14
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 165,
-            "movement": -9
+            "position": 168,
+            "movement": -4
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 187,
-            "movement": 13
+            "position": 189,
+            "movement": -2
           },
           {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 200,
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 190,
+            "movement": -25
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 194,
             "movement": null,
             "status": "new"
           }
@@ -330,26 +330,14 @@
           {
             "country": "MU",
             "name": "Mauritius",
-            "position": 16,
-            "movement": -7
+            "position": 19,
+            "movement": -6
           },
           {
             "country": "JO",
             "name": "Jordan",
-            "position": 30,
-            "movement": -5
-          },
-          {
-            "country": "GD",
-            "name": "Grenada",
-            "position": 55,
-            "movement": 0
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 131,
-            "movement": -128
+            "position": 33,
+            "movement": -4
           }
         ]
       },
@@ -358,17 +346,17 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 40,
-            "movement": 19
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 55,
+            "country": "KE",
+            "name": "Kenya",
+            "position": 45,
             "movement": null,
             "status": "new"
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 81,
+            "movement": -41
           }
         ]
       },

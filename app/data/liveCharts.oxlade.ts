@@ -45,13 +45,13 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-10";
+  export const liveChartsUpdated = "2026-12-11";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-10T22:53Z";
+  export const liveChartsBuiltAt = "2026-12-11T15:14Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Deezer","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -62,34 +62,34 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 48,
-            "movement": 17
-          },
-          {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 50,
-            "movement": -2
+            "position": 44,
+            "movement": 5
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 55,
+            "movement": -1
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 65,
-            "movement": 0
+            "position": 66,
+            "movement": -1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 77,
-            "movement": -3
+            "position": 76,
+            "movement": -2
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 179,
-            "movement": 10
+            "position": 183,
+            "movement": -10
           }
         ]
       },
@@ -101,19 +101,6 @@
             "country": "TD",
             "name": "Chad",
             "position": 50,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 38,
             "movement": null,
             "status": "new"
           }
@@ -137,18 +124,6 @@
             "position": 16,
             "movement": null,
             "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 186,
-            "movement": -136
           }
         ]
       }
