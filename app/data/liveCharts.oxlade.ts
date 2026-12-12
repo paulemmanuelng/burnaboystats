@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-11";
+  export const liveChartsUpdated = "2026-12-12";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-11T15:14Z";
+  export const liveChartsBuiltAt = "2026-12-12T09:41Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","iTunes"];
@@ -62,47 +62,34 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 6,
+            "movement": 170
+          },
+          {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 44,
-            "movement": 5
+            "position": 42,
+            "movement": 1
           },
           {
             "country": "CV",
             "name": "Cape Verde",
             "position": 55,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 66,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 76,
+            "position": 75,
             "movement": -2
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 183,
-            "movement": -10
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 50,
-            "movement": null,
-            "status": "new"
           }
         ]
       }
@@ -112,16 +99,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/81015160c51d43ed5f8e15f07f39e9c0/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "KOLO",
+    "title": "DKT",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 16,
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 78,
             "movement": null,
             "status": "new"
           }
@@ -129,8 +116,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-10",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-12",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/736bc83960f36a6abbafd16418af709d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "How Can I Forget",
@@ -142,8 +129,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 102,
-            "movement": -13
+            "position": 79,
+            "movement": 23
           }
         ]
       }
@@ -162,8 +149,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 171,
-            "movement": -8
+            "position": 195,
+            "movement": -24
           }
         ]
       }

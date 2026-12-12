@@ -2039,6 +2039,24 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 157
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 188
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 158
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Hello",
+    "platform": "Shazam",
+    "position": 102
   }
 ];
   
