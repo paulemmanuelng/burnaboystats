@@ -33,18 +33,25 @@ const EMBED_SLUG_PATTERN = embedSlugs.join("|");
 // order of every other pair is answered before these rules, by the generated
 // list, which sends it straight to the canonical order on FaveIQ.
 // /records/tours/revenue stays (reshaped); only its by-country page moved.
+// Each bare address has its own exact rule, and the rules below them take
+// :path+, never :path*. Vercel's production routing writes an empty :path* out
+// as a trailing slash: on 12 Dec, just after S2 merged, /afrobeats answered
+// faveiq.com/afrobeats/ and FaveIQ sent a second 308. Next's own reading, which
+// the tests run, drops the empty segment, so only the rules' shape can be held.
 const FAVEIQ = "https://faveiq.com";
 const FAVEIQ_REDIRECTS = [
-  { source: "/afrobeats/:path*", destination: `${FAVEIQ}/afrobeats/:path*`, permanent: true },
+  { source: "/afrobeats", destination: `${FAVEIQ}/afrobeats`, permanent: true },
+  { source: "/afrobeats/:path+", destination: `${FAVEIQ}/afrobeats/:path+`, permanent: true },
   { source: "/compare", destination: `${FAVEIQ}/afrobeats/compare`, permanent: true },
   {
     source: "/compare/:path((?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)",
     destination: `${FAVEIQ}/afrobeats/compare/:path`,
     permanent: true,
   },
+  { source: "/records/tours/revenue/countries", destination: `${FAVEIQ}/afrobeats/box-office/countries`, permanent: true },
   {
-    source: "/records/tours/revenue/countries/:path*",
-    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path*`,
+    source: "/records/tours/revenue/countries/:path+",
+    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path+`,
     permanent: true,
   },
 ];

@@ -136,6 +136,27 @@ describe("launch day: what is Burna Boy's stays here", () => {
     for (const path of ["/api/v1/board", "/api/v1/compare/view?a=wizkid&b=davido", "/api/v1/methodology", "/comparex", "/afrobeats-board", "/records/tours/revenue/countries-x"])
       expect(await answer(path), path).toEqual(STAYS);
   });
+
+  it("no rule to FaveIQ ends in an optional catch-all, and each bare address has its own exact rule", async () => {
+    // Vercel's production routing writes an empty :path* out as a trailing
+    // slash. On 12 Dec, just after S2 merged, /afrobeats answered
+    // https://faveiq.com/afrobeats/ and FaveIQ sent a second 308 to /afrobeats;
+    // /records/tours/revenue/countries did the same. answer() runs Next's own
+    // reading, which drops the empty segment and passed both, so the rules'
+    // shape is held here as well.
+    const optionalCatchAll = /:\w+\*/;
+    const rules = ((await nextConfig.redirects?.()) ?? []).filter((r: { destination: string }) => r.destination.startsWith(`${FAVEIQ}/`));
+    expect(rules.length, "the pair list and the four kinds of moved page").toBeGreaterThan(otherPairs.length);
+    for (const r of rules) expect(r.destination, r.source).not.toMatch(optionalCatchAll);
+    const bare: [string, string][] = [
+      ["/afrobeats", `${FAVEIQ}/afrobeats`],
+      ["/compare", `${FAVEIQ}/afrobeats/compare`],
+      ["/records/tours/revenue/countries", `${FAVEIQ}/afrobeats/box-office/countries`],
+    ];
+    for (const [from, twin] of bare) expect(rules.find((r: { source: string }) => r.source === from)?.destination, from).toBe(twin);
+    // Negative control: the two rules as #561 merged them.
+    for (const merged of [`${FAVEIQ}/afrobeats/:path*`, `${FAVEIQ}/afrobeats/box-office/countries/:path*`]) expect(merged).toMatch(optionalCatchAll);
+  });
 });
 
 describe("launch day: faveiqMove.ts answers a link the way the redirects do", () => {
