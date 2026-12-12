@@ -103,17 +103,24 @@ const VIEWS: [string, Record<string, string>, { ng?: boolean; feat?: boolean }][
 ];
 
 describe("fix 35: the summary counts every priced market, the fold included", () => {
-  it("premise: Burna Boy vs Wizkid folds a tail, so the rows on screen are not the pair", () => {
-    const c = compare(artistBySlug("burna-boy")!, artistBySlug("wizkid")!, { includeFeatures: true });
+  // Burna Boy vs Wizkid, fix 35's own pair, folds nothing since 13 Nov 2026:
+  // Wizkid's Norwegian 2× Platinum made Norway a shared row, leaving Burna Boy
+  // six rows of his own, and a side folds only past six (compare()). Burna Boy
+  // vs CKay folds a tail, so it carries the premise.
+  it("premise: Burna Boy vs CKay folds a tail, so the rows on screen are not the pair", () => {
+    const c = compare(artistBySlug("burna-boy")!, artistBySlug("ckay")!, { includeFeatures: true });
     expect(c.collapsed.length).toBeGreaterThan(0);
-    expect(marketSummary(c.rows).priced).toBeLessThan(counted("burna-boy", "wizkid").priced);
+    expect(marketSummary(c.rows).priced).toBeLessThan(counted("burna-boy", "ckay").priced);
   });
 
   it("Burna Boy vs Wizkid reads fix 35's sentence, in the lede's words, before the table", async () => {
     const page = await pairPage("burna-boy-vs-wizkid");
     const s = counted("burna-boy", "wizkid");
     // The figures are the independent count's; the words are fix 35's.
-    expect(summaryOf(page)).toBe(`Burna Boy leads ${s.a} of the ${s.priced} priced markets; Wizkid leads ${s.b}. Colombia is listed, not priced ¹.`);
+    // Belgium has been level since 9 Dec 2026 (120,000 units each: "Dai Dai"'s
+    // Platinum step, Ultratop 24/11/2026), so the sentence carries fix 35's
+    // level clause, read from the independent count like the rest.
+    expect(summaryOf(page)).toBe(`Burna Boy leads ${s.a} of the ${s.priced} priced markets; Wizkid leads ${s.b}${s.level ? `; ${s.level} level` : ""}. Colombia is listed, not priced ¹.`);
     // No typed figures: a cert sweep moves them, and the line above reads them
     // from the engine. (On 14 Oct 2026 they were fix 35's own example.)
     // The lead clause is the bold one.
@@ -121,14 +128,17 @@ describe("fix 35: the summary counts every priced market, the fold included", ()
     // The row sits directly before the table's heading, and the table follows.
     const row = page.querySelector(`.${styles.summaryRow}`)!;
     expect(row.nextElementSibling?.id).toBe("country-table");
-    expect(row.textContent).not.toMatch(/\blevel\b/);
+    // "level" only when a market is level.
+    expect(/\blevel\b/.test(row.textContent ?? "")).toBe(s.level > 0);
   });
 
   it("on every 10th pair, in all three views, the rendered numbers equal the independent count", async () => {
     const pairs = allPairs().filter((_, i) => i % 10 === 0);
     const bvw = allPairs().find(([x, y]) => x.slug === "burna-boy" && y.slug === "wizkid")!;
+    // A pair that folds a tail, whatever the 10th-pair sample holds.
+    const bvc = allPairs().find(([x, y]) => x.slug === "burna-boy" && y.slug === "ckay")!;
     let checked = 0;
-    for (const [a, b] of [bvw, ...pairs]) {
+    for (const [a, b] of [bvw, bvc, ...pairs]) {
       for (const [label, sp, view] of VIEWS) {
         const page = await query({ a: a.slug, b: b.slug, ...sp });
         const want = counted(a.slug, b.slug, view);
@@ -238,10 +248,28 @@ describe("negative control: the rows on screen alone", () => {
   it("fix 35's false sentence is what the shipped table's rows give, and the page never prints it", async () => {
     // J2-5's summary as first drawn, quoted by fix 35 (fixes-2026-10-08.md):
     // "Burna Boy leads 10 of the 23 priced markets" — the count of the rows
-    // the shipped page drew (compare().rows), the fold left out.
+    // the shipped page drew (compare().rows), the fold left out. The rows give
+    // 11 since 4 Nov 2026: "Dai Dai"'s Portuguese 3× Platinum (AFP's week-44
+    // TOP) put Burna Boy ahead in Portugal, 209,000 units to One Dance's
+    // 200,000, where he trailed 184,000 to 200,000.
+    // The rows gave 11 of the 23 until 13 Nov 2026, when Wizkid's Norwegian
+    // 2× Platinum made Norway a shared row and the pair stopped folding:
+    // Burna Boy's own rows fell from seven (RIAA Latin, AT, TR, NO, CZ, HU,
+    // SK) to six, and a side folds only past six. Its rows are now the whole
+    // pair, so the mechanism is checked on Burna Boy vs CKay, which folds.
     const CANVAS = "Burna Boy leads 10 of the 23 priced markets";
-    const shipped = marketSummary(compare(artistBySlug("burna-boy")!, artistBySlug("wizkid")!, { includeFeatures: true }).rows);
-    expect(`Burna Boy leads ${shipped.a} of the ${shipped.priced} priced markets`).toBe(CANVAS);
-    expect(summaryOf(await pairPage("burna-boy-vs-wizkid"))).not.toContain(CANVAS);
+    const ROWS_4_NOV = "Burna Boy leads 11 of the 23 priced markets";
+    const summary = summaryOf(await pairPage("burna-boy-vs-wizkid"));
+    expect(summary).not.toContain(CANVAS);
+    expect(summary).not.toContain(ROWS_4_NOV);
+
+    const c = compare(artistBySlug("burna-boy")!, artistBySlug("ckay")!, { includeFeatures: true });
+    const rows = marketSummary(c.rows);
+    const ROWS_ONLY = `Burna Boy leads ${rows.a} of the ${rows.priced} priced markets`;
+    const want = counted("burna-boy", "ckay");
+    expect(rows.priced).toBeLessThan(want.priced);
+    const bvc = summaryOf(await pairPage("burna-boy-vs-ckay"));
+    expect(bvc).toContain(`Burna Boy leads ${want.a} of the ${want.priced} priced markets`);
+    expect(bvc).not.toContain(ROWS_ONLY);
   });
 });

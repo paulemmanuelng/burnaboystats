@@ -1475,6 +1475,588 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 50
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 39
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 83
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 59
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 43
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 81
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 57
+  },
+  {
+    "date": "2026-11-06",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 87
+  },
+  {
+    "date": "2026-11-06",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 54
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 48
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 93
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 41
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 49
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 95
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 29
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 63
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 98
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 29
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 58
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 100
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 57
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 101
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 57
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 53
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 103
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 53
+  },
+  {
+    "date": "2026-11-13",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 103
+  },
+  {
+    "date": "2026-11-13",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 53
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 27
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 99
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 48
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 74
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 105
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 48
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 44
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 97
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 35
+  },
+  {
+    "date": "2026-11-17",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 100
+  },
+  {
+    "date": "2026-11-17",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 63
+  },
+  {
+    "date": "2026-11-18",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 49
+  },
+  {
+    "date": "2026-11-18",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 103
+  },
+  {
+    "date": "2026-11-18",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 63
+  },
+  {
+    "date": "2026-11-19",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 104
+  },
+  {
+    "date": "2026-11-19",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 63
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 63
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 110
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 63
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 98
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 121
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 63
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 37
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 130
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 46
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 82
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 137
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 64
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 50
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 141
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 85
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 145
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 91
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 41
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 145
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 79
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 145
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 79
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 72
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 138
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 78
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 142
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 70
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 124
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 70
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 124
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 92
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 121
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 92
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 131
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 114
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 135
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 136
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 147
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 109
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 165
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 87
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 172
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 122
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 175
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 130
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 176
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 157
+  },
+  {
+    "date": "2026-12-11",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 179
+  },
+  {
+    "date": "2026-12-11",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 157
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 188
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 158
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Hello",
+    "platform": "Shazam",
+    "position": 102
   }
 ];
   

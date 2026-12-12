@@ -947,6 +947,474 @@
     "release": "Raindance",
     "platform": "Spotify",
     "position": 68
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 31
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 74
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 32
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 74
+  },
+  {
+    "date": "2026-11-06",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 34
+  },
+  {
+    "date": "2026-11-06",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 53
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 31
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 76
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 32
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 74
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 33
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 74
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 33
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 69
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 33
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 69
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 37
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 69
+  },
+  {
+    "date": "2026-11-13",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 38
+  },
+  {
+    "date": "2026-11-13",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 67
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 41
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 44
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 47
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 77
+  },
+  {
+    "date": "2026-11-17",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 47
+  },
+  {
+    "date": "2026-11-17",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 76
+  },
+  {
+    "date": "2026-11-18",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 48
+  },
+  {
+    "date": "2026-11-18",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 61
+  },
+  {
+    "date": "2026-11-19",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 47
+  },
+  {
+    "date": "2026-11-19",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 61
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 49
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 81
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 50
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 81
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 56
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 77
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 54
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 78
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 60
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 67
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 62
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 73
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 61
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 91
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 59
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 95
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 58
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 104
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 68
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 113
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 72
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 113
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 72
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 117
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 79
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 117
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 80
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 98
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 45
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 47
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 50
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 80
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 49
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 103
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 53
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 112
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 54
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 90
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 58
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 71
+  },
+  {
+    "date": "2026-12-11",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 60
+  },
+  {
+    "date": "2026-12-11",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 71
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Raindance",
+    "platform": "Shazam",
+    "position": 63
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Raindance",
+    "platform": "Spotify",
+    "position": 95
   }
 ];
   

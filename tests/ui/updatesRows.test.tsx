@@ -17,6 +17,7 @@ import { updates } from "../../app/data/updates";
 import { leadClause } from "../../app/lib/updateClause";
 import styles from "../../app/updates/updates.module.css";
 import { read, winning } from "../fixtures/cssRules";
+import { siteHref } from "../../app/lib/faveiqMove";
 
 /**
  * Job 4 · J4-8: the desktop /updates rows. The short date ("17 Sep", the
@@ -56,7 +57,9 @@ describe("J4-8: the desktop /updates rows", () => {
 
   it("one row per entry, in the feed's order", () => {
     expect(rows).toHaveLength(updates.length);
-    expect(rows.map((r) => r.getAttribute("href"))).toEqual(updates.map((u) => u.href));
+    // An entry's href is kept as written (its RSS guid); one into a page that
+    // moved to FaveIQ (S2) is drawn as FaveIQ's address.
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual(updates.map((u) => siteHref(u.href)));
   });
 
   it("the short date, computed from each entry, then its tag in the same column", () => {

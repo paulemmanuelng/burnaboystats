@@ -33,7 +33,7 @@ import { cars, totalValueUsd } from "../app/data/cars";
  */
 
 describe("handoff checklist — data integrity", () => {
-  it("counts 250 certifications across 26 countries", () => {
+  it("counts 256 certifications across 27 countries", () => {
     const certs = allItems.reduce((n, item) => n + item.certs.length, 0);
     const countries = new Set(allItems.flatMap((i) => i.certs.map((c) => c.c))).size;
 
@@ -49,14 +49,30 @@ describe("handoff checklist — data integrity", () => {
     // 250 -> 251 and 26 -> 27 on 7 Oct 2026: "Dai Dai" Turkey Diamond, Sony
     // Music Türkiye's label plaque (Turkey has no register; owner's ruling).
     // Colombia Gold -> Platinum the same day is an upgrade.
-    expect(certs).toBe(251);
+    // 251 -> 252 on 13 Nov 2026: "Sekkle Down" UK Silver, the BPI register's
+    // card read by Paul by hand; the UK was his already, so 27 holds.
+    // 252 -> 253 on 18 Nov 2026: "Dai Dai" New Zealand Gold, RMNZ's register
+    // (2026-10-22); New Zealand was his already, so 27 holds.
+    // 253 -> 254 on 21 Nov 2026: "Last Last" Portugal Platinum, AFP/Audiogest's
+    // card of October's Platinum awards (posted 21 Nov, read by Paul by hand);
+    // Portugal was his already, so 27 holds.
+    // 254 -> 253 the same day: "Last Last" South Africa Platinum taken off on the
+    // owner's word until he finds a source (no register or source was ever
+    // named; RiSA's register holds no row). South Africa keeps his four other
+    // plaques, so 27 holds.
+    // 253 -> 255 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand"
+    // Portugal Platinum, Audiogest's emailed reply to a fan (relayed by Paul,
+    // counted on his ruling of 21 Nov 2026); Portugal was his already, so 27 holds.
+    // 255 -> 256 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ,
+    // 2026-12-03); New Zealand was his already, so 27 holds.
+    expect(certs).toBe(256);
     expect(countries).toBe(27); // Czechia joined at 26; Turkey makes 27
     // The page-facing helpers must agree with the raw reduce.
     expect(totalAwards()).toBe(certs);
     expect(certCountryCount).toBe(Object.keys(CERT_COUNTRIES).length);
   });
 
-  it("splits into 8 Diamond / 106 Platinum / 103 Gold / 34 Silver", () => {
+  it("splits into 8 Diamond / 112 Platinum / 101 Gold / 35 Silver", () => {
     // 6 Aug 2026: “Dai Dai” Portugal upgraded Gold → Platinum (AFP week-31 PDF).
     const byLevel = (level: string) =>
       allItems.reduce((n, i) => n + i.certs.filter((c) => c.level === level).length, 0);
@@ -89,7 +105,25 @@ describe("handoff checklist — data integrity", () => {
     // 22 Oct 2026: "Dai Dai" Poland Gold -> Platinum — ZPAV's platynowe płyty
     // list of 21.10.2026 carries the row (the Gold, 26.08.2026, is the step
     // below): Platinum 105 -> 106, Gold 104 -> 103. An upgrade, so the total is unchanged.
-    expect(byLevel("Platinum")).toBe(106); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL
+    // 20 Nov 2026: "Ginger" (Wizkid ft. Burna Boy) Canada Gold -> Platinum —
+    // Music Canada's register, "November 20, 2026 | Platinum Single | Wizkid,
+    // Burna Boy | Ginger": Platinum 106 -> 107, Gold 104 -> 103. An upgrade, so
+    // the total is unchanged.
+    // 21 Nov 2026: "Last Last" Portugal Platinum, a new plaque (Audiogest's card
+    // of October's Platinum awards): Platinum 107 -> 108. The same day "Last
+    // Last" South Africa Platinum came off, on the owner's word until he finds a
+    // source: Platinum 108 -> 107.
+    // 23 Nov 2026: "For My Hand" Portugal Platinum, a new plaque (Audiogest's
+    // emailed reply to a fan): Platinum 107 -> 108.
+    // 25 Nov 2026: "Gbona" Portugal Gold -> Platinum and "Location" Portugal Gold
+    // -> 2x Platinum (Audiogest's full list, both issued 12 Jul 2024): Platinum
+    // 108 -> 110, Gold 104 -> 102. Upgrades, so the total is unchanged.
+    // 9 Dec 2026: "Dai Dai" Belgium Gold -> Platinum (Ultratop, 24/11/2026):
+    // Platinum 110 -> 111, Gold 102 -> 101; "Bank On It" New Zealand Gold
+    // (RMNZ, 2026-12-03), a new plaque: Gold 101 -> 102. Later the same day,
+    // "Dai Dai" Italy Gold -> Platinum (FIMI, week 49/2026): Platinum 111 ->
+    // 112, Gold 102 -> 101. An upgrade, so the total is unchanged.
+    expect(byLevel("Platinum")).toBe(112); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026)
     // 23 Sep 2026 (TCSN, 21 Feb 2026 capture): Gold 98 -> 103 — No Panic, Buy
     // You Life, 28 Grams and Born Winner new, "Ye" NG up from Silver. Silver
     // 31 -> 35 — No Sign of Weakness (the song), Change Your Mind, Empty
@@ -99,11 +133,16 @@ describe("handoff checklist — data integrity", () => {
     // an upgrade, so the total is unchanged.
     // 30 Sep 2026: "Alone" Portugal Gold, a new plaque (AFP's award card): Gold 104 -> 105.
     // 4 Oct 2026: "Dai Dai" Denmark Gold, a new plaque (Hitlisten, Uge 38): Gold 105 -> 106.
-    expect(byLevel("Gold")).toBe(103); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL
-    expect(byLevel("Silver")).toBe(34); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold
+    // 18 Nov 2026: "Dai Dai" New Zealand Gold, a new plaque (RMNZ, 2026-10-22): Gold 103 -> 104.
+    // 20 Nov 2026: "Ginger" Canada Gold -> Platinum (Music Canada): Gold 104 -> 103.
+    // 23 Nov 2026: "On the Low" Portugal Gold, a new plaque (Audiogest's emailed reply to a fan): Gold 103 -> 104.
+    // 104 -> 102 on 25 Nov 2026: "Gbona" and "Location" in Portugal moved up to Platinum.
+    // 102 -> 101 on 9 Dec 2026: "Dai Dai" in Italy moved up to Platinum (FIMI, week 49/2026).
+    expect(byLevel("Gold")).toBe(101); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL, + Dai Dai NZ, − Ginger CA, + On the Low PT, − Gbona PT, − Location PT, − Dai Dai BE, + Bank On It NZ, − Dai Dai IT
+    expect(byLevel("Silver")).toBe(35); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold; + Sekkle Down UK (13 Nov 2026)
 
     const sum = byLevel("Diamond") + byLevel("Platinum") + byLevel("Gold") + byLevel("Silver");
-    expect(sum).toBe(251);
+    expect(sum).toBe(256); // 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
   });
 
   // A test NAME is not an assertion, which is how this one came to read "280
@@ -148,7 +187,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 85 award wins from 251 nominations across 51 bodies", () => {
+  it("counts 85 award wins from 252 nominations across 51 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -212,7 +251,11 @@ describe("handoff checklist — data integrity", () => {
     // (tests/los40Awards.test.ts).
     // 250 -> 251 and a 51st body on 23 Oct 2026: the Billboard Latin Music
     // Awards' Crossover Artist of the Year, a win (see the wins note above).
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1);
+    // 251 -> 252 on 18 Nov 2026: the 69th Grammy Awards, Best Global Music
+    // Performance for "Dai Dai" (with Shakira), on the Recording Academy's own
+    // artist page (announced 16 Nov). Ceremony 7 Feb 2027, Crypto.com Arena —
+    // pending. The Grammys are already a body, so the count of bodies holds.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
     expect(ceremonyCount).toBe(51);

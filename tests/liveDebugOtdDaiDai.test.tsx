@@ -292,7 +292,10 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
       "After four straight weeks it slipped to No. 3, then took the chart back for three weeks — the issues of 22 and 29 August and 5 September — seven weeks at No. 1 in all. On the Global 200 Excl. US it ran ten straight weeks at No. 1, 4 July to 5 September.",
     );
     expect(body(d, 5)).toContain(`The song was certified in its own right — ${plaqueSentence("en")}.`);
-    expect(plaqueSentence("en")).toContain(`${plaqueX("CA")}× Platinum in Canada, Spain and Portugal, ${plaqueX("US")}× Platinum (Latin) in the US`);
+    // Portugal's 3× (AFP's week-44 TOP, "3PL", read 4 Nov 2026) leads the
+    // multiples; Canada and Spain share the 2×.
+    expect(plaqueX("PT")).toBe(3);
+    expect(plaqueSentence("en")).toContain(`${plaqueX("PT")}× Platinum in Portugal, ${plaqueX("CA")}× Platinum in Canada and Spain, ${plaqueX("US")}× Platinum (Latin) in the US`);
     // Anchored to RIAA's database (award 454813, "19X PLATINO", 6 Oct 2026).
     expect(plaqueX("US")).toBe(19);
     // Denmark's Gold (Hitlisten, 4 Oct 2026) is the newest Gold and closes the
@@ -302,11 +305,19 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     // after it; Italy, which followed Czechia's Gold, now opens the Golds.
     // Poland's Platinum (ZPAV's platynowe płyty list of 21.10.2026, read
     // 22 Oct 2026) is the newest and closes the Platinums; Belgium, which
-    // followed Poland's Gold and Austria, is the second Gold.
-    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic and Poland, and Gold in Italy, Belgium, .*, the UK and Denmark$/);
-    // Negative controls: neither Czechia nor Poland is among the Golds.
+    // followed Poland's Gold and Austria, is the second Gold. New Zealand's
+    // Gold (RMNZ's register, 2026-10-22, read 18 Nov 2026) now closes the
+    // Golds, after Denmark's. Belgium's Platinum (Ultratop, 24/11/2026, read
+    // 9 Dec 2026 from Paul's own browser) is now the newest Platinum and closes
+    // the Platinums, after Poland's; it has left the Golds. Italy's Platinum
+    // (FIMI's week 49/2026, read 9 Dec 2026) came after Belgium's: it closes
+    // the Platinums and has left the Golds, which Germany now opens.
+    expect(plaqueSentence("en")).toMatch(/^Diamond in France and Turkey, .*, Platinum in .*, Sweden, Colombia, the Czech Republic, Poland, Belgium and Italy, and Gold in Germany, the UK, Denmark and New Zealand$/);
+    // Negative controls: neither Czechia, Poland, Belgium nor Italy is among the Golds.
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Czech/);
     expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Poland/);
+    expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Belgium/);
+    expect(plaqueSentence("en")).not.toMatch(/Gold in [^]*Italy/);
   });
 
   it("Spanish: the same facts, in its own words", () => {
@@ -320,7 +331,7 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     expect(body(d, 5)).toContain(`La canción ganó sus propias certificaciones: ${plaqueSentence("es")}.`);
     // 19× is past MULTIPLE_ES's words, so the multiple prints as a figure (RIAA
     // Latin, 6 Oct 2026; it read "séxtuple platino" at 6×).
-    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, doble platino en Canadá, España y Portugal, 19× platino \(latino\) en Estados Unidos, .*, y oro en .*, el Reino Unido y Dinamarca$/);
+    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, triple platino en Portugal, doble platino en Canadá y España, 19× platino \(latino\) en Estados Unidos, .*, y oro en .*, el Reino Unido, Dinamarca y Nueva Zelanda$/);
     expect(plaqueSentence("es")).not.toContain("séxtuple platino");
   });
 

@@ -170,8 +170,12 @@ describe("the embed widgets render the data's own figures", () => {
       ".body{font-size:var(--type-small);line-height:var(--type-small-lh);color:var(--text-body);margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}";
     const clamped = renderEmbed("latest")!.replace(/\.body\{[^}]*\}/, SHIPPED_BODY);
     expect(cutProblems(clamped)).toEqual(["line-clamp", "overflow:hidden"]);
-    // Two real entries run together: longer than the feed's cap allows.
-    const long = { ...updates[0], text: `${updates[0].text} ${updates[1].text}` };
+    // Two real entries run together: longer than the feed's cap allows. The two
+    // longest, not the newest two: on 9 Dec 2026 the newest pair ("Bank On It"
+    // and "Dai Dai" certifications) ran together still fit the 300 characters
+    // the box is sized for, and the control stopped failing.
+    const [first, second] = updates.slice().sort((x, y) => y.text.length - x.text.length);
+    const long = { ...first, text: `${first.text} ${second.text}` };
     const found = oversize([long]);
     expect(found).toHaveLength(1);
     expect(found[0]).toMatch(new RegExp(`^${long.date}: \\d+ characters$`));

@@ -413,6 +413,222 @@
     "release": "SLICK",
     "platform": "Shazam",
     "position": 134
+  },
+  {
+    "date": "2026-11-04",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 141
+  },
+  {
+    "date": "2026-11-05",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 137
+  },
+  {
+    "date": "2026-11-06",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 150
+  },
+  {
+    "date": "2026-11-07",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 157
+  },
+  {
+    "date": "2026-11-08",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 161
+  },
+  {
+    "date": "2026-11-09",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 170
+  },
+  {
+    "date": "2026-11-10",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 178
+  },
+  {
+    "date": "2026-11-11",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 185
+  },
+  {
+    "date": "2026-11-12",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 157
+  },
+  {
+    "date": "2026-11-13",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 140
+  },
+  {
+    "date": "2026-11-14",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 138
+  },
+  {
+    "date": "2026-11-15",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 132
+  },
+  {
+    "date": "2026-11-16",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 124
+  },
+  {
+    "date": "2026-11-17",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 120
+  },
+  {
+    "date": "2026-11-18",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 122
+  },
+  {
+    "date": "2026-11-19",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 89
+  },
+  {
+    "date": "2026-11-20",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 100
+  },
+  {
+    "date": "2026-11-21",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 108
+  },
+  {
+    "date": "2026-11-22",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 123
+  },
+  {
+    "date": "2026-11-23",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 130
+  },
+  {
+    "date": "2026-11-24",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 131
+  },
+  {
+    "date": "2026-11-25",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 129
+  },
+  {
+    "date": "2026-11-26",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 131
+  },
+  {
+    "date": "2026-11-27",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 128
+  },
+  {
+    "date": "2026-11-28",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 127
+  },
+  {
+    "date": "2026-11-29",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 131
+  },
+  {
+    "date": "2026-11-30",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 132
+  },
+  {
+    "date": "2026-12-01",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 132
+  },
+  {
+    "date": "2026-12-02",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 138
+  },
+  {
+    "date": "2026-12-03",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 148
+  },
+  {
+    "date": "2026-12-04",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 160
+  },
+  {
+    "date": "2026-12-05",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 162
+  },
+  {
+    "date": "2026-12-06",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 168
+  },
+  {
+    "date": "2026-12-07",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 177
+  },
+  {
+    "date": "2026-12-08",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 184
+  },
+  {
+    "date": "2026-12-09",
+    "release": "SLICK",
+    "platform": "Shazam",
+    "position": 199
   }
 ];
   

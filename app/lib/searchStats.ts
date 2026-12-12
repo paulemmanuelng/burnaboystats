@@ -13,7 +13,6 @@ import { albums } from "../data/albums";
 import { songs } from "../data/songs";
 import { updates } from "../data/updates";
 import { findings } from "./analysisFindings";
-import { revenueByCountry } from "./revenueByCountry";
 
 /**
  * The one-line figure each search result carries on its right.
@@ -42,8 +41,8 @@ export const searchStats: Record<string, string> = {
   "/records/tours": tours.find((t) => t.record)?.gross ?? "",
   "/records/tours/map": `${performedCountryCount} countries`,
   "/music/listeners": `${cityCount} cities`,
-  "/records/tours/revenue": `${revenueShows.length} shows`,
-  "/records/tours/revenue/countries": `${revenueByCountry().countryCount} countries`,
+  // His shows alone since launch day (S2): the full board moved to FaveIQ.
+  "/records/tours/revenue": `${revenueShows.filter((s) => s.artist === "Burna Boy").length} shows`,
   "/records/tours/festivals": String(festivals.length + concerts.length + otherShows.length),
   "/records/africas-biggest": `${statBoxes.length} boards`,
   "/records/cars": totalValueReported,

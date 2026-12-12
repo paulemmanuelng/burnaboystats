@@ -137,6 +137,22 @@ export const COUNTRIES: Record<string, Country> = {
   // application form: "Silver, Gold, Platinum or Multi-Platinum") even though
   // the register currently displays no Silver awards for anyone. Do not "clean
   // up" NG entries against the register — see PR #97 and its correction comment.
+  // Those quotes are the page as read in Aug–Sep 2026. Between 30 Sep and 27 Oct
+  // 2026 TurnTable rebuilt it: the date column now reads "Eligibility Date" (was
+  // "Certified Date"), the Display tab is gone, and the Application tab, which
+  // takes requests by email, publishes the thresholds instead of the old form —
+  // singles 1 unit = 150 streams, Silver 25,000 / Gold 50,000 / Platinum 100,000
+  // units; albums (an EP included) 1 unit = 1,500 streams, Silver 12,500 /
+  // Gold 25,000 / Platinum 50,000 (certThresholds.ts prices both). Every row
+  // still shows "Claim plaque", none "Certified". The 500 rows served have not
+  // changed since Feb 2026: they are the first 500 of the 21 Feb 2026 list, which
+  // sorts by batch stamp and then id, not tier, so a row added under the current
+  // stamp is never shown, at any tier; and no state has held an album row since
+  // its two-row launch state of Feb 2023 (Wizkid's "Made in Lagos"). Since 14 Nov
+  // 2026 (Paul's ruling) TurnTable's own news articles count as the body's
+  // announcement where the register shows no row or a lower tier; the board's ten
+  // such plaques, on nine records, carry `source: "announcement"`
+  // (docs/sweeps/targeted-sweep-2026-11-14.md).
   NG: { name: "Nigeria", flag: "🇳🇬", body: "TurnTable (TCSN)", url: "https://turntablecharts.com/certification" },
   BR: { name: "Brazil", flag: "🇧🇷", body: "Pro-Música Brasil", url: "https://pro-musicabr.org.br/certificados/" },
   // "Música" with its accent, as the body and the threshold notes spell it
@@ -256,17 +272,17 @@ export const singles: Release[] = [
     // list with its 7 Oct 2026 upgrade — see there.)
     // (Czechia, which sat between Greece and Italy, moved to the end of the
     // list with its 21 Oct 2026 upgrade — see there.)
-    { c: "FR", level: "Diamond" }, { c: "HU", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "GR", level: "Platinum" }, { c: "IT", level: "Gold" },
+    { c: "FR", level: "Diamond" }, { c: "HU", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "GR", level: "Platinum" },
+    // (Italy, which sat here after Greece, moved to the end of the list with
+    // its week-49 2026 upgrade — see there.)
     // (Poland, which sat between Italy and Austria, moved to the end of the
     // list with its 22 Oct 2026 upgrade — see there.)
     // IFPI Austria's own Gold & Platin database, searched by title on 3 Sep 2026:
     // "Shakira & Burna Boy | Dai Dai | Single | PLATIN | Sony | 03.09.2026",
     // one row and the credit matches. Austrian Platinum for a single is 30,000.
     { c: "AT", level: "Platinum" },
-    // Ultratop (BRMA) lists it at 10/08/2026: Goud on ultratop.be/nl/goud-platina/2026/singles;
-    // the page sits behind a Cloudflare bot check, so it was read 19 Sep 2026 from
-    // Paul's own browser (screenshot of the body's page, URL in frame).
-    { c: "BE", level: "Gold" },
+    // (Belgium, which sat here between Austria and Sweden, moved to the end of
+    // the list with its 24 Nov 2026 upgrade — see there.)
     // Grammotex record for "SHAKIRA & BURNA BOY — DAI DAI" (ISRC USQX92602558, sart
     // 15311162): "Guld/Platina: Platina - cert.nr 11317 - 2026-09-18", read 20 Sep
     // 2026 at sys2.grammotex.se/netdata/grp006.MBR/artdata?sart=15311162 (http only).
@@ -297,13 +313,6 @@ export const singles: Release[] = [
     // above the 1× Platino of week 30 and the Oro of week 27. Moved to the end
     // of the list with the upgrade, as the newest award.
     { c: "ES", level: "Platinum", x: 2 },
-    // PT upgraded Platinum -> 2x Platinum, read 29 Sep 2026 in AFP/Audiogest's own
-    // weekly TOP, "Semana 39 de 2026, 18/9/2026 até 24/9/2026" (file_2026-09-29-
-    // 11-56-20.pdf from audiogest.pt/tops-semanais-2026, downloaded by hand): "4 4 1
-    // 19 2PL Dai Dai Shakira & Burna Boy SONY/WARNER (50/50)" in both the Top 200
-    // Singles and the Top 200 Streams, where week 38 read PL. Moved to the end of
-    // the list with the upgrade, as the newest award.
-    { c: "PT", level: "Platinum", x: 2 },
     // DK Gold, read 15 Oct 2026 in IFPI Danmark's own register
     // (http://ifpi.dk/certificeringer-0, page 0 of the default order): "29.09.2026.
     // | Shakira, Burna Boy | Dai Dai | Sony Music | Track | Guld", <time
@@ -393,12 +402,78 @@ export const singles: Release[] = [
     // per title per country at its CURRENT tier, so the Platinum replaces the
     // Gold; moved to the end of the list with the upgrade, as the newest award.
     { c: "PL", level: "Platinum" },
+    // PT upgraded 2x Platinum -> 3x Platinum, read 4 Nov 2026 in AFP/Audiogest's
+    // own weekly TOP, "Semana 44 de 2026, 23/10/2026 até 29/10/2026"
+    // (file_2026-11-04-11-05-29.pdf from audiogest.pt/tops-semanais-2026, posted
+    // 4 Nov and downloaded by hand): "11 10 1 24 3PL Dai Dai Shakira & Burna Boy
+    // SONY/WARNER (50/50)" in both the Top 200 Singles and the Top 200 Streams.
+    // The 2x was read 29 Sep in the Semana 39 TOP (file_2026-09-29-11-56-20.pdf):
+    // "4 4 1 19 2PL Dai Dai Shakira & Burna Boy SONY/WARNER (50/50)", where week
+    // 38 read PL. Weeks 40-43 were not read, so the 3x is dated by the week-44
+    // read. One plaque per title per country at its CURRENT tier, so the 3x
+    // replaces the 2x; moved to the end of the list with the upgrade, as the
+    // newest award.
+    { c: "PT", level: "Platinum", x: 3 },
+    // NZ Gold, read 18 Nov 2026 in RMNZ's own register, RadioScope's single
+    // certification search (radioscope.co.nz/2024/00/00/single-cert-search/,
+    // TablePress table 2052): "Shakira And Burna Boy | Dai Dai | Gold |
+    // 2026-10-22", the register's only Dai Dai row and its only step, so no
+    // lower tier stands below it. The 22 Oct batch was posted after the 11 Nov
+    // sweep read the register, whose newest row then was dated 8 Oct. Fan posts
+    // on X (17 Nov) were the lead; the register row is the source
+    // (docs/sweeps/targeted-sweep-2026-11-18.md). RMNZ's single Gold is 15,000
+    // units. Twentieth country for the song; New Zealand was already his.
+    { c: "NZ", level: "Gold" },
+    // BE upgraded Gold -> Platinum, read 9 Dec 2026 on Ultratop's 2026 singles
+    // award list (ultratop.be/nl/goud-platina/2026/singles), the roster Ultratop
+    // publishes for BRMA: "Shakira x Burna Boy | Dai dai | 10/08/2026: Goud |
+    // 24/11/2026: Platina". The page sits behind a Cloudflare bot check that
+    // this site's tooling never completes, so, like the Gold (read 19 Sep 2026),
+    // it was read from Paul's own browser: his screenshot of the body's page,
+    // URL in frame. The list's only Wayback capture since November (9 Nov 2026)
+    // predates the award. BRMA's single Platinum is 40,000 units. One plaque per
+    // title per country at its CURRENT tier, so the Platinum replaces the Gold;
+    // moved to the end of the list with the upgrade, as the newest award.
+    { c: "BE", level: "Platinum" },
+    // IT upgraded Gold -> Platinum, read 9 Dec 2026 in FIMI's own register, the
+    // search behind fimi.it/top-of-the-music/certificazioni/ (POST
+    // fimi.it/ajax/filter-certificazioni.php, formato=2, year 2026, "Dai Dai"):
+    // "DAI DAI | SHAKIRA & BURNA BOY | COLUMBIA / ATLANTIC | SME | platino 1° |
+    // Settimana 49 | Anno 2026 | Singoli Online", above the week-33 "oro" row
+    // read 17 Aug 2026. The register prints a week, not a day. FIMI's single
+    // Platinum is 200,000 units. One plaque per title per country at its
+    // CURRENT tier, so the Platinum replaces the Gold; moved to the end of the
+    // list with the upgrade, as the newest award.
+    { c: "IT", level: "Platinum" },
   ] },
   { title: "Last Last", year: 2022, certs: [
     { c: "CA", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 2 },
     { c: "NG", level: "Platinum", x: 5 }, { c: "US", level: "Platinum" }, { c: "AU", level: "Platinum" },
     { c: "FR", level: "Diamond" }, { c: "SE", level: "Platinum" }, { c: "CH", level: "Platinum" },
-    { c: "AT", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "ZA", level: "Platinum" },
+    { c: "AT", level: "Gold" }, { c: "DK", level: "Gold" },
+    // ZA Platinum — taken off on 21 Nov 2026, on the owner's word: "remove the
+    // south africa last last cert for now...keep it out of the site until i
+    // find a source". It came in on 1 Jul 2026 (commit b0f36ae9, "Certifications
+    // by year: add 2023") with no register or source named. RiSA's register,
+    // read in full on 17 Sep 2026, holds no "Last Last" row under any credit
+    // (docs/audits/freshness-2026-09/audit-batch4a-verdicts.json); it stayed
+    // then on his veto (batch 4a, PR #283). To restore it once a source turns
+    // up: `{ c: "ZA", level: "Platinum" }` back here, the 2023 row in
+    // certHistory below, and the feed line (docs/sourcing/RETRACTIONS.md, 14).
+    // PT Platinum, awarded in October 2026: AFP/Audiogest's own monthly card of
+    // the month's Platinum awards, slide 9 of 13 of its post of 21 Nov 2026 on
+    // instagram.com/audiogest (the same card is on its Facebook page), captioned
+    // "Preparado para conhecer que hits alcançaram o Galardão de Platina no mês
+    // passado?" — so last month, October 2026. The card reads "1ª PLATINA | Last
+    // Last | Burna Boy | Warner Music". Read by Paul by hand, from his
+    // screenshots of 21 Nov 2026 (refresh-1111/certs-1121/
+    // pt-last-last-audiogest-instagram-21nov.webp and
+    // pt-last-last-audiogest-facebook-card.webp;
+    // docs/sweeps/targeted-sweep-2026-11-21.md). AFP's single Platinum is 25,000
+    // units since 1 Jan 2024. A new plaque: the file held no Portuguese row for
+    // the song at any tier. Portugal was already his. Moved to the end of the
+    // list as the newest award.
+    { c: "PT", level: "Platinum" },
   ] },
   // Read body-by-body on 27 Aug 2026 — SNEP, Music Canada, BPI, IFPI Schweiz,
   // RIAA, ARIA, IFPI Danmark and TCSN each in their own register. The tiers
@@ -424,6 +499,31 @@ export const singles: Release[] = [
     { c: "NZ", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "SE", level: "Platinum" },
     { c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "DK", level: "Gold" },
     { c: "NG", level: "Gold" },
+    // PT Gold, awarded 2 Jun 2021 (logged as 2 Jun 2026 until 25 Nov 2026; see
+    // the end of this note). First read in AFP/Audiogest's emailed reply to a
+    // fan's enquiry, signed by its Operations Specialist and relayed by Paul on
+    // 23 Nov 2026 as a 9.8 s screen recording
+    // (refresh-1111/certs-1123/paul-video-1000011087.mp4, and its frame
+    // paul-video-1000011087-frame.png): "The following certifications have been
+    // awarded: - On the Low: Gold (2 June 2026) - For My Hand: Platinum (12 July
+    // 2024) - Last Last: Platinum (2 October 2026)". The reply names no artist;
+    // the three titles are his, and "Last Last"'s Platinum is the one
+    // Audiogest's October card prints as "Last Last | Burna Boy" (above). The
+    // body's own written answer, not a register row (Portugal keeps none) and
+    // not a published post; counted as Paul ruled on 21 Nov 2026 for
+    // Audiogest's emailed answers (docs/sweeps/targeted-sweep-2026-11-23.md).
+    // AFP's single Gold is 12,000 units since 1 Jan 2024. A new plaque: the
+    // file held no Portuguese row for the song. Portugal was already his.
+    // 25 Nov 2026: Audiogest's full list of every certification it has issued
+    // for Burna Boy, emailed to the same fan by its Operations Specialist and
+    // relayed by Paul as a screen recording
+    // (refresh-1111/certs-1125/pt-audiogest-burna-full-list-video.mp4), prints
+    // "1 | Gold | ON THE LOW | BURNA BOY | 02/06/2021" in its Issue Date column.
+    // The table is the body's own record, and its old-style capitals match its
+    // other 2020-2021 rows ("JERUSALEMA", "OWN IT"), so 2021 is the year and the
+    // reply's "2026" a slip. Level unchanged
+    // (docs/sweeps/targeted-sweep-2026-11-25.md).
+    { c: "PT", level: "Gold" },
   ] },
   // NG is GOLD since 23 Sep 2026: TCSN's own register, read in the raw Wayback
   // capture of 21 Feb 2026 (20260221224010id_), holds id 1956 "Ye | Burna Boy |
@@ -439,6 +539,12 @@ export const singles: Release[] = [
     { c: "NG", level: "Platinum", x: 4 }, { c: "CA", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" },
     { c: "SE", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "FR", level: "Gold" },
     { c: "AU", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "CH", level: "Gold" },
+    // PT Platinum, awarded 12 Jul 2024: the same Audiogest email as "On the
+    // Low"'s Portuguese Gold above, "For My Hand: Platinum (12 July 2024)"
+    // (docs/sweeps/targeted-sweep-2026-11-23.md). AFP's single Platinum is
+    // 25,000 units since 1 Jan 2024. A new plaque: the file held no Portuguese
+    // row for the song at any tier. Portugal was already his.
+    { c: "PT", level: "Platinum" },
   ] },
   { title: "City Boys", year: 2023, certs: [
     { c: "NG", level: "Platinum", x: 4 }, { c: "CA", level: "Platinum" }, { c: "FR", level: "Platinum" },
@@ -446,7 +552,11 @@ export const singles: Release[] = [
   ] },
   { title: "Gbona", year: 2018, cover: "https://cdn-images.dzcdn.net/images/cover/f270e126a51295c0042411f529b2f9d6/500x500-000000-80-0-0.jpg", certs: [
     { c: "FR", level: "Diamond" }, { c: "CA", level: "Platinum" }, { c: "CH", level: "Platinum" },
-    { c: "SE", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Gold" },
+    { c: "SE", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Gold" },
+    // PT Gold -> Platinum, issued 12 Jul 2024: Audiogest's full list for Burna
+    // Boy, 25 Nov 2026, "1 | Platinum | Gbona | Burna Boy | 12/07/2024" (see "On
+    // the Low"). An upgrade, so the count holds; the Gold stays in the log (2022).
+    { c: "PT", level: "Platinum" },
   ] },
   { title: "It's Plenty", year: 2022, cover: "https://cdn-images.dzcdn.net/images/cover/b1a616ee2bb150d5293c0d732ae4d516/500x500-000000-80-0-0.jpg", certs: [
     { c: "NG", level: "Platinum", x: 3 }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" },
@@ -633,6 +743,15 @@ export const singles: Release[] = [
   ] },
   { title: "Bank On It", year: 2020, cover: "https://cdn-images.dzcdn.net/images/cover/fd271b2967aa9a67f7cb23f956c58b10/500x500-000000-80-0-0.jpg", certs: [
     { c: "NG", level: "Silver" },
+    // NZ Gold, read 9 Dec 2026 in RMNZ's own register, RadioScope's single
+    // certification search (radioscope.co.nz/2024/00/00/single-cert-search/,
+    // TablePress table 2052): "Burna Boy | Bank On It | Gold | 2026-12-03", the
+    // register's only Bank On It row and its only step, so no lower tier stands
+    // below it. The 3 Dec batch was posted after the 18 Nov read. A fan post on
+    // X (4 Dec) was the lead; the register row is the source
+    // (docs/sweeps/targeted-sweep-2026-12-09.md). RMNZ's single Gold is 15,000
+    // units. The song's first plaque outside Nigeria; New Zealand was already his.
+    { c: "NZ", level: "Gold" },
   ] },
   { title: "If I'm Lying", year: 2023, cover: "https://cdn-images.dzcdn.net/images/cover/1120c9c53e59dcbaffb9d7f77908db16/500x500-000000-80-0-0.jpg", certs: [
     { c: "NG", level: "Silver" },
@@ -683,6 +802,17 @@ export const singles: Release[] = [
     { c: "FR", level: "Gold" },
   ] },
   { title: "Secret", credit: "feat. Jeremih & Serani", year: 2019, cover: "https://cdn-images.dzcdn.net/images/cover/3cfb4e9b823e7c1c610382ee27cb7575/500x500-000000-80-0-0.jpg", certs: [
+    { c: "UK", level: "Silver" },
+  ] },
+  // UK Silver, read off the BPI register's own award card by Paul by hand (his
+  // screenshot of bpi.co.uk, 13 Nov 2026): "BURNA BOY | SEKKLE DOWN | Format
+  // Single | ATLANTIC | Latest Certification 13.11.2026 | Released 11.12.2017 |
+  // Award Silver". The register's robots.txt bars all bots, so UK plaques are
+  // read by hand. His first plaque for the song. Titled and credited as Spotify
+  // prints his single, "Sekkle Down (feat. J Hus)" (2017); it is track 4 of
+  // Outside, so the cover resolver gives it that album's sleeve, as "Ye" has.
+  // docs/sweeps/targeted-sweep-2026-11-13.md.
+  { title: "Sekkle Down", credit: "feat. J Hus", year: 2017, certs: [
     { c: "UK", level: "Silver" },
   ] },
   // ── His leads on another act's record, or a co-billed one (Rule C) ──────
@@ -773,8 +903,13 @@ export const features: Release[] = [
   { title: "Location", credit: "Dave ft. Burna Boy", year: 2019, cover: "https://cdn-images.dzcdn.net/images/cover/ad058398e5f4643b846532fe27cfd2f1/500x500-000000-80-0-0.jpg", certs: [
     { c: "UK", level: "Platinum", x: 5 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "CH", level: "Platinum", x: 2 }, { c: "ZA", level: "Platinum", x: 2 },
     { c: "FR", level: "Diamond" }, { c: "CA", level: "Platinum" }, { c: "NO", level: "Platinum" }, { c: "NL", level: "Platinum" },
-    { c: "DK", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "PT", level: "Gold" },
+    { c: "DK", level: "Platinum" }, { c: "US", level: "Gold" },
     { c: "DE", level: "Gold" }, { c: "NG", level: "Platinum" }, { c: "SE", level: "Platinum" },
+    // PT Gold -> 2x Platinum, issued 12 Jul 2024: Audiogest's full list for
+    // Burna Boy, 25 Nov 2026, "2 | Platinum | Location | Dave feat. Burna Boy |
+    // 12/07/2024" (see "On the Low"). An upgrade, so the count holds; the Gold
+    // stays in the log (2020).
+    { c: "PT", level: "Platinum", x: 2 },
   ] },
   { title: "We Pray", credit: "Coldplay ft. Burna Boy & others", year: 2024, cover: "https://cdn-images.dzcdn.net/images/cover/8f63a01593c329798544895109f36f8c/500x500-000000-80-0-0.jpg", certs: [
     { c: "FR", level: "Platinum" }, { c: "ES", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "UK", level: "Gold" },
@@ -817,7 +952,18 @@ export const features: Release[] = [
   // BOARD-FINDINGS.md carry the correction.
   { title: "Ginger", credit: "Wizkid ft. Burna Boy", year: 2020, cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [
     { c: "ZA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum" }, { c: "US", level: "Gold" },
-    { c: "CA", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" },
+    { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" },
+    // CA upgraded Gold -> Platinum, read 20 Nov 2026 in Music Canada's own
+    // register (https://musiccanada.com/gold-platinum/?_gp_search=wizkid):
+    // "November 20, 2026 | Platinum Single | Wizkid, Burna Boy | Ginger | RCA
+    // Records / Sony Music Entertainment Canada Inc.", WP REST award 90134
+    // (musiccanada.com/wp-json/wp/v2/award; mc_award_total 83,129 units). The
+    // superseded row, "December 13, 2022 | Gold Single | Wizkid | Ginger (ft.
+    // Burna Boy)", is still listed (docs/sweeps/targeted-sweep-2026-11-20.md).
+    // Music Canada's single Platinum is 80,000 units. One plaque per title per
+    // country at its CURRENT tier, so the Platinum replaces the Gold; moved to
+    // the end of the list with the upgrade, as the newest award.
+    { c: "CA", level: "Platinum" },
   ] },
   { title: "Donne-moi l'accord", credit: "Dadju ft. Burna Boy", year: 2019, cover: "https://cdn-images.dzcdn.net/images/cover/046cf3983b563fea65147732eeb653c2/500x500-000000-80-0-0.jpg", certs: [
     { c: "FR", level: "Platinum" },
@@ -837,7 +983,8 @@ export const features: Release[] = [
   // ZA Gold from the 19 Jun 2026 import with no body read on file: RiSA's
   // register (risa-prod.trafficmanager.net, read 17 Sep 2026) returns no row for
   // ?title=Badd. Kept, per Paul's ruling on register-absent plaques (batch 4a,
-  // Last Last ZA) — flagged, not removed.
+  // Last Last ZA) — flagged, not removed. That Last Last plaque itself came off
+  // on 21 Nov 2026, on his word, until he finds a source; this Gold stays.
   { title: "Baddest", credit: "AKA ft. Burna Boy, Khuli Chana & Yanga Chief", year: 2019, cover: "https://cdn-images.dzcdn.net/images/cover/b86f99833d3100ad7eb753ec6966e3aa/500x500-000000-80-0-0.jpg", certs: [
     { c: "ZA", level: "Gold" },
   ] },
@@ -976,7 +1123,7 @@ export const certHistory: CertEvent[] = [
   { title: "We Pray", credit: "Coldplay ft. Burna Boy & others", country: "FR", level: "Gold", year: 2025, date: "2025-01-16" }, // SNEP, Wayback capture (sweep-2026-09-23.md)
   { title: "Anybody", country: "FR", level: "Gold", year: 2025 },
   { title: "On the Low", country: "DK", level: "Gold", year: 2025 },
-  { title: "We Pray", credit: "Coldplay ft. Burna Boy & others", country: "PT", level: "Gold", year: 2025 },
+  { title: "We Pray", credit: "Coldplay ft. Burna Boy & others", country: "PT", level: "Gold", year: 2025, date: "2025-01-29" }, // Audiogest's full list, 25 Nov 2026: "29/01/2025"
   { title: "City Boys", country: "UK", level: "Gold", year: 2025 },
   { title: "Donne-moi l'accord", credit: "Dadju ft. Burna Boy", country: "FR", level: "Platinum", year: 2025 },
   { title: "Location", credit: "Dave ft. Burna Boy", country: "UK", level: "Platinum", x: 5, year: 2025, date: "2025-05-23" }, // BPI ladder, see the 4x row
@@ -1023,6 +1170,10 @@ export const certHistory: CertEvent[] = [
   // On the release row since the snapshot, never logged: RMNZ (RadioScope
   // table 2052) "Burna Boy | City Boys | Gold | 2024-06-13", read 17 Sep 2026.
   { title: "City Boys", country: "NZ", level: "Gold", year: 2024, date: "2024-06-13" },
+  // Logged 23 Nov 2026 — Portugal Platinum for "For My Hand", a new plaque.
+  // AFP/Audiogest's emailed reply to a fan, relayed by Paul: "For My Hand:
+  // Platinum (12 July 2024)" (see the release row).
+  { title: "For My Hand", credit: "feat. Ed Sheeran", country: "PT", level: "Platinum", year: 2024, date: "2024-07-12" }, // Audiogest: "Platinum (12 July 2024)"
 
   // "On the Low" awards that were confirmed at the body on 27 Aug 2026 but had
   // never been logged here. The UK/CA/DK/AU/NZ rows were already present above.
@@ -1105,7 +1256,10 @@ export const certHistory: CertEvent[] = [
   { title: "For My Hand", credit: "feat. Ed Sheeran", country: "AU", level: "Gold", year: 2023 },
   // IFPI Schweiz's Edelmetall card: Jahr 2023, Platin — the log said Gold (17 Sep 2026).
   { title: "Gbona", country: "CH", level: "Platinum", year: 2023 },
-  { title: "Last Last", country: "ZA", level: "Platinum", year: 2023 },
+  // "Last Last" ZA Platinum, 2023 — taken off on 21 Nov 2026 with its release
+  // row, on the owner's word, until he finds a source (see the release row: no
+  // register or source was ever named, and RiSA's register holds no row). To
+  // restore: { title: "Last Last", country: "ZA", level: "Platinum", year: 2023 }.
   { title: "Last Last", country: "CH", level: "Platinum", year: 2023 },
   { title: "Ye", country: "CH", level: "Platinum", year: 2023 },
   { title: "For My Hand", credit: "feat. Ed Sheeran", country: "CH", level: "Gold", year: 2023 },
@@ -1123,6 +1277,9 @@ export const certHistory: CertEvent[] = [
   // AFP/Audiogest's week-39 TOP, read 29 Sep 2026: "2PL" (see the release row).
   // The Platina above stays: this log appends.
   { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "PT", level: "Platinum", x: 2, year: 2026 },
+  // AFP/Audiogest's week-44 TOP, read 4 Nov 2026: "3PL" (see the release row).
+  // The 2x above stays: this log appends.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "PT", level: "Platinum", x: 3, year: 2026, date: "2026-10-27" }, // Audiogest's full list, 25 Nov 2026: "3 | Platinum | 27/10/2026"
   // Announced by the BRIT Awards' own account (#BRITcertified), 7 Aug 2026.
   { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "UK", level: "Silver", year: 2026 },
   // Silver -> Gold on the BPI register's award card, "Latest Certification
@@ -1165,7 +1322,7 @@ export const certHistory: CertEvent[] = [
   //              2023 previously recorded was not supportable.
   //   "We Pray"  OU in the Semana 08 de 2025 weekly (168), week of 14-20 Feb
   //              2025 -- the one of the four that the weeklies do settle.
-  { title: "Own It", credit: "Stormzy ft. Ed Sheeran & Burna Boy", country: "PT", level: "Gold", year: 2020 },
+  { title: "Own It", credit: "Stormzy ft. Ed Sheeran & Burna Boy", country: "PT", level: "Gold", year: 2020, date: "2020-09-07" }, // Audiogest's full list, 25 Nov 2026: "07/09/2020"
   { title: "Location", credit: "Dave ft. Burna Boy", country: "PT", level: "Gold", year: 2020 },
 
   // AFP/Audiogest's March 2026 monthly batch, read off Audiogest's own award
@@ -1173,17 +1330,17 @@ export const certHistory: CertEvent[] = [
   // nowhere else: "Wgft" never carried a Gal. badge in the four weeks it
   // charted, so neither the weekly TOP nor an annual could ever have shown it.
   // AFP prints the title "Wgft", not "WGFT".
-  { title: "WGFT", credit: "Gunna ft. Burna Boy", country: "PT", level: "Gold", year: 2026 },
+  { title: "WGFT", credit: "Gunna ft. Burna Boy", country: "PT", level: "Gold", year: 2026, date: "2026-03-17" }, // Audiogest's full list, 25 Nov 2026: "17/03/2026"
   // AFP/Audiogest's APRIL 2026 monthly batch ("Galardões de Ouro de Abril de
   // 2026", Audiogest's Facebook post of 11 May 2026: "City Boys / Burna Boy /
   // Warner Music"), read 18 Sep 2026 from Paul's screenshots of the post —
   // logged out, facebook.com serves only the newest ~10 photos, so the April
   // card was out of reach when the March one was read on 28 Aug. The song was
   // not charting in Portugal in 2026, so no weekly TOP could have badged it.
-  { title: "City Boys", country: "PT", level: "Gold", year: 2026 },
+  { title: "City Boys", country: "PT", level: "Gold", year: 2026, date: "2026-04-02" }, // Audiogest's full list, 25 Nov 2026: "02/04/2026"
   // AFP/Audiogest's award card for "Alone" (Burna Boy / Universal, Ouro), on
   // Audiogest's Facebook, read 30 Sep 2026 (see the release row). No batch date.
-  { title: "Alone", country: "PT", level: "Gold", year: 2026 },
+  { title: "Alone", country: "PT", level: "Gold", year: 2026, date: "2026-08-21" }, // Audiogest's full list, 25 Nov 2026: "21/08/2026"
 
   // 31 Aug 2026 — both of these were on the RELEASE and missing from this log,
   // so the by-year figures ran two short. The site's own updates feed recorded
@@ -1262,6 +1419,54 @@ export const certHistory: CertEvent[] = [
   // release row). An upgrade, so the plaque count holds; the PL Gold row above
   // stays.
   { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "PL", level: "Platinum", year: 2026, date: "2026-10-21" }, // ZPAV: "data przyznania 21.10.2026"
+  // 13 Nov 2026 — UK Silver for "Sekkle Down" (feat. J Hus), a new plaque. The
+  // BPI register's own award card, "Latest Certification 13.11.2026 | Award
+  // Silver", read by Paul by hand (see the release row).
+  { title: "Sekkle Down", credit: "feat. J Hus", country: "UK", level: "Silver", year: 2026, date: "2026-11-13" }, // BPI: "Latest Certification 13.11.2026"
+  // 18 Nov 2026 — New Zealand Gold for "Dai Dai", a new plaque. RMNZ's own
+  // register (RadioScope table 2052): "Shakira And Burna Boy | Dai Dai | Gold |
+  // 2026-10-22", its only Dai Dai row (see the release row). Dated by the
+  // register; the batch was posted after the 11 Nov read.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "NZ", level: "Gold", year: 2026, date: "2026-10-22" }, // RMNZ: "Dai Dai | Gold | 2026-10-22"
+  // 20 Nov 2026 — Canada, Gold -> Platinum for "Ginger" (Wizkid ft. Burna Boy).
+  // Music Canada's own register: "November 20, 2026 | Platinum Single |
+  // Wizkid, Burna Boy | Ginger" (see the release row). An upgrade, so the
+  // plaque count holds. The Gold step, "December 13, 2022", has no row in this
+  // log.
+  { title: "Ginger", credit: "Wizkid ft. Burna Boy", country: "CA", level: "Platinum", year: 2026, date: "2026-11-20" }, // Music Canada: "November 20, 2026 | Platinum Single"
+  // 21 Nov 2026 — Portugal Platinum for "Last Last", a new plaque, awarded in
+  // October 2026. AFP/Audiogest's card of October's Platinum awards, posted 21
+  // Nov 2026: "1ª PLATINA | Last Last | Burna Boy | Warner Music" (see the
+  // release row). The card prints no day; the day is from Audiogest's emailed
+  // reply to a fan, relayed by Paul on 23 Nov 2026: "Last Last: Platinum (2
+  // October 2026)" (see "On the Low"'s release row).
+  { title: "Last Last", country: "PT", level: "Platinum", year: 2026, date: "2026-10-02" }, // Audiogest: "Platinum (2 October 2026)"
+  // 23 Nov 2026 — Portugal Gold for "On the Low", a new plaque. The reply said
+  // "On the Low: Gold (2 June 2026)"; Audiogest's full list of 25 Nov 2026
+  // prints the issue date 02/06/2021, so the row sits in 2021 (see the release
+  // row).
+  { title: "On the Low", country: "PT", level: "Gold", year: 2021, date: "2021-06-02" }, // Audiogest's full list: "02/06/2021"
+  // 25 Nov 2026 — Audiogest's full list of every certification it has issued
+  // for Burna Boy (see "On the Low"'s release row): two upgrades, both issued
+  // 12 Jul 2024. Upgrade rows append, so the earlier Golds (2022, 2020) stay.
+  { title: "Gbona", country: "PT", level: "Platinum", year: 2024, date: "2024-07-12" }, // Audiogest: "12/07/2024"
+  { title: "Location", credit: "Dave ft. Burna Boy", country: "PT", level: "Platinum", x: 2, year: 2024, date: "2024-07-12" }, // Audiogest: "12/07/2024"
+  // 9 Dec 2026 — Belgium, Gold -> Platinum for "Dai Dai". Ultratop's 2026
+  // singles list, read in Paul's own browser: "Shakira x Burna Boy | Dai dai |
+  // 10/08/2026: Goud | 24/11/2026: Platina" (see the release row). An upgrade,
+  // so the plaque count holds; upgrade rows append, so the Gold row stays.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "BE", level: "Platinum", year: 2026, date: "2026-11-24" }, // Ultratop: "24/11/2026: Platina"
+  // 9 Dec 2026 — New Zealand Gold for "Bank On It", a new plaque. RMNZ's own
+  // register (RadioScope table 2052): "Burna Boy | Bank On It | Gold |
+  // 2026-12-03", its only Bank On It row (see the release row). Dated by the
+  // register; the batch was posted after the 18 Nov read.
+  { title: "Bank On It", country: "NZ", level: "Gold", year: 2026, date: "2026-12-03" }, // RMNZ: "Bank On It | Gold | 2026-12-03"
+  // 9 Dec 2026 — Italy, Gold -> Platinum for "Dai Dai". FIMI's own register:
+  // "DAI DAI | SHAKIRA & BURNA BOY | platino 1° | Settimana 49 | Anno 2026"
+  // (see the release row). The register prints a week, not a day, so no
+  // `date`. An upgrade, so the plaque count holds; upgrade rows append, so the
+  // Gold row (week 33) stays.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "IT", level: "Platinum", year: 2026 },
 ];
 
 // Helpers
@@ -1320,7 +1525,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-10-22";
+export const CERTS_VERIFIED_ON = "2026-12-09";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1331,7 +1536,23 @@ export const CERTS_VERIFIED_ON = "2026-10-22";
  *  15 Oct on the Thursday sweep's IFPI Danmark register read that lists that
  *  Danish Gold (29.09.2026), and to 21 Oct on the ČNS IFPI read that printed
  *  its Czech Platinum (week 42/2026), and to 22 Oct on the ZPAV read that
- *  listed its Polish Platinum (21.10.2026) — so a pair page's "registers read" line takes
+ *  listed its Polish Platinum (21.10.2026), and to 4 Nov on the targeted sweep of
+ *  eighteen registers that found no new plaque of his, and to 11 Nov on the
+ *  targeted sweep of nineteen that found none either (his "Dai Dai" stays 2×
+ *  Platino in Spain at week 45; RiSA's newest rows, read by the owner's hand
+ *  that day, hold none of his), and to 13 Nov on the BPI card the owner read
+ *  by hand for "Sekkle Down"'s UK Silver, and to 14 Nov on TurnTable's register
+ *  and news articles, which hold nothing new of his, and to 15 Nov on ARIA's
+ *  year-to-date accreditation lists (downloaded by the owner), which hold none
+ *  of his either, and to 18 Nov on RMNZ's register, which lists "Dai Dai"'s New
+ *  Zealand Gold (2026-10-22), and to 20 Nov on the Thursday set of eleven
+ *  registers, read that Friday, where Music Canada lists "Ginger" at Platinum (November 20,
+ *  2026), and to 21 Nov on the BPI cards and Audiogest's card of October's
+ *  Platinum awards, both read by the owner by hand, the second listing "Last
+ *  Last", and to 23 Nov on Music Canada's register ("Joro" and "Brown Skin
+ *  Girl", Wizkid's, at Platinum) and Audiogest's emailed reply relayed by the
+ *  owner that day, which dates "On the Low"'s Portuguese Gold and "For My
+ *  Hand"'s Platinum — so a pair page's "registers read" line takes
  *  this, as the board's side takes AFROBEATS_LAST_FULL_SWEEP (debug pass,
  *  5 Oct 2026). Move it with the next full sweep. */
 export const CERTS_LAST_FULL_SWEEP = "2026-10-02";
@@ -1384,6 +1605,130 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // płyty list of 21.10.2026 (Gold since 26.08.2026), applied here; no board
   // row in that batch or the Gold one; no Diamond batch since 5 Aug 2026.
   { on: "2026-10-22", codes: ["PL"] },
+  // Eighteen registers, read for Burna Boy and every board artist from what
+  // each had published since its last logged read:
+  // docs/sweeps/targeted-sweep-2026-11-04.md. No new plaque of his. Two
+  // registers moved board plaques: SNEP lists Ayra Starr's "Commas" Or
+  // (30/10/2026), and Promusicae (2026 week 44) and BVMI list Dave & Tems's
+  // "Raindance" at Gold (AFROBEATS_VERIFIED_ON_24). RMNZ's register has added no
+  // batch since 8 Oct and NVPI's none since 28 Aug; IFPI Greece's newest chart
+  // is week 42. ZPAV's 4 Nov batch was not yet online; the BPI, ARIA,
+  // Ultratop, RiSA and Sony Music Türkiye are the owner's hand checks. That
+  // evening AFP's weekly TOP for 2026 week 44, downloaded by the owner, was read
+  // in full: "Dai Dai" is 3PL, applied here (2PL since week 39); the board's two
+  // rows on it, "Raindance" 3PL and "One Dance" 8PL, match.
+  { on: "2026-11-04", codes: ["FR", "IT", "ES", "NZ", "SE", "CZ", "SK", "GR", "US", "CA", "BR", "AT", "DK", "CH", "HU", "NO", "NL", "DE", "PT"] },
+  // Nineteen registers, read for Burna Boy and every board artist from what
+  // each had published since its last logged read:
+  // docs/sweeps/targeted-sweep-2026-11-11.md. No new plaque of his: Promusicae's
+  // week 45 adds no "Dai Dai" award and its week-45 Top 100 Canciones still
+  // prints "2x", so his Spanish plaque stays 2× Platino. One board plaque: RIAA
+  // lists Ayra Starr's "Rush" at 1X Platinum (5 Nov 2026,
+  // AFROBEATS_VERIFIED_ON_25). RMNZ's register has added no batch since 8 Oct
+  // and NVPI's none since 28 Aug; ZPAV's batch of 4 Nov holds no board row.
+  // RiSA (ZA) bars our reader (risa.org.za's robots.txt names Claude-User; the
+  // origin host's copy stops at 9 Sep 2025), so the owner read it by hand the same
+  // day: his screenshot of risa.org.za's list, the evidence on file in the
+  // sweep's working folder (refresh-1111/risa-hand-read). Its newest rows,
+  // 2026-10-21 down to 2026-10-06, hold two board plaques, Rema's "Baby (Is It
+  // A Crime)" and Ayra Starr's "Last Heartbreak Song", both Gold, 2026-10-06
+  // (AFROBEATS_VERIFIED_ON_26), and none of his; rows below the screenshot's
+  // bottom edge were not seen. The BPI, ARIA, AFP's monthly cards, Ultratop and
+  // Sony Music Türkiye are the owner's hand checks.
+  { on: "2026-11-11", codes: ["FR", "IT", "ES", "CZ", "SK", "NZ", "SE", "GR", "PL", "US", "CA", "BR", "AT", "DK", "CH", "HU", "NO", "NL", "DE", "ZA"] },
+  // Four registers: docs/sweeps/targeted-sweep-2026-11-13.md. The BPI (UK), read
+  // by the owner by hand: his screenshot of the register's award card for
+  // "Sekkle Down", Silver, "Latest Certification 13.11.2026", applied here (the
+  // evidence is in the sweep's working folder, refresh-1111/certs-1113). IFPI
+  // Norway, IFPI Danmark and SNEP, read for "Boom" (Major Lazer, MOTi, Ty Dolla
+  // $ign, Wizkid & Kranium) after a fan post: IFPI Norway lists it at 2x
+  // Platina (04/11/2026), new, applied (AFROBEATS_VERIFIED_ON_27); IFPI
+  // Danmark's newest rows hold no new row (its Platin of 01.08.2017 stands) and
+  // SNEP's one row is the Or of 22/06/2018, both already on the board.
+  { on: "2026-11-13", codes: ["UK", "NO", "DK", "FR"] },
+  // TurnTable (TCSN) only: docs/sweeps/targeted-sweep-2026-11-14.md. Its register,
+  // re-read whole, has not changed since Feb 2026 (the 500 rows served are the
+  // first 500 of the 21 Feb 2026 list) and holds nothing new for Burna Boy or any
+  // board artist. Its news articles, ids 2041–2323 (229 readable; 54 unread), state
+  // tiers for board records 25 times: 15 match the site, 10 do not, on nine
+  // records. On Paul's ruling that day, TurnTable's own articles count as the
+  // body's announcement, so all nine are applied, the cautious reading where two
+  // articles disagree ("Fem" at Platinum) and the article's stated tier where it
+  // differs from TurnTable's own formula ("Work of Art" at 9×):
+  // AFROBEATS_VERIFIED_ON_28. Nothing new of his.
+  { on: "2026-11-14", codes: ["NG"] },
+  // ARIA only: docs/sweeps/targeted-sweep-2026-11-15.md. Its year-to-date lists
+  // for 1 Jan to 31 Oct 2026, singles (499 rows, A–Z) and albums (43), which
+  // the owner downloaded himself (ARIA's accreditation Dropbox is read by his
+  // hand, never by an agent), every row matched on artist and on title. "Don Toliver | Secondhand | WAR | GOLD" is
+  // Rema's "Secondhand" (ARIA files it under the lead act alone), applied
+  // (AFROBEATS_VERIFIED_ON_29). "Raindance" (Dave, Tems) Platinum and Tyla's
+  // "Chanel" Gold are already on the board. No Burna Boy, Shakira or "Dai Dai"
+  // row, so "Dai Dai" held no Australian accreditation as of 31 Oct; no album
+  // row for any of the twenty.
+  { on: "2026-11-15", codes: ["AU"] },
+  // RMNZ only: docs/sweeps/targeted-sweep-2026-11-18.md. RadioScope's tables 2052
+  // (singles) and 2051 (albums), the newest rows by date down to the 8 Oct batch
+  // the 11 Nov sweep ended on: five batches since, 15 Oct to 12 Nov (347 single
+  // and 48 album rows), all posted after that read. "Shakira And Burna Boy | Dai
+  // Dai | Gold | 2026-10-22", applied here. One more board row, Rema's "Calm
+  // Down" at Plat x5 (2026-10-29; the board held 4×), applied on Paul's go of
+  // 18 Nov 2026 (AFROBEATS_VERIFIED_ON_30). No other row for the twenty artists.
+  { on: "2026-11-18", codes: ["NZ"] },
+  // The Thursday set, eleven registers, read on Friday 20 Nov, each from what it
+  // had published since 11 Nov: docs/sweeps/targeted-sweep-2026-11-20.md. Music Canada's
+  // register lists "Ginger" (Wizkid, Burna Boy) at Platinum, November 20, 2026,
+  // up from Gold, applied here; and two more board rows of Wizkid's the same
+  // day, "Fever" Gold (new) and "Call Me Every Day" (Chris Brown, Wizkid)
+  // Platinum, up from Gold (AFROBEATS_VERIFIED_ON_31). The other ten hold
+  // nothing new for the twenty artists. IFPI Danmark has posted no batch dated
+  // after 3 Nov; NVPI none since 28 Aug.
+  { on: "2026-11-20", codes: ["GR", "PL", "AT", "DK", "US", "CA", "BR", "CH", "HU", "NO", "NL"] },
+  // The BPI, read by Paul by hand on Saturday 21 Nov: his six screenshots of the
+  // register sorted newest first, every award dated 20.11.2026 (49 cards) down
+  // to the 13.11.2026 cards: docs/sweeps/targeted-sweep-2026-11-21.md. No card
+  // for the twenty artists or a title they are credited on; the batch's one
+  // Afrobeats card is Amaarae ft. Moliy's "SAD GIRLZ LUV MONEY" Gold, and
+  // neither artist is on the board.
+  // PT the same day, also by Paul's hand: Audiogest's card of October's
+  // Platinum awards (slide 9 of 13 of its 21 Nov post), "1ª PLATINA | Last Last
+  // | Burna Boy | Warner Music", applied; and Audiogest's emailed replies to a
+  // fan, relayed by him, for "Essence" Gold (25 Jul 2025) and Ayra Starr's
+  // "Rush" Platinum (11 Aug 2025), on his ruling (AFROBEATS_VERIFIED_ON_32).
+  { on: "2026-11-21", codes: ["UK", "PT"] },
+  // Monday 23 Nov: docs/sweeps/targeted-sweep-2026-11-23.md. CA: Music
+  // Canada's register, read at the body from Paul's lead (his screenshot): every
+  // award posted since 19 Nov (7 rows, newest first) and the search for
+  // "wizkid". Its two new rows are Wizkid's "Joro" and "Brown Skin Girl" (Blue
+  // Ivy, Saint Jhn, Beyoncé, Wizkid) at Platinum, November 23, 2026, each up
+  // from Gold (AFROBEATS_VERIFIED_ON_33); nothing for the other nineteen.
+  // PT: Audiogest's emailed replies to fans,
+  // relayed by Paul and counted on his ruling of 21 Nov: Burna Boy's "On the
+  // Low" Gold (2 June 2026) and "For My Hand" Platinum (12 July 2024), applied
+  // here, and Rema's "Soundgasm" Gold (AFROBEATS_VERIFIED_ON_33).
+  { on: "2026-11-23", codes: ["CA", "PT"] },
+  // 25 Nov 2026 — Portugal: Audiogest's full list of every certification it
+  // has issued for Burna Boy, plus Drake's "One Dance" (Wizkid's 8x, unchanged).
+  // DK the same day: IFPI Danmark's register, pages 0 to 2 (150 rows). One batch
+  // has been posted since the 20 Nov read, 19.11.2026 (28 rows). Its one board
+  // row is Rema's "Calm Down" at 2xPlatin, up from Platin
+  // (AFROBEATS_VERIFIED_ON_34); nothing for Burna Boy or the other eighteen.
+  // docs/sweeps/targeted-sweep-2026-11-25.md.
+  { on: "2026-11-25", codes: ["PT", "DK"] },
+  // 9 Dec 2026 — RMNZ: RadioScope's tables 2052 (singles) and 2051 (albums),
+  // their newest rows by date back to the 12 Nov batch where the 18 Nov read
+  // ended. Three batches since, 19 Nov, 26 Nov and 3 Dec (187 single and 36
+  // album rows), read for Burna Boy and every board artist: "Burna Boy | Bank
+  // On It | Gold | 2026-12-03", applied here; no other row for the twenty.
+  // Ultratop (BE) is not logged: Paul's own browser showed the 2026 singles
+  // list's "Dai dai" row (24/11/2026: Platina, applied here), a hand check of
+  // one row, not a read of the list. Later the same day, FIMI (IT): its
+  // register's weekly batches since the 11 Nov read, weeks 46 to 49 of 2026,
+  // both formats (69 awards), read for Burna Boy and every board artist: "DAI
+  // DAI | SHAKIRA & BURNA BOY | platino 1° | Settimana 49", applied here; no
+  // other row for the twenty; week 50 not yet posted.
+  // docs/sweeps/targeted-sweep-2026-12-09.md.
+  { on: "2026-12-09", codes: ["NZ", "IT"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a
@@ -1401,8 +1746,11 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
  *  Türkiye; Turkey added to COUNTRIES) and its Colombian Gold → Platinum
  *  (Sony Music's plaque). Also 7 Oct 2026: ten releases refiled from
  *  `features` to `singles` by Rule C (app/data/songRoles.ts) — no plaque
- *  changed, but the lead-credits view's totals and every group count did. */
-export const CERTS_EDITED_ON = "2026-10-07";
+ *  changed, but the lead-credits view's totals and every group count did.
+ *  21 Nov 2026: "Last Last"'s South African Platinum taken off on the owner's
+ *  word until he finds a source — no register read, and no provenance field,
+ *  so the fingerprint holds; the stamp is the read's of the same day. */
+export const CERTS_EDITED_ON = "2026-11-21";
 
 /** The date the routes that print these plaques are stamped with — the later
  *  of the read and the edit (sitemap lastmod, /certifications' dateModified). */

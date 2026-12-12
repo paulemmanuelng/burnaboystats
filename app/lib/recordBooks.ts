@@ -39,8 +39,10 @@ export const recordBooks: RecordBook[] = [
   { href: "/records/tours", title: "Tours", desc: "Tour runs, dates & box-office grosses", shelf: "On the road" },
   { href: "/records/tours/map", title: "Where He's Performed", desc: "An interactive map of every country he's taken the stage", shelf: "On the road" },
   // Likewise: the figure is the shows ranked (C-8).
-  { href: "/records/tours/revenue", title: "Highest-Grossing Shows", desc: "Every verified single-show gross by an African artist", shelf: "On the road" },
-  { href: "/records/tours/revenue/countries", title: "Highest-Grossing Artists by Country", desc: "Who leads every country and continent for reported box office", shelf: "On the road" },
+  { href: "/records/tours/revenue", title: "Highest-Grossing Shows", desc: "Every verified single-show gross of his", shelf: "On the road" },
+  // "Highest-Grossing Artists by Country" moved to FaveIQ on launch day (S2,
+  // app/lib/faveiqMove.ts): every African artist's box office, not his, so its
+  // card left this shelf; the reshaped box office links to FaveIQ's lists.
   { href: "/records/tours/festivals", title: "Festivals", desc: "Afro Nation and every big-stage festival billing", shelf: "On the road" },
   { href: "/records/cars", title: "Car Collection", desc: "Every confirmed vehicle in the garage", shelf: "Off stage" },
 ];

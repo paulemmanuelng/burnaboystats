@@ -23,6 +23,96 @@
     "release": "Online",
     "platform": "Shazam",
     "position": 174
+  },
+  {
+    "date": "2026-11-14",
+    "release": "If You Like",
+    "platform": "Shazam",
+    "position": 200
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 91
+  },
+  {
+    "date": "2026-11-21",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 62
+  },
+  {
+    "date": "2026-11-22",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 49
+  },
+  {
+    "date": "2026-11-23",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 42
+  },
+  {
+    "date": "2026-11-24",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 40
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 40
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 46
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 56
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 73
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 88
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 112
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 112
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 131
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Oh My",
+    "platform": "Shazam",
+    "position": 162
   }
 ];
   

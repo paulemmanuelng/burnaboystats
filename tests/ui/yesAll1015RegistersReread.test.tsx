@@ -31,6 +31,8 @@ import { allPairs, pairSlug } from "../../app/lib/comparePairs";
 import { pageStamp } from "../../app/data/afrobeats";
 import sitemap from "../../app/sitemap";
 import { siteUrl } from "../../app/site";
+import { movedTo } from "../../app/lib/faveiqMove";
+import { lastModFor } from "../../app/lib/routeStamps";
 
 /**
  * Question 2 of the 15 Oct 2026 live debug (Paul: "yes to all"). The pair
@@ -204,11 +206,13 @@ describe("Q2: the hub's Provenance tile and both footers say the same", () => {
 describe("Q2: the routes that print the newest read are never dated before it", () => {
   const rows = sitemap();
   const lastmod = (path: string) => {
-    const r = rows.find((x) => x.url === `${siteUrl}${path}`);
+    // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+    // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+    const r = movedTo(path) ? { lastModified: lastModFor(path) } : rows.find((x) => x.url === `${siteUrl}${path}`);
     return r?.lastModified ? new Date(r.lastModified).toISOString().slice(0, 10) : undefined;
   };
 
-  it("the /afrobeats hub and every pair page, in the sitemap", () => {
+  it("the /afrobeats hub and every pair page, by the stamp their sitemap rows printed", () => {
     const behind = ["/afrobeats", ...allPairs().map(([a, b]) => `/compare/${pairSlug(a, b)}`)]
       .map((path) => ({ path, said: lastmod(path) }))
       .filter((r) => !r.said || r.said < LATEST_REGISTER_READ!)

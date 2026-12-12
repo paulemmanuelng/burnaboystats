@@ -65,8 +65,17 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
 
   it("one new plaque, one new country: Turkey is new, Colombia an upgrade", () => {
     expect(new Set(daiDai.certs.map((c) => c.c)).size).toBe(daiDai.certs.length);
-    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1);
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1);
+    // + 1 more on 18 Nov 2026: "Dai Dai" New Zealand Gold (RMNZ, 2026-10-22),
+    // a later plaque in a twentieth country.
+    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1);
+    // + 1 more on 13 Nov 2026: "Sekkle Down" UK Silver (BPI), another song's
+    // plaque; + 1 on 18 Nov 2026: the New Zealand Gold above; + 1 on 21 Nov
+    // 2026: "Last Last" Portugal Platinum (Audiogest's card), another song's;
+    // − 1 the same day: "Last Last" South Africa Platinum taken off (no source);
+    // + 2 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
+    // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1);
   });
 
   it("the routes that print his plaques are stamped with the day", () => {
@@ -170,8 +179,14 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     expect(boardLabelPlaques).toContain("Tyla's “Water” 3× Diamond in Turkey, issued by Epic Records");
     // Both Turkish Diamonds join the off-register count (17 on 7 Oct); one
     // left it on 15 Oct 2026, when IFPI Danmark's register listed "Dai Dai"'s
-    // Danish Gold (29.09.2026) and it became a register row.
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1);
+    // Danish Gold (29.09.2026) and it became a register row. Ten more joined on
+    // 14 Nov 2026: the board's Nigerian plaques from TurnTable's own articles
+    // (Paul's ruling), nine records, "With You" on two boards. One more on
+    // 9 Dec 2026: Ayra Starr's "No Love" Diamant in France, from SNEP's own X
+    // post (Paul's ruling), where SNEP's register holds the row at Or.
+    const ADDED_14_NOV_ANNOUNCED = 10;
+    const ADDED_9_DEC_ANNOUNCED = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED);
   });
 });
 
@@ -181,10 +196,48 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     expect(tr).toEqual([{ title: "Water", c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }]);
   });
 
-  it("76 plaques across 25 countries; the board 1,089", () => {
+  it("76 plaques across 25 countries; the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov)", () => {
     expect(certCount(tyla)).toBe(SHIPPED_TYLA + 1);
     expect(boardCountryCount(tyla)).toBe(25);
-    expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(SHIPPED_BOARD + 1);
+    // + 3 on 4 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-04.md): Ayra Starr's
+    // "Commas" 🇫🇷 Or and Tems's "Raindance" 🇪🇸 Oro and 🇩🇪 Gold.
+    const ADDED_4_NOV = 3;
+    // + 3 on 11 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-11.md): Ayra
+    // Starr's "Rush" 🇺🇸 Platinum (RIAA, certified 5 Nov 2026), and two RiSA
+    // Golds of 2026-10-06 read by Paul by hand, Rema's "Baby (Is It A Crime)"
+    // and Ayra Starr's "Last Heartbreak Song" 🇿🇦.
+    const ADDED_11_NOV = 3;
+    // + 1 on 13 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-13.md): Wizkid's
+    // "Boom" 🇳🇴 2× Platinum (IFPI Norway, 04/11/2026).
+    const ADDED_13_NOV = 1;
+    // + 6 on 14 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-14.md): TurnTable's
+    // own articles, counted as TCSN's announcement on Paul's ruling — Davido's
+    // "B4 B4", BNXN's "Back Outside" and "The Game Needs Us", Ayra Starr's
+    // "treat u right" and Asake's two albums, all 🇳🇬; the three upgrades that
+    // day ("Raindance", "With You" on two boards, "Fem") add none.
+    const ADDED_14_NOV = 6;
+    // + 1 on 15 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-15.md): Rema's
+    // "Secondhand" 🇦🇺 Gold, ARIA's year-to-date singles list ("Don Toliver |
+    // Secondhand | WAR | GOLD", filed under the lead act; Paul's ruling of
+    // 28 Sep 2026).
+    const ADDED_15_NOV = 1;
+    // + 1 on 20 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-20.md): Wizkid's
+    // "Fever" 🇨🇦 Gold (Music Canada, November 20, 2026); "Ginger" and "Call Me
+    // Every Day" 🇨🇦 Gold → Platinum the same day add none.
+    const ADDED_20_NOV = 1;
+    // + 3 on 21 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-21.md): AFP/Audiogest's
+    // emailed answers to a fan, relayed by Paul and counted on his ruling —
+    // "Essence" 🇵🇹 Gold on Wizkid's and Tems's boards, and Ayra Starr's "Rush"
+    // 🇵🇹 Platinum.
+    const ADDED_21_NOV = 3;
+    // + 1 on 23 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-23.md): Rema's
+    // "Soundgasm" 🇵🇹 Gold, Audiogest's emailed answer to a fan, relayed by Paul
+    // and counted on his ruling; Wizkid's "Joro" and "Brown Skin Girl" 🇨🇦 Gold →
+    // Platinum the same day (Music Canada, November 23, 2026) add none.
+    const ADDED_23_NOV = 1;
+    expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV,
+    );
   });
 
   it("her page names Turkey apart from South Africa: a different label's award", () => {

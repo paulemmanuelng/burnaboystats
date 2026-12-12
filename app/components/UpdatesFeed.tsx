@@ -9,6 +9,7 @@ import { useSpy } from "../lib/spy";
 import { KindMark } from "./OnThisDayKind";
 import ScrollRail from "./ScrollRail";
 import type { Update, UpdateCategory } from "../data/updates";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * The desktop updates feed: a sticky strip over a month-grouped log.
@@ -138,7 +139,7 @@ export default function UpdatesFeed({
                 return (
                   <Link
                     key={`${u.date}-${i}`}
-                    href={u.href}
+                    href={siteHref(u.href)}
                     className={styles.row}
                   >
                     <span className={styles.rowMeta}>

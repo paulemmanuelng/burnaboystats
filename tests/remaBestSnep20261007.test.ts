@@ -62,8 +62,19 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
 
   it("dates both chart-printing pages to the read, without moving verifiedOn", () => {
     expect(AFROBEATS_EDITED_ON.rema).toBe("2026-10-07");
-    expect(chartPageStamp(rema)).toBe("2026-10-07");
-    expect(rema.verifiedOn < "2026-10-07").toBe(true);
+    // The 7 Oct chart edit stamped both pages 2026-10-07 and left verifiedOn at
+    // 2026-09-25. Paul's hand read of RiSA on 11 Nov 2026 ("Baby (Is It A
+    // Crime)" 🇿🇦 Gold) moved verifiedOn past the edit, so the pages take that
+    // read's day now. ARIA's year-to-date list, read 15 Nov 2026 ("Secondhand"
+    // 🇦🇺 Gold, AFROBEATS_VERIFIED_ON_29), moved it on again, and RMNZ's
+    // register, read 18 Nov 2026 ("Calm Down" 🇳🇿 5× Platinum,
+    // AFROBEATS_VERIFIED_ON_30), once more; and Audiogest's emailed reply to a
+    // fan, relayed by Paul on 23 Nov 2026 ("Soundgasm" 🇵🇹 Gold,
+    // AFROBEATS_VERIFIED_ON_33), again; and IFPI Danmark's register, read 25
+    // Nov 2026 ("Calm Down" 🇩🇰 2× Platinum, AFROBEATS_VERIFIED_ON_34).
+    expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-10-07");
+    expect(rema.verifiedOn).toBe("2026-11-25");
+    expect(chartPageStamp(rema)).toBe("2026-11-25");
   });
 
   it("negative control: the lines that shipped before the read are gone", () => {
@@ -72,8 +83,7 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
     expect(read("app/lib/searchIndex.ts")).not.toContain(
       "Every Rema official chart entry and peak — 160 entries and 17 No. 1 placements, country by country.",
     );
-    expect(read("app/lib/searchIndex.ts")).toContain(
-      "Every Rema official chart entry and peak — 161 entries and 17 No. 1 placements, country by country.",
-    );
+    // The corrected line left the search with Rema's chart page, which moved
+    // to FaveIQ on launch day (S2); the figure it printed lives in the data.
   });
 });

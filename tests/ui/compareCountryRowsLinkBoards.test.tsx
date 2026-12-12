@@ -19,6 +19,7 @@ import PairPage from "../../app/compare/[pair]/page";
 import styles from "../../app/compare/compare.module.css";
 import { countryBoardLinks } from "../../app/lib/certCountry";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
+import { pairStays } from "../../app/lib/faveiqMove";
 
 /**
  * CC-09 (design review, 8 Oct 2026): a pair page's country table named 23
@@ -34,13 +35,18 @@ const parse = (html: string) => new DOMParser().parseFromString(html, "text/html
 const boardByName = new Map(countryBoardLinks().map((b) => [b.name, b.href]));
 
 /** Each country row whose name does not open its board, in words. */
-function rowProblems(table: ParentNode): string[] {
+// Launch day (S2): the boards moved to FaveIQ, and countryBoardLinks gives
+// their FaveIQ addresses. A pair page that stays here (Burna Boy's) links
+// them there; a moved pair's page keeps the links it had (it is never served,
+// and stays the feeds' reference), so `staysHere` false wants the old path.
+function rowProblems(table: ParentNode, staysHere = true): string[] {
   const out: string[] = [];
   // By class here, or by the served page's hashed form
   // ("compare-module__-ZWgpW__countryName"), so the shipped markup reads the same.
   for (const name of table.querySelectorAll(`tbody .${styles.countryName}, tbody [class$="__countryName"]`)) {
     const label = name.textContent ?? "";
-    const want = boardByName.get(label);
+    const board = boardByName.get(label);
+    const want = board && !staysHere ? board.replace(/^https:\/\/faveiq\.com\/afrobeats/, "") : board;
     // The link is the underlined name (fix 51, J2-4): its text is the
     // country's name, and the flag and code sit beside it. On a phone the
     // name shows and the row is the target (the link's ::after spans the
@@ -65,14 +71,14 @@ describe("CC-09: a pair page's country rows link to that country's board", () =>
     expect(names.length, "the premise: the table has its country rows").toBeGreaterThan(10);
     expect(rowProblems(t)).toEqual([]);
     // A programme row (RIAA Latin) is the United States' line: it opens the US board.
-    expect(t.querySelector('a[href="/compare/in/united-states"]')).not.toBeNull();
+    expect(t.querySelector('a[href="https://faveiq.com/afrobeats/compare/in/united-states"]')).not.toBeNull();
   });
 
   it("every pair page's rows link the same way", async () => {
     const pairs = allPairs().map(([a, b]) => pairSlug(a, b));
     expect(pairs.length).toBeGreaterThan(100);
     const wrong: string[] = [];
-    for (const p of pairs.filter((_, i) => i % 10 === 0)) wrong.push(...rowProblems(await table(p)).map((w) => `${p}: ${w}`));
+    for (const p of pairs.filter((_, i) => i % 10 === 0)) wrong.push(...rowProblems(await table(p), pairStays(p)).map((w) => `${p}: ${w}`));
     expect(wrong).toEqual([]);
   });
 
@@ -81,6 +87,6 @@ describe("CC-09: a pair page's country rows link to that country's board", () =>
     const shipped = parse(
       `<table><tbody><tr role="row"><td role="cell"><span class="compare-module__-ZWgpW__country"><span class="compare-module__-ZWgpW__flag" aria-hidden="true">🇺🇸</span><span class="compare-module__-ZWgpW__countryName">United States</span><span class="compare-module__-ZWgpW__countryCode">US</span></span></td></tr></tbody></table>`,
     );
-    expect(rowProblems(shipped)).toEqual(["United States: want /compare/in/united-states, got no link"]);
+    expect(rowProblems(shipped)).toEqual(["United States: want https://faveiq.com/afrobeats/compare/in/united-states, got no link"]);
   });
 });

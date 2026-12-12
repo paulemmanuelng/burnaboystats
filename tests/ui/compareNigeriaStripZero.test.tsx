@@ -63,11 +63,20 @@ describe("the Nigeria strip needs a Nigerian plaque on screen", () => {
     // + 11,261 (22,522 less 11,261: 5,000,000 and 2,500,000 streams at 222 a download).
     // 3,144,689 on 22 Oct 2026: its Polish Gold → Platinum on ZPAV's platynowe płyty
     // list (21.10.2026), + 62,500 (125,000 less 62,500: 250,000 and 125,000 zł at 2 zł a single).
+    // 3,169,689 on 4 Nov 2026: its Portuguese 2× → 3× Platinum on AFP's week-44 TOP
+    // ("3PL"), + 25,000 (75,000 less 50,000: 3 and 2 × 25,000).
+    // 3,184,689 on 18 Nov 2026: its New Zealand Gold in RMNZ's register
+    // (2026-10-22), + 15,000 (RMNZ's single Gold). One Dance already had a New
+    // Zealand row, so the table keeps its 24 rows.
     // 25,886,333 on 21 Oct 2026: One Dance's US Diamond -> 11× Platinum as RIAA
     // prints it (Paul's ruling), + 1,000,000 (11 × 1,000,000 less 10,000,000).
     // 29,886,333 on 23 Oct 2026: RIAA certified it 15× Platinum (row
     // default_455530), + 4,000,000 by RIAA's rule (15 × 1,000,000 less 11 × 1,000,000).
-    ["Dai Dai vs One Dance", DAI_DAI, ["3,144,689", (25_886_333 + (15 - 11) * 1_000_000).toLocaleString("en-US")], 24],
+    // 3,204,689 on 9 Dec 2026: Dai Dai's Belgian Gold -> Platinum (Ultratop,
+    // 24/11/2026), + 20,000 (BRMA's Platinum 40,000 less its Gold 20,000).
+    // 3,304,689 later on 9 Dec 2026: its Italian Gold -> Platinum (FIMI, week
+    // 49/2026), + 100,000 (FIMI's single Platinum 200,000 less its Gold 100,000).
+    ["Dai Dai vs One Dance", DAI_DAI, ["3,304,689", (25_886_333 + (15 - 11) * 1_000_000).toLocaleString("en-US")], 24],
     ["African Giant vs Rave & Roses", GIANT, ["293,604", "290,000"], 8],
   ] as const) {
     it(`${name}: no strip of zeros, either way round`, async () => {
@@ -103,8 +112,15 @@ describe("the Nigeria strip needs a Nigerian plaque on screen", () => {
     expect(off.strip).toContain("One Dance — 0 certs · at least 0");
     expect(off.strip).toContain("Include Nigeria");
     const on = read(await page({ ...sp, ng: "1" }));
-    expect(on.head[0]).toBe("3,763,333");
-    expect(off.head[0]).toBe("3,263,333");
+    // +25,000 each since 21 Nov 2026: "Last Last" Portugal Platinum (AFP's
+    // single Platinum, Audiogest's card of October's Platinum awards). It had
+    // read 3,763,333 and 3,263,333. −40,000 each the same day: its South
+    // African Platinum (RiSA's single Platinum) taken off on the owner's word
+    // until he finds a source; it had read 3,788,333 and 3,288,333.
+    expect(on.head[0]).toBe("3,748,333");
+    expect(off.head[0]).toBe("3,248,333");
+    expect([on.head[0], off.head[0]]).not.toContain("3,788,333");
+    expect([on.head[0], off.head[0]]).not.toContain("3,288,333");
   });
 
   it("artist totals keep the strip on every pair page", async () => {

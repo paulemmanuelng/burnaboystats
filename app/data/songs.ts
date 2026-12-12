@@ -58,11 +58,11 @@ export const songs: Song[] = [
     slug: "last-last",
     title: "Last Last",
     year: 2022,
-    spotifyStreams: "621M",
+    spotifyStreams: "630M",
     album: "Love, Damini",
     cover: "https://i.scdn.co/image/ab67616d0000b273d98e997eaad5f503b9e1f2f2",
     spotify: "https://open.spotify.com/track/4LPNkxES0zCGn6S2Y1vmJN",
-    ytViews: "369M",
+    ytViews: "374M",
     tagline: "The heartbreak anthem — “I need igbo and shayo”",
     blurb:
       "The lead single from Love, Damini (2022), built on a sample of Toni Braxton's “He Wasn't Man Enough.” It became Burna Boy's signature breakup anthem and one of the most-certified African songs ever — topping the South African chart, reaching No. 4 in the UK (his highest-charting solo single there at the time) and going Diamond in France.",
@@ -97,11 +97,11 @@ export const songs: Song[] = [
     slug: "ye",
     title: "Ye",
     year: 2018,
-    spotifyStreams: "343M",
+    spotifyStreams: "349M",
     album: "Outside",
     cover: "https://i.scdn.co/image/ab67616d0000b2732135956e3ca0a183db8ac395",
     spotify: "https://open.spotify.com/track/2lEl1iNGpz9r2B7R5BqXSD",
-    ytViews: "313M",
+    ytViews: "316M",
     tagline: "The defiant life-anthem that became his global signature",
     blurb:
       "From the 2018 album Outside, “Ye” is one of Burna Boy's signature songs — the record that carried a career already six years deep into a worldwide audience. A defiant, celebratory Afro-fusion anthem about the will to live and enjoy every moment — “I no wan die, I wan enjoy” — it became a global streaming staple and went Platinum across the US, UK, France, Canada and beyond without a singles-chart run to speak of — its only chart visit came eight years on, four weeks in Nigeria's Top 100 in July 2026 that peaked at No. 70.",
@@ -136,14 +136,14 @@ export const songs: Song[] = [
     // and placed on 2019's African Giant — the kicker dates the album from
     // albums.ts, this field dates the song.
     year: 2018,
-    spotifyStreams: "439M",
+    spotifyStreams: "448M",
     album: "African Giant",
     cover: "https://i.scdn.co/image/ab67616d0000b273a9c13c1a5538f87146ac8ca5",
     spotify: "https://open.spotify.com/track/1zIk8RJEKGvoH4FioFnGyJ",
-    ytViews: "490M",
+    ytViews: "497M",
     tagline: "The smooth love song that went Diamond in France",
     blurb:
-      "A silky Afro-fusion love song from African Giant (2019), “On the Low” became one of Burna Boy's biggest records in Europe. It was certified Diamond in France — among the highest honours any African song has earned there — and picked up ten certifications worldwide.",
+      "A silky Afro-fusion love song from African Giant (2019), “On the Low” became one of Burna Boy's biggest records in Europe. It was certified Diamond in France — among the highest honours any African song has earned there — and picked up eleven certifications worldwide.",
     extraFacts: [
       { v: "Diamond", l: "certified Diamond in France (SNEP)" },
       { v: "2× Platinum", l: "in Canada, plus Platinum in the UK, NZ, Switzerland & Sweden" },
@@ -152,7 +152,7 @@ export const songs: Song[] = [
     faqs: [
       {
         q: "Is “On the Low” certified Diamond?",
-        a: "Yes — “On the Low” is certified Diamond in France by SNEP, one of the highest certifications any African song has achieved there, and holds ten certifications in total.",
+        a: "Yes — “On the Low” is certified Diamond in France by SNEP, one of the highest certifications any African song has achieved there, and holds eleven certifications in total.",
       },
       {
         q: "What album is “On the Low” on?",
@@ -161,7 +161,7 @@ export const songs: Song[] = [
     ],
     metaTitle: "Burna Boy “On the Low” — Diamond in France & Every Stat",
     metaDescription:
-      "Burna Boy's “On the Low” from African Giant (2019): Diamond in France, 2× Platinum in Canada and ten certifications in all — the story and full stats.",
+      "Burna Boy's “On the Low” from African Giant (2019): Diamond in France, 2× Platinum in Canada and eleven certifications in all — the story and full stats.",
   },
   {
     slug: "wgft",
@@ -171,7 +171,7 @@ export const songs: Song[] = [
     album: "The Last Wun",
     cover: "https://i.scdn.co/image/ab67616d0000b27303a253cffd6d9e556ef4eec5",
     spotify: "https://open.spotify.com/track/0WsC4ETIXyiHDMXRaPMvKe",
-    spotifyStreams: "332M",
+    spotifyStreams: "351M",
     tagline: "Burna Boy's highest-ever Billboard Hot 100 peak",
     blurb:
       "“WGFT”, from Gunna's 2025 album The Last Wun — billed Gunna ft. Burna Boy, and a single in Burna Boy's own Spotify discography — gave Burna Boy his highest position ever on the US Billboard Hot 100: No. 16, blending Gunna's melodic trap with Burna's Afrobeats cadence. It charted in 13 countries and gave him his first US Top 20 single.",
@@ -197,11 +197,11 @@ export const songs: Song[] = [
     slug: "city-boys",
     title: "City Boys",
     year: 2023,
-    spotifyStreams: "295M",
+    spotifyStreams: "300M",
     album: "I Told Them…",
     cover: "https://i.scdn.co/image/ab67616d0000b273c361f3720bafc0da36f14d96",
     spotify: "https://open.spotify.com/track/4RoKNqyZ9622tcAeNPNv5k",
-    ytViews: "121M",
+    ytViews: "123M",
     tagline: "The triumphant I Told Them… anthem",
     blurb:
       "A celebratory highlight from I Told Them… (2023), “City Boys” became one of the album's biggest songs — a swaggering Afrobeats anthem that reached No. 2 in Nigeria, charted in eight countries and went 4× Platinum at home.",
@@ -232,7 +232,7 @@ export const songs: Song[] = [
     album: "Single",
     cover: "https://i.scdn.co/image/ab67616d0000b2739d07e4e641b9ee80b0f713d0",
     spotify: "https://open.spotify.com/track/1dmES1X8l1AnFBy2gR3wYA",
-    spotifyStreams: "87M",
+    spotifyStreams: "88M",
     tagline: "The global dance phenomenon",
     blurb:
       "In 2020 Burna Boy joined the remix of Master KG and Nomcebo Zikode's “Jerusalema” — the gospel-house track that swept the world through the #JerusalemaDanceChallenge. His verse helped push it to No. 1 in five countries, including Belgium, Switzerland and the Netherlands, and Diamond certification in France. It remains one of the biggest African songs in history.",
@@ -258,7 +258,7 @@ export const songs: Song[] = [
     slug: "alone",
     title: "Alone",
     year: 2022,
-    spotifyStreams: "220M",
+    spotifyStreams: "224M",
     album: "Black Panther: Wakanda Forever",
     cover: "https://i.scdn.co/image/ab67616d0000b273992a1f56ac5382848277cff2",
     spotify: "https://open.spotify.com/track/0AoBY2Y3qs6dtGgOD6c91N",
@@ -295,11 +295,11 @@ export const songs: Song[] = [
     slug: "23",
     title: "23",
     year: 2020,
-    spotifyStreams: "77M",
+    spotifyStreams: "81M",
     album: "Twice as Tall",
     cover: "https://i.scdn.co/image/ab67616d0000b2735b069390c128a4b4c3197d80",
     spotify: "https://open.spotify.com/track/7EqoATlXAKNwzv45LAlqRt",
-    ytViews: "52M",
+    ytViews: "53M",
     tagline: "The Jordan-numbered highlight of the Grammy album",
     blurb:
       "A standout from Twice as Tall (2020) — the album that won Burna Boy the Grammy for Best Global Music Album. Named for Michael Jordan's jersey number, “23” pairs a boastful, victory-lap energy with one of the record's most-played videos, and is certified Platinum in Nigeria.",
@@ -327,7 +327,7 @@ export const songs: Song[] = [
     title: "TaTaTa",
     credit: "Burna Boy feat. Travis Scott",
     year: 2025,
-    spotifyStreams: "70M",
+    spotifyStreams: "71M",
     // The single edition — the recording kworb credits the stream figure to,
     // verified via oEmbed 17 Sep 2026 (the album version is 4OGN4GO4yqtWcj4152jJz9).
     spotify: "https://open.spotify.com/track/7iCvoWlfuJ1y7zibnh1EW9",
@@ -391,7 +391,7 @@ export const songs: Song[] = [
     slug: "boshe-nlo",
     title: "Boshe Nlo",
     year: 2016,
-    spotifyStreams: "3.8M",
+    spotifyStreams: "3.9M",
     album: "Redemption (EP)",
     cover: "https://i.scdn.co/image/ab67616d0000b2738f864a796ece5bd24bd45119",
     spotify: "https://open.spotify.com/track/530ZXkK83EFoX2tVdQ9SbG",
@@ -419,7 +419,7 @@ export const songs: Song[] = [
     title: "Darko",
     credit: "Burna Boy & DJDS",
     year: 2019,
-    spotifyStreams: "991K",
+    spotifyStreams: "992K",
     album: "Steel & Copper (EP)",
     cover: "https://i.scdn.co/image/ab67616d0000b27376cd360b4344922af3685208",
     spotify: "https://open.spotify.com/track/4Ty2eRGfNVhJOgEDRzRsyb",
@@ -497,7 +497,7 @@ export const songs: Song[] = [
     title: "Smoke",
     credit: "Burna Boy feat. Onosz",
     year: 2011,
-    spotifyStreams: "3.9M",
+    spotifyStreams: "4.1M",
     album: "Best of Burn Series, Vol. 1",
     cover: "https://i.scdn.co/image/ab67616d0000b2739c2cb75c521fe1c48f74a3c1",
     spotify: "https://open.spotify.com/track/2fOpoSqkF5kuiZcDLGyA7B",
@@ -522,6 +522,47 @@ export const songs: Song[] = [
     metaTitle: "Burna Boy “Smoke” (2011) — From His Earliest Release",
     metaDescription:
       "Burna Boy's “Smoke” featuring Onosz, from the 2011 Aristokrat Records compilation Best of Burn Series, Vol. 1 — the earliest release in his catalogue.",
+  },
+  {
+    slug: "bigger",
+    title: "Bigger",
+    year: 2026,
+    album: "Grand Theft Auto VI: The Album",
+    // Spotify's page for the album, by the artist "Grand Theft Auto VI"
+    // (open.spotify.com/album/5BYKG4MHfySZthe2W6r7n4), read in a browser on
+    // 19 Nov 2026 (its robots.txt bars every bot): "Releases on 20 November
+    // 2026"; tracklist row 13, "Bigger", Burna Boy, 2:49; the bio's "34
+    // original tracks". The cover is the album's art at the 640px rung.
+    // `spotify`: the album page's row 13 linked /track/0wK8ZH0T9lvGiM3AaQDoah
+    // once it was out (read in a browser 20 Nov 2026, 02:25 UTC), and that
+    // track's own page reads "Bigger", Burna Boy, Grand Theft Auto VI: The
+    // Album, 2026, 2:49.
+    // Olamide has a "Bigger" of his own, on the board with its own art: every
+    // lookup of this row is Burna Boy's alone (lib/liveReleaseArt.ts).
+    cover: "https://i.scdn.co/image/ab67616d0000b273b6a36f9f6b443ea9590de20c",
+    spotify: "https://open.spotify.com/track/0wK8ZH0T9lvGiM3AaQDoah",
+    storyOnly: true,
+    tagline: "His song on Grand Theft Auto VI: The Album",
+    blurb:
+      "Track 13 of Grand Theft Auto VI: The Album, the 34-track soundtrack album for Rockstar Games' Grand Theft Auto VI, out on 20 November 2026. He also co-hosts AfroBank FM, one of the game's radio stations, with DJ Palms Trax.",
+    extraFacts: [
+      { v: "Track 13", l: "of 34 on Grand Theft Auto VI: The Album" },
+      { v: "20 Nov 2026", l: "out with the album" },
+      { v: "AfroBank FM", l: "the radio station he co-hosts in the game" },
+    ],
+    faqs: [
+      {
+        q: "Is Burna Boy on the GTA 6 soundtrack?",
+        a: "Yes. “Bigger” is track 13 of Grand Theft Auto VI: The Album, the game's 34-track soundtrack album, out on 20 November 2026. He also co-hosts AfroBank FM, one of the game's radio stations, with DJ Palms Trax.",
+      },
+      {
+        q: "What is Burna Boy's song on Grand Theft Auto VI: The Album?",
+        a: "“Bigger”, track 13 of 34, running 2:49, out on 20 November 2026.",
+      },
+    ],
+    metaTitle: "Burna Boy “Bigger” — Grand Theft Auto VI: The Album",
+    metaDescription:
+      "Burna Boy's “Bigger” is track 13 of 34 on Grand Theft Auto VI: The Album, out 20 November 2026. He also co-hosts AfroBank FM, a radio station in GTA 6.",
   },
 ];
 

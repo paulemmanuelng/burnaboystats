@@ -41,6 +41,114 @@
     "release": "Metaverse",
     "platform": "Shazam",
     "position": 182
+  },
+  {
+    "date": "2026-11-25",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 184
+  },
+  {
+    "date": "2026-11-26",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 137
+  },
+  {
+    "date": "2026-11-27",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 127
+  },
+  {
+    "date": "2026-11-28",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 116
+  },
+  {
+    "date": "2026-11-29",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 91
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 78
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 78
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 76
+  },
+  {
+    "date": "2026-12-03",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 83
+  },
+  {
+    "date": "2026-12-04",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 95
+  },
+  {
+    "date": "2026-12-05",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 100
+  },
+  {
+    "date": "2026-12-06",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 112
+  },
+  {
+    "date": "2026-12-07",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 126
+  },
+  {
+    "date": "2026-12-08",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 139
+  },
+  {
+    "date": "2026-12-09",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 154
+  },
+  {
+    "date": "2026-12-10",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 159
+  },
+  {
+    "date": "2026-12-11",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 170
+  },
+  {
+    "date": "2026-12-12",
+    "release": "Jaiye",
+    "platform": "Shazam",
+    "position": 181
   }
 ];
   

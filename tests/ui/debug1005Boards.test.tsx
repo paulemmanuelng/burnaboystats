@@ -144,15 +144,28 @@ describe("the /compare/in country boards", () => {
 
   it("compareIn-10: the records level with the tenth are named, not cut", async () => {
     const t = text(await compare({ mode: "country", country: "nigeria" }));
-    expect(t).toMatch(/\+ 2 more at 500,000 units: (Reason, Twe Twe|Twe Twe, Reason)\./);
+    // Three since 14 Nov 2026: "With You" 4× → 5× Platinum (TurnTable's own
+    // article, Paul's ruling) joined "Reason" and "Twe Twe" at 500,000.
+    const tied = t.match(/\+ 3 more at 500,000 units: ([^.]+)\./)?.[1].split(", ").sort();
+    expect(tied).toEqual(["Reason", "Twe Twe", "With You"]);
+    expect(t).not.toMatch(/\+ 2 more at 500,000 units/);
   });
 
   it("compareIn-11: a tie at second is said to be one", async () => {
     const at = text(await compare({ mode: "country", country: "austria" }));
     expect(at).toContain("Burna Boy leads Austria; CKay and Tyla share second.");
     expect(at).not.toContain("Burna Boy and CKay lead Austria.");
+    // The second case, a tie at second under another artist's lead with Burna
+    // Boy in it, was Norway's until 13 Nov 2026: Wizkid's "Boom" 2× Platinum
+    // (IFPI Norway, 04/11/2026) put him on the board at 120,000 units, over
+    // Tyla's 70,000, with Burna Boy and Rema level at 60,000 now third. The
+    // Netherlands has the shape: CKay 232,558; Burna Boy and Tyla 130,232 each.
+    const nl = text(await compare({ mode: "country", country: "netherlands" }));
+    expect(nl).toContain("CKay leads the Netherlands; Burna Boy and Tyla share second.");
+    // Norway's shipped sentence, gone with the tie it described.
     const no = text(await compare({ mode: "country", country: "norway" }));
-    expect(no).toContain("Tyla leads Norway; Burna Boy and Rema share second.");
+    expect(no).toContain("Wizkid and Tyla lead Norway.");
+    expect(no).not.toContain("Tyla leads Norway; Burna Boy and Rema share second.");
   });
 
   it("compareIn-12: Colombia ranks nobody", async () => {
@@ -170,8 +183,10 @@ describe("the /compare/in country boards", () => {
 
   it("compareIn-20: the programme split takes its own line, and no clause can break inside", async () => {
     const h = await compare({ mode: "country", country: "united-states" });
-    expect(h).toMatch(/cbFigureShared[^"]*">43 at RIAA, 3 at RIAA Latin</);
-    expect(h).not.toContain(" · 43 at RIAA");
+    // 44 at RIAA since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA's row
+    // default_455979, certified 5 Nov 2026); it had read 43.
+    expect(h).toMatch(/cbFigureShared[^"]*">44 at RIAA, 3 at RIAA Latin</);
+    expect(h).not.toContain(" · 44 at RIAA");
   });
 
   it("compareA-05: the UK board's highest plaque for Asake is his Gold", async () => {

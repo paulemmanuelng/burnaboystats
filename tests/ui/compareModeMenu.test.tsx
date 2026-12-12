@@ -106,7 +106,8 @@ describe("the change row: one link per side, the full row tall, to the slot's ow
     const row = page.querySelector(`.${styles.changeRow}`)!;
     const links = [...row.querySelectorAll(`a.${styles.changeLink}`)];
     expect(links.map((l) => norm(l.textContent))).toEqual(["Burna Boy Change", "Wizkid Change"]);
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/compare?b=wizkid", "/compare?a=burna-boy"]);
+    // His pair page stays; its links into the tool go to FaveIQ since launch day (S2).
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["https://faveiq.com/afrobeats/compare?b=wizkid", "https://faveiq.com/afrobeats/compare?a=burna-boy"]);
     // The slot cards' clears, which already link there on every pair page.
     const clears = [...page.querySelectorAll(`.${styles.slotClear}`)].map((l) => l.getAttribute("href"));
     expect(clears).toEqual(links.map((l) => l.getAttribute("href")));

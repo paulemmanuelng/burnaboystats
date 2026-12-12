@@ -11,8 +11,10 @@ vi.mock("next/navigation", () => ({
 import ListenerMap, { AMERICAS_WEST_OF, chipView, REGIONS, ZOOM_BTN_PX, ZOOM_GAP_PX, ZOOM_INSET_PX } from "../../app/components/ListenerMap";
 import ListenersPage from "../../app/music/listeners/page";
 import phoneStyles from "../../app/components/mobileListeners.module.css";
-import { listenerCities } from "../../app/data/listeners";
+import { listenerCities, type ListenerCity } from "../../app/data/listeners";
 import { MAP_W } from "../../app/data/worldShapes";
+import { LISTENER_CITIES_2026_10_02 } from "../fixtures/listenerCities-2026-10-02";
+import { LISTENER_CITIES_2026_11_04 } from "../fixtures/listenerCities-2026-11-04";
 import { projectEqualEarth } from "../../app/lib/equalEarth";
 import {
   dotRadius,
@@ -112,8 +114,9 @@ const gap = (bs: Box[], d: Dot) =>
   Math.min(...bs.map((b) => Math.max(0, Math.hypot(Math.max(b.x0, Math.min(d.x, b.x1)) - d.x, Math.max(b.y0, Math.min(d.y, b.y1)) - d.y) - d.r)));
 
 /** What a set of labels gets wrong on the phone's World view: a city covered,
- *  or a dot nearer a rank than its own (a dot that overlaps its own aside). */
-function wrongs(labels: { ranks: number[]; text: string; boxes: Box[] }[], dots: Dot[]): string[] {
+ *  or a dot nearer a rank than its own (a dot that overlaps its own aside).
+ *  `rows` names the dots: an earlier reading's, for a label of its day. */
+function wrongs(labels: { ranks: number[]; text: string; boxes: Box[] }[], dots: Dot[], rows: readonly ListenerCity[] = byRank): string[] {
   return labels.flatMap((l) => {
     const own = dots.filter((d) => l.ranks.includes(d.rank));
     const ownGap = Math.min(...own.map((d) => gap(l.boxes, d)));
@@ -121,7 +124,7 @@ function wrongs(labels: { ranks: number[]; text: string; boxes: Box[] }[], dots:
       .filter((d) => !l.ranks.includes(d.rank))
       .flatMap((d) => {
         const g = gap(l.boxes, d);
-        const name = byRank[d.rank - 1].city;
+        const name = rows[d.rank - 1].city;
         if (g === 0) return [`"${l.text}" covers ${name}`];
         const overlapsOwn = own.some((o) => Math.hypot(o.x - d.x, o.y - d.y) < o.r + d.r);
         return g <= ownGap && !overlapsOwn ? [`"${l.text}" nearer ${name}`] : [];
@@ -129,7 +132,10 @@ function wrongs(labels: { ranks: number[]; text: string; boxes: Box[] }[], dots:
   });
 }
 
-const PHONES = [282, 337, 364]; // the map at 320, 375 and 402
+// The map at 280, 320, 375, 402, 440 and 600 (242, 402 and 562 since the
+// review of PR #530: three widths hid New York City on Toronto's dot at 402
+// to 574; tests/ui/listenersEveryWidth.test.tsx holds every fourth width).
+const PHONES = [242, 282, 337, 364, 402, 562];
 
 /** The view the Americas chip opens on, in CSS px when one unit is `k` px. */
 const americasView = (k: number): Box => {
@@ -159,6 +165,17 @@ const westward = (labels: { ranks: number[]; text: string; boxes: Box[] }[], k: 
     .filter((l) => l.ranks.every((rank) => byRank[rank - 1].lon >= AMERICAS_WEST_OF))
     .filter((l) => l.boxes.some((b) => b.x0 / k < meridianX((b.y0 + b.y1) / 2 / k)))
     .map((l) => l.text);
+/** An earlier reading's dots as the phone's Americas chip drew them, CSS px,
+ *  with the phone's Rmax of that day: the dots a label built from that
+ *  reading was judged against. Worked out from the rows, as `all` is below. */
+const americasDotsOf = (rows: readonly ListenerCity[], w: number, rmax: number): Dot[] => {
+  const zoom = REGIONS.find((x) => x.key === "americas")!.zoom;
+  const k = (w * zoom) / MAP_W;
+  return rows.map((c) => {
+    const p = projectEqualEarth(c.lon, c.lat);
+    return { rank: c.rank, x: p.x * k, y: p.y * k, r: drawnRadius(dotRadius(c.listeners, rows[0].listeners, rmax) / Math.sqrt(zoom), k) * k };
+  });
+};
 /** A placeLabels result as drawn boxes, CSS px. */
 const asDrawn = (ls: { ranks: number[]; lines: string[]; x: number; y: number; end: boolean; pitch: number }[], k: number) =>
   ls.map((l) => ({
@@ -203,7 +220,7 @@ describe("the phone's World view numbers the five (owner ruling 15 Oct 2026, #3)
     const rows = [...d.querySelectorAll(`.${phoneStyles.cities} li`)].map((li) => li.textContent ?? "");
     for (const c of top) expect(rows[c.rank - 1]).toContain(c.city);
     const hint = d.querySelector(`.${phoneStyles.mapHint}`)?.textContent?.replace(/\s+/g, " ");
-    expect(hint).toContain("the World and Americas views number the first five");
+    expect(hint).toContain("the World and Americas views number the first five, and any city whose name has no room by its dot.");
   });
 
   it("the laptop's World view still names all five, each on its own", () => {
@@ -251,7 +268,7 @@ describe("the phone's Americas chip names the Americas' own biggest cities (owne
   it("the meridian splits the 50: every city west of it is American, every other east of it", () => {
     expect(REGIONS.find((r) => r.key === "americas")!.westOf).toBe(AMERICAS_WEST_OF);
     for (const c of listenerCities) expect(c.lon < AMERICAS_WEST_OF, c.city).toBe(AMERICAN_COUNTRIES.has(c.code));
-    // Today: São Paulo, Mexico City, Santiago, Montreal and Toronto.
+    // On the 4 Nov and 18 Nov 2026 readings: São Paulo, Santiago, Toronto, New York City and Montreal.
     expect(americas).toHaveLength(LABELLED);
   });
 
@@ -259,7 +276,16 @@ describe("the phone's Americas chip names the Americas' own biggest cities (owne
     const el = mount("phone", w);
     press(el, "Americas");
     const { labels, dots } = drawn(el);
-    for (const c of americas) expect(labels.some((l) => l.ranks.includes(c.rank) && l.text.includes(c.city)), c.city).toBe(true);
+    // Each by its name, but where no spot by its dot holds its name clear of
+    // the cities round it, its rank (owner ruling 4 Nov 2026, "yes go with
+    // 13"): New York City at the 320 phone, and Montreal too at the 280.
+    const AS_RANK: Record<number, string[]> = { 242: ["New York City", "Montreal"], 282: ["New York City"] };
+    const asRank = americas.filter((c) => (AS_RANK[w] ?? []).includes(c.city));
+    expect(asRank.map((c) => c.city), "set as their ranks").toEqual(AS_RANK[w] ?? []);
+    for (const c of americas)
+      expect(labels.some((l) => l.ranks.includes(c.rank) && (asRank.includes(c) ? l.text === String(c.rank) : l.text.includes(c.city))), c.city).toBe(true);
+    // No other name is a number: the world's five, and those above.
+    expect(labels.filter((l) => /^\d+$/.test(l.text)).map((l) => l.text).sort()).toEqual([...top, ...asRank].map((c) => String(c.rank)).sort());
     for (const l of labels) for (const d of dots.filter((x) => !l.ranks.includes(x.rank))) expect(gap(l.boxes, d), `${l.text} on ${byRank[d.rank - 1].city}`).toBeGreaterThan(0);
     // The world's five keep theirs, numbered as on the World view: their
     // shared names ran west of Nigeria over the Caribbean here.
@@ -289,12 +315,49 @@ describe("the phone's Americas chip names the Americas' own biggest cities (owne
       expect(cut(l.boxes, v), city).toBe(false);
       return { city, inside: inside(l.boxes) };
     });
-    // Toronto inside the view; Montreal, whose spots inside it are the ranks'
-    // ("5" by Madrid) and Toronto's, just past its top edge, whole.
+    // On the 18 Nov 2026 reading both sit inside the view: Toronto led to its
+    // dot, Montreal beside its own. (On the 4 Nov reading Montreal's spots
+    // inside it were the ranks' and Toronto's, and it sat just past the top
+    // edge, whole. Set in one greedy order, longest name first, Montreal's
+    // leader took Toronto's room in the view and Toronto was led past its
+    // top edge; the placer keeps the try with the most names in the view.)
     expect(placed).toEqual([
-      { city: "Montreal", inside: false },
+      { city: "Montreal", inside: true },
       { city: "Toronto", inside: true },
     ]);
+  });
+
+  it("at the 320 phone: New York City, with no clear spot for its name by its dot, is its rank there, beside its dot in the view (owner ruling 4 Nov 2026, \"yes go with 13\")", () => {
+    const el = mount("phone", 282);
+    press(el, "Americas");
+    const { k, labels, dots } = drawn(el);
+    const nyc = americas.find((c) => c.city === "New York City")!;
+    const l = labels.find((x) => x.ranks.includes(nyc.rank))!;
+    expect(l.ranks).toEqual([nyc.rank]);
+    expect(l.text).toBe(String(nyc.rank));
+    // Beside its own dot, unled, wholly inside the view, nearer its dot than
+    // any other city's.
+    expect(el.querySelector(`svg line[data-leader="${nyc.rank}"]`)).toBeNull();
+    expect(gap(l.boxes, dots.find((d) => d.rank === nyc.rank)!)).toBeLessThanOrEqual(GAP_PX * Math.SQRT2 + 0.1);
+    const v = americasView(k);
+    expect(l.boxes.every((b) => b.x0 >= v.x0 && b.x1 <= v.x1 && b.y0 >= v.y0 && b.y1 <= v.y1)).toBe(true);
+    expect(wrongs([l], dots)).toEqual([]);
+    // The dot keeps its name, for a screen reader and in the tap card.
+    const dot = el.querySelector(`circle[data-code="${nyc.rank}"]`)!;
+    expect(dot.getAttribute("aria-label")).toMatch(/^New York City, /);
+    act(() => fireEvent.focus(dot));
+    expect(el.querySelector('[role="status"]')?.textContent).toContain("New York City");
+  });
+
+  it("negative control: set by its name, \"New York City\" sat as near Lisbon's, Madrid's and Barcelona's dots as its own at the 320 phone's Americas chip", () => {
+    // This branch's first build of the 4 Nov 2026 reading, before the ruling:
+    // placeLabels' output at 282px (viewBox units), at its dot's lower-right
+    // corner. Judged against that reading's dots, as the phone drew them that
+    // day (Rmax 18): Lisbon left the 50 on the 18 Nov 2026 reading.
+    const k = (282 * 1.5) / MAP_W;
+    const shipped = asDrawn([{ ranks: [13], lines: ["New York City"], x: 297.13, y: 141.96, end: false, pitch: 34.04 }], k);
+    const dots = americasDotsOf(LISTENER_CITIES_2026_11_04, 282, 18);
+    expect(wrongs(shipped, dots, LISTENER_CITIES_2026_11_04).sort()).toEqual(['"New York City" nearer Barcelona', '"New York City" nearer Lisbon', '"New York City" nearer Madrid']);
   });
 
   it("negative control: this lane's first build cut \"Montreal · Toronto\" at the 320 phone's view top, y 28–44 against 36", () => {
@@ -375,11 +438,13 @@ describe("the phone's Americas chip names the Americas' own biggest cities (owne
   it("negative control: with the names set before the ranks, Madrid's \"5\" was pushed west to Lisbon's side at the 320 phone's Americas chip", () => {
     // That build's placeLabels output at 282px (viewBox units): "Montreal"
     // took the spot under Madrid, and the "5" went left of it with a leader.
+    // Judged against the reading it was drawn on, 2 Oct 2026 (Madrid No. 5;
+    // the phone's Rmax 18): Lisbon left the 50 on the 18 Nov 2026 reading.
     const k = (282 * 1.5) / MAP_W;
     const shipped = asDrawn([{ ranks: [5], lines: ["5"], x: 392.224, y: 112.611, end: false, pitch: 34.04 }], k);
-    const el = mount("phone", 282);
-    press(el, "Americas");
-    expect(wrongs(shipped, drawn(el).dots)).toContain('"5" nearer Lisbon');
+    const dots = americasDotsOf(LISTENER_CITIES_2026_10_02, 282, 18);
+    expect(LISTENER_CITIES_2026_10_02[4].city).toBe("Madrid");
+    expect(wrongs(shipped, dots, LISTENER_CITIES_2026_10_02)).toContain('"5" nearer Lisbon');
   });
 
   it.each(PHONES)("at %ipx: no label for a city east of 30°W starts west of it, at any chip", (w) => {
@@ -423,11 +488,15 @@ describe("the phone's Americas chip names the Americas' own biggest cities (owne
     }));
     expect(seen(labels).length).toBeGreaterThan(seen(blind).length);
     for (const c of seen(blind)) expect(seen(labels)).toContain(c);
-    // Santiago, 4px over the view's bottom edge, was cut by it.
+    // Santiago, 4px over the view's bottom edge, was cut by it. At the 280
+    // phone (242) no spot inside the view holds its name clear of São Paulo
+    // and the rest, so it takes its clear spot just past the bottom edge,
+    // whole (the view rule's third choice; "no label is cut" above).
     const santiago = americas.find((c) => c.city === "Santiago");
     if (santiago) {
       expect(seen(blind)).not.toContain("Santiago");
-      expect(seen(labels)).toContain("Santiago");
+      if (w === 242) expect(seen(labels)).not.toContain("Santiago");
+      else expect(seen(labels)).toContain("Santiago");
     }
     // A named city past the view's edge keeps its label beside its dot, with
     // no line in from the view (this build's first pass drew "London" in

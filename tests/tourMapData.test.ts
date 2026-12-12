@@ -12,6 +12,7 @@ import {
 import { festivals, otherShows, concerts } from "../app/data/tours";
 import { liveMoments } from "../app/data/liveMoments";
 import { performedCountries } from "../app/data/performedCountries";
+import { siteHref } from "../app/lib/faveiqMove";
 
 /**
  * The tour map's figures, derived from the data files under the brief's
@@ -78,7 +79,8 @@ describe("the eight drawn cases match research/countries.md", () => {
       // Board: linked only where Burna Boy holds a plaque there.
       const cert = c.links.find((l) => l.label.startsWith("Certifications in"));
       const board = md.board === "none" || md.plaques === "0" ? undefined : md.board.replace(/`/g, "");
-      expect(cert?.href).toBe(board);
+      // The boards moved to FaveIQ on launch day (S2); the map links them there.
+      expect(cert?.href).toBe(board && siteHref(board));
     });
   }
 
@@ -97,7 +99,7 @@ describe("the eight drawn cases match research/countries.md", () => {
       // 8 Oct 2026); it was a bare "/records/tours".
       "/records/tours#tour=no-sign-of-weakness-tour&date=2025-11-12",
       "/records/tours/festivals",
-      "/compare/in/united-states",
+      "https://faveiq.com/afrobeats/compare/in/united-states",
       "/records/charts",
     ]);
   });
@@ -200,16 +202,20 @@ describe("the headline figures", () => {
   // research/tour-map-method/card-counts.md says so beside each figure. On
   // 5 Oct 2026 the Fillmore (15 Sep 2019) was filed under Silver Spring, MD,
   // its own town, and the World Cup Final halftime show was placed at MetLife
-  // Stadium, East Rutherford: two cities and one milestone more.
-  it("157 documented shows, 99 cities, 2014–2026, London Stadium 58,973", () => {
+  // Stadium, East Rutherford: two cities and one milestone more. On 4 Nov
+  // 2026 the two October shows left the announced list: the Apple Music Hall
+  // night (London, a city already counted) joined the concerts, one appearance
+  // and one show more, and the NFL Paris Game halftime show joined the live
+  // moments at the Stade de France (Paris, counted), one milestone more.
+  it("158 documented shows, 99 cities, 2014–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
       countries: 57,
       regions: 7,
       continents: 6,
       tourDates: 99,
-      appearances: 58,
-      documentedShows: 157,
-      milestones: 7,
+      appearances: 58 + 1,
+      documentedShows: 157 + 1,
+      milestones: 7 + 1,
       cities: 99,
       years: "2014–2026",
       itinerariesFrom: 2018,

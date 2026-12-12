@@ -100,6 +100,44 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
     // More than one keeps the plural (Seyi Vibez).
     expect(faq("seyi-vibez", /TurnTable/)).toContain("They are read from");
   });
+
+  // 14 Nov 2026: a Silver counted from TurnTable's own news article (Paul's
+  // ruling) is in no capture, so "search the capture to see them" covers only
+  // the archived ones. BNXN's EP "The Game Needs Us" and Davido's "B4 B4".
+  it("a Silver from TurnTable's own article is not sent to the capture (BNXN, Davido)", () => {
+    const silvers = (slug: string) =>
+      artistBySlug(slug)!.releases.flatMap((r) => r.certs).filter((c) => c.c === "NG" && c.level === "Silver");
+    for (const [slug, name, archived] of [["bnxn", "BNXN", 18], ["davido", "Davido", 20]] as const) {
+      const all = silvers(slug);
+      expect(all.filter((c) => c.source === "announcement"), slug).toHaveLength(1);
+      expect(all.length - 1, slug).toBe(archived);
+      const a = faq(slug, /TurnTable/);
+      expect(a).toContain(`${all.length} Silver certifications among`);
+      expect(a).toContain(
+        `${archived} are read from the same register's own archived captures rather than inferred — open the February 2026 capture and search ${name}'s name to see them — and 1 comes from TurnTable's own news article, which the register does not list.`,
+      );
+      // Negative control: the sentence as it stood, which sent the article's
+      // Silver to a capture that does not hold it.
+      expect(a).not.toContain(`They are read from the same register's own archived captures rather than inferred — open the February 2026 capture and search ${name}'s name to see them.`);
+    }
+    // An artist whose Silvers are all register rows keeps the sentence unchanged.
+    expect(faq("seyi-vibez", /TurnTable/)).toContain("search Seyi Vibez's name to see them.");
+  });
+
+  // The article plaques above Silver are mismatches too, and the most visible:
+  // TurnTable's live page shows "Raindance | Dave & Tems | Gold_1" against
+  // Tems's 2× Platinum here. The answer counts them, from the data.
+  it("counts TurnTable's article plaques above Silver too (Tems, Davido, Asake)", () => {
+    const tail = (n: string) =>
+      `${n} more ${n === "One" ? "comes" : "come"} from TurnTable's own news site, at a tier the register shows lower or not at all.`;
+    expect(faq("tems", /TurnTable/)).toContain(`search Tems's name to see it. ${tail("One")}`);
+    expect(faq("davido", /TurnTable/)).toContain(`which the register does not list. ${tail("Two")}`);
+    expect(faq("asake", /TurnTable/)).toContain(`search Asake's name to see them. ${tail("Two")}`);
+    // Negative control: Seyi Vibez holds no article plaque, and his answer ends
+    // where it always did.
+    expect(faq("seyi-vibez", /TurnTable/)).toMatch(/search Seyi Vibez's name to see them\.$/);
+    expect(faq("seyi-vibez", /TurnTable/)).not.toContain("own news site");
+  });
 });
 
 describe("afrobeatsB-13: the chart card names Billboard's global charts", () => {
@@ -172,7 +210,9 @@ describe("compareIn-01: Tyla & Wizkid's 'Dynamite' is one Nigerian record", () =
     const ng = priceCountry("NG");
     const dynamite = ng.programs[0].records.filter((r) => /^dynamite\b/i.test(r.plaque.title));
     expect(dynamite.map((r) => r.holders.map((h) => h.artist.slug).sort())).toEqual([["tyla", "wizkid"]]);
-    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 70_500_000, plaques: 672, shared: 71 });
+    // 70,500,000 / 672 until 14 Nov 2026, when TurnTable's own articles (Paul's
+    // ruling) added six Nigerian records and lifted three: +1,387,500 units.
+    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 71_887_500, plaques: 678, shared: 71 });
     // Negative control: the figures the live board printed.
     expect(ng.plaques).not.toBe(673);
     expect(ng.units).not.toBe(70_550_000);
@@ -228,7 +268,16 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
   });
 
   it("France's figure is its plaques' exact sum, floored", () => {
-    expect(priceCountry("FR").units).toBe(11_183_333);
+    // 11,283,333 since 4 Nov 2026: Ayra Starr's "Commas" Or (SNEP, constat
+    // 30/10/2026), one more Gold single at SNEP's level, on 11,183,333.
+    // 11,516,666 since 9 Dec 2026: Ayra Starr's "No Love" Or -> Diamant (SNEP's
+    // own X post of 23 Sep 2024, Paul's ruling), a step of 233,333⅓ units
+    // (50,000,000 ÷ 150 less 15,000,000 ÷ 150); the board's sum, floored once,
+    // moves 233,333.
+    const snepGold = unitsForCert({ c: "FR", level: "Gold" }, "single").units!;
+    const snepDiamond = unitsForCert({ c: "FR", level: "Diamond" }, "single").units!;
+    expect(priceCountry("FR").units).toBe(11_183_333 + snepGold + (snepDiamond - snepGold));
+    expect(priceCountry("FR").units).toBe(11_516_666);
   });
 });
 
@@ -355,7 +404,31 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     const records = countryBoards().reduce((n, b) => n + b.plaques, 0);
     const lines = countryBoards().reduce((n, b) => n + b.programs.reduce((m, p) => m + p.lines.reduce((k, l) => k + l.plaques, 0), 0), 0);
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water".
-    expect(records).toBe(1_241);
+    // 1,244 since 4 Nov 2026: three new records, each the only one of its
+    // title in its country — "Commas" in France (Ayra Starr) and "Raindance"
+    // in Spain and Germany (Dave & Tems). 1,245 since 11 Nov 2026: "Rush" in
+    // the United States (Ayra Starr, RIAA's row default_455979). 1,247 the same
+    // day: "Baby (Is It A Crime)" (Rema) and "Last Heartbreak Song" (Ayra
+    // Starr) in South Africa, RiSA Golds read by Paul by hand, each a record no
+    // other artist holds. 1,249 since 13 Nov 2026: "Sekkle Down" in the United
+    // Kingdom (Burna Boy, BPI Silver read by Paul by hand) and "Boom" in Norway
+    // (Wizkid, IFPI Norway 2× Platina), each a record no other artist holds.
+    // 1,255 since 14 Nov 2026: six Nigerian records from TurnTable's own
+    // articles (Paul's ruling), none of them shared. 1,257 since 18 Nov 2026:
+    // "Secondhand" in Australia (Rema, ARIA's year-to-date list) and "Dai Dai"
+    // in New Zealand (Burna Boy, RMNZ), each a record no other artist holds.
+    // 1,258 since 20 Nov 2026: "Fever" in Canada (Wizkid, Music Canada Gold), a
+    // record no other artist holds. 1,261 since 21 Nov 2026: three records in
+    // Portugal (AFP/Audiogest) — "Last Last" (Burna Boy), "Rush" (Ayra Starr) and
+    // "Essence", Wizkid's and Tems's one record, counted once here. 1,260 the
+    // same day: "Last Last" in South Africa (Burna Boy) taken off on the owner's
+    // word until he finds a source. 1,263 since 23 Nov 2026: three more records
+    // in Portugal (Audiogest's emailed replies, Paul's ruling) — "On the Low" and
+    // "For My Hand" (Burna Boy) and "Soundgasm" (Rema), none shared. 1,264
+    // since 9 Dec 2026: "Bank On It" in New Zealand (Burna Boy, RMNZ), a record
+    // no other artist holds.
+    expect(records).toBe(1_264);
+    expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);
   });
 });

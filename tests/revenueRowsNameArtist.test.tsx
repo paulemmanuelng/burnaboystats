@@ -14,7 +14,9 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+// The full board, every artist's nights, kept as FaveIQ's reference since
+// launch day (S2); the route is his own box office.
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import { revenueShows } from "../app/data/tourRevenue";
 import { text, trees } from "./fixtures/phoneTrees";
 

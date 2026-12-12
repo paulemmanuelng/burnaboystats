@@ -1,4 +1,5 @@
 import comparePairRedirects from "./app/data/comparePairRedirects.json" with { type: "json" };
+import downloadRedirects from "./app/data/downloadRedirects.json" with { type: "json" };
 import embedWidgetList from "./app/data/embedWidgetList.json" with { type: "json" };
 
 // The embed widgets' slugs, as one alternation for the framing rules in
@@ -20,6 +21,49 @@ if (!embedSlugs.length || embedSlugs.some((s) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.t
   throw new Error(`next.config.mjs: embed slugs must be lower-case words and hyphens, got ${JSON.stringify(embedSlugs)}`);
 }
 const EMBED_SLUG_PATTERN = embedSlugs.join("|");
+
+// Launch day (S2, handoff §8): the Afrobeats Board's pages moved to
+// faveiq.com/afrobeats, so each answers one 308 to its FaveIQ twin. They go
+// path for path, and Next carries the query string over. What moved, and
+// why each address goes where it does, is app/lib/faveiqMove.ts. Next can't
+// import that file here, so tests/faveiqMove.test.ts runs Next's own reading
+// of these rules and holds every moved address to faveiqMove.ts's answer.
+// Burna Boy's pairs stay, so the /compare rule's lookaheads leave
+// /compare/burna-boy-vs-<artist> and the reverse order alone. The reverse
+// order of every other pair is answered before these rules, by the generated
+// list, which sends it straight to the canonical order on FaveIQ.
+// /records/tours/revenue stays (reshaped); only its by-country page moved.
+// Each bare address has its own exact rule, and the rules below them take
+// :path+, never :path*. Vercel's production routing writes an empty :path* out
+// as a trailing slash: on 12 Dec, just after S2 merged, /afrobeats answered
+// faveiq.com/afrobeats/ and FaveIQ sent a second 308. Next's own reading, which
+// the tests run, drops the empty segment, so only the rules' shape can be held.
+const FAVEIQ = "https://faveiq.com";
+const FAVEIQ_REDIRECTS = [
+  { source: "/afrobeats", destination: `${FAVEIQ}/afrobeats`, permanent: true },
+  { source: "/afrobeats/:path+", destination: `${FAVEIQ}/afrobeats/:path+`, permanent: true },
+  { source: "/compare", destination: `${FAVEIQ}/afrobeats/compare`, permanent: true },
+  {
+    source: "/compare/:path((?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)",
+    destination: `${FAVEIQ}/afrobeats/compare/:path`,
+    permanent: true,
+  },
+  { source: "/records/tours/revenue/countries", destination: `${FAVEIQ}/afrobeats/box-office/countries`, permanent: true },
+  {
+    source: "/records/tours/revenue/countries/:path+",
+    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path+`,
+    permanent: true,
+  },
+];
+
+// /<file>.csv → the path that file is published at, one per download in
+// app/lib/dataDownloads.ts (scripts/build-download-redirects.mjs), for
+// redirects() below. A source is read as a path pattern, so a name outside
+// lower-case words and hyphens would change what it matches; that stops the
+// build instead.
+if (!downloadRedirects.length || downloadRedirects.some((r) => !/^\/[a-z0-9]+(?:-[a-z0-9]+)*\.csv$/.test(r.source) || r.permanent !== true)) {
+  throw new Error(`next.config.mjs: download redirects must be permanent, from /<lower-case words and hyphens>.csv, got ${JSON.stringify(downloadRedirects)}`);
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -274,10 +318,30 @@ const nextConfig = {
       { source: "/music/gbona", destination: "/music/albums/african-giant", permanent: true },
       { source: "/music/kilometre", destination: "/music/albums/love-damini", permanent: true },
       { source: "/records/tours/shows", destination: "/records/tours", permanent: true },
+      // Four URLs among Search Console's 404s on 18 Nov 2026 that no page on
+      // the site links to (docs/ops/seo-review-2026-11-18.md). Each goes to the
+      // page that holds what it names.
+      //
+      // /chart-peaks.csv and /awards.csv: the downloads are published under
+      // /api/v1, where /press and the API page link them. Every download gets
+      // one, generated from the list in app/lib/dataDownloads.ts. It has to be
+      // here: the proxy's matcher skips any path with a file extension, and
+      // redirects run before the proxy in any case.
+      ...downloadRedirects,
+      // /stats: the site's stats overview is By the Numbers.
+      { source: "/stats", destination: "/records/by-the-numbers", permanent: true },
+      // /music/albums: no page of its own. Each album is /music/albums/<album>,
+      // and the list of them is /music, whose albums section carries no anchor
+      // on either layout (the two are separate trees in one page, so one id
+      // could mark only one of them). The redirect goes to the page.
+      { source: "/music/albums", destination: "/music", permanent: true },
       // /compare/<a>-vs-<b> has one canonical order per pair; the other order
-      // redirects here, for the same reason as /tour. Generated from the data
-      // by scripts/build-compare-redirects.mjs.
+      // redirects to it, for the same reason as /tour: here for Burna Boy's
+      // pairs, straight to FaveIQ for every other pair. Generated from the
+      // data by scripts/build-compare-redirects.mjs. Before the block below,
+      // so a reverse order never takes the move's path-for-path rule first.
       ...comparePairRedirects,
+      ...FAVEIQ_REDIRECTS,
     ];
   },
 

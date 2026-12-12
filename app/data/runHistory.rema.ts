@@ -251,6 +251,54 @@
     "release": "Oh No",
     "platform": "Shazam",
     "position": 196
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Secondhand",
+    "platform": "Shazam",
+    "position": 179
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Secondhand",
+    "platform": "Shazam",
+    "position": 177
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Secondhand",
+    "platform": "Shazam",
+    "position": 183
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Secondhand",
+    "platform": "Shazam",
+    "position": 194
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Secondhand",
+    "platform": "Shazam",
+    "position": 199
+  },
+  {
+    "date": "2026-11-30",
+    "release": "Oh No",
+    "platform": "Shazam",
+    "position": 199
+  },
+  {
+    "date": "2026-12-01",
+    "release": "Oh No",
+    "platform": "Shazam",
+    "position": 199
+  },
+  {
+    "date": "2026-12-02",
+    "release": "Oh No",
+    "platform": "Shazam",
+    "position": 199
   }
 ];
   

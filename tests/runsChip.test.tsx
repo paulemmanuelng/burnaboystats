@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { RUNS_HEADING, RUNS_LEDE, runYear, runsCountLine, shortDates } from "../app/lib/multiNightRuns";
 import { RUNS_VIEW, chipOrder, nightCounts, railChips } from "../app/lib/showsChips";
@@ -217,7 +217,11 @@ describe("the runs never join All or an artist's nights", () => {
     expect(his.length).toBe(revenueShows.filter((s) => s.artist === HIS).length);
     expect(text(chip(tree, HIS).querySelector('[class*="chipCount"]'))).toBe(String(counts[HIS]));
     for (const s of revenueStands) {
-      for (const row of [...all, ...his]) expect(row.includes(runGross(what, s)), `${s.venue} leaked: ${row}`).toBe(false);
+      // A leaked run prints its gross AND its venue: the phone's compact form
+      // alone is not unique — Toronto 2025's run ($1,201,326) and Davido's O2
+      // night ($1,201,417) both print "$1.201M" (13 Nov 2026).
+      for (const row of [...all, ...his])
+        expect(row.includes(runGross(what, s)) && row.includes(s.venue), `${s.venue} leaked: ${row}`).toBe(false);
     }
     m.unmount();
   });
@@ -240,7 +244,7 @@ describe("the standalone runs section is gone from both layouts", () => {
   });
 
   it("the sources no longer carry it", () => {
-    const src = read("app/records/tours/revenue/page.tsx");
+    const src = read("app/records/tours/revenue/FullBoard.tsx");
     expect(src).not.toMatch(/styles\.stands\b|styles\.standsList|aria-labelledby="runs-title"/);
     expect(read("app/components/MobileRevenue.tsx")).not.toMatch(/styles\.runsList|styles\.runsTitle/);
     expect(read("app/records/tours/revenue/revenue.module.css")).not.toMatch(/\.standsList\s*\{/);

@@ -33,8 +33,8 @@ import { searchIndex } from "../app/lib/searchIndex";
 import { revenueShows } from "../app/data/tourRevenue";
 import { showsBoard } from "../app/lib/showsBoard";
 import { showsBoardTitle } from "../app/lib/showsTitle";
-import { metadata as revenueMeta } from "../app/records/tours/revenue/page";
-import { alt as revenueAlt } from "../app/records/tours/revenue/opengraph-image";
+import { metadata as revenueMeta } from "../app/records/tours/revenue/FullBoard";
+import { alt as revenueAlt } from "../app/records/tours/revenue/FullBoardCard";
 import MethodologyPage from "../app/methodology/page";
 import methodologyStyles from "../app/methodology/methodology.module.css";
 import AnchorTwins, { twinOf } from "../app/components/AnchorTwins";
@@ -407,13 +407,23 @@ describe("otd-01: a featured record's share surfaces carry its credit", () => {
     expect(onThisDayDays.filter((d) => guestCredit(d.lead)).map((d) => `${d.slug}: ${guestCredit(d.lead)}`)).toEqual([
       `3-january: ${OWN_IT}`,
       "10-january: Coldplay ft. Burna Boy & others",
+      // 25 Nov 2026: Audiogest's full list dates "We Pray"'s Portuguese Gold
+      // 29/01/2025, a new On This Day.
+      "29-january: Coldplay ft. Burna Boy & others",
       "25-march: Justin Bieber ft. Burna Boy",
       "31-march: Asake ft. Burna Boy",
       "14-april: Black Sherif ft. Burna Boy",
       "5-may: Dave ft. Burna Boy",
       "18-may: Dave ft. Burna Boy",
+      // 25 Nov 2026: Audiogest's full list dates "Location"'s Portuguese 2x
+      // Platinum 12/07/2024. It outranks the same day's "For My Hand" and "Gbona"
+      // Platinums, so Dave's record leads 12 July.
+      "12-july: Dave ft. Burna Boy",
       "22-august: Sam Smith ft. Burna Boy",
       "5-november: Wizkid ft. Burna Boy",
+      // 20 Nov 2026: "Ginger" (Wizkid ft. Burna Boy) went Platinum in Canada
+      // (Music Canada, dated that day), a new On This Day.
+      "20-november: Wizkid ft. Burna Boy",
     ]);
   });
 

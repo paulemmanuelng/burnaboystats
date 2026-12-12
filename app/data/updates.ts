@@ -36,10 +36,14 @@ import { CERT_PROGRAMS, CERT_THRESHOLDS } from "./certThresholds";
 
 const plSingle = CERT_THRESHOLDS.PL.single!;
 const ukSingle = CERT_THRESHOLDS.UK.single!;
+const nzSingle = CERT_THRESHOLDS.NZ.single!;
+const beSingle = CERT_THRESHOLDS.BE.single!;
+const itSingle = CERT_THRESHOLDS.IT.single!;
 const esSingle = CERT_THRESHOLDS.ES.single!;
 const ptSingle = CERT_THRESHOLDS.PT.single!;
 const dkSingle = CERT_THRESHOLDS.DK.single!;
 const trSingle = CERT_THRESHOLDS.TR.single!;
+const caSingle = CERT_THRESHOLDS.CA.single!;
 // ČNS IFPI states its levels in subscription streams, not units: the raw
 // figures its rules print (5,000,000 for a Platinový singl).
 const czSingle = CERT_THRESHOLDS.CZ.singleRaw!;
@@ -68,6 +72,279 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // FIMI's own register, read 9 Dec 2026 (the search behind
+    // fimi.it/top-of-the-music/certificazioni/): "DAI DAI | SHAKIRA & BURNA BOY
+    // | platino 1° | Settimana 49 | Anno 2026", above the week-33 "oro" row
+    // (certifications.ts, the release row; docs/sweeps/targeted-sweep-2026-12-09.md).
+    // The register prints a week, not a day. An upgrade, so his plaque count
+    // holds; a new tier for the song's story, so it leads too.
+    text: `“Dai Dai” with Shakira is Platinum in Italy: FIMI's register lists the step up from Gold in week 49 of 2026 — ${itSingle.platinum!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // RMNZ's own register, read 9 Dec 2026 (RadioScope's single certification
+    // search, TablePress table 2052): "Burna Boy | Bank On It | Gold |
+    // 2026-12-03", its only Bank On It row (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-12-09.md). Dated the day it was read: the
+    // batch was not in the register at the 18 Nov read. A new plaque, so the
+    // week's headliner.
+    text: `“Bank On It” is Gold in New Zealand: RMNZ's register dates the award 3 December 2026, the song's first plaque outside Nigeria — ${nzSingle.gold!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-12-09",
+    category: "Certifications",
+    big: true,
+    // Ultratop's 2026 singles award list, the roster it publishes for BRMA,
+    // read 9 Dec 2026 in Paul's own browser (its Cloudflare check bars this
+    // site's tooling): "Shakira x Burna Boy | Dai dai | 10/08/2026: Goud |
+    // 24/11/2026: Platina" (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-12-09.md). An upgrade, so his plaque count
+    // holds; a new tier for the song's story, so it leads too.
+    text: `“Dai Dai” with Shakira is Platinum in Belgium: Ultratop's list dates the step up from Gold to 24 November 2026 — ${beSingle.platinum!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-25",
+    category: "Certifications",
+    // Audiogest's full list of every certification it has issued for Burna
+    // Boy, emailed to a fan by its Operations Specialist and relayed by Paul as
+    // a screen recording on 25 Nov 2026 (certifications.ts, the release rows;
+    // docs/sweeps/targeted-sweep-2026-11-25.md). Two upgrades, both issued 12
+    // Jul 2024, so his plaque count holds. Not `big`.
+    text: `“Gbona” is Platinum and “Location” with Dave is 2× Platinum in Portugal: Audiogest's own list dates both upgrades from Gold to 12 July 2024.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-23",
+    category: "Certifications",
+    // AFP/Audiogest's emailed reply to a fan, signed by its Operations
+    // Specialist and relayed by Paul as a screen recording on 23 Nov 2026: "On
+    // the Low: Gold (2 June 2026) - For My Hand: Platinum (12 July 2024) - Last
+    // Last: Platinum (2 October 2026)", counted as he ruled on 21 Nov 2026 for
+    // Audiogest's emailed answers (certifications.ts, the release rows;
+    // docs/sweeps/targeted-sweep-2026-11-23.md). Two new plaques. Not `big`.
+    // Corrected 25 Nov 2026: Audiogest's full list prints "On the Low"'s issue
+    // date as 02/06/2021, not the reply's 2 June 2026
+    // (docs/sweeps/targeted-sweep-2026-11-25.md).
+    text: `“On the Low” is Gold and “For My Hand” with Ed Sheeran is Platinum in Portugal: Audiogest dates them 2 June 2021 and 12 July 2024 — ${ptSingle.gold!.toLocaleString("en-US")} and ${ptSingle.platinum!.toLocaleString("en-US")} units at its current levels.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-21",
+    category: "Certifications",
+    // AFP/Audiogest's own card of October's Platinum awards, slide 9 of 13 of
+    // its post of 21 Nov 2026 on Instagram (and Facebook): "1ª PLATINA | Last
+    // Last | Burna Boy | Warner Music", read by Paul by hand from his
+    // screenshots (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-11-21.md). Dated the day it was read; the
+    // card prints no day of award. Not `big`: the 21 Nov digest keeps its two
+    // headliners.
+    text: `“Last Last” is Platinum in Portugal: Audiogest's card of October's Platinum awards, posted 21 November, lists it at Platina — ${ptSingle.platinum!.toLocaleString("en-US")} units at its current levels.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-20",
+    category: "Certifications",
+    // Music Canada's own register, read 20 Nov 2026
+    // (musiccanada.com/gold-platinum/?_gp_search=wizkid): "November 20, 2026 |
+    // Platinum Single | Wizkid, Burna Boy | Ginger", up from the Gold of
+    // 13 Dec 2022 (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-11-20.md). An upgrade, not a new plaque,
+    // so not `big`: the band keeps the 19 Nov GTA line (Paul, 19 Nov 2026) and
+    // the 21 Nov digest keeps its two headliners.
+    text: `“Ginger” with Wizkid is Platinum in Canada: Music Canada's register dates the award 20 November 2026, up from Gold in December 2022 — ${caSingle.platinum!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-19",
+    category: "Lifestyle",
+    // big: Paul, 19 Nov 2026 ("switch to gta news"): the band under the nav
+    // shows the newest big entry of the week (lib/bandHeadline.ts), so this
+    // takes it from the 18 Nov NZ Gold. The Saturday digest of 21 Nov is
+    // unchanged: big entries sort by CATEGORY_RANK (Lifestyle last), so its
+    // two full-print headliners stay the NZ Gold and the Grammy nomination.
+    big: true,
+    // Spotify's page for Grand Theft Auto VI: The Album, by the artist "Grand
+    // Theft Auto VI" (open.spotify.com/album/5BYKG4MHfySZthe2W6r7n4), read in
+    // a browser on 19 Nov 2026, by hand: its robots.txt bars every bot. The
+    // tracklist preview lists "Bigger", Burna Boy, 2:49, at No. 13; the page
+    // says "Releases on 20 November 2026"; the artist bio, "34 original
+    // tracks" (songs.ts, the "bigger" row). The
+    // station goes unnamed because tests/gta6AfrobankFm.test.tsx holds
+    // AfroBank FM to its one dated entry, 8 Oct, the line this points back to.
+    text: "Burna Boy has a song on the Grand Theft Auto VI album: “Bigger” is track 13 of 34 on Grand Theft Auto VI: The Album, out on 20 November. He also co-hosts one of the game's radio stations.",
+    href: "/music/bigger",
+  },
+  {
+    date: "2026-11-18",
+    category: "Certifications",
+    big: true,
+    // RMNZ's own register, read 18 Nov 2026 (RadioScope's single certification
+    // search, TablePress table 2052): "Shakira And Burna Boy | Dai Dai | Gold |
+    // 2026-10-22", its only Dai Dai row (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2026-11-18.md). Dated the day it was read: the
+    // batch was not in the register at the 11 Nov read. A new plaque in a
+    // twentieth country, so one of the week's two headliners in the Saturday
+    // digest of 21 Nov, with the Grammy nomination below.
+    text: `“Dai Dai” with Shakira is Gold in New Zealand: RMNZ's register dates the award 22 October 2026, a twentieth country for the song — ${nzSingle.gold!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-16",
+    category: "Awards",
+    big: true,
+    // The Recording Academy's own artist page (grammy.com/artists/burna-boy/
+    // 251682), read 18 Nov 2026: "69th Annual Grammy Awards | Best Global Music
+    // Performance | - Nominee | Dai Dai. | Shakira, Burna Boy", and "Wins 1 |
+    // Nominations 14" (awards.ts, Grammy Awards, and pendingResults for the
+    // date and place, from grammy.com's own announcement). Dated the day the
+    // nominations were announced, as the Kids' Choice and LOS40 lines are. The
+    // week's other headliner in the digest of 21 Nov.
+    text: "A 14th Grammy nomination: “Dai Dai” with Shakira is up for Best Global Music Performance at the 69th Grammy Awards, announced 16 November. The show airs live from Crypto.com Arena in Los Angeles on 7 February 2027.",
+    href: "/records/awards",
+  },
+  {
+    date: "2026-11-13",
+    category: "Tours",
+    big: true,
+    // TouringData's X posts of 13 Nov 2026 (NO SIGN OF WEAKNESS), read from the
+    // owner's screenshot: "$5.96M Revenue (North America) / 70,355 (60.07%)
+    // Tickets Sold / 13/13 Reported Shows" and "$9,086,866 Revenue / 101,301
+    // Tickets Sold / 17/21 Reported Shows" (tours.ts, tourRevenue.ts). One of
+    // the week's two headliners in the Saturday digest.
+    text: "No Sign of Weakness in North America: TouringData reports $5.96M from 70,355 tickets across 13 reported shows, taking the tour to $9,086,866 from 101,301 tickets, with 17 of 21 shows reported.",
+    href: "/records/tours",
+  },
+  {
+    date: "2026-11-13",
+    category: "Certifications",
+    big: true,
+    // The BPI register's own award card, read by Paul by hand on 13 Nov 2026:
+    // "BURNA BOY | SEKKLE DOWN | Single | ATLANTIC | Latest Certification
+    // 13.11.2026 | Released 11.12.2017 | Award Silver" (certifications.ts, the
+    // release row). A new plaque, so the week's second headliner.
+    text: `“Sekkle Down” with J Hus is Silver in the UK: the BPI's register dates the award 13 November 2026, the first plaque for the 2017 single from Outside — ${ukSingle.silver!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-04",
+    category: "Certifications",
+    big: true,
+    // AFP/Audiogest's weekly TOP, Semana 44 de 2026 (posted 4 Nov): "3PL Dai Dai
+    // Shakira & Burna Boy" in the Top 200 Singles and Streams (certifications.ts,
+    // the release row). 19 plaques: the release row's count on that day.
+    text: `“Dai Dai” is 3× Platinum in Portugal: AFP's week-44 chart marks it triple platinum, up from 2× Platinum — ${(3 * ptSingle.platinum!).toLocaleString("en-US")} units at its current levels. An upgrade, so the song stays on 19 plaques.`,
+    href: "/certifications",
+  },
+  {
+    date: "2026-11-04",
+    category: "Streaming",
+    // kworb's Burna Boy albums page (kworb.net/spotify/artist/
+    // 3wcj11K77LjEY1PkEazffa_albums.html), the source the site quotes for album
+    // totals (firsts.ts, the four-albums-past-500M first): "Love, Damini
+    // 1,762,815,518 · African Giant 1,425,213,509 · I Told Them... 900,025,302 ·
+    // Outside 513,742,850", read 4 Nov 2026
+    // (docs/sourcing/FIRSTS-PROOF-2026-11-04.md). The read before it in git is
+    // 878,210,010, on 16 Sep 2026 (docs/audits/freshness-2026-09/
+    // audit-batch1-raw.json), and the page's own date stamp was not recorded
+    // for the 4 Nov read, so the crossing day is not in evidence: dated by the
+    // first reading that shows it, and worded "by". Those four are the albums
+    // past 500 million, so this is the third past 900 million. A snapshot of
+    // that day, typed. Logged 18 Nov; not big.
+    text: "A third album past 900 million: “I Told Them…” was past 900 million Spotify streams by 4 November — 900,025,302 on kworb's count that day — joining “Love, Damini” (1.76 billion) and “African Giant” (1.43 billion).",
+    href: "/music/albums/i-told-them",
+  },
+  {
+    date: "2026-10-29",
+    category: "Tours",
+    big: true,
+    // Played Thursday 29 Oct 2026 (tours.ts, concerts: "Burna Boy: Apple Music
+    // Live", filed 4 Nov 2026). Read that day: Apple Music's own Music Videos
+    // page opens with "EXCLUSIVE PERFORMANCE — Watch Burna Boy bringing his
+    // giant hits to London's Apple Music Hall.", the stream the venue's page
+    // links as "Watch live"; DICE's event reads off-sale at doors, not
+    // cancelled. 600 capacity and livestreamed (apple.com/newsroom, 21 Sep
+    // 2026), the eight-show opening run (applemusichall.com, 25 Sep), sold out
+    // the day it went on sale (DICE, read 22 Oct). No "first": the lead's
+    // "first African artist to perform live at the Apple Music Hall" is not
+    // established, and tests/upcomingShows.test.ts holds every feed line on the
+    // venue to the opening-run sentence below. The week's newest headliner, so
+    // it leads the band.
+    text: "A sold-out night at Apple Music Hall: Burna Boy played Apple's 600-capacity London venue on 29 October, livestreamed worldwide on Apple Music. He was the only African artist among the eight shows announced for its opening run.",
+    href: "/records/tours",
+  },
+  {
+    date: "2026-10-28",
+    category: "Streaming",
+    // The board's own 2026 ledger (scripts/watched-metrics.json, the
+    // streams-2026 group): the stats bot's run of 29 Oct 2026, 13:14 UTC
+    // (e170ef23), rolled all five checkpoints to 28 Oct — Burna Boy
+    // 2,106,206,601, Wizkid 2,056,832,681, Tems 2,029,992,683, printed 2.106B,
+    // 2.057B and 2.030B on /records/africas-biggest as of 28 Oct. Through 27 Oct
+    // he stood on 2,099,347,107, so 2.1 billion fell on the 28th; dated by the
+    // reading that first shows it, as the 12 Oct line was. A snapshot: typed,
+    // not derived. Not big, as the 1.9 billion line of 28 Sep was not.
+    text: "Past 2.1 billion Spotify streams in 2026: Burna Boy's catalogue reached 2,106,206,601 for the year through 28 October, still the most-streamed African artist of 2026, ahead of Wizkid (2,056,832,681) and Tems (2,029,992,683).",
+    href: "/records/africas-biggest",
+  },
+  {
+    date: "2026-10-26",
+    category: "Lifestyle",
+    big: true,
+    // Peace and Sport's own page, 26 Oct 2026, 21:53 UTC (peace-sport.org/news/
+    // 2026-socrates-award-bukayo-saka-a-champion-on-the-pitch-and-a-role-model-
+    // for-an-entire-generation/; robots: "User-agent: * / Disallow:"), the body
+    // that set up the award with the L'Équipe Group in 2022: "At the 70th
+    // Ballon d'Or™ ceremony, Bukayo Saka was named the winner of the 2026
+    // Sócrates Award", for "his humanitarian work on behalf of children in
+    // Nigeria"; "When the award was presented by the international artist
+    // Burna Boy". Arsenal's own pages the same evening (arsenal.com/news/
+    // bukayo-saka-wins-socrates-award-asLDv9B0SYpF, …/our-2026-ballon-dor-
+    // results-in-full-aM34k3e4zgpu): "London hosted the 70th edition", "the
+    // London Palladium ceremony". Press called him the first Nigerian artist to
+    // present at the Ballon d'Or; neither page says so, so no "first"
+    // (francefootball.fr bars its news pages to every robot). No record page
+    // holds a presenter's role, so it links to the career timeline, as the
+    // AfroBank FM line does.
+    text: "On stage at the Ballon d'Or: Burna Boy presented the 2026 Sócrates Award to Bukayo Saka at the 70th ceremony, held at the London Palladium on 26 October, honouring Saka's humanitarian work for children in Nigeria.",
+    href: "/timeline",
+  },
+  {
+    date: "2026-10-26",
+    category: "Streaming",
+    // The stats bot's reading of the video's own page (scripts/watched-
+    // metrics.json, dai-dai-video-views; youtube.com/watch?v=fcnDmrtj6Sk): its
+    // run of 26 Oct 2026, 13:22 UTC (6916387a), read 1,304,803,946, the first
+    // past 1.3 billion; the run before, 25 Oct 04:58 UTC, read 1,298,508,436.
+    // /dai-dai's DAI_DAI_VIDEO_VIEWS went from "1.29B" to "1.30B" in that run.
+    // A snapshot: typed. Not big, as the billion line of 6 Sep was not.
+    text: "1.3 billion views for the “Dai Dai” video: YouTube's count for the official clip read 1,304,803,946 on 26 October.",
+    href: "/dai-dai",
+  },
+  {
+    date: "2026-10-25",
+    category: "Tours",
+    big: true,
+    // Played Sunday 25 Oct 2026 (liveMoments.ts, "NFL Paris Game halftime
+    // show", filed 4 Nov 2026). Read that day: the New Orleans Saints' own
+    // gallery for the game, "the entertainment photos from the New Orleans
+    // Saints game against the Pittsburgh Steelers for Week 7 of the 2026 NFL
+    // season on Oct. 25, 2026 at the Stade de France featuring Burna Boy". The
+    // "first" is the NFL's own, in its announcement (nfl.com/news/burna-boy-
+    // headline-halftime-show-2026-nfl-paris-game-oct-25, re-read 4 Nov 2026):
+    // "will be the first regular-season NFL game played in France". The guests
+    // press reported on stage are on neither page, so none is named.
+    text: "Halftime at the Stade de France: Burna Boy headlined the show at the NFL's Paris Game on 25 October, Pittsburgh Steelers v New Orleans Saints, the first regular-season NFL game played in France.",
+    href: "/records/tours",
+  },
   {
     date: "2026-10-23",
     category: "Awards",
@@ -213,6 +490,21 @@ export const updates: Update[] = [
     // ChartMasters' slightly older counts; these are Spotify's own.
     text: "18,121,851 Spotify followers, the most of any African artist and 5.08 million clear of Wizkid (13.04M), with Davido (12.18M), Rema (12.11M) and Asake (11.02M) next. Every count read at Spotify itself on 11 October.",
     href: "/records/africas-biggest",
+  },
+  {
+    date: "2026-10-10",
+    category: "Awards",
+    // The Headies' own release, posted 10 Oct 2026 at theheadies.com/18th-
+    // headies-toronto-finale-april-2027/ (re-read 4 Nov 2026; robots:
+    // "User-agent: * / Disallow:"), dated "LAGOS, NIGERIA (October 8, 2026)":
+    // "The Headies has announced plans to expand the programme for its 18th
+    // edition across Nigeria and Canada, with its Toronto finale rescheduled to
+    // April 10 and 11, 2027". awards.ts pendingResults carries the move (date
+    // 2027-04-11, rescheduledFrom 2026-10-25), and his four 2026 nominations
+    // stay pending. Dated the day the body published it; logged 4 Nov. No
+    // result exists, so the line reports none.
+    text: "The 18th Headies moved to April: the body rescheduled its Toronto finale from 25 October to 10–11 April 2027, so Burna Boy's four nominations will be decided then.",
+    href: "/records/awards",
   },
   {
     date: "2026-10-09",
@@ -2437,12 +2729,11 @@ export const updates: Update[] = [
     text: "Six new chart peaks in one week for “Dai Dai”: No. 3 in Spain, No. 14 in Hungary, No. 38 in Israel, No. 24 in Canada, No. 63 in Brazil and No. 74 in the US.",
     href: "/records/charts",
   },
-  {
-    date: "2026-07-01",
-    category: "Certifications",
-    text: "Platinum in South Africa too — “Last Last” pushed the worldwide certification count to 213.",
-    href: "/certifications",
-  },
+  // 21 Nov 2026: the 1 Jul entry "Platinum in South Africa too — “Last Last”
+  // pushed the worldwide certification count to 213." came out with the plaque,
+  // on the owner's word, until he finds a source (app/data/certifications.ts,
+  // the "Last Last" row). Its guid's slot is retired in app/lib/feedGuid.ts;
+  // drop that slot if the entry is ever put back here.
   {
     date: "2026-07-01",
     category: "Firsts & Records",

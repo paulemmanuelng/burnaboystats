@@ -15,7 +15,7 @@ vi.mock("next/link", () => ({
 }));
 
 import CountriesPage from "../app/records/tours/revenue/countries/page";
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import { leaderLine, revenueByCountry, runParts, runsNote, summaryLine, usdM, usdFull } from "../app/lib/revenueByCountry";
 import { AFRICA_NOTE, SOUTH_AMERICA_NOTE } from "../app/components/RevenueCountries";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";

@@ -419,6 +419,102 @@
     "release": "Heaven Baby",
     "platform": "Shazam",
     "position": 113
+  },
+  {
+    "date": "2026-11-04",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 116
+  },
+  {
+    "date": "2026-11-05",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 121
+  },
+  {
+    "date": "2026-11-06",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 127
+  },
+  {
+    "date": "2026-11-07",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 137
+  },
+  {
+    "date": "2026-11-08",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 138
+  },
+  {
+    "date": "2026-11-09",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 136
+  },
+  {
+    "date": "2026-11-10",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 141
+  },
+  {
+    "date": "2026-11-11",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 152
+  },
+  {
+    "date": "2026-11-12",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 150
+  },
+  {
+    "date": "2026-11-13",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 160
+  },
+  {
+    "date": "2026-11-14",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 163
+  },
+  {
+    "date": "2026-11-15",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 175
+  },
+  {
+    "date": "2026-11-16",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 192
+  },
+  {
+    "date": "2026-11-17",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 191
+  },
+  {
+    "date": "2026-11-19",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 192
+  },
+  {
+    "date": "2026-11-20",
+    "release": "Heaven Baby",
+    "platform": "Shazam",
+    "position": 195
   }
 ];
   

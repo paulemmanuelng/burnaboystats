@@ -82,6 +82,7 @@ export const BURNA_ROLES_DATA: Readonly<Record<string, ReleaseRole>> = {
   "Sweet Love": {"role":"lead","rule":"own-release","ownRelease":"No Sign of Weakness","spotifyTitle":"Sweet Love","billedFirst":true},
   "Collateral Damage": {"role":"lead","rule":"own-release","ownRelease":"African Giant","spotifyTitle":"Collateral Damage","billedFirst":true},
   "Secret": {"role":"lead","rule":"own-release","ownRelease":"African Giant","spotifyTitle":"Secret (feat. Jeremih & Serani)","billing":"feat. Jeremih & Serani","billedFirst":true},
+  "Sekkle Down": {"role":"lead","rule":"own-release","ownRelease":"Outside","spotifyTitle":"Sekkle Down (feat. J Hus)","billing":"feat. J Hus","billedFirst":true},
   "Location": {"role":"featured","rule":"neither","spotifyTitle":"Location (feat. Burna Boy)","billing":"Dave ft. Burna Boy"},
   "We Pray": {"role":"featured","rule":"neither","spotifyTitle":"WE PRAY","billing":"Coldplay ft. Burna Boy & others"},
   "Be Honest": {"role":"featured","rule":"neither","spotifyTitle":"Be Honest","billing":"Jorja Smith ft. Burna Boy"},
@@ -132,6 +133,7 @@ export const BURNA_ROLES_DATA: Readonly<Record<string, ReleaseRole>> = {
   "Like to Party": {"role":"lead","rule":"own-release","ownRelease":"Best of Burna Boy","spotifyTitle":"Like to Party","billedFirst":true},
   "Smoke": {"role":"lead","rule":"own-release","ownRelease":"Best of Burn Series, Vol. 1","spotifyTitle":"Smoke (feat. Onosz)","billing":"Burna Boy feat. Onosz","billedFirst":true},
   "Darko": {"role":"lead","rule":"own-release","ownRelease":"Steel & Copper","spotifyTitle":"Darko","billing":"Burna Boy & DJDS","billedFirst":true,"coLeadWith":["DJDS"]},
+  "Bigger": {"role":"lead","rule":"billing","billing":"Burna Boy","billedFirst":true},
 };
 
 /** The board: each artist's certified releases (albums excepted), by slug. */
@@ -230,6 +232,7 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
     "Feeling": {"role":"lead","rule":"own-release","ownRelease":"Feeling","spotifyTitle":"Feeling"},
     "Finesse": {"role":"lead","rule":"own-release","ownRelease":"Finesse (Instrumental)","spotifyTitle":"Finesse"},
     "Outside": {"role":"lead","rule":"own-release","ownRelease":"Outside","spotifyTitle":"Outside","billedFirst":true},
+    "Back Outside": {"role":"lead","rule":"own-release","ownRelease":"The Game Needs Us","spotifyTitle":"Back Outside","billedFirst":true},
     "For Days": {"role":"lead","rule":"own-release","ownRelease":"For Days","spotifyTitle":"For Days","billedFirst":true},
     "I Alone": {"role":"lead","rule":"own-release","ownRelease":"CAPTAIN","spotifyTitle":"I Alone","billedFirst":true},
     "Ilashe": {"role":"lead","rule":"own-release","ownRelease":"RnB","spotifyTitle":"Ilashe"},
@@ -393,6 +396,7 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
     "In the Garden (ft. Morravey)": {"role":"lead","rule":"own-release","ownRelease":"Timeless","spotifyTitle":"IN THE GARDEN (feat. Morravey)","billedFirst":true},
     "La La (ft. CKay)": {"role":"lead","rule":"own-release","ownRelease":"A Better Time","spotifyTitle":"La La (feat. Ckay)","billedFirst":true},
     "Anything": {"role":"lead","rule":"own-release","ownRelease":"5ive","spotifyTitle":"Anything","billedFirst":true},
+    "B4 B4": {"role":"lead","rule":"own-release","ownRelease":"Oriadé","spotifyTitle":"B4 B4 (with Mayorkun & FOLA)","billedFirst":true},
     "Bop (ft. Dexta Daps)": {"role":"lead","rule":"own-release","ownRelease":"Timeless","spotifyTitle":"BOP (feat. Dexta Daps)","billedFirst":true},
     "Dodo": {"role":"lead","rule":"own-release","ownRelease":"Dodo"},
     "Fade (ft. Bella Shmurda)": {"role":"lead","rule":"own-release","ownRelease":"A Better Time","spotifyTitle":"Fade (feat. Bella Shmurda)","billedFirst":true},
@@ -525,6 +529,7 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
     "Beggie Beggie (ft. CKay)": {"role":"lead","rule":"own-release","ownRelease":"19 & Dangerous (Deluxe)","spotifyTitle":"Beggie Beggie","billedFirst":true},
     "Last Heartbreak Song (with Giveon)": {"role":"lead","rule":"own-release","ownRelease":"The Year I Turned 21","spotifyTitle":"Last Heartbreak Song (feat. Giveon)","billedFirst":true},
     "Rhythm & Blues": {"role":"lead","rule":"own-release","ownRelease":"The Year I Turned 21","spotifyTitle":"Rhythm & Blues","billedFirst":true},
+    "treat u right": {"role":"lead","rule":"own-release","ownRelease":"treat u right","spotifyTitle":"treat u right"},
     "Fashion Killer": {"role":"lead","rule":"own-release","ownRelease":"19 & Dangerous (Deluxe)","spotifyTitle":"Fashion Killer","billedFirst":true},
     "Goodbye (Warm Up) (with Asake)": {"role":"lead","rule":"own-release","ownRelease":"The Year I Turned 21","spotifyTitle":"Goodbye (Warm Up)(feat. Asake)","billedFirst":true},
     "No Love": {"role":"lead","rule":"own-release","ownRelease":"No love","spotifyTitle":"No love"},

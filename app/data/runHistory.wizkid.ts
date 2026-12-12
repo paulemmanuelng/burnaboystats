@@ -443,6 +443,240 @@
     "release": "One Dance",
     "platform": "Spotify",
     "position": 81
+  },
+  {
+    "date": "2026-11-04",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 85
+  },
+  {
+    "date": "2026-11-05",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 82
+  },
+  {
+    "date": "2026-11-06",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 67
+  },
+  {
+    "date": "2026-11-07",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 59
+  },
+  {
+    "date": "2026-11-08",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 56
+  },
+  {
+    "date": "2026-11-09",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 56
+  },
+  {
+    "date": "2026-11-10",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 65
+  },
+  {
+    "date": "2026-11-11",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 65
+  },
+  {
+    "date": "2026-11-12",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 65
+  },
+  {
+    "date": "2026-11-13",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 66
+  },
+  {
+    "date": "2026-11-14",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 61
+  },
+  {
+    "date": "2026-11-15",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 61
+  },
+  {
+    "date": "2026-11-16",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 62
+  },
+  {
+    "date": "2026-11-17",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 71
+  },
+  {
+    "date": "2026-11-18",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 67
+  },
+  {
+    "date": "2026-11-19",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 67
+  },
+  {
+    "date": "2026-11-20",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 72
+  },
+  {
+    "date": "2026-11-21",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 72
+  },
+  {
+    "date": "2026-11-22",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 75
+  },
+  {
+    "date": "2026-11-23",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 84
+  },
+  {
+    "date": "2026-11-24",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 83
+  },
+  {
+    "date": "2026-11-25",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 82
+  },
+  {
+    "date": "2026-11-26",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 87
+  },
+  {
+    "date": "2026-11-27",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 90
+  },
+  {
+    "date": "2026-11-28",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 106
+  },
+  {
+    "date": "2026-11-29",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 100
+  },
+  {
+    "date": "2026-11-30",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 100
+  },
+  {
+    "date": "2026-12-01",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 118
+  },
+  {
+    "date": "2026-12-02",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 118
+  },
+  {
+    "date": "2026-12-03",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 105
+  },
+  {
+    "date": "2026-12-04",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 96
+  },
+  {
+    "date": "2026-12-05",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 96
+  },
+  {
+    "date": "2026-12-06",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 110
+  },
+  {
+    "date": "2026-12-07",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 106
+  },
+  {
+    "date": "2026-12-08",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 104
+  },
+  {
+    "date": "2026-12-09",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 86
+  },
+  {
+    "date": "2026-12-10",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-11",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 68
+  },
+  {
+    "date": "2026-12-12",
+    "release": "One Dance",
+    "platform": "Spotify",
+    "position": 65
   }
 ];
   

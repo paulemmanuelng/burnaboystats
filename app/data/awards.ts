@@ -92,8 +92,19 @@
  *  nomination added that day (review of data/leads-1010). Move it with every
  *  edit to `pendingResults`, `ceremonies` or `honours`;
  *  tests/leads1010Stamps.test.tsx holds it to the newest "Read <day>" note
- *  below and to the newest Awards line in the feed. */
-export const AWARDS_EDITED_ON = "2026-10-24";
+ *  below and to the newest Awards line in the feed.
+ *  4 Nov 2026: the Headies' pending date moved to the body's rescheduled
+ *  finale, 10–11 April 2027 (read 4 Nov 2026 at theheadies.com).
+ *  18 Nov 2026: the Kids' Choice result read in ("Dai Dai" not won) and its
+ *  row taken off `pendingResults`; and the 69th Grammy Awards nomination for
+ *  "Dai Dai" (Best Global Music Performance), on the Recording Academy's own
+ *  artist page, with its pending row (7 Feb 2027, Crypto.com Arena).
+ *  21 Nov 2026: the LOS40 result read in ("Dai Dai" not won; Read 21 Nov 2026
+ *  in EFE's report via Infobae and in RTVC's) and its row taken off
+ *  `pendingResults`.
+ *  25 Nov 2026: the BreakTudo result read in (neither nomination won; Read 25
+ *  Nov 2026 on Paul's word) and its row taken off `pendingResults`. */
+export const AWARDS_EDITED_ON = "2026-11-25";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
 export const AWARDS_EDITED_MONTH = new Date(`${AWARDS_EDITED_ON}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -162,31 +173,40 @@ export interface PendingCeremony {
    */
   checkedOn?: string;
   checkedNote?: string;
+  /**
+   * The date the ceremony was first set for, where the body itself has moved
+   * it — then `date` is the new day, and may fall after the edition's year.
+   * Set only from the body's own announcement of the move, quoted beside the
+   * row. The 18th Headies are the first: set for 25 Oct 2026 in Toronto,
+   * moved to 10–11 April 2027 (4 Nov 2026).
+   */
+  rescheduledFrom?: string;
 }
 
 export const pendingResults: PendingCeremony[] = [
-  // 18th Headies, nominations announced 26 Aug 2026.
-  { ceremony: "The Headies", year: 2026, date: "2026-10-25", where: "Toronto" },
-  // HEAT Latin Music Awards al Estilo Jalisco — nominees in the body's own post
-  // of 24 Sep 2026 (blog.losheat.tv/archivos/entretenimiento/7963; premiosheat.com
-  // redirects to losheat.tv). Public vote in the LosHeat.tv app, once every 24
-  // hours, until 15 Oct; the gala is live on LosHeat.tv.
-  { ceremony: "HEAT Latin Music Awards", year: 2026, date: "2026-11-05", where: "Centro Internacional de Convenciones, Puerto Vallarta" },
-  // Nickelodeon Kids' Choice Awards — nominees on Nickelodeon's own KCA press
-  // site (nickkcapress.com), announced 8 Oct 2026; fan voting opened that day.
-  // Live on CBS and Nickelodeon, streaming on Paramount+.
-  { ceremony: "Nickelodeon Kids' Choice Awards", year: 2026, date: "2026-11-14", where: "Television City, Los Angeles" },
-  // LOS40 Music Awards Santander 2026 — nominees on LOS40's own full list
-  // (los40.com/los40_music_awards/2026/nominados/), announced 22 Oct 2026; its
-  // Global Latina article of that day: "se celebran el próximo 20 de noviembre
-  // en el Palau Sant Jordi de Barcelona" (the 19 Oct announcement: "prevista
-  // para el 20 de noviembre en Barcelona").
-  { ceremony: "LOS40 Music Awards", year: 2026, date: "2026-11-20", where: "Palau Sant Jordi, Barcelona" },
-  // BreakTudo Awards 2026 — nominees in the body's own post of 16 Sep 2026
-  // (breaktudoawards.com, "veja a lista completa de indicados"; read in the
-  // Wayback captures of 16 and 18 Sep, the live site serving a Cloudflare
-  // challenge). Public vote on vote.breaktudoawards.com.
-  { ceremony: "BreakTudo Awards", year: 2026, date: "2026-11-24", where: "São Paulo" },
+  // 69th Grammy Awards — the nomination is on the Recording Academy's own
+  // artist page (grammy.com/artists/burna-boy/251682), announced 16 Nov 2026.
+  // The day and the place are from grammy.com's own announcement
+  // (grammy.com/news/2027-grammys-show-air-date-nominations-announced/,
+  // published 12 May 2026; robots: "User-agent: * / Disallow:"), read 18 Nov
+  // 2026: "The 2027 Grammy Awards will air live on Sunday, Feb. 7, from
+  // Crypto.com Arena in Los Angeles. Nominations for the 2027 Grammys will be
+  // announced Monday, Nov. 16, 2026."
+  { ceremony: "Grammy Awards", year: 2027, date: "2027-02-07", where: "Crypto.com Arena, Los Angeles" },
+  // 18th Headies, nominations announced 26 Aug 2026; the Toronto finale was
+  // set for 25 Oct 2026. The body moved it — read 4 Nov 2026 at
+  // theheadies.com/18th-headies-toronto-finale-april-2027/ (posted 10 Oct
+  // 2026; robots: "User-agent: * / Disallow:"), its release dated "LAGOS,
+  // NIGERIA (October 8, 2026)": "The Headies has announced plans to expand the
+  // programme for its 18th edition across Nigeria and Canada, with its Toronto
+  // finale rescheduled to April 10 and 11, 2027", the awards and its Global
+  // Trade & Investment Summit on those days. The site's banner reads "The 18th
+  // Headies Toronto Finale is now April 10–11, 2027." No ceremony was held on
+  // 25 Oct and no winners exist, so the four 2026 nominations stay pending
+  // under the edition they were announced in. The release does not say which
+  // of the two days the awards are presented, so the row carries the second:
+  // the alarm rings the morning after both.
+  { ceremony: "The Headies", year: 2026, date: "2027-04-11", where: "Toronto", rescheduledFrom: "2026-10-25" },
 ];
 
 export const ceremonies: Ceremony[] = [
@@ -206,6 +226,15 @@ export const ceremonies: Ceremony[] = [
       { year: 2025, category: "Best African Music Performance", work: "Higher", won: false },
       { year: 2026, category: "Best Global Music Album", work: "No Sign of Weakness", won: false },
       { year: 2026, category: "Best African Music Performance", work: "Love", won: false },
+      // PENDING — ceremony 7 Feb 2027, Crypto.com Arena, Los Angeles; see
+      // `pendingResults` above. Read 18 Nov 2026 on the Recording Academy's own
+      // artist page (grammy.com/artists/burna-boy/251682; robots: "User-agent:
+      // * / Disallow:"), in the lead session's browser and again by curl:
+      // "69th Annual Grammy Awards | Best Global Music Performance | - Nominee |
+      // Dai Dai. | Shakira, Burna Boy", over the page's own tally "Wins 1 |
+      // Nominations 14", the fourteen rows here. Announced 16 Nov 2026. The year
+      // is the ceremony's, as on every row above.
+      { year: 2027, category: "Best Global Music Performance", work: "Dai Dai (with Shakira)", won: false },
     ],
   },
   {
@@ -385,8 +414,16 @@ export const ceremonies: Ceremony[] = [
   {
     name: "LOS40 Music Awards",
     noms: [
-      // PENDING — gala 20 Nov 2026, Palau Sant Jordi, Barcelona; see
-      // `pendingResults` above. Read 22 Oct 2026 on LOS40's own site: the full
+      // DECIDED at the gala of 20 Nov 2026, Palau Sant Jordi, Barcelona: not
+      // won. "Dardos" (Romeo Santos & Prince Royce) took Mejor Canción Latina:
+      // "'Dardos', mejor canción latina" in EFE's report as Infobae carries it
+      // (infobae.com/america/agencias/2026/11/20/rosalia-y-su-lux-triunfan-en-
+      // barcelona-con-cuatro-galardones-en-los40-music-awards/) and in RTVC's
+      // (rtvc.es/quevedo-lucho-rk-triunfan-premios-los40-music-awards-21-
+      // noviembre-2026/), both read 21 Nov 2026. LOS40's own site now bars
+      // Claude-User in its robots.txt (los40.com, los40.com.mx), so its winners
+      // page is the owner's to read by hand. Its row is off `pendingResults`.
+      // Read 22 Oct 2026 on LOS40's own site: the full
       // nominee list (los40.com/los40_music_awards/2026/nominados/, "Nominados
       // LOS40 Music Awards Santander 2026: todos los artistas y categorías")
       // prints the card "SHAKIRA Y BURNA BOY / DAI DAI" under "Mejor canción
@@ -475,9 +512,10 @@ export const ceremonies: Ceremony[] = [
       { year: 2025, category: "Best Performer (Live)", work: "African Giant Live From London", won: true },
       { year: 2025, category: "Best Recording of the Year", work: "Higher", won: false },
       { year: 2025, category: "Artiste of the Year", won: false },
-      // 18th Headies, announced 26 Aug 2026, ceremony 25 October 2026 in
-      // Toronto. PENDING — the ceremony has not happened, so every row is
-      // won:false and must stay that way until a winners list exists.
+      // 18th Headies, announced 26 Aug 2026, ceremony set for 25 October 2026
+      // in Toronto and moved by the body to 10–11 April 2027 (pendingResults).
+      // PENDING — the ceremony has not happened, so every row is won:false and
+      // must stay that way until a winners list exists.
       //
       // Five nominations, read on the body's own nominee cards at
       // theheadies.com/18th-headies-nominees/ on 16 Sep 2026. Four were logged
@@ -561,7 +599,20 @@ export const ceremonies: Ceremony[] = [
   {
     name: "HEAT Latin Music Awards",
     noms: [
-      // PENDING — gala 5 Nov 2026, Puerto Vallarta; see `pendingResults` above.
+      // RESOLVED 11 Nov 2026: all three lost at the 5 Nov 2026 gala, Puerto
+      // Vallarta. The body's own sites carried no winners when read on 11 Nov
+      // (blog.losheat.tv's newest post was still the 24 Sep nominee list;
+      // losheat.tv's home had none), so the results are read from the press:
+      // Animal MX's full list of the 30 categories (grupoanimal.mx, 6 Nov 2026,
+      // "Conoce a los ganadores de los Premios HEAT 2026 Al Estilo Jalisco",
+      // photos credited "Prensa HEAT"): CANCIÓN DEL AÑO "La Villa", Ryan
+      // Castro, Kapo y Gangsta; MEJOR VIDEO "Sin despedida", Carlos Rivera y
+      // Alejandro Fernández; MEJOR CANCIÓN VIRAL "Dichavate", Ya Ice Dilan, Rey
+      // Tony y Helabusador. Agencia Reforma's list (6 Nov, as carried by
+      // planoinformativo.com) and Publimetro México (6 Nov) give the same Mejor
+      // Video, Reforma the same Mejor Canción Viral, and Diario del Sur
+      // (Colombia, 7 Nov) the same Canción del Año. No source names Dai Dai.
+      // The rows stay won: false and the pending row is gone.
       // Read on the body's own nominee list (blog.losheat.tv, post of 24 Sep
       // 2026) on 25 Sep: "CANCIÓN DEL AÑO" and "MEJOR VIDEO" print "Dai Dai —
       // Shakira, Burna Boy"; "MEJOR CANCIÓN VIRAL" prints "Dai Dai — Shakira &
@@ -584,8 +635,13 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Nickelodeon Kids' Choice Awards",
     noms: [
-      // PENDING — show 14 Nov 2026, Television City, Los Angeles; see
-      // `pendingResults` above. Read 10 Oct 2026 in two places Nickelodeon
+      // RESULT — show 14 Nov 2026, Television City, Los Angeles. Read 18 Nov
+      // 2026 in the voting site's own data (kca.nick.tv/mik-assets/data/
+      // production/us.js; robots "User-agent: * / Disallow:"): in FAVORITE MUSIC
+      // COLLABORATION (question 44e28cea-…) the one option with "winner":true is
+      // "Dracula (with JENNIE)", subtitle "Tame Impala, JENNIE"; "Dai Dai"
+      // ("Shakira, Burna Boy") reads "winner":false. Not won. Off
+      // `pendingResults` from 18 Nov. Read 10 Oct 2026 in two places Nickelodeon
       // runs: its KCA press site (nickkcapress.com, the release naming Alex
       // Warren as host) lists "“Dai Dai” – Shakira, Burna Boy" under FAVORITE
       // MUSIC COLLABORATION, one of eight; the voting site's data
@@ -712,7 +768,11 @@ export const ceremonies: Ceremony[] = [
     name: "BreakTudo Awards",
     noms: [
       { year: 2023, category: "Global Artist", won: false },
-      // PENDING — ceremony 24 Nov 2026; see `pendingResults` above. Category
+      // DECIDED — ceremony 24 Nov 2026, São Paulo; he won neither category.
+      // Read 25 Nov 2026 on Paul's word, from his own read of BreakTudo's
+      // announcements ("burna boy didnt win the award from last night").
+      // breaktudo.com and breaktudoawards.com serve a Cloudflare challenge, and
+      // no outlet readable here had printed the winners that morning. Category
       // names as the body's English list prints them ("International Male
       // Artist", "International Hit of the Year: Dai Dai – Shakira, Burna Boy").
       { year: 2026, category: "International Male Artist", won: false },

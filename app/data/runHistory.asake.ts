@@ -155,6 +155,36 @@
     "release": "IKEBE 3000",
     "platform": "Shazam",
     "position": 189
+  },
+  {
+    "date": "2026-11-20",
+    "release": "IKEBE 3000",
+    "platform": "Shazam",
+    "position": 196
+  },
+  {
+    "date": "2026-11-22",
+    "release": "IKEBE 3000",
+    "platform": "Shazam",
+    "position": 197
+  },
+  {
+    "date": "2026-11-23",
+    "release": "IKEBE 3000",
+    "platform": "Shazam",
+    "position": 187
+  },
+  {
+    "date": "2026-11-24",
+    "release": "IKEBE 3000",
+    "platform": "Shazam",
+    "position": 183
+  },
+  {
+    "date": "2026-11-25",
+    "release": "IKEBE 3000",
+    "platform": "Shazam",
+    "position": 189
   }
 ];
   

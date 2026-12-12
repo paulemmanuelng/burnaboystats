@@ -80,9 +80,28 @@ describe("certification data integrity", () => {
     // 250 -> 251 and 26 -> 27 countries on 7 Oct 2026: "Dai Dai" Turkey Diamond
     // (Sony Music Türkiye, label-issued; owner's ruling). Colombia Gold -> Platinum
     // is an upgrade and moves no count.
-    expect(totalAwards()).toBe(251);
+    // 251 -> 252 on 13 Nov 2026: "Sekkle Down" (feat. J Hus) UK Silver, the BPI
+    // register's card read by Paul by hand. The UK was his already.
+    // 252 -> 253 on 18 Nov 2026: "Dai Dai" New Zealand Gold, RMNZ's register
+    // (2026-10-22). New Zealand was his already.
+    // 253 -> 254 on 21 Nov 2026: "Last Last" Portugal Platinum, Audiogest's card of
+    // October's Platinum awards (posted 21 Nov), read by Paul by hand. Portugal
+    // was his already, and the release was certified already.
+    // 254 -> 253 the same day: "Last Last" South Africa Platinum taken off on the
+    // owner's word until he finds a source (no register or source was ever
+    // named; RiSA's register holds no row). South Africa keeps "Location",
+    // "Ginger", "Baddest" and "All Eyes on Me", so 27 holds.
+    // 253 -> 255 on 23 Nov 2026: "On the Low" Portugal Gold (2 June 2026) and
+    // "For My Hand" Portugal Platinum (12 July 2024), Audiogest's emailed reply
+    // to a fan, relayed by Paul and counted on his ruling of 21 Nov 2026.
+    // Portugal was his already, and both releases were certified already.
+    // 255 -> 256 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ,
+    // 2026-12-03). New Zealand was his already, and the release was certified
+    // already (Nigeria, Silver).
+    expect(totalAwards()).toBe(256);
+    expect(totalAwards()).not.toBe(253);
     expect(countryCount).toBe(27);
-    expect(certifiedReleaseCount).toBe(93); // TaTaTa, Update, Love, Dem Dey join via TCSN; + the eight above
+    expect(certifiedReleaseCount).toBe(94); // TaTaTa, Update, Love, Dem Dey join via TCSN; + the eight above; + Sekkle Down (BPI Silver, 13 Nov 2026)
   });
 });
 
@@ -110,10 +129,11 @@ describe("certHistory (certifications by year)", () => {
       dd.filter((e) => e.country === "ES").map((e) => `${e.x ?? 1}× ${e.level}`),
     ).toEqual(["1× Gold", "1× Platinum", "2× Platinum"]);
     // Portugal went on to 2× Platinum too (AFP/Audiogest's week-39 TOP, "2PL",
-    // read 29 Sep): the same append rule, three rows for one plaque.
+    // read 29 Sep), then 3× (the week-44 TOP, "3PL", read 4 Nov 2026): the same
+    // append rule, four rows for one plaque.
     expect(
       dd.filter((e) => e.country === "PT").map((e) => `${e.x ?? 1}× ${e.level}`),
-    ).toEqual(["1× Gold", "1× Platinum", "2× Platinum"]);
+    ).toEqual(["1× Gold", "1× Platinum", "2× Platinum", "3× Platinum"]);
     // France went further: SNEP upgraded it again to Diamant on 31 Aug 2026 at
     // 50 million equivalent streams. Three rows, one plaque, same append rule.
     expect(dd.filter((e) => e.country === "FR").map((e) => e.level)).toEqual([
@@ -127,12 +147,20 @@ describe("certHistory (certifications by year)", () => {
     expect(dd.find((e) => e.country === "US" && e.x === 19)?.date).toBe("2026-10-06");
   });
 
-  it("2026 logs 74 international certifications (92 events with Nigeria)", () => {
+  it("2026 logs 82 international certifications (100 events with Nigeria)", () => {
     // The by-year log is international-only: earlier years predate the TCSN
     // register, so Nigeria's 18 events (8 until the 23 Sep 2026 sweep added ten) would skew the comparison. They still
     // count in the totals. The log counts award EVENTS, so a Gold and a later
     // Platinum in the same country are two.
-    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(74);
+    // 75 -> 76 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI, 13.11.2026).
+    // 76 -> 77 on 18 Nov 2026: "Dai Dai" New Zealand Gold (RMNZ, 2026-10-22).
+    // 77 -> 78 on 20 Nov 2026: "Ginger" Canada Platinum (Music Canada, November 20, 2026).
+    // 78 -> 79 on 21 Nov 2026: "Last Last" Portugal Platinum (Audiogest's card, October 2026).
+    // 79 -> 80 on 23 Nov 2026: "On the Low" Portugal Gold (Audiogest's emailed reply, 2 June 2026).
+    // 80 -> 79 on 25 Nov 2026: that "On the Low" Gold moved to 2021 — Audiogest's full list prints its issue date 02/06/2021.
+    // 79 -> 81 on 9 Dec 2026: "Dai Dai" Belgium Platinum (Ultratop, 24/11/2026) and "Bank On It" New Zealand Gold (RMNZ, 2026-12-03).
+    // 81 -> 82 later on 9 Dec 2026: "Dai Dai" Italy Platinum (FIMI, week 49/2026).
+    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(82);
     // 54th and 55th: the French Diamant upgrade and Poland's Gold, both
     // awarded 31 Aug 2026 and both missing from this log until 3 Sep.
     // 56th: Austria's Platinum for "Dai Dai", read in IFPI Austria's own
@@ -171,27 +199,58 @@ describe("certHistory (certifications by year)", () => {
     // 74th: "Dai Dai" Poland Platinum — ZPAV's own platynowe płyty list,
     // "data przyznania 21.10.2026" (date_1, the 1× step), read 22 Oct 2026;
     // the Gold stays as its own event.
+    // 75th: "Dai Dai" Portugal 3× Platinum — AFP/Audiogest's week-44 TOP marks
+    // it "3PL" in the Top 200 Singles and Streams, read 4 Nov 2026; the 2× (the
+    // 67th) stays as its own event.
+    // 76th: "Sekkle Down" (feat. J Hus) UK Silver — the BPI register's card,
+    // "Latest Certification 13.11.2026", read by Paul by hand; a new plaque.
+    // 77th: "Dai Dai" New Zealand Gold — RMNZ's own register (RadioScope table
+    // 2052), "Shakira And Burna Boy | Dai Dai | Gold | 2026-10-22", read
+    // 18 Nov 2026; a new plaque.
+    // 78th: "Ginger" (Wizkid ft. Burna Boy) Canada Platinum — Music Canada's own
+    // register, "November 20, 2026 | Platinum Single | Wizkid, Burna Boy |
+    // Ginger", read 20 Nov 2026; an upgrade from the Gold of 13 Dec 2022, so a
+    // new event and no new plaque.
+    // 79th: "Last Last" Portugal Platinum — AFP/Audiogest's card of October's
+    // Platinum awards, "1ª PLATINA | Last Last | Burna Boy | Warner Music",
+    // posted 21 Nov 2026 and read by Paul by hand; a new plaque, logged 2026
+    // with no day (the card prints none) until 23 Nov 2026, when Audiogest's
+    // emailed reply to a fan dated it "2 October 2026".
+    // 80th: "On the Low" Portugal Gold — Audiogest's emailed reply to a fan,
+    // relayed by Paul on 23 Nov 2026, "On the Low: Gold (2 June 2026)"; a new
+    // plaque, counted on his ruling of 21 Nov 2026.
     // With Nigeria 71 -> 81 on 23 Sep 2026: the ten TCSN events of the Feb 2026
     // batch (nine new plaques and Ye's Silver -> Gold), logged 2026 with no day.
     // The international figure does not move. 81 -> 82 with the 64th above,
     // 83 with the 65th, 84 with the 66th, 85 with the 67th, 86 with the 68th,
     // 87 with the 69th, 89 with the 70th and 71st, 90 with the 72nd, 91 with
-    // the 73rd, 92 with the 74th.
-    expect(certHistory.filter((e) => e.year === 2026).length).toBe(92);
+    // the 73rd, 92 with the 74th, 93 with the 75th, 94 with the 76th, 95 with
+    // the 77th, 96 with the 78th, 97 with the 79th, 98 with the 80th.
+    // 98 -> 97 on 25 Nov 2026: "On the Low" Portugal Gold re-dated to 2021 (Audiogest's full list).
+    // 97 -> 99 on 9 Dec 2026: the 80th and 81st, "Dai Dai" Belgium Platinum and "Bank On It" New Zealand Gold.
+    // 99 -> 100 later on 9 Dec 2026: the 82nd, "Dai Dai" Italy Platinum (FIMI, week 49/2026).
+    expect(certHistory.filter((e) => e.year === 2026).length).toBe(100);
   });
 
   it("2025 has the published count of 29 certifications", () => {
     expect(certHistory.filter((e) => e.year === 2025).length).toBe(29);
   });
 
-  it("2024 has the published count of 20 certifications", () => {
+  it("2024 has the published count of 23 certifications", () => {
     // 20 → 21 on 17 Sep 2026: City Boys NZ Gold (RMNZ via RadioScope, 2024-06-13),
     // on the release row since the snapshot but never in this log; 21 → 20 on
     // 18 Sep 2026: I Told Them... UK Silver moved to 2023 (BPI: 22 Dec 2023).
-    expect(certHistory.filter((e) => e.year === 2024).length).toBe(20);
+    // 20 → 21 on 23 Nov 2026: For My Hand Portugal Platinum, a new plaque —
+    // Audiogest's emailed reply to a fan, "For My Hand: Platinum (12 July 2024)".
+    // 21 → 23 on 25 Nov 2026: "Gbona" Portugal Platinum and "Location" Portugal
+    // 2× Platinum, both issued 12 Jul 2024 (Audiogest's full list for Burna Boy).
+    expect(certHistory.filter((e) => e.year === 2024).length).toBe(23);
   });
 
-  it("2023 has the published count of 45 certifications", () => {
+  it("2023 has the published count of 44 certifications", () => {
+    // 45 -> 44 on 21 Nov 2026: "Last Last" ZA Platinum's 2023 row came out with
+    // the plaque, on the owner's word until he finds a source (no register or
+    // source was ever named; RiSA's register holds no "Last Last" row).
     // 44 -> 45 on 18 Sep 2026: "I Told Them..." UK Silver (BPI: 22 December
     // 2023) moved here from 2024.
     // 39 + the four Swedish awards of 2023-08-16, read at GLF/Grammotex,
@@ -203,7 +262,8 @@ describe("certHistory (certifications by year)", () => {
     // (BPI: 01 December 2023 Gold) and "Alone" FR Gold (SNEP: date de constat
     // 26/10/2023) enter the log, and "Love, Damini" NL Gold leaves for 2022
     // (NVPI: 3-11-2022). Both bodies read that day.
-    expect(certHistory.filter((e) => e.year === 2023).length).toBe(45);
+    expect(certHistory.filter((e) => e.year === 2023).length).toBe(44);
+    expect(certHistory.some((e) => e.title === "Last Last" && e.country === "ZA")).toBe(false);
   });
 
   it("the four Portuguese Golds are dated to the AFP report that shows them", () => {

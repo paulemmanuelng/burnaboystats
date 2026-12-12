@@ -29,10 +29,14 @@ import { cardinalWord, count, plural } from "../lib/plural";
 //  of them. Read those before changing a number here.
 //
 //  NIGERIA WILL NOT MATCH TURNTABLE'S LIVE DASHBOARD, AND IS NOT MEANT TO.
-//  "Read in the issuing body's own register" is true of every NG plaque, but
-//  for many of them the register was read in its OWN ARCHIVED CAPTURES rather
-//  than live — and the live page is the one a reader checks. Verified against
-//  both sources on 21 Aug 2026:
+//  "Read in the issuing body's own register" is true of every NG plaque bar
+//  ten — the ones TurnTable's own news articles carry, nine records ("With You"
+//  is on two boards), counted as the body's announcement on Paul's ruling of
+//  14 Nov 2026, each marked `source: "announcement"`
+//  (docs/sweeps/targeted-sweep-2026-11-14.md) —
+//  though for many of them the register was read in its OWN ARCHIVED CAPTURES
+//  rather than live, and the live page is the one a reader checks. Verified
+//  against both sources on 21 Aug 2026:
 //
 //    * turntablecharts.com/certification serves a hard cap of exactly 500 rows
 //      — 456 Platinum, 44 Gold, ZERO Silver. It truncates mid-Gold, so it
@@ -44,9 +48,19 @@ import { cardinalWord, count, plural } from "../lib/plural";
 //      captures. Anyone spot-checking him against the live dashboard will find
 //      the Silvers missing and conclude this file is wrong. It is not.
 //
-//  Silver IS a real TCSN tier (their application form lists it); see the fuller
-//  note above the NG entry in certifications.ts. Do NOT "correct" NG rows
-//  against the live register.
+//  Silver IS a real TCSN tier (the application form listed it, and since its
+//  rewrite between 30 Sep and 27 Oct 2026 the page's Application tab publishes
+//  the Silver threshold); see the fuller note above the NG entry in
+//  certifications.ts. Do NOT "correct" NG rows against the live register.
+//
+//  THE LIVE PAGE CANNOT SHOW A ROW ADDED UNDER ITS CURRENT STAMP (14 Nov 2026).
+//  Its 500 rows are exactly the first 500 of the uncapped 21 Feb 2026 list,
+//  which sorts by batch stamp and then by id, not by tier, so a row added under
+//  the current stamp lands past row 1,274 and is never shown, at any tier. Only
+//  a batch with a later stamp could reach the window, on top; none has since
+//  Feb 2026. Nor has it shown an album row since its two-row launch state of
+//  Feb 2023 (Wizkid's "Made in Lagos" Gold, gone by 6 Mar 2023): the live rows
+//  are all singles.
 //
 //  RE-DERIVING A NIGERIAN COUNT — two traps, both of which cost a wrong answer
 //  the first time:
@@ -220,7 +234,15 @@ export interface AfroCert {
    *  true of it, so the same copy qualifies it, and `announced` says where and
    *  when. First use: Tyla's album "Tyla" 🇫🇷 Or, announced by SNEP on its X
    *  account (@snep) on 6 Apr 2026 and absent from snepmusique.com's database
-   *  when read on 3 Oct 2026. */
+   *  when read on 3 Oct 2026. Since 14 Nov 2026 (Paul's ruling), TurnTable's own
+   *  news articles count the same way for a TCSN tier its register shows no row
+   *  for, or a lower one: nine records, ten plaques on six boards, each dated by its
+   *  article (`announced.via` "its own news site"); where two articles disagree,
+   *  the lower tier stands. Since 9 Dec 2026 (Paul's ruling), a body's own post
+   *  also counts where its register lists the same batch at a lower tier: Ninho
+   *  feat. Ayra Starr's "No Love" 🇫🇷 Diamant, announced by SNEP on its X account
+   *  (@snep) on 23 Sep 2024, where snepmusique.com's database lists that week's
+   *  row (date de constat 19/09/2024) at Or. */
   source?: "label" | "announcement";
   /** Where the plaque was announced ("its own X account") and the ISO date of
    *  the post — by the body itself (`source: "announcement"`) or by the label
@@ -349,8 +371,8 @@ export const AFROBEATS_VERIFIED_ON_9 = "2026-09-19";
  *  Sverige's record pages, IFPI Danmark in full and TCSN's 21 Feb 2026 capture.
  *  Certifications only. The sweep re-read every body for all fifteen artists;
  *  the other ten came back unchanged and keep the dates they had. Superseded
- *  for Rema by ON_13 on 25 Sep 2026, and for Tyla and Tems by ON_18 on
- *  3 Oct 2026. */
+ *  for Rema by ON_13 on 25 Sep 2026, for Tyla and Tems by ON_18 on
+ *  3 Oct 2026, and for Ayra Starr by ON_24 on 4 Nov 2026. */
 export const AFROBEATS_VERIFIED_ON_10 = "2026-09-23";
 
 /** Kizz Daniel and Ruger, who joined the board on 25 Sep 2026 with Oxlade and
@@ -514,7 +536,8 @@ export const AFROBEATS_VERIFIED_ON_21 = "2026-10-07";
  *  `AfroCert`). Neither plaque count moves (159, 76); each unit total on
  *  /compare rises 1,000,000. A read that changes a plaque moves verifiedOn (the ON_13 bump rule). Only RIAA was
  *  read. docs/sweeps/wizkid-certifications-v1.md and tems-certifications-v1.md.
- *  Superseded for Wizkid by ON_23 (RIAA's "One Dance" 15× Platinum, 23 Oct 2026). */
+ *  Superseded for Wizkid by ON_23 (RIAA's "One Dance" 15× Platinum, 23 Oct 2026),
+ *  and for Tems by ON_24 ("Raindance" 🇪🇸 Oro and 🇩🇪 Gold, 4 Nov 2026). */
 export const AFROBEATS_VERIFIED_ON_22 = "2026-10-21";
 
 /** Wizkid — RIAA's database re-read on 23 Oct 2026 (se=one+dance, se=tems) on
@@ -530,6 +553,204 @@ export const AFROBEATS_VERIFIED_ON_22 = "2026-10-21";
  *  sweep, so TARGETED_REGISTER_READS and CERTS_VERIFIED_ON do not move (as with
  *  the 21 Oct RIAA read). docs/sweeps/wizkid-certifications-v1.md. */
 export const AFROBEATS_VERIFIED_ON_23 = "2026-10-23";
+
+/** Ayra Starr and Tems — the two artists whose plaques moved in the targeted
+ *  register sweep of 4 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-04.md),
+ *  which read SNEP, FIMI, Promusicae, RMNZ, IFPI Sverige, ČNS IFPI (CZ, SK),
+ *  IFPI Greece, RIAA, Music Canada, Pro-Música Brasil, IFPI Austria, IFPI
+ *  Danmark, IFPI Switzerland's awards, MAHASZ, IFPI Norway, NVPI and BVMI for
+ *  every board artist; a read that changes a plaque moves verifiedOn (the ON_13
+ *  bump rule), and the other seventeen keep the dates they had.
+ *  Ayra Starr: "Commas" 🇫🇷 Or, SNEP's list "Singles | COMMAS | AYRA STARR |
+ *  Or | constat 30/10/2026"; 42 → 43, no new country (France was already hers).
+ *  Tems: "Raindance" 🇪🇸 Oro, Promusicae's 2026 week-44 awards ("RAINDANCE |
+ *  DAVE / TEMS | 1 × Discos de Oro"), and 🇩🇪 Gold, BVMI's database ("Dave &
+ *  Tems | Raindance | 2026 | Single | 1x Gold"); 76 → 78, and Germany is her
+ *  22nd country (Spain was hers through "Wait For U").
+ *  docs/sweeps/ayra-starr-certifications-v1.md and tems-certifications-v1.md. */
+export const AFROBEATS_VERIFIED_ON_24 = "2026-11-04";
+
+/** Ayra Starr — the one artist whose plaques moved in the targeted register
+ *  sweep of 11 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-11.md), which read
+ *  SNEP, FIMI, Promusicae, ČNS IFPI (CZ, SK), RMNZ, IFPI Sverige, IFPI Greece,
+ *  ZPAV, RIAA, Music Canada, Pro-Música Brasil, IFPI Austria, IFPI Danmark,
+ *  IFPI Switzerland's awards, MAHASZ, IFPI Norway, NVPI and BVMI for every board
+ *  artist; a read that changes a plaque moves verifiedOn (the ON_13 bump rule),
+ *  and the other eighteen keep the dates they had.
+ *  Ayra Starr: "Rush" 🇺🇸 Platinum, RIAA's row default_455979, "AYRA STARR |
+ *  RUSH | MAVIN GLOBAL HOLDINGS LIMITED | SINGLE | November 5, 2026", badge
+ *  "1X Platinum"; 43 → 44, no new country (the US was hers through "Santa").
+ *  docs/sweeps/ayra-starr-certifications-v1.md. Superseded for Ayra Starr by
+ *  ON_26 the same day (RiSA, "Last Heartbreak Song" 🇿🇦 Gold). */
+export const AFROBEATS_VERIFIED_ON_25 = "2026-11-11";
+
+/** Rema and Ayra Starr — RiSA's register (South Africa), read by the owner by
+ *  hand on 11 Nov 2026: his screenshot of the certifications list on
+ *  risa.org.za, which bars our reader (robots.txt names Claude-User), the way
+ *  the BPI is read from his screen. The evidence is that screenshot, kept in
+ *  the sweep's working folder (refresh-1111/risa-hand-read/
+ *  risa-register-paul-2026-11-11.jpeg); rows below its bottom edge were not
+ *  seen. docs/sweeps/targeted-sweep-2026-11-11.md, "South Africa".
+ *  Rema: "Rema | Baby (Is It A Crime) | Mavin Records / Interscope Records |
+ *  Single | 2026-10-06", a Gold disc; 85 → 86, South Africa his 24th country.
+ *  Ayra Starr: "Ayra Starr | Last Heartbreak Song | Mavin Records / Republic
+ *  Records | Single | 2026-10-06", a Gold disc; 44 → 45, South Africa her 13th
+ *  country. docs/sweeps/rema-certifications-v1.md and
+ *  ayra-starr-certifications-v1.md. Superseded for Rema by ON_29 (ARIA,
+ *  "Secondhand" 🇦🇺 Gold, read 15 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_26 = "2026-11-11";
+
+/** Wizkid — IFPI Norway's trophy list (ifpi.no/trofe/trofeoversikt), read on
+ *  13 Nov 2026 after a fan post claimed "Boom" was 2x Platinum in Norway, with
+ *  IFPI Danmark and SNEP read the same day for the post's other two claims
+ *  (both already on the board). docs/sweeps/targeted-sweep-2026-11-13.md.
+ *  Wizkid: "04/11/2026 | Major Lazer, MOTi, Ty Dolla $ign, Wizkid & Kranium |
+ *  Boom | Mad Decent under exclusive license to Because Music | Singel |
+ *  Platina | 2x"; a new plaque, and Norway is a new country for him.
+ *  docs/sweeps/wizkid-certifications-v1.md. Superseded for Wizkid by ON_31
+ *  (Music Canada, "Fever" 🇨🇦 Gold and two upgrades, read 20 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_27 = "2026-11-13";
+
+/** Tems, Davido, Omah Lay, BNXN, Ayra Starr and Asake — TurnTable's own news
+ *  articles (turntablecharts.com/news), counted as TCSN's own announcement on
+ *  Paul's ruling of 14 Nov 2026 wherever TurnTable's register shows no row for
+ *  the record or a lower tier; each such plaque is `source: "announcement"`,
+ *  dated by its article. The register was re-read the same day: unchanged since
+ *  Feb 2026, its 500 rows the first 500 of the 21 Feb 2026 list, which sorts by
+ *  batch stamp and id, not tier, so a row added under its current stamp cannot
+ *  show.
+ *  docs/sweeps/targeted-sweep-2026-11-14.md.
+ *  Tems: "Raindance" 🇳🇬 Gold → 2× Platinum (article 2297, 15 Oct 2026); an
+ *  upgrade, 78 stays 78.
+ *  Davido: "With You" 🇳🇬 4× → 5× Platinum (2242, 23 Aug 2026); "Fem" Gold →
+ *  Platinum (2242; 2186 of 25 Jun 2026 says 2×, so the cautious reading, the
+ *  lower tier, stands); "B4 B4" 🇳🇬 Silver, new (2241, 23 Aug 2026); 91 → 92.
+ *  Omah Lay: "With You", the same record, 4× → 5×; 63 stays 63.
+ *  BNXN: "Back Outside" 🇳🇬 Platinum and the EP "The Game Needs Us" 🇳🇬 Silver
+ *  (album levels), both new (2170, 14 Jun 2026); 65 → 67.
+ *  Ayra Starr: "treat u right" 🇳🇬 Gold, new (2241); 45 → 46.
+ *  Asake: "Work of Art" 🇳🇬 9× Platinum (2178, 17 Jun 2026; the article's 9×,
+ *  though TurnTable's published album rule gives its 752 million streams 10×)
+ *  and "Mr. Money With The Vibe" 🇳🇬 9× Platinum (2260, 8 Sep 2026), both new;
+ *  80 → 82. Nigeria was already every one of these artists' country, so no
+ *  country count moves. The six artists' certifications documents carry the
+ *  rows. Superseded for Tems and Ayra Starr by ON_32 (Audiogest's emails,
+ *  "Essence" 🇵🇹 Gold and "Rush" 🇵🇹 Platinum, relayed 21 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_28 = "2026-11-14";
+
+/** Rema — ARIA's year-to-date singles list, "ARIA TITLE ACCREDITATIONS REPORT —
+ *  For Single Titles Reaching a New Accreditation Level between 1-01-2026 and
+ *  31-10-2026", read 15 Nov 2026 from the copy the owner downloaded himself
+ *  (ARIA's accreditation Dropbox is read by his hand, never by an agent), with
+ *  the albums list for the same months; every row matched on artist and on
+ *  title for all twenty artists. docs/sweeps/targeted-sweep-2026-11-15.md.
+ *  Rema: "Don Toliver | Secondhand | WAR | GOLD" — ARIA files the record under
+ *  the lead act alone; counted on Paul's ruling of 28 Sep 2026 (one recording,
+ *  and he is on it), as Wizkid's "System" is; 86 → 87, no new country
+ *  (Australia was his through "Calm Down"). Tems's "Raindance" Platinum and
+ *  Tyla's "Chanel" Gold came back unchanged in the same read and keep their
+ *  dates. docs/sweeps/rema-certifications-v1.md. Superseded for Rema by ON_30
+ *  (RMNZ, "Calm Down" 🇳🇿 5× Platinum, read 18 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_29 = "2026-11-15";
+
+/** Rema — RMNZ's register, RadioScope's single certification search
+ *  (TablePress table 2052), read 18 Nov 2026 for "Dai Dai"'s New Zealand Gold,
+ *  with the newest rows of tables 2052 and 2051 down to the 8 Oct batch the
+ *  11 Nov sweep ended on, every row matched on artist and on title for all
+ *  twenty artists. docs/sweeps/targeted-sweep-2026-11-18.md.
+ *  Rema: "Rema | Calm Down | Plat x5 | 2026-10-29", the newest of the record's
+ *  rows (Plat x4 2025-02-27 and Plat x3 2024-03-07 before it). The rows are
+ *  cumulative, so the newest is the current tier: 4× → 5×, an upgrade, so 87
+ *  stays 87 and no country moves. Found in that read and applied on Paul's go
+ *  of 18 Nov 2026 ("yes add it and merge when ready").
+ *  docs/sweeps/rema-certifications-v1.md. Superseded for Rema by ON_33
+ *  (Audiogest's email, "Soundgasm" 🇵🇹 Gold, relayed 23 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_30 = "2026-11-18";
+
+/** Wizkid — Music Canada's register, read 20 Nov 2026 with the Thursday set:
+ *  its WP REST award list modified since 10 Nov, newest first (24 rows), and
+ *  its public search for "wizkid" for each level at the body, every row matched
+ *  on artist and on title for all twenty artists.
+ *  docs/sweeps/targeted-sweep-2026-11-20.md.
+ *  Wizkid: "November 20, 2026 | Gold Single | Wizkid | Fever" (award 90133), a
+ *  new plaque; "November 20, 2026 | Platinum Single | Wizkid, Burna Boy |
+ *  Ginger" (90134) and "November 20, 2026 | Platinum Single | Chris Brown,
+ *  Wizkid | Call Me Every Day" (90135), each up from Gold, so upgrades. 160 →
+ *  161, no new country (Canada was his). The other ten registers read that day
+ *  hold nothing new for him. docs/sweeps/wizkid-certifications-v1.md.
+ *  Superseded for Wizkid by ON_32 (Audiogest's email, "Essence" 🇵🇹 Gold,
+ *  relayed 21 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_31 = "2026-11-20";
+
+/** Wizkid, Tems and Ayra Starr — AFP/Audiogest (Portugal), which keeps no
+ *  searchable register: its emailed replies to a fan's enquiry, signed by its
+ *  Operations Specialist and relayed by Paul on 20–21 Nov 2026 (his screenshots
+ *  and screen recording, refresh-1111/certs-1121/). Counted on his ruling of
+ *  21 Nov 2026 that the body's own written answer confirms them; not a register
+ *  row and not a published announcement. docs/sweeps/targeted-sweep-2026-11-21.md.
+ *  Wizkid and Tems: "Essence" 🇵🇹 Gold — "Only the recording Essence has a Gold
+ *  Certification. None of the other recordings are certified."
+ *  (pt-essence-audiogest-email-1.jpg), then "Essence was certified Gold in
+ *  Portugal on 25 July 2025, with 12,013 units sold."
+ *  (pt-essence-audiogest-email-2-frame.png, from the recording
+ *  pt-essence-audiogest-email-2-video.mp4); AFP's single Gold is 12,000 units.
+ *  One record on two boards: Wizkid 161 → 162, Tems 78 → 79.
+ *  Ayra Starr: "Rush" 🇵🇹 Platinum — "The track Rush by Ayra Starr was awarded
+ *  Platinum certification on 11 August 2025." (pt-rush-audiogest-email.jpg;
+ *  the fan's post, pt-rush-fan-post.png, was the lead); 46 → 47.
+ *  Portugal was already each artist's country ("One Dance", "Me & U",
+ *  "Santa"), so no country count moves. The three artists' certifications
+ *  documents carry the rows. Superseded for Wizkid by ON_33 (Music Canada,
+ *  "Joro" and "Brown Skin Girl" 🇨🇦 Gold → Platinum, read 23 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_32 = "2026-11-21";
+
+/** Wizkid and Rema, 23 Nov 2026. docs/sweeps/targeted-sweep-2026-11-23.md.
+ *  Wizkid — Music Canada's register, read 23 Nov 2026 (its public search for
+ *  "wizkid", and its WP REST award list: every award posted since 19 Nov, 7
+ *  rows, and a search by each title), every row matched on artist and on
+ *  title for all twenty artists; Paul's screenshot of the register
+ *  (ca-music-canada-2026-11-23-wizkid.jpg, refresh-1111/certs-1123/) was the
+ *  lead. "November 23, 2026 | Platinum Single | Wizkid | Joro" (award 90141)
+ *  and "November 23, 2026 | Platinum Single | Blue Ivy, Saint Jhn, Beyoncé,
+ *  Wizkid | Brown Skin Girl" (90140), each up from a Gold the register still
+ *  lists (4 Feb 2022 and 1 Dec 2020), so upgrades: 162 stays 162, no new
+ *  country.
+ *  Rema — AFP/Audiogest (Portugal), which keeps no searchable register: its
+ *  emailed reply to a fan's enquiry, relayed by Paul on 23 Nov 2026
+ *  (pt-rema-audiogest-email.jpg, refresh-1111/certs-1123/) and
+ *  counted on his ruling of 21 Nov 2026 that Audiogest's written answers
+ *  confirm (as for ON_32): "The following certifications have been awarded to
+ *  Rema: "Secondhand" – Gold (January 30, 2026); "Calm Down" – 9× Platinum
+ *  (February 10, 2022); "Soundgasm" – Gold (June 20, 2021)". "Soundgasm" 🇵🇹
+ *  Gold is new: 87 → 88, no new country (Portugal was his through "Calm
+ *  Down"). "Calm Down" 9× Platinum and "Secondhand" Gold were here at those
+ *  tiers already and stand. The reply's dates are quoted as printed and not
+ *  taken as award days: "Calm Down"'s 9× is on AFP's weekly charts from week
+ *  24 of 2025, and AFP's own card put "Secondhand"'s Gold in July 2026. The
+ *  two artists' certifications documents carry the rows. Superseded for Rema
+ *  by ON_34 (IFPI Danmark, "Calm Down" 🇩🇰 2× Platinum, read 25 Nov 2026). */
+export const AFROBEATS_VERIFIED_ON_33 = "2026-11-23";
+
+/** Rema, 25 Nov 2026. docs/sweeps/targeted-sweep-2026-11-25.md.
+ *  IFPI Danmark's register (ifpi.dk/certificeringer-0, over http as the
+ *  site's own link is), read 25 Nov 2026 on Paul's word ("Update rema calm
+ *  down Denmark cert"): pages 0 to 2, 150 rows newest first. One batch has
+ *  been posted since the 20 Nov read, dated 19.11.2026 (28 rows), and every
+ *  row was matched on artist and on title for all twenty artists and the lead
+ *  acts of their featured records. Its one board row: "19.11.2026. | Rema |
+ *  Calm Down | Universal Music | Track | 2xPlatin". The board held Platin
+ *  (Guld 28.02.2023, Platin 08.08.2023), so it is an upgrade: 88 stays 88, no
+ *  new country. docs/sweeps/rema-certifications-v1.md carries the row. */
+export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
+
+/** Ayra Starr, 9 Dec 2026. docs/sweeps/targeted-sweep-2026-12-09.md.
+ *  Ninho feat. Ayra Starr's "No Love" 🇫🇷 Gold → Diamond on Paul's ruling of
+ *  that day ("Show Diamond now"): SNEP's own X post of 23 Sep 2024 announces
+ *  it as Single Diamant (50 000 000 équivalents streams), while SNEP's
+ *  register lists the same batch (date de constat 19/09/2024) at Or, read
+ *  9 Dec 2026. Marked `source: "announcement"`. An upgrade: her plaque count
+ *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead. */
+export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -899,10 +1120,21 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3zaDigUwjHvjOkSn0NDf9x",
     wikipedia: "https://en.wikipedia.org/wiki/Bnxn",
     image: "https://i.scdn.co/image/ab6761610000e5eb54047830689ea245d14a390f",
-    verifiedOn: AFROBEATS_VERIFIED_ON_7,
+    verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
     chartPublished: { entries: 104, territories: 7, no1s: 7 },
     releases: [
+      // 14 Nov 2026 — NG Silver, new, at TCSN's album levels (12,500 units; an EP is
+      // an album by TurnTable's own definition, more than three singles or over 15
+      // minutes). TurnTable's own article 2170 (14 Jun 2026,
+      // https://turntablecharts.com/news/2170): the joint EP with Sarz spent three
+      // weeks on the albums chart, about 25 million on-demand streams (about 18,000
+      // units), and is now certified Silver. No readable state of the register holds
+      // a row for it (its only album row ever was Wizkid's "Made in Lagos", Feb
+      // 2023). Titled and sleeved as his chart row. Paul's ruling, 14 Nov 2026:
+      // TurnTable's own articles count as the body's announcement
+      // (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "The Game Needs Us - EP", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/aaf7372a5d512f3beb4dbebfcc391936/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver", source: "announcement", announced: { via: "its own news site", on: "2026-06-14" } }] },
       { title: "Gwagwalada", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7f89da381e2508e30a82f7dc2d18287f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
       { title: "Alone", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1fe91c5c64c50b4f4a901d248114d99d/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
       { title: "Fi Kan We Kan", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4c2c39678f951dd57f09d2e98cd4062/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
@@ -915,6 +1147,17 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Feeling", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d91495fa367186de1d1e217b5b1bdaaf/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "Finesse", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3cd08785ca6d2a471c70f774fc3e9b8c/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "US", level: "Gold" }, { c: "UK", level: "Gold" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Gold" }, { c: "FR", level: "Platinum" }] },
       { title: "Outside", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/50ec0e90f94913bcde8443b952cc1162/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
+      // 14 Nov 2026 — NG Platinum, new: TurnTable's own article 2170 (14 Jun 2026,
+      // https://turntablecharts.com/news/2170) has BNXN & Sarz's "Back Outside" at
+      // No. 4 seven weeks in, with 21 million on-demand streams, Platinum-certified
+      // (article 2134, 28 Apr 2026, has it debuting at No. 27). Not in the register:
+      // its "Outside | BNXN | Platinum_2" is a different record (the row above), and
+      // the 21 Feb 2026 list's "Back Outside" rows are Phyno & Cheque's. A lead
+      // single by Rule C (on his own "The Game Needs Us" and "Back Outside");
+      // titled and sleeved as his chart row. Paul's ruling, 14 Nov 2026:
+      // TurnTable's own articles count as the body's announcement
+      // (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "Back Outside", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/8b184fef895cad0601c7d3d8fedc215b/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", source: "announcement", announced: { via: "its own news site", on: "2026-06-14" } }] },
       { title: "For Days", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/99ab461acf3040d231c824f66893a811/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "I Alone", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/47b72924cef36764e12e24f894bb0bd9/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Ilashe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/589173416a36ce1395e49b85c4e6a9f8/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -1086,7 +1329,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3tVQdUvClmAT7URs9V3rsp",
     wikipedia: "https://en.wikipedia.org/wiki/Wizkid",
     image: "https://i.scdn.co/image/ab6761610000e5ebe6ef803356b45ee5a9fa7a8a",
-    verifiedOn: AFROBEATS_VERIFIED_ON_23,
+    verifiedOn: AFROBEATS_VERIFIED_ON_33,
     swept: true,
     chartPublished: { entries: 240, territories: 33, no1s: 25 },
     releases: [
@@ -1098,10 +1341,31 @@ export const afrobeatsArtists: AfroArtist[] = [
       // cited), the same footing as Burna Boy's Love, Damini album (13 Aug ruling).
       // docs/sweeps/sweep-2026-10-02.md, "Flagged and kept".
       { title: "Made in Lagos", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Gold" }, { c: "UK", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "NG", level: "Gold" }] },
-      { title: "Essence", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b0/09/8e/b0098ed0-ef53-f2b5-386a-c8e6181f3c8a/886448775256.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }] },
+      // PT Gold, certified 25 Jul 2025 — AFP/Audiogest's emailed replies to a
+      // fan's enquiry, signed by its Operations Specialist and relayed by Paul
+      // on 20–21 Nov 2026: "Only the recording Essence has a Gold Certification.
+      // None of the other recordings are certified." and "Essence was certified
+      // Gold in Portugal on 25 July 2025, with 12,013 units sold." The body's
+      // own written answer, not a register row (Portugal keeps none) and not a
+      // published post; counted on Paul's ruling of 21 Nov 2026 that it is
+      // confirmed (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md).
+      // A new plaque; Portugal was his already. The same plaque is on Tems's row.
+      { title: "Essence", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b0/09/8e/b0098ed0-ef53-f2b5-386a-c8e6181f3c8a/886448775256.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }] },
       { title: "Come Closer", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e2/dc/1c/e2dc1cb5-d0cf-04e0-0864-98b8f3e7affd/886446561912.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "CA", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "US", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "NG", level: "Silver" }] },
-      { title: "Ginger", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/8b/e1/708be1f6-4054-ff1a-e946-887ecfbdea81/859712433503_cover.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
-      { title: "Joro", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/20/05/17/200517ab-c3a3-b833-74b3-9bb3399c780c/886447834886.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "UK", level: "Silver" }] },
+      // CA Gold → Platinum, 20 Nov 2026 — Music Canada's own register
+      // (musiccanada.com/gold-platinum/?_gp_search=wizkid): "November 20, 2026 |
+      // Platinum Single | Wizkid, Burna Boy | Ginger | RCA Records / Sony Music
+      // Entertainment Canada Inc.", award 90134; the Gold of 13 Dec 2022 is still
+      // listed (docs/sweeps/targeted-sweep-2026-11-20.md). An upgrade: the count
+      // holds, and Music Canada's single Platinum adds 40,000 units on /compare.
+      { title: "Ginger", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/8b/e1/708be1f6-4054-ff1a-e946-887ecfbdea81/859712433503_cover.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
+      // CA Gold → Platinum, 23 Nov 2026 — Music Canada's own register
+      // (musiccanada.com/gold-platinum/?_gp_search=wizkid): "November 23, 2026 |
+      // Platinum Single | Wizkid | Joro | RCA Records / Sony Music Entertainment
+      // Canada Inc.", award 90141 (122,519 units); the Gold of 4 Feb 2022 is
+      // still listed (docs/sweeps/targeted-sweep-2026-11-23.md). An upgrade: the
+      // count holds, and Music Canada's single Platinum adds 40,000 units on /compare.
+      { title: "Joro", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/20/05/17/200517ab-c3a3-b833-74b3-9bb3399c780c/886447834886.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Platinum" },{ c: "UK", level: "Silver" }] },
       { title: "Mood", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad33274548de3455303618bb650b6d86/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Energy", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Platinum" }, { c: "NZ", level: "Gold" }, { c: "NG", level: "Silver" }] },
       { title: "Smile", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "NG", level: "Silver" }] },
@@ -1117,7 +1381,11 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Kese", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/60/3b/82603b3c-1aad-6e37-3b81-d5451046accf/196872637434.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Bad Girl", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/12/b9/ad12b9d8-e896-5e36-6ef9-cec448a586e0/196872578911.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "IDK", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
-      { title: "Fever", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/19/df/4d/19df4d68-c369-f263-1485-de2e955f7293/886447346778.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum" }] },
+      // CA Gold, 20 Nov 2026 — Music Canada's own register: "November 20, 2026 |
+      // Gold Single | Wizkid | Fever | RCA Records / Sony Music Entertainment
+      // Canada Inc.", award 90133 (docs/sweeps/targeted-sweep-2026-11-20.md). A
+      // new plaque; Canada was his already.
+      { title: "Fever", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/19/df/4d/19df4d68-c369-f263-1485-de2e955f7293/886447346778.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "CA", level: "Gold" }] },
       { title: "Piece of My Heart", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/23dec0c82a7bb91327d048b0019004bd/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Bad To Me", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/92/b6/d2/92b6d228-245b-8525-4801-bdb630c2be67/196589446022.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Jogodo", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/d9/fb/f0d9fbd9-4fb2-0b9f-4178-97c2b865f22d/199316437584_cover.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -1173,8 +1441,20 @@ export const afrobeatsArtists: AfroArtist[] = [
       // default_424119, and Diamond until Paul's ruling that day). See the block
       // at the top.
       { title: "One Dance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/56bdb7a86a27fadb96332c0c8f1b8e81/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 15 }, { c: "CA", level: "Diamond" }, { c: "DE", level: "Diamond" }, { c: "FR", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "AU", level: "Platinum", x: 17 }, { c: "NZ", level: "Platinum", x: 11 }, { c: "UK", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 8 }, { c: "SE", level: "Platinum", x: 7 }, { c: "IT", level: "Platinum", x: 6 }, { c: "ES", level: "Platinum", x: 5 }, { c: "DK", level: "Platinum", x: 6 }, { c: "MX", level: "Platinum", x: 4, plus: "Gold" }, { c: "BE", level: "Platinum", x: 3 }, { c: "PL", level: "Platinum", x: 3 }, { c: "GR", level: "Platinum", x: 3 }] },
-      { title: "Call Me Every Day", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/45/79/f4/4579f47a-007d-eb5e-2227-00d0c1d5cf02/196589253460.jpg/300x300bb.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "NG", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
-      { title: "Brown Skin Girl", kind: "Featured appearances", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/aa/20/73/aa207387-444f-b04d-9b7e-7ea6c687c15e/886447863329.jpg/300x300bb.jpg", certs: [{ c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] },
+      // CA Gold → Platinum, 20 Nov 2026 — Music Canada's own register: "November
+      // 20, 2026 | Platinum Single | Chris Brown, Wizkid | Call Me Every Day | RCA
+      // Records / Sony Music Entertainment Canada Inc.", award 90135; the Gold of
+      // 14 Dec 2022 is still listed (docs/sweeps/targeted-sweep-2026-11-20.md). An
+      // upgrade: the count holds, and 40,000 more units on /compare.
+      { title: "Call Me Every Day", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/45/79/f4/4579f47a-007d-eb5e-2227-00d0c1d5cf02/196589253460.jpg/300x300bb.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "NG", level: "Gold" }, { c: "CA", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
+      // CA Gold → Platinum, 23 Nov 2026 — Music Canada's own register: "November
+      // 23, 2026 | Platinum Single | Blue Ivy, Saint Jhn, Beyoncé, Wizkid | Brown
+      // Skin Girl | RCA Records / Sony Music Entertainment Canada Inc.", award
+      // 90140 (88,907 units); the Gold of 1 Dec 2020 ("Beyonce, SAINt JHN &
+      // WizKiD | Brown Skin Girl (ft. Blue Ivy Carter)") is still listed
+      // (docs/sweeps/targeted-sweep-2026-11-23.md). An upgrade: the count holds,
+      // and 40,000 more units on /compare.
+      { title: "Brown Skin Girl", kind: "Featured appearances", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/aa/20/73/aa207387-444f-b04d-9b7e-7ea6c687c15e/886447863329.jpg/300x300bb.jpg", certs: [{ c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "CA", level: "Platinum" },{ c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Soco", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/38518ed00d7ec413b318419d7b0fbec1/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Bella", kind: "Featured appearances", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/62/56/a9/6256a949-210c-a69d-cdc6-9328622fc068/00602567919032.rgb.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Diamond" }] },
       { title: "G Love", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9e/a9/4e/9ea94e1e-4660-1d37-6296-389df09e4085/888915614945_cover.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Gold" }] },
@@ -1201,7 +1481,13 @@ export const afrobeatsArtists: AfroArtist[] = [
       // Sleeve: it carried "Joro"'s (Apple's "Joro - Single"). The original 2014
       // single is no longer listed; Deezer carries the track only on the Major
       // Lazer Essentials compilation (75816422), whose sleeve it now uses.
-      { title: "Boom", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/fd04cc1cae7d8b60fd07035aedd4aedf/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }, { c: "DK", level: "Platinum" }] },
+      // NO 2x Platinum, 13 Nov 2026 — IFPI Norway's own trophy list prints the full
+      // credit: "04/11/2026 | Major Lazer, MOTi, Ty Dolla $ign, Wizkid & Kranium |
+      // Boom | Mad Decent under exclusive license to Because Music | Singel |
+      // Platina | 2x" (its only row for the title). A fan post was the lead; the
+      // same day IFPI Danmark (Platin, 01.08.2017) and SNEP (Or, 22/06/2018) still
+      // list the two plaques already here (docs/sweeps/targeted-sweep-2026-11-13.md).
+      { title: "Boom", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/fd04cc1cae7d8b60fd07035aedd4aedf/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }, { c: "DK", level: "Platinum" }, { c: "NO", level: "Platinum", x: 2 }] },
       { title: "Can't Believe", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/85/55/bc/8555bcd7-ed37-030e-2d8d-96d5c04a5514/886449132409.jpg/300x300bb.jpg", certs: [{ c: "CA", level: "Gold" }] },
       { title: "Borrowed Love", kind: "Featured appearances", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b1/e3/27/b1e3271b-b8cb-7d80-99e5-0ddd9d6e632e/00602577303210.rgb.jpg/300x300bb.jpg", certs: [{ c: "CA", level: "Gold" }] },
       { title: "Checklist", kind: "Featured appearances", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e3/6a/7f/e36a7feb-468a-d7d0-4431-97bc75f6455e/886447381151.jpg/300x300bb.jpg", certs: [{ c: "BR", level: "Gold" }] },
@@ -1356,11 +1642,11 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "David Adedeji Adeleke",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "Ninety-one certifications across nine countries, and sixteen Nigerian No. 1s — second only to Asake at home.",
+    hook: "Ninety-two certifications across nine countries, and sixteen Nigerian No. 1s — second only to Asake at home.",
     spotifyId: "0Y3agQaa6g2r0YmHPOO9rh",
     wikipedia: "https://en.wikipedia.org/wiki/Davido",
     image: "https://i.scdn.co/image/ab6761610000e5eb2bf250c3e92f9e7542efd95c",
-    verifiedOn: AFROBEATS_VERIFIED_ON_17,
+    verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
     chartPublished: { entries: 146, territories: 13, no1s: 17 },
     releases: [
@@ -1375,7 +1661,14 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Risky / Risk", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/da0c3e984d1fa2b9c54158ee1a02fbd1/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 } /* RiSA files it as RISA-MULTI-PLATINUM; rendered 3× under the Essence rule (10 Sep 2026) */, { c: "CA", level: "Gold" }, { c: "NG", level: "Gold" }] },
       { title: "Feel", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }, { c: "CA", level: "Gold" }] },
       { title: "Jowo", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/95ecb7f95449cc2d447857e552353218/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum" }] },
-      { title: "With You", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
+      // 14 Nov 2026 — NG 4× → 5× Platinum: TurnTable's own article 2242 (23 Aug 2026,
+      // https://turntablecharts.com/news/2242) gives "With You" (with Omah Lay) 80
+      // million streams and a 5× Platinum certification. The register's row still
+      // reads "With You (Davido) | Davido ft. Omah Lay | Platinum_4" (live position
+      // 25, unchanged since Feb 2026). The same record is Omah Lay's. Paul's
+      // ruling, 14 Nov 2026: TurnTable's own articles count as the body's
+      // announcement (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "With You", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5, source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "Funds", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/28cbbe0064bd5b7494523e75b6ebeb95/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Kante", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "No Competition", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
@@ -1391,13 +1684,33 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "For the Road", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Stand Strong", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b19dde3eb91732404d09c18e8bb07d13/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Be There Still", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
+      // 14 Nov 2026 — NG Gold → Platinum, moved up from the Gold rows below.
+      // TurnTable's own articles disagree: 2242 (23 Aug 2026,
+      // https://turntablecharts.com/news/2242) gives "FEM" 30.4 million streams,
+      // certified Platinum; 2186 (25 Jun 2026, https://turntablecharts.com/news/2186)
+      // gives it 30.3 million on-demand streams and a 2× Platinum certification.
+      // The cautious reading stands: Platinum, dated by 2242. The register's row,
+      // "Fem | Davido | Gold", sits at position 555 of the 21 Feb 2026 list, past the
+      // live page's 500-row cap. Paul's ruling, 14 Nov 2026: TurnTable's own
+      // articles count as the body's announcement
+      // (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "Fem", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a82c3814060993eae5776d87f7fd1b0f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "E Pain Me", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "10 Kilo", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
-      { title: "Fem", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a82c3814060993eae5776d87f7fd1b0f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Godfather", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "In the Garden (ft. Morravey)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "La La (ft. CKay)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/798485d74c5c9cd451070cd502092ea6/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Anything", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
+      // 14 Nov 2026 — NG Silver, new: TurnTable's own article 2241 (23 Aug 2026,
+      // https://turntablecharts.com/news/2241) has "B4 B4" debuting at No. 1 with
+      // 6.12 million first-week streams, earning a Silver certification. Not in the
+      // register (its live page serves no Silver, and no readable state lists the
+      // record). The credit is article 2224's (11 Aug 2026): Davido's "B4 B4" with
+      // Mayorkun & FOLA, a track of his album Oriadé, so a lead single by Rule C.
+      // Titled and sleeved as his chart row. Paul's ruling, 14 Nov 2026:
+      // TurnTable's own articles count as the body's announcement
+      // (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "B4 B4", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/c1eb4ca22f60cab34fec32e24d805b0f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver", source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "Bop (ft. Dexta Daps)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/185788b45fcee7cf8ce90104d12f90b5/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Dodo", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad799330e6b536a01e1c30f5d2d98971/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Fade (ft. Bella Shmurda)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/95ecb7f95449cc2d447857e552353218/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
@@ -1577,7 +1890,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "46pWGuE3dSwY3bMMXGBvVS",
     wikipedia: "https://en.wikipedia.org/wiki/Rema_(musician)",
     image: "https://i.scdn.co/image/ab6761610000e5ebe3b85a0f16eaab80965c6ef3",
-    verifiedOn: AFROBEATS_VERIFIED_ON_13,
+    verifiedOn: AFROBEATS_VERIFIED_ON_34,
     swept: true,
     // 160 → 161 on 7 Oct 2026: "Best" (Tiakola, Rema) FR 30, SNEP week 40.
     // France was already his, and it is not a No. 1, so only entries moves.
@@ -1585,8 +1898,35 @@ export const afrobeatsArtists: AfroArtist[] = [
     releases: [
       { title: "Rave & Roses", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "CA", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "UK", level: "Silver" }] },
       { title: "Rave & Roses Ultra", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Platinum", x: 2 }, { c: "US", level: "Gold" }] },
-      { title: "Calm Down", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ee/f1/dc/eef1dc82-f516-fd0f-581c-3f952a0e2243/22UMGIM92113.rgb.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "CA", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "PL", level: "Diamond" }, { c: "PT", level: "Platinum", x: 9 }, { c: "AU", level: "Platinum", x: 8 }, { c: "US", level: "Platinum", x: 5 }, { c: "CH", level: "Platinum", x: 4 }, { c: "ES", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "IT", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 3 }, { c: "BE", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum", x: 2 }, { c: "DE", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "GR", level: "Platinum" }, { c: "NO", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "AT", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "CZ", level: "Gold" }] },
-      { title: "Soundgasm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/813c9474be279f125aba17ccd6e2cea0/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "NG", level: "Gold" }, { c: "UK", level: "Silver" }] },
+      // NZ 4× → 5× Platinum, 18 Nov 2026 — RMNZ's own register, RadioScope's
+      // single certification search (TablePress table 2052): "Rema | Calm Down |
+      // Plat x5 | 2026-10-29", the newest of the record's rows (Plat x4
+      // 2025-02-27 and Plat x3 2024-03-07 before it; the solo and "Rema And
+      // Selena Gomez" rows are one plaque). Found in the read for "Dai Dai"'s
+      // Gold and applied on Paul's go of 18 Nov 2026
+      // (docs/sweeps/targeted-sweep-2026-11-18.md). An upgrade: the count holds,
+      // and RMNZ's single Platinum adds 30,000 units on /compare.
+      // DK Platinum → 2× Platinum, 25 Nov 2026 — IFPI Danmark's own register
+      // (ifpi.dk/certificeringer-0), its 19.11.2026 batch: "Rema | Calm Down |
+      // Universal Music | Track | 2xPlatin". The earlier steps are Guld
+      // 28.02.2023 and Platin 08.08.2023. Read and applied on Paul's word of 25
+      // Nov 2026 (docs/sweeps/targeted-sweep-2026-11-25.md). An upgrade: the
+      // count holds, and IFPI Danmark's track Platinum adds 90,000 units on
+      // /compare.
+      { title: "Calm Down", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ee/f1/dc/eef1dc82-f516-fd0f-581c-3f952a0e2243/22UMGIM92113.rgb.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "CA", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "PL", level: "Diamond" }, { c: "PT", level: "Platinum", x: 9 }, { c: "AU", level: "Platinum", x: 8 }, { c: "US", level: "Platinum", x: 5 }, { c: "CH", level: "Platinum", x: 4 }, { c: "ES", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 5 }, { c: "IT", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 3 }, { c: "BE", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum", x: 2 }, { c: "DE", level: "Platinum" }, { c: "DK", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum" }, { c: "NO", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "AT", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "CZ", level: "Gold" }] },
+      // PT Gold — AFP/Audiogest's emailed reply to a fan's enquiry, relayed by
+      // Paul on 23 Nov 2026: "The following certifications have been awarded to
+      // Rema: ... "Soundgasm" – Gold (June 20, 2021)". The date as printed, not
+      // taken as the day of the award: the same reply dates "Calm Down"'s 9×
+      // Platinum February 10, 2022 (AFP's weekly charts carry the 9× from week
+      // 24 of 2025) and "Secondhand"'s Gold January 30, 2026 (AFP's own card put
+      // it in July 2026's Gold batch). The body's own written answer, not a
+      // register row (Portugal keeps none) and not a published post; counted on
+      // Paul's ruling of 21 Nov 2026 that Audiogest's written answers confirm
+      // (AFROBEATS_VERIFIED_ON_33; docs/sweeps/targeted-sweep-2026-11-23.md). A
+      // new plaque; Portugal was his already. Priced at AFP's current single
+      // Gold, 12,000 units.
+      { title: "Soundgasm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/813c9474be279f125aba17ccd6e2cea0/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "NG", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "PT", level: "Gold" }] },
       { title: "Charm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "FR", level: "Platinum" }, { c: "UK", level: "Silver" }] },
       { title: "Dumebi", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e01c854fc22ac6a5c685a89bd686d36d/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Soweto", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a21fb655cf3e2fc8b05db68fc6eb34b1/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Gold" }] },
@@ -1595,7 +1935,11 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Fun", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/c8e5156cfb208f46ca97fd26072becce/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Benin Boys", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5e376f766f35708db51b9c3295fef2ce/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "HeHeHe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/4891a944de9418f059cabda0c7699160/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
-      { title: "Baby", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3208072ca7af2913cacf001dbb11bbec/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
+      // 11 Nov 2026 — ZA Gold, RiSA's register on risa.org.za, read by the owner by
+      // hand (his screenshot): "Rema | Baby (Is It A Crime) | Mavin Records /
+      // Interscope Records | Single | 2026-10-06", a Gold disc
+      // (docs/sweeps/targeted-sweep-2026-11-11.md).
+      { title: "Baby", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3208072ca7af2913cacf001dbb11bbec/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "ZA", level: "Gold" }] },
       { title: "DND", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/9f343b559a9382c0d35ba0c9eca79159/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "Holiday", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d4f61945703f34bba42311d1ec703f94/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "44", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/951ff73f5aa148d399a8ba428a125fe6/500x500-000000-80-0-0.jpg", certs: [{ c: "ES", level: "Platinum" }] },
@@ -1627,7 +1971,19 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Favourite Girl", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/6f7959be27296229ca33841aa07d5c79/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Who's Dat Girl", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/fe3deba215d998d74542663a84621852/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Won Da Mo", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/342ebddd40c9c6b60b9d432d7e609f20/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
-      { title: "Secondhand", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/123eb0268dfea84370a28c4a2114dc28/500x500-000000-80-0-0.jpg", certs: [{ c: "CA", level: "Platinum" }, { c: "PT", level: "Gold" }] },
+      // AU Gold, 15 Nov 2026 — ARIA's own year-to-date singles list ("For Single
+      // Titles Reaching a New Accreditation Level between 1-01-2026 and
+      // 31-10-2026"), downloaded by the owner: "Don Toliver | Secondhand | WAR |
+      // GOLD". ARIA files the record under the lead act alone, so the row does
+      // not print Rema. A plain note, no ⚠, as Paul ruled for Music Canada's
+      // lead-act rows on 2 Oct 2026 ("only one be honest and one raindance
+      // exist"; docs/sweeps/sweep-2026-10-02.md). Counted on
+      // Paul's ruling of 28 Sep 2026, as Wizkid's "System" is: one recording —
+      // Don Toliver's "Secondhand", which Music Canada's Platinum row prints as
+      // "Secondhand (feat. Rema)" and AFP's card as "Secondhand — Don Toliver
+      // feat. Rema — Warner Music" — and Rema is on it
+      // (docs/sweeps/targeted-sweep-2026-11-15.md). Australia was already his.
+      { title: "Secondhand", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/123eb0268dfea84370a28c4a2114dc28/500x500-000000-80-0-0.jpg", certs: [{ c: "CA", level: "Platinum" }, { c: "PT", level: "Gold" }, { c: "AU", level: "Gold" }] },
       { title: "Toxic", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1732de52d38b7e0d8cd01c52c1057ccd/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }] },
       { title: "Compromise (Fireboy DML ft. Rema)", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/48963b4c8969105192017e3dbe543fc9/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Lalala (Young Jonn & Rema)", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/0dd0b79a37a28f75ab7f61b38d0dccda/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
@@ -1738,7 +2094,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
     wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",
     image: "https://i.scdn.co/image/ab6761610000e5eb22d7d6f8981c7a27bf68a382",
-    verifiedOn: AFROBEATS_VERIFIED_ON_22,
+    verifiedOn: AFROBEATS_VERIFIED_ON_32,
     swept: true,
     chartPublished: { entries: 138, territories: 45, no1s: 7 },
     releases: [
@@ -1756,11 +2112,31 @@ export const afrobeatsArtists: AfroArtist[] = [
       // is the only recording of "Raindance", and she is on it. A plain note, no ⚠
       // (Paul: "only one be honest and one raindance exist"); see
       // docs/sweeps/tems-certifications-v1.md.
-      { title: "Raindance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/02552930a9bbf685ec4f683ff0ca2029/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 3 }, { c: "BR", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum", x: 2 }, { c: "FR", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NL", level: "Platinum" }, { c: "NZ", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "ZA", level: "Platinum" }, { c: "IT", level: "Gold" }, { c: "NG", level: "Gold" }, { c: "PL", level: "Gold" }, { c: "CZ", level: "Gold" }] },
+      // 4 Nov 2026 — ES Oro and DE Gold, each read at its body
+      // (docs/sweeps/targeted-sweep-2026-11-04.md): Promusicae's 2026 week-44
+      // awards, "CANCIONES | RAINDANCE | DAVE / TEMS | 1 × Discos de Oro"; BVMI's
+      // Gold-/Platin-Datenbank, "Dave & Tems | Raindance | 2026 | Single | 1x
+      // Gold | Universal Music Entertainment GmbH | Neighbourhood".
+      // 14 Nov 2026 — NG Gold → 2× Platinum, moved up among the Platinums:
+      // TurnTable's own article 2297 (15 Oct 2026,
+      // https://turntablecharts.com/news/2297) calls the song 2× Platinum-certified,
+      // with 34 million on-demand streams in Nigeria. The register's row still reads
+      // "Raindance | Dave & Tems | Gold_1" (live position 457, unchanged since Feb
+      // 2026). Paul's ruling, 14 Nov 2026: TurnTable's own articles count as the
+      // body's announcement (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "Raindance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/02552930a9bbf685ec4f683ff0ca2029/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 3 }, { c: "BR", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum", x: 2 }, { c: "FR", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NL", level: "Platinum" }, { c: "NZ", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "ZA", level: "Platinum" }, { c: "NG", level: "Platinum", x: 2, source: "announcement", announced: { via: "its own news site", on: "2026-10-15" } }, { c: "IT", level: "Gold" }, { c: "PL", level: "Gold" }, { c: "CZ", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "DE", level: "Gold" }] },
       // US IS 11x PLATINUM, as RIAA prints it (row default_451587, certified
       // 16 Jul 2026, read 21 Oct 2026; Diamond until Paul's ruling that day).
       { title: "Wait For U", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d1bd3da6698dd5eafc5b4514317039c4/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 11 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "UK", level: "Platinum", x: 2 }, { c: "CA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 2 }, { c: "DK", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "AT", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "PL", level: "Gold" }] },
-      { title: "Essence", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "ZA", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }] },
+      // PT Gold, certified 25 Jul 2025 — AFP/Audiogest's emailed replies to a
+      // fan's enquiry, signed by its Operations Specialist and relayed by Paul
+      // on 20–21 Nov 2026: "Essence was certified Gold in Portugal on 25 July
+      // 2025, with 12,013 units sold." The body's own written answer, not a
+      // register row (Portugal keeps none) and not a published post; counted on
+      // Paul's ruling of 21 Nov 2026 that it is confirmed
+      // (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md). A
+      // new plaque; Portugal was hers already. The same plaque is on Wizkid's row.
+      { title: "Essence", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "ZA", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }] },
       { title: "Fountains", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/ea8f80f2edb20885ac8aed8751716794/500x500-000000-80-0-0.jpg", certs: [{ c: "NZ", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Move", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/c3e2a951678a28a3f541a69c866583d4/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Platinum" }, { c: "US", level: "Gold" }] },
       // Titled as TCSN prints it, "Isaka (6Am) | Ciza, Tems & Omah Lay"
@@ -1950,19 +2326,38 @@ export const afrobeatsArtists: AfroArtist[] = [
     // a date of birth, so no test can hold this claim; the board expansion
     // checklist has to. The earlier hook also called her "the fastest-rising",
     // which is not a measurable claim and is gone.
-    hook: "The youngest artist on this board, and “Rush” went Diamond in France — one of 42 certifications across twelve countries.",
+    // The count and the countries are read from her releases, not typed: the
+    // hook said "42 certifications across twelve countries" until SNEP listed
+    // "Commas" Or (4 Nov 2026).
+    get hook() {
+      return `The youngest artist on this board, and “Rush” went Diamond in France — one of ${certsAcrossCountriesOf(this)}.`;
+    },
     spotifyId: "3ZpEKRjHaHANcpk10u6Ntq",
     wikipedia: "https://en.wikipedia.org/wiki/Ayra_Starr",
     image: "https://i.scdn.co/image/ab6761610000e5ebc2074e9ac0e35662936cde67",
     brand: "starrgirl",
-    verifiedOn: AFROBEATS_VERIFIED_ON_10,
+    verifiedOn: AFROBEATS_VERIFIED_ON_35,
     swept: true,
     chartPublished: { entries: 111, territories: 31, no1s: 10 },
     releases: [
-      { title: "Rush", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a73bed954d61b52564118ac926925d76/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "ES", level: "Gold" }, { c: "DK", level: "Gold" }] },
+      // 11 Nov 2026 — US Platinum, RIAA's database (riaa.com/gold-platinum, se=ayra+starr):
+      // row default_455979, "AYRA STARR | RUSH | MAVIN GLOBAL HOLDINGS LIMITED | SINGLE |
+      // November 5, 2026", badge "1X Platinum" (docs/sweeps/targeted-sweep-2026-11-11.md).
+      // PT Platinum, awarded 11 Aug 2025 — AFP/Audiogest's emailed reply to a
+      // fan's enquiry, signed by its Operations Specialist and relayed by Paul
+      // on 21 Nov 2026: "The track Rush by Ayra Starr was awarded Platinum
+      // certification on 11 August 2025." The body's own written answer, not a
+      // register row (Portugal keeps none) and not a published post; counted on
+      // Paul's ruling of 21 Nov 2026 that it is confirmed
+      // (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md). A
+      // new plaque; Portugal was hers already ("Santa").
+      { title: "Rush", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a73bed954d61b52564118ac926925d76/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "NG", level: "Platinum", x: 3 }, { c: "US", level: "Platinum" }, { c: "UK", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "ES", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "PT", level: "Platinum" }] },
       { title: "Santa", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 16, body: "RIAA Latin" }, { c: "ES", level: "Platinum", x: 5 }, { c: "MX", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "IT", level: "Gold" }] },
       { title: "Bloody Samaritan", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6811d7a880826af2be69b81686f629f2/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Silver" }] },
-      { title: "Commas", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "CA", level: "Gold" }] },
+      // 4 Nov 2026 — FR Or, SNEP's own list (snepmusique.com/les-certifications/):
+      // "Singles | COMMAS | AYRA STARR | Or | sortie 01/02/2024 | constat
+      // 30/10/2026" (docs/sweeps/targeted-sweep-2026-11-04.md).
+      { title: "Commas", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "CA", level: "Gold" }, { c: "FR", level: "Gold" }] },
       { title: "Bad Vibes", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e61faaeb59320961cbd17a1ef7f9e6e7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "Sability", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6d6d6db9d6a54f8735971b8cab496784/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Stamina", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/0c45088ffcfc5d0d7043c51a98d45082/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -1972,11 +2367,32 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Away", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/24407cf49fdf864463cb5ca5ad974630/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "All the Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d30dbeb4d445f5cc6f7f100b830731c4/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Beggie Beggie (ft. CKay)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b922c719d3a9901f749140e8f532a8d0/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
-      { title: "Last Heartbreak Song (with Giveon)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
+      // 11 Nov 2026 — ZA Gold, RiSA's register on risa.org.za, read by the owner by
+      // hand (his screenshot): "Ayra Starr | Last Heartbreak Song | Mavin Records /
+      // Republic Records | Single | 2026-10-06", a Gold disc
+      // (docs/sweeps/targeted-sweep-2026-11-11.md).
+      { title: "Last Heartbreak Song (with Giveon)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }, { c: "ZA", level: "Gold" }] },
       { title: "Rhythm & Blues", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/4f920b01bcb9ce9949049741f8720fc7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
+      // 14 Nov 2026 — NG Gold, new: TurnTable's own article 2241 (23 Aug 2026,
+      // https://turntablecharts.com/news/2241) says "treat u right" debuted at No. 1,
+      // spent four weeks on the chart and has 10 million streams and a Gold
+      // certification. Not in the register (no readable state lists the record).
+      // The credit is article 2199's (14 Jul 2026): FOLA & Ayra Starr. A lead single
+      // by Rule C — the single is on her own Spotify releases, though FOLA is billed
+      // first. Titled and sleeved as her chart row. Paul's ruling, 14 Nov 2026:
+      // TurnTable's own articles count as the body's announcement
+      // (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "treat u right", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a88a32de107d134d181e111b3ae5f780/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold", source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "Fashion Killer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b922c719d3a9901f749140e8f532a8d0/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Goodbye (Warm Up) (with Asake)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
-      { title: "No Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7b49d51e89ff07824c8c62043775a2ab/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }, { c: "CH", level: "Gold" }] },
+      // FR Diamond on Paul's ruling of 9 Dec 2026 (AFROBEATS_VERIFIED_ON_35;
+      // docs/sweeps/targeted-sweep-2026-12-09.md). SNEP's own X post (@snep,
+      // 23 Sep 2024): "Le titre « No love » de Ninho feat. Ayra Starr est
+      // certifié Single Diamant ! … 50 000 000 équivalents streams". Its
+      // register lists the same batch as "NO LOVE | NINHO FEAT. AYRA STARR | Or
+      // | Date de constat 19/09/2024" (read 9 Dec 2026; the same in the Wayback
+      // capture of 14 Dec 2024). Was Gold: an upgrade, so her count holds.
+      { title: "No Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7b49d51e89ff07824c8c62043775a2ab/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond", source: "announcement", announced: { via: "its own X account", on: "2024-09-23" } }, { c: "CH", level: "Gold" }] },
       { title: "2 Sugar", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "CA", level: "Gold" }] },
       { title: "Overloading", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/7861d849c8157fbffc37ccebf0ee75c5/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
       { title: "Ngozi", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/12ca87c2ea2fa9506d6fc562bd8f5a01/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
@@ -2069,16 +2485,29 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Ahmed Ololade",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "Eighty certifications and 24 Nigerian No. 1s — more chart-toppers at home than anyone else on this board.",
+    hook: "Eighty-two certifications and 24 Nigerian No. 1s — more chart-toppers at home than anyone else on this board.",
     spotifyId: "3a1tBryiczPAZpgoZN9Rzg",
     wikipedia: "https://en.wikipedia.org/wiki/Asake",
     image: "https://i.scdn.co/image/ab6761610000e5ebff54cbafa23b728b49954587",
-    verifiedOn: AFROBEATS_VERIFIED_ON_7,
+    verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
     chartPublished: { entries: 139, territories: 13, no1s: 24 },
     releases: [
-      { title: "Mr. Money With The Vibe", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/f15012ed6d84db07276cff80e8dcd75f/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Gold" }] },
-      { title: "Work of Art", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Silver" }] },
+      // 14 Nov 2026 — NG 9× Platinum on both albums, new, at TCSN's album levels
+      // (50,000 units a Platinum). No readable state of the register holds a row for
+      // either (its only album row ever was Wizkid's "Made in Lagos", Feb 2023).
+      // Paul's ruling, 14 Nov 2026: TurnTable's own articles count as the body's
+      // announcement (docs/sweeps/targeted-sweep-2026-11-14.md).
+      // Mr. Money With The Vibe: TurnTable's own article 2260 (8 Sep 2026,
+      // https://turntablecharts.com/news/2260): 200 weeks on the albums chart, 725
+      // million streams, 9× Platinum.
+      { title: "Mr. Money With The Vibe", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/f15012ed6d84db07276cff80e8dcd75f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 9, source: "announcement", announced: { via: "its own news site", on: "2026-09-08" } }, { c: "UK", level: "Gold" }] },
+      // Work of Art: TurnTable's own article 2178 (17 Jun 2026,
+      // https://turntablecharts.com/news/2178): No. 1, 155 weeks on the albums chart,
+      // over 752 million streams, 9× Platinum. TurnTable's published album rule
+      // (1 unit = 1,500 streams) would make that 10×; the article's stated 9× is
+      // what stands.
+      { title: "Work of Art", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 9, source: "announcement", announced: { via: "its own news site", on: "2026-06-17" } }, { c: "UK", level: "Silver" }] },
       { title: "Lonely At The Top", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 8 }, { c: "UK", level: "Silver" }] },
       { title: "Terminator", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/f15012ed6d84db07276cff80e8dcd75f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 7 }, { c: "UK", level: "Silver" }] },
       { title: "Sungba", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/671d8a1ee4c2d4ca3e7c32877bbfee6a/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }, { c: "UK", level: "Silver" }] },
@@ -2261,7 +2690,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "5yOvAmpIR7hVxiS6Ls5DPO",
     wikipedia: "https://en.wikipedia.org/wiki/Omah_Lay",
     image: "https://i.scdn.co/image/ab6761610000e5eb35ba3ee6067196268c5528cb",
-    verifiedOn: AFROBEATS_VERIFIED_ON_16,
+    verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
     chartPublished: { entries: 98, territories: 18, no1s: 9 },
     releases: [
@@ -2306,7 +2735,13 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Ye Ye Ye", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/c9d87c5a3f02efbf52b0a27d553f1a87/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Infinity", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/2f5c91242bfb5ed7be4ccb2b435b6f7f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Silver" }] },
       { title: "Forever (Remix)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ada9bcfee9900dd72f862562ae032550/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "ZA", level: "Platinum" }] },
-      { title: "With You", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
+      // 14 Nov 2026 — NG 4× → 5× Platinum, Davido's record with him: TurnTable's own
+      // article 2242 (23 Aug 2026, https://turntablecharts.com/news/2242), 80
+      // million streams and a 5× Platinum certification, against the register's
+      // "With You (Davido) | Davido ft. Omah Lay | Platinum_4" (live position 25).
+      // Paul's ruling, 14 Nov 2026: TurnTable's own articles count as the body's
+      // announcement (docs/sweeps/targeted-sweep-2026-11-14.md).
+      { title: "With You", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5, source: "announcement", announced: { via: "its own news site", on: "2026-08-23" } }] },
       { title: "My Dealer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/aaa4960d22af1e2e24af2d80c99594b6/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Philo", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1bf6a908848c2b2af94e3dd83423b6b3/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "Isaka (6AM)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d015c74bed325b8928343913858fb3c2/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -3331,6 +3766,15 @@ export function diamondCountriesOf(a: { releases: readonly AfroRelease[] }, titl
   const n = new Set(certs.filter((c) => c.level === "Diamond").map((c) => c.c)).size;
   return `${cardinalWord(n)} ${plural(n, "country", "countries")}`;
 }
+/** "43 certifications across twelve countries": an artist's plaque count and
+ *  the countries behind it, counted from the releases. Ayra Starr's hook typed
+ *  "42 … twelve" and went stale the day SNEP listed "Commas" Or (4 Nov 2026).
+ *  A function, so the hooks that read it never meet it uninitialised. */
+export function certsAcrossCountriesOf(a: { releases: readonly AfroRelease[] }): string {
+  const n = a.releases.reduce((sum, r) => sum + r.certs.length, 0);
+  const countries = new Set(a.releases.flatMap((r) => r.certs.map((c) => c.c))).size;
+  return `${count(n, "certification", "certifications")} across ${cardinalWord(countries)} ${plural(countries, "country", "countries")}`;
+}
 /** A release's US plaque in the site's own words ("11× Platinum"), for a hook. */
 export function usLevelOf(a: { releases: readonly AfroRelease[] }, title: string): string {
   const us = a.releases.find((r) => r.title === title)?.certs.find((c) => c.c === "US");
@@ -3421,8 +3865,13 @@ export const offRegisterGroups = (
         };
       });
     }
+    // No possessive after a parenthesis (compareIn-15): "TurnTable (TCSN)" owns
+    // as "TurnTable's", the rule lib/certCountry.ts bodyOwner applies, inlined
+    // because that module imports this one. Until TurnTable's own articles were
+    // counted (14 Nov 2026) every announcing body was a bare name like SNEP.
+    const owner = (body: string) => body.replace(/\s*\([^)]*\)$/, "");
     const bodies = [...new Set(certs.map((c) => c.body ?? countryMeta(c.c).body))];
-    const from = bodies.length === 1 ? `${bodies[0]}'s own announcement` : "the certifying bodies' own announcements";
+    const from = bodies.length === 1 ? `${owner(bodies[0])}'s own announcement` : "the certifying bodies' own announcements";
     return [{ n: certs.length, where, from }];
   });
 

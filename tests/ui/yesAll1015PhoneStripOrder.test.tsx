@@ -86,8 +86,13 @@ describe("Q23: the phone's most-certified list breaks ties as the desktop strip 
     }
   });
 
-  it("the case is real: on Ayra Starr's page the two comparators disagree inside the rows shown", () => {
-    const props = propsFor(afrobeatsArtists.find((x) => x.slug === "ayra-starr")!);
+  it("the case is real: on Kizz Daniel's page the two comparators disagree inside the rows shown", () => {
+    // Ayra Starr's page was the case until 9 Dec 2026 ("2 Sugar" above "No
+    // Love" on the desktop, below it on the phone). "No Love" is a Diamond in
+    // France since then (SNEP's own X post, Paul's ruling), its heaviest
+    // plaque now outranks "2 Sugar"'s, and the two orders agree on her page.
+    // Kizz Daniel's splits them at row 2: "Gwagwalada" and "Twe Twe".
+    const props = propsFor(afrobeatsArtists.find((x) => x.slug === "kizz-daniel")!);
     const shown = 10;
     expect(phoneOrder(props, byStripOrder).slice(0, shown)).not.toEqual(phoneOrder(props, byMostCertified).slice(0, shown));
   });

@@ -195,17 +195,33 @@ describe("creditInScope: Burna Boy", () => {
   // in his own Spotify discography ("WGFT", "My Oasis", "Play Play" …) left
   // `features` — 23 -> 13 featured appearances, 75 -> 57 plaques on them,
   // 176 -> 194 as lead artist, lead countries 25 -> 26. No plaque changed.
-  it("251 plaques in all; 194 as lead artist; the 57 on his 13 featured appearances hidden", () => {
+  // 13 Nov 2026: 251 -> 252 and 194 -> 195 — "Sekkle Down" (feat. J Hus) UK
+  // Silver (BPI, read by Paul by hand), a lead release; the UK was his already.
+  // 18 Nov 2026: 252 -> 253 and 195 -> 196 — "Dai Dai" New Zealand Gold (RMNZ),
+  // a lead (co-billed) release; New Zealand was in the lead set already.
+  // 21 Nov 2026: 253 -> 254 and 196 -> 197 — "Last Last" Portugal Platinum
+  // (Audiogest's card of October's Platinum awards), his own release; Portugal
+  // was in the lead set already.
+  // 21 Nov 2026 again: 254 -> 253 and 197 -> 196 — "Last Last" South Africa
+  // Platinum taken off on the owner's word until he finds a source; it was the
+  // lead set's only South African plaque, so lead countries 26 -> 25 (his four
+  // other South African plaques are featured appearances).
+  // 23 Nov 2026: 253 -> 255 and 196 -> 198 — "On the Low" Portugal Gold and
+  // "For My Hand" Portugal Platinum (Audiogest's emailed reply to a fan, on
+  // Paul's ruling), both his own releases; Portugal was in the lead set already.
+  // 9 Dec 2026: 255 -> 256 and 198 -> 199 — "Bank On It" New Zealand Gold
+  // (RMNZ, 2026-12-03), his own release; New Zealand was in the lead set already.
+  it("256 plaques in all; 199 as lead artist; the 57 on his 13 featured appearances hidden", () => {
     const lead = creditInScope(allItems, burnaFeatured, "lead");
-    expect(totalAwards()).toBe(251);
+    expect(totalAwards()).toBe(256);
     expect(plaques(features)).toBe(57);
     expect(features).toHaveLength(13);
-    expect(certTotals(lead).total).toBe(194);
+    expect(certTotals(lead).total).toBe(199);
     expect(certTotals(lead).total).toBe(totalAwards() - plaques(features));
     // The lead view is exactly his albums and singles, in order.
     expect(titles(lead)).toEqual(titles([...albums, ...singles]));
     expect(certTotals(lead).countries).toBe(countriesOf([...albums, ...singles]));
-    expect(certTotals(lead).countries).toBe(26);
+    expect(certTotals(lead).countries).toBe(25);
   });
 
   it("keeps co-leads and his own leads with a guest; hides his featured appearances (Rule C)", () => {
@@ -302,11 +318,20 @@ describe("certsInView: the two switches compose", () => {
     // release, left `features` (records-01). 113 -> 114 and 23 -> 24 on 7 Oct
     // 2026: "Dai Dai" Turkey Diamond (label-issued), a new country. 114 -> 125
     // and 24 -> 25 the same day: Rule C made "WGFT", "My Oasis" and eight more
-    // his leads (each is in his own Spotify discography).
-    expect([t.total, t.countries]).toEqual([125, 25]);
+    // his leads (each is in his own Spotify discography). 125 -> 126 on 13 Nov
+    // 2026: "Sekkle Down" UK Silver (BPI), his own release. 126 -> 127 on
+    // 18 Nov 2026: "Dai Dai" New Zealand Gold (RMNZ), not Nigerian. 127 -> 128
+    // on 21 Nov 2026: "Last Last" Portugal Platinum (Audiogest's card), his own
+    // release. 128 -> 127 and 25 -> 24 the same day: "Last Last" South Africa
+    // Platinum taken off (no source), the view's only South African plaque.
+    // 127 -> 129 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand"
+    // Portugal Platinum (Audiogest's emailed reply), his own releases.
+    // 129 -> 130 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), his own release.
+    expect([t.total, t.countries]).toEqual([130, 24]);
+    expect(both.flatMap((r) => r.certs).some((c) => c.c === "ZA")).toBe(false);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "NG")).toBe(false);
     expect(titles(both).some((x) => burnaFeatured.has(x))).toBe(false);
-    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("125 international certifications as lead artist across 25 countries");
+    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("130 international certifications as lead artist across 24 countries"); // 129 until 9 Dec 2026
     // The order does not matter.
     expect(certsInScope(creditInScope(allItems, burnaFeatured, "lead"), "NG", "intl")).toEqual(both);
   });
@@ -435,13 +460,29 @@ describe("the Lead switch counts exactly what /compare counts with lead credits 
 describe("every view, pinned per artist", () => {
   type Pin = { all: [number, number]; homeOff: [number, number]; featOff: [number, number]; bothOff: [number, number] };
   const PINS: Record<string, Pin> = {
-    "burna-boy": { all: [251, 27], homeOff: [179, 26], featOff: [194, 26], bothOff: [125, 25] },
+    // 13 Nov 2026: + "Sekkle Down" UK Silver (BPI, a lead release, not Nigerian).
+    // 18 Nov 2026: + "Dai Dai" NZ Gold (RMNZ, a lead release, not Nigerian).
+    // 21 Nov 2026: + "Last Last" PT Platinum (Audiogest's card, a lead release, not Nigerian);
+    // − "Last Last" ZA Platinum the same day (no source), the lead set's only South
+    // African plaque, so the lead views lose a country; South Africa stays in "all".
+    // 23 Nov 2026: + "On the Low" PT Gold and + "For My Hand" PT Platinum (Audiogest's
+    // emailed reply, Paul's ruling), lead releases, not Nigerian.
+    // 9 Dec 2026: + "Bank On It" NZ Gold (RMNZ), a lead release, not Nigerian;
+    // "Dai Dai" BE Gold -> Platinum (Ultratop), an upgrade.
+    "burna-boy": { all: [256, 27], homeOff: [184, 26], featOff: [199, 25], bothOff: [130, 24] },
     tyla: { all: [76, 25], homeOff: [66, 24], featOff: [75, 25], bothOff: [65, 24] },
-    wizkid: { all: [159, 21], homeOff: [88, 20], featOff: [116, 9], bothOff: [56, 8] },
+    // 13 Nov 2026: + "Boom" NO 2× Platinum (IFPI Norway), a featured appearance in a new country.
+    // 20 Nov 2026: + "Fever" CA Gold (Music Canada), a lead single, not Nigerian;
+    // "Ginger" and "Call Me Every Day" CA Gold → Platinum, upgrades.
+    // 21 Nov 2026: + "Essence" PT Gold (Audiogest's emailed answer, Paul's ruling),
+    // a lead single, not Nigerian; Portugal joins his lead set (9 -> 10 countries).
+    wizkid: { all: [162, 22], homeOff: [91, 21], featOff: [118, 10], bothOff: [58, 9] },
     olamide: { all: [54, 2], homeOff: [2, 1], featOff: [46, 2], bothOff: [2, 1] },
     // No Ghanaian plaque: the home switch is not offered, so home-off IS all.
     "black-sherif": { all: [25, 1], homeOff: [25, 1], featOff: [22, 1], bothOff: [22, 1] },
-    bnxn: { all: [65, 6], homeOff: [10, 5], featOff: [54, 6], bothOff: [6, 5] },
+    // 14 Nov 2026: + "Back Outside" (a lead single) and the EP "The Game Needs Us",
+    // both Nigerian (TurnTable's own article, Paul's ruling), so the home-off views hold.
+    bnxn: { all: [67, 6], homeOff: [10, 5], featOff: [56, 6], bothOff: [6, 5] },
     "tiwa-savage": { all: [12, 2], homeOff: [1, 1], featOff: [10, 1], bothOff: [0, 0] },
   };
   const VIEWS = { all: ALL_VIEW, homeOff: INTL, featOff: LEAD, bothOff: BOTH } as const;
@@ -509,15 +550,22 @@ describe("the 'except …' caveat follows the view", () => {
   // spot and the caveat went with features off. By Rule C it is her lead —
   // the single "No.1 (feat. Tems)" is in her own Spotify discography — so the
   // caveat stays in every view; South Africa is not her home country.
+  // 14 Nov 2026: "Raindance"'s 🇳🇬 2× Platinum is TurnTable's own article (Paul's
+  // ruling), a second exception in the all-view only: the record is her featured
+  // appearance and Nigeria is her home, so neither narrowed view shows it.
   it("Tems, features off: her one label plaque is on “No.1”, her lead by Rule C, so the caveat stays", () => {
     const want = "1 certification in South Africa, read from the label's own plaque";
-    expect(offRegisterPhrase(view(tems, ALL_VIEW))).toBe(want);
+    expect(offRegisterPhrase(view(tems, ALL_VIEW))).toBe(`${want}, and 1 in Nigeria, read from TurnTable's own announcement`);
     expect(offRegisterPhrase(view(tems, LEAD))).toBe(want);
     expect(offRegisterPhrase(view(tems, BOTH))).toBe(want);
     // The caveat still follows the view: filed as it shipped, a featured
     // appearance, the same plaque leaves the lead views and takes the caveat with it.
     const shipped = { ...tems, releases: tems.releases.map((r) => (r.title === "No.1" ? { ...r, kind: "Featured appearances" as const } : r)) };
-    const lead = { ...shipped, releases: certsInView(shipped.releases, { home: "NG", featured: new Set(["No.1"]) }, LEAD) };
+    // Her real featured titles go with it since 14 Nov 2026: "Raindance", one of
+    // them, carries the Nigerian announcement, which the lead view also drops.
+    const featured = new Set([...featuredTitlesOf("tems"), "No.1"]);
+    expect(featured.has("Raindance")).toBe(true);
+    const lead = { ...shipped, releases: certsInView(shipped.releases, { home: "NG", featured }, LEAD) };
     expect(offRegisterPhrase(lead)).toBeUndefined();
   });
 });

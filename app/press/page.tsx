@@ -31,6 +31,7 @@ import {
   DATASET_CITATION,
   downloadFilename,
 } from "../lib/dataDownloads";
+import { siteHref } from "../lib/faveiqMove";
 
 export const metadata = pageMetadata({
   title: "Press & Data Kit — Cite Burna Boy Stats",
@@ -142,7 +143,7 @@ const unitsProse = (link: string) => (
     today — a rule for multiples it never wrote or no longer runs, a stream-to-unit ratio it never
     published, a level or rate from an older rulebook — or is today&apos;s level at a
     body that has since raised it, in the words the{" "}
-    <Link href="/compare" className={link}>comparison tool</Link> prints beside
+    <Link href={siteHref("/compare")} className={link}>comparison tool</Link> prints beside
     the same figure. Units are blank only where a body publishes no threshold at all,
     and unpriced_reason says why. The source column says what each certification was read
     from: a register row, a label&apos;s own plaque or the certifying body&apos;s own
