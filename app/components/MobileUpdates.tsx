@@ -10,6 +10,7 @@ import { noSept } from "../lib/dates";
 import type { Update, UpdateCategory } from "../data/updates";
 import MobileMenuButton from "./MobileMenuButton";
 import BackLink from "./BackLink";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * The mobile updates screen.
@@ -192,7 +193,7 @@ export default function MobileUpdates({
   const row = (u: Update, i: number) => {
     const mark = markFor(u.category);
     return (
-      <Link key={`${u.date}-${i}-${u.href}`} href={u.href} className={styles.row}>
+      <Link key={`${u.date}-${i}-${u.href}`} href={siteHref(u.href)} className={styles.row}>
         <div className={styles.rowTop}>
           <span className={styles.tag}>
             {mark && <KindMark kind={mark} />}

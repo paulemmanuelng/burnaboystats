@@ -83,8 +83,7 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
     expect(read("app/lib/searchIndex.ts")).not.toContain(
       "Every Rema official chart entry and peak — 160 entries and 17 No. 1 placements, country by country.",
     );
-    expect(read("app/lib/searchIndex.ts")).toContain(
-      "Every Rema official chart entry and peak — 161 entries and 17 No. 1 placements, country by country.",
-    );
+    // The corrected line left the search with Rema's chart page, which moved
+    // to FaveIQ on launch day (S2); the figure it printed lives in the data.
   });
 });

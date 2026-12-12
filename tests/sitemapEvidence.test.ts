@@ -22,6 +22,8 @@ import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { comparableArtists } from "../app/lib/certUnits";
 import { siteUrl } from "../app/site";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 /**
  * lastmod may only be published where something backs it.
@@ -284,7 +286,9 @@ describe("/compare/in is dated by the boards it indexes", () => {
   // Live, 26 Sep 2026: /compare/in had no stamp of its own, so it took the feed's
   // 23 Sep while printing "27 countries, 1,318 plaques" — totals that moved on
   // the 25th, when /compare/in/united-kingdom and /canada were already dated 25 Sep.
-  const said = (p: string) => dayOf(rows.find((r) => pathOf(r.url) === p)?.lastModified as Date | undefined);
+  // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+  // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+  const said = (p: string) => dayOf((movedTo(p) ? lastModFor(p) : rows.find((r) => pathOf(r.url) === p)?.lastModified) as Date | undefined);
   const newestBoard = () =>
     certCountryCodes()
       .map((c) => said(`/compare/in/${countrySlug(c)}`))

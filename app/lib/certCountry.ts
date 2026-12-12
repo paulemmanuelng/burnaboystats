@@ -62,6 +62,7 @@ import {
 import type { ExactUnits } from "../data/certThresholds";
 import { SHARED_RECORDS } from "../data/sharedRecords";
 import { isBilledFirst } from "../data/songRoles";
+import { siteHref } from "./faveiqMove";
 
 /** One release's highest plaque in this country, priced. */
 export interface CountryPlaque {
@@ -560,7 +561,9 @@ export function countryBoardLinks(): { code: string; name: string; href: string 
   return certCountryCodes().map((code) => ({
     code,
     name: countryMeta(code).name,
-    href: `/compare/in/${countrySlug(code)}`,
+    // The country boards moved to FaveIQ on launch day (S2); this list is
+    // printed only by pages that stay (/certifications, the tour map).
+    href: siteHref(`/compare/in/${countrySlug(code)}`),
   }));
 }
 

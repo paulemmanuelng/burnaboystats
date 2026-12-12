@@ -20,7 +20,9 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+// The full board (every artist's chip), kept as FaveIQ's reference since
+// launch day (S2); the route is his own box office.
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import ArtistPage from "../app/afrobeats/[artist]/page";
 import CertificationsPage from "../app/certifications/page";
 import mobileStyles from "../app/components/mobileCerts.module.css";
@@ -224,7 +226,10 @@ function barProblems(bar: Element, slug: string, name: string, nights: boolean):
   const p: string[] = [];
   const ls = links(bar);
   const compare = slug === "burna-boy" ? "Compare ↗" : `Compare ${name} ↗`;
-  if (ls[0]?.text !== compare || ls[0]?.href !== `/compare?a=${slug}`) p.push("Compare is not first");
+  // Launch day (S2): his page stays and links the tool on FaveIQ; a board
+  // artist's page moved, and keeps the link it had.
+  const compareHref = slug === "burna-boy" ? `https://faveiq.com/afrobeats/compare?a=${slug}` : `/compare?a=${slug}`;
+  if (ls[0]?.text !== compare || ls[0]?.href !== compareHref) p.push("Compare is not first");
   if (bar.querySelector('a[href="/share"]')) p.push("a stat card link in the bar");
   const shows = ls.filter((l) => l.href?.startsWith("/records/tours/revenue"));
   if (nights) {
@@ -243,7 +248,8 @@ describe("the phone action bar", () => {
     const bar = barOf(doc);
     expect(barProblems(bar, "burna-boy", "Burna Boy", true)).toEqual([]);
     expect(links(bar)).toEqual([
-      { text: "Compare ↗", href: "/compare?a=burna-boy" },
+      // The tool moved to FaveIQ on launch day (S2); his page links it there.
+      { text: "Compare ↗", href: "https://faveiq.com/afrobeats/compare?a=burna-boy" },
       { text: SHOWS_LABEL, href: "/records/tours/revenue?artist=burna-boy" },
     ]);
     expect(bar.querySelector('button[aria-label="Filter by tier"]')).not.toBeNull();
@@ -325,6 +331,8 @@ describe("negative controls: the bars as shipped in #415 fail the checks", () =>
 
   it("Burna Boy's shipped bar: the Stat card → /share, and no Biggest shows", () => {
     expect(barProblems(bar(SHIPPED_BURNA), "burna-boy", "Burna Boy", true)).toEqual([
+      // Its Compare led to this site's tool, which moved to FaveIQ (S2).
+      "Compare is not first",
       "a stat card link in the bar",
       "no Biggest shows link",
     ]);
@@ -350,7 +358,7 @@ describe("desktop: Biggest shows beside Compare in the hero", () => {
 
   it("/certifications: a secondary button right after Compare; the stat card stays where it was", () => {
     const desk = desktopOf(parse(renderToStaticMarkup(<CertificationsPage />)));
-    const next = afterCompare(desk, "/compare?a=burna-boy")!;
+    const next = afterCompare(desk, "https://faveiq.com/afrobeats/compare?a=burna-boy")!;
     expect(next.getAttribute("href")).toBe("/records/tours/revenue?artist=burna-boy");
     expect(text(next)).toBe(`${SHOWS_LABEL} ↗`);
     expect(next.className).toMatch(/\bbtnSecondary\b/);

@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
 import { allPairs, pairSlug } from "./lib/comparePairs";
-import { certCountryCodes, countrySlug } from "./lib/certCountry";
+import { pairStays } from "./lib/faveiqMove";
 import { siteUrl } from "./site";
 import { songs } from "./data/songs";
 import { albumPages } from "./data/albumPages";
-import { afrobeatsArtists } from "./data/afrobeats";
-import { LIVE_BOARDS } from "./data/liveBoards";
 import { carSlugs } from "./data/cars";
 import { isIndexableDay, onThisDayDays } from "./lib/onThisDay";
 import { lastModFor } from "./lib/routeStamps";
@@ -53,12 +51,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/records/charts", priority: 0.9, changeFrequency: "weekly" },
     { path: "/live-charts", priority: 0.9, changeFrequency: "daily" },
     { path: "/certifications", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/compare", priority: 0.7, changeFrequency: "weekly" },
-    // One page per pair of the roster's artists, canonical order only.
-    ...allPairs().map(([a, b]) => ({ path: `/compare/${pairSlug(a, b)}`, priority: 0.6, changeFrequency: "weekly" as const })),
-    { path: "/compare/in", priority: 0.7, changeFrequency: "weekly" },
-    // One board per market the roster holds a plaque in.
-    ...certCountryCodes().map((code) => ({ path: `/compare/in/${countrySlug(code)}`, priority: 0.6, changeFrequency: "weekly" as const })),
+    // Burna Boy's 19 pairs, canonical order only. The compare tool, every
+    // other pair and the country boards moved to FaveIQ on launch day (S2,
+    // app/lib/faveiqMove.ts), and a sitemap lists only this site's own pages.
+    ...allPairs()
+      .map(([a, b]) => pairSlug(a, b))
+      .filter(pairStays)
+      .map((pair) => ({ path: `/compare/${pair}`, priority: 0.6, changeFrequency: "weekly" as const })),
     { path: "/music", priority: 0.8, changeFrequency: "weekly" },
     { path: "/music/listeners", priority: 0.6, changeFrequency: "monthly" },
     ...songs.map((sg) => ({ path: `/music/${sg.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
@@ -71,23 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...onThisDayDays
       .filter(isIndexableDay)
       .map((d) => ({ path: `/on-this-day/${d.slug}`, priority: 0.5, changeFrequency: "monthly" as const })),
-    { path: "/afrobeats", priority: 0.8, changeFrequency: "weekly" },
-    // Swept artists only: the pending three are noindex until their registers
-    // are read, and a sitemap entry for a noindexed page is a contradiction.
-    ...afrobeatsArtists
-      .filter((a) => a.swept)
-      .map((a) => ({ path: `/afrobeats/${a.slug}`, priority: 0.7, changeFrequency: "weekly" as const })),
-    // Chart boards exist only for artists whose sweep has run.
-    ...afrobeatsArtists
-      .filter((a) => a.charts.length > 0)
-      .map((a) => ({ path: `/afrobeats/${a.slug}/charts`, priority: 0.7, changeFrequency: "weekly" as const })),
-    // Live boards are rebuilt several times a day; "daily" is the strongest signal this
-    // sitemap's own type allows, and it is what /live-charts declares too.
-    ...LIVE_BOARDS.map((b) => ({
-      path: `/afrobeats/${b.slug}/live`,
-      priority: 0.6,
-      changeFrequency: "daily" as const,
-    })),
     { path: "/analysis", priority: 0.8, changeFrequency: "weekly" },
     // A standing correction rather than a moving figure — it is written to be
     // found and cited years from now, so it is indexed at the same weight as
@@ -100,7 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/share", priority: 0.7, changeFrequency: "monthly" },
     { path: "/records/tours/festivals", priority: 0.6, changeFrequency: "monthly" },
     { path: "/records/tours/revenue", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/records/tours/revenue/countries", priority: 0.6, changeFrequency: "monthly" },
     { path: "/records/cars", priority: 0.6, changeFrequency: "monthly" },
     ...carSlugs.map((slug) => ({ path: `/records/cars/${slug}`, priority: 0.5, changeFrequency: "monthly" as const })),
     { path: "/records/tours/map", priority: 0.6, changeFrequency: "monthly" },

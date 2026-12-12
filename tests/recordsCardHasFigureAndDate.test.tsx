@@ -33,7 +33,7 @@ import { timelineEras } from "../app/data/timeline";
 import { onThisDayDays } from "../app/lib/onThisDay";
 import { tours, festivals, concerts, otherShows } from "../app/data/tours";
 import { performedCountries } from "../app/data/performedCountries";
-import { revenueShows, revenueStands } from "../app/data/tourRevenue";
+import { revenueShows } from "../app/data/tourRevenue";
 import { cars } from "../app/data/cars";
 
 /**
@@ -51,7 +51,7 @@ import { cars } from "../app/data/cars";
 const SHELVES: [string, string[]][] = [
   ["Charts & streaming", ["Official Charts", "Africa's Biggest", "By the Numbers", "Visualized"]],
   ["Awards & firsts", ["Awards", "Firsts", "Career Timeline", "On This Day"]],
-  ["On the road", ["Tours", "Where He's Performed", "Highest-Grossing Shows", "Highest-Grossing Artists by Country", "Festivals"]],
+  ["On the road", ["Tours", "Where He's Performed", "Highest-Grossing Shows", "Festivals"]],
   ["Off stage", ["Car Collection"]],
 ];
 
@@ -67,9 +67,9 @@ const EXPECTED: Record<string, [number, string, string]> = {
   "/on-this-day": [onThisDayDays.length, "date", "dates"],
   "/records/tours": [tours.length, "tour", "tours"],
   "/records/tours/map": [performedCountries.length, "country played", "countries played"],
-  "/records/tours/revenue": [revenueShows.length, "show ranked", "shows ranked"],
-  // The countries board groups every single show and multi-night stand by flag.
-  "/records/tours/revenue/countries": [new Set([...revenueShows, ...revenueStands].map((s) => s.flag)).size, "country", "countries"],
+  // His own box office since launch day (S2); the by-country board moved to
+  // FaveIQ, and its card left the shelf.
+  "/records/tours/revenue": [revenueShows.filter((s) => s.artist === "Burna Boy").length, "show ranked", "shows ranked"],
   "/records/tours/festivals": [festivals.length + concerts.length + otherShows.length, "appearance", "appearances"],
   "/records/cars": [cars.filter((c) => !c.status).length, "car", "cars"],
 };

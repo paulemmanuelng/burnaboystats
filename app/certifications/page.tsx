@@ -41,6 +41,7 @@ import MostCertified, { type MostCertifiedCell } from "../components/MostCertifi
 import { mostCertified, rowAnchor, stripMeta } from "../lib/mostCertified";
 import { coverFor } from "../lib/covers";
 import { coverTile } from "../lib/coverTile";
+import { siteHref } from "../lib/faveiqMove";
 
 // Burna Boy's side of the "Compare with…" list the board artists' pages carry:
 // one pair page per board artist, each by its canonical URL (E-10, Paul,
@@ -414,7 +415,7 @@ export default function CertificationsPage() {
             <div className={styles.heroButtons}>
               {/* There was no primary action in this head. Compare takes it —
                   the two existing links stay secondary. */}
-              <Link href="/compare?a=burna-boy" className="btn btnPrimary">Compare ↗</Link>
+              <Link href={siteHref("/compare?a=burna-boy")} className="btn btnPrimary">Compare ↗</Link>
               {/* His nights on the box-office board, beside Compare (the
                   owner, 4 Oct 2026); the phone bar carries it too. */}
               {burnaShows && (

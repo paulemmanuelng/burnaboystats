@@ -19,7 +19,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import CountriesPage from "../app/records/tours/revenue/countries/page";
 import ToursPage from "../app/records/tours/page";
 import VisualizedPage from "../app/records/visualized/page";

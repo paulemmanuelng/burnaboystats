@@ -56,12 +56,13 @@ describe("J4-1: seven links in the masthead", () => {
     expect(ruleBreaks(bar)).toEqual([]);
   });
 
-  it("Compare goes to /compare and is marked current there, in the bar's own active state", () => {
+  // Launch day (S2): the tool moved to FaveIQ, so Compare leads there, and no
+  // page of this site is its page: it is never the current one here.
+  it("Compare goes to FaveIQ's tool, and is never marked current on this site", () => {
     const { container } = render(<Nav suggested={suggestedSearchDocs()} />);
     const compare = [...container.querySelectorAll("#primary-menu a")].find((a) => a.textContent === "Compare")!;
-    expect(compare.getAttribute("href")).toBe("/compare");
-    expect(compare.getAttribute("aria-current")).toBe("page");
-    expect(compare.className).toBe("navActive");
+    expect(compare.getAttribute("href")).toBe("https://faveiq.com/afrobeats/compare");
+    expect(compare.getAttribute("aria-current")).toBeNull();
   });
 
   it("the wordmark is home", () => {

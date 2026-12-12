@@ -74,7 +74,8 @@ const VIEWS: [string, () => Promise<React.ReactElement>, { label: string; href: 
   ["/compare?mode=songs (both songs)", () => ComparePage(sp({ mode: "songs", a: "burna-boy", b: "wizkid", sa: "Last Last", sb: "Essence" })), { label: SEGMENT_LABELS.compare, href: "/certifications" }],
   ["/compare?a=burna-boy", () => ComparePage(sp({ a: "burna-boy" })), { label: SEGMENT_LABELS.compare, href: "/certifications" }],
   ["/compare?a=burna-boy&b=burna-boy (refused)", () => ComparePage(sp({ a: "burna-boy", b: "burna-boy" })), { label: SEGMENT_LABELS.compare, href: "/certifications" }],
-  ["/compare/burna-boy-vs-wizkid", () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-wizkid" }) }), { label: pair("burna-boy", "wizkid"), href: "/compare" }],
+  // His pair page stays; its back bar leads to the tool on FaveIQ since launch day (S2).
+  ["/compare/burna-boy-vs-wizkid", () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-wizkid" }) }), { label: pair("burna-boy", "wizkid"), href: "https://faveiq.com/afrobeats/compare" }],
   ["/compare?a=burna-boy&b=wizkid&feat=0", () => ComparePage(sp({ a: "burna-boy", b: "wizkid", feat: "0" })), { label: pair("burna-boy", "wizkid"), href: "/compare" }],
   ["/compare/in", () => CountryIndexPage(), { label: SEGMENT_LABELS.in, href: "/compare" }],
   ["/compare?mode=country", () => ComparePage(sp({ mode: "country" })), { label: SEGMENT_LABELS.in, href: "/compare" }],

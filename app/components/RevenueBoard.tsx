@@ -45,6 +45,9 @@ export default function RevenueBoard({
   runs = [],
   runsNote = "",
   children,
+  allLabel = "All artists",
+  label = "Highest-grossing shows by African artists, ranked by gross",
+  ranks,
 }: {
   /** The board's rows without their `source`: this is a client component, so
    *  whatever it is handed is serialised into this page; the board never
@@ -56,6 +59,14 @@ export default function RevenueBoard({
   runsNote?: string;
   /** The source note and the back link, which follow the rows. */
   children?: React.ReactNode;
+  /** Launch day (S2): his own box office names its "all" chip and the board
+   *  for his nights; the defaults are the full board's, as it was drawn. */
+  allLabel?: string;
+  label?: string;
+  /** Each row's rank in the full list of every African artist's nights, where
+   *  the page lists fewer (his own box office): a row keeps its rank, as a
+   *  filtered view does, so a tour table's "No. n ↗" still lands on it. */
+  ranks?: readonly number[];
 }) {
   const counts = nightCounts(shows.map((s) => s.artist));
   // null: every single night; an artist's name: theirs; RUNS_VIEW: the runs.
@@ -81,12 +92,12 @@ export default function RevenueBoard({
   const [touched, setTouched] = useState(false);
 
   // All, Multi-night runs, then the artists — lib/showsChips.ts, shared with the phone.
-  const chips = railChips("All artists", counts, shows.length, runs.length);
+  const chips = railChips(allLabel, counts, shows.length, runs.length);
   const topGross = shows[0]?.revenue ?? 1;
 
   const rows = runsOn
     ? []
-    : shows.map((s, i) => ({ s, rank: i + 1 })).filter((r) => view === null || r.s.artist === view);
+    : shows.map((s, i) => ({ s, rank: ranks?.[i] ?? i + 1 })).filter((r) => view === null || r.s.artist === view);
   const runNights = runs.reduce((t, r) => t + r.shows, 0);
 
   /** The board's head row, the same over the runs: they take its columns. */
@@ -205,7 +216,7 @@ export default function RevenueBoard({
         <div
           className={`${styles.board} ${touched ? "" : styles.boardGrow}`}
           role="table"
-          aria-label="Highest-grossing shows by African artists, ranked by gross"
+          aria-label={label}
         >
           {head}
           {rows.map(({ s, rank }) => {

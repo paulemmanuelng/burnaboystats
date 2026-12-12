@@ -42,12 +42,12 @@ vi.mock("../app/data/tourRevenue", async (orig) => {
   return { ...m, revenueShows: [{ ...fally, revenue: BIGGER.value }, ...m.revenueShows] };
 });
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import { showsBoard } from "../app/lib/showsBoard";
 import { trees } from "./fixtures/phoneTrees";
-import * as og from "../app/records/tours/revenue/opengraph-image";
+import * as og from "../app/records/tours/revenue/FullBoardCard";
 import { ogLadder } from "../app/lib/og-image";
-import { metadata } from "../app/records/tours/revenue/page";
+import { metadata } from "../app/records/tours/revenue/FullBoard";
 
 type El = { props?: { style?: Record<string, unknown>; children?: unknown } };
 /** Every element in a tree whose style matches, depth first. */

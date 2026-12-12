@@ -24,6 +24,7 @@ import { comparableArtists } from "../../app/lib/certUnits";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
 import { pickerArtists } from "../../app/lib/comparePicker";
 import { rules, winning } from "../fixtures/cssRules";
+import { pairStays, siteHref } from "../../app/lib/faveiqMove";
 
 /**
  * J2-7 with fixes 51 and 55f (design review 8 Oct 2026): above Next, one row
@@ -60,7 +61,8 @@ describe("More with {A} and More with {B}, above Next", () => {
     ]);
     const all = rows.map((r) => r.querySelector(`a.${styles.allPairs}`)!);
     expect(all.map((a) => norm(a.textContent))).toEqual([`All ${comparableArtists.length - 1} pairs ↗`, `All ${comparableArtists.length - 1} pairs ↗`]);
-    expect(all.map((a) => a.getAttribute("href"))).toEqual(["/certifications", "/afrobeats/wizkid"]);
+    // Wizkid's board page moved to FaveIQ on launch day (S2); his stays here.
+    expect(all.map((a) => a.getAttribute("href"))).toEqual(["/certifications", "https://faveiq.com/afrobeats/wizkid"]);
     // After "How this is counted", before Next.
     const how = page.querySelector(`section.${styles.how}`)!;
     const next = page.querySelector('section[aria-label="Next"]')!;
@@ -81,13 +83,15 @@ describe("More with {A} and More with {B}, above Next", () => {
         const want = pickerArtists(x.slug)
           .filter((y) => y.slug !== other.slug)
           .slice(0, 6)
-          .map((y) => `/compare/${pairSlug(x, y)}`);
+          // A page that stays (Burna Boy's pairs) links the moved pairs on
+          // FaveIQ since launch day (S2); a moved page keeps its links.
+          .map((y) => (pairStays(slug) ? siteHref : (h: string) => h)(`/compare/${pairSlug(x, y)}`));
         const got = [...row.querySelectorAll("li a")].map((l) => l.getAttribute("href"));
         expect(got, `${slug} · ${x.name}`).toEqual(want);
         expect(got, slug).not.toContain(`/compare/${slug}`);
         for (const h of got) expect(h, slug).not.toContain("?");
         const allLink = row.querySelector(`a.${styles.allPairs}`)!;
-        expect(allLink.getAttribute("href"), slug).toBe(x.href);
+        expect(allLink.getAttribute("href"), slug).toBe((pairStays(slug) ? siteHref : (h: string) => h)(x.href));
         expect(norm(allLink.textContent), slug).toBe(`All ${pickerArtists(x.slug).length} pairs ↗`);
         expect(pickerArtists(x.slug).length).toBe(comparableArtists.length - 1);
       }

@@ -270,12 +270,9 @@ describe("the country copy says what actually prices the plaques", () => {
     expect(pl).not.toContain("ZPAV's own thresholds");
   });
 
-  it("the search entries match, and take the article where the name does", () => {
-    const docs = buildSearchDocs().filter((d) => d.path.startsWith("/compare/in/"));
-    const text = docs.map((d) => d.description).join("\n");
-    expect(text).not.toContain("priced at Pro Musica Colombia's own thresholds and ranked by artist");
-    expect(text).not.toContain("priced at IFPI Greece's own thresholds");
-    expect(text).not.toContain("awarded in United Kingdom");
-    expect(text).toContain("awarded in the United Kingdom");
+  // Launch day (S2): the country boards moved to FaveIQ, and their search
+  // entries left this site's search with them.
+  it("the country boards have no search entries here, since they moved to FaveIQ", () => {
+    expect(buildSearchDocs().filter((d) => d.path.startsWith("/compare/in"))).toEqual([]);
   });
 });

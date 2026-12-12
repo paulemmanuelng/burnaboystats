@@ -3,6 +3,7 @@
 // (revenueSource.ts is words only — no rows — so the box-office notes below
 // derive from the board's own wording without bundling the board.)
 import { REVENUE_FOOTER_NOTE } from "./revenueSource";
+import { siteHref } from "./faveiqMove";
 
 /**
  * The masthead's seven section links (J4-1, design review 8 Oct 2026). Home
@@ -17,9 +18,9 @@ export const navItems = [
   { href: "/certifications", label: "Certifications" },
   { href: "/records", label: "Records" },
   { href: "/live-charts", label: "Live Charts" },
-  { href: "/afrobeats", label: "Afrobeats" },
+  { href: siteHref("/afrobeats"), label: "Afrobeats" },
   { href: "/updates", label: "Updates" },
-  { href: "/compare", label: "Compare" },
+  { href: siteHref("/compare"), label: "Compare" },
 ];
 
 /** The standing disclaimer, the first sentence of both footers (FooterNav). */
@@ -83,7 +84,7 @@ export const footerColumns: { label: string; links: { href: string; label: strin
       // Beside the plaques it prices. The home page's only /compare link was
       // a row in the phone menu sheet, hidden at 1240+, so a desktop reader
       // could not reach Compare from the home page (SH-07, 8 Oct 2026).
-      { href: "/compare", label: "Compare" },
+      { href: siteHref("/compare"), label: "Compare" },
       { href: "/live-charts", label: "Live Charts" },
       { href: "/records/charts", label: "Chart records" },
       { href: "/music", label: "Discography" },
@@ -104,7 +105,7 @@ export const footerColumns: { label: string; links: { href: string; label: strin
       { href: "/records/tours/map", label: "Tour map" },
       { href: "/records/firsts", label: "Firsts" },
       { href: "/records/africas-biggest", label: "Africa's Biggest" },
-      { href: "/afrobeats", label: "The Afrobeats Board" },
+      { href: siteHref("/afrobeats"), label: "The Afrobeats Board" },
       { href: "/records/cars", label: "Car collection" },
     ],
   },
@@ -331,7 +332,7 @@ export const footerFor: Record<string, FooterVariant> = {
   "/records/tours": {
     links: [
       { href: "/records/tours/revenue", label: "Highest-grossing shows" },
-      { href: "/records/tours/revenue/countries", label: "Highest-grossing artists by country" },
+      { href: siteHref("/records/tours/revenue/countries"), label: "Highest-grossing artists by country" },
       { href: "/records/tours/festivals", label: "Festivals" },
       { href: "/records/tours/map", label: "Tour map" },
       { href: "/records/firsts", label: "Firsts" },
@@ -340,11 +341,11 @@ export const footerFor: Record<string, FooterVariant> = {
   "/records/tours/revenue": {
     note: REVENUE_FOOTER_NOTE,
     links: [
-      { href: "/records/tours/revenue/countries", label: "Highest-grossing artists by country" },
+      { href: siteHref("/records/tours/revenue/countries"), label: "Highest-grossing artists by country" },
       { href: "/records/tours", label: "Tours" },
       { href: "/records/tours/festivals", label: "Festivals" },
       { href: "/records/africas-biggest", label: "Africa's Biggest" },
-      { href: "/afrobeats", label: "The Afrobeats Board" },
+      { href: siteHref("/afrobeats"), label: "The Afrobeats Board" },
       { href: "/methodology", label: "Methodology" },
     ],
   },

@@ -31,7 +31,7 @@ import ArtistPage, { generateMetadata as artistMeta } from "../app/afrobeats/[ar
 import ChartsPage, { generateMetadata as chartsMeta } from "../app/afrobeats/[artist]/charts/page";
 import { generateMetadata as liveMeta } from "../app/afrobeats/[artist]/live/page";
 import { metadata as boardMeta } from "../app/afrobeats/page";
-import { metadata as revenueMeta } from "../app/records/tours/revenue/page";
+import { metadata as revenueMeta } from "../app/records/tours/revenue/FullBoard";
 import { metadata as revenueCountriesMeta } from "../app/records/tours/revenue/countries/page";
 
 import { afrobeatsArtists, sweptArtists } from "../app/data/afrobeats";
