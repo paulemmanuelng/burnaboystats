@@ -73,6 +73,24 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    // Spotify's page for the single (open.spotify.com/album/6gYV3JBdpOv1WAT92zGTfw),
+    // read in a browser on 12 Dec 2026: "Hello", by No Limit, Tiakola, Burna Boy
+    // and Skread, 3:16, dated 11 December 2026, "℗ 2026 NO LIMIT PROD,
+    // distributed by Epic Records France" (songs.ts, the "hello" row).
+    date: "2026-12-12",
+    category: "Streaming",
+    text: "New music with Tiakola: “Hello”, a single credited to No Limit, Tiakola, Burna Boy and Skread, came out on 11 December.",
+    href: "/music/hello",
+  },
+  {
+    // ChartMasters' Best-Selling Artists of All-Time board, all 733 rows read
+    // 12 Dec 2026 (EAS_READING in africasBiggest.ts; docs/sourcing/eas-board-2026-12-12.md).
+    date: "2026-12-12",
+    category: "Streaming",
+    text: "Past 16 million: ChartMasters' all-time board now has Burna Boy on 16,028,000 equivalent album sales to Wizkid's 15,565,000, a gap of 463,000, both counted to 10 December.",
+    href: "/records/africas-biggest",
+  },
+  {
     date: "2026-12-09",
     category: "Certifications",
     big: true,

@@ -1525,7 +1525,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-12-09";
+export const CERTS_VERIFIED_ON = "2026-12-12";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1729,6 +1729,17 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // other row for the twenty; week 50 not yet posted.
   // docs/sweeps/targeted-sweep-2026-12-09.md.
   { on: "2026-12-09", codes: ["NZ", "IT"] },
+  // 12 Dec 2026, on Paul's ask that day to update everything about Burna Boy
+  // not updated since the last update: seventeen registers, each read from what
+  // it had published since its last logged read. That is the Thursday set
+  // (20 Nov), the Tuesday set (11 Nov) and BVMI (11 Nov):
+  // docs/sweeps/targeted-sweep-2026-12-12.md. Nothing new for Burna Boy or any
+  // board artist; every row for the twenty is already on the site at the
+  // register's tier. ZPAV's olis.pl API answered this read's POST with a
+  // redirect to google.com, so its three lists were read in the built-in
+  // browser. IFPI Greece's week-47
+  // international chart has no capture, a gap the sweep states.
+  { on: "2026-12-12", codes: ["US", "CA", "BR", "NL", "CH", "HU", "GR", "PL", "AT", "DK", "NO", "FR", "ES", "CZ", "SK", "SE", "DE"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a

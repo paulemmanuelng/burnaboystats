@@ -134,6 +134,7 @@ export const BURNA_ROLES_DATA: Readonly<Record<string, ReleaseRole>> = {
   "Smoke": {"role":"lead","rule":"own-release","ownRelease":"Best of Burn Series, Vol. 1","spotifyTitle":"Smoke (feat. Onosz)","billing":"Burna Boy feat. Onosz","billedFirst":true},
   "Darko": {"role":"lead","rule":"own-release","ownRelease":"Steel & Copper","spotifyTitle":"Darko","billing":"Burna Boy & DJDS","billedFirst":true,"coLeadWith":["DJDS"]},
   "Bigger": {"role":"lead","rule":"billing","billing":"Burna Boy","billedFirst":true},
+  "Hello": {"role":"lead","rule":"own-release","ownRelease":"Hello","spotifyTitle":"Hello","billing":"No Limit, Tiakola, Burna Boy & Skread","coLeadWith":["No Limit","Tiakola","Skread"]},
 };
 
 /** The board: each artist's certified releases (albums excepted), by slug. */

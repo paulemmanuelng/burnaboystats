@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 // @ts-expect-error — plain .mjs helper, no types
-import { alignLedgers, fillSkippedDays } from "../scripts/stats-lib.mjs";
+import { alignLedgers } from "../scripts/stats-lib.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -17,24 +17,28 @@ import { updates } from "../app/data/updates";
 import { allFirsts } from "../app/data/firsts";
 
 /**
- * The 18 Nov 2026 re-anchor of the 2026 running-streams board, on ChartMasters'
+ * The 12 Dec 2026 re-anchor of the 2026 running-streams board, on ChartMasters'
  * Playcounts Tool read directly, all five on one read, with the career offset
- * (docs/sourcing/chartmasters/reads/2026-11-18.json).
+ * (docs/sourcing/chartmasters/reads/2026-12-12.json).
  *
- * The board was held at its 13 Nov checkpoint: kworb builds Tems' page every
- * other day, and her 15 Nov page's total moved less than its own daily from
- * her 13 Nov page, so the skipped-day fill refused 14 Nov and the hole held
- * all five. The career offset's alarm had fired as well (kworb's raw sum for
- * Burna Boy fell on its 15 and 16 Nov pages). On Paul's rule of 14 Oct ("use
- * chartmasters for all 5"), all five move together, on one read, through
- * ChartMasters' 16 Nov, a day every page printed, so nothing is inferred.
- * They are paired with kworb's 17 Nov pages, the run taking --kworb-frozen for
- * Wizkid, Tems and Tyla, whose pages were on 16, 15 and 16 Nov, and --force for
- * the career offset's step. These hold the rows to that read, the pairs to
- * kworb's pages as read, the offset's step to both read files, and the
- * shipped board to the reason it was needed.
+ * The board was held at its 27 Nov checkpoint: kworb never built Burna Boy's
+ * 1 Dec page or Tems' 28 and 29 Nov pages, so no later day could be published
+ * for all five. The career offset had drifted as well: kworb's 30 Nov page moved
+ * 18,765,164 more than its own daily, and raw plus the offset carried it. Paul,
+ * 12 Dec: "update all number on the website that needs chartsmaster to update".
+ * On his rule of 14 Oct ("use chartmasters for all 5"), all five move together,
+ * on one read, through ChartMasters' 10 Dec, a day every page printed, so
+ * nothing is inferred. They are paired with kworb's 11 Dec pages, the run
+ * taking --kworb-frozen for Tems, whose page was on 10 Dec; the offset's step
+ * was inside the script's guard. These hold the rows to that read, the pairs to
+ * kworb's pages as read, the offset's step to both read files, and the shipped
+ * board to the reason it was needed.
  *
- * The 18 Oct 2026 re-anchor before it (docs/sourcing/chartmasters/reads/2026-10-18.json)
+ * The 18 Nov 2026 re-anchor before it (docs/sourcing/chartmasters/reads/2026-11-18.json)
+ * read the Tool through 16 Nov, paired with kworb's 17 Nov pages (Wizkid, Tems
+ * and Tyla --kworb-frozen), and took --force for the offset's +45,624,440 step.
+ *
+ * The 18 Oct 2026 re-anchor before that (docs/sourcing/chartmasters/reads/2026-10-18.json)
  * read ChartMasters' public artist pages, all five on one fetch, and dated
  * their newest points to 16 Oct by inference; Tems ran with --kworb-frozen.
  *
@@ -63,8 +67,9 @@ import { allFirsts } from "../app/data/firsts";
 
 const json = (p: string) => JSON.parse(readFileSync(join(process.cwd(), p), "utf8"));
 const CONFIG = json("scripts/watched-metrics.json");
-const READ_FILE = "docs/sourcing/chartmasters/reads/2026-11-18.json";
+const READ_FILE = "docs/sourcing/chartmasters/reads/2026-12-12.json";
 const READ = json(READ_FILE);
+const READ_1118 = json("docs/sourcing/chartmasters/reads/2026-11-18.json");
 const READ_1018 = json("docs/sourcing/chartmasters/reads/2026-10-18.json");
 const READ_1014 = json("docs/sourcing/chartmasters/reads/2026-10-14.json");
 const READ_1008 = json("docs/sourcing/chartmasters/reads/2026-10-08.json");
@@ -79,37 +84,34 @@ const SLUG: Record<string, string> = {
   "streams-2026-asake": "asake",
   "streams-2026-tyla": "tyla",
 };
-const CM_DAY = "November 16, 2026";
-const KWORB_DAY = "2026-11-17"; // ChartMasters day N pairs with kworb's page stamped N+1
+const CM_DAY = "December 10, 2026";
+const KWORB_DAY = "2026-12-11"; // ChartMasters day N pairs with kworb's page stamped N+1
+const CM_DAY_1118 = "November 16, 2026"; // the 18 Nov read's day
 const CM_DAY_1018 = "October 16, 2026"; // the 18 Oct read's day
 const CM_DAY_1014 = "October 12, 2026"; // the 14 Oct read's day
 const READ_TAG = `read ${READ.readOn}`; // how each anchor's source names the read it came from
-/** The three whose kworb pages had not reached 17 Nov at the read. */
-const FROZEN = ["streams-2026-wizkid", "streams-2026-tems", "streams-2026-tyla"];
+/** The one whose kworb page had not reached 11 Dec at the read. */
+const FROZEN = ["streams-2026-tems"];
 
 type Ledger = { id: string; anchor: { date: string; value: number; source: string }; checkpoint: { date: string; value: number }; readings: Record<string, number> };
 const group: Ledger[] = CONFIG.metrics.filter((m: { group?: string }) => m.group === "streams-2026");
 const cmTotal = (slug: string): number => READ.artists[slug].days[CM_DAY];
 const close = (slug: string): number => CLOSES[slug].close;
 
-/** The board as it stood before the re-anchor (origin/main 8e9e1859, the bot's
- *  commit of 17 Nov 21:07 UTC): checkpoints on kworb's 13 Nov, the 14–16 Nov
- *  dailies the bot had banked for four of them, and only her 15 Nov for Tems,
- *  whose kworb page skipped 14 Nov. */
+/** The board as it stood before the re-anchor (8d3dccac, the bot's commit
+ *  before the read): checkpoints on kworb's 27 Nov, where it had been held since
+ *  the 28 Nov run, and the dailies banked since. Burna Boy's 1 Dec and Tems'
+ *  28 and 29 Nov are holes: kworb never built those pages. */
 const BEFORE: Record<string, { checkpoint: { date: string; value: number }; readings: Record<string, number> }> = {
-  "streams-2026-burna": { checkpoint: { date: "2026-11-13", value: 2_212_866_468 }, readings: { "2026-11-14": 7_004_385, "2026-11-15": 7_184_234, "2026-11-16": 6_176_250 } },
-  "streams-2026-wizkid": { checkpoint: { date: "2026-11-13", value: 2_149_578_647 }, readings: { "2026-11-14": 6_125_621, "2026-11-15": 6_111_371, "2026-11-16": 5_395_710 } },
-  "streams-2026-tems": { checkpoint: { date: "2026-11-13", value: 2_108_982_127 }, readings: { "2026-11-15": 4_910_160 } },
-  "streams-2026-asake": { checkpoint: { date: "2026-11-13", value: 1_777_412_682 }, readings: { "2026-11-14": 5_720_346, "2026-11-15": 5_902_229, "2026-11-16": 5_267_569 } },
-  "streams-2026-tyla": { checkpoint: { date: "2026-11-13", value: 1_391_275_525 }, readings: { "2026-11-14": 2_912_808, "2026-11-15": 2_835_239, "2026-11-16": 2_473_752 } },
+  "streams-2026-burna": { checkpoint: { date: "2026-11-27", value: 2_306_582_592 }, readings: { "2026-11-28": 7_116_245, "2026-11-29": 7_215_440, "2026-11-30": 6_216_302, "2026-12-02": 6_577_323, "2026-12-03": 6_912_625, "2026-12-04": 7_156_416, "2026-12-05": 7_264_714, "2026-12-06": 7_132_576, "2026-12-07": 6_241_971, "2026-12-08": 6_551_997, "2026-12-09": 6_490_967, "2026-12-10": 6_547_352, "2026-12-11": 6_636_292 } },
+  "streams-2026-wizkid": { checkpoint: { date: "2026-11-27", value: 2_233_690_651 }, readings: { "2026-11-28": 5_837_135, "2026-11-29": 5_743_065, "2026-11-30": 5_292_239, "2026-12-01": 5_482_454, "2026-12-02": 4_950_233, "2026-12-03": 5_897_170, "2026-12-04": 6_192_456, "2026-12-05": 6_256_745, "2026-12-06": 6_065_086, "2026-12-07": 5_580_818, "2026-12-08": 5_967_757, "2026-12-09": 6_227_413, "2026-12-10": 6_181_102, "2026-12-11": 6_340_883 } },
+  "streams-2026-tems": { checkpoint: { date: "2026-11-27", value: 2_176_258_046 }, readings: { "2026-11-30": 4_289_014, "2026-12-01": 4_571_483, "2026-12-02": 4_582_211, "2026-12-03": 5_250_454, "2026-12-04": 5_259_147, "2026-12-05": 5_101_163, "2026-12-06": 5_139_703, "2026-12-07": 4_735_688, "2026-12-08": 4_720_665, "2026-12-09": 5_426_164, "2026-12-10": 5_433_072 } },
+  "streams-2026-asake": { checkpoint: { date: "2026-11-27", value: 1_852_744_369 }, readings: { "2026-11-28": 5_331_349, "2026-11-29": 5_429_376, "2026-11-30": 4_782_430, "2026-12-01": 5_000_103, "2026-12-02": 4_992_092, "2026-12-03": 5_570_591, "2026-12-04": 6_021_933, "2026-12-05": 5_860_716, "2026-12-06": 5_722_157, "2026-12-07": 5_149_062, "2026-12-08": 5_444_149, "2026-12-09": 5_556_387, "2026-12-10": 5_587_105, "2026-12-11": 5_590_749 } },
+  "streams-2026-tyla": { checkpoint: { date: "2026-11-27", value: 1_430_616_836 }, readings: { "2026-11-28": 2_841_584, "2026-11-29": 2_738_559, "2026-11-30": 2_414_219, "2026-12-01": 2_681_722, "2026-12-02": 2_633_705, "2026-12-03": 2_829_460, "2026-12-04": 2_946_711, "2026-12-05": 2_936_923, "2026-12-06": 2_781_893, "2026-12-07": 2_422_365, "2026-12-08": 2_658_265, "2026-12-09": 2_670_430, "2026-12-10": 2_718_992, "2026-12-11": 2_799_929 } },
 };
-/** Tems' 13 Nov page, as the shipped ledger banked it (lastStamp from 95f142a1,
- *  14 Nov 06:41 UTC, to f5450677, 16 Nov 06:45 UTC; dceedc3f moved it to her 15 Nov
- *  page); her 15 Nov page is the read's kworbStamps.tems. */
-const TEMS_STAMP_1113 = { date: "2026-11-13", total: 6_440_717_559, daily: 4_915_454 };
-/** The 18 Oct anchors this read replaced: the same relation on the 18 Oct read
- *  (ChartMasters through 16 Oct minus the close), dated by kworb's 17 Oct pages. */
-const ANCHOR_1018 = (id: string) => ({ date: "2026-10-17", value: READ_1018.artists[SLUG[id]].days[CM_DAY_1018] - close(SLUG[id]) });
+/** The 18 Nov anchors this read replaced: the same relation on the 18 Nov read
+ *  (ChartMasters through 16 Nov minus the close), dated by kworb's 17 Nov pages. */
+const ANCHOR_1118 = (id: string) => ({ date: "2026-11-17", value: READ_1118.artists[SLUG[id]].days[CM_DAY_1118] - close(SLUG[id]) });
 /** The 14 Oct anchors (ChartMasters through 12 Oct minus the close), dated 13 Oct. */
 const ANCHOR_1014 = (id: string) => ({ date: "2026-10-13", value: READ_1014.artists[SLUG[id]].days[CM_DAY_1014] - close(SLUG[id]) });
 
@@ -119,8 +121,8 @@ const readOf = (source: string): string | undefined => [...source.matchAll(/\bre
 const oneRead = (anchors: { date: string; source: string }[]): boolean =>
   new Set(anchors.map((a) => a.date)).size === 1 && new Set(anchors.map((a) => readOf(a.source))).size === 1;
 
-describe("the 2026 rows are ChartMasters through 16 Nov minus each 2025 close", () => {
-  it("every row's anchor is the read's total minus its close, dated by kworb's 17 Nov page", () => {
+describe("the 2026 rows are ChartMasters through 10 Dec minus each 2025 close", () => {
+  it("every row's anchor is the read's total minus its close, dated by kworb's 11 Dec page", () => {
     expect(group.map((m) => m.id).sort()).toEqual(Object.keys(SLUG).sort());
     for (const m of group) {
       const slug = SLUG[m.id];
@@ -129,7 +131,7 @@ describe("the 2026 rows are ChartMasters through 16 Nov minus each 2025 close", 
       // The source names where the total was read, the day the Tool printed,
       // and what the close is.
       expect(m.anchor.source, m.id).toContain("ChartMasters Playcounts Tool");
-      expect(m.anchor.source, m.id).toContain("Streams updated through November 16, 2026");
+      expect(m.anchor.source, m.id).toContain("Streams updated through December 10, 2026");
       expect(m.anchor.source, m.id).toContain(`Audio streams for ${READ.artists[slug].name}`);
       expect(m.anchor.source, m.id).toContain(close(slug).toLocaleString("en-US"));
       expect(m.anchor.source, m.id).toContain(READ_TAG);
@@ -147,126 +149,113 @@ describe("the 2026 rows are ChartMasters through 16 Nov minus each 2025 close", 
     expect(aligned.date >= KWORB_DAY).toBe(true);
   });
 
-  it("why it was needed: the shipped board was stuck on 13 Nov, Tems' 14 Nov a hole the fill refuses", () => {
-    const before = alignLedgers(Object.keys(SLUG).map((id) => ({ id, ...BEFORE[id] })));
-    expect(before?.date, "Tems had no daily for the 14 Nov her page skipped").toBe("2026-11-13");
-    // Her 13 Nov page (banked) to her 15 Nov page (banked, and read again this
-    // morning): the total moved less than the 15 Nov page's own daily.
-    const tems = BEFORE["streams-2026-tems"];
-    const next = { date: READ.kworbStamps.tems.lastUpdated, total: READ.kworbStamps.tems.total, daily: READ.kworbStamps.tems.daily };
-    expect(next.date).toBe("2026-11-15");
-    expect(next.daily, "the banked 15 Nov daily is the page read").toBe(tems.readings["2026-11-15"]);
-    expect(next.total - TEMS_STAMP_1113.total - next.daily).toBeLessThan(0);
-    const fill = fillSkippedDays(tems.checkpoint, tems.readings, TEMS_STAMP_1113, next);
-    expect(fill.filled).toEqual([]);
-    expect(fill.reason).toMatch(/left as a hole/);
-    // Negative control: the same stamps with an ordinary day's movement fill it.
-    const ordinary = { ...next, total: TEMS_STAMP_1113.total + 2 * next.daily };
-    expect(fillSkippedDays(tems.checkpoint, tems.readings, TEMS_STAMP_1113, ordinary).filled).toEqual(["2026-11-14"]);
+  it("why it was needed: the shipped board was stuck on 27 Nov, behind three pages kworb never built", () => {
+    const before = (ledgers: typeof BEFORE) => alignLedgers(Object.keys(SLUG).map((id) => ({ id, ...ledgers[id] })));
+    expect(before(BEFORE)?.date, "Tems had no daily for 28 Nov").toBe("2026-11-27");
+    expect(Object.keys(BEFORE["streams-2026-burna"].readings)).not.toContain("2026-12-01");
+    for (const d of ["2026-11-28", "2026-11-29"]) expect(Object.keys(BEFORE["streams-2026-tems"].readings)).not.toContain(d);
+    // Negative control: those three days filled, the board would have reached
+    // Tems' newest page, so the holes were the whole of the hold.
+    const filled = structuredClone(BEFORE);
+    filled["streams-2026-burna"].readings["2026-12-01"] = READ.toolRead.daily["burna-boy"];
+    for (const d of ["2026-11-28", "2026-11-29"]) filled["streams-2026-tems"].readings[d] = READ.toolRead.daily.tems;
+    expect(before(filled)?.date).toBe(READ.kworbStamps.tems.lastUpdated);
   });
 
-  it("negative control: a plain run anchors two rows and publishes nothing, and a subset filled by hand is two reads", () => {
+  it("negative control: a plain run anchors four rows and publishes nothing, and a subset filled by hand is two reads", () => {
     // Without --kworb-frozen the script anchors only the rows whose kworb page
-    // had reached 17 Nov (Burna Boy, Asake) and leaves the other three on the
-    // 18 Oct anchors and kworb's dailies: no common day, so the board holds.
+    // had reached 11 Dec and leaves Tems on the 18 Nov anchor and kworb's
+    // dailies: no common day, so the board holds.
     const plain = group.map((m) =>
       FROZEN.includes(m.id)
-        ? { id: m.id, anchor: { ...ANCHOR_1018(m.id), source: "… read 2026-10-18" }, ...BEFORE[m.id] }
+        ? { id: m.id, anchor: { ...ANCHOR_1118(m.id), source: "… read 2026-11-18" }, ...BEFORE[m.id] }
         : { id: m.id, anchor: m.anchor, checkpoint: { date: m.anchor.date, value: m.anchor.value }, readings: {} },
     );
     expect(alignLedgers(plain)).toBeNull();
-    // Filled by hand to 17 Nov (Tems' hole and each missing day from the Tool's
-    // 16 Nov dailies), alignLedgers alone would publish it, which is why the
+    // Filled by hand to 11 Dec (her holes and her missing day from the Tool's
+    // 10 Dec daily), alignLedgers alone would publish it, which is why the
     // invariant is the anchors', not the alignment's.
     const day = (id: string): number => READ.toolRead.daily[SLUG[id]];
     const filled = plain.map((m) =>
       FROZEN.includes(m.id)
-        ? { ...m, readings: { "2026-11-14": day(m.id), "2026-11-16": day(m.id), ...m.readings, [KWORB_DAY]: day(m.id) } }
+        ? { ...m, readings: { "2026-11-28": day(m.id), "2026-11-29": day(m.id), ...m.readings, [KWORB_DAY]: day(m.id) } }
         : m,
     );
     expect(alignLedgers(filled)?.date).toBe(KWORB_DAY);
     expect(oneRead(filled.map((m) => m.anchor))).toBe(false);
   });
 
-  it("negative control: the 18 Oct anchors and the 13 Nov board are not the read", () => {
+  it("negative control: the 18 Nov anchors and the 27 Nov board are not the read", () => {
     for (const m of group) {
-      expect(m.anchor.value, m.id).not.toBe(ANCHOR_1018(m.id).value);
-      expect(m.anchor.date, m.id).not.toBe(ANCHOR_1018(m.id).date);
+      expect(m.anchor.value, m.id).not.toBe(ANCHOR_1118(m.id).value);
+      expect(m.anchor.date, m.id).not.toBe(ANCHOR_1118(m.id).date);
     }
     for (const [id, b] of Object.entries(BEFORE)) {
       const slug = SLUG[id];
       const now = cmTotal(slug) - close(slug);
       expect(b.checkpoint.value, id).not.toBe(now);
-      // Four of ChartMasters' days behind (13–16 Nov), each under 1.5 x 8M.
-      expect(now - b.checkpoint.value, id).toBeGreaterThan(4 * 2_000_000);
-      expect(now - b.checkpoint.value, id).toBeLessThan(4 * 12_000_000);
+      // Fourteen of ChartMasters' days behind (27 Nov–10 Dec).
+      expect(now - b.checkpoint.value, id).toBeGreaterThan(14 * 2_000_000);
+      expect(now - b.checkpoint.value, id).toBeLessThan(14 * 12_000_000);
       expect((b.checkpoint.value / 1e9).toFixed(3), id).not.toBe((now / 1e9).toFixed(3));
     }
   });
 
-  it("the pairs are kworb's pages as read: Burna Boy and Asake on 17 Nov, the other three frozen and saying so", () => {
+  it("the pairs are kworb's pages as read: four on 11 Dec, Tems frozen and saying so", () => {
     const stamps = Object.fromEntries(Object.entries(SLUG).map(([id, slug]) => [id, READ.kworbStamps[slug].lastUpdated]));
     expect(stamps).toEqual({
-      "streams-2026-burna": "2026-11-17",
-      "streams-2026-wizkid": "2026-11-16",
-      "streams-2026-tems": "2026-11-15",
-      "streams-2026-asake": "2026-11-17",
-      "streams-2026-tyla": "2026-11-16",
+      "streams-2026-burna": "2026-12-11",
+      "streams-2026-wizkid": "2026-12-11",
+      "streams-2026-tems": "2026-12-10",
+      "streams-2026-asake": "2026-12-11",
+      "streams-2026-tyla": "2026-12-11",
     });
     for (const m of group) {
       const stamp = READ.kworbStamps[SLUG[m.id]];
+      // The page read is the page the shipped ledger last banked.
+      expect(BEFORE[m.id].readings[stamp.lastUpdated], m.id).toBe(stamp.daily);
       if (FROZEN.includes(m.id)) {
         expect(stamp.lastUpdated < KWORB_DAY, m.id).toBe(true);
         expect(m.anchor.source, m.id).toContain(`--kworb-frozen (kworb's newest page was ${stamp.lastUpdated}; dailies resume from the first page stamped after ${KWORB_DAY})`);
-        // The page read is the page the shipped ledger last banked.
-        expect(BEFORE[m.id].readings[stamp.lastUpdated], m.id).toBe(stamp.daily);
       } else {
         expect(stamp.lastUpdated, m.id).toBe(KWORB_DAY);
         expect(m.anchor.source, m.id).not.toContain("--kworb-frozen");
       }
     }
+    // The career pair is Burna Boy's page as read.
+    expect(READ.careerPair).toEqual({ chartmasters: CM_DAY, kworbPage: KWORB_DAY, kworbRaw: READ.kworbStamps["burna-boy"].total });
   });
 
-  it("the same-date pairs carry ChartMasters' 16 Nov: each 17 Nov page's daily within 2% of the Tool's, the 16 Nov page further off", () => {
-    for (const slug of ["burna-boy", "asake"]) {
-      const p = READ.pairCheck[slug];
-      expect(p.toolDaily, slug).toBe(READ.toolRead.daily[slug]);
-      expect(p.kworbDaily, slug).toBe(READ.kworbStamps[slug].daily);
-      expect(p.kworbPage, slug).toBe(KWORB_DAY);
-      expect(Math.abs(p.kworbDaily - p.toolDaily) / p.toolDaily, slug).toBeLessThan(0.02);
-      expect(p.toolLast7Days, slug).toBe(READ.toolRead.last7Days[slug]);
-      expect(Math.abs(p.kworbPages1111to1117 - p.toolLast7Days) / p.toolLast7Days, slug).toBeLessThan(0.02);
-    }
-    // Burna Boy's 16 Nov page (ChartMasters' 15 Nov) against the Tool's 16 Nov.
-    const tool = READ.toolRead.daily["burna-boy"];
-    expect(Math.abs(BEFORE["streams-2026-burna"].readings["2026-11-16"] - tool) / tool).toBeGreaterThan(0.04);
-  });
-
-  it("the career offset's step adds up, each side from its own read file, and is over the script's guard", () => {
+  it("the career offset's step adds up, each side from its own read file, and is inside the script's guard", () => {
     const s = READ.offsetStep;
-    const p = READ_1018.careerPair;
-    expect(s.previousPair).toMatchObject({ chartmasters: READ_1018.artists["burna-boy"].days[p.chartmasters], kworbPage: p.kworbPage, kworbRaw: p.kworbRaw });
+    const p = READ_1118.careerPair;
+    expect(s.previousPair).toMatchObject({ chartmasters: READ_1118.artists["burna-boy"].days[p.chartmasters], kworbPage: p.kworbPage, kworbRaw: p.kworbRaw });
     expect(s.previousPair.offset).toBe(s.previousPair.chartmasters - s.previousPair.kworbRaw);
     expect(s.chartmastersGain).toBe(cmTotal("burna-boy") - s.previousPair.chartmasters);
     expect(s.kworbRawGain).toBe(READ.careerPair.kworbRaw - s.previousPair.kworbRaw);
-    expect(s.rawBelowDailies).toBe(s.kworbDailies - s.kworbRawGain);
-    expect(s.chartmastersAboveDailies).toBe(s.chartmastersGain - s.kworbDailies);
+    expect(s.rawAboveDailies).toBe(s.kworbRawGain - s.kworbDailies);
     const offset = CONFIG.metrics.find((m: { id: string }) => m.id === "spotify-total-streams").offset;
-    expect(offset - s.previousPair.offset).toBe(s.rawBelowDailies + s.chartmastersAboveDailies);
-    expect(offset - s.previousPair.offset, "under 25M the run would not have needed --force").toBeGreaterThan(25_000_000);
+    expect(offset).toBe(cmTotal("burna-boy") - READ.careerPair.kworbRaw);
+    expect(offset - s.previousPair.offset).toBe(s.chartmastersGain - s.kworbRawGain);
+    expect(offset - s.previousPair.offset, "the offset moved").not.toBe(0);
+    expect(Math.abs(offset - s.previousPair.offset), "inside the 25M guard: the run needed no --force").toBeLessThan(25_000_000);
     // The pages listed carry the step; the rest net under a million.
     const listed = Object.values(s.pagesOffByMoreThanAMillion as Record<string, number>).reduce((a, v) => a + v, 0);
-    expect(Math.abs(s.rawBelowDailies - listed)).toBeLessThan(1_000_000);
-    expect(s.kworbPages, "10/18 to 11/17, none skipped").toBe(31);
+    expect(Math.abs(s.rawAboveDailies - listed)).toBeLessThan(1_000_000);
+    expect(s.kworbPages, "11/18 to 12/11, less the two days kworb built no page for").toBe(24 - s.daysWithoutAPage.length);
+    expect(s.daysWithoutAPage).toEqual(["2026-11-24", "2026-12-01"]);
   });
 
-  it("the step's kworb dailies are the shipped ledger's: the 18 Oct anchor plus them is Burna Boy's 13 Nov checkpoint, his banked 14–16 Nov and the 17 Nov page", () => {
+  it("the step's kworb dailies are the shipped ledger's: the 18 Nov anchor plus them is Burna Boy's ledger through his 11 Dec page", () => {
     const b = BEFORE["streams-2026-burna"];
-    const ledger = b.checkpoint.value + Object.values(b.readings).reduce((s, v) => s + v, 0) + READ.kworbStamps["burna-boy"].daily;
-    expect(ledger - ANCHOR_1018("streams-2026-burna").value).toBe(READ.offsetStep.kworbDailies);
-    // ChartMasters' lead over those dailies is the part of the step kworb's
-    // roster did not cause.
-    expect(cmTotal("burna-boy") - close("burna-boy") - ledger).toBe(READ.offsetStep.chartmastersAboveDailies);
+    const ledger = b.checkpoint.value + Object.values(b.readings).reduce((s, v) => s + v, 0);
+    // The bot filled 24 Nov from the 25 Nov page's movement (one day over its
+    // daily), and left 1 Dec a hole: the 2 Dec page moved nearly two days more.
+    const fill1124 = READ.offsetStep.pagesOffByMoreThanAMillion["2026-11-25"];
+    expect(ledger - ANCHOR_1118("streams-2026-burna").value).toBe(READ.offsetStep.kworbDailies + fill1124);
+    // ChartMasters' lead over the ledger: the 1 Dec hole and kworb's dailies
+    // running under ChartMasters'.
+    expect(cmTotal("burna-boy") - close("burna-boy") - ledger).toBe(READ.offsetStep.chartmastersGain - READ.offsetStep.kworbDailies - fill1124);
   });
 
   it("the 18 Oct fan tracker's post was a cross-check only: no ledger carries it", () => {
@@ -286,24 +275,30 @@ describe("the read itself", () => {
     }
   });
 
-  it("takes every 16 Nov total from the Playcounts Tool's Total row, through a printed day, all five on one read", () => {
+  it("takes every 10 Dec total from the Playcounts Tool's Total row, through a printed day, all five on one read", () => {
     expect(READ.toolRead.through).toBe(CM_DAY);
-    expect(READ.toolRead.validAsOf).toBe("20261116");
+    expect(READ.toolRead.validAsOf).toBe("20261210");
     expect(READ.toolRead.readOn).toBe(READ.readOn);
     for (const slug of Object.values(SLUG)) {
       expect(READ.toolRead.totals[slug], slug).toBe(cmTotal(slug));
       expect(READ.toolRead.labels[slug], slug).toBe(`Audio streams for ${READ.artists[slug].name}`);
-      expect(READ.artists[slug].source, slug).toContain("Streams updated through November 16, 2026");
+      expect(READ.artists[slug].source, slug).toContain("Streams updated through December 10, 2026");
       // Nothing inferred: no public-page point to date.
       expect(READ.artists[slug].publicPage, slug).toBeUndefined();
-      // A month past the 18 Oct read's total, never behind it.
-      expect(cmTotal(slug) - READ_1018.artists[slug].days[CM_DAY_1018], slug).toBeGreaterThan(31 * 2_000_000);
+      // 24 days past the 18 Nov read's total, never behind it.
+      expect(cmTotal(slug) - READ_1118.artists[slug].days[CM_DAY_1118], slug).toBeGreaterThan(24 * 2_000_000);
       // The row's columns agree with each other: seven days are about seven of the day.
       expect(READ.toolRead.last7Days[slug], slug).toBeGreaterThan(6 * READ.toolRead.daily[slug]);
       expect(READ.toolRead.last7Days[slug], slug).toBeLessThan(8 * READ.toolRead.daily[slug]);
     }
     expect(READ.dating).toBeUndefined();
     expect(READ.$comment).toContain("DIRECT TOOL READS WITH A PRINTED THROUGH-DATE");
+    // The day before the Tool's latest: its Latest page (through 11 Dec) less
+    // its own 11 Dec daily is the 10 Dec page's total, to the unit.
+    const x = READ.latestCrossCheck;
+    expect(x.through).toBe("December 11, 2026");
+    expect(x.total - x.spotifyDaily).toBe(cmTotal("burna-boy"));
+    expect(x.$comment).toContain("Not used as data");
   });
 
   it("the 18 Oct read took every 16 Oct total from the page's newest point, all five on one fetch, dated by inference and not on the Tool", () => {
@@ -429,9 +424,9 @@ describe("the two-billion lines stand on the board's own row", () => {
     expect(ANCHOR_1014("streams-2026-wizkid").value).toBeLessThan(record);
   });
 
-  it("the 18 Nov read crosses no new mark: every mark the board calls has the same names on the 13 Nov board", () => {
-    // So no /updates line: Burna Boy's 2.241B crosses nothing, and the feed
-    // carries Burna Boy stories only. Asake's 1.802B and Tyla's 1.402B are not
+  it("the 12 Dec read crosses no new mark: every mark the board calls has the same names on the 27 Nov board", () => {
+    // So no /updates line: Burna Boy's 2.405B crosses nothing, and the feed
+    // carries Burna Boy stories only. Asake's 1.931B and Tyla's 1.469B are not
     // marks this board calls.
     const record = streamsOf(streamsRecord2025!.value);
     const rows = (pick: (id: string) => number): RankRow["entries"] =>

@@ -564,6 +564,45 @@ export const songs: Song[] = [
     metaDescription:
       "Burna Boy's “Bigger” is track 13 of 34 on Grand Theft Auto VI: The Album, out 20 November 2026. He also co-hosts AfroBank FM, a radio station in GTA 6.",
   },
+  {
+    slug: "hello",
+    title: "Hello",
+    credit: "No Limit, Tiakola, Burna Boy & Skread",
+    year: 2026,
+    album: "Single",
+    // Spotify's page for the single (open.spotify.com/album/6gYV3JBdpOv1WAT92zGTfw),
+    // read in a browser on 12 Dec 2026: "Single", "Hello", by No Limit,
+    // Tiakola, Burna Boy (his artist id, 3wcj11K77LjEY1PkEazffa) and Skread;
+    // 1 song, 3:16, marked explicit; dated 11 December 2026; "℗ 2026 NO LIMIT
+    // PROD, distributed by Epic Records France - a division of Sony Music
+    // Entertainment SAS". `spotify`: the page's tracklist row links
+    // /track/6QFXeM42zjNSjwodtLRndq. The cover is the single's art at the
+    // 640px rung (the page's own artwork is the same image's smaller rungs).
+    cover: "https://i.scdn.co/image/ab67616d0000b2733cc7ae25598982b2d7b8db37",
+    spotify: "https://open.spotify.com/track/6QFXeM42zjNSjwodtLRndq",
+    storyOnly: true,
+    tagline: "His single with Tiakola, out 11 December 2026",
+    blurb:
+      "A single credited to No Limit, Tiakola, Burna Boy and Skread, out on 11 December 2026 on NO LIMIT PROD, distributed by Epic Records France, part of Sony Music. It runs 3:16.",
+    extraFacts: [
+      { v: "11 Dec 2026", l: "out as a single" },
+      { v: "3:16", l: "running time" },
+      { v: "Epic Records France", l: "distributor, part of Sony Music" },
+    ],
+    faqs: [
+      {
+        q: "Does Burna Boy have a song with Tiakola?",
+        a: "Yes. “Hello”, a single credited to No Limit, Tiakola, Burna Boy and Skread, came out on 11 December 2026.",
+      },
+      {
+        q: "When did “Hello” by Tiakola and Burna Boy come out?",
+        a: "On 11 December 2026, as a single on NO LIMIT PROD, distributed by Epic Records France. It runs 3:16.",
+      },
+    ],
+    metaTitle: "Burna Boy & Tiakola “Hello” — the December 2026 single",
+    metaDescription:
+      "“Hello”, the single by No Limit, Tiakola, Burna Boy and Skread, out 11 December 2026 on NO LIMIT PROD, distributed by Epic Records France. It runs 3:16.",
+  },
 ];
 
 export const songBySlug = (slug: string) => songs.find((s) => s.slug === slug);

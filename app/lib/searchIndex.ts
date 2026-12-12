@@ -243,6 +243,13 @@ export const searchIndex: SearchDoc[] = [
     keywords: ["bigger", "gta", "gta 6", "gta6", "gta vi", "gtavi", "grand theft auto", "grand theft auto vi", "soundtrack", "2026", "song"],
   },
   {
+    title: "Hello",
+    path: "/music/hello",
+    section: "Song",
+    description: "“Hello” by No Limit, Tiakola, Burna Boy & Skread, a single out 11 December 2026.",
+    keywords: ["hello", "tiakola", "no limit", "skread", "single", "2026", "song", "collaboration"],
+  },
+  {
     title: "Discography",
     path: "/music",
     section: "Music",

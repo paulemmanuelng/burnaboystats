@@ -173,10 +173,12 @@ export default async function SongPage({ params }: { params: Promise<{ song: str
     // alone published "Burna Boy feat. Travis Scott" as ONE artist name, because
     // two songs are credited with "feat." and everything else with "ft.".
     // Burna Boy himself is the site's one entity, by @id (lib/seo.ts); a guest
-    // on the credit stays a plain named node.
+    // on the credit stays a plain named node. A comma takes no space before
+    // it: "No Limit, Tiakola, Burna Boy & Skread" ("Hello", 12 Dec 2026) is
+    // four names, and the old "\s+,\s+" kept the first three as one.
     byArtist: song.credit
       ? song.credit
-          .split(/\s+(?:ft\.|feat\.|featuring|&|,)\s+/i)
+          .split(/\s*,\s+|\s+(?:ft\.|feat\.|featuring|&)\s+/i)
           .map((name) => name.trim())
           .filter(Boolean)
           .map((name) => (name === BURNA_BOY_REF.name ? BURNA_BOY_REF : { "@type": "MusicGroup", name }))

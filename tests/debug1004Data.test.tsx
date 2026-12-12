@@ -677,7 +677,10 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     // New Zealand Gold) and Ultratop's "Dai dai" row by Paul's hand (Belgium
     // Gold -> Platinum; docs/sweeps/targeted-sweep-2026-12-09.md) — a read, so
     // CERTS_VERIFIED_ON moved; no provenance field, so the fingerprint holds.
-    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "f457e9b127125179", stamp: "2026-12-09" });
+    // 2026-12-12: seventeen registers read for what each had published since
+    // its last logged read (docs/sweeps/targeted-sweep-2026-12-12.md). Nothing
+    // of his changed, so only the stamp moves.
+    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "f457e9b127125179", stamp: "2026-12-12" });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,
     // marked as the body's own chart.
