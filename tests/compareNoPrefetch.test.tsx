@@ -103,7 +103,6 @@ import AfrobeatsPage from "../app/afrobeats/page";
 import CertificationsPage from "../app/certifications/page";
 import HomePage from "../app/page";
 import MethodologyPage from "../app/methodology/page";
-import PressPage from "../app/press/page";
 import UpdatesPage from "../app/updates/page";
 import SearchPage from "../app/search/page";
 import Nav from "../app/components/Nav";
@@ -120,6 +119,7 @@ import { navGroups, navSearchHint, navUpdated, searchPlaceholder } from "../app/
 import { suggestedSearchDocs } from "../app/lib/searchSuggested";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
+import { movedTo, siteHref } from "../app/lib/faveiqMove";
 
 /** The path a rendered href asks for, read as the browser reads it on `page`. */
 function pathOn(href: string, page: string): string | null {
@@ -224,9 +224,7 @@ const PAGES: Page[] = [
   })),
   { path: "/afrobeats", render: () => AfrobeatsPage() },
   { path: "/certifications", render: () => CertificationsPage() },
-  { path: "/", render: () => HomePage() },
   { path: "/methodology", render: () => MethodologyPage() },
-  { path: "/press", render: () => PressPage() },
   { path: "/updates", render: () => UpdatesPage() },
   { path: "/search?q=compare", render: () => SearchPage(sp({ q: "compare" })) },
 ];
@@ -246,7 +244,7 @@ describe("on every page that links into /compare, no such link prefetches", () =
   });
 
   it("the shipped props fail it: on origin/main the same links prefetched", async () => {
-    for (const page of [COMPARE, PAGES.find((p) => p.path === "/afrobeats/wizkid")!, PAGES.find((p) => p.path === "/")!]) {
+    for (const page of [COMPARE, PAGES.find((p) => p.path === "/afrobeats/wizkid")!, PAGES.find((p) => p.path === "/certifications")!]) {
       const links = (await linksOf(page, true)).filter((l) => isCompare(l.href, page.path));
       expect(links.length, page.path).toBeGreaterThan(0);
       // next/link's default: no prefetch prop at all, on every one of them.
@@ -262,42 +260,23 @@ describe("on every page that links into /compare, no such link prefetches", () =
 });
 
 // The links a page render in its default state does not reach.
-describe("the tour map's pinned country: its Certifications link does not prefetch, in either layout", () => {
+describe("the tour map's pinned country: its board link goes to FaveIQ, in either layout", () => {
   // A pinned country's card (desktop) and panel (phone) link its country
-  // board, /compare/in/<country> (lib/tourMapData, from certCountry's
-  // countryBoardLinks). Pinning is a click, the find box or a ?country= deep
-  // link from the /records/tours rows, so the page renders none of them.
+  // board (lib/tourMapData, from certCountry's countryBoardLinks). The boards
+  // moved to FaveIQ on launch day (S2), so the links go there: nothing on the
+  // map links into /compare, and nothing to prefetch is left.
   const MAP = "/records/tours/map";
-  const withBoard = tourMapCountries.filter((c) => c.links.some((l) => noPrefetch(l.href)));
+  const withBoard = tourMapCountries.filter((c) => c.links.some((l) => l.href.startsWith("https://faveiq.com/afrobeats/compare/in/")));
 
-  /** Every compare Link the card (pinned) and the panel render, over every country on the map. */
-  function pinnedLinks(shipped: boolean) {
-    state.shipped = shipped;
-    state.links = [];
-    try {
-      for (const c of tourMapCountries) {
-        renderToStaticMarkup(<TourMapCard country={c} pinned itinerariesFrom={tourMapTotals.itinerariesFrom} onClose={() => {}} />);
-        renderToStaticMarkup(<TourMapPanel country={c} itinerariesFrom={tourMapTotals.itinerariesFrom} onClose={() => {}} />);
-      }
-      return state.links.filter((l) => isCompare(l.href, MAP));
-    } finally {
-      state.shipped = false;
-    }
-  }
-
-  it("one board link per country per layout, and none prefetches", () => {
+  it("each country with a board links FaveIQ's, and the card and panel link nothing into /compare", () => {
     expect(withBoard.length).toBeGreaterThan(10);
-    const links = pinnedLinks(false);
-    expect(links.map((l) => l.href).sort()).toEqual(
-      withBoard.flatMap((c) => c.links.filter((l) => noPrefetch(l.href)).map((l) => [l.href, l.href])).flat().sort()
-    );
-    expect(links.filter((l) => l.prefetch !== false).map((l) => l.href)).toEqual([]);
-  });
-
-  it("the shipped props fail it: as origin/main rendered them, every one prefetched", () => {
-    const links = pinnedLinks(true);
-    expect(links).toHaveLength(withBoard.length * 2);
-    expect(links.filter((l) => l.prefetch !== false)).toHaveLength(links.length);
+    state.links = [];
+    for (const c of tourMapCountries) {
+      renderToStaticMarkup(<TourMapCard country={c} pinned itinerariesFrom={tourMapTotals.itinerariesFrom} onClose={() => {}} />);
+      renderToStaticMarkup(<TourMapPanel country={c} itinerariesFrom={tourMapTotals.itinerariesFrom} onClose={() => {}} />);
+    }
+    expect(state.links.filter((l) => isCompare(l.href, MAP)).map((l) => l.href)).toEqual([]);
+    expect(state.links.filter((l) => l.href.startsWith("https://faveiq.com/afrobeats/compare/in/")).length).toBe(withBoard.length * 2);
   });
 });
 
@@ -306,8 +285,11 @@ describe("the home page's LIVE band: an updates entry that links into /compare d
   // headliner, else the newest), on every desktop home visit. Today's entry is
   // not a compare link; these are, and any of them could have led the band.
   const log = updates as Update[];
-  const compareEntries = log.filter((u) => noPrefetch(u.href));
-  const HOME = PAGES.find((p) => p.path === "/")!;
+  // Launch day (S2): an entry whose link moved to FaveIQ is drawn as FaveIQ's
+  // address (app/lib/faveiqMove.ts), which never prefetches; the ones that
+  // stay here are Burna Boy's pairs.
+  const compareEntries = log.filter((u) => noPrefetch(u.href) && movedTo(u.href) === null);
+  const HOME: Page = { path: "/", render: () => HomePage() };
 
   /** Render with `entry` alone in the log, so the band leads with it, then put the log back. */
   async function withBand<T>(entry: Update, run: () => T | Promise<T>): Promise<T> {
@@ -332,9 +314,12 @@ describe("the home page's LIVE band: an updates entry that links into /compare d
     });
 
   it("the log has such entries", () => {
-    expect(compareEntries.map((u) => u.href)).toEqual(
-      expect.arrayContaining(["/compare/burna-boy-vs-wizkid", "/compare/in", "/compare/in/poland"])
-    );
+    expect(compareEntries.map((u) => u.href)).toEqual(expect.arrayContaining(["/compare/burna-boy-vs-wizkid"]));
+    // The country boards' entries are still in the log, drawn as FaveIQ's.
+    for (const href of ["/compare/in", "/compare/in/poland"]) {
+      expect(log.some((u) => u.href === href), href).toBe(true);
+      expect(siteHref(href), href).toBe(`https://faveiq.com/afrobeats${href}`);
+    }
   });
 
   it.each(compareEntries.map((u) => [`${u.date} ${u.href}`, u] as const))("band leads with %s", async (_, entry) => {

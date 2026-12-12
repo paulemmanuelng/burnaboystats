@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import RevenueBoard from "../app/components/RevenueBoard";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { showsBoard, pct, scaleWidth } from "../app/lib/showsBoard";
@@ -84,7 +84,7 @@ describe("the hero's figures are derived from the board's rows (lib/showsBoard.t
       expect(t).toContain(`Shows · ${b.artists.length} artists`);
     }
     expect(d).toContain(`${b.millionPlus}Nights of $1M or more`);
-    const src = read("app/records/tours/revenue/page.tsx");
+    const src = read("app/records/tours/revenue/FullBoard.tsx");
     expect(src).not.toMatch(/\b(9 of 10|65\.7%|130×)/);
   });
 
@@ -348,7 +348,7 @@ describe("the countries page link: primary on desktop, secondary on the phone (i
 
 // ── The share card (fix 11) ─────────────────────────────────────────────────
 describe("fix 11: the share card's ladder names each bar's artist", () => {
-  const og = read("app/records/tours/revenue/opengraph-image.tsx");
+  const og = read("app/records/tours/revenue/FullBoardCard.tsx");
   it("labels are “{artist} · {venue}”, from the data, and the card is versioned on them", () => {
     expect(og).toMatch(/label: `\$\{s\.artist\} · \$\{s\.venue\}`/);
     expect(og).toMatch(/ogId\(`\$\{JSON\.stringify\(card\)\}/);

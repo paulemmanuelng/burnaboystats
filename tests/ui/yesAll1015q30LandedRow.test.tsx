@@ -19,6 +19,7 @@ import LandedRow, { LANDED_ATTR } from "../../app/components/LandedRow";
 import RevenuePage from "../../app/records/tours/revenue/page";
 import { nightAnchor, nightHref } from "../../app/lib/showsDeepLink";
 import { decl, read, rules } from "../fixtures/cssRules";
+import { revenueShows } from "../../app/data/tourRevenue";
 
 /**
  * Owner question #30 (live debug 15 Oct 2026, revenue-01; Paul: "yes to
@@ -109,7 +110,9 @@ describe("#30: the row a 'No. n ↗' link lands on is lit", () => {
     expect(readFileSync("app/records/tours/revenue/page.tsx", "utf8")).toMatch(/<LandedRow \/>/);
     const d = new DOMParser().parseFromString(renderToStaticMarkup(<RevenuePage />), "text/html");
     const ids = [...d.querySelectorAll('[id*="-night-"]')].map((e) => e.id);
-    expect(ids.filter((i) => i.startsWith("k-")).length).toBeGreaterThan(50);
+    // His own box office since launch day (S2): one row per night of his,
+    // each at its rank among every African artist's.
+    expect(ids.filter((i) => i.startsWith("k-")).length).toBe(revenueShows.filter((s) => s.artist === "Burna Boy").length);
     expect(ids.filter((i) => i.startsWith("m-")).length).toBe(ids.filter((i) => i.startsWith("k-")).length);
     expect(ids.filter((i) => !/^[km]-night-\d+$/.test(i))).toEqual([]);
   });

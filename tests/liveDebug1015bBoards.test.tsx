@@ -79,11 +79,11 @@ describe("cb-1: Burna Boy's half of the board names the day his registers were r
     expect(t).not.toMatch(DAILY);
   });
 
-  it("llms.txt and /api/v1/afrobeats say the same two dates", async () => {
+  it("/api/v1/afrobeats says the two dates, and llms.txt no longer carries the board", async () => {
     const llms = await llmsTxt().text();
-    expect(llms.replace(/\s+/g, " ")).toContain(
-      `Re-read at each register sweep, the last full one on ${sweep}; Burna Boy's registers were last verified ${verified}.`,
-    );
+    // Launch day (S2): llms.txt's board section left with the board, to
+    // FaveIQ; the open API still describes the board's data, which stays here.
+    expect(llms).not.toContain("Re-read at each register sweep");
     const api = (await afrobeatsApi().json()) as { description: string };
     expect(api.description).toContain(
       `Re-read at each register sweep, the last full one on ${sweep}; Burna Boy's registers were last verified ${verified}.`,

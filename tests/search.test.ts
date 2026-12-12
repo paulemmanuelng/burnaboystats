@@ -69,30 +69,14 @@ describe("The Afrobeats Board in search", () => {
     }
   });
 
-  it("finds each board artist by name", () => {
-    for (const [q, path] of [
-      ["wizkid", "/afrobeats/wizkid"],
-      ["tems", "/afrobeats/tems"],
-      ["ayra starr", "/afrobeats/ayra-starr"],
-      ["asake", "/afrobeats/asake"],
-      ["seyi vibez", "/afrobeats/seyi-vibez"],
-    ] as const) {
-      expect(searchDocs(q).some((d) => d.path === path), q).toBe(true);
-    }
-  });
-
-  it("finds an artist's chart board by an artist-qualified query", () => {
-    expect(searchDocs("wizkid chart history").some((d) => d.path === "/afrobeats/wizkid/charts")).toBe(true);
-    expect(searchDocs("tyla charts").some((d) => d.path === "/afrobeats/tyla/charts")).toBe(true);
-  });
-
-  it("indexes every board route", () => {
-    const paths = new Set(searchIndex.map((d) => d.path));
-    expect(paths.has("/afrobeats")).toBe(true);
-    for (const slug of ["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez"])
-      expect(paths.has(`/afrobeats/${slug}`), slug).toBe(true);
-    for (const slug of ["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr"])
-      expect(paths.has(`/afrobeats/${slug}/charts`), slug).toBe(true);
+  // Launch day (S2): the board moved to faveiq.com/afrobeats, and its docs
+  // left the search with it (app/lib/faveiqMove.ts). An artist's name now
+  // finds what this site holds about them: their records beside Burna Boy's,
+  // never a page that answers with a redirect.
+  it("finds no board page, now the board lives on FaveIQ", () => {
+    for (const q of ["wizkid", "tems", "ayra starr", "asake", "seyi vibez", "wizkid chart history", "tyla charts"])
+      expect(searchDocs(q, 100).filter((d) => d.path.startsWith("/afrobeats")).map((d) => d.path), q).toEqual([]);
+    expect(searchIndex.some((d) => d.path === "/afrobeats" || d.path.startsWith("/afrobeats/"))).toBe(false);
   });
 });
 
@@ -117,9 +101,10 @@ describe("the result cap and the promises the empty state makes", () => {
     expect(searchDocs("certifications", limit).length).toBe(searchDocs("certifications", 100000).length);
   });
 
-  it("every compare pair with a page is findable, not only the featured nine", () => {
+  it("every compare pair with a page here is findable, not only the featured nine", () => {
     expect(searchDocs("burna boy vs davido", 5).some((d) => d.path === "/compare/burna-boy-vs-davido")).toBe(true);
-    expect(searchDocs("wizkid vs davido", 5).some((d) => d.path === "/compare/davido-vs-wizkid" || d.path === "/compare/wizkid-vs-davido")).toBe(true);
+    // The other pairs moved to FaveIQ on launch day (S2); only Burna Boy's stay here.
+    expect(searchDocs("wizkid vs davido", 50).some((d) => d.path === "/compare/davido-vs-wizkid" || d.path === "/compare/wizkid-vs-davido")).toBe(false);
   });
 
   it("every searchStats key is a path the merged index carries", async () => {
@@ -189,7 +174,14 @@ describe("a record's own name outranks a word that merely contains it", () => {
 
   it("a category keyword does not flood the palette", () => {
     // "chart" is a keyword of every charting country; only a name is promoted.
-    expect(searchDocs("chart", 8).filter((d) => d.section === "Country")).toEqual([]);
+    // Until launch day (S2) the board's chart pages filled the palette's tail;
+    // they moved to FaveIQ, and the two slots left take the first countries,
+    // below every page of his. Never above one, and never more than those two.
+    const top = searchDocs("chart", 8);
+    const countries = top.filter((d) => d.section === "Country");
+    expect(countries.length).toBeLessThanOrEqual(2);
+    expect(top.slice(0, top.length - countries.length).some((d) => d.section === "Country")).toBe(false);
+    expect(top[0].path).toBe("/records/charts");
   });
 });
 

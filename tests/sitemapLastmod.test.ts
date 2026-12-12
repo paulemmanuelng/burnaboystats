@@ -13,6 +13,8 @@ import { LISTENERS_READ_ON } from "../app/data/listeners";
 import { liveChartsUpdated } from "../app/data/liveCharts";
 import { LIVE_BOARDS } from "../app/data/liveBoards";
 import { siteUrl } from "../app/site";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 /**
  * `lastmod` is the one signal a crawler uses to decide what to re-fetch, and
@@ -60,7 +62,9 @@ describe("sitemap lastmod", () => {
 
   it("never advertises a live page as older than the data it renders", () => {
     const stale = pipelineRoutes
-      .map((r) => ({ ...r, lastmod: dayOf(`${siteUrl}${r.path}`) }))
+      // A live board that moved to FaveIQ on launch day (S2) has no sitemap row
+      // here; its stamp (lastModFor) still dates FaveIQ's feed of it.
+      .map((r) => ({ ...r, lastmod: movedTo(r.path) ? lastModFor(r.path)!.toISOString().slice(0, 10) : dayOf(`${siteUrl}${r.path}`) }))
       .filter((r) => r.lastmod < r.stamp)
       .map((r) => `${r.path}: sitemap says ${r.lastmod}, the page's own data says ${r.stamp}`);
     expect(

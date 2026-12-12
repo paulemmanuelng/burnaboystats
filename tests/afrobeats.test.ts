@@ -342,20 +342,15 @@ describe("the Afrobeats board", () => {
 // noindex until their registers are read — and a noindexed page must not be in
 // the sitemap. Both flip on their own the week `swept` becomes true.
 describe("the board's crawl surface", () => {
-  it("keeps pending artists out of the sitemap and swept artists in", async () => {
-    const routes = (await sitemap()).map((e) => e.url);
-    for (const a of sweptArtists) {
-      expect(routes.some((u) => u.endsWith(`/afrobeats/${a.slug}`)), a.slug).toBe(true);
-      if (a.charts.length)
-        expect(routes.some((u) => u.endsWith(`/afrobeats/${a.slug}/charts`)), `${a.slug} charts`).toBe(true);
-    }
-    // A pending artist's own page stays out — it has no verified figures to
-    // rank for. Their live board is a different thing: platform charts are
-    // readable today, so it is indexable and listed.
-    for (const a of pendingArtists) {
-      expect(routes.some((u) => u.endsWith(`/afrobeats/${a.slug}`)), a.slug).toBe(false);
-      expect(routes.some((u) => u.endsWith(`/afrobeats/${a.slug}/charts`)), a.slug).toBe(false);
-    }
+  // Launch day (S2): every board page moved to faveiq.com/afrobeats, swept or
+  // pending, and a sitemap lists only this site's own pages
+  // (app/lib/faveiqMove.ts). FaveIQ's sitemap lists the board now.
+  it("lists no board page, swept or pending, since the board moved to FaveIQ", async () => {
+    const routes = (await sitemap()).map((e) => new URL(e.url).pathname);
+    expect(routes.length).toBeGreaterThan(100);
+    for (const a of [...sweptArtists, ...pendingArtists])
+      for (const path of [`/afrobeats/${a.slug}`, `/afrobeats/${a.slug}/charts`, `/afrobeats/${a.slug}/live`]) expect(routes, path).not.toContain(path);
+    expect(routes).not.toContain("/afrobeats");
   });
 
   it("gives every swept artist a chart board and no pending artist one", () => {
