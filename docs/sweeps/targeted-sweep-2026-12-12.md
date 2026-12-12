@@ -21,8 +21,8 @@ How the registers were read:
 - Each host's robots.txt was read in its own step first, and its crawl delay
   was kept.
 - Nothing was spoofed or logged into.
-- One register, ZPAV, refused curl (see its row). It was read in the built-in
-  browser instead, the way a person reads it.
+- One register, ZPAV, redirected this read's API request (see its row). It
+  was read in the built-in browser instead, the way a person reads it.
 - The raw captures are in the session scratchpad (`reg1212/`, `se1212/`,
   `de1212/`).
 
@@ -43,7 +43,7 @@ HU, GR, PL, AT, DK, NO, FR, ES, CZ, SK, SE and DE.
 | CH | IFPI Schweiz, via the Swiss Hitparade's own site (swisscharts.com/edelmetall) | One GET of `/edelmetall/2026` (robots.txt: `User-agent: *`, `Allow: /`), with its award cards parsed | 38 cards for 2026 (37 on 20 Nov) | 0. The only board card is Tyla's *Chanel*, Single, Gold, which is on the board |
 | HU | MAHASZ, slagerlistak.hu (arany- és platinalemezek adatbázis) | One GET of `/arany-es-platinalemezek/adatbazis/2026`, with its rows parsed | 392 rows for 2026 (327 on 20 Nov) | 0. "Shakira x Burna Boy / Dai Dai" is still Platinum with no multiplier, as on the site. One row matches only on a title of his: DESH, Young Fly and KKevin's *Rollin'*, another song |
 | GR | IFPI Greece, the Award column of its digital charts (ifpi.gr) | Weeks 46, 47 and 48 of 2026. Week 48 from the live `digital_ien.html` and `digital_en.html` (Last-Modified Wed 9 Dec 2026 06:21 GMT). Weeks 46 and 47 had been replaced before this read, so they came from raw Wayback captures: week 46 for both charts (26 Nov 2026), week 47 for the local chart only (4 Dec 2026) | week 48/2026, posted 9 Dec | 0. The international chart in week 46 lists "Tems, Dave \| Raindance (feat. Tems) \| 2P" (No. 17) and "Shakira, Burna Boy \| Dai Dai \| P" (No. 51). In week 48 it lists *Raindance* at 2P (No. 25), and *Dai Dai* is out of the top 100. Both tiers are on the site. The local chart has no tracked row. **Gap: week 47's international chart has no capture** |
-| PL | ZPAV, via olis.pl (oficjalna lista wyróżnień) | olis.pl's API now answers curl's POST with a redirect to google.com, so the API was not used. The three lists were read in the built-in browser instead: Gold, Platinum and Diamond, each opened at "zobacz pełną listę" (its newest 100 rows), with every row's artist and title checked | Gold: 2 Dec (16 rows) and 9 Dec (7). Platinum: 2 Dec (10) and 9 Dec (2). Diamond: one row dated 13 Nov, added after the 20 Nov read | 0. There are 36 rows since 20 Nov (23 Gold, 12 Platinum, 1 Diamond), none by a tracked artist. The tracked rows in the windows are unchanged and on the site: *Dai Dai* Gold (26.08.2026) and Platinum (21.10.2026) |
+| PL | ZPAV, via olis.pl (oficjalna lista wyróżnień) | olis.pl's API answered this read's POST with a 302 to google.com. The POST carried the honest user agent and the XHR and CSRF headers, but not the Referer that `docs/sourcing/POLAND-OLIS.md` lists. The redirect was taken as a refusal and not retried, so the API was not used. The three lists were read in the built-in browser instead: Gold, Platinum and Diamond, each opened at "zobacz pełną listę" (its newest 100 rows), with every row's artist and title checked | Gold: 2 Dec (16 rows) and 9 Dec (7). Platinum: 2 Dec (10) and 9 Dec (2). Diamond: one row dated 13 Nov, added after the 20 Nov read | 0. There are 36 rows since 20 Nov (23 Gold, 12 Platinum, 1 Diamond), none by a tracked artist. The tracked rows in the windows are unchanged and on the site: *Dai Dai* Gold (26.08.2026) and Platinum (21.10.2026) |
 | AT | IFPI Austria, ifpi.at/auszeichnungen | The newest 200 rows, `?fwp_per_page=200` (FacetWP total_rows 6,078; 6,059 on 20 Nov) | 10.12.2026: twelve rows, among them Linkin Park ×4 and Coldplay's *Viva La Vida* | 0. The 19 rows dated after 18.11.2026 (10.12 ×12, 03.12 ×6, 24.11 ×1) match the +19 in total_rows, and none is by a tracked artist. Both tracked rows in the window are on the site: *Dai Dai* PLATIN (03.09.2026) and Tyla's *Water* PLATIN (05.08.2026) |
 | DK | IFPI Danmark, ifpi.dk/certificeringer-0 | Over http as before: `?page=0` and `?page=1`, 100 rows newest first | 02.12.2026 (29 rows) and 24.11.2026 (23), both posted since the 25 Nov read | 0. Neither batch has a tracked row. The only tracked row on the two pages is Rema's *Calm Down* at 2xPlatin (19.11.2026), applied on 25 Nov |
 | NO | IFPI Norge, ifpi.no/trofe/trofeoversikt | Page 1 (100 rows, newest first) and `?pg=30` for the total. Then its own search, `?searchterm=`, 2 s apart, for the twenty names, Buju, and the lead acts Dave, Shakira, Coldplay and Don Toliver | 07/12/2026: six Delara singles | 0. Page 1 has 17 rows dated after 19/11/2026, none by a tracked artist. The list is now about 2,914 rows (29 pages of 100 plus 14 on page 30; 2,890 on 20 Nov). No search returns a row dated after 19/11/2026. Every row returned for a board record is on the site at the tier its trophy icon shows. The Nivå column is a multiplier, not the tier. The rows: *Location* Platina 1x, *Boom* Platina 2x, *Calm Down* Platina, *Water* Platina 1x, *Tyla+* Gull 1x |
@@ -65,9 +65,12 @@ does not take a zero for more than it is.
   the tiers on the site. The chart also shows an award only for a song on
   that week's chart, and *Dai Dai* had left the international top 100 by
   week 48.
-- **ZPAV.** olis.pl's API redirected curl's POST to google.com. That was taken
-  as a refusal and not worked around, and the public lists were read in the
-  built-in browser. Each list's full view shows only its newest 100 rows.
+- **ZPAV.** olis.pl's API redirected this read's POST to google.com. The POST
+  had no Referer header, so this does not show that the API now refuses the
+  documented recipe. The redirect was taken as a refusal and not retried, and
+  the public lists were read in the built-in browser. Each list's full view
+  shows only its newest 100 rows. A new step on a record would show as a new
+  date on its row, and no tracked row carries a date after 21.10.2026.
 - **SNEP.** Its pages shift rows between requests when many share a constat
   date: page 2 repeated rows from pages 1 and 3. So the page read alone does
   not prove completeness. The artist searches do: none returns a constat
