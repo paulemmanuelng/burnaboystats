@@ -88,7 +88,7 @@ describe("every show and stand names its source in the data", () => {
     // The owner's rule is that no page PRINTS them. That they never SHIP in a
     // browser chunk either is tests/tourRevenueServerOnly.test.ts's job (and
     // the post-build scan in scripts/check-seo.mjs) since 4 Oct 2026.
-    const page = readFileSync("app/records/tours/revenue/page.tsx", "utf8");
+    const page = readFileSync("app/records/tours/revenue/FullBoard.tsx", "utf8");
     expect(page).not.toMatch(/\.source\b/);
     // The runs ride the client board too since 4 Oct 2026 (its runs chip),
     // handed over the same way: every field but `source`.
@@ -164,9 +164,10 @@ describe("the board's own checks still hold without the row", () => {
     // The hub card's count is its figure slot (recordShelves.ts); its
     // description no longer repeats it (Paul, 15 Oct 2026; Job 4 C-8), so
     // recordBooks.ts must only never type one.
-    for (const f of ["app/records/tours/revenue/page.tsx", "app/records/tours/page.tsx", "app/records/page.tsx", "app/lib/recordShelves.ts", "app/lib/searchStats.ts", "app/records/tours/revenue/opengraph-image.tsx"]) {
+    for (const f of ["app/records/tours/revenue/FullBoard.tsx", "app/records/tours/page.tsx", "app/records/page.tsx", "app/lib/recordShelves.ts", "app/lib/searchStats.ts", "app/records/tours/revenue/FullBoardCard.tsx"]) {
       const src = readFileSync(f, "utf8");
-      expect(src, f).toMatch(/revenueShows\.length/);
+      // His own count since launch day (S2) is revenueShows filtered to him.
+      expect(src, f).toMatch(/revenueShows(\.filter\(.*?\))?\.length/);
       expect(src, f).not.toMatch(/\b8[23] (verified |single-show )?shows\b/);
     }
     expect(readFileSync("app/lib/recordBooks.ts", "utf8")).not.toMatch(/\b8[23] (verified |single-show )?shows\b/);

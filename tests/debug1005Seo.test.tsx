@@ -42,6 +42,8 @@ import AfrobeatsPage from "../app/afrobeats/page";
 import AnalysisPage from "../app/analysis/page";
 import UnmergePage from "../app/analysis/spotify-unmerge/page";
 import MethodologyPage from "../app/methodology/page";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 // The SEO, share-card and site-wide copy findings of the debug pass of
 // 5 Oct 2026. Each negative control is what the live site served that day.
@@ -51,7 +53,9 @@ const ldOf = (html: string) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 const rows = sitemap();
 const lastmod = (path: string) => {
-  const r = rows.find((x) => x.url === `${siteUrl}${path}`);
+  // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+  // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+  const r = movedTo(path) ? { lastModified: lastModFor(path) } : rows.find((x) => x.url === `${siteUrl}${path}`);
   return r?.lastModified ? new Date(r.lastModified).toISOString().slice(0, 10) : undefined;
 };
 const swept = afrobeatsArtists.filter((a) => a.swept);
@@ -349,7 +353,10 @@ describe("one name per certifying body", () => {
   });
 
   it("search still finds Colombia's board typed without the accent", () => {
-    expect(searchDocs("pro musica colombia").map((d) => d.path)).toContain("/compare/in/colombia");
+    // Colombia's board moved to FaveIQ on launch day (S2), and its doc with it;
+    // the accent still folds, so both spellings find the same things here.
+    expect(searchDocs("pro musica colombia").map((d) => d.path)).not.toContain("/compare/in/colombia");
+    expect(searchDocs("pro musica colombia")).toEqual(searchDocs("pro música colombia"));
   });
 });
 

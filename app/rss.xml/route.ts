@@ -1,6 +1,7 @@
 import { updates } from "../data/updates";
 import { CANONICAL_ORIGIN, SITE_NAME, FEED_DESCRIPTION } from "../lib/seo";
 import { feedGuids } from "../lib/feedGuid";
+import { siteHref } from "../lib/faveiqMove";
 
 // RSS 2.0 feed of the Latest Updates, so fans and aggregators can subscribe to
 // the site's Burna Boy news. Statically generated; regenerates on each build.
@@ -21,7 +22,10 @@ export function GET() {
   const guids = feedGuids(updates);
   const items = updates
     .map((u, i) => {
-      const link = `${CANONICAL_ORIGIN}${u.href}`;
+      // The guid stays the entry's href as written (feedGuids); the link goes
+      // straight to FaveIQ where that href moved there on launch day (S2).
+      const to = siteHref(u.href);
+      const link = /^https?:\/\//.test(to) ? to : `${CANONICAL_ORIGIN}${to}`;
       // The start of the entry's day. Noon dated a morning entry in the
       // future: one live from about 09:05 UTC on 24 Sep 2026 went out as
       // "Thu, 24 Sep 2026 12:00:00 GMT".

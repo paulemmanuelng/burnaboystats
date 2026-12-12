@@ -24,6 +24,7 @@
 import type { Update } from "../data/updates";
 import { digestWindow, splitDigest, splitClause, weekRange, weekRangeShort, digestPreheader } from "./digest";
 import { BG, RAISED, CARD_LINE, INK, MUTED, FINE, GOLD, INK_ON_GOLD, FONT, MONO, FINE_SIZE, CROWN, esc } from "./emailChrome";
+import { siteHref } from "./faveiqMove";
 
 export const UNSUBSCRIBE_PLACEHOLDER = "{{{RESEND_UNSUBSCRIBE_URL}}}";
 
@@ -112,13 +113,18 @@ export function renderDigestHtml(items: Update[], { origin, now, unsubscribe = U
   // masthead text: zero-width non-joiners and non-breaking spaces, invisible.
   const filler = "&zwnj;&nbsp;".repeat(Math.max(0, 40 - Math.ceil(preheader.length / 4)));
   const n = items.length;
+  // A link into a page that moved to FaveIQ on launch day (S2) goes there.
+  const linkOf = (u: Update) => {
+    const to = siteHref(u.href);
+    return /^https?:\/\//.test(to) ? to : `${origin}${to}`;
+  };
   const urlLine = (u: Update) =>
-    `<div style="font-family:${MONO};font-size:12px;line-height:18px;${X}color:${GOLD};padding-top:14px;">burnaboystats.com${esc(u.href)} &#8599;&#xFE0E;</div>`;
+    `<div style="font-family:${MONO};font-size:12px;line-height:18px;${X}color:${GOLD};padding-top:14px;">${esc(linkOf(u).replace(/^https?:\/\/(www\.)?/, ""))} &#8599;&#xFE0E;</div>`;
 
   let firstPlain = true;
   const rows = items
     .map((u, i) => {
-      const url = esc(`${origin}${u.href}`);
+      const url = esc(linkOf(u));
       const { clause, rest } = splitClause(u.text);
       if (headliners.includes(u)) {
         // A headliner: the one raised surface, a 1px hairline and a 4px gold
@@ -287,7 +293,7 @@ export function renderDigestText(items: Update[], { origin, now, unsubscribe = U
     "BURNABOYSTATS",
     `The Saturday digest · ${weekRangeShort(from, to)} · ${items.length} ${items.length === 1 ? "entry" : "entries"}`,
     "",
-    ...items.flatMap((u) => [`${isCorrection(u) ? "CORRECTION · " : ""}${u.category.toUpperCase()} · ${longDate(u.date)}`, u.text, `${origin}${u.href}`, ""]),
+    ...items.flatMap((u) => [`${isCorrection(u) ? "CORRECTION · " : ""}${u.category.toUpperCase()} · ${longDate(u.date)}`, u.text, /^https?:\/\//.test(siteHref(u.href)) ? siteHref(u.href) : `${origin}${u.href}`, ""]),
     "Every figure above links to the page it lives on, read at the body that publishes it.",
     `Sent on Saturdays at 18:00 London, only in weeks something happened — this one ran ${weekRange(from, to)}. A quiet week sends nothing.`,
     "",

@@ -12,6 +12,7 @@ import {
 import { festivals, otherShows, concerts } from "../app/data/tours";
 import { liveMoments } from "../app/data/liveMoments";
 import { performedCountries } from "../app/data/performedCountries";
+import { siteHref } from "../app/lib/faveiqMove";
 
 /**
  * The tour map's figures, derived from the data files under the brief's
@@ -78,7 +79,8 @@ describe("the eight drawn cases match research/countries.md", () => {
       // Board: linked only where Burna Boy holds a plaque there.
       const cert = c.links.find((l) => l.label.startsWith("Certifications in"));
       const board = md.board === "none" || md.plaques === "0" ? undefined : md.board.replace(/`/g, "");
-      expect(cert?.href).toBe(board);
+      // The boards moved to FaveIQ on launch day (S2); the map links them there.
+      expect(cert?.href).toBe(board && siteHref(board));
     });
   }
 
@@ -97,7 +99,7 @@ describe("the eight drawn cases match research/countries.md", () => {
       // 8 Oct 2026); it was a bare "/records/tours".
       "/records/tours#tour=no-sign-of-weakness-tour&date=2025-11-12",
       "/records/tours/festivals",
-      "/compare/in/united-states",
+      "https://faveiq.com/afrobeats/compare/in/united-states",
       "/records/charts",
     ]);
   });

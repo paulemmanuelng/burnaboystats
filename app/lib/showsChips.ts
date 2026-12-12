@@ -39,7 +39,9 @@ export interface RailChip {
 export function railChips(allLabel: string, counts: Record<string, number>, nights: number, runs: number): RailChip[] {
   const all: RailChip = { key: null, label: allLabel, count: nights };
   const run: RailChip = { key: RUNS_VIEW, label: RUNS_HEADING, count: runs };
-  const artists = chipOrder(counts).map((a): RailChip => ({ key: a, label: a, count: counts[a] }));
+  // One artist on the board (his own box office, since launch day S2) needs
+  // no artist chip: it would only repeat the "all" chip's rows.
+  const artists = Object.keys(counts).length > 1 ? chipOrder(counts).map((a): RailChip => ({ key: a, label: a, count: counts[a] })) : [];
   return runs > 0 ? [all, run, ...artists] : [all, ...artists];
 }
 

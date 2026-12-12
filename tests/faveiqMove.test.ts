@@ -1,0 +1,171 @@
+// @vitest-environment node
+import { describe, it, expect } from "vitest";
+import { AsyncLocalStorage } from "node:async_hooks";
+import nextConfig from "../next.config.mjs";
+import { movedTo, siteHref } from "../app/lib/faveiqMove";
+import { afrobeatsArtists } from "../app/data/afrobeats";
+import { LIVE_BOARDS } from "../app/data/liveBoards";
+import { allPairs, pairSlug } from "../app/lib/comparePairs";
+import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
+import sitemap from "../app/sitemap";
+import { GET as llms } from "../app/llms.txt/route";
+
+// Next's server modules read AsyncLocalStorage off the global, which `next
+// start` sets up and a test runner does not; set it before loading them.
+(globalThis as { AsyncLocalStorage?: unknown }).AsyncLocalStorage ??= AsyncLocalStorage;
+const { unstable_getResponseFromNextConfig } = await import("next/experimental/testing/server");
+
+/**
+ * Launch day (S2; handoff §8; FaveIQ's build plan §6, step 3): every page of
+ * the Afrobeats Board that moved to faveiq.com/afrobeats answers exactly one
+ * 308, to its exact FaveIQ twin, with the query string kept. Burna Boy's own
+ * pages and his 19 pairs stay here, because the canonicals of FaveIQ's copies
+ * point at them.
+ *
+ * These run Next's own reading of next.config.mjs, as
+ * tests/strayUrlRedirects.test.ts does: its validation of every route, then
+ * the first redirect that matches, in the file's order. The FaveIQ addresses
+ * are typed here from the handoff, not taken from app/lib/faveiqMove.ts, so
+ * the rules are held to the handoff rather than to themselves. faveiqMove.ts
+ * is then held to the same answers, because every link a staying page draws
+ * into the moved section comes from it.
+ */
+
+type Answer = { status: number; location: string | null };
+async function answer(path: string): Promise<Answer> {
+  const res = await unstable_getResponseFromNextConfig({ url: `https://burnaboystats.com${path}`, nextConfig });
+  return { status: res.status, location: res.headers.get("location") };
+}
+const STAYS: Answer = { status: 200, location: null };
+
+const FAVEIQ = "https://faveiq.com";
+const BURNA = "burna-boy";
+const to = (from: string, twin: string): [string, string] => [from, twin];
+const pairs = allPairs().map(([a, b]) => ({ a: a.slug, b: b.slug, slug: pairSlug(a, b) }));
+const burnaPairs = pairs.filter((p) => p.a === BURNA || p.b === BURNA);
+const otherPairs = pairs.filter((p) => p.a !== BURNA && p.b !== BURNA);
+
+/** Every moved address, from the lists that build the pages, with the twin the handoff gives it. */
+const MOVED: [string, string][] = [
+  to("/afrobeats", `${FAVEIQ}/afrobeats`),
+  ...afrobeatsArtists.map((a) => to(`/afrobeats/${a.slug}`, `${FAVEIQ}/afrobeats/${a.slug}`)),
+  ...afrobeatsArtists.filter((a) => a.charts.length > 0).map((a) => to(`/afrobeats/${a.slug}/charts`, `${FAVEIQ}/afrobeats/${a.slug}/charts`)),
+  ...LIVE_BOARDS.map((b) => to(`/afrobeats/${b.slug}/live`, `${FAVEIQ}/afrobeats/${b.slug}/live`)),
+  to("/compare", `${FAVEIQ}/afrobeats/compare`),
+  ...otherPairs.map((p) => to(`/compare/${p.slug}`, `${FAVEIQ}/afrobeats/compare/${p.slug}`)),
+  to("/compare/in", `${FAVEIQ}/afrobeats/compare/in`),
+  ...certCountryCodes().map((c) => to(`/compare/in/${countrySlug(c)}`, `${FAVEIQ}/afrobeats/compare/in/${countrySlug(c)}`)),
+  to("/records/tours/revenue/countries", `${FAVEIQ}/afrobeats/box-office/countries`),
+];
+
+describe("launch day: every moved address answers one 308 to its FaveIQ twin", () => {
+  it("covers the whole moved section: 283 FaveIQ pages, less Burna Boy's 22 and the new box-office page", () => {
+    expect(burnaPairs.length).toBe(19);
+    expect(otherPairs.length).toBe(171);
+    expect(new Set(MOVED.map(([from]) => from)).size).toBe(MOVED.length);
+    expect(MOVED.length).toBe(283 - 22 - 1);
+  });
+
+  it("each one: a 308 straight to its exact twin, which is on FaveIQ, so there is no second hop here", async () => {
+    for (const [from, twin] of MOVED) {
+      expect(await answer(from), from).toEqual({ status: 308, location: twin });
+      // The links a staying page draws come from the same answer.
+      expect(movedTo(from), from).toBe(twin);
+    }
+  });
+
+  it("keeps the query string, on every kind of page", async () => {
+    const QUERIES = [
+      ["/compare?a=wizkid&b=davido&feat=0", `${FAVEIQ}/afrobeats/compare?a=wizkid&b=davido&feat=0`],
+      ["/compare?mode=country&feat=0", `${FAVEIQ}/afrobeats/compare?mode=country&feat=0`],
+      ["/compare?a=burna-boy&b=wizkid", `${FAVEIQ}/afrobeats/compare?a=burna-boy&b=wizkid`],
+      ["/compare/wizkid-vs-davido?ng=1", `${FAVEIQ}/afrobeats/compare/wizkid-vs-davido?ng=1`],
+      ["/compare/in/portugal?all=1", `${FAVEIQ}/afrobeats/compare/in/portugal?all=1`],
+      ["/afrobeats/wizkid?view=country", `${FAVEIQ}/afrobeats/wizkid?view=country`],
+      ["/records/tours/revenue/countries?continent=africa", `${FAVEIQ}/afrobeats/box-office/countries?continent=africa`],
+    ];
+    for (const [from, twin] of QUERIES) {
+      expect(await answer(from), from).toEqual({ status: 308, location: twin });
+      expect(movedTo(from), from).toBe(twin);
+    }
+  });
+
+  it("a pair asked the other way round goes straight to FaveIQ's order, in one hop", async () => {
+    for (const p of otherPairs)
+      expect(await answer(`/compare/${p.b}-vs-${p.a}`), p.slug).toEqual({ status: 308, location: `${FAVEIQ}/afrobeats/compare/${p.slug}` });
+  });
+
+  it("each share card moves with its page, path for path", async () => {
+    const CARDS = [
+      "/afrobeats/opengraph-image",
+      "/afrobeats/wizkid/opengraph-image",
+      "/afrobeats/wizkid/charts/opengraph-image",
+      "/afrobeats/wizkid/live/opengraph-image",
+      "/compare/opengraph-image",
+      "/compare/wizkid-vs-davido/opengraph-image",
+      "/compare/in/opengraph-image",
+      "/compare/in/portugal/opengraph-image",
+    ];
+    for (const card of CARDS) expect(await answer(card), card).toEqual({ status: 308, location: `${FAVEIQ}/afrobeats${card}`.replace("/afrobeats/afrobeats", "/afrobeats") });
+    expect(await answer("/records/tours/revenue/countries/opengraph-image")).toEqual({
+      status: 308,
+      location: `${FAVEIQ}/afrobeats/box-office/countries/opengraph-image`,
+    });
+  });
+});
+
+describe("launch day: what is Burna Boy's stays here", () => {
+  it("his 19 pairs answer here, and the other order comes here in one hop", async () => {
+    for (const p of burnaPairs) {
+      expect(p.slug.startsWith(`${BURNA}-vs-`), p.slug).toBe(true);
+      expect(await answer(`/compare/${p.slug}`), p.slug).toEqual(STAYS);
+      expect(await answer(`/compare/${p.slug}/opengraph-image`), p.slug).toEqual(STAYS);
+      expect(await answer(`/compare/${p.b}-vs-${p.a}`), p.slug).toEqual({ status: 308, location: `https://burnaboystats.com/compare/${p.slug}` });
+      expect(movedTo(`/compare/${p.slug}`), p.slug).toBeNull();
+    }
+  });
+
+  it("his own pages, the reshaped box office and /methodology answer here", async () => {
+    for (const path of ["/", "/certifications", "/records/charts", "/live-charts", "/records/tours", "/records/tours/revenue", "/methodology"]) {
+      expect(await answer(path), path).toEqual(STAYS);
+      expect(movedTo(path), path).toBeNull();
+    }
+  });
+
+  it("negative control: the feeds FaveIQ reads, and near misses, are not caught", async () => {
+    for (const path of ["/api/v1/board", "/api/v1/compare/view?a=wizkid&b=davido", "/api/v1/methodology", "/comparex", "/afrobeats-board", "/records/tours/revenue/countries-x"])
+      expect(await answer(path), path).toEqual(STAYS);
+  });
+});
+
+describe("launch day: faveiqMove.ts answers a link the way the redirects do", () => {
+  it("keeps a fragment, and leaves absolute and protocol-relative links alone", () => {
+    expect(siteHref("/compare/in/portugal#table")).toBe(`${FAVEIQ}/afrobeats/compare/in/portugal#table`);
+    expect(siteHref("/compare/burna-boy-vs-wizkid#result")).toBe("/compare/burna-boy-vs-wizkid#result");
+    expect(siteHref("https://burnaboystats.com/afrobeats")).toBe("https://burnaboystats.com/afrobeats");
+    expect(siteHref("//afrobeats")).toBe("//afrobeats");
+    expect(siteHref("/certifications")).toBe("/certifications");
+  });
+});
+
+describe("launch day: the sitemap and llms.txt list no moved address", () => {
+  const urls = sitemap().map((e) => new URL(e.url).pathname);
+
+  it("the sitemap keeps Burna Boy's pages and pairs, and nothing that moved", () => {
+    expect(urls.filter((p) => movedTo(p) !== null)).toEqual([]);
+    for (const p of burnaPairs) expect(urls, p.slug).toContain(`/compare/${p.slug}`);
+    for (const p of ["/certifications", "/records/charts", "/live-charts", "/records/tours/revenue", "/methodology"]) expect(urls, p).toContain(p);
+  });
+
+  it("negative control: the check would see a moved address in the list", () => {
+    expect([...urls, "/afrobeats/wizkid"].filter((p) => movedTo(p) !== null)).toEqual(["/afrobeats/wizkid"]);
+  });
+
+  it("llms.txt links no moved page", async () => {
+    const text = await llms().text();
+    const paths = [...text.matchAll(/https:\/\/burnaboystats\.com(\/[^\s)]*)/g)].map((m) => m[1]);
+    expect(paths.length).toBeGreaterThan(10);
+    expect(paths.filter((p) => movedTo(p) !== null)).toEqual([]);
+    expect(text).not.toMatch(/\/afrobeats\b|\/compare\/in\b|\/records\/tours\/revenue\/countries/);
+  });
+});

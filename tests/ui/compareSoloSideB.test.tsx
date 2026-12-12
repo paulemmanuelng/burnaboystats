@@ -83,16 +83,18 @@ describe("only side B filled reads the same as only side A filled", () => {
   it("a pair page's side-A Change ✕ lands on side B's counts and headline", async () => {
     const pair = document.createElement("div");
     pair.innerHTML = renderToStaticMarkup(
-      await CompareView({ sp: { a: "burna-boy", b: "wizkid" }, path: "/compare/burna-boy-vs-wizkid", leaf: "Burna Boy vs Wizkid", pairTitle: "Burna Boy vs Wizkid" }),
+      // A moved pair: the tool's own behaviour, which FaveIQ's copy follows.
+      // Burna Boy's pages stay here, and link the tool on FaveIQ (S2).
+      await CompareView({ sp: { a: "wizkid", b: "davido" }, path: "/compare/wizkid-vs-davido", leaf: "Wizkid vs Davido", pairTitle: "Wizkid vs Davido" }),
     );
     const clear = pair.querySelector('#slot-a a[aria-label="Choose a different artist"]')!.getAttribute("href");
-    expect(clear).toBe("/compare?b=wizkid");
+    expect(clear).toBe("/compare?b=davido");
 
     const pairB = read(pair, "b");
     const landed = read(await page(Object.fromEntries(new URL(clear!, "https://x").searchParams)), "b");
     // The slot keeps the counts it had on the pair page …
     expect(landed.meta).toBe(pairB.meta);
-    // … and the one head card is Wizkid's, at the pair page's own figure.
+    // … and the one head card is Davido's, at the pair page's own figure.
     expect(landed.cells).toHaveLength(1);
     expect(landed.cells[0]).toBe(pairB.cells[1]);
   });

@@ -367,7 +367,8 @@ describe("flags and links", () => {
     const slugs = new Map(afrobeatsArtists.map((a) => [a.name, a.slug]));
     for (const [i, r] of standings500.entries()) {
       const slug = slugs.get(r.name);
-      expect(r.href, r.name).toBe(slug ? `/afrobeats/${slug}` : undefined);
+      // The board moved to FaveIQ on launch day (S2, app/lib/faveiqMove.ts).
+      expect(r.href, r.name).toBe(slug ? `https://faveiq.com/afrobeats/${slug}` : undefined);
       expect(box.entries![i].href, r.name).toBe(r.href);
     }
     expect(standings500.find((r) => r.name === HIGHLIGHT)?.href).toBeUndefined();

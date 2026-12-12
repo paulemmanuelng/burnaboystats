@@ -58,8 +58,11 @@ describe("every rank a tour table links to is a row on both boards", () => {
     }
     // Every night on the board has one, whoever's it is: the rank is the
     // place among all of them.
-    expect(desk.querySelectorAll('[id^="k-night-"]').length).toBe(revenueShows.length);
-    expect(phone.querySelectorAll('[id^="m-night-"]').length).toBe(revenueShows.length);
+    // His own box office since launch day (S2): his nights, each at its rank
+    // among every African artist's, so the tour tables' links still land.
+    const his = revenueShows.filter((s) => s.artist === "Burna Boy").length;
+    expect(desk.querySelectorAll('[id^="k-night-"]').length).toBe(his);
+    expect(phone.querySelectorAll('[id^="m-night-"]').length).toBe(his);
   });
 
   it("a link copied on one layout finds its twin on the other", () => {
@@ -93,7 +96,8 @@ describe("#view=runs opens the runs chip, on arrival and on a change of fragment
     window.history.replaceState(null, "", "/records/tours/revenue");
     const { container } = render(<RevenuePage />);
     const d = container.querySelector('[class*="desktopOnly"]')!;
-    expect(pressed(d)).toEqual(["All artists"]);
+    // His own box office since launch day (S2): its "all" chip is his shows.
+    expect(pressed(d)).toEqual(["All shows"]);
   });
 
   it("a fragment change to #view=runs on the page switches to it", () => {

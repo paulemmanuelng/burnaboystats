@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import RevenuePage from "../app/records/tours/revenue/page";
+import RevenuePage from "../app/records/tours/revenue/FullBoard";
 import CountriesPage from "../app/records/tours/revenue/countries/page";
 import { chipOrder } from "../app/components/RevenueBoard";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
@@ -33,6 +33,8 @@ import { siteUrl } from "../app/site";
 import { GET as toursApi } from "../app/api/v1/tours/route";
 import { cssRules, declaredAt } from "./fixtures/phoneTrees";
 import { text, trees } from "./fixtures/phoneTrees";
+import { movedTo } from "../app/lib/faveiqMove";
+import { lastModFor } from "../app/lib/routeStamps";
 
 // The boards keep the reader's chip in the address bar and in this history
 // entry (lib/useBoardView; debug pass 4 Oct 2026, A-03). Each test starts on a
@@ -357,7 +359,7 @@ describe("bo-06: the runs note is derived and said once a layout", () => {
   });
 
   it("negative control: the typed note as it shipped", () => {
-    const page = read("app/records/tours/revenue/page.tsx");
+    const page = read("app/records/tours/revenue/FullBoard.tsx");
     expect(page).not.toContain("each total would sit in the top five of a");
     // The shipped desktop text said it twice in a row.
     const shipped =
@@ -390,8 +392,10 @@ describe("bo-03 / sw-4 / C7: the box-office notes use the board's own source wor
   });
 
   it("the revenue page's footer links the countries page; /records/tours names it by its title", () => {
-    expect(footerFor["/records/tours/revenue"].links.map((l) => l.href)).toContain("/records/tours/revenue/countries");
-    const label = footerFor["/records/tours"].links.find((l) => l.href === "/records/tours/revenue/countries")?.label;
+    // The countries page moved to FaveIQ on launch day (S2); the footers link it there.
+    const countries = "https://faveiq.com/afrobeats/box-office/countries";
+    expect(footerFor["/records/tours/revenue"].links.map((l) => l.href)).toContain(countries);
+    const label = footerFor["/records/tours"].links.find((l) => l.href === countries)?.label;
     expect(label).toBe("Highest-grossing artists by country");
   });
 
@@ -424,7 +428,10 @@ describe("bo-03 / sw-4 / C7: the box-office notes use the board's own source wor
 // ── sw-5 / C8 ───────────────────────────────────────────────────────────────
 describe("sw-5 / C8: both box-office routes carry the board's read date", () => {
   const rows = sitemap();
-  const dayOf = (path: string) => (rows.find((r) => r.url === `${siteUrl}${path}`)?.lastModified as Date | undefined)?.toISOString().slice(0, 10);
+  // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
+  // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+  const dayOf = (path: string) =>
+    ((movedTo(path) ? lastModFor(path) : rows.find((r) => r.url === `${siteUrl}${path}`)?.lastModified) as Date | undefined)?.toISOString().slice(0, 10);
 
   it("in the sitemap, from REVENUE_READ_ON, and on the countries page's Dataset", () => {
     expect(REVENUE_READ_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/);

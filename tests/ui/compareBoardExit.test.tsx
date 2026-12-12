@@ -28,6 +28,7 @@ import { certCountryCodes, countrySlug } from "../../app/lib/certCountry";
 import { comparableArtists } from "../../app/lib/certUnits";
 import { numberWord } from "../../app/lib/homeData";
 import styles from "../../app/compare/compare.module.css";
+import { pairStays } from "../../app/lib/faveiqMove";
 
 /**
  * V-compareIn-01, the full-site debug of 5 Oct 2026. Every country board ends
@@ -194,7 +195,7 @@ describe("V-compareIn-01: every country board keeps its 'Next' on every layout",
  */
 describe("J2-13: Next carries the board link when the fixed bar goes", () => {
   const derivedLead = `Two artists priced against each other — the other ${numberWord(comparableArtists.length - 2).toLowerCase()} are one tap away, each with a ledger you can bring back here.`;
-  const check = (page: Element, label: string) => {
+  const check = (page: Element, label: string, stays = false) => {
     const { exits, bar } = ways(page);
     expect(bar, `${label}: no fixed board bar`).toBeNull();
     expect(page.querySelector('[class*="boardBar"], [class*="barSpacer"]'), label).toBeNull();
@@ -202,13 +203,16 @@ describe("J2-13: Next carries the board link when the fixed bar goes", () => {
     const next = exits[0];
     expect(next.closest("main"), `${label}: inside <main>`).not.toBeNull();
     const links = [...next.querySelectorAll("a")];
-    expect(links.map((a) => [a.getAttribute("href"), a.className])).toEqual([["/afrobeats", "btn btnPrimary"]]);
+    // The board moved to FaveIQ on launch day (S2): a page that stays (Burna
+    // Boy's pairs) links it there; a moved page keeps the link it had.
+    const board = stays ? "https://faveiq.com/afrobeats" : "/afrobeats";
+    expect(links.map((a) => [a.getAttribute("href"), a.className])).toEqual([[board, "btn btnPrimary"]]);
     expect(next.querySelector(`.${styles.exitLead}`)?.textContent).toBe(derivedLead);
     for (const w of WIDTHS) expect({ w, strip: shown(CSS, next, w) }).toEqual({ w, strip: true });
   };
 
   it.each(["burna-boy-vs-wizkid", "seyi-vibez-vs-asake"])("/compare/%s", async (slug) => {
-    check(await pair(slug), slug);
+    check(await pair(slug), slug, pairStays(slug));
   });
 
   it("a song pair the same", async () => {

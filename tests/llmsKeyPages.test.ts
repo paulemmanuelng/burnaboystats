@@ -3,7 +3,6 @@ import { GET } from "../app/llms.txt/route";
 import { faqs } from "../app/data/faqs";
 import { albums } from "../app/data/albums";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
-import { revenueByCountry } from "../app/lib/revenueByCountry";
 
 /**
  * /llms.txt is the site's map for answer engines, and its "Key pages" list is
@@ -43,7 +42,6 @@ const KEY_PAGES = [
   "/analysis",
   // The two box-office boards (sw-6, debug pass 3 Oct 2026: neither was listed).
   "/records/tours/revenue",
-  "/records/tours/revenue/countries",
 ];
 
 /** The "## Key pages" section only, so a mention elsewhere doesn't count. */
@@ -79,12 +77,13 @@ describe("llms.txt key pages", () => {
   it("derives the box-office boards' counts too", async () => {
     const section = await keyPagesSection();
     const his = revenueShows.filter((s) => s.artist === "Burna Boy").length;
-    const b = revenueByCountry();
-    expect(section).toContain(`${revenueShows.length} shows ranked by gross, ${his} of them his`);
-    expect(section).toContain(`${revenueStands.length} multi-night runs`);
-    expect(section).toContain(`each of ${b.countryCount} countries; Burna Boy leads ${b.hisLeads}`);
-    // Named by their page names, never the old "revenue per show".
+    // Launch day (S2): the page is his own box office, and the by-country
+    // board moved to FaveIQ with the rest of the board.
+    const hisRuns = revenueStands.filter((s) => s.artist === "Burna Boy").length;
+    expect(section).toContain(`${his} shows ranked by gross, with his share of every verified African show`);
+    expect(section).toContain(`${hisRuns} multi-night runs`);
+    // Named by its page name, never the old "revenue per show".
     expect(section).toContain("[Highest-grossing shows]");
-    expect(section).toContain("[Highest-Grossing Artists by Country]");
+    expect(section).not.toContain("[Highest-Grossing Artists by Country]");
   });
 });

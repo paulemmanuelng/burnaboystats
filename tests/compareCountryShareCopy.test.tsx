@@ -121,15 +121,12 @@ describe("the share title and the search title say 'the United Kingdom', as the 
     expect((await metaFor("CA")).og).toBe("Certified units in Canada");
   });
 
-  it("the search index's country docs use it too, and the checked-in index carries it", () => {
-    const docs = buildSearchDocs().filter((d) => d.path.startsWith("/compare/in/"));
-    expect(docs.length).toBe(certCountryCodes().length);
-    for (const code of certCountryCodes()) {
-      const doc = docs.find((d) => d.path === `/compare/in/${countrySlug(code)}`);
-      expect(doc?.title, code).toBe(`Certified units in ${priceCountry(code).inSentence}`);
-    }
+  // Launch day (S2): the country boards moved to faveiq.com/afrobeats, and
+  // their search docs with them; the generated index carries none.
+  it("the country boards left the search index when they moved to FaveIQ", () => {
+    expect(buildSearchDocs().filter((d) => d.path.startsWith("/compare/in"))).toEqual([]);
     const generated = readFileSync("app/lib/searchIndex.generated.ts", "utf8");
-    expect(generated).toContain('"title": "Certified units in the United Kingdom"');
+    expect(generated).not.toContain('"title": "Certified units in the United Kingdom"');
     for (const code of ["UK", "US", "NL", "CZ"]) expect(generated, code).not.toContain(`"title": "${shippedTitle(code)}"`);
   });
 

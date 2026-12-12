@@ -79,7 +79,9 @@ describe("a toggle that leaves the route hands focus back to the control used", 
   const cases: [string, () => Promise<ReactElement>, RegExp, RegExp][] = [
     ["pair page → Featured appearances", () => pair("kizz-daniel-vs-victony"), /^Featured appearances:/, /^Featured appearances: off · lead credits only$/],
     ["pair page → Nigeria switch", () => pair("kizz-daniel-vs-victony"), /^Nigeria: included/, /^Nigeria: separated$/],
-    ["pair page → Include Nigeria (the strip)", () => pair("burna-boy-vs-wizkid"), /^Include Nigeria$/, /^Separate Nigeria$/],
+    // A moved pair, not Burna Boy's: his page stays, and its strip leads to the
+    // tool on FaveIQ since launch day (S2), where this site hands no focus.
+    ["pair page → Include Nigeria (the strip)", () => pair("wizkid-vs-davido"), /^Include Nigeria$/, /^Separate Nigeria$/],
     ["pair page → Separate Nigeria (the strip)", () => pair("asake-vs-davido"), /^Separate Nigeria$/, /^Include Nigeria$/],
     ["pair page → Show all lands on Show fewer", () => pair("tems-vs-tiwa-savage"), /^Show all$/, /^Show fewer$/],
     ["board → Featured appearances", () => board("nigeria"), /^Featured appearances:/, /^Featured appearances: off · lead credits only$/],

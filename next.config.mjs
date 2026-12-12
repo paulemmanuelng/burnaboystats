@@ -22,6 +22,33 @@ if (!embedSlugs.length || embedSlugs.some((s) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.t
 }
 const EMBED_SLUG_PATTERN = embedSlugs.join("|");
 
+// Launch day (S2, handoff §8): the Afrobeats Board's pages moved to
+// faveiq.com/afrobeats, so each answers one 308 to its FaveIQ twin. They go
+// path for path, and Next carries the query string over. What moved, and
+// why each address goes where it does, is app/lib/faveiqMove.ts. Next can't
+// import that file here, so tests/faveiqMove.test.ts runs Next's own reading
+// of these rules and holds every moved address to faveiqMove.ts's answer.
+// Burna Boy's pairs stay, so the /compare rule's lookaheads leave
+// /compare/burna-boy-vs-<artist> and the reverse order alone. The reverse
+// order of every other pair is answered before these rules, by the generated
+// list, which sends it straight to the canonical order on FaveIQ.
+// /records/tours/revenue stays (reshaped); only its by-country page moved.
+const FAVEIQ = "https://faveiq.com";
+const FAVEIQ_REDIRECTS = [
+  { source: "/afrobeats/:path*", destination: `${FAVEIQ}/afrobeats/:path*`, permanent: true },
+  { source: "/compare", destination: `${FAVEIQ}/afrobeats/compare`, permanent: true },
+  {
+    source: "/compare/:path((?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)",
+    destination: `${FAVEIQ}/afrobeats/compare/:path`,
+    permanent: true,
+  },
+  {
+    source: "/records/tours/revenue/countries/:path*",
+    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path*`,
+    permanent: true,
+  },
+];
+
 // /<file>.csv → the path that file is published at, one per download in
 // app/lib/dataDownloads.ts (scripts/build-download-redirects.mjs), for
 // redirects() below. A source is read as a path pattern, so a name outside
@@ -302,9 +329,12 @@ const nextConfig = {
       // could mark only one of them). The redirect goes to the page.
       { source: "/music/albums", destination: "/music", permanent: true },
       // /compare/<a>-vs-<b> has one canonical order per pair; the other order
-      // redirects here, for the same reason as /tour. Generated from the data
-      // by scripts/build-compare-redirects.mjs.
+      // redirects to it, for the same reason as /tour: here for Burna Boy's
+      // pairs, straight to FaveIQ for every other pair. Generated from the
+      // data by scripts/build-compare-redirects.mjs. Before the block below,
+      // so a reverse order never takes the move's path-for-path rule first.
       ...comparePairRedirects,
+      ...FAVEIQ_REDIRECTS,
     ];
   },
 

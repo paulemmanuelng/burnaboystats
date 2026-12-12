@@ -112,7 +112,11 @@ function sectionProblems(docs: Pick<SearchDoc, "path" | "section">[]): string[] 
 
 describe("SH-20: search files each page where the menu does", () => {
   it("the premise: every row of the menu but Home has a page doc", () => {
-    const missing = navGroups.flatMap((g) => g.items.filter((r) => r.href !== "/" && !searchIndex.some((d) => d.path === r.href)).map((r) => r.href));
+    // A row that leads to FaveIQ (the board and the compare tool, since launch
+    // day, S2) is another site's page, which this search does not list.
+    const missing = navGroups.flatMap((g) =>
+      g.items.filter((r) => r.href !== "/" && r.href.startsWith("/") && !searchIndex.some((d) => d.path === r.href)).map((r) => r.href),
+    );
     expect(missing).toEqual([]);
   });
 
@@ -120,8 +124,11 @@ describe("SH-20: search files each page where the menu does", () => {
     expect(sectionProblems(searchIndex)).toEqual([]);
   });
 
-  it("the compare hub and the country boards sit with their 218 pair pages", () => {
-    expect(searchIndex.find((d) => d.path === "/compare/in")?.section).toBe("Compare");
+  // The compare hub, the country boards and all but Burna Boy's 19 pairs moved
+  // to FaveIQ on launch day (S2); his pairs are still filed under Compare.
+  it("Burna Boy's pair pages sit under Compare", () => {
+    expect(searchDocs("burna boy vs wizkid")[0]?.section).toBe("Compare");
+    expect(searchIndex.find((d) => d.path === "/compare/in")).toBeUndefined();
   });
 
   // The tags as shipped (app/lib/searchIndex.ts on origin/main, 8 Oct 2026).

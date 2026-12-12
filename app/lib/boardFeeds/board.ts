@@ -178,9 +178,12 @@ export function boardIndex() {
       pages: dated,
       artists,
       pairs: PAIRS,
+      // Each reverse order → its canonical slug, read off the 308s. Since
+      // launch day (S2) a moved pair's 308 is absolute, straight to FaveIQ
+      // (scripts/build-compare-redirects.mjs), so either prefix is stripped.
       pairOrder: comparePairRedirects.map((r) => ({
         from: r.source.replace(/^\/compare\//, ""),
-        to: r.destination.replace(/^\/compare\//, ""),
+        to: r.destination.replace(/^(?:https:\/\/faveiq\.com\/afrobeats)?\/compare\//, ""),
       })),
       countries,
       featuredPairs: featuredPairs().map(([a, b]) => ({ slug: pairSlug(a, b), a: a.slug, b: b.slug })),

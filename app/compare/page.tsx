@@ -31,6 +31,15 @@ const streamRatioBodies = `${streamRatioNames.slice(0, -1).join(", ")} and ${str
 // ZPAV's own 2 zł a single — ¶ too.)
 const joinNames = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const byName = (a: string, b: string) => a.replace(/^the /, "").localeCompare(b.replace(/^the /, ""));
+
+/** A link as the page drawing it prints it. Launch day (S2): the tool, the
+ *  country boards and every pair but Burna Boy's moved to FaveIQ, so a page
+ *  that stays here (his 19 pairs) points its links straight at FaveIQ
+ *  (siteHref, app/lib/faveiqMove.ts). A moved page keeps its links as they
+ *  were: it is never served now, and it stays the reference FaveIQ's feeds
+ *  are tested against. */
+type Go = (href: string) => string;
+const keep: Go = (h) => h;
 /** Bodies whose song levels are streams with no download-equivalence — priced at an assumed ratio, marked §. */
 const assumedNames = Object.values(CERT_THRESHOLDS).filter((t) => t.assumed).map((t) => nameOf(t.code)).sort(byName);
 /** Bodies that price albums but not singles — none since 23 Sep 2026, when
@@ -98,6 +107,7 @@ import {
   type ComparisonRow,
   type CountryLine,
 } from "../lib/certUnits";
+import { movedTo, siteHref } from "../lib/faveiqMove";
 
 /**
  * /compare — two artists, or two records, priced by the units behind their
@@ -281,7 +291,7 @@ function FoldedChips({ chips, label }: { chips: React.ReactNode[]; label: string
 }
 
 function Slot({
-  artist, release, priced, sp, side, mode, refused = false,
+  artist, release, priced, sp, side, mode, refused = false, go = keep,
 }: {
   artist: ComparableArtist | null;
   release: ComparableRelease | null;
@@ -294,6 +304,7 @@ function Slot({
    *  song" on its own kept a=b. (The same-record refusal keeps "Change song" —
    *  there the fix IS a different release.) */
   refused?: boolean;
+  go?: Go;
 }) {
   if (!artist) {
     // EVERY artist on the board, minus whoever is already on the other side —
@@ -312,7 +323,7 @@ function Slot({
             // the answer a screen below the fold.
             <Link
               key={o.slug}
-              href={`${href(sp, { [side]: o.slug })}#${otherSlug ? "result" : `slot-${side === "a" ? "b" : "a"}`}`}
+              href={go(`${href(sp, { [side]: o.slug })}#${otherSlug ? "result" : `slot-${side === "a" ? "b" : "a"}`}`)}
               className={styles.chip}
             >
               {o.name}
@@ -402,7 +413,7 @@ function Slot({
           artist's picker, an artist drops back to the suggestions. Without this
           the only way to change a side is editing the URL. */}
       <Link
-        href={clearHref(sp, side, Boolean(isSong), refused)}
+        href={go(clearHref(sp, side, Boolean(isSong), refused))}
         className={styles.slotClear}
         aria-label={isSong && !refused ? `Choose a different ${noun(mode)} by ${artist.name}` : `Choose a different artist`}
       >
@@ -420,7 +431,7 @@ function Slot({
  * ▴ open. The current mode is not a link (the segment's own rule) and wears
  * its ink fill. Remounted closed after a switch.
  */
-function ModeMenu({ items, current }: { items: ModeLink[]; current: Mode }) {
+function ModeMenu({ items, current, go = keep }: { items: ModeLink[]; current: Mode; go?: Go }) {
   const on = items.find((m) => m.key === current) ?? items[0];
   return (
     <details className={styles.modeMenu} key={current}>
@@ -436,7 +447,7 @@ function ModeMenu({ items, current }: { items: ModeLink[]; current: Mode }) {
             {m.key === current ? (
               <span className={`${styles.modeItem} ${styles.modeOn}`} aria-current="page">{m.long}</span>
             ) : (
-              <Link href={m.href} className={styles.modeItem}>{m.long}</Link>
+              <Link href={go(m.href)} className={styles.modeItem}>{m.long}</Link>
             )}
           </li>
         ))}
@@ -452,21 +463,21 @@ function ModeMenu({ items, current }: { items: ModeLink[]; current: Mode }) {
  * slot's own clear (no new link); its name is its visible text. Hidden above
  * 900, where the slots and the segment are the controls.
  */
-function ChangeRow({ sides, items, mode }: { sides: { name: string; href: string }[]; items: ModeLink[]; mode: Mode }) {
+function ChangeRow({ sides, items, mode, go = keep }: { sides: { name: string; href: string }[]; items: ModeLink[]; mode: Mode; go?: Go }) {
   return (
     <div className={styles.changeRow}>
       <div className={styles.changeLinks}>
         {sides.map((x, i) => (
           <Fragment key={i}>
             {i > 0 && <span className={styles.changeSep} aria-hidden="true">·</span>}
-            <Link href={x.href} className={styles.changeLink}>
+            <Link href={go(x.href)} className={styles.changeLink}>
               <span className={styles.changeName}>{x.name}</span>{" "}
               <span className={styles.changeWord}>Change</span>
             </Link>
           </Fragment>
         ))}
       </div>
-      <ModeMenu items={items} current={mode} />
+      <ModeMenu items={items} current={mode} go={go} />
     </div>
   );
 }
@@ -480,7 +491,7 @@ function ChangeRow({ sides, items, mode }: { sides: { name: string; href: string
  * shareable and still works with JavaScript off.
  */
 function SongPicker({
-  artist, side, sp, query, mode, landing,
+  artist, side, sp, query, mode, landing, go = keep,
 }: {
   artist: ComparableArtist;
   side: "a" | "b";
@@ -490,6 +501,7 @@ function SongPicker({
   /** Where a pick lands: "result" when it completes the pair, otherwise the
    *  other side's picker or, if no artist is chosen there yet, its slot. */
   landing: "result" | "pick-a" | "pick-b" | "slot-a" | "slot-b";
+  go?: Go;
 }) {
   const format = formatOf(mode);
   const field = side === "a" ? "qa" : "qb";
@@ -508,11 +520,11 @@ function SongPicker({
           <strong>{artist.name} holds no certified {noun(mode)} on this site</strong> — every one of{" "}
           {artist.releases.reduce((n, r) => n + r.certs.length, 0).toLocaleString("en-US")} certifications here is on a{" "}
           {noun(other)}.{" "}
-          <Link href={href(sp, { mode: other, sa: null, sb: null, qa: null, qb: null })} className={styles.pickChange}>
+          <Link href={go(href(sp, { mode: other, sa: null, sb: null, qa: null, qb: null }))} className={styles.pickChange}>
             Compare {noun(other, true)} instead
           </Link>{" "}
           or{" "}
-          <Link href={href(sp, { [side]: null, [target]: null, [field]: null })} className={styles.pickChange}>
+          <Link href={go(href(sp, { [side]: null, [target]: null, [field]: null }))} className={styles.pickChange}>
             change artist
           </Link>
         </p>
@@ -540,7 +552,7 @@ function SongPicker({
               : `${artist.name} · all ${all.length} certified\u00a0${noun(mode, true)}`}
         </span>
         <Link
-          href={href(sp, { [side]: null, [target]: null, [field]: null })}
+          href={go(href(sp, { [side]: null, [target]: null, [field]: null }))}
           className={styles.pickChange}
         >
           Change artist
@@ -548,7 +560,7 @@ function SongPicker({
         {/* The action carries the picker's fragment: a GET form keeps it when
             it builds the query, so the reload lands on the results, not the
             title. */}
-        <form method="get" action={`/compare#pick-${side}`} className={styles.search} role="search">
+        <form method="get" action={go(`/compare#pick-${side}`)} className={styles.search} role="search">
           {kept.map(([k, v]) => (
             <input key={k} type="hidden" name={k} value={v} />
           ))}
@@ -574,7 +586,7 @@ function SongPicker({
           chips={matches.map((r) => (
             <Link
               key={r.title}
-              href={`${href(sp, { [target]: r.title, [field]: null })}#${landing}`}
+              href={go(`${href(sp, { [target]: r.title, [field]: null })}#${landing}`)}
               className={styles.chip}
             >
               {keepParens(r.title)}
@@ -754,6 +766,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
 const boardCodes = new Set(certCountryCodes());
 
 export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path: string; leaf?: string; pairTitle?: string }) {
+  const go: Go = movedTo(path) === null ? siteHref : keep;
   const mode = readMode(one(sp.mode));
   const record = isRecordMode(mode);
   const format = formatOf(mode);
@@ -1043,7 +1056,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
   let acc = "";
   for (const seg of path.split("/").filter(Boolean)) {
     acc += `/${seg}`;
-    trail.push({ name: SEGMENT_LABELS[seg] ?? seg, item: `${siteUrl}${acc}` });
+    const to = go(acc);
+    trail.push({ name: SEGMENT_LABELS[seg] ?? seg, item: /^https?:\/\//.test(to) ? to : `${siteUrl}${to}` });
   }
   if (leaf) trail[trail.length - 1].name = leaf;
   // The phone back bar (J2-12, fixes 48 and 49): the page's own name, and the
@@ -1098,7 +1112,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
       {/* The toggles below are links, and on a pair page or a board they
           leave the route: this hands focus back to the one that was used. */}
       <KeepFocus />
-      <CompareBackBar {...backBar} />
+      <CompareBackBar {...backBar} href={go(backBar.href)} />
       {/* Desktop only: below 900px the back bar above stands in for it. */}
       <div className={styles.crumbs}>
         <BreadcrumbBar path={path} leaf={leaf} parents={[{ label: "Certifications", href: "/certifications" }]} />
@@ -1183,7 +1197,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                 <span className={styles.segShort} aria-hidden="true">{m.short}</span>
               </span>
             ) : (
-              <Link key={m.key} href={m.href} className={styles.segItem}>
+              <Link key={m.key} href={go(m.href)} className={styles.segItem}>
                 <span className={styles.segLong}>{m.long}</span>
                 <span className={styles.segShort} aria-hidden="true">{m.short}</span>
               </Link>
@@ -1195,17 +1209,17 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             subject, not two, and carries its own picker below. */}
         {!countryMode && (
           <div className={styles.slots}>
-            <Slot artist={a} release={songA} priced={c?.a ?? soloPriced ?? null} sp={sp} side="a" mode={mode} refused={sameArtist} />
+            <Slot artist={a} release={songA} priced={c?.a ?? soloPriced ?? null} sp={sp} side="a" mode={mode} refused={sameArtist} go={go} />
             <span className={styles.vs}>vs</span>
-            <Slot artist={b} release={songB} priced={c?.b ?? (sameArtist || !a ? soloPriced : null) ?? null} sp={sp} side="b" mode={mode} refused={sameArtist} />
+            <Slot artist={b} release={songB} priced={c?.b ?? (sameArtist || !a ? soloPriced : null) ?? null} sp={sp} side="b" mode={mode} refused={sameArtist} go={go} />
           </div>
         )}
 
         {record && a && !songA && (
-          <SongPicker artist={a} side="a" sp={sp} query={one(sp.qa) ?? ""} mode={mode} landing={songB ? "result" : b ? "pick-b" : "slot-b"} />
+          <SongPicker artist={a} side="a" sp={sp} query={one(sp.qa) ?? ""} mode={mode} landing={songB ? "result" : b ? "pick-b" : "slot-b"} go={go} />
         )}
         {record && b && !songB && (
-          <SongPicker artist={b} side="b" sp={sp} query={one(sp.qb) ?? ""} mode={mode} landing={songA ? "result" : a ? "pick-a" : "slot-a"} />
+          <SongPicker artist={b} side="b" sp={sp} query={one(sp.qb) ?? ""} mode={mode} landing={songA ? "result" : a ? "pick-a" : "slot-a"} go={go} />
         )}
 
         {/* Refusals come first: on a phone they were explaining themselves
@@ -1242,7 +1256,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                 <span className={styles.nameShort} aria-hidden="true">Features</span>
               </span>
               <Link
-                href={href(sp, { feat: includeFeatures ? "0" : null })}
+                href={go(href(sp, { feat: includeFeatures ? "0" : null }))}
                 scroll={false}
                 data-keep-focus="feat"
                 className={`${styles.switch} ${includeFeatures ? styles.switchOn : ""}`}
@@ -1256,7 +1270,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
           {!countryMode && (
             <span className={styles.control}>
               <span className={styles.controlName}>Nigeria</span>
-              <Link href={href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" })} scroll={false} data-keep-focus="ng" className={`${styles.switch} ${ngOn ? styles.switchOn : ""}`}>
+              <Link href={go(href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" }))} scroll={false} data-keep-focus="ng" className={`${styles.switch} ${ngOn ? styles.switchOn : ""}`}>
                 <span className={`${styles.dot} ${ngOn ? styles.dotOn : ""}`} />
                 <span className="visuallyHidden">Nigeria: </span>
                 {ngOn ? (ngParam ? "included" : "included · by default") : "separated"}
@@ -1280,7 +1294,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             <ul className={styles.featuredList}>
               {featuredPairs().map(([x, y]) => (
                 <li key={pairSlug(x, y)}>
-                  <Link href={`/compare/${pairSlug(x, y)}`} className={styles.featuredLink}>
+                  <Link href={go(`/compare/${pairSlug(x, y)}`)} className={styles.featuredLink}>
                     {x.name} <span className={styles.featuredVs}>vs</span> {y.name}
                   </Link>
                 </li>
@@ -1289,7 +1303,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             {/* The other way into the same corpus, and the crawl path to the
                 27 country boards. */}
             <p className={styles.featuredAside}>
-              Or pick a market — <Link href="/compare/in" className={`${styles.noteLink} proseLink`}>certified units country by country ↗</Link>
+              Or pick a market — <Link href={go("/compare/in")} className={`${styles.noteLink} proseLink`}>certified units country by country ↗</Link>
             </p>
           </section>
         )}
@@ -1415,7 +1429,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
               <span>{nameA} — {sideA?.nigeria.plaques ?? 0} cert{(sideA?.nigeria.plaques ?? 0) === 1 ? "" : "s"}{"\u00a0·"} {"at\u00a0least\u00a0"}{fmt(sideA?.nigeria.units ?? 0)}</span>
               <span>{nameB} — {sideB?.nigeria.plaques ?? 0} cert{(sideB?.nigeria.plaques ?? 0) === 1 ? "" : "s"}{"\u00a0·"} {"at\u00a0least\u00a0"}{fmt(sideB?.nigeria.units ?? 0)}</span>
             </div>
-            <Link href={href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" })} scroll={false} data-keep-focus="ng-strip" className={styles.ngAction}>
+            <Link href={go(href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" }))} scroll={false} data-keep-focus="ng-strip" className={styles.ngAction}>
               {ngOn ? "Separate Nigeria" : "Include Nigeria"}
             </Link>
           </section>
@@ -1425,6 +1439,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             them where the eye does: both changes, then the mode menu. */}
         {pairView && c && (
           <ChangeRow
+            go={go}
             sides={[
               { name: a!.name, href: clearHref(sp, "a", false, false) },
               { name: b!.name, href: clearHref(sp, "b", false, false) },
@@ -1502,7 +1517,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                     const m = countryMeta(r.country);
                     // The country's own board, when it has one: the rows named
                     // 23 markets and linked none of them (CC-09, 8 Oct 2026).
-                    const board = boardCodes.has(r.country) ? `/compare/in/${countrySlug(r.country)}` : null;
+                    const board = boardCodes.has(r.country) ? go(`/compare/in/${countrySlug(r.country)}`) : null;
                     return (
                       <tr key={marketKey(r.country, r.program)} role="row" className={r.country === "NG" && ngOn ? styles.ngRow : undefined}>
                         <td role="cell" className={styles.bfCountry}>
@@ -1537,7 +1552,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                         {/* Not scroll={false}: collapsing the table above the reader
                             clamped the page to its new bottom with this link under the
                             header. The fragment lands them at the top of the folded table. */}
-                        <Link href={`${href(sp, { all: null })}#country-table`} data-keep-focus="all" className={styles.showAll}>Show fewer</Link>
+                        <Link href={go(`${href(sp, { all: null })}#country-table`)} data-keep-focus="all" className={styles.showAll}>Show fewer</Link>
                       </td>
                     </tr>
                   )}
@@ -1559,7 +1574,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                             default navigation put the reader back at the top of
                             the page (scrollY 1600 → 43), losing the rows they
                             had just asked for. */}
-                        <Link href={href(sp, { all: "1" })} scroll={false} data-keep-focus="all" className={styles.showAll}>Show all</Link>
+                        <Link href={go(href(sp, { all: "1" }))} scroll={false} data-keep-focus="all" className={styles.showAll}>Show all</Link>
                       </td>
                     </tr>
                   ))}
@@ -1711,11 +1726,11 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                     .slice(0, 6)
                     .map((l) => (
                       <li key={l.href}>
-                        <Link href={l.href} className={styles.chip}>vs {l.name}</Link>
+                        <Link href={go(l.href)} className={styles.chip}>vs {l.name}</Link>
                       </li>
                     ))}
                 </ul>
-                <Link href={x.href} className={styles.allPairs}>
+                <Link href={go(x.href)} className={styles.allPairs}>
                   All {all.length} pairs <span aria-hidden="true">↗</span>
                 </Link>
               </nav>
@@ -1734,7 +1749,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
               Two artists priced against each other — the other {numberWord(comparableArtists.length - 2).toLowerCase()} are one tap
               away, each with a ledger you can bring back here.
             </p>
-            <Link href="/afrobeats" className="btn btnPrimary">The Afrobeats Board <span aria-hidden="true">↗</span></Link>
+            <Link href={go("/afrobeats")} className="btn btnPrimary">The Afrobeats Board <span aria-hidden="true">↗</span></Link>
           </section>
         )}
       </main>
