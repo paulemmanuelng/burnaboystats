@@ -57,7 +57,9 @@ describe("the generated roles are current", () => {
     // "B4 B4" and Ayra Starr's "treat u right" (TurnTable's own articles).
     // 117 -> 118 Burna Boy titles on 19 Nov 2026: "Bigger", the /music/bigger
     // song page (Grand Theft Auto VI: The Album; by its billing, no track yet).
-    expect(rows.length).toBe(118 + 730);
+    // 118 -> 119 Burna Boy titles on 12 Dec 2026: "Hello", the /music/hello
+    // song page (his single with No Limit, Tiakola and Skread, out 11 Dec).
+    expect(rows.length).toBe(119 + 730);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 
@@ -289,11 +291,14 @@ describe("coverage", () => {
 
 describe("Burna Boy's co-leads", () => {
   // Anchored here, not built from the data: his leads whose billing is not his
-  // own — 19 in the ledgers plus the "Darko" song page — and the acts the tag names.
+  // own — 19 in the ledgers plus the "Darko" and "Hello" song pages — and the
+  // acts the tag names. "Hello" joined on 12 Dec 2026: the single is on his own
+  // Spotify releases, billed No Limit, Tiakola, Burna Boy, Skread.
   const CO_LEADS: Record<string, string[]> = {
     "4 Kampé II": ["Joé Dwèt Filé"],
     Birthday: ["Fredo", "Steel Banglez"],
     "Coming Home": ["Usher"],
+    Hello: ["No Limit", "Tiakola", "Skread"],
     "Dai Dai": ["Shakira"],
     Darko: ["DJDS"],
     "Do I": ["Phyno"],
@@ -313,7 +318,7 @@ describe("Burna Boy's co-leads", () => {
     "Yaba Buluku (Remix)": ["DJ Tárico"],
   };
 
-  it("are exactly the twenty, each a lead billed to another act or co-billed", () => {
+  it("are exactly the twenty-one, each a lead billed to another act or co-billed", () => {
     expect(burnaCoLeadTitles().sort()).toEqual(Object.keys(CO_LEADS).sort());
     for (const [t, names] of Object.entries(CO_LEADS)) {
       expect(BURNA_ROLES[t].role, t).toBe("lead");

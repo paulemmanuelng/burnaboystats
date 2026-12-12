@@ -3,6 +3,7 @@
  "source": "open.spotify.com/artist/<id>/discography/all, list view, every tracklist read (Browser pane, read-only)",
  "artists": {
   "burna-boy": {"name": "Burna Boy", "spotifyArtistId": "3wcj11K77LjEY1PkEazffa", "readOn": "2026-10-07", "releases": [
+   {"id": "6gYV3JBdpOv1WAT92zGTfw", "title": "Hello", "meta": "Single • 2026 • 1 song", "tracks": ["Hello"], "readOn": "2026-12-12"},
    {"id": "0Q01cgQeoWTETkOvpoeng9", "title": "Dai Dai", "meta": "Single • 2026 • 4 songs", "tracks": ["Dai Dai", "Dai Dai - Spanish Version", "Dai Dai - Clean Bandit Remix", "Dai Dai - SPINALL Remix"]},
    {"id": "7tAs8IN3BDQjetpgCssUeU", "title": "Dai Dai (SPINALL Remix)", "meta": "Single • 2026 • 1 song", "tracks": ["Dai Dai - SPINALL Remix"]},
    {"id": "0x1Q0qm394QlhVrqdVMI5d", "title": "Birthday", "meta": "Single • 2026 • 1 song", "tracks": ["Birthday"]},

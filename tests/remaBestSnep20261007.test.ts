@@ -57,7 +57,17 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
 
   it("adds no plaque and no /updates line (a chart row; the feed is Burna Boy only)", () => {
     expect(rema.releases.some((r) => r.title === "Best")).toBe(false);
-    expect(updates.filter((u) => /tiakola/i.test(JSON.stringify(u)))).toEqual([]);
+    // Until 12 Dec 2026 this asked for no line naming Tiakola at all. Burna
+    // Boy's own single with him, "Hello", is a feed line now, so the guard
+    // names Rema's song: a line about "Best" with Rema or Tiakola in it.
+    const aboutBest = (text: string) => /[“"]Best[”"]/.test(text) && /\b(rema|tiakola)\b/i.test(text);
+    expect(updates.filter((u) => aboutBest(u.text))).toEqual([]);
+    // Controls: the line this guard exists to stop is caught; the shipped
+    // "Hello" line, which names Tiakola, is not.
+    expect(aboutBest("Rema and Tiakola's “Best” enters France's Top Singles at No. 30")).toBe(true);
+    const hello = updates.find((u) => u.href === "/music/hello");
+    expect(hello?.text).toMatch(/Tiakola/);
+    expect(aboutBest(hello!.text)).toBe(false);
   });
 
   it("dates both chart-printing pages to the read, without moving verifiedOn", () => {

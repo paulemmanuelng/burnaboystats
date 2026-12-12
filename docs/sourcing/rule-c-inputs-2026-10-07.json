@@ -784,6 +784,18 @@
   "Bigger": {
    "billing": "Burna Boy",
    "note": "billing \"Burna Boy\" (no Spotify track yet: the Grand Theft Auto VI: The Album page, open.spotify.com/album/5BYKG4MHfySZthe2W6r7n4, read by hand 19 Nov 2026, lists \"Bigger\", Burna Boy alone, at No. 13 with no track link before the album's release on 20 Nov 2026)"
+  },
+  "Hello": {
+   "spotifyId": "6QFXeM42zjNSjwodtLRndq",
+   "spotifyTitle": "Hello",
+   "firstListed": false,
+   "billing": "No Limit, Tiakola, Burna Boy & Skread",
+   "coLeadWith": [
+    "No Limit",
+    "Tiakola",
+    "Skread"
+   ],
+   "note": "read 12 Dec 2026 on Spotify, kworb (updated 2026/12/11) not listing it yet: the single's page (open.spotify.com/album/6gYV3JBdpOv1WAT92zGTfw) bills track 6QFXeM42zjNSjwodtLRndq to No Limit, Tiakola, Burna Boy, Skread, so he is not first-listed; the single is on his own releases (his discography, Singles and EPs, the same day), so Rule C files it lead, a co-lead"
   }
  },
  "board": {
