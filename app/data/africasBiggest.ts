@@ -429,19 +429,21 @@ interface EasRow {
   streamingOnly: boolean;
 }
 export const EAS_READING = {
-  readOn: "2026-11-04",
-  boardSize: 708,
-  shown: 3,
+  readOn: "2026-12-12",
+  boardSize: 733,
+  /** Paul, 12 Dec 2026: "also update eas units top 5". */
+  shown: 5,
   african: [
-    { name: "Burna Boy", country: "Nigeria", flag: "🇳🇬", eas: 15_672_000, rank: 530, stamped: "2026-11-02", streamingOnly: true },
-    { name: "Wizkid", country: "Nigeria", flag: "🇳🇬", eas: 15_266_000, rank: 539, stamped: "2026-11-02", streamingOnly: true },
-    { name: "Asake", country: "Nigeria", flag: "🇳🇬", eas: 11_445_000, rank: 652, stamped: "2026-09-18", streamingOnly: true },
-    { name: "Rema", country: "Nigeria", flag: "🇳🇬", eas: 10_091_000, rank: 706, stamped: "2026-11-02", streamingOnly: true },
+    { name: "Burna Boy", country: "Nigeria", flag: "🇳🇬", eas: 16_028_000, rank: 527, stamped: "2026-12-10", streamingOnly: true },
+    { name: "Wizkid", country: "Nigeria", flag: "🇳🇬", eas: 15_565_000, rank: 537, stamped: "2026-12-10", streamingOnly: true },
+    { name: "Asake", country: "Nigeria", flag: "🇳🇬", eas: 11_445_000, rank: 662, stamped: "2026-09-18", streamingOnly: true },
+    { name: "Tems", country: "Nigeria", flag: "🇳🇬", eas: 11_357_000, rank: 664, stamped: "2026-12-10", streamingOnly: true },
+    { name: "Rema", country: "Nigeria", flag: "🇳🇬", eas: 10_381_000, rank: 717, stamped: "2026-12-10", streamingOnly: true },
   ] as EasRow[],
   /** On the board above Burna Boy, and American: ChartMasters tags him United States. */
-  akon: { rank: 500, eas: 17_007_000 },
+  akon: { rank: 501, eas: 17_318_000 },
   /** Tagged Afrobeats by the board, and Colombian. */
-  afrobeatsTagged: { name: "Beéle", country: "Colombia", eas: 11_241_000 },
+  afrobeatsTagged: { name: "Beéle", country: "Colombia", eas: 11_466_000 },
 };
 
 /**
@@ -958,13 +960,13 @@ export const statBoxes: LeaderboardBox[] = [
         // calls the lead the count gives, as the trackers do — so no row
         // carries the mark now, though the loader below still honours one.
         entries: [
-          /* live:streams-2026-burna */ { name: "Burna Boy", value: "2.307B" },
-          /* live:streams-2026-wizkid */ { name: "Wizkid", value: "2.234B" },
-          /* live:streams-2026-tems */ { name: "Tems", value: "2.176B" },
-          /* live:streams-2026-asake */ { name: "Asake", value: "1.853B" },
-          /* live:streams-2026-tyla */ { name: "Tyla", value: "1.431B" },
+          /* live:streams-2026-burna */ { name: "Burna Boy", value: "2.405B" },
+          /* live:streams-2026-wizkid */ { name: "Wizkid", value: "2.331B" },
+          /* live:streams-2026-tems */ { name: "Tems", value: "2.249B" },
+          /* live:streams-2026-asake */ { name: "Asake", value: "1.931B" },
+          /* live:streams-2026-tyla */ { name: "Tyla", value: "1.469B" },
         ],
-        /* live:streams-2026-asof */ asOf: "2026-11-27",
+        /* live:streams-2026-asof */ asOf: "2026-12-11",
         inProgress: true,
         // {{billions2026}} and {{asOf2026}} are filled from the row itself at
         // load (see billionsSentence below), so the sentence follows the
@@ -1321,18 +1323,20 @@ export const statBoxes: LeaderboardBox[] = [
     /* Re-reading this board (moved out of the public source line on 1 Oct 2026,
        live debug: these were instructions to whoever re-reads the data, and
        the dropdown printed them to visitors).
-       - How it is read (8 Oct 2026, again 21 Oct and 4 Nov): the page's table is the
+       - How it is read (8 Oct 2026, again 21 Oct, 4 Nov and 12 Dec): the page's table is the
          chartmasters-data-table plugin (data-table="artist_top_cspc",
          server-side, 25 rows a page). Page it the way the page's own script
          does, POST /wp-admin/admin-ajax.php with action=cm_data_table and
          table=artist_top_cspc, and read every page: on 8 Oct, 41 pages, every
          response reporting total 1014; on 21 Oct, 29 pages, every response
          reporting total 706; on 4 Nov, 29 pages, every response reporting
-         total 708. robots.txt allows that path for "*".
+         total 708; on 12 Dec, 30 pages, every response reporting total 733.
+         robots.txt allows that path for "*".
          The 25 Sep Wayback snapshot carries the same table (695 rows).
          Sourcing note for the 21 Oct read:
          docs/sourcing/eas-board-2026-10-21.md; for the 4 Nov read,
-         docs/sourcing/BOARD-READINGS-2026-11-04.md.
+         docs/sourcing/BOARD-READINGS-2026-11-04.md; for the 12 Dec read,
+         docs/sourcing/eas-board-2026-12-12.md.
        - Read the rank from the g# column, not the # column. The leading # is a
          client-side row counter that resets to 1 under any search or filter,
          so a re-read that searches for a name and copies the first number will
@@ -1355,7 +1359,9 @@ export const statBoxes: LeaderboardBox[] = [
          all 309 names that left were below 10,000,000 on 8 Oct, Davido, Omah
          Lay and Fireboy DML among them; the page states no floor and gives no
          reason. Whether the board shows more than three rows is Paul's call;
-         `shown` holds it.
+         `shown` holds it. On 12 Dec he asked for the top five ("also update
+         eas units top 5"), and that day the board had exactly five African
+         artists, so all five show.
        - Check each row's identity by the Spotify id in its edit link against
          app/data/spotify.ts (8 Oct: all seven match; 21 Oct: all four match,
          and no other id in that file is on the board).
@@ -1394,6 +1400,19 @@ export const statBoxes: LeaderboardBox[] = [
          returns an African row, the same four. Asake's stamp
          and total still have not moved (g# 648 to 652). The board grew by two
          names, Lost Frequencies and Yandel.
+         4 Nov: 15,672,000 (530) to 15,266,000 (539), stamped 2 Nov, lead
+         406,000; Asake 11,445,000 (652), Rema 10,091,000 (706); Akon
+         17,007,000 (500); Beéle 11,241,000; 708 rows. By the 12 Dec read (the
+         board's dateModified 2026-12-12T21:09:16, streams stamped 10 Dec)
+         Burna gained 356,000 and Wizkid 299,000, so the lead is 463,000, and
+         Burna Boy is past 16,000,000. The board grew from 708 names to 733,
+         and "country:nigeria" now returns five: Tems arrived at 664, on
+         11,357,000, stamped 10 Dec, streaming-only (her Spotify id matches
+         app/data/spotify.ts). Of the 70 other searches run that day only
+         "country:niger" (a substring of Nigeria) returns an African row, the
+         same five. Asake's stamp and total still have not moved (g# 652 to
+         662). "genre:afrobeats" now returns Burna Boy, Beéle, Asake, Tems and
+         Rema: WizKid is no longer tagged Afrobeats.
        - Nationality decides who counts (Paul, 17 Sep 2026): an artist's
          nationality and where the career sits, not parentage or birthplace.
          Akon (rank 502, ahead of Burna Boy) is tagged United States by

@@ -1,0 +1,147 @@
+{
+  "$comment": "DIRECT TOOL READS WITH A PRINTED THROUGH-DATE. Read 12 Dec 2026 on ChartMasters' PLAYCOUNTS TOOL, signed in on Paul's own account, in the site's own browser; the agent read the pages on screen with a snippet (the Total row's cells). ROBOTS: chartmasters.org/robots.txt's 'User-agent: *' group disallows /spotify-streaming-numbers-tool/? for automated visitors, so Paul opened all five ?-URLs himself (artist_spotify_id=<id>, valid_as_of=20261210), each in its own tab; the agent did not navigate there. Every page printed 'Streams updated through December 10, 2026' and 'Audio streams for <artist>'; identity is from each page's own label and URL (its artist menu lists only the account's artist, Burna Boy). Each saved read is byte-identical to the page's own JSON (SHA-256 on both sides). WHY 10 Dec, not the Tool's Latest (11 Dec): kworb's newest pages at 21:12 UTC were stamped 2026/12/11 (Burna Boy, Wizkid, Asake, Tyla) and 2026/12/10 (Tems), and ChartMasters' day N pairs with kworb's page stamped N+1, so 10 Dec gives same-date pairs for four of five; Tems runs --kworb-frozen as on 18 Oct and 18 Nov. WHY NOW: Paul, 12 Dec, 'update all number on the website that needs chartsmaster to update'. The 2026 board had been held at its 27 Nov checkpoint (kworb skipped Burna Boy's 1 Dec page and Tems' 28 and 29 Nov pages, so no common day could be rolled), and the career total, published on a kworb raw plus the 18 Nov offset, had drifted above ChartMasters.",
+  "readOn": "2026-12-12",
+  "source": "ChartMasters Playcounts Tool",
+  "toolRead": {
+    "readOn": "2026-12-12",
+    "validAsOf": "20261210",
+    "through": "December 10, 2026",
+    "how": "Paul signed in to his own ChartMasters account in the site's own browser and opened the five ?-URLs at valid_as_of=20261210, each in its own tab.",
+    "labels": {
+      "burna-boy": "Audio streams for Burna Boy",
+      "wizkid": "Audio streams for Wizkid",
+      "tems": "Audio streams for Tems",
+      "asake": "Audio streams for Asake",
+      "tyla": "Audio streams for Tyla"
+    },
+    "totals": {
+      "burna-boy": 11605032592,
+      "wizkid": 12288167988,
+      "tems": 6690161467,
+      "asake": 4835217598,
+      "tyla": 5085063620
+    },
+    "last7Days": {
+      "burna-boy": 47540420,
+      "wizkid": 45292330,
+      "tems": 36878560,
+      "asake": 37914458,
+      "tyla": 19017999
+    },
+    "daily": {
+      "burna-boy": 6751589,
+      "wizkid": 6761283,
+      "tems": 5338369,
+      "asake": 5458517,
+      "tyla": 2807031
+    }
+  },
+  "latestCrossCheck": {
+    "$comment": "Not used as data. Burna Boy's Latest page, read first (through 11 Dec): its total less its own 11 Dec daily should equal the 10 Dec page's total.",
+    "through": "December 11, 2026",
+    "total": 11612839121,
+    "spotifyDaily": 7806529,
+    "totalLessDaily": 11605032592,
+    "tenDecPageTotal": 11605032592,
+    "difference": 0
+  },
+  "kworbStamps": {
+    "burna-boy": {
+      "lastUpdated": "2026-12-11",
+      "total": 11425833740,
+      "daily": 6636292
+    },
+    "wizkid": {
+      "lastUpdated": "2026-12-11",
+      "total": 11679000730,
+      "daily": 6340883
+    },
+    "tems": {
+      "lastUpdated": "2026-12-10",
+      "total": 6569758275,
+      "daily": 5433072
+    },
+    "asake": {
+      "lastUpdated": "2026-12-11",
+      "total": 4819339102,
+      "daily": 5590749
+    },
+    "tyla": {
+      "lastUpdated": "2026-12-11",
+      "total": 5077809702,
+      "daily": 2799929
+    }
+  },
+  "careerPair": {
+    "chartmasters": "December 10, 2026",
+    "kworbPage": "2026-12-11",
+    "kworbRaw": 11425833740
+  },
+  "offsetStep": {
+    "$comment": "The career offset's step from the 18 Nov pair, each side from its own read file, and kworb's pages between the two pairs as the stats bot banked them (each page's lastStamp in its commits). Days with no kworb page carry no daily: their streams show only in the next page's raw movement.",
+    "previousPair": {
+      "chartmasters": 11441034916,
+      "kworbPage": "2026-11-17",
+      "kworbRaw": 11242923091,
+      "offset": 198111825
+    },
+    "chartmastersGain": 163997676,
+    "kworbRawGain": 182910649,
+    "kworbPages": 22,
+    "daysWithoutAPage": [
+      "2026-11-24",
+      "2026-12-01"
+    ],
+    "kworbDailies": 146623350,
+    "rawAboveDailies": 36287299,
+    "pagesOffByMoreThanAMillion": {
+      "2026-11-23": 1050971,
+      "2026-11-25": 6537220,
+      "2026-11-27": -2366349,
+      "2026-11-30": 18765164,
+      "2026-12-02": 12265193
+    }
+  },
+  "artists": {
+    "burna-boy": {
+      "spotifyId": "3wcj11K77LjEY1PkEazffa",
+      "name": "Burna Boy",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Burna Boy', the Total row; see reads/2026-12-12.json)",
+      "days": {
+        "December 10, 2026": 11605032592
+      }
+    },
+    "wizkid": {
+      "spotifyId": "3tVQdUvClmAT7URs9V3rsp",
+      "name": "Wizkid",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Wizkid', the Total row; see reads/2026-12-12.json)",
+      "days": {
+        "December 10, 2026": 12288167988
+      }
+    },
+    "tems": {
+      "spotifyId": "687cZJR45JO7jhk1LHIbgq",
+      "name": "Tems",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Tems', the Total row; see reads/2026-12-12.json)",
+      "days": {
+        "December 10, 2026": 6690161467
+      }
+    },
+    "asake": {
+      "spotifyId": "3a1tBryiczPAZpgoZN9Rzg",
+      "name": "Asake",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Asake', the Total row; see reads/2026-12-12.json)",
+      "days": {
+        "December 10, 2026": 4835217598
+      }
+    },
+    "tyla": {
+      "spotifyId": "3SozjO3Lat463tQICI9LcE",
+      "name": "Tyla",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Tyla', the Total row; see reads/2026-12-12.json)",
+      "days": {
+        "December 10, 2026": 5085063620
+      }
+    }
+  }
+}

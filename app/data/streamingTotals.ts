@@ -19,7 +19,26 @@
 // to kworb's raw sum before writing this string. Never hand-edit either string —
 // the next bot run overwrites it. To move the figure, move the offset.
 //
-// CURRENT ANCHOR — 18 Nov 2026, ChartMasters' Playcounts Tool read directly
+// CURRENT ANCHOR — 12 Dec 2026, ChartMasters' Playcounts Tool read directly
+// (Paul's own account, the site's own browser: "Streams updated through
+// December 10, 2026"), on Paul's request of 12 Dec to update every number that
+// needs ChartMasters. kworb's raw sum had not fallen, but its 30 Nov page moved
+// 18,765,164 more than its own daily (titles entering its counted set), and
+// raw + 198,111,825 carried it:
+//
+//     ChartMasters through 10 Dec   11,605,032,592
+//     kworb raw, page 2026/12/11    11,425,833,740
+//     offset                           179,198,852
+//
+// A same-date pair for Burna Boy on a printed through-date, so nothing is
+// inferred. The −18,912,973 step is inside the script's 25M guard (no --force),
+// and --kworb-frozen changed Tems' 2026 ledger only (her kworb page was on
+// 10 Dec). Since the 18 Nov pair ChartMasters gained 163,997,676 and kworb's raw
+// sum 182,910,649, against its own dailies of 146,623,350 on its 22 pages
+// 11/18–12/11 (it built none for 24 Nov or 1 Dec).
+// docs/sourcing/chartmasters/reads/2026-12-12.json.
+//
+// The 18 Nov anchor, ChartMasters' Playcounts Tool read directly
 // (Paul's own account, the site's own browser: "Streams updated through
 // November 16, 2026"), because the bot's offset alarm had said since 16 Nov that
 // kworb's raw sum FELL (11,863,540 on its 15 Nov page, 27,362,216 by its 16 Nov
@@ -166,7 +185,7 @@
 // published figure.
 //
 // Method and full evidence: docs/sourcing/CAREER-STREAMS-OFFSET.md.
-export const spotifyTotalStreams = "11.62B";
+export const spotifyTotalStreams = "11.61B";
 
 /**
  * The day ChartMasters (its Playcounts Tool, or its public artist page) was last read to anchor the offset —
@@ -199,7 +218,7 @@ export const spotifyTotalStreams = "11.62B";
  * after four newer reads. Move it with every anchor read, and
  * tests/siteDebugWording.test.ts holds it to the newest read on file.
  */
-export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-11-18";
+export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-12-12";
 
 /**
  * The day the career total above was last published: the UTC day of the
@@ -220,7 +239,7 @@ export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-12";
 // and rounding the one live input forced its derived figures to be rounded too.
 // Both are written by the SAME metric on the same daily run, so they cannot
 // disagree with each other.
-export const spotifyTotalStreamsExact = "11,623,945,565";
+export const spotifyTotalStreamsExact = "11,605,032,592";
 
 // Every video on Burna Boy's own YouTube channel — the total its about page
 // prints for that channel alone, not his videos on other artists' channels.

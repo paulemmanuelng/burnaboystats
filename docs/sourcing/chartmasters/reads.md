@@ -285,3 +285,30 @@ One block per run of scripts/chartmasters-anchor.mjs — what was read, what was
 - Feeds: app/data/listeners.ts (whole list replaced, LISTENERS_READ_ON 2026-11-18), applied with `node scripts/listeners-apply.mjs`.
 - 18 of the 48 returning cities up, 30 down; 34 rank moves. Top city Lagos 1,482,824.
 - New in the top 50: Miami (#49) and Kuala Lumpur (#50); out: Itabuna and Lisbon. Miami's marker was placed by hand (−80.19, 25.76) before the apply; Kuala Lumpur, out on 4 Nov, is back on the row it carried through the 2 Oct reading (101.69, 3.14).
+
+## 2026-12-12
+
+- career total: offset 179,198,852 (ChartMasters through 2026-12-10 − kworb 2026-12-11); published 11,605,032,592 on kworb's 2026-12-11 page
+- burna-boy: 2026 ledger anchored at 2,405,479,918 through kworb's 2026-12-11 (was 2,306,582,592 through 2026-11-27)
+- wizkid: 2026 ledger anchored at 2,331,195,960 through kworb's 2026-12-11 (was 2,233,690,651 through 2026-11-27)
+- tems: 2026 ledger anchored at 2,248,936,489 through kworb's 2026-12-11 (was 2,176,258,046 through 2026-11-27)
+- asake: 2026 ledger anchored at 1,931,067,789 through kworb's 2026-12-11 (was 1,852,744,369 through 2026-11-27)
+- tyla: 2026 ledger anchored at 1,468,825,231 through kworb's 2026-12-11 (was 1,430,616,836 through 2026-11-27)
+- edit: app/data/streamingTotals.ts: "11.62B" → "11.61B"
+- edit: app/data/streamingTotals.ts: "11,623,945,565" → "11,605,032,592"
+- edit: app/data/streamingTotals.ts: "2026-12-12" → "2026-12-12"
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-tems */ 2.176B" → 2.249B"
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-asof */ 2026-11-27 → 2026-12-11
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-wizkid */ 2.234B" → 2.331B"
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-burna */ 2.307B" → 2.405B"
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-asake */ 1.853B" → 1.931B"
+- edit: app/data/africasBiggest.ts: /* live:streams-2026-tyla */ 1.431B" → 1.469B"
+- flags: run as `node scripts/chartmasters-anchor.mjs --kworb-frozen docs/sourcing/chartmasters/reads/2026-12-12.json` (a `--dry-run` first, 21:26:04 UTC, read the same five kworb pages to the unit). No `--force`: the offset step, −18,912,973, is inside the script's 25M guard.
+- frozen: `--kworb-frozen` for Tems alone. kworb's newest Tems page was stamped 2026/12/10 at 21:12 and 21:26 UTC (the other four 2026/12/11), so her ledger is anchored on 11 Dec with no 11 Dec page; her lastStamp stays on the 10 Dec page and her dailies resume from the first page stamped after 2026/12/11. Burna Boy's career pair and the other four ledgers are same-date day-N ↔ page-N+1 pairs, so their lines carry no frozen caveat.
+- read: ChartMasters' PLAYCOUNTS TOOL, signed in on Paul's own account in the site's own browser. Paul opened all five ?-URLs himself at valid_as_of=20261210, each in its own tab (robots.txt bars them for automated visitors; the agent did not navigate there), and the agent read each page's Total row with a snippet. Every page printed 'Streams updated through December 10, 2026' and 'Audio streams for <artist>'; identity is from each page's own label and URL. Each saved read is byte-identical to the page's own JSON (SHA-256 computed in the page and on disk). Cross-check, not used: Burna Boy's Latest page (through 11 Dec, 11,612,839,121, daily 7,806,529) less its own 11 Dec daily equals the 10 Dec page's 11,605,032,592 to the unit.
+- why 10 Dec: kworb's newest pages at the read were stamped 2026/12/11 (Burna Boy, Wizkid, Asake, Tyla), and ChartMasters' day N pairs with kworb's page stamped N+1; the Tool's Latest (11 Dec) would have had no page to pair with until kworb builds its 12 Dec pages.
+- offset: −18,912,973 against the 18 Nov pair (the read file's `offsetStep`). ChartMasters gained 163,997,676 (16 Nov → 10 Dec). kworb's raw sum gained 182,910,649 (pages 11/17 → 12/11; it built none for 24 Nov or 1 Dec), 36,287,299 more than the 22 dailies on its pages 11/18–12/11 (146,623,350). By page: the 30 Nov page moved 18,765,164 more than its daily, in one day (titles entering kworb's counted set); the 2 Dec and 25 Nov pages each carry a day with no page of its own (1 Dec, 24 Nov) and moved 12,265,193 and 6,537,220 more than their dailies; 23 Nov +1,050,971; 27 Nov −2,366,349; the other 17 pages +35,100 net. ChartMasters' gain is 17,374,326 above kworb's 22 dailies: the two days without a page, at roughly their neighbours' 6.0M and 6.4M, and about 5M besides. A step like kworb's 30 Nov one would have put it some 31M above them, so ChartMasters took none, and from that page the published total ran about that much above ChartMasters until this read.
+- why: Paul, 12 Dec, 'update all number on the website that needs chartsmaster to update'. The 2026 board had been held at its 27 Nov checkpoint since 28 Nov: kworb never built Burna Boy's 1 Dec page or Tems' 28 and 29 Nov pages, so no common day could be rolled for all five. Paul's rule of 14 Oct, 'use chartmasters for all 5': all five together, on one read.
+- stamps: the five ledgers' lastSeenValue, lastSeenAt and lastChanged set by hand to their new values and 2026-12-12, as a publish sets them (the script stamps only the career total).
+- watch: Tems' first banked daily after 11 Dec should be ONE day of ChartMasters' (her next page carries 11 Dec's streams; 10 Dec's are inside the anchor), not two.
+- listeners: the same day's cities read is NOT in this change: its map layout fails tests (London #2 → #4) and ships separately.

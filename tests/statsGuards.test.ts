@@ -52,7 +52,20 @@ describe("a running-year total is a ledger of dated dailies, never a run-date su
     }
   });
 
-  it("the anchor is ChartMasters through 16 Nov 2026 minus each 2025 close, and the ledger only ever moves forward from it", () => {
+  it("the anchor is ChartMasters through 10 Dec 2026 minus each 2025 close, and the ledger only ever moves forward from it", () => {
+    // Re-anchored 12 Dec 2026 (docs/sourcing/chartmasters/reads/2026-12-12.json),
+    // all five on one read with the career offset, on ChartMasters' Playcounts
+    // Tool read directly (Paul's own account; Paul opened all five pages, and
+    // every one printed "Streams updated through December 10, 2026", so nothing
+    // is inferred). Why: Paul asked on 12 Dec to update every number that needs
+    // ChartMasters; the board had been held at its 27 Nov checkpoint since 28 Nov
+    // (kworb never built Burna Boy's 1 Dec page or Tems' 28 and 29 Nov pages), and
+    // kworb's 30 Nov page had moved its raw sum 18,765,164 more than its own daily.
+    // Each 10 Dec total minus its 2025 close, dated by kworb's 11 Dec pages (N+1),
+    // Tems with --kworb-frozen (her page was on 10 Dec). Pinned by relation to the
+    // read and the closes, with the 18 Nov anchors (the same relation on
+    // reads/2026-11-18.json) as the negative control.
+    //
     // Re-anchored 18 Nov 2026 (docs/sourcing/chartmasters/reads/2026-11-18.json),
     // all five on one read with the career offset, on ChartMasters' Playcounts
     // Tool read directly (Paul's own account; every page printed "Streams
@@ -165,8 +178,8 @@ describe("a running-year total is a ledger of dated dailies, never a run-date su
     // table, re-anchored 17 Sep (1,810,927,983 / 1,808,204,727 /
     // 1,807,644,361 / 1,460,097,619 / 1,208,808,241); the 10 Sep one is in
     // docs/sourcing/STREAMS-2026-ANCHOR.md.
-    const read = JSON.parse(readFileSync(join(process.cwd(), "docs", "sourcing", "chartmasters", "reads", "2026-11-18.json"), "utf8"));
-    const read1018 = JSON.parse(readFileSync(join(process.cwd(), "docs", "sourcing", "chartmasters", "reads", "2026-10-18.json"), "utf8"));
+    const read = JSON.parse(readFileSync(join(process.cwd(), "docs", "sourcing", "chartmasters", "reads", "2026-12-12.json"), "utf8"));
+    const read1118 = JSON.parse(readFileSync(join(process.cwd(), "docs", "sourcing", "chartmasters", "reads", "2026-11-18.json"), "utf8"));
     const closes = JSON.parse(readFileSync(join(process.cwd(), "docs", "sourcing", "chartmasters", "closes-2025.json"), "utf8"));
     const slug: Record<string, string> = {
       "streams-2026-burna": "burna-boy",
@@ -183,22 +196,22 @@ describe("a running-year total is a ledger of dated dailies, never a run-date su
     };
     for (const m of group) {
       const days = Object.keys(read.artists[slug[m.id]].days);
-      expect(days, `${m.id}: one day per artist on one read`).toEqual(["November 16, 2026"]);
+      expect(days, `${m.id}: one day per artist on one read`).toEqual(["December 10, 2026"]);
       const total = read.artists[slug[m.id]].days[days[0]];
       expect(typeof total, m.id).toBe("number");
       // The Tool printed the day: the total is its Total row, through that day.
       expect(read.toolRead.through, m.id).toBe(days[0]);
       expect(read.toolRead.totals[slug[m.id]], m.id).toBe(total);
       expect(m.anchor, m.id).toMatchObject({ date: nextIso(days[0]), value: total - closes[slug[m.id]].close });
-      expect(m.anchor.date, m.id).toBe("2026-11-17");
-      expect(m.anchor.source, `${m.id}: anchored from the 18 Nov read`).toContain(`read ${read.readOn}`);
-      // Negative control: the 18 Oct anchor, the same relation on its own read
-      // (ChartMasters through 16 Oct minus the close, dated 17 Oct), is not this one.
-      const replaced = read1018.artists[slug[m.id]].days["October 16, 2026"] - closes[slug[m.id]].close;
+      expect(m.anchor.date, m.id).toBe("2026-12-11");
+      expect(m.anchor.source, `${m.id}: anchored from the 12 Dec read`).toContain(`read ${read.readOn}`);
+      // Negative control: the 18 Nov anchor, the same relation on its own read
+      // (ChartMasters through 16 Nov minus the close, dated 17 Nov), is not this one.
+      const replaced = read1118.artists[slug[m.id]].days["November 16, 2026"] - closes[slug[m.id]].close;
       expect(m.anchor.value, m.id).not.toBe(replaced);
-      expect(m.anchor.date, m.id).not.toBe(nextIso("October 16, 2026"));
-      expect(m.anchor.value - replaced, `${m.id}: 31 days of streams, not a restatement`).toBeGreaterThan(31 * 2_000_000);
-      expect(m.anchor.value - replaced, m.id).toBeLessThan(31 * 9_000_000);
+      expect(m.anchor.date, m.id).not.toBe(nextIso("November 16, 2026"));
+      expect(m.anchor.value - replaced, `${m.id}: 24 days of streams, not a restatement`).toBeGreaterThan(24 * 2_000_000);
+      expect(m.anchor.value - replaced, m.id).toBeLessThan(24 * 9_000_000);
       expect(m.checkpoint.date >= m.anchor.date, `${m.id}: the checkpoint cannot precede the anchor`).toBe(true);
       expect(m.checkpoint.value >= m.anchor.value, m.id).toBe(true);
       for (const d of Object.keys(m.readings ?? {})) expect(d > m.checkpoint.date, `${m.id}: a daily on or before the checkpoint is already inside it`).toBe(true);
