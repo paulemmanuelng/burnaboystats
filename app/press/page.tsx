@@ -199,6 +199,24 @@ const trustProse = (link: string) => (
   </>
 );
 
+// The site's one piece of borrowed art (Paul, 12 Dec 2026). Where a computer
+// draws no flags of its own, FlagEmojiPolyfill swaps in Twemoji's, from the
+// font country-flag-emoji-polyfill ships, and Twemoji's licence, CC BY 4.0,
+// asks for a credit and a link to the licence (the package's LICENSE.md).
+const flagsProse = (link: string) => (
+  <>
+    On computers with no flag pictures of their own, the flags on this site are{" "}
+    <a href="https://github.com/twitter/twemoji" rel="noopener" target="_blank" className={link}>
+      Twemoji
+    </a>
+    , by Twitter, Inc. and other contributors, used under{" "}
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank" className={link}>
+      CC BY 4.0
+    </a>
+    , from TalkJS&apos;s flags-only font.
+  </>
+);
+
 export default function PressPage() {
   const webPageJsonLd = {
     "@context": "https://schema.org",
@@ -245,6 +263,7 @@ export default function PressPage() {
         embedsProse={embedsProse}
         embedAsset={embedAsset}
         trustProse={trustProse}
+        flagsProse={flagsProse}
       />
 
       <div className={styles.desktopOnly}>
@@ -367,6 +386,7 @@ export default function PressPage() {
         <section className={`${styles.wrap} ${styles.sectionPad}`} aria-labelledby="trust">
           <h2 id="trust" className={styles.h2}>Why the numbers hold up</h2>
           <p className={styles.p}>{trustProse(styles.link)}</p>
+          <p className={styles.small}>{flagsProse(styles.link)}</p>
         </section>
 
         {/* ── Stat cards and live boxes ───────────────────────── */}

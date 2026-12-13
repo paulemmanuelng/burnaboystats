@@ -44,6 +44,7 @@ export default function MobilePress({
   embedsProse,
   embedAsset,
   trustProse,
+  flagsProse,
 }: {
   /** The ISO day the data was last reviewed (provenanceSpecs reviewedOn). */
   reviewedOn: string;
@@ -74,6 +75,8 @@ export default function MobilePress({
   /** The embed box shown live under its h2, at its own published size. */
   embedAsset: { slug: string; width: number; height: number; title: string };
   trustProse: Prose;
+  /** Twemoji's credit for the flags some computers draw with its font. */
+  flagsProse: Prose;
 }) {
   // A link in running prose: gold, with the site's in-text underline
   // (globals.css, the .proseLink rule: 1px, 2px offset).
@@ -212,6 +215,7 @@ export default function MobilePress({
         <section aria-labelledby="m-trust">
           <h2 id="m-trust" className={styles.h2}>Why the numbers hold up</h2>
           <p className={styles.p}>{trustProse(link)}</p>
+          <p className={styles.small}>{flagsProse(link)}</p>
         </section>
       </div>
     </div>
