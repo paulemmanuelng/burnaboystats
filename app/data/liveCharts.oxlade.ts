@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-12";
+  export const liveChartsUpdated = "2026-12-13";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-12T09:41Z";
+  export const liveChartsBuiltAt = "2026-12-13T04:33Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","iTunes"];
@@ -64,20 +64,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 6,
-            "movement": 170
+            "position": 18,
+            "movement": -16
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
             "position": 42,
-            "movement": 1
+            "movement": 0
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 55,
-            "movement": 0
+            "position": 52,
+            "movement": 3
           },
           {
             "country": "GM",
@@ -88,8 +88,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 75,
-            "movement": -2
+            "position": 83,
+            "movement": -7
           }
         ]
       }
@@ -97,27 +97,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/81015160c51d43ed5f8e15f07f39e9c0/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "DKT",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 78,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-12",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/736bc83960f36a6abbafd16418af709d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "How Can I Forget",
@@ -129,8 +108,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 79,
-            "movement": 23
+            "position": 104,
+            "movement": -25
           }
         ]
       }
@@ -149,8 +128,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 195,
-            "movement": -24
+            "position": 174,
+            "movement": 21
           }
         ]
       }
