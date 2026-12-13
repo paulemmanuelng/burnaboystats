@@ -38,7 +38,7 @@ import { REVENUE_BODY, REVENUE_EDITED_ON, REVENUE_READ_ON, REVENUE_STAMP, revenu
 import { getStatCards } from "../app/lib/statCards";
 import { homeScoreboard } from "../app/lib/homeScoreboard";
 import { tours, festivals, otherShows, concerts, upcomingShows, TOURS_EDITED_ON } from "../app/data/tours";
-import { SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA } from "./fixtures/shippedOctoberShows";
+import { SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA, SHIPPED_RLI_FESTIVAL_NOTE } from "./fixtures/shippedOctoberShows";
 import { performedCountries } from "../app/data/performedCountries";
 import { tourMapCountries } from "../app/lib/tourMapData";
 import { searchDocs } from "../app/lib/searchIndex";
@@ -431,8 +431,17 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // 17/21 report of that day); the stamp moved.
     // Re-pinned 13 Dec 2026: Rolling Loud India (12 Dec 2026) was played and
     // left the announced list for the festivals headlined, and India joined
-    // the countries he has performed in; the stamp moved.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "8b0be8cbd8d49fbb", stamp: "2026-12-13" });
+    // the countries he has performed in; the stamp moved. Re-pinned again the
+    // same day: its festivals note names Gunna, not Skepta, beside Karan
+    // Aujla at the top of the Sunday, as the festival's own page bills it;
+    // the stamp was already that day.
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "6081f100ad5517bc", stamp: "2026-12-13" });
+    // Negative control for the Sunday edit: with the festivals note as #569
+    // shipped it, the data prints the first 13 Dec fingerprint, so that edit
+    // alone moved it.
+    const festivalsAsShipped = festivals.map((f) => (f.name === "Rolling Loud India" ? { ...f, note: SHIPPED_RLI_FESTIVAL_NOTE } : f));
+    expect(festivalsAsShipped.filter((f, i) => f !== festivals[i])).toHaveLength(1);
+    expect(print({ tours, festivals: festivalsAsShipped, otherShows, concerts, upcomingShows, performedCountries })).toBe("8b0be8cbd8d49fbb");
     // Negative control for the 13 Dec edit: with the row back in the
     // announced list as it shipped (tests/fixtures/shippedOctoberShows.ts),
     // and neither the festival row nor India, the data prints the 13 Nov
