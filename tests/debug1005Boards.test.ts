@@ -426,8 +426,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // in Portugal (Audiogest's emailed replies, Paul's ruling) — "On the Low" and
     // "For My Hand" (Burna Boy) and "Soundgasm" (Rema), none shared. 1,264
     // since 9 Dec 2026: "Bank On It" in New Zealand (Burna Boy, RMNZ), a record
-    // no other artist holds.
-    expect(records).toBe(1_264);
+    // no other artist holds. 1,265 since 13 Dec 2026: "Playboy" in the United
+    // Kingdom (Fireboy DML, BPI Silver read by Paul by hand), a record no other
+    // artist holds.
+    expect(records).toBe(1_265);
     expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);
   });

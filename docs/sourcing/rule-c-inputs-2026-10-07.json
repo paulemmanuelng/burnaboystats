@@ -1483,7 +1483,7 @@
     "spotifyTitle": "Mood (feat. BNXN)",
     "firstListed": true
    },
-   "Energy": {
+   "Energy (Stay Far Away) (w/ Skepta)": {
     "spotifyId": "11RIJRbBfyLlJut96itSFd",
     "spotifyTitle": "Energy (Stay Far Away)",
     "firstListed": false
@@ -1676,6 +1676,11 @@
    "Don't Care": {
     "spotifyId": "1t6yJs1WSeetp1OdFf9oHJ",
     "spotifyTitle": "Don't Care",
+    "firstListed": true
+   },
+   "Energy": {
+    "spotifyId": "6GxsePQAbaPlzWefozE62n",
+    "spotifyTitle": "Energy",
     "firstListed": true
    },
    "Everyday": {

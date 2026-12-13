@@ -59,7 +59,10 @@ describe("the generated roles are current", () => {
     // song page (Grand Theft Auto VI: The Album; by its billing, no track yet).
     // 118 -> 119 Burna Boy titles on 12 Dec 2026: "Hello", the /music/hello
     // song page (his single with No Limit, Tiakola and Skread, out 11 Dec).
-    expect(rows.length).toBe(119 + 730);
+    // 730 -> 731 board titles on 13 Dec 2026: Wizkid's "Energy" (S2, his own;
+    // TCSN files its Nigerian Silver to him alone) split from "Energy (Stay Far
+    // Away) (w/ Skepta)", the 2018 Skepta & Wizkid single.
+    expect(rows.length).toBe(119 + 731);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 

@@ -752,6 +752,18 @@ export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
  *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead. */
 export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
 
+/** Fireboy DML, 13 Dec 2026. The BPI's register, read by Paul by hand: his
+ *  screenshot of bpi.co.uk's Certified Awards, searched for Fireboy DML and
+ *  sorted Certified (Newest). Its first card is new to the board: "FIREBOY DML |
+ *  PLAYBOY | Single | YBNL NATION | Latest Certification 27.11.2026 | Released
+ *  25.03.2022 | Silver", the 2022 single, which TurnTable files as a single too
+ *  ("Playboy", Fireboy DML, 2× Platinum). 36 -> 37, no new country. The second,
+ *  "FIREBOY DML & ED SHEERAN | PERU | 3x Platinum | 17.10.2025", is here already;
+ *  a third, "FIREBOY DML & ASAKE", ran off the screen, older than both by the
+ *  sort. His hook names "Playboy" from this day, so it stays true.
+ *  docs/sweeps/fireboy-dml-certifications-v1.md. */
+export const AFROBEATS_VERIFIED_ON_36 = "2026-12-13";
+
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
  *  Burna Boy and all nineteen board artists, every issuing body the site
@@ -1367,7 +1379,14 @@ export const afrobeatsArtists: AfroArtist[] = [
       // count holds, and Music Canada's single Platinum adds 40,000 units on /compare.
       { title: "Joro", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/20/05/17/200517ab-c3a3-b833-74b3-9bb3399c780c/886447834886.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Platinum" },{ c: "UK", level: "Silver" }] },
       { title: "Mood", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad33274548de3455303618bb650b6d86/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] },
-      { title: "Energy", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Platinum" }, { c: "NZ", level: "Gold" }, { c: "NG", level: "Silver" }] },
+      // Two records called Energy, split 13 Dec 2026. The UK Platinum (BPI:
+      // "SKEPTA & WIZKID | ENERGY (STAY FAR AWAY) | Platinum | 31.03.2023",
+      // released 19.06.2018) and the NZ Gold (RMNZ, 19 Sep 2024: "Skepta And
+      // WizKid | Energy (Stay Far Away)") are the 2018 Boy Better Know single,
+      // with that single's cover (Apple Music album 1400760994). The Nigerian
+      // Silver is TCSN's "Energy (Wizkid) | Wizkid": Wizkid's own Energy on S2
+      // (2023), no Skepta, so it has its own row with the Nigerian Silvers below.
+      { title: "Energy (Stay Far Away) (w/ Skepta)", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a3/81/bf/a381bfbd-fd5d-6649-c215-b4882a65ff49/192562702512.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Platinum" }, { c: "NZ", level: "Gold" }] },
       { title: "Smile", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "NG", level: "Silver" }] },
       { title: "2 Sugar", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "CA", level: "Gold" }] },
       { title: "Longtime", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "NG", level: "Silver" }] },
@@ -1410,6 +1429,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Wow (ft. Skepta & Naira Marley)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7d77b7f20e02f5d0d362f3c737d2ae50/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Balance", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Don't Care", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/12/b9/ad12b9d8-e896-5e36-6ef9-cec448a586e0/196872578911.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
+      { title: "Energy", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Everyday", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Flower Pads", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Frames (Who's Gonna Know)", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
@@ -1536,7 +1556,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Checklist", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e3/6a/7f/e36a7feb-468a-d7d0-4431-97bc75f6455e/886447381151.jpg/300x300bb.jpg", entries: [{ c: "LT", peak: 46 }, { c: "IE", peak: 76 }, { c: "SK", peak: 86 }, { c: "UK", peak: 98 }] },
       { title: "Dynamite", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8e/dc/d6/8edcd6ad-068b-b33f-0f13-44e20e07bdbe/196873431987.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 13 }] },
       { title: "G Love", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9e/a9/4e/9ea94e1e-4660-1d37-6296-389df09e4085/888915614945_cover.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 28 }] },
-      { title: "Energy", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 59 }, { c: "NG", peak: 15 }] },
+      // Energy (Stay Far Away), Skepta & Wizkid (2018): UK #59. The Nigerian 15
+      // that sat on this row until 13 Dec 2026 is TurnTable's "Energy — Wizkid",
+      // the S2 song (TurnTable's chart starts 5 Nov 2020): its own row below.
+      { title: "Energy (Stay Far Away)", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a3/81/bf/a381bfbd-fd5d-6649-c215-b4882a65ff49/192562702512.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 59 }] },
       { title: "I Like", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e0/b5/1f/e0b51fd9-77ff-5696-26c7-f2a47cd7d9d0/190295392284.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 74 }] },
       { title: "System", kind: "Singles", entries: [{ c: "GLBX", peak: 179 }, { c: "NG", peak: 36 }] },
       { title: "Sundown", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/68ef927599933cc3f45fcf8af23c5ac5/500x500-000000-80-0-0.jpg", entries: [{ c: "SE", peak: 51 }] },
@@ -1584,6 +1607,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Wow", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Apala Disco (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/4e44b886a595181a9bc06efabd864b89/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Break Me Down", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2538836fe7ba780c5a3a4c04aef4fac5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
+      { title: "Energy", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Loju", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/313938ed0142dc72cae297965232511a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 17 }] },
       { title: "Soji", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2538836fe7ba780c5a3a4c04aef4fac5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 17 }] },
       { title: "Anoti", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad33274548de3455303618bb650b6d86/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 18 }] },
@@ -3176,18 +3200,22 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Adedamola Oyinlola Adefolahan",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "“Peru” is Diamond in France and 3× Platinum in the UK — and every certification outside Nigeria is for it or “Bandana”.",
+    hook: "“Peru” is Diamond in France and 3× Platinum in the UK — and every certification outside Nigeria is for it, “Bandana” or “Playboy”.",
     spotifyId: "75VKfyoBlkmrJFDqo1o2VY",
     wikipedia: "https://en.wikipedia.org/wiki/Fireboy_DML",
     image: "https://i.scdn.co/image/ab6761610000e5eb0a244d35a311e51fcbf794d4",
-    verifiedOn: AFROBEATS_VERIFIED_ON_7,
+    verifiedOn: AFROBEATS_VERIFIED_ON_36,
     swept: true,
     chartPublished: { entries: 81, territories: 15, no1s: 2 },
     releases: [
       { title: "Bandana", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3a0ea8b02098effdf5ecce496d515176/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 7 }, { c: "US", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "NZ", level: "Gold" }] },
       { title: "Dealer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/149a623f2423b057b53f3c8082f52464/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
       { title: "Peru", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/4ab733790d692331a550d79a27e254ae/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 3 }, { c: "FR", level: "Diamond" }, { c: "US", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "NZ", level: "Platinum" }] },
-      { title: "Playboy", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
+      // 🇬🇧 Silver, 13 Dec 2026: the BPI's own card, read by Paul by hand — "FIREBOY
+      // DML | PLAYBOY | Single | YBNL NATION | Latest Certification 27.11.2026 |
+      // Released 25.03.2022 | Silver". The 2022 single, as TurnTable's 🇳🇬 rows are
+      // ("Playboy", Fireboy DML, format Single): one record, one row.
+      { title: "Playboy", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Silver" }] },
       { title: "All Of Us (Ashawo)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/48963b4c8969105192017e3dbe543fc9/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Everyday", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/86d8d6db321a04e6b49342da728b2e58/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "History", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a0db260ae940d4870a73c5a735408d67/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -3218,7 +3246,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Dealer", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/149a623f2423b057b53f3c8082f52464/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "adedamola", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/a687087e03dff683b56b53044b52c551/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "Uptown Disco", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d54453224f17a5f5271d50f793fca7b/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 6 }] },
-      { title: "Playboy", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 8 }, { c: "US", peak: 123 }] },
+      // The album's own cover since 13 Dec 2026 (Apple Music album 1633281947, ℗ 2022
+      // YBNL Nation / EMPIRE). Until then this row showed the "Playboy" single's,
+      // which stays on the single's two rows.
+      { title: "Playboy", kind: "Albums", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f3/e9/34/f3e93478-8d0e-b366-55c1-bfc05d2f4e0b/194690888939_cover.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 8 }, { c: "US", peak: 123 }] },
       { title: "iseoluwa", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/a687087e03dff683b56b53044b52c551/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 8 }] },
       { title: "Vex For U", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/05c226d5c2a070709a27f6e335ac7b67/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 9 }] },
       { title: "Everyday", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/86d8d6db321a04e6b49342da728b2e58/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 10 }] },
