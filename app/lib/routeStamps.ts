@@ -7,7 +7,7 @@ import { LIVE_BOARDS } from "../data/liveBoards";
 import { liveChartsBuiltAt, liveChartsUpdated } from "../data/liveCharts";
 import { LISTENERS_READ_ON } from "../data/listeners";
 import { REVENUE_STAMP } from "./revenueSource";
-import { TOURS_EDITED_ON } from "../data/tours";
+import { FESTIVALS_VERIFIED_ON, TOURS_EDITED_ON } from "../data/tours";
 import { CERTS_STAMP } from "../data/certifications";
 import { CHARTS_STAMP } from "../data/charts";
 import { AWARDS_EDITED_ON } from "../data/awards";
@@ -230,6 +230,13 @@ const contentStamp: Record<string, string> = {
   // 15 Aug while printing Dublin's 4 Oct night).
   "/records/tours": [TOURS_EDITED_ON, REVENUE_STAMP].sort().at(-1)!,
   "/records/tours/map": [TOURS_EDITED_ON, REVENUE_STAMP].sort().at(-1)!,
+  // The festivals page prints the tour data's edit day as its "Updated"
+  // stamp (festivalsP1, the tours family's P1) and the festival list's
+  // verification month in its source note, so it is dated by the later of
+  // the two. It had no row: the sitemap fell back to its newest feed entry
+  // and said 17 Sep 2026 while the page said "Updated 13 Dec 2026"
+  // (found 13 Dec 2026).
+  "/records/tours/festivals": [TOURS_EDITED_ON, FESTIVALS_VERIFIED_ON].sort().at(-1)!,
   // The certifications page prints "most recently on <CERTS_VERIFIED_ON>" and
   // every plaque counted to that read; its Dataset declares the same day. It
   // said 30 Sep while printing the 250th plaque of 4 Oct (D-04). CERTS_STAMP

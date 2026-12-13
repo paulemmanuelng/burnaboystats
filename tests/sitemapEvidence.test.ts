@@ -9,7 +9,7 @@ import { monthlyListenersSeries } from "../app/data/trends";
 import { VISUALIZED_STAMP } from "../app/lib/routeStamps";
 import { LISTENERS_READ_ON } from "../app/data/listeners";
 import { REVENUE_EDITED_ON, REVENUE_READ_ON } from "../app/lib/revenueSource";
-import { TOURS_EDITED_ON } from "../app/data/tours";
+import { FESTIVALS_VERIFIED_ON, TOURS_EDITED_ON } from "../app/data/tours";
 import { CERTS_EDITED_ON, CERTS_VERIFIED_ON, TARGETED_REGISTER_READS } from "../app/data/certifications";
 import { BURNA_LAST_CHART_SWEEP, CHARTS_EDITED_ON } from "../app/data/charts";
 import { SONG_ROLES_READ_ON } from "../app/data/songRoles";
@@ -100,6 +100,10 @@ function evidenceFor(path: string): string[] {
   // The tours page and the map print the tour data and the box-office board's
   // nights; /certifications prints the registers' read date (D-04, 4 Oct 2026).
   if (path === "/records/tours" || path === "/records/tours/map") dates.push(TOURS_EDITED_ON, REVENUE_READ_ON);
+  // The festivals page prints the tour data's edit day ("Updated") and the
+  // festival list's verification month (13 Dec 2026: the sitemap had it at
+  // the feed's 17 Sep while the page said 13 Dec).
+  if (path === "/records/tours/festivals") dates.push(TOURS_EDITED_ON, FESTIVALS_VERIFIED_ON);
   if (path === "/certifications") dates.push(CERTS_VERIFIED_ON, CERTS_EDITED_ON);
   // /records/charts prints its rows' groups and counts, refiled without a chart
   // read on 7 Oct 2026 (Rule C), and its chart read "as of".
