@@ -437,10 +437,9 @@ describe("the feeds say what the pages say, word for word", () => {
     if (all.provenanceShort) expect(text).toContain(all.provenanceShort);
     expect(text).toContain(feed.verified.sentence);
     for (const pill of all.strip) expect(text).toContain(pill.label);
+    // Every question, the comparison included: the feed and the page both ask
+    // it about the artist's FAQ peer (lib/headToHead's FAQ_PEER, 12 Dec 2026).
     for (const f of feed.faqs as Any[]) {
-      // The rival question is round 14's (the board's order), not the page's
-      // curated pairing, so it is the one answer that may differ.
-      if (f.q.startsWith("Is ")) continue;
       expect(text).toContain(f.q);
       expect(text).toContain(f.a.all);
     }
