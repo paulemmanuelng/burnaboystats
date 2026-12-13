@@ -58,6 +58,15 @@ export const SHIPPED_ROLLING_LOUD_INDIA: UpcomingShow = {
 };
 
 /**
+ * Rolling Loud India's `festivals` note as #569 shipped it on 13 Dec 2026,
+ * the 21 Oct poster's Sunday (KARAN AUJLA · SKEPTA). The same day the
+ * festival's own page, re-read, billed Karan Aujla and Gunna for the Sunday,
+ * and the note followed it.
+ */
+export const SHIPPED_RLI_FESTIVAL_NOTE =
+  "Top of the opening day's bill (Saturday 12 December 2026), with Metro Boomin, at Rolling Loud's second Indian edition — his first show in India, with Karan Aujla and Skepta heading the Sunday.";
+
+/**
  * For `vi.mock("../app/data/tours", withShippedOctober)`: the module with the
  * rows played since put back in front of the real announced list, in the order
  * the list carried them: the two October rows, then Rolling Loud India.

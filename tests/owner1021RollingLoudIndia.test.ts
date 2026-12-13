@@ -5,7 +5,7 @@ import { performedCountries } from "../app/data/performedCountries";
 import { tourMapTotals } from "../app/lib/tourMapData";
 import { splitAnnounced, splitPlayed } from "../app/lib/announcedShows";
 import { updates } from "../app/data/updates";
-import { SHIPPED_ROLLING_LOUD_INDIA as ANNOUNCED } from "./fixtures/shippedOctoberShows";
+import { SHIPPED_ROLLING_LOUD_INDIA as ANNOUNCED, SHIPPED_RLI_FESTIVAL_NOTE } from "./fixtures/shippedOctoberShows";
 
 /**
  * Rolling Loud India 2026 (owner, 21 Oct 2026: "burna headlining rolling loud
@@ -73,7 +73,10 @@ describe("Rolling Loud India, played: a festival he topped the bill of", () => {
   it("the note reads the bill and claims nothing the night's report does not", () => {
     expect(RL.note).toMatch(/^Top of the opening day's bill \(Saturday 12 December 2026\), with Metro Boomin,/);
     expect(RL.note).toContain("his first show in India");
-    expect(RL.note).toContain("Karan Aujla and Skepta heading the Sunday");
+    // The Sunday as the festival's own page bills it, re-read 13 Dec 2026:
+    // Gunna, where the 21 Oct poster named Skepta.
+    expect(RL.note).toContain("Karan Aujla and Gunna heading the Sunday");
+    expect(RL.note).not.toContain("Skepta");
     // A festival's gross, where one is reported at all, is the whole event's.
     expect(RL.note).not.toMatch(/\$|tickets|sold out|record/i);
   });
@@ -93,9 +96,17 @@ describe("Rolling Loud India, played: a festival he topped the bill of", () => {
       "freepressjournal.in/lifestyle/legends-",
       "Hollywood Reporter India",
       "Time Out India",
+      "Day 02 lineup now opens KARAN AUJLA, GUNNA",
     ]) {
       expect(block, read).toContain(read);
     }
+  });
+});
+
+describe("the Sunday, re-read", () => {
+  it("negative control: the note as #569 shipped it names Skepta, so the guard above would have failed it", () => {
+    expect(SHIPPED_RLI_FESTIVAL_NOTE).toContain("Karan Aujla and Skepta heading the Sunday");
+    expect(SHIPPED_RLI_FESTIVAL_NOTE.replace("Skepta", "Gunna")).toBe(RL.note);
   });
 });
 

@@ -24,6 +24,7 @@ import { nightsOf } from "../app/lib/tourNights";
 import { CAPACITIES_SENTENCE, tourDateNote, tourDateNoteNoCapacities } from "../app/lib/tourMeta";
 import FestivalsPage from "../app/records/tours/festivals/page";
 import { festivals, otherShows, concerts, FESTIVALS_VERIFIED_ON } from "../app/data/tours";
+import { SHIPPED_RLI_FESTIVAL_NOTE } from "./fixtures/shippedOctoberShows";
 
 /**
  * The live debug pass of 15 Oct 2026 (part 2), tours lane (/records/tours and
@@ -148,11 +149,19 @@ describe("festivals-01: the festivals footer's 'as of' month moves with the fest
     // Re-pinned 4 Nov 2026: the Apple Music Hall night (29 Oct 2026) filed
     // with the solo concerts once played; the stamp moved.
     // Re-pinned 13 Dec 2026: Rolling Loud India (12 Dec 2026) filed with the
-    // festivals headlined once played; the stamp moved.
+    // festivals headlined once played; the stamp moved. Re-pinned again the
+    // same day: its note names Gunna, not Skepta, beside Karan Aujla at the
+    // top of the Sunday, as the festival's own page bills it; the stamp was
+    // already that day.
     expect({ fingerprint: print({ festivals, otherShows, concerts }), stamp: FESTIVALS_VERIFIED_ON }).toEqual({
-      fingerprint: "492f2a95a240a76f",
+      fingerprint: "165032618fc25b62",
       stamp: "2026-12-13",
     });
+    // Negative control for the Sunday edit: with the note as #569 shipped it,
+    // the lists print the first 13 Dec fingerprint, so that edit alone moved them.
+    const asShipped1213 = festivals.map((f) => (f.name === "Rolling Loud India" ? { ...f, note: SHIPPED_RLI_FESTIVAL_NOTE } : f));
+    expect(asShipped1213.filter((f, i) => f !== festivals[i])).toHaveLength(1);
+    expect(print({ festivals: asShipped1213, otherShows, concerts })).toBe("492f2a95a240a76f");
     // Negative control for the 13 Dec edit: without that row the lists print
     // the 4 Nov fingerprint, so it alone moved them. The older controls below
     // are built on these festivals.

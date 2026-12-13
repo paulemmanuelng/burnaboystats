@@ -92,7 +92,9 @@ export interface Tour {
  *  tickets over 17 reported shows (TouringData's X posts of 13 Nov 2026).
  *  13 Dec 2026: Rolling Loud India, Saturday 12 Dec 2026, was played and
  *  leaves the announced list for `festivals`, as the deadline alarm asked;
- *  India joins the countries he has performed in (data/performedCountries.ts). */
+ *  India joins the countries he has performed in (data/performedCountries.ts).
+ *  The same day its note names Gunna, not Skepta, beside Karan Aujla at the
+ *  top of the Sunday, as the festival's own page now bills that day. */
 export const TOURS_EDITED_ON = "2026-12-13";
 
 export const tours: Tour[] = [
@@ -527,7 +529,12 @@ export const festivals: Festival[] = [
   // robots: allowed, 301s there), read 21 Oct 2026, whose lineup poster sets
   // "SATURDAY, 12 DECEMBER" over BURNA BOY · METRO BOOMIN, first and largest,
   // and "SUNDAY, 13 DECEMBER" over KARAN AUJLA · SKEPTA; re-read 4 Nov 2026 for
-  // the ground, "Loud Park, Kharghar, Navi Mumbai". The night, read 13 Dec 2026:
+  // the ground, "Loud Park, Kharghar, Navi Mumbai". Re-read 13 Dec 2026: the
+  // page's Day 02 lineup now opens KARAN AUJLA, GUNNA, SCHOOLBOY Q, and Skepta
+  // is off the bill (his name is left only in a DJ's bio); the Free Press
+  // Journal's festival guide, updated 12:16 pm IST on 12 Dec 2026, names Karan
+  // Aujla and Gunna as the Sunday's headliners. The note follows that bill.
+  // The night, read 13 Dec 2026:
   // the Free Press Journal's report, datelined "Kharghar, December 12, 2026" and
   // posted at 10:10 pm IST that night (freepressjournal.in/lifestyle/legends-
   // never-die-burna-boy-pays-tribute-to-late-punjabi-singer-sidhu-moose-wala-at-
@@ -538,7 +545,7 @@ export const festivals: Festival[] = [
   // appearance in India"; Time Out India). No gross: a festival's, where one is
   // reported at all, is the whole event's, never his (Paul, "defaults", 10 Oct
   // 2026).
-  { year: "2026", date: "2026-12-12", name: "Rolling Loud India", location: "Loud Park, Kharghar, Navi Mumbai, India", note: "Top of the opening day's bill (Saturday 12 December 2026), with Metro Boomin, at Rolling Loud's second Indian edition — his first show in India, with Karan Aujla and Skepta heading the Sunday." },
+  { year: "2026", date: "2026-12-12", name: "Rolling Loud India", location: "Loud Park, Kharghar, Navi Mumbai, India", note: "Top of the opening day's bill (Saturday 12 December 2026), with Metro Boomin, at Rolling Loud's second Indian edition — his first show in India, with Karan Aujla and Gunna heading the Sunday." },
   { year: "2025", date: "2025-12-19", name: "GTCO Music Concert", location: "Accra, Ghana", note: "A headline act at the free second edition (19 Dec 2025) before 30,000+ at the Accra Sports Stadium — on a stacked pan-African bill with Shatta Wale, Sarkodie, Ayra Starr, Patoranking, Fireboy DML, Joeboy, King Promise and R2Bees." },
   { year: "2025", date: "2025-03-01", name: "MadfunXperience", location: "Nairobi, Kenya", note: "Headlined the Uhuru Gardens show (1 Mar 2025) with his full band, The Outsiders — joined on stage by Sauti Sol, with Bensoul, Charisma and Vigro Deep supporting." },
   { year: "2022", name: "DStv Delicious Festival", location: "Johannesburg, South Africa", note: "Headlined the main stage at the food-and-music festival (Kyalami, Sep 2022), on a bill that also featured Babyface, Digable Planets and Stereo MCs." },
