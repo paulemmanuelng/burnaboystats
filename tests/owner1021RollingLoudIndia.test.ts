@@ -28,7 +28,10 @@ import { SHIPPED_ROLLING_LOUD_INDIA as ANNOUNCED, SHIPPED_RLI_FESTIVAL_NOTE } fr
 
 const PLAYED = festivals.filter((f) => f.name === "Rolling Loud India");
 const RL = PLAYED[0];
-const ENTRY = updates.find((u) => u.text.includes("Rolling Loud India"))!;
+/** The two /updates lines: the lineup as announced (19 Oct) and the night
+ *  itself (12 Dec, logged 13 Dec), each found by its own day. */
+const ENTRY = updates.find((u) => u.date === "2026-10-19" && u.text.includes("Rolling Loud India"))!;
+const NIGHT = updates.find((u) => u.date === "2026-12-12" && u.text.includes("Rolling Loud India"))!;
 
 /** The record lists a played night lands in; an announced one must not. */
 const recordedAs = (name: string, lists = { festivals, otherShows, concerts }) =>
@@ -134,15 +137,25 @@ describe("played, it counts", () => {
   });
 });
 
-describe("the /updates entry", () => {
-  it("is one Burna Boy log line, dated the day the lineup was announced, and stays as written", () => {
+describe("the /updates entries", () => {
+  it("the announcement is one Burna Boy log line, dated the day the lineup was announced, and stays as written", () => {
     expect(ENTRY).toMatchObject({ date: "2026-10-19", category: "Tours", href: "/records/tours" });
     expect(ENTRY.text.length).toBeLessThanOrEqual(300);
     expect(ENTRY.text).toMatch(/^Burna Boy will headline Rolling Loud India in Mumbai on Saturday 12 December:/);
-    expect(updates.filter((u) => u.text.includes("Rolling Loud India"))).toHaveLength(1);
+  });
+
+  // 13 Dec 2026: the night gets a line of its own rather than an edit to the
+  // announcement, which is a snapshot of 19 Oct and whose link is its feed id.
+  it("the night has one line of its own, dated the night, linking the festivals list it was filed in", () => {
+    expect(updates.filter((u) => u.text.includes("Rolling Loud India"))).toEqual([NIGHT, ENTRY]);
+    expect(NIGHT).toMatchObject({ date: "2026-12-12", category: "Tours", big: true, href: "/records/tours/festivals" });
+    expect(NIGHT.text.length).toBeLessThanOrEqual(300);
+    expect(NIGHT.text).toMatch(/^His first show in India: Burna Boy headlined the opening night of Rolling Loud India/);
+    // The set list and the tribute rest on one report of the night: they stay out.
+    expect(NIGHT.text).not.toMatch(/Sidhu Moose Wala|Dai Dai|On The Low|Location/);
   });
 
   it("says nothing the home board's NEW detector would read as a chart No. 1 beside India", () => {
-    expect(ENTRY.text).not.toMatch(/\bNo\. 1s\b|\btops the\b|\btopped the\b|\benters at No\. 1\b/i);
+    for (const u of [ENTRY, NIGHT]) expect(u.text).not.toMatch(/\bNo\. 1s\b|\btops the\b|\btopped the\b|\benters at No\. 1\b/i);
   });
 });

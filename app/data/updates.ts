@@ -73,6 +73,25 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    // The night itself. Dated the night it was played, as the 19 Oct entry
+    // below is dated the day the lineup was announced; logged 13 Dec 2026,
+    // when the row was filed with the festivals headlined. Sources in full
+    // over that row in tours.ts `festivals`: the bill on the festival's
+    // District page (read 21 Oct, 4 Nov and 13 Dec 2026), "his first
+    // appearance in India" from the lineup press of 19 Oct 2026, and the Free
+    // Press Journal's report of the night (posted 10:10 pm IST, 12 Dec 2026),
+    // which says he "made his much-awaited India debut". That report was the
+    // only one of the set itself when this was logged, so the set list and
+    // the tribute it describes stay out of this line. "Headlined", never
+    // "topped the": the home board's NEW detector reads that phrase beside a
+    // country name as a chart No. 1.
+    date: "2026-12-12",
+    category: "Tours",
+    big: true,
+    text: "His first show in India: Burna Boy headlined the opening night of Rolling Loud India at Loud Park in Kharghar, Navi Mumbai, on Saturday 12 December.",
+    href: "/records/tours/festivals",
+  },
+  {
     // Spotify's page for the single (open.spotify.com/album/6gYV3JBdpOv1WAT92zGTfw),
     // read in a browser on 12 Dec 2026: "Hello", by No Limit, Tiakola, Burna Boy
     // and Skread, 3:16, dated 11 December 2026, "℗ 2026 NO LIMIT PROD,
@@ -128,6 +147,21 @@ export const updates: Update[] = [
     // holds; a new tier for the song's story, so it leads too.
     text: `“Dai Dai” with Shakira is Platinum in Belgium: Ultratop's list dates the step up from Gold to 24 November 2026 — ${beSingle.platinum!.toLocaleString("en-US")} units.`,
     href: "/certifications",
+  },
+  {
+    // Billboard's chart story, published 3 Dec 2026 (18:37 UTC) and read
+    // 13 Dec 2026 as syndicated on Yahoo Entertainment, Billboard credited as
+    // its provider (billboard.com's own page refused the automated browser,
+    // HTTP 402): "Bigger" launched at No. 1 on the U.S. Afrobeats Songs chart
+    // dated 5 December, on 1.2 million official U.S. streams in the 20–26
+    // November tracking week (Luminate), his second leader there after "Last
+    // Last", which ruled for eight weeks in July–September 2022. Dated the day
+    // Billboard published it; logged 13 Dec, so past tense. A genre chart: a
+    // line here, never a row in charts.ts (official charts only).
+    date: "2026-12-03",
+    category: "Charts",
+    text: "A second No. 1 on Billboard's U.S. Afrobeats Songs chart: “Bigger”, his song on Grand Theft Auto VI: The Album, debuted on top of the chart dated 5 December with 1.2 million official U.S. streams in its first week (Luminate). “Last Last” led it for eight weeks in 2022.",
+    href: "/music/bigger",
   },
   {
     date: "2026-11-25",
@@ -449,7 +483,11 @@ export const updates: Update[] = [
     // Out India and TicketNews, all 19 Oct 2026); logged 21 Oct. The bill is
     // the festival's poster on its District ticket page, read 21 Oct: SATURDAY,
     // 12 DECEMBER, BURNA BOY · METRO BOOMIN first and largest; SUNDAY, KARAN
-    // AUJLA · SKEPTA. Sources in full over the row in tours.ts upcomingShows.
+    // AUJLA · SKEPTA. Sources in full over the row in tours.ts `festivals`,
+    // where it was filed once played (13 Dec 2026). A snapshot of 19 Oct, so
+    // it stays as written, link included (the link is part of its feed id):
+    // Skepta withdrew on 11 Nov 2026 and Gunna headed the Sunday with Karan
+    // Aujla, as the row's note now says; the night has its own entry above.
     text: "Burna Boy will headline Rolling Loud India in Mumbai on Saturday 12 December: top of the opening day's bill with Metro Boomin; Karan Aujla and Skepta head the Sunday. It will be his first show in India.",
     href: "/records/tours",
   },
