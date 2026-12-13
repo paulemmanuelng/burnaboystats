@@ -1367,7 +1367,14 @@ export const afrobeatsArtists: AfroArtist[] = [
       // count holds, and Music Canada's single Platinum adds 40,000 units on /compare.
       { title: "Joro", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/20/05/17/200517ab-c3a3-b833-74b3-9bb3399c780c/886447834886.jpg/300x300bb.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Platinum" },{ c: "UK", level: "Silver" }] },
       { title: "Mood", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad33274548de3455303618bb650b6d86/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] },
-      { title: "Energy", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Platinum" }, { c: "NZ", level: "Gold" }, { c: "NG", level: "Silver" }] },
+      // Two records called Energy, split 13 Dec 2026. The UK Platinum (BPI:
+      // "SKEPTA & WIZKID | ENERGY (STAY FAR AWAY) | Platinum | 31.03.2023",
+      // released 19.06.2018) and the NZ Gold (RMNZ, 19 Sep 2024: "Skepta And
+      // WizKid | Energy (Stay Far Away)") are the 2018 Boy Better Know single,
+      // with that single's cover (Apple Music album 1400760994). The Nigerian
+      // Silver is TCSN's "Energy (Wizkid) | Wizkid": Wizkid's own Energy on S2
+      // (2023), no Skepta, so it has its own row with the Nigerian Silvers below.
+      { title: "Energy (Stay Far Away) (w/ Skepta)", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a3/81/bf/a381bfbd-fd5d-6649-c215-b4882a65ff49/192562702512.jpg/300x300bb.jpg", certs: [{ c: "UK", level: "Platinum" }, { c: "NZ", level: "Gold" }] },
       { title: "Smile", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "NG", level: "Silver" }] },
       { title: "2 Sugar", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Platinum" }, { c: "CA", level: "Gold" }] },
       { title: "Longtime", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum" }, { c: "NG", level: "Silver" }] },
@@ -1410,6 +1417,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Wow (ft. Skepta & Naira Marley)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7d77b7f20e02f5d0d362f3c737d2ae50/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Balance", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Don't Care", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/12/b9/ad12b9d8-e896-5e36-6ef9-cec448a586e0/196872578911.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
+      { title: "Energy", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Everyday", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Flower Pads", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "Frames (Who's Gonna Know)", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/3f/f5/a93ff5e8-5c00-607a-4851-3aae9b356a64/196589495877.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Silver" }] },
@@ -1536,7 +1544,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Checklist", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e3/6a/7f/e36a7feb-468a-d7d0-4431-97bc75f6455e/886447381151.jpg/300x300bb.jpg", entries: [{ c: "LT", peak: 46 }, { c: "IE", peak: 76 }, { c: "SK", peak: 86 }, { c: "UK", peak: 98 }] },
       { title: "Dynamite", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8e/dc/d6/8edcd6ad-068b-b33f-0f13-44e20e07bdbe/196873431987.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 13 }] },
       { title: "G Love", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9e/a9/4e/9ea94e1e-4660-1d37-6296-389df09e4085/888915614945_cover.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 28 }] },
-      { title: "Energy", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 59 }, { c: "NG", peak: 15 }] },
+      // Energy (Stay Far Away), Skepta & Wizkid (2018): UK #59. The Nigerian 15
+      // that sat on this row until 13 Dec 2026 is TurnTable's "Energy — Wizkid",
+      // the S2 song (TurnTable's chart starts 5 Nov 2020): its own row below.
+      { title: "Energy (Stay Far Away)", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a3/81/bf/a381bfbd-fd5d-6649-c215-b4882a65ff49/192562702512.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 59 }] },
       { title: "I Like", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e0/b5/1f/e0b51fd9-77ff-5696-26c7-f2a47cd7d9d0/190295392284.jpg/300x300bb.jpg", entries: [{ c: "UK", peak: 74 }] },
       { title: "System", kind: "Singles", entries: [{ c: "GLBX", peak: 179 }, { c: "NG", peak: 36 }] },
       { title: "Sundown", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/68ef927599933cc3f45fcf8af23c5ac5/500x500-000000-80-0-0.jpg", entries: [{ c: "SE", peak: 51 }] },
@@ -1584,6 +1595,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Wow", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Apala Disco (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/4e44b886a595181a9bc06efabd864b89/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Break Me Down", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2538836fe7ba780c5a3a4c04aef4fac5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
+      { title: "Energy", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6f/e8/33/6fe83312-989e-c6ef-2cf0-e79f1c573f64/196871664691.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "Loju", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/313938ed0142dc72cae297965232511a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 17 }] },
       { title: "Soji", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2538836fe7ba780c5a3a4c04aef4fac5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 17 }] },
       { title: "Anoti", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ad33274548de3455303618bb650b6d86/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 18 }] },

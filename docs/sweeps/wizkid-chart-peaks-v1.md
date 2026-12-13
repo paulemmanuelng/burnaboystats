@@ -606,3 +606,7 @@ Applied from the verified 2 Oct 2026 charts sweep — every row below was CONFIR
 - *Checklist* — 🇱🇹 LT **#46** added. cee-016 — issue: A: AGATA post of 2 Nov 2018 (2018 wk44 label); B: 2018-W44 (post of 2 Nov 2018)
 - *Checklist* — 🇸🇰 SK **#86** added. cee-017 — issue: A: 44. týden 2018 (SK); B: 44. týden 2018 (weekId 2547)
 - *One Dance* — 🇬🇷 GR **#8** added. south-eu-001 — issue: A: Best Position 8 / Best Week 2017_2 is printed in the IFPI Greece Digital Singles Chart (International) issues for weeks 35/2026 and 36/2026. The week 2/2017 issue itself is not readable.; B: IFPI Greece week 2/2017, per the Best Position / Best Week column. That issue is not archived. The column printing it was read in the week 34 (31-34), 35 and 36 issues of 2026.
+
+## Two records called Energy, 13 December 2026 — split
+
+The 17 Sep re-read added a Nigerian 15 to the board's "Energy" row, which until then held only Skepta & Wizkid's 2018 single **Energy (Stay Far Away)** (🇬🇧 #59, above). TurnTable's artiste line for that 15 reads "Energy — Wizkid": it is Wizkid's own **Energy** from *S2* (2023). TurnTable's chart starts on 5 Nov 2020, two years after the single, and TCSN's register files the S2 song's Silver to Wizkid alone too. The board now carries them as two rows: Energy (Stay Far Away) 🇬🇧 #59 with the single's cover, and Energy 🇳🇬 #15 with S2's. Both entries stand; the board has one more charting title.
