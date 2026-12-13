@@ -27,7 +27,8 @@
 // The roster's dated Spotify readings (`readings`) are never written here: the
 // snapshot stays kworb's, and the board counts each track at the higher of the
 // two (apply500mReadings in stats-lib.mjs). The summary below counts the way
-// the board does, and says which readings still stand and which kworb passed.
+// the board does, each recording once (oneRecording500m), and says which
+// readings still stand and which kworb passed.
 //
 //   node scripts/build-african-500m.mjs               # fetch and write
 //   node scripts/build-african-500m.mjs --dry         # fetch, report, write nothing
@@ -35,7 +36,7 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { extractKworbSongsTable, gate500mReading, check500mFilings, apply500mReadings } from "./stats-lib.mjs";
+import { extractKworbSongsTable, gate500mReading, check500mFilings, apply500mReadings, oneRecording500m } from "./stats-lib.mjs";
 
 const ROSTER = new URL("../app/data/african500m.artists.json", import.meta.url);
 const OUT = new URL("../app/data/african500m.snapshot.json", import.meta.url);
@@ -152,7 +153,7 @@ const next = { pages };
 const body = `${JSON.stringify(next, null, 1)}\n`;
 const same = JSON.stringify(previous) === JSON.stringify(next);
 const tally = roster.artists
-  .map((a) => [a.name, counted(a).songs.filter((s) => s.streams >= roster.threshold).length])
+  .map((a) => [a.name, oneRecording500m(counted(a).songs).filter((s) => s.streams >= roster.threshold).length])
   .filter(([, n]) => n > 0)
   .map(([name, n]) => `${name} ${n}`);
 console.log(`500M board: ${tally.join(", ")}${same ? " (unchanged)" : ""}`);
