@@ -11,9 +11,11 @@ import { boardOrderSlugs } from "../app/lib/boardFeeds/board";
  * board, only wizkid should have burna boy in rhe faq, othe artists should have
  * other artists". Round 14 had put every artist's question against the board's
  * No. 1, so nineteen FAQs asked about Burna Boy. The FAQ now asks about the
- * artist's curated peer (lib/headToHead), Tyla and Black Sherif about each
- * other, Burna Boy's own page about Wizkid. The head-to-head panel is not part
- * of the ruling and keeps the board's order.
+ * artist's curated peer (lib/headToHead), and Burna Boy's own page about
+ * Wizkid. Then, 13 Dec, in this session: "Tyla vs Ayra". So Tyla and Ayra
+ * Starr ask about each other, Davido keeps asking about Ayra Starr, and Black
+ * Sherif asks about Tyla. The head-to-head panel is not part of the ruling and
+ * keeps the board's order.
  *
  * The expected questions are typed out in full, not rebuilt from the map the
  * feed reads, so a change to that map has to change this table too.
@@ -42,10 +44,10 @@ const EXPECTED: Record<string, string> = {
   "seyi-vibez": "Is Seyi Vibez more certified than Asake?",
   asake: "Is Asake more certified than Seyi Vibez?",
   davido: "Is Davido more certified than Ayra Starr?",
-  "ayra-starr": "Is Ayra Starr more certified than Davido?",
+  "ayra-starr": "Is Ayra Starr more certified than Tyla?",
   rema: "Is Rema more certified than Tems?",
   tems: "Is Tems more certified than Rema?",
-  tyla: "Is Tyla more certified than Black Sherif?",
+  tyla: "Is Tyla more certified than Ayra Starr?",
   "black-sherif": "Is Black Sherif more certified than Tyla?",
   bnxn: "Is BNXN more certified than Olamide?",
   olamide: "Is Olamide more certified than BNXN?",
@@ -70,10 +72,13 @@ describe("the board's artist FAQs ask about a peer, and about Burna Boy on Wizki
     expect(comparisonOf(slug).map((f) => f.q)).toEqual([EXPECTED[slug]]);
   });
 
-  it("the pairs are mutual", () => {
+  it("the pairs are mutual but for two: Davido keeps Ayra Starr and Black Sherif asks about Tyla", () => {
     const nameOf = Object.fromEntries(boardArtists.map((a) => [a.slug, a.name]));
-    for (const [slug, q] of Object.entries(EXPECTED))
-      expect(peerName(EXPECTED[slugByName[peerName(q)]]), slug).toBe(nameOf[slug]);
+    const oneWay = Object.entries(EXPECTED)
+      .filter(([slug, q]) => peerName(EXPECTED[slugByName[peerName(q)]]) !== nameOf[slug])
+      .map(([slug]) => slug)
+      .sort();
+    expect(oneWay).toEqual(["black-sherif", "davido"]);
   });
 
   it("names Burna Boy in no FAQ, question or answer, either twin, outside Wizkid's page and his own", () => {

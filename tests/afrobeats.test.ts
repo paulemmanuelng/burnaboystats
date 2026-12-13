@@ -1113,8 +1113,9 @@ describe("cover art", () => {
 // measuring every artist against Burna Boy — the exact mistake headToHead.ts
 // was written to undo ("nine pages asked the same question and got the same
 // answer: he is bigger"). Paul, 12 Dec 2026: "only wizkid should have burna
-// boy in the faq". Tyla and Black Sherif, whose panels still point at him, are
-// asked about each other (tests/boardFaqPeers.test.ts holds the feed to it).
+// boy in the faq"; 13 Dec: "Tyla vs Ayra". Tyla and Ayra Starr ask about each
+// other, Davido keeps Ayra Starr and Black Sherif asks about Tyla
+// (tests/boardFaqPeers.test.ts holds the feed to it).
 describe("board FAQ comparisons", () => {
   const comparisonOf = (slug: string) => {
     const a = afrobeatsArtists.find((x) => x.slug === slug)!;
@@ -1141,19 +1142,24 @@ describe("board FAQ comparisons", () => {
     expect(mentions).toEqual(["wizkid"]);
   });
 
-  it("pairs FAQ peers mutually, the way the head-to-head map pairs them", () => {
+  it("pairs FAQ peers mutually, but for Davido's and Black Sherif's", () => {
+    const oneWay: string[] = [];
     for (const [slug, peer] of Object.entries(FAQ_PEER)) {
       expect(peer, `${slug} is paired with itself`).not.toBe(slug);
-      expect(FAQ_PEER[peer], `${slug} → ${peer} is not returned`).toBe(slug);
+      if (FAQ_PEER[peer] !== slug) oneWay.push(slug);
     }
+    expect(oneWay.sort()).toEqual(["black-sherif", "davido"]);
   });
 
   it("agrees with itself from either side of a mutual pairing", () => {
     for (const a of afrobeatsArtists) {
       const rival = faqPeerOf(a);
       if (!rival || rival.isBurna) continue;
+      const rivalSlug = rival.href.split("/").pop()!;
+      // A one-way question (Davido's, Black Sherif's) has no answer back.
+      if (FAQ_PEER[rivalSlug] !== a.slug) continue;
       const mine = comparisonOf(a.slug)!.a;
-      const theirs = comparisonOf(rival.href.split("/").pop()!)!.a;
+      const theirs = comparisonOf(rivalSlug)!.a;
       const pair = [mine, theirs];
       const yes = pair.filter((t) => t.startsWith("Yes")).length;
       const no = pair.filter((t) => t.startsWith("No.")).length;

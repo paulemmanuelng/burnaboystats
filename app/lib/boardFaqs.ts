@@ -87,9 +87,9 @@ function topPlaque(a: AfroArtist): string | undefined {
  * Burna Boy. headToHead.ts says why: nine pages all measured against him asked
  * the same question and got the same answer, "he is bigger". Paul's rule of
  * 12 Dec 2026 makes it exact for the FAQ: Burna Boy is in Wizkid's alone, the
- * one comparison that has always been the genre's actual argument, and Tyla
- * and Black Sherif, whose head-to-head panels point at him, are asked about
- * each other.
+ * one comparison that has always been the genre's actual argument. Tyla, whose
+ * head-to-head panel points at him, is asked about Ayra Starr (Paul, 13 Dec),
+ * and Black Sherif, whose panel does too, about Tyla.
  *
  * `rival` is that peer unless a caller names another. FaveIQ's board feed
  * (lib/boardFeeds) passes the same peer, read from its own artists so the
