@@ -190,3 +190,63 @@ describe("launch day: the sitemap and llms.txt list no moved address", () => {
     expect(text).not.toMatch(/\/afrobeats\b|\/compare\/in\b|\/records\/tours\/revenue\/countries/);
   });
 });
+
+describe("/faveiq, the address Grok gave FaveIQ, lands on faveiq.com in one hop", () => {
+  // Paul, 13 Dec 2026: "What does grok reference the website this way? To a
+  // 404 page ? Fix that should be faveiq.com". Grok, asked about Davido's
+  // certifications, credited FaveIQ's figures to "burnaboystats.com/faveiq"
+  // and linked it; no page was ever there. The answers are typed from his
+  // words, not taken from faveiqMove.ts.
+  const GROK: [string, string][] = [
+    ["/faveiq", `${FAVEIQ}/`],
+    ["/faveiq?utm_source=grok.com", `${FAVEIQ}/?utm_source=grok.com`],
+    ["/faveiq/afrobeats", `${FAVEIQ}/afrobeats`],
+    ["/faveiq/afrobeats/davido", `${FAVEIQ}/afrobeats/davido`],
+  ];
+
+  it("each one: a 308 straight to FaveIQ, query kept, and faveiqMove.ts gives the same answer", async () => {
+    for (const [from, twin] of GROK) {
+      expect(await answer(from), from).toEqual({ status: 308, location: twin });
+      expect(movedTo(from), from).toBe(twin);
+    }
+  });
+
+  it("in any letter case, read the way `next start` builds the rules", async () => {
+    // Next matches config sources without regard to case (the note at the top
+    // of next.config.mjs). Its test helper, which answer() runs, compares the
+    // exact letters, so this builds the redirects as the server does, with the
+    // config's case setting, and takes the first that matches for this host,
+    // as tests/embedHeaders.test.ts does for the framing rules.
+    const { default: loadCustomRoutes } = await import("next/dist/lib/load-custom-routes");
+    const { normalizeConfig } = await import("next/dist/server/config-shared");
+    const { buildCustomRoute } = await import("next/dist/server/lib/router-utils/filesystem");
+    const { matchHas } = await import("next/dist/shared/lib/router/utils/prepare-destination");
+    const resolved = await normalizeConfig("phase-production-build", nextConfig);
+    const { redirects } = await loadCustomRoutes(resolved);
+    const req = { headers: { host: "burnaboystats.com" } } as unknown as Parameters<typeof matchHas>[0];
+    const firstRule = (path: string, caseSensitive: boolean | undefined) =>
+      redirects
+        .map((r) => buildCustomRoute("redirect", r, "", caseSensitive))
+        .find((r) => r.match(path) !== false && ((!r.has && !r.missing) || matchHas(req, {}, r.has, r.missing) !== false));
+    const asServed = resolved.experimental?.caseSensitiveRoutes;
+    expect(asServed, "caseSensitiveRoutes is off").toBeFalsy();
+    for (const from of ["/faveiq", "/FaveIQ", "/FAVEIQ", "/Faveiq"]) expect(firstRule(from, asServed)?.source, from).toBe("/faveiq");
+    for (const from of ["/FaveIQ/afrobeats", "/FAVEIQ/afrobeats/davido"]) expect(firstRule(from, asServed)?.source, from).toBe("/faveiq/:path+");
+    // Negative control: read letter for letter, as the helper reads them, the
+    // capitals miss every rule, and the lower-case address still finds its own.
+    expect(firstRule("/FaveIQ", true)).toBeUndefined();
+    expect(firstRule("/faveiq", true)?.source).toBe("/faveiq");
+  });
+
+  it("negative control: near misses stay, and without the two rules /faveiq is not caught", async () => {
+    for (const path of ["/faveiqx", "/fave-iq", "/records/faveiq", "/api/v1/faveiq"]) {
+      expect(await answer(path), path).toEqual(STAYS);
+      expect(movedTo(path), path).toBeNull();
+    }
+    const all = (await nextConfig.redirects?.()) ?? [];
+    const without = { ...nextConfig, redirects: async () => all.filter((r: { source: string }) => !r.source.startsWith("/faveiq")) };
+    expect(all.length - (await without.redirects()).length, "the two /faveiq rules").toBe(2);
+    const res = await unstable_getResponseFromNextConfig({ url: "https://burnaboystats.com/faveiq", nextConfig: without });
+    expect({ status: res.status, location: res.headers.get("location") }).toEqual(STAYS);
+  });
+});
