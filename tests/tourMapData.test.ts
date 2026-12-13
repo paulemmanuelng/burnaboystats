@@ -150,7 +150,7 @@ describe("Ireland's biggest line follows the same rule (3 Oct 2026)", () => {
   });
 });
 
-describe("all 57 match research/countries.md", () => {
+describe("all 58 match research/countries.md", () => {
   it("documented lines and biggest lines, every country", () => {
     const off = tourMapCountries.flatMap((c) => {
       const md = mdRow(c.name);
@@ -183,7 +183,9 @@ describe("all 57 match research/countries.md", () => {
   });
 
   // 21 -> 22 plaque countries on 7 Oct 2026: Turkey ("Dai Dai"'s label-issued Diamond).
-  it("the totals line: 28 chart peaks, 22 plaque countries, 22 boards linked", () => {
+  // 28 -> 29 chart peaks on 13 Dec 2026: India joined with Dai Dai's No. 1 on
+  // the IMI International Top 20, and no plaque.
+  it("the totals line: 29 chart peaks, 22 plaque countries, 22 boards linked", () => {
     const m = /\*\*Totals:\*\* (\d+) countries · (\d+) with a Burna Boy chart peak · (\d+) with at least one Burna Boy plaque/.exec(countriesMd)!;
     expect(tourMapCountries.length).toBe(Number(m[1]));
     expect(tourMapCountries.filter((c) => c.links.some((l) => l.peak !== undefined)).length).toBe(Number(m[2]));
@@ -206,17 +208,20 @@ describe("the headline figures", () => {
   // 2026 the two October shows left the announced list: the Apple Music Hall
   // night (London, a city already counted) joined the concerts, one appearance
   // and one show more, and the NFL Paris Game halftime show joined the live
-  // moments at the Stade de France (Paris, counted), one milestone more.
-  it("158 documented shows, 99 cities, 2014–2026, London Stadium 58,973", () => {
+  // moments at the Stade de France (Paris, counted), one milestone more. On
+  // 13 Dec 2026 Rolling Loud India (12 Dec 2026, Loud Park, Kharghar, Navi
+  // Mumbai) left the announced list for the festivals: one appearance, one
+  // show, one city (Navi Mumbai) and one country (India) more.
+  it("159 documented shows, 100 cities, 2014–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
-      countries: 57,
+      countries: 58,
       regions: 7,
       continents: 6,
       tourDates: 99,
-      appearances: 58 + 1,
-      documentedShows: 157 + 1,
+      appearances: 58 + 2,
+      documentedShows: 157 + 2,
       milestones: 7 + 1,
-      cities: 99,
+      cities: 100,
       years: "2014–2026",
       itinerariesFrom: 2018,
       biggestNight: { venue: "London Stadium", city: "London", when: "29 Jun 2024", tickets: "58,973" },
@@ -283,7 +288,7 @@ describe("the views are the response's boxes, in the site's map units", () => {
   it("deep-link codes come from the flags; Kosovo takes XK", () => {
     expect(get("United Kingdom").a2).toBe("gb");
     expect(get("Kosovo").a2).toBe("xk");
-    expect(new Set(tourMapCountries.map((c) => c.a2)).size).toBe(57);
+    expect(new Set(tourMapCountries.map((c) => c.a2)).size).toBe(58);
     expect(tourMapCountries.every((c) => /^[a-z]{2}$/.test(c.a2))).toBe(true);
   });
 });

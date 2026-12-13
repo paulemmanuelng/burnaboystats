@@ -1,4 +1,4 @@
-# The 57 countries: what each card and panel can say, and where it links
+# The 58 countries: what each card and panel can say, and where it links
 
 Made 30 Sep 2026 by `tour-map-method/card_counts.py`, `country_links.py` and
 `countries_md.py` from `app/data/performedCountries.ts`, `tours.ts`,
@@ -78,6 +78,7 @@ value; these are the sizing and example values the brief's §3.3 and §3.5 E use
 | Europe | Austria | none (no row: event lines only) | — | No. 1 · Ö3 Austria Top 40 · Dai Dai (single) | 4 | `/compare/in/austria` | Certifications in Austria → `/compare/in/austria`<br>Chart peak here: No. 1 → `/records/charts` (no per-country anchor today) |
 | Europe | Kosovo | 1 festival or one-off appearance · 1 city · 2024 | — | none | 0 | none | Festivals & shows → `/records/tours/festivals` |
 | Asia | United Arab Emirates | 1 festival or one-off appearance · 1 city · 2019 | — | No. 1 · The Official UAE Chart · Dai Dai (single) | 0 | none | Festivals & shows → `/records/tours/festivals`<br>Chart peak here: No. 1 → `/records/charts` (no per-country anchor today) |
+| Asia | India | 1 festival or one-off appearance · 1 city · 2026 | — | No. 1 · IMI International Top 20 · Dai Dai (single) | 0 | none | Festivals & shows → `/records/tours/festivals`<br>Chart peak here: No. 1 → `/records/charts` (no per-country anchor today) |
 | North America | United States | 50 tour dates · 7 festival and one-off appearances · 3 live milestones · 32 cities · 2018–2026 | Biggest reported night · Capital One Arena, Washington, D.C. · 8 Dec 2022 · 14,688 tickets | No. 14 · Billboard Hot 100 / 200 · Love, Damini (album) | 8 | `/compare/in/united-states` | Tour dates on the Tours page → `/records/tours` + country anchor (code)<br>Festivals & shows → `/records/tours/festivals`<br>Certifications in the US → `/compare/in/united-states`<br>Chart peak here: No. 14 → `/records/charts` (no per-country anchor today) |
 | North America | Canada | 14 tour dates · 4 cities · 2019–2025 | Biggest reported night · Rogers Arena, Vancouver · 7 Nov 2023 · 7,198 tickets | No. 3 · Billboard Canada · Dai Dai (single) | 23 | `/compare/in/canada` | Tour dates on the Tours page → `/records/tours` + country anchor (code)<br>Certifications in Canada → `/compare/in/canada`<br>Chart peak here: No. 3 → `/records/charts` (no per-country anchor today) |
 | North America | Mexico | 1 live milestone · 1 city · 2026 | — | none | 0 | `/compare/in/mexico` | none |
@@ -97,6 +98,8 @@ value; these are the sizing and example values the brief's §3.3 and §3.5 E use
 | Oceania | Australia | 4 tour dates · 4 cities · 2025 | Biggest reported night · Qudos Bank Arena, Sydney · 18 Oct 2025 · 10,401 tickets | No. 10 · ARIA · Dai Dai (single) | 10 | `/compare/in/australia` | Tour dates on the Tours page → `/records/tours` + country anchor (code)<br>Certifications in Australia → `/compare/in/australia`<br>Chart peak here: No. 10 → `/records/charts` (no per-country anchor today) |
 | Oceania | New Zealand | 1 festival or one-off appearance · 1 city · 2025 | — | No. 12 · Recorded Music NZ · I Told Them… (album) +1 more at that peak | 19 | `/compare/in/new-zealand` | Festivals & shows → `/records/tours/festivals`<br>Certifications in New Zealand → `/compare/in/new-zealand`<br>Chart peak here: No. 12 → `/records/charts` (no per-country anchor today) |
 
-**Totals:** 57 countries · 28 with a Burna Boy chart peak · 22 with at least one Burna Boy plaque · 29 with neither · 23 with a certifications board, 22 of them holding a Burna Boy plaque (the card links only those)
+**Totals:** 58 countries · 29 with a Burna Boy chart peak · 22 with at least one Burna Boy plaque · 29 with neither · 23 with a certifications board, 22 of them holding a Burna Boy plaque (the card links only those)
 
 *7 Oct 2026:* Turkey gained a plaque and a board — "Dai Dai"'s label-issued Diamond (Sony Music Türkiye; Turkey has no register, owner's ruling; `docs/sweeps/turkey-label-plaques-2026-10-07.md`) — so its row now links `/compare/in/turkey`, and the plaque and board totals each moved by one. The other rows were not re-run.
+
+*13 Dec 2026:* India joined, the 58th country: Rolling Loud India at Loud Park, Kharghar, Navi Mumbai, on 12 Dec 2026, his first show there, filed in `festivals` once played. Its row is the reference scripts' own output, re-run that day after `derive.py` gained the places filed since 30 Sep 2026 (Apple Music Hall and Loud Park in `LOC`, the NFL Paris Game halftime show in `LM_PLACE`): one festival appearance, Dai Dai's No. 1 on the IMI International Top 20, no plaque and no board. The chart peak makes 29 countries with one; the plaque and board counts do not move.
