@@ -4,8 +4,11 @@ import {
   recordingKey500,
   SAME_RECORDING_TOLERANCE_500,
   ranked500,
+  roster500,
+  snapshot500,
   type Counted500,
 } from "../app/data/african500m";
+import { gate500mReading, oneRecording500m, recordingKey500m, SAME_RECORDING_500M } from "../scripts/stats-lib.mjs";
 
 // The real rows, from Amaarae's kworb page (21UPYSRWFKwtqvSAnFnSvS) in the
 // stats bot's refresh of 19 Nov 2026 20:50 UTC (cc1f342f). That refresh listed
@@ -73,5 +76,74 @@ describe("one recording counts once (19 Nov 2026: one remix under two track ids)
         }
       }
     }
+  });
+});
+
+// By 12 Dec 2026 kworb had dropped the lower copy, "SAD GIRLZ LUV MONEY -
+// Remix", from Amaarae's page, and the refresh's gate read that as a lost song:
+// the "Stats live" job failed every run from 12 Dec 09:38 UTC. The rows below
+// are Amaarae's reading as the board kept it (her page of 3 Dec 2026), and the
+// remix as her page of 10 Dec 2026 lists it (read 13 Dec 2026).
+const KEPT_3_DEC = {
+  updated: "2026-12-03",
+  songs: [
+    { id: "0ABKtkw5dRWJwHH5Q3dbws", title: "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)", streams: 633_464_574 },
+    { id: "4iGXJxCrsmyfHZlvvp4aUK", title: "SAD GIRLZ LUV MONEY - Remix", streams: 633_238_425 },
+  ],
+};
+const PAGE_10_DEC = {
+  updated: "2026-12-10",
+  songs: [{ id: "0ABKtkw5dRWJwHH5Q3dbws", title: "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)", streams: 635_017_727 }],
+};
+
+describe("12 Dec 2026: kworb drops the lower copy of a recording the board counts once", () => {
+  it("the scripts key and fold titles as the board does, on every title its data carries", () => {
+    expect(SAME_RECORDING_500M).toBe(SAME_RECORDING_TOLERANCE_500);
+    const titles = new Set<string>([
+      "Waka Waka (This Time for Africa) [The Official 2010 FIFA World Cup (TM) Song] (feat. Freshlyground)",
+      "Calm Down (with Selena Gomez)",
+      "love nwantiti (ah ah ah)",
+      ...KEPT_3_DEC.songs.map((s) => s.title),
+    ]);
+    for (const page of Object.values(snapshot500.pages)) for (const s of page.songs) titles.add(s.title);
+    for (const a of roster500.artists) for (const t of Object.keys(a.roles ?? {})) titles.add(t);
+    for (const r of roster500.readings ?? []) titles.add(r.title);
+    for (const t of titles) expect(recordingKey500m(t), t).toBe(recordingKey500(t));
+    const ids = (rows: { id: string }[]) => rows.map((s) => s.id).sort();
+    for (const [id, page] of Object.entries(snapshot500.pages)) {
+      expect(ids(oneRecording500m(page.songs)), id).toEqual(ids(oneRecording500(page.songs)));
+    }
+    expect(ids(oneRecording500m([SAD_DASH, SAD_FEAT]))).toEqual([SAD_FEAT.id]);
+  });
+
+  it("passes the page that dropped the copy, so the refresh publishes again", () => {
+    expect(gate500mReading(KEPT_3_DEC, PAGE_10_DEC)).toEqual({ ok: true });
+  });
+
+  it("still holds the reading when the counted row goes, when both go, or when the rows were two recordings", () => {
+    const [feat, dash] = KEPT_3_DEC.songs;
+    const lost = (title: string, streams: number) => `"${title}" (${streams.toLocaleString("en-US")}) is no longer on the page`;
+    // The higher row is the one the board counts: losing it is a lost song.
+    expect(gate500mReading(KEPT_3_DEC, { updated: "2026-12-10", songs: [{ ...dash }] }).reason).toBe(lost(feat.title, feat.streams));
+    expect(gate500mReading(KEPT_3_DEC, { updated: "2026-12-10", songs: [] }).reason).toBe(lost(feat.title, feat.streams));
+    // One key, but more than 1% apart: two recordings, and the lower one is lost.
+    const apart = { updated: "2026-12-03", songs: [feat, { ...dash, streams: 620_000_000 }] };
+    expect(gate500mReading(apart, PAGE_10_DEC).reason).toBe(lost(dash.title, 620_000_000));
+    // Within 1% but two keys: a "(with …)" billing is part of the version.
+    const calmKept = {
+      updated: "2026-12-03",
+      songs: [
+        { id: "CalmDownSelenaGomez000", title: "Calm Down (with Selena Gomez)", streams: 2_000_000_000 },
+        { id: "CalmDownOriginal000000", title: "Calm Down", streams: 1_990_000_000 },
+      ],
+    };
+    const calmPage = { updated: "2026-12-10", songs: [{ id: "CalmDownSelenaGomez000", title: "Calm Down (with Selena Gomez)", streams: 2_001_000_000 }] };
+    expect(gate500mReading(calmKept, calmPage).reason).toBe(lost("Calm Down", 1_990_000_000));
+  });
+
+  it("still checks the counted row itself: a fall holds the reading", () => {
+    const [feat] = KEPT_3_DEC.songs;
+    const fell = { updated: "2026-12-10", songs: [{ ...feat, streams: 633_000_000 }] };
+    expect(gate500mReading(KEPT_3_DEC, fell).reason).toBe(`"${feat.title}" fell from 633,464,574 to 633,000,000`);
   });
 });

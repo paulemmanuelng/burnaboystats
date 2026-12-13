@@ -319,6 +319,35 @@ export function extractKworbSongsTable(html) {
   return { date: `${stamp[1]}-${stamp[2]}-${stamp[3]}`, songs };
 }
 
+// The board's one-recording rule, for the scripts: recordingKey500 and
+// SAME_RECORDING_TOLERANCE_500 in app/data/african500m.ts, which the board
+// counts by and the app's TypeScript keeps out of reach of a plain node script.
+// tests/african500mOneRecording.test.ts holds the two to the same keys on every
+// title the board's data carries. Two rows are one recording when their keys
+// match and their counts sit within 1% of the higher.
+export const recordingKey500m = (title) =>
+  String(title)
+    .replace(/\s*\[[^\]]*\bOfficial\b[^\]]*\]/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+    .replace(/[([]\s*(?:feat\.?|ft\.?|featuring)\s[^)\]]*[)\]]/gi, " ")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+export const SAME_RECORDING_500M = 0.01;
+
+// The rows that count, one per recording, the board's way (oneRecording500):
+// highest first, and a lower row is folded away when it shares a key with a
+// kept row and sits within 1% of it.
+export function oneRecording500m(songs) {
+  const kept = [];
+  for (const s of [...(songs ?? [])].sort((x, y) => y.streams - x.streams)) {
+    const key = recordingKey500m(s.title);
+    if (!kept.some((k) => recordingKey500m(k.title) === key && k.streams - s.streams <= k.streams * SAME_RECORDING_500M)) kept.push(s);
+  }
+  return kept;
+}
+
 // The sanity gate for one artist's 500M-board reading, against what the last
 // run kept. Spotify play counts only climb, so a song that is lower than it was,
 // or that has left the page while it sat past the board's floor, is a mis-read
@@ -328,6 +357,18 @@ export function extractKworbSongsTable(html) {
 // failure is a sudden mis-read, and no song gains half its total between two
 // runs. Readings are { updated: "2026-10-06", songs: [{ id, title, streams }] }.
 // Returns { ok: true } or { ok: false, reason }.
+//
+// One exception to "left the page": a lower copy of a recording the board
+// counts once. Spotify can carry one recording under two track ids, and kworb
+// lists both; the board counts the higher row and folds the other in as its
+// copy (oneRecording500 in app/data/african500m.ts). When kworb drops that
+// lower copy while the counted row stays, the board's count does not move, so
+// the gate does not hold the page back. By 12 Dec 2026 Amaarae's page had
+// dropped "SAD GIRLZ LUV MONEY - Remix" (4iGXJxCrsmyfHZlvvp4aUK, frozen at
+// 633,238,425) and kept "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and
+// Moliy)" (0ABKtkw5dRWJwHH5Q3dbws, still climbing): the 500M step failed
+// every run from 12 Dec 09:38 UTC. The counted row itself gets every check
+// below when the loop reaches it.
 export function gate500mReading(prev, next, { maxRise = 0.5, maxStreams = 2e10 } = {}) {
   if (!next || !/^\d{4}-\d{2}-\d{2}$/.test(String(next.updated))) return { ok: false, reason: "no dated reading" };
   for (const s of next.songs ?? []) {
@@ -345,7 +386,18 @@ export function gate500mReading(prev, next, { maxRise = 0.5, maxStreams = 2e10 }
   const byTitle = new Map((next.songs ?? []).map((s) => [s.title, s]));
   for (const p of prev.songs ?? []) {
     const n = now.get(p.id) ?? byTitle.get(p.title);
-    if (!n) return { ok: false, reason: `"${p.title}" (${p.streams.toLocaleString("en-US")}) is no longer on the page` };
+    if (!n) {
+      const countedRow = (prev.songs ?? []).find(
+        (q) =>
+          q !== p &&
+          q.streams >= p.streams &&
+          q.streams - p.streams <= q.streams * SAME_RECORDING_500M &&
+          recordingKey500m(q.title) === recordingKey500m(p.title) &&
+          (now.has(q.id) || byTitle.has(q.title)),
+      );
+      if (countedRow) continue;
+      return { ok: false, reason: `"${p.title}" (${p.streams.toLocaleString("en-US")}) is no longer on the page` };
+    }
     if (n.streams < p.streams) {
       return { ok: false, reason: `"${p.title}" fell from ${p.streams.toLocaleString("en-US")} to ${n.streams.toLocaleString("en-US")}` };
     }
