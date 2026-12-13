@@ -2062,7 +2062,7 @@
     "date": "2026-12-13",
     "release": "Dai Dai",
     "platform": "Shazam",
-    "position": 188
+    "position": 183
   },
   {
     "date": "2026-12-13",
@@ -2074,7 +2074,7 @@
     "date": "2026-12-13",
     "release": "Hello",
     "platform": "Shazam",
-    "position": 102
+    "position": 39
   }
 ];
   

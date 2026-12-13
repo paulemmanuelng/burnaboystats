@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-13";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-13T04:33Z";
+  export const liveChartsBuiltAt = "2026-12-13T13:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","iTunes"];
@@ -64,8 +64,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 18,
-            "movement": -16
+            "position": 24,
+            "movement": -17
           },
           {
             "country": "BF",
@@ -89,7 +89,7 @@
             "country": "UG",
             "name": "Uganda",
             "position": 83,
-            "movement": -7
+            "movement": -6
           }
         ]
       }

@@ -1420,7 +1420,7 @@
     "date": "2026-12-13",
     "release": "Raindance",
     "platform": "Shazam",
-    "position": 63
+    "position": 61
   },
   {
     "date": "2026-12-13",

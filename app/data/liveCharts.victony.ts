@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-13";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-13T04:32Z";
+  export const liveChartsBuiltAt = "2026-12-13T13:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -269,44 +269,39 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 46,
-            "movement": -1
+            "position": 49,
+            "movement": -3
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 85,
-            "movement": 14
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 123,
-            "movement": 18
+            "position": 86,
+            "movement": -1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 128,
-            "movement": -1
+            "position": 133,
+            "movement": -5
           },
           {
-            "country": "ZM",
-            "name": "Zambia",
-            "position": 188,
-            "movement": -20
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 189,
-            "movement": 5
+            "country": "SN",
+            "name": "Senegal",
+            "position": 146,
+            "movement": -23
           },
           {
             "country": "MZ",
             "name": "Mozambique",
             "position": 189,
-            "movement": 1
+            "movement": 0
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 197,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -315,21 +310,21 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 16,
-            "movement": 6
-          },
-          {
             "country": "MU",
             "name": "Mauritius",
-            "position": 28,
+            "position": 30,
             "movement": -4
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 37,
+            "movement": -30
           },
           {
             "country": "JO",
             "name": "Jordan",
-            "position": 42,
+            "position": 44,
             "movement": -6
           }
         ]
@@ -339,24 +334,22 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 4,
+            "movement": 86
+          },
+          {
             "country": "SN",
             "name": "Senegal",
-            "position": 33,
-            "movement": null,
-            "status": "new"
+            "position": 18,
+            "movement": 15
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 51,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 90,
-            "movement": -45
+            "position": 36,
+            "movement": 15
           }
         ]
       },
@@ -553,7 +546,19 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 33,
+            "position": 34,
+            "movement": -14
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 95,
             "movement": null,
             "status": "new"
           }
@@ -604,6 +609,25 @@
         ]
       },
       {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 32,
+            "movement": 20
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 125,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
         "platform": "Spotify",
         "numberOnes": 0,
         "entries": [
@@ -623,22 +647,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 147,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 52,
-            "movement": null,
-            "status": "new"
+            "position": 180,
+            "movement": -112
           }
         ]
       }
@@ -804,27 +814,6 @@
     "kind": "song",
     "firstSeen": "2026-11-15",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf2da8f7a93d0c8bb952cf78141fdd4d/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Skido",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 58,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-12",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ebd3e7b46a4d85fb7a46e4cfc3dcbf14/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Jailer",

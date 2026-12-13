@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-13";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-13T04:33Z";
+  export const liveChartsBuiltAt = "2026-12-13T13:30Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Deezer","Spotify","Spotify Albums","YouTube","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Spotify","Spotify Albums","YouTube","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -103,19 +103,6 @@
             "country": "TD",
             "name": "Chad",
             "position": 87,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 71,
             "movement": null,
             "status": "new"
           }
@@ -173,8 +160,8 @@
           {
             "country": "FJ",
             "name": "Fiji",
-            "position": 25,
-            "movement": -5
+            "position": 40,
+            "movement": -15
           }
         ]
       }
@@ -367,9 +354,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 104,
-            "movement": null,
-            "status": "new"
+            "position": 134,
+            "movement": -90
           }
         ]
       }
@@ -468,9 +454,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 42,
-            "movement": null,
-            "status": "new"
+            "position": 65,
+            "movement": -46
           }
         ]
       }
