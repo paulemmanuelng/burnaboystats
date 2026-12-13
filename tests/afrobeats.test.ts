@@ -3,7 +3,7 @@ import { artistFaqs } from "../app/lib/boardFaqs";
 import { byMostCertified } from "../app/lib/certs";
 import { byReachOrder } from "../app/lib/chartOrder";
 import sitemap from "../app/sitemap";
-import { HEAD_TO_HEAD, opponentOf } from "../app/lib/headToHead";
+import { FAQ_PEER, HEAD_TO_HEAD, faqPeerOf, opponentOf } from "../app/lib/headToHead";
 import { totalAwards, countryCount as burnaCountryCount } from "../app/data/certifications";
 import {
   afrobeatsArtists,
@@ -1109,20 +1109,23 @@ describe("cover art", () => {
   });
 });
 
-// The FAQ's comparison must read off the same map as the head-to-head panel.
-// It first shipped measuring every artist against Burna Boy — the exact mistake
-// headToHead.ts was written to undo ("nine pages asked the same question and
-// got the same answer: he is bigger"). He is the opponent for Wizkid alone.
+// The FAQ's comparison reads off FAQ_PEER (lib/headToHead). It first shipped
+// measuring every artist against Burna Boy — the exact mistake headToHead.ts
+// was written to undo ("nine pages asked the same question and got the same
+// answer: he is bigger"). Paul, 12 Dec 2026: "only wizkid should have burna
+// boy in the faq"; 13 Dec: "Tyla vs Ayra". Tyla and Ayra Starr ask about each
+// other, Davido keeps Ayra Starr and Black Sherif asks about Tyla
+// (tests/boardFaqPeers.test.ts holds the feed to it).
 describe("board FAQ comparisons", () => {
   const comparisonOf = (slug: string) => {
     const a = afrobeatsArtists.find((x) => x.slug === slug)!;
     return artistFaqs(a).find((f) => f.q.startsWith("Is "));
   };
 
-  it("measures each artist against its head-to-head peer, not Burna Boy", () => {
+  it("measures each artist against its FAQ peer", () => {
     for (const a of afrobeatsArtists) {
       const cmp = comparisonOf(a.slug);
-      const rival = opponentOf(a);
+      const rival = faqPeerOf(a);
       if (!rival) {
         expect(cmp, `${a.slug} has no pairing, so it must have no comparison`).toBeUndefined();
         continue;
@@ -1131,20 +1134,32 @@ describe("board FAQ comparisons", () => {
     }
   });
 
-  it("names Burna Boy in exactly the FAQs that point off the board", () => {
+  it("names Burna Boy in Wizkid's FAQ alone", () => {
     const mentions = afrobeatsArtists
       .filter((a) => comparisonOf(a.slug)?.q.includes("Burna Boy"))
       .map((a) => a.slug)
       .sort();
-    expect(mentions).toEqual(["black-sherif", "tyla", "wizkid"]);
+    expect(mentions).toEqual(["wizkid"]);
+  });
+
+  it("pairs FAQ peers mutually, but for Davido's and Black Sherif's", () => {
+    const oneWay: string[] = [];
+    for (const [slug, peer] of Object.entries(FAQ_PEER)) {
+      expect(peer, `${slug} is paired with itself`).not.toBe(slug);
+      if (FAQ_PEER[peer] !== slug) oneWay.push(slug);
+    }
+    expect(oneWay.sort()).toEqual(["black-sherif", "davido"]);
   });
 
   it("agrees with itself from either side of a mutual pairing", () => {
     for (const a of afrobeatsArtists) {
-      const rival = opponentOf(a);
+      const rival = faqPeerOf(a);
       if (!rival || rival.isBurna) continue;
+      const rivalSlug = rival.href.split("/").pop()!;
+      // A one-way question (Davido's, Black Sherif's) has no answer back.
+      if (FAQ_PEER[rivalSlug] !== a.slug) continue;
       const mine = comparisonOf(a.slug)!.a;
-      const theirs = comparisonOf(rival.href.split("/").pop()!)!.a;
+      const theirs = comparisonOf(rivalSlug)!.a;
       const pair = [mine, theirs];
       const yes = pair.filter((t) => t.startsWith("Yes")).length;
       const no = pair.filter((t) => t.startsWith("No.")).length;

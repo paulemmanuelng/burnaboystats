@@ -9,7 +9,9 @@
  *
  * Differences the move asks for (round 14): the head-to-head is the board's
  * order (the No. 1 meets No. 2), not lib/headToHead's curated pairing; links
- * are FaveIQ paths; chart figures come in their Billboard twins.
+ * are FaveIQ paths; chart figures come in their Billboard twins. The FAQ's
+ * "Is X more certified than Y?" follows neither: it asks about lib/headToHead's
+ * FAQ_PEER (Paul, 12 Dec 2026), the same peer the page's FAQ asks about.
  */
 
 import {
@@ -58,6 +60,7 @@ import { boardRegisterBodies, dataLineFor } from "../provenanceSpecs";
 import { artistFaqs } from "../boardFaqs";
 import { andMore, topBody, topPlatform } from "../boardNotes";
 import { compareWithLinks } from "../comparePairs";
+import { FAQ_PEER } from "../headToHead";
 import { showsHrefFor } from "../showsBoard";
 import { LIVE_CADENCE_ADVERB } from "../liveChartMeta";
 import { withLatestRead } from "../boardCadence";
@@ -189,6 +192,15 @@ export function opponentByBoard(a: BoardArtist): BoardArtist | null {
   return slug ? (boardArtistBySlug(slug) ?? null) : null;
 }
 
+/** Who the FAQ's comparison asks about: lib/headToHead's FAQ_PEER, read from
+ *  the board's own artists, so each figure is the one that artist's own page
+ *  prints. Null when the artist has no peer yet or the peer is not swept. */
+export function faqPeerByBoard(a: BoardArtist): BoardArtist | null {
+  const slug = FAQ_PEER[a.slug];
+  const peer = slug ? boardArtistBySlug(slug) : undefined;
+  return peer?.swept ? peer : null;
+}
+
 // ── The page's inline builders, word for word ───────────────────────────────
 
 const registersVerifiedOf = (a: BoardArtist) => `${a.name}'s registers last verified ${longDay(lastVerifiedOn(a))}`;
@@ -288,8 +300,11 @@ export function artistFeed(slug: string) {
   const hasCharts = a.charts.length > 0;
   const rival = a.swept ? opponentByBoard(a) : null;
   const fullSweep: Dated = dated(AFROBEATS_LAST_FULL_SWEEP);
-  const rivalFor = rival ? { name: rival.name, total: certCount(rival), countries: countryCount(rival) } : null;
-  const faqs = twin(a, (x) => artistFaqs(x, rivalFor));
+  // Not the head-to-head's rival: Burna Boy is in Wizkid's FAQ alone (Paul,
+  // 12 Dec 2026), so the question asks about the artist's FAQ peer.
+  const peer = a.swept ? faqPeerByBoard(a) : null;
+  const peerFor = peer ? { name: peer.name, total: certCount(peer), countries: countryCount(peer) } : null;
+  const faqs = twin(a, (x) => artistFaqs(x, peerFor));
   faqs.all.forEach((f, i) => {
     if (faqs.withoutBillboard[i]?.q !== f.q) throw new Error(`boardFeeds: ${a.slug}'s FAQ questions differ between the Billboard twins`);
   });

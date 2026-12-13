@@ -34,7 +34,7 @@ import {
   type AfroArtist,
 } from "../data/afrobeats";
 import { cardinalWord, count } from "./plural";
-import { opponentOf, type Opponent } from "./headToHead";
+import { faqPeerOf, type Opponent } from "./headToHead";
 import { certWeight } from "./certs";
 import { awardLabel, awardRank } from "./awardName";
 import { isLabelPlaque } from "./headlineAward";
@@ -83,22 +83,22 @@ function topPlaque(a: AfroArtist): string | undefined {
  * The questions a reader brings to a board artist page, answered in the first
  * sentence.
  *
- * The comparison uses the artist's HEAD-TO-HEAD PEER, not Burna Boy. That
- * pairing already exists in headToHead.ts and its comment explains why: nine
- * pages all measured against him asked the same question and got the same
- * answer, "he is bigger". Burna is the opponent for Wizkid alone, because that
- * is the one comparison that has always been the genre's actual argument. This
- * FAQ reads off the same map, so the page and its Q&A cannot disagree about who
- * an artist is measured against.
+ * The comparison uses the artist's FAQ PEER (FAQ_PEER in headToHead.ts), not
+ * Burna Boy. headToHead.ts says why: nine pages all measured against him asked
+ * the same question and got the same answer, "he is bigger". Paul's rule of
+ * 12 Dec 2026 makes it exact for the FAQ: Burna Boy is in Wizkid's alone, the
+ * one comparison that has always been the genre's actual argument. Tyla, whose
+ * head-to-head panel points at him, is asked about Ayra Starr (Paul, 13 Dec),
+ * and Black Sherif, whose panel does too, about Tyla.
  *
- * `rival` is that pairing unless a caller names another: FaveIQ's board feed
- * (lib/boardFeeds) asks the question against the artist its own head-to-head
- * names — the board's order, round 14's rule — so its page and its Q&A agree
- * in the same way. The pages here pass nothing and read as they always have.
+ * `rival` is that peer unless a caller names another. FaveIQ's board feed
+ * (lib/boardFeeds) passes the same peer, read from its own artists so the
+ * figures are the ones each board page prints. Its head-to-head panel keeps the
+ * board's order (round 14); the question no longer follows it.
  */
 export function artistFaqs(
   a: AfroArtist,
-  rival: Pick<Opponent, "name" | "total" | "countries"> | null = opponentOf(a),
+  rival: Pick<Opponent, "name" | "total" | "countries"> | null = faqPeerOf(a),
 ): Faq[] {
   const total = certCount(a);
   const countries = countryCount(a);

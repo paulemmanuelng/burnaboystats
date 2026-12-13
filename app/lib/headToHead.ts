@@ -87,6 +87,26 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   tyla: "burna-boy",
 };
 
+/**
+ * Who each artist's FAQ asks "Is X more certified than Y?" about. Paul, 12 Dec
+ * 2026: "only wizkid should have burna boy in the faq, other artists should
+ * have other artists"; then, 13 Dec: "Tyla vs Ayra". So it is the map above
+ * with four changes: Tyla and Ayra Starr are asked about each other; Black
+ * Sherif, whose pairing above also points at Burna Boy, is asked about Tyla,
+ * the board's other artist from outside Nigeria; and Burna Boy's own board
+ * page, which FaveIQ carries, asks about Wizkid. Davido keeps Ayra Starr, his
+ * pairing above, so his and Black Sherif's are the two questions the other
+ * artist does not ask back. The head-to-head panel is not part of the ruling
+ * and keeps its own pairing.
+ */
+export const FAQ_PEER: Record<string, string> = {
+  ...HEAD_TO_HEAD,
+  tyla: "ayra-starr",
+  "ayra-starr": "tyla",
+  "black-sherif": "tyla",
+  "burna-boy": "wizkid",
+};
+
 export interface Opponent {
   name: string;
   href: string;
@@ -104,7 +124,15 @@ export interface Opponent {
  * belong next to.
  */
 export function opponentOf(a: AfroArtist): Opponent | null {
-  const slug = HEAD_TO_HEAD[a.slug];
+  return opponentFor(HEAD_TO_HEAD[a.slug]);
+}
+
+/** Who the FAQ's comparison asks about (FAQ_PEER), read the same way. */
+export function faqPeerOf(a: AfroArtist): Opponent | null {
+  return opponentFor(FAQ_PEER[a.slug]);
+}
+
+function opponentFor(slug: string | undefined): Opponent | null {
   if (!slug) return null;
 
   if (slug === "burna-boy") {
