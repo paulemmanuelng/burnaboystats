@@ -5,23 +5,29 @@ import { performedCountries } from "../app/data/performedCountries";
 import { tourMapTotals } from "../app/lib/tourMapData";
 import { splitAnnounced, splitPlayed } from "../app/lib/announcedShows";
 import { updates } from "../app/data/updates";
+import { SHIPPED_ROLLING_LOUD_INDIA as ANNOUNCED } from "./fixtures/shippedOctoberShows";
 
 /**
  * Rolling Loud India 2026 (owner, 21 Oct 2026: "burna headlining rolling loud
  * in india"). Read on permitted sources the same day: the festival's ticket
  * page on District (rollingloud.com/india redirects there), whose lineup
  * poster sets "SATURDAY, 12 DECEMBER" over BURNA BOY · METRO BOOMIN, first and
- * largest, and "SUNDAY, 13 DECEMBER" over KARAN AUJLA · SKEPTA; the venue is
- * "to be announced, Mumbai". Press of 19 Oct 2026, the day the lineup was
- * announced (Hollywood Reporter India, Time Out India, TicketNews), has him
- * and Metro Boomin closing the opening day, and his first show in India.
+ * largest, and "SUNDAY, 13 DECEMBER" over KARAN AUJLA · SKEPTA; the venue was
+ * "to be announced, Mumbai" (Loud Park, Kharghar, Navi Mumbai, from 4 Nov
+ * 2026). Press of 19 Oct 2026, the day the lineup was announced (Hollywood
+ * Reporter India, Time Out India, TicketNews), has him and Metro Boomin
+ * closing the opening day, and his first show in India.
  *
- * It is a show to come, so it is an announced show and nothing else: it is in
- * no festival list, no count, and India is not on the performance map until
- * the night is played and moved into `festivals` by hand.
+ * Until it was played it was an announced show and nothing else: in no
+ * festival list, no count, and India not on the performance map. It was
+ * played on Saturday 12 Dec 2026 (the Free Press Journal's report from
+ * Kharghar that night: his India debut) and on 13 Dec 2026 it was moved into
+ * `festivals` by hand, as the deadline alarm asked. The row as it was
+ * announced is tests/fixtures/shippedOctoberShows.ts SHIPPED_ROLLING_LOUD_INDIA.
  */
 
-const RL = upcomingShows.find((u) => u.venue === "Rolling Loud India")!;
+const PLAYED = festivals.filter((f) => f.name === "Rolling Loud India");
+const RL = PLAYED[0];
 const ENTRY = updates.find((u) => u.text.includes("Rolling Loud India"))!;
 
 /** The record lists a played night lands in; an announced one must not. */
@@ -30,82 +36,95 @@ const recordedAs = (name: string, lists = { festivals, otherShows, concerts }) =
     .filter(([, rows]) => rows.some((r) => r.name.includes(name)))
     .map(([list]) => list);
 
-describe("Rolling Loud India: an announced show, as the festival's own bill reads", () => {
-  it("is announced for Saturday 12 Dec 2026 in Mumbai, India, at the ground District now names, with no capacity printed", () => {
-    expect(RL).toMatchObject({ city: "Mumbai", country: "India", when: "12 Dec 2026" });
-    expect(RL.cap).toBeUndefined();
-    // District's page read "Venue to be announced, Mumbai" on 21 Oct 2026 and
-    // "Loud Park, Kharghar, Navi Mumbai" on 4 Nov 2026.
-    expect(RL.note).toContain("It is at Loud Park in Kharghar, Navi Mumbai.");
-    expect(RL.note).not.toContain("still to be announced");
+describe("Rolling Loud India as it was announced (the fixture holds the row as it shipped)", () => {
+  it("was announced for Saturday 12 Dec 2026 in Mumbai, India, at the ground District named, with no capacity printed", () => {
+    expect(ANNOUNCED).toMatchObject({ venue: "Rolling Loud India", city: "Mumbai", country: "India", when: "12 Dec 2026" });
+    expect(ANNOUNCED.cap).toBeUndefined();
+    expect(ANNOUNCED.note).toContain("It is at Loud Park in Kharghar, Navi Mumbai.");
+    expect(ANNOUNCED.short).toBe("Top of the Saturday bill with Metro Boomin. His first show in India.");
+    expect(ANNOUNCED.source).toBe("Lineup announced by Rolling Loud India, 19 October 2026");
   });
 
-  it("the note reads the bill: top of the opening day with Metro Boomin, Karan Aujla and Skepta on the Sunday", () => {
-    expect(RL.note).toMatch(/^Top of the opening day's bill, with Metro Boomin,/);
-    expect(RL.note).toContain("Karan Aujla and Skepta heading the Sunday");
-    expect(RL.short).toBe("Top of the Saturday bill with Metro Boomin. His first show in India.");
-    expect(RL.source).toBe("Lineup announced by Rolling Loud India, 19 October 2026");
-  });
-
-  it("a festival slot reports no gross of his: `noBoxOffice`, and no on-sale link until the owner says yes", () => {
-    expect(RL.noBoxOffice).toBe(true);
-    expect(RL.onSale).toBeUndefined();
-  });
-
-  it("the comment over the row names the pages it was read on", () => {
-    const src = readFileSync("app/data/tours.ts", "utf8");
-    const at = src.indexOf('venue: "Rolling Loud India"');
-    expect(at).toBeGreaterThan(0);
-    const block = src.slice(src.lastIndexOf("  {\n", at), at);
-    expect(block).toContain("district.in/events/rolling-loud-india-2026-buy-tickets");
-    expect(block).toContain("rollingloud.com/india");
-    expect(block).toContain("Hollywood Reporter India");
-    expect(block).toContain("Time Out India");
-    expect(block).toContain("Loud Park, Kharghar, Navi Mumbai");
+  it("a festival slot reports no gross of his: `noBoxOffice`, and it never had an on-sale link", () => {
+    expect(ANNOUNCED.noBoxOffice).toBe(true);
+    expect(ANNOUNCED.onSale).toBeUndefined();
   });
 });
 
-describe("an announced show counts for nothing until it is played", () => {
-  it("is in no festival list, so the headlined count and the appearances do not move", () => {
-    expect(recordedAs("Rolling Loud")).toEqual([]);
-    // 58 on main before this row (21 Oct 2026). A literal, so a row counted
-    // early moves it; it moves to 60 when the show is filed as played. 59 since
-    // 4 Nov 2026: the Apple Music Hall night (29 Oct 2026) joined the concerts
-    // once played, which is how this one will move.
-    expect(tourMapTotals.appearances).toBe(58 + 1);
+describe("Rolling Loud India, played: a festival he topped the bill of", () => {
+  it("is in `festivals` once, dated the night, at the ground the festival named", () => {
+    expect(PLAYED).toHaveLength(1);
+    expect(RL).toMatchObject({ year: "2026", date: "2026-12-12", location: "Loud Park, Kharghar, Navi Mumbai, India" });
+    expect(recordedAs("Rolling Loud")).toEqual(["festivals"]);
   });
 
-  it("India is not on the performance map, so the country count does not move", () => {
-    expect(performedCountries.some((c) => c.name === "India")).toBe(false);
+  it("has left the announced list, so the deadline alarm is quiet", () => {
+    expect(upcomingShows.map((u) => u.venue)).not.toContain("Rolling Loud India");
+    expect(splitAnnounced(upcomingShows, "2026-12-13").played).toEqual([]);
+  });
+
+  it("negative control: the row as it was announced rings from 13 Dec 2026, with nothing to wait for", () => {
+    expect(splitAnnounced([ANNOUNCED], "2026-12-12").played).toEqual([]);
+    const played = splitAnnounced([ANNOUNCED, ...upcomingShows], "2026-12-13").played;
+    expect(played).toEqual([ANNOUNCED]);
+    expect(splitPlayed(played).noReport).toEqual([ANNOUNCED]);
+  });
+
+  it("the note reads the bill and claims nothing the night's report does not", () => {
+    expect(RL.note).toMatch(/^Top of the opening day's bill \(Saturday 12 December 2026\), with Metro Boomin,/);
+    expect(RL.note).toContain("his first show in India");
+    expect(RL.note).toContain("Karan Aujla and Skepta heading the Sunday");
+    // A festival's gross, where one is reported at all, is the whole event's.
+    expect(RL.note).not.toMatch(/\$|tickets|sold out|record/i);
+  });
+
+  it("the comment over the row names the pages it was read on, the night's report included", () => {
+    const src = readFileSync("app/data/tours.ts", "utf8");
+    const at = src.indexOf('name: "Rolling Loud India"');
+    expect(at).toBeGreaterThan(0);
+    expect(src.indexOf('name: "Rolling Loud India"', at + 1)).toBe(-1);
+    const lineStart = src.lastIndexOf("\n", at);
+    const block = src.slice(src.lastIndexOf("\n  { year:", lineStart - 1), lineStart);
+    for (const read of [
+      "district.in/events/rolling-loud-india-2026-buy-tickets",
+      "rollingloud.com/india",
+      "Loud Park, Kharghar, Navi Mumbai",
+      "Free Press Journal",
+      "freepressjournal.in/lifestyle/legends-",
+      "Hollywood Reporter India",
+      "Time Out India",
+    ]) {
+      expect(block, read).toContain(read);
+    }
+  });
+});
+
+describe("played, it counts", () => {
+  it("one appearance more on the map: 60", () => {
+    // 58 on main when the row was announced (21 Oct 2026). A literal, so a row
+    // counted early or twice moves it: 59 from 4 Nov 2026 (the Apple Music
+    // Hall night joined the concerts), 60 from 13 Dec 2026 (this night).
+    expect(tourMapTotals.appearances).toBe(58 + 2);
+  });
+
+  it("India is on the performance map, from this night alone, and the country count moves with the list", () => {
+    expect(performedCountries.filter((c) => c.name === "India")).toEqual([
+      { name: "India", code: 356, region: "Asia", flag: "🇮🇳", events: ["Rolling Loud India, Navi Mumbai (2026)"] },
+    ]);
     expect(tourMapTotals.countries).toBe(performedCountries.length);
+    // No other row on any list is in India.
+    const inIndia = [...festivals, ...otherShows, ...concerts].filter((f) => /India\b/.test(f.location));
+    expect(inIndia.map((f) => f.name)).toEqual(["Rolling Loud India"]);
   });
 
-  it("the deadline alarm rings for it from 13 Dec 2026, with nothing to wait for", () => {
-    expect(splitAnnounced([RL], "2026-12-12").played).toEqual([]);
-    const played = splitAnnounced(upcomingShows, "2026-12-13").played;
-    expect(played).toContain(RL);
-    expect(splitPlayed(played).noReport).toContain(RL);
-  });
-
-  it("negative control: the row filed in `festivals` as a played headline would be counted", () => {
-    const asIfPlayed = [...festivals, { year: "2026", date: "2026-12-12", name: "Rolling Loud India", location: "Mumbai, India", note: RL.note }];
-    expect(recordedAs("Rolling Loud", { festivals: asIfPlayed, otherShows, concerts })).toEqual(["festivals"]);
-  });
-
-  it("the tour data's stamp moved to the day of the edit; the festival lists' did not, as they are unchanged", () => {
-    // By relation: the stamp is no older than this edit (21 Oct 2026). It moved
-    // on again on 22 Oct 2026, when Apple Music Hall's night sold out
-    // (tests/debug1004Data.test.tsx holds that edit's fingerprint).
-    expect(TOURS_EDITED_ON >= "2026-10-21", TOURS_EDITED_ON).toBe(true);
-    // The festival lists did not move for this row; they moved on 4 Nov 2026,
-    // for the Apple Music Hall night (tests/liveDebug1015bTours.test.tsx).
-    expect(FESTIVALS_VERIFIED_ON >= "2026-10-16").toBe(true);
-    expect(recordedAs("Rolling Loud")).toEqual([]);
+  it("both stamps moved to the day the row was filed", () => {
+    expect(TOURS_EDITED_ON >= "2026-12-13", TOURS_EDITED_ON).toBe(true);
+    expect(FESTIVALS_VERIFIED_ON >= "2026-12-13", FESTIVALS_VERIFIED_ON).toBe(true);
   });
 });
 
 describe("the /updates entry", () => {
-  it("is one Burna Boy log line, dated the day the lineup was announced", () => {
+  it("is one Burna Boy log line, dated the day the lineup was announced, and stays as written", () => {
     expect(ENTRY).toMatchObject({ date: "2026-10-19", category: "Tours", href: "/records/tours" });
     expect(ENTRY.text.length).toBeLessThanOrEqual(300);
     expect(ENTRY.text).toMatch(/^Burna Boy will headline Rolling Loud India in Mumbai on Saturday 12 December:/);

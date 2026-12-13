@@ -89,6 +89,7 @@ export const ROW_PLACE: Record<string, { country: string; city: string | null }>
   "Apple Music Hall, Battersea Power Station, London": { country: "United Kingdom", city: "London" },
   "São Paulo, Brazil": { country: "Brazil", city: "São Paulo" },
   "Dubai, UAE": { country: "United Arab Emirates", city: "Dubai" },
+  "Loud Park, Kharghar, Navi Mumbai, India": { country: "India", city: "Navi Mumbai" },
   "Cluj-Napoca, Romania": { country: "Romania", city: "Cluj-Napoca" },
   "Munich, Germany": { country: "Germany", city: "Munich" },
   "Lisbon, Portugal": { country: "Portugal", city: "Lisbon" },

@@ -362,12 +362,13 @@ describe("'Skip to country list' is the first stop inside the main content (item
 });
 
 describe("the text of every card, once, visually hidden (item 74)", () => {
-  it("57 entries keyed by ?country, text only, visually hidden and not `hidden`", () => {
+  // 58 since 13 Dec 2026, when India joined (Rolling Loud India).
+  it("58 entries keyed by ?country, text only, visually hidden and not `hidden`", () => {
     const { container } = render(<TourMapText countries={tourMapProps.countries} itinerariesFrom={tourMapProps.totals.itinerariesFrom} />);
     const section = container.querySelector("section")!;
     expect(section.className).toBe("visuallyHidden");
     expect(section.hasAttribute("hidden")).toBe(false);
-    expect(section.querySelectorAll("li")).toHaveLength(57);
+    expect(section.querySelectorAll("li")).toHaveLength(58);
     expect(section.querySelector("#country-gb")!.textContent).toContain("Documented: 10 tour dates");
     expect(section.querySelectorAll("a, button, [tabindex]")).toHaveLength(0);
   });
