@@ -18,6 +18,12 @@
  *   (pairSlug, which FaveIQ's pages use too), never through a second hop;
  * - /records/tours/revenue/countries → https://faveiq.com/afrobeats/box-office/countries.
  *
+ * Sent there, though it never had a page here: /faveiq → https://faveiq.com/,
+ * and /faveiq/<path> → https://faveiq.com/<path>. Grok, asked about Davido's
+ * certifications on 13 Dec 2026, credited FaveIQ's figures to
+ * "burnaboystats.com/faveiq" and linked it, a 404 (Paul: "Fix that should be
+ * faveiq.com").
+ *
  * What stays: everything else. That covers:
  * - Burna Boy's 19 pairs, asked either way round (the reverse order still
  *   redirects here, to /compare/burna-boy-vs-<artist>), where the canonicals
@@ -57,6 +63,8 @@ export function movedTo(href: string): string | null {
   }
   const countries = "/records/tours/revenue/countries";
   if (path === countries || path.startsWith(`${countries}/`)) return to(`/afrobeats/box-office${path.slice("/records/tours/revenue".length)}`);
+  if (path === "/faveiq") return to("/");
+  if (path.startsWith("/faveiq/")) return to(path.slice("/faveiq".length));
   return null;
 }
 

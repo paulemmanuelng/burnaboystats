@@ -54,6 +54,12 @@ const FAVEIQ_REDIRECTS = [
     destination: `${FAVEIQ}/afrobeats/box-office/countries/:path+`,
     permanent: true,
   },
+  // Never a page here: Grok, asked about Davido's certifications on 13 Dec
+  // 2026, credited FaveIQ's figures to "burnaboystats.com/faveiq" and linked
+  // it, a 404. Paul: "Fix that should be faveiq.com". The bare address goes to
+  // FaveIQ's home page, anything under it to the same path there.
+  { source: "/faveiq", destination: `${FAVEIQ}/`, permanent: true },
+  { source: "/faveiq/:path+", destination: `${FAVEIQ}/:path+`, permanent: true },
 ];
 
 // /<file>.csv → the path that file is published at, one per download in
