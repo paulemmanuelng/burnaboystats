@@ -99,6 +99,11 @@ LOC = {
     "London, UK": ("United Kingdom", "London"),
     "São Paulo, Brazil": ("Brazil", "São Paulo"),
     "Dubai, UAE": ("United Arab Emirates", "Dubai"),
+    # Rows filed after 30 Sep 2026, placed as app/lib/tourMapData.ts ROW_PLACE
+    # places them: the Apple Music Hall night (4 Nov 2026) and Rolling Loud
+    # India (13 Dec 2026).
+    "Apple Music Hall, Battersea Power Station, London": ("United Kingdom", "London"),
+    "Loud Park, Kharghar, Navi Mumbai, India": ("India", "Navi Mumbai"),
     "Cluj-Napoca, Romania": ("Romania", "Cluj-Napoca"),
     "Munich, Germany": ("Germany", "Munich"),
     "Lisbon, Portugal": ("Portugal", "Lisbon"),
@@ -144,6 +149,7 @@ for i in range(lo + 1, len(lm_src) + 1):
     if line.strip().startswith("{ year:"):
         lm.append({"year": int(field(line, "year")), "title": field(line, "title"), "line": i})
 LM_PLACE = {  # title -> (country, city, duplicate-of-dated-show?)
+    "NFL Paris Game halftime show": ("France", "Paris", False),  # the Stade de France, as app/lib/tourMapData.ts MOMENT_PLACE places it (4 Nov 2026)
     "FIFA World Cup Final halftime show": ("United States", "East Rutherford", False),  # MetLife Stadium (its text names it since 5 Oct 2026)
     "FIFA World Cup Opening Ceremony": ("Mexico", "Mexico City", False),
     "AFCON 2025 Fan Zone grand finale": ("Morocco", "Rabat", False),

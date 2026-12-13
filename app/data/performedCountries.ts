@@ -86,6 +86,9 @@ export const performedCountries: PerformedCountry[] = [
 
   // ── Asia / Middle East ──
   { name: "United Arab Emirates", code: 784, region: "Asia", flag: "🇦🇪", events: ["One Africa Music Fest, Dubai (2019)"] },
+  // His first show in India: Rolling Loud India at Loud Park, Kharghar, Navi
+  // Mumbai, Saturday 12 Dec 2026 (data/tours.ts `festivals`), added 13 Dec 2026.
+  { name: "India", code: 356, region: "Asia", flag: "🇮🇳", events: ["Rolling Loud India, Navi Mumbai (2026)"] },
 
   // ── North America ──
   { name: "United States", code: 840, region: "North America", flag: "🇺🇸", events: ["Madison Square Garden, New York (2022)", "Citi Field, New York (2023)"] },

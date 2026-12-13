@@ -40,10 +40,29 @@ export const SHIPPED_APPLE_MUSIC_HALL: UpcomingShow = {
 export const SHIPPED_OCTOBER: UpcomingShow[] = [SHIPPED_NFL_HALFTIME, SHIPPED_APPLE_MUSIC_HALL];
 
 /**
+ * Rolling Loud India as `upcomingShows` carried it from 4 Nov 2026 (the ground
+ * named in its note) until 13 Dec 2026, field for field and in the same key
+ * order. It was played on Saturday 12 Dec 2026 and on 13 Dec 2026 it left the
+ * announced list for `festivals`. The fold, short-line and tickets tests were
+ * written with it in the list, between the October rows and London Stadium.
+ */
+export const SHIPPED_ROLLING_LOUD_INDIA: UpcomingShow = {
+  venue: "Rolling Loud India",
+  city: "Mumbai",
+  country: "India",
+  when: "12 Dec 2026",
+  note: "Top of the opening day's bill, with Metro Boomin, at Rolling Loud's second Indian edition — Saturday 12 December, with Karan Aujla and Skepta heading the Sunday. It will be his first show in India. It is at Loud Park in Kharghar, Navi Mumbai.",
+  short: "Top of the Saturday bill with Metro Boomin. His first show in India.",
+  source: "Lineup announced by Rolling Loud India, 19 October 2026",
+  noBoxOffice: true,
+};
+
+/**
  * For `vi.mock("../app/data/tours", withShippedOctober)`: the module with the
- * two rows put back in front of the real announced list.
+ * rows played since put back in front of the real announced list, in the order
+ * the list carried them: the two October rows, then Rolling Loud India.
  */
 export async function withShippedOctober(importOriginal: <T>() => Promise<T>) {
   const actual = await importOriginal<typeof import("../../app/data/tours")>();
-  return { ...actual, upcomingShows: [...SHIPPED_OCTOBER, ...actual.upcomingShows] };
+  return { ...actual, upcomingShows: [...SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA, ...actual.upcomingShows] };
 }

@@ -55,8 +55,10 @@ describe("#31: North Sea Jazz 2026 is one of the other appearances", () => {
     expect(text(d.querySelector("section#others [class*='groupCount']"))).toBe(`${otherShows.length} appearances`);
   });
 
-  it("2026's headline sets are the three that topped a bill, newest first", () => {
-    expect(byYearDesc(festivals).filter((f) => f.year === "2026").map((f) => f.name)).toEqual(["Luna Loca launch", "Reggae Land", "Afro Nation"]);
+  // Three when North Sea Jazz left them (15 Oct 2026); four from 13 Dec 2026,
+  // when Rolling Loud India (12 Dec 2026) was filed with them once played.
+  it("2026's headline sets are the four that topped a bill, newest first", () => {
+    expect(byYearDesc(festivals).filter((f) => f.year === "2026").map((f) => f.name)).toEqual(["Rolling Loud India", "Luna Loca launch", "Reggae Land", "Afro Nation"]);
   });
 
   it("the phone page, the Tours card, the preview card and the API read the same lists", async () => {

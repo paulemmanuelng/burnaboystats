@@ -20,16 +20,18 @@ vi.mock("next/link", () => ({
  * night to `concerts`, the NFL halftime show to the live moments. The tests
  * of how an announced show expires are about those two rows, so they keep
  * running on them: the module is mocked with the rows put back in front of
- * the shows still to come (tests/fixtures/shippedOctoberShows.ts). The
- * deadline alarm reads the real list.
+ * the shows still to come (tests/fixtures/shippedOctoberShows.ts). Rolling
+ * Loud India, played 12 Dec 2026 and filed in `festivals` on 13 Dec 2026, is
+ * put back with them, where the list carried it. The deadline alarm reads the
+ * real list.
  */
 vi.mock("../app/data/tours", async (importOriginal) =>
   (await import("./fixtures/shippedOctoberShows")).withShippedOctober(importOriginal),
 );
 
-import { SHIPPED_OCTOBER } from "./fixtures/shippedOctoberShows";
+import { SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA } from "./fixtures/shippedOctoberShows";
 import ToursPage, { revalidate } from "../app/records/tours/page";
-import { upcomingShows, concerts } from "../app/data/tours";
+import { upcomingShows, concerts, festivals } from "../app/data/tours";
 import { liveMoments } from "../app/data/liveMoments";
 import { lastPossibleDay, splitAnnounced, splitPlayed, PLAYED_NOTE, PLAYED_NOTE_SHORT } from "../app/lib/announcedShows";
 import { londonDate } from "../app/lib/onThisDay";
@@ -274,7 +276,8 @@ describe("announced shows (deadline alarm)", () => {
     const real = await shippedList();
     expect(real.map((u) => u.venue)).not.toContain("Stade de France");
     expect(real.map((u) => u.venue)).not.toContain("Apple Music Hall");
-    expect(real.map((u) => `${u.venue}, ${u.when}`)).toEqual(["Rolling Loud India, 12 Dec 2026", "London Stadium, 2027"]);
+    // Rolling Loud India left too, on 13 Dec 2026 (the next test).
+    expect(real.map((u) => `${u.venue}, ${u.when}`)).toEqual(["London Stadium, 2027"]);
     // Apple Music Hall: a solo night of his own, so a concert (the row's own
     // note said "After the show, move it to `concerts`").
     expect(concerts.filter((c) => c.location.startsWith("Apple Music Hall")).map((c) => c.date)).toEqual(["2026-10-29"]);
@@ -283,6 +286,21 @@ describe("announced shows (deadline alarm)", () => {
     expect(liveMoments.filter((m) => /NFL/.test(m.title)).map((m) => m.date)).toEqual(["2026-10-25"]);
     // Negative control: the list as it stood until 4 Nov rings on 30 Oct.
     expect(splitAnnounced([...SHIPPED_OCTOBER, ...real], "2026-10-30").played.map((u) => u.venue)).toEqual(["Stade de France", "Apple Music Hall"]);
+  });
+
+  it("Rolling Loud India has left the list and is in the festivals headlined, on its day", async () => {
+    const real = await shippedList();
+    expect(real.map((u) => u.venue)).not.toContain("Rolling Loud India");
+    // A festival slot he topped the bill of, so `festivals` (its row's own
+    // comment said "Played, it moves to `festivals`"), dated the night.
+    expect(festivals.filter((f) => f.name === "Rolling Loud India").map((f) => `${f.date} ${f.location}`)).toEqual([
+      "2026-12-12 Loud Park, Kharghar, Navi Mumbai, India",
+    ]);
+    // Negative control: the list as it stood until 13 Dec rings on 13 Dec,
+    // with nothing to wait for.
+    expect(splitAnnounced([SHIPPED_ROLLING_LOUD_INDIA, ...real], "2026-12-13").played.map(overdueLine)).toEqual([
+      "Rolling Loud India, 12 Dec 2026: played, and no gross will be reported — move it into the record now (concerts, festivals or liveMoments)",
+    ]);
   });
 
   it("negative control: on 26 Oct 2026 the stored list rings for Stade de France, with nothing to wait for", () => {

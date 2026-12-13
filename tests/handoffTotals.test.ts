@@ -261,8 +261,10 @@ describe("handoff checklist — data integrity", () => {
     expect(ceremonyCount).toBe(51);
   });
 
-  it("counts 57 countries performed in and 55 firsts", () => {
-    expect(performedCountryCount).toBe(57);
+  it("counts 58 countries performed in and 55 firsts", () => {
+    // 57 -> 58 on 13 Dec 2026: India, Rolling Loud India of 12 Dec 2026 (his
+    // first show there; data/tours.ts `festivals`).
+    expect(performedCountryCount).toBe(58);
     // 52nd: first Nigerian artist past 4 billion YouTube views (4,029,086,804
     // across 344 videos, read at the channel on 3 Sep 2026 — Wizkid is next at
     // 2.66B). 51st was the first entry on Billboard's Adult Contemporary chart
