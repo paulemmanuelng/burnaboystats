@@ -38,7 +38,7 @@ import { REVENUE_BODY, REVENUE_EDITED_ON, REVENUE_READ_ON, REVENUE_STAMP, revenu
 import { getStatCards } from "../app/lib/statCards";
 import { homeScoreboard } from "../app/lib/homeScoreboard";
 import { tours, festivals, otherShows, concerts, upcomingShows, TOURS_EDITED_ON } from "../app/data/tours";
-import { SHIPPED_OCTOBER } from "./fixtures/shippedOctoberShows";
+import { SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA } from "./fixtures/shippedOctoberShows";
 import { performedCountries } from "../app/data/performedCountries";
 import { tourMapCountries } from "../app/lib/tourMapData";
 import { searchDocs } from "../app/lib/searchIndex";
@@ -429,7 +429,20 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // Kharghar, Navi Mumbai; the stamp was already that day.
     // Re-pinned 13 Nov 2026: No Sign of Weakness's tour total (TouringData's
     // 17/21 report of that day); the stamp moved.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "75a80cb19e35ed09", stamp: "2026-11-13" });
+    // Re-pinned 13 Dec 2026: Rolling Loud India (12 Dec 2026) was played and
+    // left the announced list for the festivals headlined, and India joined
+    // the countries he has performed in; the stamp moved.
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "8b0be8cbd8d49fbb", stamp: "2026-12-13" });
+    // Negative control for the 13 Dec edit: with the row back in the
+    // announced list as it shipped (tests/fixtures/shippedOctoberShows.ts),
+    // and neither the festival row nor India, the data prints the 13 Nov
+    // fingerprint, so that edit alone moved it. The older controls below are
+    // built on these lists.
+    const festivals1213 = festivals.filter((f) => f.name !== "Rolling Loud India");
+    const upcoming1213 = [SHIPPED_ROLLING_LOUD_INDIA, ...upcomingShows];
+    const countries1213 = performedCountries.filter((c) => c.name !== "India");
+    expect([festivals.length - festivals1213.length, performedCountries.length - countries1213.length]).toEqual([1, 1]);
+    expect(print({ tours, festivals: festivals1213, otherShows, concerts, upcomingShows: upcoming1213, performedCountries: countries1213 })).toBe("75a80cb19e35ed09");
     // Negative control for the 13 Nov edit: without No Sign of Weakness's
     // gross, tickets and shows, the tours print as they did on 4 Nov, so that
     // edit alone moved them. The older controls below are built on this list.
@@ -438,15 +451,15 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
       const { gross, tickets, shows, ...rest } = t;
       return rest;
     });
-    expect(print({ tours: toursBefore1113, festivals, otherShows, concerts, upcomingShows, performedCountries })).toBe("5421816e0e04c348");
+    expect(print({ tours: toursBefore1113, festivals: festivals1213, otherShows, concerts, upcomingShows: upcoming1213, performedCountries: countries1213 })).toBe("5421816e0e04c348");
     // Negative control for the venue edit: with Rolling Loud India's note as
     // it shipped, the data prints the first 4 Nov fingerprint, so that edit
     // alone moved it.
     const RL_NOTE_SHIPPED =
       "Top of the opening day's bill, with Metro Boomin, at Rolling Loud's second Indian edition — Saturday 12 December, with Karan Aujla and Skepta heading the Sunday. It will be his first show in India. The venue is still to be announced.";
-    const upcomingBeforeVenue = upcomingShows.map((u) => (u.venue === "Rolling Loud India" ? { ...u, note: RL_NOTE_SHIPPED } : u));
-    expect(upcomingBeforeVenue.filter((u, i) => u !== upcomingShows[i])).toHaveLength(1);
-    expect(print({ tours: toursBefore1113, festivals, otherShows, concerts, upcomingShows: upcomingBeforeVenue, performedCountries })).toBe("a4990f2e0f506b63");
+    const upcomingBeforeVenue = upcoming1213.map((u) => (u.venue === "Rolling Loud India" ? { ...u, note: RL_NOTE_SHIPPED } : u));
+    expect(upcomingBeforeVenue.filter((u, i) => u !== upcoming1213[i])).toHaveLength(1);
+    expect(print({ tours: toursBefore1113, festivals: festivals1213, otherShows, concerts, upcomingShows: upcomingBeforeVenue, performedCountries: countries1213 })).toBe("a4990f2e0f506b63");
     // Negative control for the 4 Nov edit: with the two rows back in the
     // announced list as they shipped, and no Apple Music Hall concert, the
     // data prints the 22 Oct fingerprint, so that edit alone moved it. The
@@ -455,7 +468,7 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     const upcoming22 = [...SHIPPED_OCTOBER, ...upcomingBeforeVenue];
     const concerts22 = concerts.filter((c) => !c.location.startsWith("Apple Music Hall"));
     expect(concerts22.length).toBe(concerts.length - 1);
-    expect(print({ tours: toursBefore1113, festivals, otherShows, concerts: concerts22, upcomingShows: upcoming22, performedCountries })).toBe("6abe0cc22295c042");
+    expect(print({ tours: toursBefore1113, festivals: festivals1213, otherShows, concerts: concerts22, upcomingShows: upcoming22, performedCountries: countries1213 })).toBe("6abe0cc22295c042");
     // Negative control for the 22 Oct edit: with Apple Music Hall's note and
     // short line as main shipped them, the data prints the 21 Oct
     // fingerprint, so that edit alone moved it.
@@ -467,7 +480,7 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
       u.note.includes(SOLD_OUT_22) ? { ...u, note: u.note.replace(SOLD_OUT_22, ON_SALE_21), short: u.short.replace(SHORT_22, SHORT_21) } : u,
     );
     expect(upcoming21.filter((u) => u.note.includes(ON_SALE_21) && u.short === SHORT_21).length).toBe(1);
-    expect(print({ tours: toursBefore1113, festivals, otherShows, concerts: concerts22, upcomingShows: upcoming21, performedCountries })).toBe("fddbd1b9191207ac");
+    expect(print({ tours: toursBefore1113, festivals: festivals1213, otherShows, concerts: concerts22, upcomingShows: upcoming21, performedCountries: countries1213 })).toBe("fddbd1b9191207ac");
     // Negative control for the 21 Oct edits: without the Rolling Loud India
     // row, and with Apple Music Hall's on-sale line as main shipped it, the
     // data prints the 16 Oct fingerprint, so those two edits alone moved it.
@@ -477,31 +490,31 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
       .map((u) => (u.note.includes(ON_SALE_21) ? { ...u, note: u.note.replace(ON_SALE_21, "On-sale details are still to come.") } : u));
     expect(upcoming16.length).toBe(upcoming22.length - 1);
     expect(upcoming16.filter((u) => u.note.includes("On-sale details are still to come.")).length).toBe(1);
-    expect(print({ tours: toursBefore1113, festivals, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries })).toBe("87210a699d0e9190");
+    expect(print({ tours: toursBefore1113, festivals: festivals1213, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries: countries1213 })).toBe("87210a699d0e9190");
     // Negative control for the 16 Oct edit: the note as main shipped it
     // prints the 15 Oct fingerprint, so that edit alone moved the data.
     const SJ_SHIPPED =
       "Billed to headline the final day (6 July 2025) — an I Told Them… Tour date, moved there that day from SparkassenPark Mönchengladbach, whose tickets were valid at the festival.";
-    const festivals15 = festivals.map((f) => (f.tour ? { ...f, note: SJ_SHIPPED } : f));
-    expect(print({ tours: toursBefore1113, festivals: festivals15, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries })).toBe("2363685aced73067");
+    const festivals15 = festivals1213.map((f) => (f.tour ? { ...f, note: SJ_SHIPPED } : f));
+    expect(print({ tours: toursBefore1113, festivals: festivals15, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries: countries1213 })).toBe("2363685aced73067");
     // Negative control for #32: without the SummerJam 2025 row, the lists
     // print #31's fingerprint, so that row alone moved it.
-    const before32 = festivals.filter((f) => !f.tour);
-    expect(before32.length).toBe(festivals.length - 1);
-    expect(print({ tours: toursBefore1113, festivals: before32, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries })).toBe("644fc9c2ac4ee1dd");
+    const before32 = festivals1213.filter((f) => !f.tour);
+    expect(before32.length).toBe(festivals1213.length - 1);
+    expect(print({ tours: toursBefore1113, festivals: before32, otherShows, concerts: concerts22, upcomingShows: upcoming16, performedCountries: countries1213 })).toBe("644fc9c2ac4ee1dd");
     // Negative control for the 15 Oct edits: the festival lists as they stood
     // on 14 Oct print the 14 Oct fingerprint, so those edits alone moved it.
     // The older controls below are built on these lists.
     const NSJ = otherShows.find((f) => f.name === "North Sea Jazz Festival")!;
     const festivals14 = [...before32.slice(0, 3), NSJ, ...before32.slice(3)];
     const otherShows14 = otherShows.filter((f) => f !== NSJ);
-    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: upcoming16, performedCountries })).toBe("983f3d472a6f1190");
+    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: upcoming16, performedCountries: countries1213 })).toBe("983f3d472a6f1190");
     // Negative control for the 14 Oct edit: the note as it shipped ("doors 6
     // pm") prints the 10 Oct fingerprint, so the doors edit alone moves it.
     const doorsAsShipped = upcoming16.map((u) =>
       u.venue === "Apple Music Hall" ? { ...u, note: u.note.replace("doors 6:30 pm", "doors 6 pm") } : u,
     );
-    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: doorsAsShipped, performedCountries })).toBe("f78f00e2acc897d0");
+    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: doorsAsShipped, performedCountries: countries1213 })).toBe("f78f00e2acc897d0");
     // Negative control for the 10 Oct edit: the upcoming rows as they shipped
     // before it, with no `noBoxOffice`, print the 6 Oct fingerprint, so that
     // edit alone moved the data and the stamp had to move with it.
@@ -513,7 +526,7 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
       return row;
     });
     expect(upcomingAsShipped).not.toEqual(upcomingShows);
-    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: upcomingAsShipped, performedCountries })).toBe("149269fa92f5e646");
+    expect(print({ tours: toursBefore1113, festivals: festivals14, otherShows: otherShows14, concerts: concerts22, upcomingShows: upcomingAsShipped, performedCountries: countries1213 })).toBe("149269fa92f5e646");
     // Negative control for core-19: the notes' "Sept" as it shipped is another
     // fingerprint.
     const septAsShipped = (rows: typeof festivals) => rows.map((r) => ({ ...r, note: r.note.replace(/\b(\d{1,2} )?Sep\b/g, "$1Sept") }));

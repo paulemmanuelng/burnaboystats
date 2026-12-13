@@ -94,9 +94,10 @@ describe("the tour map: one Tab stop, and a card that lives inside the frame", (
   const map = () => screen.getByRole("group", { name: /World map of the countries where a Burna Boy show is documented/ });
   const stops = (root: Element) => [...root.querySelectorAll("[data-code]")].filter((el) => el.getAttribute("tabindex") === "0");
 
-  it("the map is ONE Tab stop, not 57", () => {
+  // 58 countries since 13 Dec 2026, when India joined (Rolling Loud India).
+  it("the map is ONE Tab stop, not 58", () => {
     render(<TourMapDesktop data={tourMapProps} />);
-    expect(map().querySelectorAll("[data-code]")).toHaveLength(57);
+    expect(map().querySelectorAll("[data-code]")).toHaveLength(58);
     expect(stops(map())).toHaveLength(1);
   });
 

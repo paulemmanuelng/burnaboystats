@@ -5,10 +5,10 @@
 ## Headline totals
 
 - Tour dates: 99 (98 until 4 Oct 2026, when 3Arena, Dublin, 17 Mar 2022 joined the Space Drift dates)
-- Festival and one-off appearances: 59 (59 since 4 Nov 2026, when the Apple Music Hall night of 29 Oct 2026 joined the concerts; 58 rows from 5 Oct 2026; 59 rows, 1 repeating a tour date, until then)
-- Documented shows (tour dates + appearances): 158 (157 until 4 Nov 2026; 156 until 4 Oct 2026)
+- Festival and one-off appearances: 60 (60 since 13 Dec 2026, when Rolling Loud India of 12 Dec 2026 joined the festivals; 59 since 4 Nov 2026, when the Apple Music Hall night of 29 Oct 2026 joined the concerts; 58 rows from 5 Oct 2026; 59 rows, 1 repeating a tour date, until then)
+- Documented shows (tour dates + appearances): 159 (158 until 13 Dec 2026; 157 until 4 Nov 2026; 156 until 4 Oct 2026)
 - Live milestones with a place (not in the shows figure): 8 (7 until 4 Nov 2026, when the NFL Paris Game halftime show of 25 Oct 2026 joined the live moments, placed at the Stade de France, Paris; 6 until 5 Oct 2026, when the World Cup Final halftime show was placed at MetLife Stadium, East Rutherford)
-- Cities (distinct names across tour dates, appearances and placed milestones): 99 (tour dates alone: 53; Dublin since 4 Oct 2026; Silver Spring, MD and East Rutherford since 5 Oct 2026)
+- Cities (distinct names across tour dates, appearances and placed milestones): 100 (tour dates alone: 53; Dublin since 4 Oct 2026; Silver Spring, MD and East Rutherford since 5 Oct 2026; Navi Mumbai since 13 Dec 2026)
 - Years: 2014–2026
 
 ## Per country: the documented line and the biggest line
@@ -54,6 +54,7 @@
 | Europe | Austria | none (no row: event lines only) | none | none (line absent) | Gasometer, Vienna (2020) |  |
 | Europe | Kosovo | 1 festival or one-off appearance · 1 city · 2024 | 2024 | none (line absent) | Sunny Hill Festival, Pristina (2024) |  |
 | Asia | United Arab Emirates | 1 festival or one-off appearance · 1 city · 2019 | 2019 | none (line absent) | One Africa Music Fest, Dubai (2019) |  |
+| Asia | India | 1 festival or one-off appearance · 1 city · 2026 | 2026 | none (line absent) | Rolling Loud India, Navi Mumbai (2026) |  |
 | North America | United States | 50 tour dates · 7 festival and one-off appearances · 3 live milestones · 32 cities · 2018–2026 | 2018–2026 | Biggest reported night · Capital One Arena, Washington, D.C. · 8 Dec 2022 · 14,688 tickets (tourRevenue.ts:39) | Madison Square Garden, New York (2022) / Citi Field, New York (2023) | yes |
 | North America | Canada | 14 tour dates · 4 cities · 2019–2025 | 2019–2025 | Biggest reported night · Rogers Arena, Vancouver · 7 Nov 2023 · 7,198 tickets (tourRevenue.ts, re-run 3 Oct 2026) | Scotiabank Arena, Toronto (2024 & 2025) / Bell Centre, Montreal (2024 & 2025) | yes |
 | North America | Mexico | 1 live milestone · 1 city · 2026 | 2026 | none (line absent) | FIFA World Cup Opening Ceremony, Mexico City (2026) |  |

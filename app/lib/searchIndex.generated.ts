@@ -2430,7 +2430,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 12 December",
     "path": "/on-this-day/12-december",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 12 December, 2023–2025.",
+    "description": "3 Burna Boy milestones dated 12 December, 2023–2026.",
     "keywords": [
       "december 12",
       "prudential center",

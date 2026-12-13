@@ -89,8 +89,11 @@ export interface Tour {
  *  to the live moments (data/liveMoments.ts), beside the NBA All-Star and
  *  World Cup Final halftime shows.
  *  13 Nov 2026: No Sign of Weakness gets its tour total, $9.09M from 101,301
- *  tickets over 17 reported shows (TouringData's X posts of 13 Nov 2026). */
-export const TOURS_EDITED_ON = "2026-11-13";
+ *  tickets over 17 reported shows (TouringData's X posts of 13 Nov 2026).
+ *  13 Dec 2026: Rolling Loud India, Saturday 12 Dec 2026, was played and
+ *  leaves the announced list for `festivals`, as the deadline alarm asked;
+ *  India joins the countries he has performed in (data/performedCountries.ts). */
+export const TOURS_EDITED_ON = "2026-12-13";
 
 export const tours: Tour[] = [
   {
@@ -433,45 +436,12 @@ export interface UpcomingShow {
    * wait list is not a ticket); the halftime show has no ticket of his own; London Stadium has no date. Rolling Loud India's two-day festival passes ARE on sale on its
    * District page (read 21 Oct 2026), but setting it there moves the screen's
    * one gold fill from the box-office board to a ticket seller, a visible
-   * change held for the owner's yes.
+   * change held for the owner's yes. It was played on 12 Dec 2026 without one.
    */
   onSale?: string;
 }
 
 export const upcomingShows: UpcomingShow[] = [
-  {
-    // The festival's name stands in the venue line: no venue is announced.
-    // rollingloud.com/india (robots: allowed) 301s to the festival's ticket
-    // page, district.in/events/rolling-loud-india-2026-buy-tickets, read 21 Oct
-    // 2026: "Venue to be announced, Mumbai"; its FAQ, "The 2026 edition is
-    // planned for 12th and 13th December 2026"; its "Day 1 - Lineup" opens
-    // with Burna Boy, "Day 2 - Lineup" with Karan Aujla. The festival's lineup
-    // poster, the page's cover image (event_cover_image_horizontal/
-    // 01M59RRRK788X7875AJKWKYVBV.jpeg), sets "SATURDAY, 12 DECEMBER" over
-    // BURNA BOY · METRO BOOMIN, first and largest, then Big Sean, Dhanda
-    // Nyoliwala, Slayr …; "SUNDAY, 13 DECEMBER" over KARAN AUJLA · SKEPTA,
-    // then ScHoolboy Q, Seedhe Maut, BabyChiefDoit … rollingloud.com/india26
-    // carries no lineup; the festival's own announcement went out on
-    // Instagram, which is not read here. Press of 19 Oct 2026, the day the
-    // lineup was announced: Hollywood Reporter India ("Burna Boy and Metro
-    // Boomin close out the festival's opening day"; "his first appearance in
-    // India"), Time Out India ("He shares the day's top billing with Metro
-    // Boomin"; "will perform in India for the first time"), TicketNews (19 Oct).
-    // The venue, re-read on the same District page 4 Nov 2026: its header now
-    // reads "Loud Park, Kharghar, Navi Mumbai", its FAQ "The festival will be
-    // held at Loud Park, Khargar, Navi Mumbai", and its event data "Sector 31,
-    // Kharghar, Navi Mumbai, Maharashtra 410210" (the 2025 edition's ground).
-    // The festival's name stays in the venue line, as for every festival slot.
-    // Played, it moves to `festivals`.
-    venue: "Rolling Loud India",
-    city: "Mumbai",
-    country: "India",
-    when: "12 Dec 2026",
-    note: "Top of the opening day's bill, with Metro Boomin, at Rolling Loud's second Indian edition — Saturday 12 December, with Karan Aujla and Skepta heading the Sunday. It will be his first show in India. It is at Loud Park in Kharghar, Navi Mumbai.",
-    short: "Top of the Saturday bill with Metro Boomin. His first show in India.",
-    source: "Lineup announced by Rolling Loud India, 19 October 2026",
-    noBoxOffice: true,
-  },
   {
     venue: "London Stadium",
     city: "London",
@@ -525,8 +495,10 @@ export interface Festival {
  *  16 Oct 2026: SummerJam 2025's note reads the festival's own bill for the
  *  day, top of the Sunday bill, not a press preview's "set to headline".
  *  4 Nov 2026: the Apple Music Hall night of 29 Oct 2026 filed with the solo
- *  concerts, from the announced shows, once played. */
-export const FESTIVALS_VERIFIED_ON = "2026-11-04";
+ *  concerts, from the announced shows, once played.
+ *  13 Dec 2026: Rolling Loud India, Saturday 12 Dec 2026, filed with the
+ *  festivals headlined, from the announced shows, once played. */
+export const FESTIVALS_VERIFIED_ON = "2026-12-13";
 
 // Festivals Burna Boy has HEADLINED (topped the bill).
 export const festivals: Festival[] = [
@@ -548,6 +520,25 @@ export const festivals: Festival[] = [
   // Friday" means, and which is also why it needs saying — an unheld
   // headline slot and a played one read identically without the date.
   { year: "2026", date: "2026-07-31", name: "Reggae Land", location: "Milton Keynes, UK", note: "Headlined the festival's first-ever Friday (31 July 2026) — a date added after the original Saturday–Sunday weekend sold out — before 35,000 at the 65,000-capacity National Bowl, topping a bill with Masicka, Christopher Martin and Julian Marley. The three days drew more than 135,000." },
+  // Played Saturday 12 Dec 2026 and filed here from the announced shows on
+  // 13 Dec 2026, as that row's own comment said ("Played, it moves to
+  // `festivals`"). The bill is the festival's own: its ticket page on District,
+  // district.in/events/rolling-loud-india-2026-buy-tickets (rollingloud.com/india,
+  // robots: allowed, 301s there), read 21 Oct 2026, whose lineup poster sets
+  // "SATURDAY, 12 DECEMBER" over BURNA BOY · METRO BOOMIN, first and largest,
+  // and "SUNDAY, 13 DECEMBER" over KARAN AUJLA · SKEPTA; re-read 4 Nov 2026 for
+  // the ground, "Loud Park, Kharghar, Navi Mumbai". The night, read 13 Dec 2026:
+  // the Free Press Journal's report, datelined "Kharghar, December 12, 2026" and
+  // posted at 10:10 pm IST that night (freepressjournal.in/lifestyle/legends-
+  // never-die-burna-boy-pays-tribute-to-late-punjabi-singer-sidhu-moose-wala-at-
+  // rolling-loud-india-2026), says he "made his much-awaited India debut" there
+  // and played Dai Dai, Ye, On The Low and Location. It was the only report of
+  // the set itself when this was filed. His first show in India: that report,
+  // and the lineup press of 19 Oct 2026 (Hollywood Reporter India, "his first
+  // appearance in India"; Time Out India). No gross: a festival's, where one is
+  // reported at all, is the whole event's, never his (Paul, "defaults", 10 Oct
+  // 2026).
+  { year: "2026", date: "2026-12-12", name: "Rolling Loud India", location: "Loud Park, Kharghar, Navi Mumbai, India", note: "Top of the opening day's bill (Saturday 12 December 2026), with Metro Boomin, at Rolling Loud's second Indian edition — his first show in India, with Karan Aujla and Skepta heading the Sunday." },
   { year: "2025", date: "2025-12-19", name: "GTCO Music Concert", location: "Accra, Ghana", note: "A headline act at the free second edition (19 Dec 2025) before 30,000+ at the Accra Sports Stadium — on a stacked pan-African bill with Shatta Wale, Sarkodie, Ayra Starr, Patoranking, Fireboy DML, Joeboy, King Promise and R2Bees." },
   { year: "2025", date: "2025-03-01", name: "MadfunXperience", location: "Nairobi, Kenya", note: "Headlined the Uhuru Gardens show (1 Mar 2025) with his full band, The Outsiders — joined on stage by Sauti Sol, with Bensoul, Charisma and Vigro Deep supporting." },
   { year: "2022", name: "DStv Delicious Festival", location: "Johannesburg, South Africa", note: "Headlined the main stage at the food-and-music festival (Kyalami, Sep 2022), on a bill that also featured Babyface, Digable Planets and Stereo MCs." },
