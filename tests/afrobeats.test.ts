@@ -37,7 +37,7 @@ const EXPECTED = {
   "seyi-vibez": { total: 102, diamond: 0 },
   wizkid: { total: 162, diamond: 5 }, // 21 Nov 2026: 161 -> 162, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 20 Nov 2026: 160 -> 161, + "Fever" 🇨🇦 Gold (Music Canada, November 20, 2026), a new plaque; "Ginger" and "Call Me Every Day" 🇨🇦 Gold → Platinum the same day, upgrades in place; 13 Nov 2026: + "Boom" 🇳🇴 2× Platinum (IFPI Norway, 04/11/2026), a new plaque and a new country; 23 Oct 2026: "One Dance" 🇺🇸 11× → 15× Platinum (RIAA row default_455530), an upgrade in place, so the total and the Diamond count hold; 21 Oct 2026: 6 -> 5, "One Dance" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), an upgrade in place, so the total holds; 2 Oct 2026: "One Dance" 🇳🇿 10× → 11× and 🇩🇰 5× → 6× are upgrades, so the total holds; 23 Sep 2026: + "Boom" 🇩🇰 Platin ⚠ (IFPI Danmark truncates the credit; Paul's ruling); 28 Sep 2026: + "Glow in the Dark" 🇬🇧 Silver (BPI, 04.09.2026), read by the owner on the register; + "System" (Dave ft. Wizkid) 🇬🇧 Gold (BPI, 04.10.2024, filed under DAVE alone — Paul's ruling, as with "Boom")
   victony: { total: 24, diamond: 0 }, // + "Soweto" 🇫🇷 Or, SNEP constat 27 Aug 2026
-  "fireboy-dml": { total: 36, diamond: 1 },
+  "fireboy-dml": { total: 37, diamond: 1 }, // 13 Dec 2026: 36 -> 37, + "Playboy" 🇬🇧 Silver (BPI, 27.11.2026: the register's own card, read by Paul by hand), no new country
   davido: { total: 92, diamond: 0 }, // 14 Nov 2026: 91 -> 92, + "B4 B4" 🇳🇬 Silver (TurnTable's own article 2241); "With You" 4× → 5× and "Fem" Gold → Platinum (2242; 2186's 2× is the higher reading, so Platinum) are upgrades in place — TurnTable's own articles, Paul's ruling
   rema: { total: 88, diamond: 5 }, // 23 Nov 2026: 87 -> 88, + "Soundgasm" 🇵🇹 Gold (Audiogest's emailed answer to a fan, relayed by Paul; his ruling of 21 Nov 2026); 15 Nov 2026: 86 -> 87, + "Secondhand" 🇦🇺 Gold (ARIA's year-to-date singles list, "Don Toliver | Secondhand | WAR | GOLD": filed under the lead act alone, counted on Paul's ruling of 28 Sep 2026, as with Wizkid's "System"); 11 Nov 2026: 85 -> 86, + "Baby (Is It A Crime)" 🇿🇦 Gold (RiSA, 2026-10-06, read by Paul by hand), South Africa his 24th country; + "Secondhand" 🇵🇹 Ouro, AFP's own July 2026 award card; 23 Sep 2026: + "Calm Down" 🇨🇿 Gold and 🇸🇰 Platinum (ČNS IFPI chart badges), + "Smooth Criminal" 🇳🇬 Gold (TCSN 21 Feb 2026 capture)
   tems: { total: 79, diamond: 0 }, // 21 Nov 2026: 78 -> 79, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 14 Nov 2026: "Raindance" 🇳🇬 Gold → 2× Platinum (TurnTable's own article 2297, Paul's ruling), an upgrade in place, so the total holds; 4 Nov 2026: 76 -> 78, + "Raindance" 🇪🇸 Oro (Promusicae 2026 week 44) and 🇩🇪 Gold (BVMI, 2026), Germany her 22nd country; 21 Oct 2026: 1 -> 0, "Wait For U" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), so the total holds; 3 Oct 2026: + "No.1" (Tyla ft. Tems) 🇿🇦 Gold, a disc on Sony Music Africa's framed award to Tyla — a label plaque, not a RiSA row, on Paul's ruling, counted for Tems as a featured credit; + "Fountains" 🇵🇹 Ouro (AFP March 2026 card), + "Love Me JeJe" 🇵🇹 Ouro (May 2026 card, read 18 Sep); 23 Sep 2026: "Raindance" + 🇨🇿 Gold, 🇸🇰 Platinum (ČNS IFPI), 🇿🇦 Platinum (RiSA)
@@ -671,6 +671,19 @@ describe("hooks that state a figure", () => {
     const SHIPPED = "Her biggest plaque is a feature — Spyro's “Who Is Your Guy? (Remix)” — and so is the one New Zealand gave her, Korede Bello's “Romantic”.";
     expect(tiwa.hook).not.toBe(SHIPPED);
     expect(/biggest plaque is a feature/.test(SHIPPED) && topRelease.kind !== "Featured appearances").toBe(true);
+  });
+
+  it("keeps Fireboy DML's hook true: three records certified outside Nigeria", () => {
+    // It named two records, "Peru" and "Bandana", until 13 Dec 2026, when the
+    // BPI's card for "Playboy" (Silver, 27.11.2026, read by Paul by hand) made
+    // a third. Written without a figure, so the claim is held here instead.
+    const fireboy = artistBySlug("fireboy-dml")!;
+    const abroad = fireboy.releases.filter((r) => r.certs.some((c) => c.c !== "NG")).map((r) => r.title);
+    expect(abroad, "every certification outside Nigeria is for one of three records").toEqual(["Bandana", "Peru", "Playboy"]);
+    const peru = fireboy.releases.find((r) => r.title === "Peru")!;
+    expect(peru.certs).toContainEqual({ c: "FR", level: "Diamond" });
+    expect(peru.certs).toContainEqual({ c: "UK", level: "Platinum", x: 3 });
+    expect(fireboy.hook).toBe("“Peru” is Diamond in France and 3× Platinum in the UK — and every certification outside Nigeria is for it, “Bandana” or “Playboy”.");
   });
 
   it("claims a first only where a named award makes it datable", () => {

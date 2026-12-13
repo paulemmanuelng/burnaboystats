@@ -373,6 +373,10 @@ describe("every board: one record, counted once — and only one", () => {
     // her line now holds three Diamonds, a whole 1,000,000, so the ⅔ her two had
     // lost to the floor comes back (966,666 -> 1,200,000). It had read
     // 11,383,329 / 11,283,333 / 60 plaques.
+    // UK +200,000 on 13 Dec 2026: Fireboy DML's "Playboy" Silver (the BPI's own
+    // card, 27.11.2026, read by Paul by hand), a record no other artist holds, so
+    // lines and units move alike and one plaque joins. It had read 43,820,000 /
+    // 41,620,000 / 94 plaques.
     const tcsn = (level: "Silver" | "Gold" | "Platinum", format: "single" | "album", x?: number) =>
       unitsForCert({ c: "NG", level, ...(x ? { x } : {}) }, format).units!;
     const ngNew =
@@ -400,7 +404,7 @@ describe("every board: one record, counted once — and only one", () => {
     expect(changed).toEqual({
       NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep, units: 70_500_000 + ngNew + ngUp + withYouStep, shared: 71, plaques: 672 + 6 },
       US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum, shared: 4, plaques: 46 + 1 },
-      UK: { lines: 43_620_000 + bpiSilverSingle, units: 41_420_000 + bpiSilverSingle, shared: 8, plaques: 93 + 1 },
+      UK: { lines: 43_620_000 + 2 * bpiSilverSingle, units: 41_420_000 + 2 * bpiSilverSingle, shared: 8, plaques: 93 + 2 },
       FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!), shared: 1, plaques: 59 + 1 },
       CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep, shared: 4, plaques: 65 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle, shared: 3, plaques: 36 + 2 - 1 },
@@ -527,16 +531,18 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 672 -> 678 and +1,387,500 on 14 Nov 2026: TurnTable's own articles (Paul's
     // ruling) — six new Nigerian records and three upgrades (the test above).
     expect(ng.description).toContain("20 artists, 678 plaques, at least 71,887,500 certified units.");
-    // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI).
-    expect(uk.description).toContain("17 artists, 94 plaques, at least 41,620,000 certified units.");
+    // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
+    // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
+    expect(uk.description).toContain("17 artists, 95 plaques, at least 41,820,000 certified units.");
     // Live, 5 Oct 2026 (curl; debug pass C-01/D-01).
     expect(ng.description).not.toContain("675 plaques, at least 71,050,000");
     // The UK's shipped figure (94 / 41,620,000 on 4 Oct) counted "Sungba" and
     // "Sungba (Remix)" as two records. Since 13 Nov 2026 the true figure is
-    // 94 / 41,620,000 by coincidence ("Sekkle Down" UK Silver joined), so the
+    // 94 / 41,620,000 by coincidence ("Sekkle Down" UK Silver joined), and since
+    // 13 Dec 2026 it is 95 / 41,820,000 ("Playboy" UK Silver joined), so the
     // control is the same double count on today's records: one more plaque and
     // one more 200,000-unit Silver.
-    expect(uk.description).not.toContain("95 plaques, at least 41,820,000");
+    expect(uk.description).not.toContain("96 plaques, at least 42,020,000");
     const hub = countryBoards().reduce((n, b) => n + b.plaques, 0);
     // 1,240 until "Dynamite" was one Nigerian record (5 Oct 2026, compareIn-01).
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water"
@@ -566,8 +572,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // Boy) and "Soundgasm" (Rema), none shared; "Joro" and "Brown Skin Girl" in
     // Canada (Wizkid, Music Canada) are upgrades. 1,264 since 9 Dec 2026:
     // "Bank On It" in New Zealand (Burna Boy, RMNZ), a record no other artist
-    // holds.
-    expect(hub).toBe(1_264);
+    // holds. 1,265 since 13 Dec 2026: "Playboy" in the UK (Fireboy DML, BPI
+    // Silver read by Paul by hand), a record no other artist holds.
+    expect(hub).toBe(1_265);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
     expect(hub).not.toBe(1_258);

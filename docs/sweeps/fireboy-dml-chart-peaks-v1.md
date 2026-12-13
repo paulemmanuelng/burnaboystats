@@ -116,3 +116,7 @@ Applied from the verified 2 Oct 2026 charts sweep — every row below, unless ma
 - *Spell* — 🇳🇬 NG **#28** added. ng-new-127 — issue: A: 2021-02-11 (id 318); B: 2021-02-11 id 318
 - *She Knows* — 🇳🇬 NG **#38** added. ng-new-128 — issue: A: 2022-02-03 (id 953); B: 2022-02-03 id 953
 - *Coming Back For You* — 🇳🇬 NG **#100** added. ng-new-129 — issue: A: 2022-11-10 (id 1499); B: 2022-11-10 id 1499
+
+## The "Playboy" album's cover, 13 December 2026
+
+The album's chart row ("Playboy", 🇳🇬 8 and 🇺🇸 123) carried the cover of the "Playboy" single (2022) until 13 Dec 2026. It now carries the album's own, from Apple Music album 1633281947 ("Album · 2022 · 14 Songs", ℗ 2022 YBNL Nation / EMPIRE, released 5 Aug 2022). The single's two rows ("Playboy", 🇳🇬 2× Platinum and 🇬🇧 Silver; "Playboy (single)", 🇳🇬 2) keep the single's cover, the one Spotify shows for single 1H60asyrMtrrOlieQIPtrI. No entry changes.

@@ -752,6 +752,18 @@ export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
  *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead. */
 export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
 
+/** Fireboy DML, 13 Dec 2026. The BPI's register, read by Paul by hand: his
+ *  screenshot of bpi.co.uk's Certified Awards, searched for Fireboy DML and
+ *  sorted Certified (Newest). Its first card is new to the board: "FIREBOY DML |
+ *  PLAYBOY | Single | YBNL NATION | Latest Certification 27.11.2026 | Released
+ *  25.03.2022 | Silver", the 2022 single, which TurnTable files as a single too
+ *  ("Playboy", Fireboy DML, 2× Platinum). 36 -> 37, no new country. The second,
+ *  "FIREBOY DML & ED SHEERAN | PERU | 3x Platinum | 17.10.2025", is here already;
+ *  a third, "FIREBOY DML & ASAKE", ran off the screen, older than both by the
+ *  sort. His hook names "Playboy" from this day, so it stays true.
+ *  docs/sweeps/fireboy-dml-certifications-v1.md. */
+export const AFROBEATS_VERIFIED_ON_36 = "2026-12-13";
+
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
  *  Burna Boy and all nineteen board artists, every issuing body the site
@@ -3188,18 +3200,22 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Adedamola Oyinlola Adefolahan",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "“Peru” is Diamond in France and 3× Platinum in the UK — and every certification outside Nigeria is for it or “Bandana”.",
+    hook: "“Peru” is Diamond in France and 3× Platinum in the UK — and every certification outside Nigeria is for it, “Bandana” or “Playboy”.",
     spotifyId: "75VKfyoBlkmrJFDqo1o2VY",
     wikipedia: "https://en.wikipedia.org/wiki/Fireboy_DML",
     image: "https://i.scdn.co/image/ab6761610000e5eb0a244d35a311e51fcbf794d4",
-    verifiedOn: AFROBEATS_VERIFIED_ON_7,
+    verifiedOn: AFROBEATS_VERIFIED_ON_36,
     swept: true,
     chartPublished: { entries: 81, territories: 15, no1s: 2 },
     releases: [
       { title: "Bandana", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3a0ea8b02098effdf5ecce496d515176/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 7 }, { c: "US", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "NZ", level: "Gold" }] },
       { title: "Dealer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/149a623f2423b057b53f3c8082f52464/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
       { title: "Peru", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/4ab733790d692331a550d79a27e254ae/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 3 }, { c: "FR", level: "Diamond" }, { c: "US", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "NZ", level: "Platinum" }] },
-      { title: "Playboy", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
+      // 🇬🇧 Silver, 13 Dec 2026: the BPI's own card, read by Paul by hand — "FIREBOY
+      // DML | PLAYBOY | Single | YBNL NATION | Latest Certification 27.11.2026 |
+      // Released 25.03.2022 | Silver". The 2022 single, as TurnTable's 🇳🇬 rows are
+      // ("Playboy", Fireboy DML, format Single): one record, one row.
+      { title: "Playboy", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Silver" }] },
       { title: "All Of Us (Ashawo)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/48963b4c8969105192017e3dbe543fc9/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "Everyday", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/86d8d6db321a04e6b49342da728b2e58/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
       { title: "History", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a0db260ae940d4870a73c5a735408d67/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -3230,7 +3246,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Dealer", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/149a623f2423b057b53f3c8082f52464/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "adedamola", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/a687087e03dff683b56b53044b52c551/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "Uptown Disco", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d54453224f17a5f5271d50f793fca7b/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 6 }] },
-      { title: "Playboy", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 8 }, { c: "US", peak: 123 }] },
+      // The album's own cover since 13 Dec 2026 (Apple Music album 1633281947, ℗ 2022
+      // YBNL Nation / EMPIRE). Until then this row showed the "Playboy" single's,
+      // which stays on the single's two rows.
+      { title: "Playboy", kind: "Albums", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f3/e9/34/f3e93478-8d0e-b366-55c1-bfc05d2f4e0b/194690888939_cover.jpg/300x300bb.jpg", entries: [{ c: "NG", peak: 8 }, { c: "US", peak: 123 }] },
       { title: "iseoluwa", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/a687087e03dff683b56b53044b52c551/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 8 }] },
       { title: "Vex For U", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/05c226d5c2a070709a27f6e335ac7b67/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 9 }] },
       { title: "Everyday", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/86d8d6db321a04e6b49342da728b2e58/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 10 }] },

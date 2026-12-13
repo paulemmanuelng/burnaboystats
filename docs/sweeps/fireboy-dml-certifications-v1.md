@@ -2,17 +2,17 @@
 
 **Method:** identical to the rest of this series — a certification counts when it appears in the **issuing body's own register**, never in a press release, a fan tally or a wiki. One plaque per title per country at its **current** tier (a 3× Platinum is one plaque, not three; an upgrade replaces, it does not add). **Lead, co-billed and featured credits all count**; writer and producer credits do not. A register read in full and holding nothing is a **proven zero**; a register that could not be read is a **gap**, never a zero. Swept **21 Aug 2026**.
 
-## Total: **36 certifications** across **6 countries**
+## Total: **37 certifications** across **6 countries**
 
 | tier | count |
 |---|---|
 | Diamond | 1 |
 | Platinum | 14 |
 | Gold | 8 |
-| Silver | 13 |
-| **total** | **36** |
+| Silver | 14 |
+| **total** | **37** |
 
-**Country split:** 🇳🇬 NG 28 · 🇺🇸 US 2 · 🇬🇧 UK 2 · 🇳🇿 NZ 2 · 🇫🇷 FR 1 · 🇩🇰 DK 1
+**Country split:** 🇳🇬 NG 28 · 🇬🇧 UK 3 · 🇺🇸 US 2 · 🇳🇿 NZ 2 · 🇫🇷 FR 1 · 🇩🇰 DK 1
 
 ## Every certification
 
@@ -51,6 +51,7 @@
 | Obaa Sima | 🇳🇬 NG | TurnTable (TCSN) | Silver |
 | Olufunmi Reimagined | 🇳🇬 NG | TurnTable (TCSN) | Silver |
 | Outside (Fireboy Dml) | 🇳🇬 NG | TurnTable (TCSN) | Silver |
+| Playboy | 🇬🇧 UK | BPI | Silver |
 | Shibebe | 🇳🇬 NG | TurnTable (TCSN) | Silver |
 | Southy Love | 🇳🇬 NG | TurnTable (TCSN) | Silver |
 | Vibration | 🇳🇬 NG | TurnTable (TCSN) | Silver |
@@ -68,3 +69,15 @@ TurnTable's live register serves a hard cap of 500 rows and **no Silver at all**
 ## Honesty note
 
 Every international row was verified **twice** against the issuing body's own register, and once more by hand afterwards. The New Zealand rows are read from RMNZ's register as published through **RadioScope** (a TablePress table, 24,196 single rows), not from recordedmusic.co.nz, which carries no certification register at all.
+
+## United Kingdom, 13 December 2026 — "Playboy" Silver (36 → 37)
+
+The BPI's register bars every bot (`certified-awards.bpi.co.uk/robots.txt`: `Disallow: /`), so it is read by hand. Paul read it on 13 Dec 2026 and sent the screenshot: bpi.co.uk's Certified Awards, searched for Fireboy DML, sorted Certified (Newest).
+
+| the register's card | on the board |
+|---|---|
+| FIREBOY DML · PLAYBOY · Single · YBNL NATION · Latest Certification 27.11.2026 · Released 25.03.2022 · **Silver** | **new**, read 13 Dec 2026: 🇬🇧 Silver on "Playboy", the 2022 single. TurnTable files its 🇳🇬 2× Platinum as a single too ("Playboy", Fireboy DML, format Single), so it is one record and one row |
+| FIREBOY DML & ED SHEERAN · PERU · Single · ISLAND/YBNL NATION/EMPIRE · Latest Certification 17.10.2025 · Released 24.12.2021 · **3x Platinum** | here already: 🇬🇧 3× Platinum |
+| FIREBOY DML & ASAKE · … | ran off the screen; older than 17.10.2025 by the sort |
+
+A new plaque on a record the board holds: 36 → 37, Silver 13 → 14, the UK 2 → 3, and no new country. His certifications outside Nigeria are now for three records, "Peru", "Bandana" and "Playboy", and his hook names all three.
