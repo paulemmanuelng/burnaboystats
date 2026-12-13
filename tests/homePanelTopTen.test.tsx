@@ -46,10 +46,12 @@ import { LIVE_ARTISTS, placementFloor } from "../scripts/live-artists.mjs";
 /**
  * The home page's live panel, both layouts (Paul, 19 Nov 2026): the figure is
  * how many streaming charts have Burna Boy in their Top 10 right now, the cover
- * is “Bigger”, his track on Grand Theft Auto VI: The Album (Spotify's album
- * page, read by hand that evening, out on 20 Nov 2026), and the cover links
- * the song's own page. Until then the panel counted the countries where “Dai
- * Dai” was No. 1, beside the Dai Dai cover, linked to /dai-dai.
+ * is the featured song's, and the cover links the song's own page. Until then
+ * the panel counted the countries where “Dai Dai” was No. 1, beside the Dai Dai
+ * cover, linked to /dai-dai. The song was “Bigger”, his track on Grand Theft
+ * Auto VI: The Album (Spotify's album page, read by hand that evening, out on
+ * 20 Nov 2026), until Paul's "change the homepage from bigger to hello" of
+ * 13 Dec 2026: “Hello”, his single with No Limit, Tiakola and Skread.
  */
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -58,6 +60,10 @@ const words = (el: Element | null | undefined) => (el?.textContent ?? "").replac
 
 /** The album art's own hash on Spotify's CDN, the same at every size rung. */
 const GTA_ART = "b6a36f9f6b443ea9590de20c";
+/** “Hello”'s single art, the same way: songs.ts's cover, from Spotify's page
+ *  for the single, read 12 Dec 2026. Typed here, not read from songs.ts, so a
+ *  wrong cover there fails the panel test. */
+const HELLO_ART = "3cc7ae25598982b2d7b8db37";
 
 /** Counted here, not by liveTopTen: one chart per platform, kind and country
  *  with any of his releases at No. 1 to No. 10. */
@@ -183,24 +189,24 @@ describe("both layouts print it", () => {
   function coverProblems(link: Element | null): string[] {
     if (!link) return ["no cover link"];
     const out: string[] = [];
-    if (link.getAttribute("href") !== "/music/bigger") out.push(`links ${link.getAttribute("href")}`);
-    if (!/^Bigger ↗$/.test(words(link.querySelector('[class*="coverLabel"]')))) out.push("not labelled “Bigger ↗”");
+    if (link.getAttribute("href") !== "/music/hello") out.push(`links ${link.getAttribute("href")}`);
+    if (!/^Hello ↗$/.test(words(link.querySelector('[class*="coverLabel"]')))) out.push("not labelled “Hello ↗”");
     const img = link.querySelector("img");
-    if (!img?.getAttribute("src")?.includes(GTA_ART)) out.push("not the Grand Theft Auto VI album art");
+    if (!img?.getAttribute("src")?.includes(HELLO_ART)) out.push("not the “Hello” single's art");
     if (img?.getAttribute("alt") !== "") out.push("the art is not alt=\"\"");
     if (img?.parentElement?.tagName !== "PICTURE") out.push("the art is not in its <picture>");
     return out;
   }
 
-  it("both covers are “Bigger”'s, labelled “Bigger ↗” and linked to /music/bigger", () => {
+  it("both covers are “Hello”'s, labelled “Hello ↗” and linked to /music/hello", () => {
     for (const [name, link, size] of [
       ["TodaysNumber", deskDoc.querySelector(`a.${desk.cover}`), "104"],
       ["MobileHome", hero.querySelector(`a.${phone.cover}`), "88"],
     ] as const) {
       expect(coverProblems(link), name).toEqual([]);
       const img = link!.querySelector("img")!;
-      // Spotify's 300px rung of the album's art, the size both covers asked for before.
-      expect(img.getAttribute("src"), name).toBe(`https://i.scdn.co/image/ab67616d00001e02${GTA_ART}`);
+      // Spotify's 300px rung of the single's art, the size both covers asked for before.
+      expect(img.getAttribute("src"), name).toBe(`https://i.scdn.co/image/ab67616d00001e02${HELLO_ART}`);
       expect([img.getAttribute("width"), img.getAttribute("height")], name).toEqual([size, size]);
       expect((img.parentElement as HTMLElement).style.display, name).toBe("contents");
     }
@@ -212,10 +218,24 @@ describe("both layouts print it", () => {
     ).querySelector("a");
     expect(coverProblems(shipped)).toEqual([
       "links /dai-dai",
-      "not labelled “Bigger ↗”",
-      "not the Grand Theft Auto VI album art",
+      "not labelled “Hello ↗”",
+      "not the “Hello” single's art",
       "the art is not in its <picture>",
     ]);
+  });
+
+  it("negative control: both covers as they were live before the swap (verbatim, burnaboystats.com, 13 Dec 2026 07:22Z) fail on page, label and art", () => {
+    const live = [
+      '<a class="mobileHome-module__1cyKeW__cover" href="/music/bigger"><picture style="display:contents"><img src="https://i.scdn.co/image/ab67616d00001e02b6a36f9f6b443ea9590de20c" alt="" width="88" height="88"></picture><span class="mobileHome-module__1cyKeW__coverLabel">Bigger<!-- --> ↗</span></a>',
+      '<a class="todaysNumber-module__z8E5Na__cover" href="/music/bigger"><picture style="display:contents"><img src="https://i.scdn.co/image/ab67616d00001e02b6a36f9f6b443ea9590de20c" alt="" width="104" height="104"></picture><span class="todaysNumber-module__z8E5Na__coverLabel">Bigger<!-- --> ↗</span></a>',
+    ];
+    for (const html of live) {
+      expect(coverProblems(parse(html).querySelector("a"))).toEqual([
+        "links /music/bigger",
+        "not labelled “Hello ↗”",
+        "not the “Hello” single's art",
+      ]);
+    }
   });
 
   it("neither panel links /dai-dai any more", () => {
@@ -226,7 +246,7 @@ describe("both layouts print it", () => {
   });
 
   it("the song is chosen in one place: one slug, resolved through songs.ts or the Dai Dai story", () => {
-    expect(HOME_FEATURED_SONG).toBe("bigger");
+    expect(HOME_FEATURED_SONG).toBe("hello");
     const s = songBySlug(HOME_FEATURED_SONG)!;
     expect(homeFeaturedSong).toEqual({ title: s.title, href: `/music/${s.slug}`, cover: s.cover });
     // The likeliest next swap, back to “Dai Dai”, is the same one line: its
@@ -246,7 +266,7 @@ describe("both layouts print it", () => {
       expect(src, f).toMatch(/liveTopTen\(\)/);
       // No cover or page typed in either layout, and the No. 1 figure's
       // source no longer read (comments may still name it).
-      expect(src, f).not.toMatch(/i\.scdn\.co|"\/music\/bigger"|DAI_DAI_COVER|lib\/liveHeadline"|liveHeadline\(\)/);
+      expect(src, f).not.toMatch(/i\.scdn\.co|"\/music\/(?:bigger|hello)"|DAI_DAI_COVER|lib\/liveHeadline"|liveHeadline\(\)/);
     }
   });
 });

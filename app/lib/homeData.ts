@@ -236,14 +236,16 @@ export const liveNumberOneCountries = (() => {
 /**
  * The song beside the live panel's figure, on both layouts (TodaysNumber on
  * desktop, the phone hero in MobileHome): its cover, its title under it and
- * its own page behind both. Paul, 19 Nov 2026: “Bigger”, his track on Grand
- * Theft Auto VI: The Album, in place of “Dai Dai”, which had linked /dai-dai.
+ * its own page behind both. Paul, 13 Dec 2026: "change the homepage from
+ * bigger to hello", so “Hello”, his single with No Limit, Tiakola and Skread
+ * (out 11 Dec 2026). “Bigger”, his track on Grand Theft Auto VI: The Album,
+ * held it from 19 Nov 2026, in place of “Dai Dai”, which had linked /dai-dai.
  * One slug, so the next swap is this line: a data/songs.ts page, or "dai-dai",
  * whose story is its own page (/dai-dai) and so not a songs.ts row. A slug
  * that is neither fails here, at build time, rather than drawing an empty
  * cover on the home page.
  */
-export const HOME_FEATURED_SONG = "bigger";
+export const HOME_FEATURED_SONG = "hello";
 
 /** A featured slug's title, page and cover (HOME_FEATURED_SONG's resolver). */
 export function featuredSong(slug: string): { title: string; href: string; cover: string } {

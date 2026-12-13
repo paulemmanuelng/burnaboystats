@@ -62,8 +62,8 @@ function parse(html: string): HTMLElement {
 }
 
 // The home panel's cover: "Dai Dai"'s until 19 Nov 2026, the featured song's
-// since (homeData's HOME_FEATURED_SONG, "Bigger"), at the 300px rung both
-// layouts ask for.
+// since (homeData's HOME_FEATURED_SONG: "Bigger", then "Hello" from 13 Dec
+// 2026), at the 300px rung both layouts ask for.
 const HOME_COVER = spotifyImage(homeFeaturedSong.cover, 300);
 const LATEST_ALBUM = "d00c3ad1a774c0e171939239";
 
