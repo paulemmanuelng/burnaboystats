@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-13";
+  export const liveChartsUpdated = "2026-12-14";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-13T21:44Z";
+  export const liveChartsBuiltAt = "2026-12-14T14:14Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -162,13 +162,6 @@
             "name": "Angola",
             "position": 57,
             "movement": -10
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 62,
-            "movement": null,
-            "status": "new"
           },
           {
             "country": "CM",
@@ -373,49 +366,49 @@
             "country": "MZ",
             "name": "Mozambique",
             "position": 47,
-            "movement": -3
+            "movement": 0
           },
           {
             "country": "CM",
             "name": "Cameroon",
             "position": 50,
-            "movement": -3
+            "movement": 0
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 56,
-            "movement": 3
+            "position": 55,
+            "movement": 1
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 65,
-            "movement": 4
+            "movement": 0
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 89,
-            "movement": -3
+            "position": 86,
+            "movement": 3
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 92,
-            "movement": -6
+            "position": 94,
+            "movement": -2
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 131,
-            "movement": -9
+            "position": 123,
+            "movement": 8
           },
           {
             "country": "ZM",
             "name": "Zambia",
             "position": 148,
-            "movement": -9
+            "movement": 0
           }
         ]
       },
@@ -424,16 +417,17 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 37,
-            "movement": -8
+            "country": "GH",
+            "name": "Ghana",
+            "position": 14,
+            "movement": null,
+            "status": "new"
           },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 127,
-            "movement": 4
+            "country": "UG",
+            "name": "Uganda",
+            "position": 43,
+            "movement": -10
           }
         ]
       },
@@ -445,6 +439,19 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 193,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 82,
             "movement": null,
             "status": "new"
           }
@@ -536,12 +543,6 @@
             "movement": -8
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 65,
-            "movement": 10
-          },
-          {
             "country": "NG",
             "name": "Nigeria",
             "position": 67,
@@ -552,6 +553,13 @@
             "name": "Botswana",
             "position": 68,
             "movement": 13
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 72,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "FJ",
@@ -725,44 +733,44 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 15,
-            "movement": 0
+            "position": 16,
+            "movement": -1
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 23,
-            "movement": 0
+            "position": 18,
+            "movement": 5
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 23,
-            "movement": 3
+            "position": 27,
+            "movement": -4
           },
           {
             "country": "AG",
             "name": "Antigua and Barbuda",
-            "position": 51,
-            "movement": -5
+            "position": 49,
+            "movement": -1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 83,
-            "movement": -6
+            "position": 84,
+            "movement": -5
           },
           {
             "country": "BW",
             "name": "Botswana",
-            "position": 94,
-            "movement": -9
+            "position": 89,
+            "movement": 1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 188,
-            "movement": -3
+            "position": 196,
+            "movement": -15
           }
         ]
       },
@@ -874,8 +882,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 61,
-            "movement": 2
+            "position": 99,
+            "movement": -35
           },
           {
             "country": "GM",
@@ -911,26 +919,14 @@
         ]
       },
       {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 197,
-            "movement": -138
-          }
-        ]
-      },
-      {
         "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 70,
-            "movement": 24
+            "position": 82,
+            "movement": -12
           }
         ]
       },
@@ -1054,12 +1050,6 @@
             "movement": -14
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 92,
-            "movement": -21
-          },
-          {
             "country": "GM",
             "name": "Gambia",
             "position": 102,
@@ -1092,6 +1082,19 @@
             "status": "new"
           }
         ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 21,
+            "movement": null,
+            "status": "new"
+          }
+        ]
       }
     ],
     "kind": "song",
@@ -1105,13 +1108,6 @@
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 68,
-            "movement": null,
-            "status": "new"
-          },
           {
             "country": "UG",
             "name": "Uganda",
@@ -1224,6 +1220,51 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/b922c719d3a9901f749140e8f532a8d0/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Last Heartbreak Song",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 189,
+            "movement": -6
+          },
+          {
+            "country": "SC",
+            "name": "Seychelles",
+            "position": 194,
+            "movement": 3
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 200,
+            "movement": -8
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SA",
+            "name": "Saudi Arabia",
+            "position": 4,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Away",
     "platforms": [
       {
@@ -1324,8 +1365,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 47,
-            "movement": 0
+            "position": 48,
+            "movement": -1
           }
         ]
       }
@@ -1368,36 +1409,31 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/faa0b0578b463b8808c25da8f594aced/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Last Heartbreak Song",
+    "title": "Where Do We Go",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 189,
-            "movement": -6
+            "country": "KE",
+            "name": "Kenya",
+            "position": 39,
+            "movement": -30
           },
           {
-            "country": "SC",
-            "name": "Seychelles",
-            "position": 194,
-            "movement": 3
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 200,
-            "movement": -8
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 50,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-13",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/227c27e8b3db2fc1be8808745b5c9fc1/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Wo, man",
@@ -1409,14 +1445,14 @@
           {
             "country": "BG",
             "name": "Bulgaria",
-            "position": 14,
-            "movement": 0
+            "position": 15,
+            "movement": -1
           },
           {
             "country": "IT",
             "name": "Italy",
-            "position": 109,
-            "movement": 4
+            "position": 115,
+            "movement": -6
           }
         ]
       }
@@ -1451,6 +1487,40 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/12ca87c2ea2fa9506d6fc562bd8f5a01/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Dangerous",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 70,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 128,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-13",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/64f822132d39a3677d59f745a248a2ce/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Gimme Dat",
@@ -1500,27 +1570,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Where Do We Go",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 9,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-13",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/227c27e8b3db2fc1be8808745b5c9fc1/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Pray",
     "platforms": [
       {
@@ -1552,27 +1601,6 @@
             "country": "GW",
             "name": "Guinea-Bissau",
             "position": 120,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-13",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/64f822132d39a3677d59f745a248a2ce/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Dangerous",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 60,
             "movement": null,
             "status": "new"
           }
@@ -1759,8 +1787,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 191,
-            "movement": -2
+            "position": 200,
+            "movement": -16
           }
         ]
       }

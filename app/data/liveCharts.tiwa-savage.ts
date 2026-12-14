@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-13";
+  export const liveChartsUpdated = "2026-12-14";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-13T21:45Z";
+  export const liveChartsBuiltAt = "2026-12-14T14:15Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -82,14 +82,14 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 47,
-            "movement": -5
+            "position": 43,
+            "movement": 4
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 173,
-            "movement": -10
+            "position": 171,
+            "movement": 2
           }
         ]
       },
@@ -100,9 +100,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 10,
-            "movement": null,
-            "status": "new"
+            "position": 58,
+            "movement": -7
           }
         ]
       }
@@ -141,8 +140,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 10,
-            "movement": 0
+            "position": 11,
+            "movement": -1
           }
         ]
       }
@@ -150,27 +149,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Ma Lo",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 160,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-13",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ab78245a891d3dad863b735b8afc1b89/500x500-000000-80-0-0.jpg"
   }
 ];
   

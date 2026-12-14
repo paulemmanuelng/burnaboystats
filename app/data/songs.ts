@@ -136,7 +136,7 @@ export const songs: Song[] = [
     // and placed on 2019's African Giant — the kicker dates the album from
     // albums.ts, this field dates the song.
     year: 2018,
-    spotifyStreams: "448M",
+    spotifyStreams: "449M",
     album: "African Giant",
     cover: "https://i.scdn.co/image/ab67616d0000b273a9c13c1a5538f87146ac8ca5",
     spotify: "https://open.spotify.com/track/1zIk8RJEKGvoH4FioFnGyJ",
@@ -419,7 +419,7 @@ export const songs: Song[] = [
     title: "Darko",
     credit: "Burna Boy & DJDS",
     year: 2019,
-    spotifyStreams: "992K",
+    spotifyStreams: "993K",
     album: "Steel & Copper (EP)",
     cover: "https://i.scdn.co/image/ab67616d0000b27376cd360b4344922af3685208",
     spotify: "https://open.spotify.com/track/4Ty2eRGfNVhJOgEDRzRsyb",
