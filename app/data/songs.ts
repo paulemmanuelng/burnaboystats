@@ -140,7 +140,7 @@ export const songs: Song[] = [
     album: "African Giant",
     cover: "https://i.scdn.co/image/ab67616d0000b273a9c13c1a5538f87146ac8ca5",
     spotify: "https://open.spotify.com/track/1zIk8RJEKGvoH4FioFnGyJ",
-    ytViews: "497M",
+    ytViews: "498M",
     tagline: "The smooth love song that went Diamond in France",
     blurb:
       "A silky Afro-fusion love song from African Giant (2019), “On the Low” became one of Burna Boy's biggest records in Europe. It was certified Diamond in France — among the highest honours any African song has earned there — and picked up eleven certifications worldwide.",
@@ -171,7 +171,7 @@ export const songs: Song[] = [
     album: "The Last Wun",
     cover: "https://i.scdn.co/image/ab67616d0000b27303a253cffd6d9e556ef4eec5",
     spotify: "https://open.spotify.com/track/0WsC4ETIXyiHDMXRaPMvKe",
-    spotifyStreams: "352M",
+    spotifyStreams: "353M",
     tagline: "Burna Boy's highest-ever Billboard Hot 100 peak",
     blurb:
       "“WGFT”, from Gunna's 2025 album The Last Wun — billed Gunna ft. Burna Boy, and a single in Burna Boy's own Spotify discography — gave Burna Boy his highest position ever on the US Billboard Hot 100: No. 16, blending Gunna's melodic trap with Burna's Afrobeats cadence. It charted in 13 countries and gave him his first US Top 20 single.",
@@ -295,7 +295,7 @@ export const songs: Song[] = [
     slug: "23",
     title: "23",
     year: 2020,
-    spotifyStreams: "81M",
+    spotifyStreams: "82M",
     album: "Twice as Tall",
     cover: "https://i.scdn.co/image/ab67616d0000b2735b069390c128a4b4c3197d80",
     spotify: "https://open.spotify.com/track/7EqoATlXAKNwzv45LAlqRt",
@@ -327,7 +327,7 @@ export const songs: Song[] = [
     title: "TaTaTa",
     credit: "Burna Boy feat. Travis Scott",
     year: 2025,
-    spotifyStreams: "71M",
+    spotifyStreams: "72M",
     // The single edition — the recording kworb credits the stream figure to,
     // verified via oEmbed 17 Sep 2026 (the album version is 4OGN4GO4yqtWcj4152jJz9).
     spotify: "https://open.spotify.com/track/7iCvoWlfuJ1y7zibnh1EW9",
