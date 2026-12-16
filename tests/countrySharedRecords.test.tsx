@@ -377,6 +377,10 @@ describe("every board: one record, counted once — and only one", () => {
     // card, 27.11.2026, read by Paul by hand), a record no other artist holds, so
     // lines and units move alike and one plaque joins. It had read 43,820,000 /
     // 41,620,000 / 94 plaques.
+    // DK joins on 16 Dec 2026 with its first shared record: "Essence" Gold (IFPI
+    // Danmark, 08.12.2026) is Wizkid's and Tems's one record, so it counts once
+    // in the units and twice in the lines. It had read 1,885,000 / 1,885,000 /
+    // 21 plaques, none shared.
     const tcsn = (level: "Silver" | "Gold" | "Platinum", format: "single" | "album", x?: number) =>
       unitsForCert({ c: "NG", level, ...(x ? { x } : {}) }, format).units!;
     const ngNew =
@@ -395,6 +399,7 @@ describe("every board: one record, counted once — and only one", () => {
     const rmnzGoldSingle = unitsForCert({ c: "NZ", level: "Gold" }, "single").units!;
     const mcGoldSingle = unitsForCert({ c: "CA", level: "Gold" }, "single").units!;
     const mcPlatinumStep = unitsForCert({ c: "CA", level: "Platinum" }, "single").units! - mcGoldSingle;
+    const ifpiDkGoldSingle = unitsForCert({ c: "DK", level: "Gold" }, "single").units!;
     const afpGoldSingle = unitsForCert({ c: "PT", level: "Gold" }, "single").units!;
     const afpPlatinumSingle = unitsForCert({ c: "PT", level: "Platinum" }, "single").units!;
     const calmDownNzStep =
@@ -410,6 +415,7 @@ describe("every board: one record, counted once — and only one", () => {
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle, shared: 3, plaques: 36 + 2 - 1 },
       NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, shared: 3, plaques: 55 + 1 + 1 },
       CH: { lines: 755_000, units: 710_000, shared: 2, plaques: 25 },
+      DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle, units: 1_885_000 + ifpiDkGoldSingle, shared: 1, plaques: 21 + 1 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
       PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle), units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle), shared: 1, plaques: 27 + 3 + 3 },
@@ -573,8 +579,10 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // Canada (Wizkid, Music Canada) are upgrades. 1,264 since 9 Dec 2026:
     // "Bank On It" in New Zealand (Burna Boy, RMNZ), a record no other artist
     // holds. 1,265 since 13 Dec 2026: "Playboy" in the UK (Fireboy DML, BPI
-    // Silver read by Paul by hand), a record no other artist holds.
-    expect(hub).toBe(1_265);
+    // Silver read by Paul by hand), a record no other artist holds. 1,266 since
+    // 16 Dec 2026: "Essence" in Denmark (IFPI Danmark Gold), Wizkid's and Tems's
+    // one record, counted once here.
+    expect(hub).toBe(1_266);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
     expect(hub).not.toBe(1_258);

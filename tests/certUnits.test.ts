@@ -342,7 +342,7 @@ describe("the features toggle", () => {
 });
 
 describe("the comparison", () => {
-  it("reproduces the design's fixture — 988,333 vs 6,192,000 since Sweden and Portugal are priced — over 10 rows", () => {
+  it("reproduces the design's fixture — 988,333 vs 6,237,000 since Sweden and Portugal are priced — over 10 rows", () => {
     // The design file computed 915,333 vs 6,340,000 from today's thresholds
     // before the engine existed. One correction the design could not have
     // known about: its 6,340,000 carried Essence at 7x Platinum in South
@@ -361,8 +361,11 @@ describe("the comparison", () => {
     expect(g.total).toBe(988_333);
     // 6,180,000 until 21 Nov 2026, when Essence's Portuguese Gold (Audiogest's
     // emailed answer, Paul's ruling) added AFP's 12,000. Portugal was already in
-    // the union through Gbona's Gold, so it stays 10 countries.
-    expect(e.total).toBe(6_192_000);
+    // the union through Gbona's Gold, so it stays 10 countries. 6,192,000 until
+    // 16 Dec 2026, when Essence's Danish Gold (IFPI Danmark, 08.12.2026) added
+    // the 45,000 of a Danish Gold track. Denmark was in the union through
+    // Gbona's Gold too, so it still stays 10.
+    expect(e.total).toBe(6_237_000);
     const union = new Set([
       ...g.byCountry.map((l) => l.country), ...g.listed.map((l) => l.country),
       ...e.byCountry.map((l) => l.country), ...e.listed.map((l) => l.country),
@@ -376,8 +379,9 @@ describe("the comparison", () => {
 
   it("Nigeria included adds Essence's 200,000 and nothing else", () => {
     const e = priceRelease(bySlug("wizkid"), "Essence", { includeNigeria: true, includeFeatures: true })!;
-    // 6,380,000 until 21 Nov 2026 (+12,000, Essence's Portuguese Gold).
-    expect(e.total).toBe(6_392_000);
+    // 6,380,000 until 21 Nov 2026 (+12,000, Essence's Portuguese Gold);
+    // 6,392,000 until 16 Dec 2026 (+45,000, its Danish Gold).
+    expect(e.total).toBe(6_437_000);
     expect(e.nigeria.units).toBe(200_000);
   });
 

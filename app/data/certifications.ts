@@ -1525,7 +1525,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-12-12";
+export const CERTS_VERIFIED_ON = "2026-12-16";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1740,6 +1740,12 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // browser. IFPI Greece's week-47
   // international chart has no capture, a gap the sweep states.
   { on: "2026-12-12", codes: ["US", "CA", "BR", "NL", "CH", "HU", "GR", "PL", "AT", "DK", "NO", "FR", "ES", "CZ", "SK", "SE", "DE"] },
+  // 16 Dec 2026 — IFPI Danmark's register. One batch has been posted since the
+  // 12 Dec read, 08.12.2026 (42 rows). Its one board row is "Essence" (Wizkid
+  // feat. Tems, Justin Bieber) at Guld, new on Wizkid's and Tems's rows
+  // (AFROBEATS_VERIFIED_ON_37); nothing for Burna Boy or the other seventeen.
+  // docs/sweeps/targeted-sweep-2026-12-16.md.
+  { on: "2026-12-16", codes: ["DK"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a
