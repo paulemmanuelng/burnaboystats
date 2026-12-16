@@ -132,8 +132,9 @@ function dateLabel(iso: string): string {
  *  "Tyla's 9 plaques in South Africa, issued by Sony Music Africa", or, for a
  *  single plaque, "Tems's “No.1” Gold in South Africa, issued by Sony Music Africa".
  *  A plaque the label announced rather than awarded (`announced` set) is named
- *  with its post: "…, one of them, “Chanel” Gold, announced on its own X
- *  account, 8 Jan 2026". */
+ *  with its post; several from ONE post name the post once: "… — 9 on its own
+ *  plaques and 5 announced on its own Instagram account, 8 Dec 2026 (“Chanel”
+ *  2× Platinum, “Is It” Platinum, …)". */
 export const boardLabelPlaques: string[] = swept.flatMap((a) => {
   const rows = a.releases.flatMap((r) => r.certs.filter((c) => c.source === "label").map((c) => ({ r, c })));
   const groups = new Map<string, { r: (typeof rows)[number]["r"]; c: AfroCert }[]>();
@@ -161,8 +162,16 @@ export const boardLabelPlaques: string[] = swept.flatMap((a) => {
     // plaque is never an award (design review B-10).
     const awards = g.length - posts.length;
     const named = posts.map((x) => `“${x.r.title}” ${awardLabel(x.c)}, announced${post(x)}`);
+    // One post can announce several (Sony Music Africa's video of 8 Dec 2026
+    // names five of Tyla's): its place and date print once, not five times.
+    const titles = posts.map((x) => `“${x.r.title}” ${awardLabel(x.c)}`);
+    const onePost = new Set(posts.map(post)).size === 1;
     const announcedPart =
-      posts.length === 1 ? named[0] : `${posts.length} announced on its own posts (${named.join("; ")})`;
+      posts.length === 1
+        ? named[0]
+        : onePost
+          ? `${posts.length} announced${post(posts[0])} (${titles.slice(0, -1).join(", ")} and ${titles.at(-1)})`
+          : `${posts.length} announced on its own posts (${named.join("; ")})`;
     return awards
       ? `${a.name}'s ${g.length} certifications in ${where} from ${issuer} — ${awards} on its own ${awards === 1 ? "plaque" : "plaques"} and ${announcedPart}`
       : `${a.name}'s ${g.length} certifications in ${where} from ${issuer}, all ${announcedPart.replace(/^\d+ /, "")}`;

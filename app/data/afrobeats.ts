@@ -225,7 +225,9 @@ export interface AfroCert {
    *  rather than a photo of the award; then it also carries `announced`. Same
    *  ruling, same issuer, same marker; only the evidence differs, and the copy
    *  says which. First use: Tyla's "Chanel" 🇿🇦 Gold, announced by Sony Music
-   *  Africa on its X account (@SonyMusicAfrica) on 8 Jan 2026.
+   *  Africa on its X account (@SonyMusicAfrica) on 8 Jan 2026. It is 2×
+   *  Platinum since the label's Instagram video of 8 Dec 2026, which names four
+   *  more of hers.
    *
    *  "announcement" when the evidence is the CERTIFYING BODY'S OWN published
    *  announcement — a post on its verified account — and its searchable
@@ -249,7 +251,7 @@ export interface AfroCert {
    *  (`source: "label"`, a label's own announcement rather than its award).
    *  The pill's hover text is built from it — "France — SNEP, announced on its
    *  own X account, 6 Apr 2026"; "South Africa — Sony Music Africa, announced
-   *  on its own X account, 8 Jan 2026". */
+   *  on its own Instagram account, 8 Dec 2026". */
   announced?: { via: string; on: string };
 }
 export interface AfroPeak {
@@ -497,7 +499,9 @@ export const AFROBEATS_VERIFIED_ON_18 = "2026-10-03";
  *  docs/sweeps/tyla-certifications-v1.md, "3 Oct 2026 — South Africa: Chanel".
  *
  *  Not a re-read: only the post was read; Tyla's verifiedOn moves to this
- *  constant by the ON_13 bump rule. Tems is not on "Chanel" and stays ON_18. */
+ *  constant by the ON_13 bump rule. Tems is not on "Chanel" and stays ON_18.
+ *  Superseded by ON_21 ("Water" 🇹🇷 3× Diamond); the plaque itself is 2×
+ *  Platinum since the label's post of 8 Dec 2026 (ON_38). */
 export const AFROBEATS_VERIFIED_ON_19 = "2026-10-03";
 
 /** Wizkid — "One Dance" 🇲🇽 re-read at AMPROFON's register
@@ -526,7 +530,8 @@ export const AFROBEATS_VERIFIED_ON_20 = "2026-10-04";
  *  Platinum level. docs/sweeps/tyla-certifications-v1.md, "7 Oct 2026".
  *
  *  Not a re-read: only the plaque photo was read; Tyla's verifiedOn moves to
- *  this constant by the ON_13 bump rule. */
+ *  this constant by the ON_13 bump rule. Superseded by ON_38 (Sony Music
+ *  Africa's five South African certifications, 8 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_21 = "2026-10-07";
 
 /** Wizkid and Tems — RIAA's database re-read on 21 Oct 2026 (se=one+dance,
@@ -779,6 +784,23 @@ export const AFROBEATS_VERIFIED_ON_36 = "2026-12-13";
  *  "Raindance"), so no country count moves. Applied on Paul's word that day.
  *  The two artists' certifications documents carry the row. */
 export const AFROBEATS_VERIFIED_ON_37 = "2026-12-16";
+
+/** Tyla, 16 Dec 2026. docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026".
+ *  Sony Music Africa, on its verified Instagram account @sonymusicafrica,
+ *  posted a video on 8 Dec 2026 naming five of her South African
+ *  certifications: "Chanel" Double Platinum (Gold here until now, from the
+ *  label's X post of 8 Jan 2026), "Is It" Platinum, and "She Did It Again",
+ *  "That Girl" and "Is It Love" Gold. Read from the owner's copy of the video
+ *  and his screenshot of the post. `source: "label"` with `announced`, on the
+ *  rulings of 3 Oct 2026 (ON_18, ON_19); one plaque upgraded and four new,
+ *  76 → 80; South Africa was already hers, so the countries stay 25. The
+ *  figure the video prints under each title is not a certification level and
+ *  is not used.
+ *
+ *  Not a re-read: only the post was read. RiSA's register bars our reader, and
+ *  no other register was read for her; her verifiedOn moves to this constant
+ *  by the ON_13 bump rule. None of the five is on another artist's board. */
+export const AFROBEATS_VERIFIED_ON_38 = "2026-12-16";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -2250,7 +2272,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3SozjO3Lat463tQICI9LcE",
     wikipedia: "https://en.wikipedia.org/wiki/Tyla",
     image: "https://i.scdn.co/image/ab6761610000e5eb69719e4164b893213a525d25",
-    verifiedOn: AFROBEATS_VERIFIED_ON_21,
+    verifiedOn: AFROBEATS_VERIFIED_ON_38,
     swept: true,
     chartPublished: { entries: 187, territories: 52, no1s: 3 },
     releases: [
@@ -2302,26 +2324,34 @@ export const afrobeatsArtists: AfroArtist[] = [
       // line names no Turkey. The photo is not committed.
       { title: "Water", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Diamond", x: 2 }, { c: "FR", level: "Diamond" }, { c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }, { c: "ZA", level: "Platinum", x: 5, body: "Sony Music Africa", source: "label" }, { c: "US", level: "Platinum", x: 4 }, { c: "CA", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum", x: 4 }, { c: "AU", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "UK", level: "Platinum", x: 2 }, { c: "CH", level: "Platinum", x: 2 }, { c: "HU", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum", x: 2 }, { c: "AT", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "ES", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NL", level: "Platinum" }, { c: "NO", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "SE", level: "Platinum" }, { c: "DE", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "MX", level: "Gold" }, { c: "NG", level: "Gold" }] }, // ZA ▣: Sony Music Africa plaque, five discs (owner's ruling, 3 Oct 2026); TR ▣: Epic Records' TYLA plaque, "3X DIAMOND TURKEY" (owner's ruling, 7 Oct 2026; see the note above)
       { title: "Push 2 Start", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "BR", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "CA", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "GR", level: "Gold" }, { c: "HU", level: "Gold" }, { c: "UK", level: "Gold" }, { c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
-      // ZA (▣), added 3 Oct 2026 — the LABEL'S OWN ANNOUNCEMENT, not a register
-      // row and not the framed award (Chanel has no disc on that plaque). Sony
-      // Music Africa, on its verified X account @SonyMusicAfrica, 8 Jan 2026:
-      // "Another milestone. Another WIN! CHANEL goes Gold in South Africa
-      // 🥇🇿🇦🎉 @Tyllaaaaaaa  S/O to the Tygers! 🐅📈Chanel Out Now! #Tyla
-      // #Chanel #tygers" — read from the owner's screenshot of his X bookmarks,
-      // 3 Oct 2026 (X is barred to our reader). Counted on the owner's rulings
-      // of 3 Oct 2026: a label-issued South African plaque counts (the AKA
-      // precedent, the award above), and an issuer's own X announcement counts
-      // where the register misses it (the album's French Or). Only the post's
-      // words are used: the title, South Africa, Gold. The video's "ALL TIME
-      // STREAMS 3,500,000+" is not a certification figure. RiSA's register held
-      // no Tyla rows when read in Aug 2026, seven months after the post. Not
-      // the Wikipedia "Chanel" 🇿🇦 Platinum the Aug sweep removed — that row is
-      // Dave & Tems's "Raindance" and stays out.
-      // docs/sweeps/tyla-certifications-v1.md, "3 Oct 2026 — South Africa: Chanel".
-      { title: "Chanel", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "BE", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label", announced: { via: "its own X account", on: "2026-01-08" } }] }, // BE: Ultratop 2026 singles list, "10/08/2026: Goud", read 19 Sep 2026; ZA ▣: see the note above
+      // ZA (▣), 16 Dec 2026 — the LABEL'S OWN ANNOUNCEMENT, not a register row
+      // and not the framed award (none of these five has a disc on that plaque).
+      // Sony Music Africa, on its verified Instagram account @sonymusicafrica,
+      // 8 Dec 2026: a video naming five titles, each with its tier — "CHANEL:
+      // DOUBLE PLATINUM", "IS IT: PLATINUM", "SHE DID IT AGAIN: GOLD", "THAT
+      // GIRL: GOLD", "IS IT LOVE: GOLD" — captioned "S/O to the Tygers for
+      // streaming, breathing, and living A*POP! You did THAT! 🔥🐾🇿🇦". Read from
+      // the owner's copy of the video and his screenshot of the post, 16 Dec
+      // 2026. Counted on the owner's rulings of 3 Oct 2026: a label-issued South
+      // African plaque counts (the AKA precedent, the award above), and an
+      // issuer's own post counts where the register misses it (the album's
+      // French Or). Only the titles, the tiers and South Africa are used: the
+      // figure under each ("29 MILLION+ IN SOUTH AFRICA" and so on) is not a
+      // certification level and is not recorded. Chanel was Gold here from the
+      // label's X post of 8 Jan 2026 ("CHANEL goes Gold in South Africa"); the
+      // newer tier replaces it. The other four are new plaques.
+      // docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026".
+      { title: "Chanel", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 2, body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }, { c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "BE", level: "Gold" }, { c: "UK", level: "Silver" }] }, // BE: Ultratop 2026 singles list, "10/08/2026: Goud", read 19 Sep 2026; ZA ▣: see the note above
       { title: "Truth or Dare", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1ae9486180d1f50e7dbbb099b1e66825/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3, body: "Sony Music Africa", source: "label" }, { c: "NZ", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "BR", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "UK", level: "Silver" }] }, // ZA ▣: Sony Music Africa plaque, three discs (owner's ruling, 3 Oct 2026)
       { title: "Jump", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label" }, { c: "US", level: "Gold" }, { c: "BR", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
       { title: "Art", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label" }, { c: "US", level: "Gold" }, { c: "NZ", level: "Gold" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
+      // Four titles certified nowhere else, each named with its tier in Sony Music
+      // Africa's video of 8 Dec 2026 (▣, the note above "Chanel"), each wearing
+      // the A*POP sleeve its chart row already carries.
+      { title: "Is It", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }] },
+      { title: "She Did It Again", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }] },
+      { title: "That Girl", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }] },
+      { title: "Is It Love", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }] },
       // Three titles certified nowhere else, each a Gold disc on the same Sony
       // Music Africa plaque (▣, owner's ruling, 3 Oct 2026). No.1 wears the TYLA
       // sleeve its chart row already carries; Safer and the Travis Scott remix
@@ -3887,7 +3917,8 @@ export const artistInView = (a: AfroArtist, view?: CertView): AfroArtist =>
  *  issuing body's own register" sentence qualifies itself with. A label group
  *  holding both the label's award and the label's own announcement (`announced`
  *  set) carries `split`, so the copy says how many came from each — Tyla's 9
- *  from Sony Music Africa's framed award and "Chanel" from its X post.
+ *  from Sony Music Africa's framed award and 5 from its Instagram video of
+ *  8 Dec 2026 ("Chanel" alone, from its X post, until 16 Dec 2026).
  *
  *  Label plaques group per COUNTRY, in the order the artist's releases first
  *  meet them: each country's are a different label's award (Tyla's South
@@ -3983,7 +4014,7 @@ export const offRegisterHold = (a: AfroArtist, view?: CertView): string => {
  *  "Country — Body". */
 export const certProvenance = (c: AfroCert): string | undefined => {
   // A label's own announcement reads like a body's ("South Africa — Sony
-  // Music Africa, announced on its own X account, 8 Jan 2026"): the issuer
+  // Music Africa, announced on its own Instagram account, 8 Dec 2026"): the issuer
   // before the comma is the label either way.
   if (c.source === "label" && !c.announced) return "label-issued plaque";
   if (c.source && c.announced) {

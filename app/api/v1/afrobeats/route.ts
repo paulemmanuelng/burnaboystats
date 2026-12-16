@@ -68,7 +68,7 @@ const artists = sweptArtists.map((a) => ({
       // Only on a plaque that is NOT a register row (PR #400 review): "label"
       // for a label-issued award, "announcement" for the certifying body's own
       // published announcement its database omits; `announced` says where and
-      // when for either (a label's own post, as Tyla's "Chanel" 🇿🇦 Gold).
+      // when for either (a label's own post, as Tyla's "Chanel" 🇿🇦 2× Platinum).
       ...(c.source ? { source: c.source } : {}),
       ...(c.announced ? { announced: c.announced } : {}),
     })),

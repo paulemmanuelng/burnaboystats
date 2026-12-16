@@ -62,7 +62,9 @@ describe("the generated roles are current", () => {
     // 730 -> 731 board titles on 13 Dec 2026: Wizkid's "Energy" (S2, his own;
     // TCSN files its Nigerian Silver to him alone) split from "Energy (Stay Far
     // Away) (w/ Skepta)", the 2018 Skepta & Wizkid single.
-    expect(rows.length).toBe(119 + 731);
+    // 731 -> 735 board titles on 16 Dec 2026: Tyla's "Is It", "She Did It Again",
+    // "That Girl" and "Is It Love" (Sony Music Africa's own post of 8 Dec 2026).
+    expect(rows.length).toBe(119 + 735);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 

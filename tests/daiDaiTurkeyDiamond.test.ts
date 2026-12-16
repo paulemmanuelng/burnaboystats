@@ -196,8 +196,12 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     expect(tr).toEqual([{ title: "Water", c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }]);
   });
 
-  it("76 plaques across 25 countries; the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,111 since 16 Dec)", () => {
-    expect(certCount(tyla)).toBe(SHIPPED_TYLA + 1);
+  it("76 plaques across 25 countries (80 since 16 Dec 2026); the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,115 since 16 Dec)", () => {
+    // + 4 on 16 Dec 2026: "Is It", "She Did It Again", "That Girl" and "Is It
+    // Love" 🇿🇦 (docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026"); "Chanel"
+    // 🇿🇦 Gold → 2× Platinum in the same post adds none.
+    const TYLA_16_DEC = 4;
+    expect(certCount(tyla)).toBe(SHIPPED_TYLA + 1 + TYLA_16_DEC);
     expect(boardCountryCount(tyla)).toBe(25);
     // + 3 on 4 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-04.md): Ayra Starr's
     // "Commas" 🇫🇷 Or and Tems's "Raindance" 🇪🇸 Oro and 🇩🇪 Gold.
@@ -241,7 +245,8 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     const ADDED_13_DEC = 1;
     // + 2 on 16 Dec 2026 (docs/sweeps/targeted-sweep-2026-12-16.md): "Essence" 🇩🇰
     // Gold (IFPI Danmark, 08.12.2026), one record on Wizkid's and Tems's boards.
-    const ADDED_16_DEC = 2;
+    // And Tyla's four above, from Sony Music Africa's own post of 8 Dec 2026.
+    const ADDED_16_DEC = 2 + TYLA_16_DEC;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
       SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC,
     );
@@ -249,11 +254,11 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
 
   it("her page names Turkey apart from South Africa: a different label's award", () => {
     expect(offRegisterPhrase(tyla)).toBe(
-      "10 certifications in South Africa, 9 read from the label's own plaque and 1 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
+      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
     );
     // Negative control: one label group across both countries, which the
     // grouping by kind alone produced — one award, one label, neither true.
-    expect(offRegisterPhrase(tyla)).not.toMatch(/\b11 (?:plaques|certifications) in South Africa and Turkey/);
+    expect(offRegisterPhrase(tyla)).not.toMatch(/\b1[15] (?:plaques|certifications) in South Africa and Turkey/);
   });
 });
 
