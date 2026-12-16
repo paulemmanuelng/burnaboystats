@@ -183,10 +183,14 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     // 14 Nov 2026: the board's Nigerian plaques from TurnTable's own articles
     // (Paul's ruling), nine records, "With You" on two boards. One more on
     // 9 Dec 2026: Ayra Starr's "No Love" Diamant in France, from SNEP's own X
-    // post (Paul's ruling), where SNEP's register holds the row at Or.
+    // post (Paul's ruling), where SNEP's register holds the row at Or. Four
+    // more on 16 Dec 2026: Tyla's "Is It", "She Did It Again", "That Girl" and
+    // "Is It Love" in South Africa, from Sony Music Africa's own post of 8 Dec
+    // ("Chanel", in the same post, was counted already).
     const ADDED_14_NOV_ANNOUNCED = 10;
     const ADDED_9_DEC_ANNOUNCED = 1;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED);
+    const ADDED_16_DEC_LABEL = 4;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL);
   });
 });
 

@@ -533,8 +533,9 @@ describe("the switched views keep #401's issuer marker and #402's caveat true", 
     const phone = [...container.getElementsByClassName(mobileStyles.badgeProgram)];
     // South Africa and, since 7 Oct 2026, Turkey: one strip marker each.
     expect(strip).toHaveLength(2);
-    // Ten ZA plaques and Water's Turkish one, all lead credits, so all eleven stay in this view.
-    expect(explorer).toHaveLength(11);
+    // Fourteen ZA plaques (ten until 16 Dec 2026) and Water's Turkish one, all
+    // lead credits, so all fifteen stay in this view.
+    expect(explorer).toHaveLength(15);
     expect(phone.length).toBeGreaterThan(0);
     for (const el of strip) expect(el.classList.contains(artistStyles.badgeIssuer)).toBe(true);
     for (const el of explorer) expect(el.classList.contains(explorerStyles.badgeIssuer)).toBe(true);
