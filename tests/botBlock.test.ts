@@ -150,7 +150,7 @@ describe("never blocked", () => {
 
   it("the open API, robots.txt, the sitemap, share cards, icons and static files, for anyone", () => {
     const exempt = ["/api/v1/stats", "/api/v1/awards.csv", "/api", "/robots.txt", "/sitemap.xml", "/rss.xml", "/llms.txt",
-      "/opengraph-image", "/compare/opengraph-image", "/music/dai-dai/twitter-image", "/icon", "/apple-icon",
+      "/opengraph-image", "/certifications/opengraph-image", "/music/dai-dai/twitter-image", "/icon", "/apple-icon",
       "/favicon.ico", "/icon-192.png", "/sw.js", "/manifest.webmanifest", "/fonts/x.woff2", "/_next/static/chunks/a.js", "/_next/image"];
     for (const p of exempt) {
       expect(matches(p), p).toBe(false);

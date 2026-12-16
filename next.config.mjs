@@ -38,20 +38,26 @@ const EMBED_SLUG_PATTERN = embedSlugs.join("|");
 // as a trailing slash: on 12 Dec, just after S2 merged, /afrobeats answered
 // faveiq.com/afrobeats/ and FaveIQ sent a second 308. Next's own reading, which
 // the tests run, drops the empty segment, so only the rules' shape can be held.
+// A moved page's share picture is not sent from here: these redirects carry
+// the query over, and FaveIQ's cards answer an address that has one with a
+// 404. So each rule leaves .../opengraph-image/<id> alone, and proxy.ts, which
+// runs next, sends it to FaveIQ's card with no query (movedPicture in
+// app/lib/faveiqMove.ts).
 const FAVEIQ = "https://faveiq.com";
+const NOT_A_PICTURE = "(?!(?:.*/)?opengraph-image(?:/|$))";
 const FAVEIQ_REDIRECTS = [
   { source: "/afrobeats", destination: `${FAVEIQ}/afrobeats`, permanent: true },
-  { source: "/afrobeats/:path+", destination: `${FAVEIQ}/afrobeats/:path+`, permanent: true },
+  { source: `/afrobeats/:path(${NOT_A_PICTURE}.+)`, destination: `${FAVEIQ}/afrobeats/:path`, permanent: true },
   { source: "/compare", destination: `${FAVEIQ}/afrobeats/compare`, permanent: true },
   {
-    source: "/compare/:path((?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)",
+    source: `/compare/:path(${NOT_A_PICTURE}(?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)`,
     destination: `${FAVEIQ}/afrobeats/compare/:path`,
     permanent: true,
   },
   { source: "/records/tours/revenue/countries", destination: `${FAVEIQ}/afrobeats/box-office/countries`, permanent: true },
   {
-    source: "/records/tours/revenue/countries/:path+",
-    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path+`,
+    source: `/records/tours/revenue/countries/:path(${NOT_A_PICTURE}.+)`,
+    destination: `${FAVEIQ}/afrobeats/box-office/countries/:path`,
     permanent: true,
   },
   // Never a page here: Grok, asked about Davido's certifications on 13 Dec
