@@ -1279,7 +1279,9 @@ describe("board chart provenance", () => {
   // may be tracked only if the body says why it is admissible. A bare
   // "Radiomonitor airplay" with no justification is the thing to catch.
   it("every airplay chart the board tracks justifies itself in its own body", () => {
-    const JUSTIFIED = /no other national chart|no other chart|only national|the national chart/i;
+    // Russia's reason is its own: no industry body has published a chart there
+    // since 2022, and Burna Boy's row is on TopHit's other chart, the streaming one.
+    const JUSTIFIED = /no other national chart|no other chart|only national|the national chart|no industry chart since/i;
     const bare = new Map<string, string>();
     for (const a of sweptArtists) {
       for (const r of a.charts) {

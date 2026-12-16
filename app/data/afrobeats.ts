@@ -3843,7 +3843,9 @@ const CHART_BODY_OVERRIDES: Record<string, string> = {
   // Starr's "Good Feelings" (82) — were read from TopHit's Top Radio Hits, as
   // each artist's chart-peaks document says. So four radio peaks were published
   // as "TopHit streaming", until a fan asked which chart "Pongo"'s came from.
-  RU: "TopHit Top Radio Hits (airplay — no other national chart)",
+  // It gives charts.ts's reason for Russia, not the other radio charts' "no other
+  // national chart": his row is on TopHit's streaming chart, so there is one.
+  RU: "TopHit Top Radio Hits (airplay — no industry chart since 2022)",
 };
 
 /** Resolves the body that published the CHART a peak was read from.
