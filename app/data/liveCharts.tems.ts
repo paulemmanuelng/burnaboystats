@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-15";
+  export const liveChartsUpdated = "2026-12-16";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-15T14:01Z";
+  export const liveChartsBuiltAt = "2026-12-16T08:39Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -70,549 +70,568 @@
           {
             "country": "KZ",
             "name": "Kazakhstan",
-            "position": 12,
-            "movement": 0
+            "position": 11,
+            "movement": 1
           },
           {
             "country": "KG",
             "name": "Kyrgyzstan",
-            "position": 12,
+            "position": 11,
             "movement": 1
+          },
+          {
+            "country": "BT",
+            "name": "Bhutan",
+            "position": 12,
+            "movement": 20
           },
           {
             "country": "UZ",
             "name": "Uzbekistan",
-            "position": 16,
-            "movement": -1
+            "position": 12,
+            "movement": 4
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 14,
+            "movement": 57
           },
           {
             "country": "AE",
             "name": "United Arab Emirates",
-            "position": 17,
-            "movement": -1
+            "position": 14,
+            "movement": 3
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 18,
-            "movement": 31
+            "movement": 0
           },
           {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 21,
-            "movement": -2
+            "country": "TM",
+            "name": "Turkmenistan",
+            "position": 20,
+            "movement": 43
           },
           {
-            "country": "MV",
-            "name": "Maldives",
+            "country": "BH",
+            "name": "Bahrain",
             "position": 22,
-            "movement": 3
+            "movement": 29
           },
           {
             "country": "MU",
             "name": "Mauritius",
-            "position": 24,
-            "movement": -2
-          },
-          {
-            "country": "FJ",
-            "name": "Fiji",
-            "position": 25,
-            "movement": 3
+            "position": 22,
+            "movement": 2
           },
           {
             "country": "UG",
             "name": "Uganda",
+            "position": 23,
+            "movement": 2
+          },
+          {
+            "country": "FJ",
+            "name": "Fiji",
+            "position": 24,
+            "movement": 1
+          },
+          {
+            "country": "MT",
+            "name": "Malta",
             "position": 25,
-            "movement": -6
+            "movement": 41
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 28,
-            "movement": -15
-          },
-          {
-            "country": "SA",
-            "name": "Saudi Arabia",
-            "position": 30,
-            "movement": 0
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 31,
-            "movement": 8
-          },
-          {
-            "country": "BT",
-            "name": "Bhutan",
-            "position": 32,
-            "movement": -4
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 32,
-            "movement": 4
-          },
-          {
-            "country": "CY",
-            "name": "Cyprus",
-            "position": 35,
-            "movement": 4
-          },
-          {
-            "country": "DZ",
-            "name": "Algeria",
-            "position": 36,
-            "movement": 145
-          },
-          {
-            "country": "BZ",
-            "name": "Belize",
-            "position": 36,
-            "movement": 44
-          },
-          {
-            "country": "MN",
-            "name": "Mongolia",
-            "position": 37,
-            "movement": 16
+            "country": "QA",
+            "name": "Qatar",
+            "position": 29,
+            "movement": -8
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 38,
+            "position": 31,
+            "movement": 7
+          },
+          {
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 32,
+            "movement": -1
+          },
+          {
+            "country": "DM",
+            "name": "Dominica",
+            "position": 33,
+            "movement": 15
+          },
+          {
+            "country": "JO",
+            "name": "Jordan",
+            "position": 33,
+            "movement": 13
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 34,
             "movement": -2
+          },
+          {
+            "country": "MN",
+            "name": "Mongolia",
+            "position": 36,
+            "movement": 1
+          },
+          {
+            "country": "LU",
+            "name": "Luxembourg",
+            "position": 38,
+            "movement": 13
+          },
+          {
+            "country": "SA",
+            "name": "Saudi Arabia",
+            "position": 38,
+            "movement": -8
+          },
+          {
+            "country": "BM",
+            "name": "Bermuda",
+            "position": 39,
+            "movement": 16
+          },
+          {
+            "country": "EE",
+            "name": "Estonia",
+            "position": 39,
+            "movement": 21
+          },
+          {
+            "country": "LT",
+            "name": "Lithuania",
+            "position": 39,
+            "movement": 34
           },
           {
             "country": "AZ",
             "name": "Azerbaijan",
-            "position": 39,
-            "movement": 14
+            "position": 40,
+            "movement": -1
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 40,
+            "movement": 10
           },
           {
             "country": "AM",
             "name": "Armenia",
             "position": 42,
-            "movement": 11
+            "movement": 0
           },
           {
             "country": "LR",
             "name": "Liberia",
             "position": 42,
-            "movement": 23
+            "movement": 0
           },
           {
-            "country": "PT",
-            "name": "Portugal",
-            "position": 42,
-            "movement": 7
+            "country": "CY",
+            "name": "Cyprus",
+            "position": 43,
+            "movement": -8
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 44,
+            "movement": 25
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 45,
+            "movement": 20
+          },
+          {
+            "country": "CH",
+            "name": "Switzerland",
+            "position": 46,
+            "movement": 13
           },
           {
             "country": "TJ",
             "name": "Tajikistan",
-            "position": 43,
-            "movement": -2
-          },
-          {
-            "country": "MG",
-            "name": "Madagascar",
-            "position": 44,
-            "movement": 5
-          },
-          {
-            "country": "KW",
-            "name": "Kuwait",
-            "position": 45,
-            "movement": 3
-          },
-          {
-            "country": "JO",
-            "name": "Jordan",
             "position": 46,
             "movement": -3
           },
           {
-            "country": "MW",
-            "name": "Malawi",
+            "country": "BZ",
+            "name": "Belize",
             "position": 47,
-            "movement": 1
+            "movement": -11
           },
           {
-            "country": "DM",
-            "name": "Dominica",
-            "position": 48,
-            "movement": 66
-          },
-          {
-            "country": "VC",
-            "name": "St. Vincent and The Grenadines",
+            "country": "PT",
+            "name": "Portugal",
             "position": 49,
-            "movement": 116
+            "movement": -7
           },
           {
-            "country": "SL",
-            "name": "Sierra Leone",
+            "country": "NA",
+            "name": "Namibia",
             "position": 50,
-            "movement": 6
+            "movement": 8
           },
           {
-            "country": "BH",
-            "name": "Bahrain",
-            "position": 51,
-            "movement": -32
-          },
-          {
-            "country": "LU",
-            "name": "Luxembourg",
-            "position": 51,
-            "movement": 50
-          },
-          {
-            "country": "TT",
-            "name": "Trinidad and Tobago",
+            "country": "MG",
+            "name": "Madagascar",
             "position": 53,
-            "movement": 1
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 55,
-            "movement": -2
+            "movement": -9
           },
           {
             "country": "UK",
             "name": "United Kingdom",
             "position": 55,
-            "movement": 8
-          },
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 57,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 58,
-            "movement": -1
-          },
-          {
-            "country": "SC",
-            "name": "Seychelles",
-            "position": 58,
-            "movement": 35
-          },
-          {
-            "country": "CH",
-            "name": "Switzerland",
-            "position": 59,
-            "movement": 19
-          },
-          {
-            "country": "EE",
-            "name": "Estonia",
-            "position": 60,
-            "movement": 26
-          },
-          {
-            "country": "KY",
-            "name": "Cayman Islands",
-            "position": 62,
-            "movement": null,
-            "status": "new"
+            "movement": 1
           },
           {
             "country": "ZA",
             "name": "South Africa",
-            "position": 63,
-            "movement": 25
+            "position": 56,
+            "movement": 7
           },
           {
-            "country": "TM",
-            "name": "Turkmenistan",
-            "position": 63,
-            "movement": -9
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 65,
-            "movement": -24
-          },
-          {
-            "country": "MT",
-            "name": "Malta",
-            "position": 66,
-            "movement": -7
-          },
-          {
-            "country": "NL",
-            "name": "Netherlands",
-            "position": 66,
-            "movement": 41
-          },
-          {
-            "country": "NZ",
-            "name": "New Zealand",
-            "position": 66,
-            "movement": 4
+            "country": "DZ",
+            "name": "Algeria",
+            "position": 57,
+            "movement": -21
           },
           {
             "country": "BE",
             "name": "Belgium",
-            "position": 67,
-            "movement": 25
+            "position": 58,
+            "movement": 9
           },
           {
-            "country": "AO",
-            "name": "Angola",
-            "position": 69,
-            "movement": -9
+            "country": "SC",
+            "name": "Seychelles",
+            "position": 59,
+            "movement": -1
           },
           {
-            "country": "LA",
-            "name": "Laos",
-            "position": 71,
-            "movement": 36
+            "country": "KW",
+            "name": "Kuwait",
+            "position": 60,
+            "movement": -15
           },
           {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 71,
-            "movement": 14
-          },
-          {
-            "country": "LT",
-            "name": "Lithuania",
-            "position": 73,
-            "movement": -21
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 73,
-            "movement": 61
-          },
-          {
-            "country": "TC",
-            "name": "Turks and Caicos",
-            "position": 75,
-            "movement": 36
+            "country": "NL",
+            "name": "Netherlands",
+            "position": 60,
+            "movement": 11
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 80,
-            "movement": null,
-            "status": "new"
+            "position": 61,
+            "movement": 19
+          },
+          {
+            "country": "TT",
+            "name": "Trinidad and Tobago",
+            "position": 62,
+            "movement": -9
+          },
+          {
+            "country": "MV",
+            "name": "Maldives",
+            "position": 66,
+            "movement": -44
+          },
+          {
+            "country": "LV",
+            "name": "Latvia",
+            "position": 70,
+            "movement": 22
+          },
+          {
+            "country": "ML",
+            "name": "Mali",
+            "position": 72,
+            "movement": 1
+          },
+          {
+            "country": "NZ",
+            "name": "New Zealand",
+            "position": 74,
+            "movement": 1
+          },
+          {
+            "country": "MW",
+            "name": "Malawi",
+            "position": 75,
+            "movement": -28
+          },
+          {
+            "country": "KY",
+            "name": "Cayman Islands",
+            "position": 76,
+            "movement": -14
+          },
+          {
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 76,
+            "movement": 5
           },
           {
             "country": "MD",
             "name": "Moldova",
             "position": 80,
-            "movement": 13
+            "movement": 0
           },
           {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 81,
-            "movement": 9
+            "country": "SI",
+            "name": "Slovenia",
+            "position": 80,
+            "movement": 20
           },
           {
             "country": "GH",
             "name": "Ghana",
             "position": 82,
-            "movement": 8
+            "movement": 0
           },
           {
-            "country": "PG",
-            "name": "Papua New Guinea",
-            "position": 82,
-            "movement": -20
-          },
-          {
-            "country": "LV",
-            "name": "Latvia",
-            "position": 92,
-            "movement": 40
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 94,
-            "movement": -78
-          },
-          {
-            "country": "GY",
-            "name": "Guyana",
-            "position": 96,
-            "movement": 87
-          },
-          {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 100,
-            "movement": 54
-          },
-          {
-            "country": "AU",
-            "name": "Australia",
-            "position": 100,
-            "movement": 11
-          },
-          {
-            "country": "BW",
-            "name": "Botswana",
-            "position": 100,
-            "movement": 16
-          },
-          {
-            "country": "SI",
-            "name": "Slovenia",
-            "position": 100,
-            "movement": 75
+            "country": "SN",
+            "name": "Senegal",
+            "position": 86,
+            "movement": -15
           },
           {
             "country": "SE",
             "name": "Sweden",
-            "position": 102,
-            "movement": 68
+            "position": 88,
+            "movement": 14
           },
           {
-            "country": "LC",
-            "name": "St. Lucia",
-            "position": 108,
-            "movement": 69
-          },
-          {
-            "country": "UA",
-            "name": "Ukraine",
-            "position": 116,
+            "country": "BW",
+            "name": "Botswana",
+            "position": 92,
             "movement": 8
           },
           {
-            "country": "BS",
-            "name": "The Bahamas",
-            "position": 120,
-            "movement": 26
-          },
-          {
-            "country": "DE",
-            "name": "Germany",
-            "position": 128,
-            "movement": 35
-          },
-          {
-            "country": "IE",
-            "name": "Ireland",
-            "position": 128,
-            "movement": 33
-          },
-          {
-            "country": "BB",
-            "name": "Barbados",
-            "position": 130,
-            "movement": -9
-          },
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 130,
+            "country": "KN",
+            "name": "Saint Kitts and Nevis",
+            "position": 97,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 132,
-            "movement": 6
-          },
-          {
-            "country": "FI",
-            "name": "Finland",
-            "position": 144,
-            "movement": 44
-          },
-          {
-            "country": "MR",
-            "name": "Mauritania",
-            "position": 153,
-            "movement": -140
-          },
-          {
-            "country": "LB",
-            "name": "Lebanon",
-            "position": 160,
-            "movement": -47
-          },
-          {
-            "country": "AT",
-            "name": "Austria",
-            "position": 165,
+            "country": "BN",
+            "name": "Brunei Darussalam",
+            "position": 98,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 166,
-            "movement": 30
-          },
-          {
-            "country": "PL",
-            "name": "Poland",
-            "position": 178,
+            "country": "NP",
+            "name": "Nepal",
+            "position": 100,
             "movement": null,
             "status": "new"
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 180,
-            "movement": 8
-          },
-          {
-            "country": "ID",
-            "name": "Indonesia",
-            "position": 183,
-            "movement": -10
           },
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 187,
+            "position": 101,
+            "movement": 86
+          },
+          {
+            "country": "AU",
+            "name": "Australia",
+            "position": 102,
+            "movement": 0
+          },
+          {
+            "country": "BB",
+            "name": "Barbados",
+            "position": 114,
+            "movement": 16
+          },
+          {
+            "country": "FI",
+            "name": "Finland",
+            "position": 114,
+            "movement": 30
+          },
+          {
+            "country": "IE",
+            "name": "Ireland",
+            "position": 114,
+            "movement": 14
+          },
+          {
+            "country": "DE",
+            "name": "Germany",
+            "position": 117,
+            "movement": 17
+          },
+          {
+            "country": "BS",
+            "name": "The Bahamas",
+            "position": 117,
+            "movement": 3
+          },
+          {
+            "country": "UA",
+            "name": "Ukraine",
+            "position": 117,
+            "movement": -1
+          },
+          {
+            "country": "LA",
+            "name": "Laos",
+            "position": 124,
             "movement": -53
           },
           {
-            "country": "GR",
-            "name": "Greece",
-            "position": 191,
-            "movement": null,
-            "status": "new"
+            "country": "GY",
+            "name": "Guyana",
+            "position": 127,
+            "movement": -31
           },
           {
-            "country": "HU",
-            "name": "Hungary",
-            "position": 192,
-            "movement": null,
-            "status": "new"
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 129,
+            "movement": 3
           },
           {
             "country": "GD",
             "name": "Grenada",
+            "position": 130,
+            "movement": 67
+          },
+          {
+            "country": "LB",
+            "name": "Lebanon",
+            "position": 132,
+            "movement": 28
+          },
+          {
+            "country": "AT",
+            "name": "Austria",
+            "position": 143,
+            "movement": 22
+          },
+          {
+            "country": "VC",
+            "name": "St. Vincent and The Grenadines",
+            "position": 149,
+            "movement": -100
+          },
+          {
+            "country": "TC",
+            "name": "Turks and Caicos",
+            "position": 157,
+            "movement": -82
+          },
+          {
+            "country": "SR",
+            "name": "Suriname",
+            "position": 158,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "KH",
+            "name": "Cambodia",
+            "position": 175,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "DK",
+            "name": "Denmark",
+            "position": 175,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "PL",
+            "name": "Poland",
+            "position": 176,
+            "movement": 2
+          },
+          {
+            "country": "CZ",
+            "name": "Czech Republic",
+            "position": 179,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "ID",
+            "name": "Indonesia",
+            "position": 180,
+            "movement": 3
+          },
+          {
+            "country": "GR",
+            "name": "Greece",
+            "position": 181,
+            "movement": 10
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 182,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "AG",
+            "name": "Antigua and Barbuda",
+            "position": 188,
+            "movement": -88
+          },
+          {
+            "country": "LC",
+            "name": "St. Lucia",
+            "position": 189,
+            "movement": -81
+          },
+          {
+            "country": "JM",
+            "name": "Jamaica",
+            "position": 195,
+            "movement": -29
+          },
+          {
+            "country": "LK",
+            "name": "Sri Lanka",
             "position": 197,
-            "movement": -48
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "SK",
             "name": "Slovakia",
-            "position": 199,
+            "position": 198,
+            "movement": 1
+          },
+          {
+            "country": "RO",
+            "name": "Romania",
+            "position": 200,
             "movement": null,
             "status": "new"
           }
@@ -625,14 +644,45 @@
           {
             "country": "AE",
             "name": "United Arab Emirates",
-            "position": 40,
-            "movement": -3
+            "position": 36,
+            "movement": 4
           },
           {
             "country": "ZA",
             "name": "South Africa",
+            "position": 40,
+            "movement": 22
+          },
+          {
+            "country": "LU",
+            "name": "Luxembourg",
+            "position": 43,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GB",
+            "name": "United Kingdom",
+            "position": 57,
+            "movement": 24
+          },
+          {
+            "country": "CH",
+            "name": "Switzerland",
             "position": 62,
-            "movement": 12
+            "movement": 34
+          },
+          {
+            "country": "BE",
+            "name": "Belgium",
+            "position": 72,
+            "movement": 21
+          },
+          {
+            "country": "AU",
+            "name": "Australia",
+            "position": 73,
+            "movement": 11
           },
           {
             "country": "CY",
@@ -641,108 +691,110 @@
             "movement": 6
           },
           {
-            "country": "GB",
-            "name": "United Kingdom",
-            "position": 81,
-            "movement": -1
-          },
-          {
-            "country": "AU",
-            "name": "Australia",
-            "position": 84,
-            "movement": 3
-          },
-          {
-            "country": "BE",
-            "name": "Belgium",
-            "position": 93,
-            "movement": 17
-          },
-          {
-            "country": "CH",
-            "name": "Switzerland",
-            "position": 96,
-            "movement": -6
-          },
-          {
             "country": "PT",
             "name": "Portugal",
-            "position": 98,
-            "movement": 10
-          },
-          {
-            "country": "NZ",
-            "name": "New Zealand",
-            "position": 108,
-            "movement": 18
-          },
-          {
-            "country": "SG",
-            "name": "Singapore",
-            "position": 108,
-            "movement": 6
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 118,
-            "movement": -11
+            "position": 85,
+            "movement": 13
           },
           {
             "country": "LT",
             "name": "Lithuania",
-            "position": 131,
-            "movement": 3
+            "position": 88,
+            "movement": 43
+          },
+          {
+            "country": "NZ",
+            "name": "New Zealand",
+            "position": 89,
+            "movement": 19
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 106,
+            "movement": 12
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 134,
-            "movement": 6
+            "position": 106,
+            "movement": 28
           },
           {
             "country": "NL",
             "name": "Netherlands",
-            "position": 137,
-            "movement": 10
+            "position": 109,
+            "movement": 28
           },
           {
-            "country": "MY",
-            "name": "Malaysia",
-            "position": 139,
-            "movement": 0
-          },
-          {
-            "country": "SA",
-            "name": "Saudi Arabia",
-            "position": 141,
-            "movement": 13
-          },
-          {
-            "country": "IE",
-            "name": "Ireland",
-            "position": 163,
-            "movement": -6
-          },
-          {
-            "country": "EE",
-            "name": "Estonia",
-            "position": 176,
+            "country": "SE",
+            "name": "Sweden",
+            "position": 110,
             "movement": null,
             "status": "new"
           },
           {
             "country": "DK",
             "name": "Denmark",
-            "position": 189,
+            "position": 121,
+            "movement": 68
+          },
+          {
+            "country": "SG",
+            "name": "Singapore",
+            "position": 125,
+            "movement": -17
+          },
+          {
+            "country": "IE",
+            "name": "Ireland",
+            "position": 132,
+            "movement": 31
+          },
+          {
+            "country": "LV",
+            "name": "Latvia",
+            "position": 133,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "EE",
+            "name": "Estonia",
+            "position": 137,
+            "movement": 39
+          },
+          {
+            "country": "MY",
+            "name": "Malaysia",
+            "position": 137,
+            "movement": 2
+          },
+          {
+            "country": "SA",
+            "name": "Saudi Arabia",
+            "position": 137,
+            "movement": 4
+          },
+          {
+            "country": "DE",
+            "name": "Germany",
+            "position": 150,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "AT",
+            "name": "Austria",
+            "position": 166,
             "movement": null,
             "status": "new"
           },
           {
             "country": "MA",
             "name": "Morocco",
-            "position": 197,
-            "movement": 2
+            "position": 185,
+            "movement": 12
           }
         ]
       },
@@ -753,68 +805,68 @@
           {
             "country": "GR",
             "name": "Greece",
-            "position": 50,
-            "movement": -2
-          },
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 57,
+            "position": 51,
             "movement": -1
           },
           {
             "country": "PT",
             "name": "Portugal",
+            "position": 57,
+            "movement": 1
+          },
+          {
+            "country": "US",
+            "name": "United States",
             "position": 58,
-            "movement": 0
+            "movement": -1
           },
           {
             "country": "ID",
             "name": "Indonesia",
-            "position": 62,
-            "movement": 0
+            "position": 65,
+            "movement": -3
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 68,
-            "movement": 0
+            "position": 69,
+            "movement": -1
           },
           {
             "country": "AU",
             "name": "Australia",
-            "position": 80,
-            "movement": -8
-          },
-          {
-            "country": "BR",
-            "name": "Brazil",
-            "position": 95,
-            "movement": 4
-          },
-          {
-            "country": "BG",
-            "name": "Bulgaria",
-            "position": 96,
-            "movement": -1
+            "position": 86,
+            "movement": -6
           },
           {
             "country": "SG",
             "name": "Singapore",
+            "position": 92,
+            "movement": 5
+          },
+          {
+            "country": "BR",
+            "name": "Brazil",
+            "position": 94,
+            "movement": 1
+          },
+          {
+            "country": "BG",
+            "name": "Bulgaria",
             "position": 101,
-            "movement": -4
+            "movement": -6
           },
           {
             "country": "AE",
             "name": "United Arab Emirates",
-            "position": 108,
-            "movement": 17
+            "position": 110,
+            "movement": -2
           },
           {
-            "country": "SA",
-            "name": "Saudi Arabia",
-            "position": 126,
-            "movement": 13
+            "country": "TH",
+            "name": "Thailand",
+            "position": 118,
+            "movement": 5
           },
           {
             "country": "CN",
@@ -823,115 +875,131 @@
             "movement": -13
           },
           {
-            "country": "TH",
-            "name": "Thailand",
-            "position": 129,
-            "movement": -6
+            "country": "SA",
+            "name": "Saudi Arabia",
+            "position": 137,
+            "movement": -11
+          },
+          {
+            "country": "PH",
+            "name": "Philippines",
+            "position": 173,
+            "movement": 18
+          },
+          {
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 184,
+            "movement": 10
           },
           {
             "country": "IL",
             "name": "Israel",
             "position": 191,
             "movement": 0
-          },
-          {
-            "country": "PH",
-            "name": "Philippines",
-            "position": 191,
-            "movement": -22
-          },
-          {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 194,
-            "movement": -7
-          },
-          {
-            "country": "UZ",
-            "name": "Uzbekistan",
-            "position": 200,
-            "movement": -5
           }
         ]
       },
       {
         "platform": "iTunes",
-        "numberOnes": 1,
+        "numberOnes": 0,
         "entries": [
           {
-            "country": "TJ",
-            "name": "Tajikistan",
-            "position": 1,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 3,
             "movement": null,
             "status": "new"
           },
           {
+            "country": "BG",
+            "name": "Bulgaria",
+            "position": 10,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "PL",
+            "name": "Poland",
+            "position": 10,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "TJ",
+            "name": "Tajikistan",
+            "position": 10,
+            "movement": -9
+          },
+          {
             "country": "IN",
             "name": "India",
-            "position": 8,
+            "position": 15,
+            "movement": -5
+          },
+          {
+            "country": "RO",
+            "name": "Romania",
+            "position": 21,
             "movement": 13
           },
           {
-            "country": "LT",
-            "name": "Lithuania",
-            "position": 10,
+            "country": "GR",
+            "name": "Greece",
+            "position": 31,
             "movement": null,
             "status": "new"
           },
           {
             "country": "AZ",
             "name": "Azerbaijan",
-            "position": 17,
-            "movement": -7
+            "position": 35,
+            "movement": -19
+          },
+          {
+            "country": "LT",
+            "name": "Lithuania",
+            "position": 36,
+            "movement": -31
+          },
+          {
+            "country": "UA",
+            "name": "Ukraine",
+            "position": 37,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "KG",
             "name": "Kyrgyzstan",
-            "position": 23,
-            "movement": -18
+            "position": 40,
+            "movement": -25
           },
           {
-            "country": "SK",
-            "name": "Slovakia",
-            "position": 59,
-            "movement": -56
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 65,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "AM",
             "name": "Armenia",
-            "position": 60,
-            "movement": -21
+            "position": 75,
+            "movement": -16
           },
           {
-            "country": "NI",
-            "name": "Nicaragua",
-            "position": 74,
-            "movement": -2
-          },
-          {
-            "country": "HU",
-            "name": "Hungary",
-            "position": 77,
-            "movement": 6
-          },
-          {
-            "country": "RO",
-            "name": "Romania",
+            "country": "KZ",
+            "name": "Kazakhstan",
             "position": 79,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "UZ",
-            "name": "Uzbekistan",
-            "position": 90,
-            "movement": -15
-          },
-          {
-            "country": "MD",
-            "name": "Moldova",
-            "position": 95,
-            "movement": -7
+            "country": "NI",
+            "name": "Nicaragua",
+            "position": 93,
+            "movement": -19
           }
         ]
       },
@@ -943,8 +1011,7 @@
             "country": "AE",
             "name": "United Arab Emirates",
             "position": 92,
-            "movement": null,
-            "status": "new"
+            "movement": 0
           }
         ]
       },
@@ -975,176 +1042,186 @@
           {
             "country": "US",
             "name": "United States",
-            "position": 29,
-            "movement": 7
+            "position": 31,
+            "movement": 6
           },
           {
             "country": "BS",
             "name": "The Bahamas",
-            "position": 33,
-            "movement": 10
-          },
-          {
-            "country": "BZ",
-            "name": "Belize",
-            "position": 40,
-            "movement": 77
-          },
-          {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 41,
-            "movement": 58
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 48,
-            "movement": 10
-          },
-          {
-            "country": "TT",
-            "name": "Trinidad and Tobago",
-            "position": 55,
-            "movement": 8
-          },
-          {
-            "country": "GY",
-            "name": "Guyana",
-            "position": 59,
-            "movement": 30
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 68,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "KY",
-            "name": "Cayman Islands",
-            "position": 76,
-            "movement": 36
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 78,
-            "movement": 14
-          },
-          {
-            "country": "LC",
-            "name": "St. Lucia",
-            "position": 83,
-            "movement": -13
+            "position": 39,
+            "movement": -6
           },
           {
             "country": "TC",
             "name": "Turks and Caicos",
-            "position": 94,
-            "movement": -35
+            "position": 46,
+            "movement": 48
           },
           {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 107,
+            "country": "KE",
+            "name": "Kenya",
+            "position": 51,
+            "movement": -3
+          },
+          {
+            "country": "MW",
+            "name": "Malawi",
+            "position": 52,
+            "movement": -11
+          },
+          {
+            "country": "LC",
+            "name": "St. Lucia",
+            "position": 52,
+            "movement": 31
+          },
+          {
+            "country": "GY",
+            "name": "Guyana",
+            "position": 54,
+            "movement": 5
+          },
+          {
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 58,
+            "movement": 20
+          },
+          {
+            "country": "KY",
+            "name": "Cayman Islands",
+            "position": 62,
+            "movement": 14
+          },
+          {
+            "country": "TT",
+            "name": "Trinidad and Tobago",
+            "position": 65,
+            "movement": -10
+          },
+          {
+            "country": "BM",
+            "name": "Bermuda",
+            "position": 67,
+            "movement": 59
+          },
+          {
+            "country": "BH",
+            "name": "Bahrain",
+            "position": 75,
+            "movement": 96
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 99,
+            "movement": -6
+          },
+          {
+            "country": "DM",
+            "name": "Dominica",
+            "position": 109,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 110,
+            "movement": 23
+          },
+          {
+            "country": "KW",
+            "name": "Kuwait",
+            "position": 121,
+            "movement": 51
+          },
+          {
+            "country": "OM",
+            "name": "Oman",
+            "position": 133,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 139,
             "movement": null,
             "status": "new"
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 120,
-            "movement": 35
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 125,
-            "movement": 26
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 126,
-            "movement": -43
-          },
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 133,
-            "movement": 26
+            "position": 142,
+            "movement": -22
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 143,
-            "movement": -41
-          },
-          {
-            "country": "YE",
-            "name": "Yemen",
-            "position": 161,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "RO",
-            "name": "Romania",
-            "position": 166,
-            "movement": 25
+            "position": 145,
+            "movement": -2
           },
           {
             "country": "BB",
             "name": "Barbados",
-            "position": 170,
-            "movement": -1
+            "position": 149,
+            "movement": 21
           },
           {
-            "country": "BH",
-            "name": "Bahrain",
-            "position": 171,
-            "movement": 0
+            "country": "RO",
+            "name": "Romania",
+            "position": 150,
+            "movement": 16
           },
           {
-            "country": "KW",
-            "name": "Kuwait",
-            "position": 172,
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 161,
+            "movement": 34
+          },
+          {
+            "country": "BW",
+            "name": "Botswana",
+            "position": 169,
             "movement": null,
             "status": "new"
           },
           {
+            "country": "BZ",
+            "name": "Belize",
+            "position": 170,
+            "movement": -130
+          },
+          {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 182,
+            "position": 173,
+            "movement": 9
+          },
+          {
+            "country": "JM",
+            "name": "Jamaica",
+            "position": 178,
             "movement": null,
             "status": "new"
           },
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 193,
-            "movement": null,
-            "status": "new"
-          },
+            "position": 178,
+            "movement": 15
+          }
+        ]
+      },
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 195,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "VG",
-            "name": "British Virgin Islands",
-            "position": 199,
-            "movement": -80
-          },
-          {
-            "country": "MR",
-            "name": "Mauritania",
-            "position": 200,
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 179,
             "movement": null,
             "status": "new"
           }
@@ -1156,6 +1233,108 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/d1bd3da6698dd5eafc5b4514317039c4/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "For Broken Ears",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 100,
+            "movement": -37
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 130,
+            "movement": -7
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 140,
+            "movement": -3
+          },
+          {
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 141,
+            "movement": 14
+          },
+          {
+            "country": "SZ",
+            "name": "Eswatini",
+            "position": 150,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GD",
+            "name": "Grenada",
+            "position": 157,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "VG",
+            "name": "British Virgin Islands",
+            "position": 163,
+            "movement": -41
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 164,
+            "movement": -57
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 166,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 172,
+            "movement": -22
+          },
+          {
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 194,
+            "movement": 1
+          },
+          {
+            "country": "TC",
+            "name": "Turks and Caicos",
+            "position": 200,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 117,
+            "movement": 22
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/53e9db9663c87b34723c17bcf9c2a8e8/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Me & U",
     "platforms": [
       {
@@ -1163,70 +1342,31 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 52,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 133,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "TC",
-            "name": "Turks and Caicos",
-            "position": 141,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "PG",
             "name": "Papua New Guinea",
-            "position": 173,
+            "position": 120,
+            "movement": 53
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 158,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "VC",
-            "name": "St. Vincent and The Grenadines",
-            "position": 180,
+            "country": "OM",
+            "name": "Oman",
+            "position": 162,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 197,
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 188,
             "movement": null,
             "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "MU",
-            "name": "Mauritius",
-            "position": 13,
-            "movement": -7
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 19,
-            "movement": 170
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 178,
-            "movement": -134
           }
         ]
       },
@@ -1237,20 +1377,51 @@
           {
             "country": "ID",
             "name": "Indonesia",
-            "position": 95,
-            "movement": 7
-          },
-          {
-            "country": "KZ",
-            "name": "Kazakhstan",
-            "position": 152,
-            "movement": -26
+            "position": 73,
+            "movement": 22
           },
           {
             "country": "PH",
             "name": "Philippines",
-            "position": 154,
-            "movement": 42
+            "position": 131,
+            "movement": 23
+          },
+          {
+            "country": "KZ",
+            "name": "Kazakhstan",
+            "position": 172,
+            "movement": -46
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "MU",
+            "name": "Mauritius",
+            "position": 21,
+            "movement": -9
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 39,
+            "movement": -21
+          }
+        ]
+      },
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 142,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -1269,53 +1440,38 @@
           {
             "country": "BM",
             "name": "Bermuda",
-            "position": 33,
-            "movement": -17
+            "position": 17,
+            "movement": 16
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 59,
-            "movement": 20
-          },
-          {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 129,
-            "movement": null,
-            "status": "new"
+            "position": 67,
+            "movement": 10
           },
           {
             "country": "BS",
             "name": "The Bahamas",
-            "position": 161,
-            "movement": -44
-          },
-          {
-            "country": "TC",
-            "name": "Turks and Caicos",
-            "position": 178,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 183,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 184,
-            "movement": -14
+            "position": 94,
+            "movement": 67
           },
           {
             "country": "KN",
             "name": "Saint Kitts and Nevis",
-            "position": 192,
-            "movement": -41
+            "position": 152,
+            "movement": 40
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 153,
+            "movement": -24
+          },
+          {
+            "country": "US",
+            "name": "United States",
+            "position": 190,
+            "movement": -8
           }
         ]
       },
@@ -1326,8 +1482,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 103,
-            "movement": -30
+            "position": 122,
+            "movement": -20
           }
         ]
       },
@@ -1338,8 +1494,8 @@
           {
             "country": "US",
             "name": "United States",
-            "position": 31,
-            "movement": -1
+            "position": 34,
+            "movement": -3
           }
         ]
       },
@@ -1368,61 +1524,49 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BB",
-            "name": "Barbados",
-            "position": 58,
-            "movement": -2
+            "country": "BJ",
+            "name": "Benin",
+            "position": 96,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 123,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "MZ",
             "name": "Mozambique",
-            "position": 92,
-            "movement": 60
+            "position": 136,
+            "movement": -44
           },
           {
             "country": "FJ",
             "name": "Fiji",
-            "position": 94,
-            "movement": 36
+            "position": 149,
+            "movement": -55
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 108,
-            "movement": -6
+            "position": 176,
+            "movement": -68
           },
           {
-            "country": "LY",
-            "name": "Libya",
-            "position": 122,
-            "movement": -83
-          },
-          {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 143,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 193,
             "movement": null,
             "status": "new"
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 170,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "AO",
-            "name": "Angola",
-            "position": 173,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 183,
-            "movement": 3
+            "position": 198,
+            "movement": -28
           }
         ]
       },
@@ -1450,84 +1594,123 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/66c0e3ff739ce671cee90fea6eb1047c/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "For Broken Ears",
+    "title": "African Love Story",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 15,
+            "movement": 7
+          },
+          {
+            "country": "ZM",
+            "name": "Zambia",
+            "position": 54,
+            "movement": 55
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 57,
+            "movement": 0
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 161,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 199,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 101,
+            "movement": 29
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-10",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ce05cbc4b96c6856fa0954980a9ea9e5/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Free Mind",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 63,
-            "movement": 77
+            "country": "TC",
+            "name": "Turks and Caicos",
+            "position": 128,
+            "movement": 37
           },
           {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 107,
-            "movement": -59
-          },
-          {
-            "country": "VG",
-            "name": "British Virgin Islands",
-            "position": 122,
-            "movement": null,
-            "status": "new"
+            "country": "BM",
+            "name": "Bermuda",
+            "position": 140,
+            "movement": 34
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 123,
-            "movement": 14
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 137,
-            "movement": 2
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 150,
-            "movement": 1
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 155,
-            "movement": 8
-          },
-          {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 195,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 198,
-            "movement": -34
+            "position": 160,
+            "movement": 21
           }
         ]
       },
       {
-        "platform": "Spotify Albums",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 117,
-            "movement": 22
+            "country": "PT",
+            "name": "Portugal",
+            "position": 22,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TN",
+            "name": "Tunisia",
+            "position": 100,
+            "movement": 0
           }
         ]
       }
     ],
-    "kind": "album",
+    "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/53e9db9663c87b34723c17bcf9c2a8e8/500x500-000000-80-0-0.jpg"
   },
@@ -1541,21 +1724,14 @@
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 12,
-            "movement": 0
+            "position": 8,
+            "movement": 4
           },
           {
             "country": "DM",
             "name": "Dominica",
-            "position": 28,
-            "movement": 20
-          },
-          {
-            "country": "ID",
-            "name": "Indonesia",
-            "position": 122,
-            "movement": null,
-            "status": "new"
+            "position": 21,
+            "movement": 7
           }
         ]
       },
@@ -1566,14 +1742,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 71,
-            "movement": -17
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 184,
-            "movement": 5
+            "position": 112,
+            "movement": -41
           }
         ]
       },
@@ -1596,7 +1766,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "African Love Story",
+    "title": "Damages",
     "platforms": [
       {
         "platform": "Shazam",
@@ -1605,104 +1775,27 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 22,
-            "movement": 5
+            "position": 113,
+            "movement": -13
           },
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 57,
-            "movement": 34
+            "country": "GH",
+            "name": "Ghana",
+            "position": 129,
+            "movement": -16
           },
           {
-            "country": "ZM",
-            "name": "Zambia",
-            "position": 109,
-            "movement": 35
-          }
-        ]
-      },
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 130,
-            "movement": -3
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 48,
-            "movement": null,
-            "status": "new"
+            "country": "UG",
+            "name": "Uganda",
+            "position": 163,
+            "movement": 21
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-10",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ce05cbc4b96c6856fa0954980a9ea9e5/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Free Mind",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 26,
-            "movement": -11
-          },
-          {
-            "country": "TC",
-            "name": "Turks and Caicos",
-            "position": 165,
-            "movement": 26
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 174,
-            "movement": -35
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 181,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 100,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/53e9db9663c87b34723c17bcf9c2a8e8/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-09",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3d1528266cd1263f06d630c1c73376d5/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Love Is A Kingdom",
@@ -1712,30 +1805,29 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 101,
+            "country": "AI",
+            "name": "Anguilla",
+            "position": 10,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "FJ",
-            "name": "Fiji",
-            "position": 161,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "VC",
-            "name": "St. Vincent and The Grenadines",
+            "country": "UG",
+            "name": "Uganda",
             "position": 180,
             "movement": null,
             "status": "new"
-          },
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 192,
+            "country": "IN",
+            "name": "India",
+            "position": 109,
             "movement": null,
             "status": "new"
           }
@@ -1747,72 +1839,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/584f40f4d2b62b611a7ab8561b656ff3/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Damages",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 100,
-            "movement": -8
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 113,
-            "movement": -1
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 184,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-09",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3d1528266cd1263f06d630c1c73376d5/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Isaka II",
-    "platforms": [
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 161,
-            "movement": -18
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 195,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-04",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d015c74bed325b8928343913858fb3c2/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Black Panther: Wakanda Forever - Music From and Inspired By",
     "platforms": [
       {
@@ -1820,9 +1846,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "VC",
-            "name": "St. Vincent and The Grenadines",
-            "position": 92,
+            "country": "DM",
+            "name": "Dominica",
+            "position": 16,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GY",
+            "name": "Guyana",
+            "position": 171,
             "movement": null,
             "status": "new"
           }
@@ -1836,7 +1869,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 52,
-            "movement": 1
+            "movement": 0
           }
         ]
       }
@@ -1844,6 +1877,39 @@
     "kind": "album",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/6d416dc66a55cc8914425c365c1e7b74/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Isaka II",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 140,
+            "movement": 21
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 180,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d015c74bed325b8928343913858fb3c2/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Replay",
@@ -1856,8 +1922,7 @@
             "country": "SI",
             "name": "Slovenia",
             "position": 1,
-            "movement": null,
-            "status": "new"
+            "movement": 0
           }
         ]
       }
@@ -1865,89 +1930,6 @@
     "kind": "song",
     "firstSeen": "2026-12-15",
     "cover": "https://cdn-images.dzcdn.net/images/cover/b3aea8ba7c55e2eafd6672ff29668bdb/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "The Key",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 142,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/53e9db9663c87b34723c17bcf9c2a8e8/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Love Me JeJe",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "PG",
-            "name": "Papua New Guinea",
-            "position": 167,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/4bfd7acfa6aaa14c1497f19aeb5a0536/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Fountains",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 113,
-            "movement": 22
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ea8f80f2edb20885ac8aed8751716794/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "No Woman No Cry",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 187,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6d416dc66a55cc8914425c365c1e7b74/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Burning",
@@ -1959,9 +1941,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 130,
-            "movement": null,
-            "status": "new"
+            "position": 39,
+            "movement": 62
           }
         ]
       }
@@ -1971,46 +1952,45 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/aeeee8ad4c59f8b6440d19006f0f06e7/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "If Orange Was A Place",
+    "title": "Know Your Worth",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 110,
+            "country": "PG",
+            "name": "Papua New Guinea",
+            "position": 82,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-12",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b3aea8ba7c55e2eafd6672ff29668bdb/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-16",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6233b002023b8914609a3d879b7817a4/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Black Panther: Wakanda Forever Prologue - EP",
+    "title": "Fountains",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 144,
-            "movement": null,
-            "status": "new"
+            "country": "KE",
+            "name": "Kenya",
+            "position": 128,
+            "movement": -15
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ac5e51ab9f518d5e6e4073b93ddfcb49/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ea8f80f2edb20885ac8aed8751716794/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "If Orange Was A Place - EP",
@@ -2023,7 +2003,7 @@
             "country": "GD",
             "name": "Grenada",
             "position": 84,
-            "movement": 2
+            "movement": 0
           }
         ]
       }

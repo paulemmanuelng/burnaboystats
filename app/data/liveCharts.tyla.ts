@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-15";
+  export const liveChartsUpdated = "2026-12-16";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-15T14:01Z";
+  export const liveChartsBuiltAt = "2026-12-16T08:39Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -62,76 +62,90 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 32,
-            "movement": 10
+            "country": "FJ",
+            "name": "Fiji",
+            "position": 23,
+            "movement": 44
+          },
+          {
+            "country": "KY",
+            "name": "Cayman Islands",
+            "position": 29,
+            "movement": 147
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 34,
+            "movement": 31
           },
           {
             "country": "ZA",
             "name": "South Africa",
             "position": 36,
-            "movement": -1
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 65,
-            "movement": 1
-          },
-          {
-            "country": "FJ",
-            "name": "Fiji",
-            "position": 67,
-            "movement": -1
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 74,
-            "movement": 70
-          },
-          {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 79,
-            "movement": 51
+            "movement": 0
           },
           {
             "country": "NA",
             "name": "Namibia",
-            "position": 79,
-            "movement": 6
+            "position": 63,
+            "movement": 16
           },
           {
-            "country": "BW",
-            "name": "Botswana",
-            "position": 86,
-            "movement": 2
+            "country": "BM",
+            "name": "Bermuda",
+            "position": 64,
+            "movement": -32
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 91,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "MW",
+            "name": "Malawi",
+            "position": 100,
+            "movement": -21
+          },
+          {
+            "country": "SZ",
+            "name": "Eswatini",
+            "position": 104,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "JM",
             "name": "Jamaica",
             "position": 110,
-            "movement": 24
+            "movement": 0
           },
           {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 125,
-            "movement": -65
+            "country": "UG",
+            "name": "Uganda",
+            "position": 116,
+            "movement": -42
           },
           {
-            "country": "KY",
-            "name": "Cayman Islands",
-            "position": 176,
+            "country": "BW",
+            "name": "Botswana",
+            "position": 133,
+            "movement": -47
+          },
+          {
+            "country": "GY",
+            "name": "Guyana",
+            "position": 166,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 189,
+            "country": "MG",
+            "name": "Madagascar",
+            "position": 178,
             "movement": null,
             "status": "new"
           }
@@ -155,62 +169,34 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Water",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 41,
-            "movement": 140
-          },
-          {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 171,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-06",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "TYLA",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BB",
-            "name": "Barbados",
-            "position": 65,
-            "movement": -50
-          },
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 132,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-04",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "TYLA +",
     "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "AI",
+            "name": "Anguilla",
+            "position": 108,
+            "movement": -8
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 152,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "MG",
+            "name": "Madagascar",
+            "position": 196,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
       {
         "platform": "Spotify Albums",
         "numberOnes": 0,
@@ -220,18 +206,6 @@
             "name": "South Africa",
             "position": 160,
             "movement": -1
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "AI",
-            "name": "Anguilla",
-            "position": 100,
-            "movement": -73
           }
         ]
       }
@@ -250,8 +224,8 @@
           {
             "country": "IN",
             "name": "India",
-            "position": 19,
-            "movement": 37
+            "position": 14,
+            "movement": 7
           }
         ]
       }
@@ -259,6 +233,26 @@
     "kind": "song",
     "firstSeen": "2026-12-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Water",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 96,
+            "movement": -55
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-06",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Everything Goes With Blue",
@@ -270,9 +264,8 @@
           {
             "country": "LK",
             "name": "Sri Lanka",
-            "position": 21,
-            "movement": null,
-            "status": "new"
+            "position": 29,
+            "movement": -8
           }
         ]
       }
@@ -291,8 +284,8 @@
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 77,
-            "movement": -9
+            "position": 74,
+            "movement": 3
           }
         ]
       }
@@ -305,14 +298,15 @@
     "title": "PUSH 2 START",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SK",
-            "name": "Slovakia",
-            "position": 66,
-            "movement": -54
+            "country": "MV",
+            "name": "Maldives",
+            "position": 149,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -331,8 +325,8 @@
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 71,
-            "movement": -9
+            "position": 79,
+            "movement": -11
           }
         ]
       }
@@ -342,25 +336,44 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Butterflies",
+    "title": "TYLA",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 189,
+            "country": "BB",
+            "name": "Barbados",
+            "position": 81,
+            "movement": -16
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-04",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "WWP - Single",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 186,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-12-16"
   }
 ];
   

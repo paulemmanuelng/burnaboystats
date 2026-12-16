@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-15";
+  export const liveChartsUpdated = "2026-12-16";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-15T14:02Z";
+  export const liveChartsBuiltAt = "2026-12-16T08:39Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -64,14 +64,14 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 39,
-            "movement": -2
+            "position": 37,
+            "movement": 2
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 52,
-            "movement": -2
+            "position": 42,
+            "movement": 10
           },
           {
             "country": "GM",
@@ -80,16 +80,16 @@
             "movement": 0
           },
           {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 85,
-            "movement": -30
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 91,
-            "movement": -3
+            "movement": 0
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 104,
+            "movement": -20
           }
         ]
       },
@@ -100,9 +100,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 113,
-            "movement": null,
-            "status": "new"
+            "position": 159,
+            "movement": -46
           }
         ]
       }
@@ -121,8 +120,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 80,
-            "movement": -2
+            "position": 113,
+            "movement": -33
           }
         ]
       }
@@ -132,16 +131,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/64cd5d649bd10f7dcf668855c75ba4be/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "DKT",
+    "title": "AWAY",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 172,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 83,
             "movement": null,
             "status": "new"
           }
@@ -149,8 +148,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/736bc83960f36a6abbafd16418af709d/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-16",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/91a9a770ae8ba8ebed754d0b08cfcb8b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "ON YOU",
@@ -162,8 +161,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 95,
-            "movement": -2
+            "position": 99,
+            "movement": -4
           }
         ]
       }
@@ -182,8 +181,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 189,
-            "movement": -15
+            "position": 197,
+            "movement": -8
           }
         ]
       }
