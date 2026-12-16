@@ -428,8 +428,9 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // since 9 Dec 2026: "Bank On It" in New Zealand (Burna Boy, RMNZ), a record
     // no other artist holds. 1,265 since 13 Dec 2026: "Playboy" in the United
     // Kingdom (Fireboy DML, BPI Silver read by Paul by hand), a record no other
-    // artist holds.
-    expect(records).toBe(1_265);
+    // artist holds. 1,266 since 16 Dec 2026: "Essence" in Denmark (IFPI Danmark
+    // Gold), Wizkid's and Tems's one record, counted once here.
+    expect(records).toBe(1_266);
     expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);
   });

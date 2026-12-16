@@ -476,7 +476,9 @@ describe("every view, pinned per artist", () => {
     // "Ginger" and "Call Me Every Day" CA Gold → Platinum, upgrades.
     // 21 Nov 2026: + "Essence" PT Gold (Audiogest's emailed answer, Paul's ruling),
     // a lead single, not Nigerian; Portugal joins his lead set (9 -> 10 countries).
-    wizkid: { all: [162, 22], homeOff: [91, 21], featOff: [118, 10], bothOff: [58, 9] },
+    // 16 Dec 2026: + "Essence" DK Gold (IFPI Danmark), a lead single, not Nigerian;
+    // Denmark was his through two features, so it joins his lead set (10 -> 11).
+    wizkid: { all: [163, 22], homeOff: [92, 21], featOff: [119, 11], bothOff: [59, 10] },
     olamide: { all: [54, 2], homeOff: [2, 1], featOff: [46, 2], bothOff: [2, 1] },
     // No Ghanaian plaque: the home switch is not offered, so home-off IS all.
     "black-sherif": { all: [25, 1], homeOff: [25, 1], featOff: [22, 1], bothOff: [22, 1] },

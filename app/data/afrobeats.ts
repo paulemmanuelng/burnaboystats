@@ -701,7 +701,8 @@ export const AFROBEATS_VERIFIED_ON_31 = "2026-11-20";
  *  Portugal was already each artist's country ("One Dance", "Me & U",
  *  "Santa"), so no country count moves. The three artists' certifications
  *  documents carry the rows. Superseded for Wizkid by ON_33 (Music Canada,
- *  "Joro" and "Brown Skin Girl" 🇨🇦 Gold → Platinum, read 23 Nov 2026). */
+ *  "Joro" and "Brown Skin Girl" 🇨🇦 Gold → Platinum, read 23 Nov 2026) and
+ *  for Tems by ON_37 (IFPI Danmark, "Essence" 🇩🇰 Gold, read 16 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_32 = "2026-11-21";
 
 /** Wizkid and Rema, 23 Nov 2026. docs/sweeps/targeted-sweep-2026-11-23.md.
@@ -728,7 +729,8 @@ export const AFROBEATS_VERIFIED_ON_32 = "2026-11-21";
  *  taken as award days: "Calm Down"'s 9× is on AFP's weekly charts from week
  *  24 of 2025, and AFP's own card put "Secondhand"'s Gold in July 2026. The
  *  two artists' certifications documents carry the rows. Superseded for Rema
- *  by ON_34 (IFPI Danmark, "Calm Down" 🇩🇰 2× Platinum, read 25 Nov 2026). */
+ *  by ON_34 (IFPI Danmark, "Calm Down" 🇩🇰 2× Platinum, read 25 Nov 2026) and
+ *  for Wizkid by ON_37 (IFPI Danmark, "Essence" 🇩🇰 Gold, read 16 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_33 = "2026-11-23";
 
 /** Rema, 25 Nov 2026. docs/sweeps/targeted-sweep-2026-11-25.md.
@@ -763,6 +765,20 @@ export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
  *  sort. His hook names "Playboy" from this day, so it stays true.
  *  docs/sweeps/fireboy-dml-certifications-v1.md. */
 export const AFROBEATS_VERIFIED_ON_36 = "2026-12-13";
+
+/** Wizkid and Tems, 16 Dec 2026. docs/sweeps/targeted-sweep-2026-12-16.md.
+ *  IFPI Danmark's register (ifpi.dk/certificeringer-0, over http as the
+ *  site's own link is), read 16 Dec 2026. One batch has been posted since the
+ *  12 Dec read, dated 08.12.2026 (42 rows), and every row was matched on
+ *  artist and on title for all twenty artists. Its one board row:
+ *  "08.12.2026. | Wizkid (feat. Tems, Justin Bieber) | Essence | Sony Music |
+ *  Track | Guld". The register credits the Justin Bieber remix; the board
+ *  files both versions under "Essence", as its chart rows do. One record on
+ *  two boards, a new plaque on each: Wizkid 162 → 163, Tems 79 → 80. Denmark
+ *  was already his ("One Dance", "Boom") and hers ("Wait For U",
+ *  "Raindance"), so no country count moves. Applied on Paul's word that day.
+ *  The two artists' certifications documents carry the row. */
+export const AFROBEATS_VERIFIED_ON_37 = "2026-12-16";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1341,7 +1357,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3tVQdUvClmAT7URs9V3rsp",
     wikipedia: "https://en.wikipedia.org/wiki/Wizkid",
     image: "https://i.scdn.co/image/ab6761610000e5ebe6ef803356b45ee5a9fa7a8a",
-    verifiedOn: AFROBEATS_VERIFIED_ON_33,
+    verifiedOn: AFROBEATS_VERIFIED_ON_37,
     swept: true,
     chartPublished: { entries: 240, territories: 33, no1s: 25 },
     releases: [
@@ -1362,7 +1378,12 @@ export const afrobeatsArtists: AfroArtist[] = [
       // published post; counted on Paul's ruling of 21 Nov 2026 that it is
       // confirmed (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md).
       // A new plaque; Portugal was his already. The same plaque is on Tems's row.
-      { title: "Essence", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b0/09/8e/b0098ed0-ef53-f2b5-386a-c8e6181f3c8a/886448775256.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }] },
+      // DK Gold, 16 Dec 2026 — IFPI Danmark's own register
+      // (ifpi.dk/certificeringer-0), its 08.12.2026 batch: "Wizkid (feat. Tems,
+      // Justin Bieber) | Essence | Sony Music | Track | Guld"
+      // (AFROBEATS_VERIFIED_ON_37; docs/sweeps/targeted-sweep-2026-12-16.md). A
+      // new plaque; Denmark was his already. The same plaque is on Tems's row.
+      { title: "Essence", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b0/09/8e/b0098ed0-ef53-f2b5-386a-c8e6181f3c8a/886448775256.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "DK", level: "Gold" }] },
       { title: "Come Closer", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e2/dc/1c/e2dc1cb5-d0cf-04e0-0864-98b8f3e7affd/886446561912.jpg/300x300bb.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3 }, { c: "CA", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }, { c: "US", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "NG", level: "Silver" }] },
       // CA Gold → Platinum, 20 Nov 2026 — Music Canada's own register
       // (musiccanada.com/gold-platinum/?_gp_search=wizkid): "November 20, 2026 |
@@ -2118,7 +2139,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
     wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",
     image: "https://i.scdn.co/image/ab6761610000e5eb22d7d6f8981c7a27bf68a382",
-    verifiedOn: AFROBEATS_VERIFIED_ON_32,
+    verifiedOn: AFROBEATS_VERIFIED_ON_37,
     swept: true,
     chartPublished: { entries: 138, territories: 45, no1s: 7 },
     releases: [
@@ -2160,7 +2181,12 @@ export const afrobeatsArtists: AfroArtist[] = [
       // Paul's ruling of 21 Nov 2026 that it is confirmed
       // (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md). A
       // new plaque; Portugal was hers already. The same plaque is on Wizkid's row.
-      { title: "Essence", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "ZA", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }] },
+      // DK Gold, 16 Dec 2026 — IFPI Danmark's own register
+      // (ifpi.dk/certificeringer-0), its 08.12.2026 batch: "Wizkid (feat. Tems,
+      // Justin Bieber) | Essence | Sony Music | Track | Guld"
+      // (AFROBEATS_VERIFIED_ON_37; docs/sweeps/targeted-sweep-2026-12-16.md). A
+      // new plaque; Denmark was hers already. The same plaque is on Wizkid's row.
+      { title: "Essence", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 5 }, { c: "CA", level: "Platinum", x: 3 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "NG", level: "Platinum", x: 2 }, { c: "ZA", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "DK", level: "Gold" }] },
       { title: "Fountains", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/ea8f80f2edb20885ac8aed8751716794/500x500-000000-80-0-0.jpg", certs: [{ c: "NZ", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Move", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/c3e2a951678a28a3f541a69c866583d4/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Platinum" }, { c: "US", level: "Gold" }] },
       // Titled as TCSN prints it, "Isaka (6Am) | Ciza, Tems & Omah Lay"

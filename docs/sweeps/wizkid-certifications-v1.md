@@ -9,7 +9,9 @@
 - **⚠** = the register row was read, but its credit line does not print Wizkid's name (the lead act only, or a credit the body itself cuts off). Counted only where there is one recording and Wizkid is on it — the treatment Rema's *Secondhand* 🇨🇦 Gold carries in his file. One row: *Boom* 🇩🇰 (see Verification notes)
 - no mark = kept from Wikipedia because the body publishes no verifiable record. None is left: 🇵🇱 was read at ZPAV's register on 23 Sep 2026, and every 🇳🇿 row was read at RMNZ's own register (RadioScope table 2052) on 2 Oct 2026 and matches it
 
-## Total: **162 certifications** across 22 countries
+## Total: **163 certifications** across 22 countries
+
+> **16 Dec 2026 — IFPI Danmark: *Essence* (ft. Tems) 🇩🇰 Gold ✓, a new plaque** (162 → **163**, still 22 countries; `docs/sweeps/targeted-sweep-2026-12-16.md`). IFPI Danmark's register (`ifpi.dk/certificeringer-0`, over http, read 16 Dec 2026) prints it in the one batch posted since the 12 Dec read: `08.12.2026. | Wizkid (feat. Tems, Justin Bieber) | Essence | Sony Music | Track | Guld`. The register credits the Justin Bieber remix; the board files both versions under *Essence*. Denmark was his already (*One Dance* 6× Platinum, *Boom* Platinum), so no country is added. Gold 59 → **60**. The same plaque is on Tems's board.
 
 > **23 Nov 2026 — Music Canada: *Joro* and *Brown Skin Girl* (Beyoncé, Wizkid & SAINt JHN ft. Blue Ivy Carter) 🇨🇦 Gold → Platinum ✓** (162 stays **162**, still 22 countries; `docs/sweeps/targeted-sweep-2026-11-23.md`). Paul's screenshot of the register was the lead; read at the body the same day. Music Canada's own register (`https://musiccanada.com/gold-platinum/?_gp_search=wizkid`, and its WP REST award list) prints two rows dated that day: `November 23, 2026 | Platinum Single | Wizkid | Joro | RCA Records / Sony Music Entertainment Canada Inc.` (award 90141, 122,519 units, released 07/04/2019) and `November 23, 2026 | Platinum Single | Blue Ivy, Saint Jhn, Beyoncé, Wizkid | Brown Skin Girl | RCA Records / Sony Music Entertainment Canada Inc.` (90140, 88,907 units, released 07/19/2019). The Golds they replace are still listed: `February 4, 2022 | Gold Single | Wizkid | Joro` and `December 1, 2020 | Gold Single | Beyonce, SAINt JHN & WizKiD | Brown Skin Girl (ft. Blue Ivy Carter)`. Upgrades, one plaque each, as before (`AFROBEATS_VERIFIED_ON_33`). The tier split moves Platinum 66 → **68** and Gold 61 → **59**. Nothing else on the register is new for him since the 20 Nov read.
 
@@ -49,10 +51,10 @@
 
 *Correction:* the 🇳🇬 5× Platinum previously shown here was the 2021 TurnTable program's Wikipedia-cited figure. The register's own archive carries **Made in Lagos at Gold**, so the plaque is recorded at the register tier. One plaque either way — no count change.
 
-### Lead singles — 92
+### Lead singles — 93
 | song | certifications |
 |---|---|
-| Essence (ft. Tems) | 🇺🇸 5× Platinum ✓ · 🇿🇦 7× Platinum ✓* · 🇨🇦 3× Platinum ✓ · 🇳🇿 3× Platinum ✓ · 🇳🇬 2× Platinum ✓ · 🇬🇧 Platinum ✓ · 🇨🇭 Platinum ✓ · 🇫🇷 Gold ✓ · 🇵🇹 Gold ✓ᴱ *(new)* (25.07.2025, 12,013 units — Audiogest's email, relayed 21.11.2026) — **9** |
+| Essence (ft. Tems) | 🇺🇸 5× Platinum ✓ · 🇿🇦 7× Platinum ✓* · 🇨🇦 3× Platinum ✓ · 🇳🇿 3× Platinum ✓ · 🇳🇬 2× Platinum ✓ · 🇬🇧 Platinum ✓ · 🇨🇭 Platinum ✓ · 🇫🇷 Gold ✓ · 🇵🇹 Gold ✓ᴱ *(new)* (25.07.2025, 12,013 units — Audiogest's email, relayed 21.11.2026) · 🇩🇰 Gold ✓ *(new)* (08.12.2026, read 16.12.2026) — **10** |
 | Come Closer (ft. Drake) | 🇿🇦 3× Platinum ✓* · 🇨🇦 2× Platinum ✓ · 🇬🇧 Platinum ✓ · 🇺🇸 Platinum ✓ · 🇫🇷 Gold ✓ · 🇨🇭 Gold ✓ · 🇳🇬 Silver ✓ᴬ *(new)* — **7** |
 | Ginger (ft. Burna Boy) | 🇿🇦 2× Platinum ✓ · 🇳🇬 Platinum ✓ · 🇺🇸 Gold ✓ · 🇨🇦 **Platinum** ✓ (20.11.2026; Gold 13.12.2022 — read 20.11.2026) · 🇨🇭 Gold ✓ · 🇬🇧 Silver ✓ — **6** |
 | Joro | 🇫🇷 Platinum ✓ · 🇨🇭 Platinum ✓ · 🇺🇸 Gold ✓ · 🇨🇦 Platinum ✓ *(Gold → Platinum, 23 Nov 2026: Music Canada, award 90141)* · 🇬🇧 Silver ✓ — **5** *(two removals now: the 🇧🇪 Gold is absent from Ultratop's 2016–2026 award lists, and the 🇳🇬 2× Platinum is absent from all 44 TurnTable captures back to Nov 2022)* |
@@ -106,7 +108,7 @@
 | Piece of Me (ft. Ella Mai) *(new)* | 🇳🇬 Silver ✓ᴬ — **1** |
 | Soji *(new)* | 🇳🇬 Silver ✓ᴬ — **1** |
 
-*Lead singles subtotal: 9+7+6+5+5 = 32, plus twelve 2-entry rows = 24, plus thirty-six 1-entry rows = 36 → 32+24+36 = **92*** ✓ (Mood's 🇳🇿 Gold restored to its row 2 Oct 2026; Fever 1 → 2 on 20 Nov 2026; Essence 8 → 9 on 21 Nov 2026; Energy's 3 split into Energy (Stay Far Away) 2 and Energy 1 on 13 Dec 2026)
+*Lead singles subtotal: 10+7+6+5+5 = 33, plus twelve 2-entry rows = 24, plus thirty-six 1-entry rows = 36 → 33+24+36 = **93*** ✓ (Mood's 🇳🇿 Gold restored to its row 2 Oct 2026; Fever 1 → 2 on 20 Nov 2026; Essence 8 → 9 on 21 Nov 2026 and 9 → 10 on 16 Dec 2026; Energy's 3 split into Energy (Stay Far Away) 2 and Energy 1 on 13 Dec 2026)
 
 ### Featured appearances — 63
 | song | certifications |
@@ -151,19 +153,19 @@
 ### Tier split (arithmetic check)
 - **Diamond 5** — One Dance CA/DE/FR/BR + Bella FR *(One Dance US moved to Platinum tiers on 21 Oct 2026: RIAA printed 11× Platinum, and prints 15× since 23 Oct 2026)*
 - **Platinum tiers 68** — Essence ×7 (US, ZA, CA, NZ, NG, UK, CH) · Come Closer ×4 (ZA, CA, UK, US) · Joro ×3 (FR, CH, and CA since 23 Nov 2026) · Ginger ×3 (ZA, NG, and CA since 20 Nov 2026) · One Dance ×13 (US, AU, NZ, UK, PT, SE, IT, ES, DK, MX, BE, PL, GR; US is RIAA's 15× Platinum since 23 Oct 2026 (11× from 21 Oct 2026); MX is 4× Platinum + Gold, AMPROFON's Platino & Oro: one plaque, in this class) · one each for Smile (ZA), Energy (Stay Far Away) (UK), Mood (NG), 2 Sugar (NG) = 4 · Call Me Every Day ×3 (US, NZ since its 8 Jan 2026 upgrade, and CA since 20 Nov 2026) · **Boom ×2 (DK ⚠, and NO 2× since 13 Nov 2026)** · **29** single-country Platinum rows: Kese, Bad Girl, IDK, Fever, Longtime, True Love, No Stress, Piece of My Heart, Bad To Me, Jogodo, Money & Love, Slow, Troubled Mind, A Million Blessings (14 lead) + MMS, One Condition, Billionaires Club, Money Constant, Abracadabra, Getting Paid, Kai!, Pami, Big Time, Forever Be Mine, Gimme Dat, Apala Disco, Cash Flow, B. D'Or, Brown Skin Girl (CA, since 23 Nov 2026) (15 featured) → 7+4+3+3+13+4+3+2+29 = **68**
-- **Gold 59** — Made in Lagos (US, UK, CA, NZ, CH, NL, **NG**) 7 · Essence (FR, and PT since 21 Nov 2026) 2 · Come Closer (FR, CH) 2 · Joro US 1 · Ginger (US, CH) 2 · Mood (US, CA, NZ) 3 · Energy (Stay Far Away) NZ 1 · 2 Sugar CA 1 · Brown Skin Girl (US, AU, NZ) 3 · Call Me Every Day CH 1 · Soco (US, CA) 2 · G Love UK 1 · System UK 1 · Boom FR 1 · Can't Believe CA 1 · Borrowed Love CA 1 · Fever CA 1 · Checklist BR 1 · Gyrate ZA 1 · Reckless ZA 1 · Mighty Wine ZA 1 · Roma ZA 1 · Sweet One ZA 1 · Diamonds NG 1 · Many Ways NG 1 → subtotal 39 · plus **20 new 🇳🇬 Golds**: Ojuelegba, Alaye, Anoti, Après Minuit, Bad For You, Bend, Blessed, Break Me Down, Call Me Every Day, Dynamite, Easy With Me, Ebelebe, Karamo, No Stress, Ololufé, Pray, Reckless, Time, Turbulence, Wow → 39 + 20 = **59**
+- **Gold 60** — Made in Lagos (US, UK, CA, NZ, CH, NL, **NG**) 7 · Essence (FR, PT since 21 Nov 2026, and DK since 16 Dec 2026) 3 · Come Closer (FR, CH) 2 · Joro US 1 · Ginger (US, CH) 2 · Mood (US, CA, NZ) 3 · Energy (Stay Far Away) NZ 1 · 2 Sugar CA 1 · Brown Skin Girl (US, AU, NZ) 3 · Call Me Every Day CH 1 · Soco (US, CA) 2 · G Love UK 1 · System UK 1 · Boom FR 1 · Can't Believe CA 1 · Borrowed Love CA 1 · Fever CA 1 · Checklist BR 1 · Gyrate ZA 1 · Reckless ZA 1 · Mighty Wine ZA 1 · Roma ZA 1 · Sweet One ZA 1 · Diamonds NG 1 · Many Ways NG 1 → subtotal 40 · plus **20 new 🇳🇬 Golds**: Ojuelegba, Alaye, Anoti, Après Minuit, Bad For You, Bend, Blessed, Break Me Down, Call Me Every Day, Dynamite, Easy With Me, Ebelebe, Karamo, No Stress, Ololufé, Pray, Reckless, Time, Turbulence, Wow → 40 + 20 = **60**
 - **Silver 30** — 🇬🇧 ×10 (Joro, Ginger, Mood, Brown Skin Girl, Call Me Every Day, Soco, Mamacita, I Like, Ojuelegba, Glow in the Dark) + 🇳🇬 ×20 (Balance, Come Closer, Don't Care, Energy, Everyday, Flower Pads, Frames, IDG, Iskolodo, Like That, Longtime, Lose, Love My Baby, Mighty Wine, Piece of Me, Roma, Smile, Soji, Sweet One, True Love) → **30**
 
-5 + 68 + 59 + 30 = **162** ✓  ·  Sections: 7 albums + 92 lead + 63 featured = **162** ✓
+5 + 68 + 60 + 30 = **163** ✓  ·  Sections: 7 albums + 93 lead + 63 featured = **163** ✓
 
-*(Re-derived 23 Sep 2026. The Platinum and Gold lists had not taken in the 26 Aug refresh — Call Me Every Day 🇳🇿 Gold → Platinum, Mood 🇳🇿 Gold new — although both totals had; they do now, and Boom 🇩🇰 joins Platinum.)* *(20 Nov 2026: Fever 🇨🇦 Gold new; Ginger and Call Me Every Day 🇨🇦 Gold → Platinum.)* *(21 Nov 2026: Essence 🇵🇹 Gold new, from Audiogest's emailed answer.)* *(23 Nov 2026: Joro and Brown Skin Girl 🇨🇦 Gold → Platinum.)*
+*(Re-derived 23 Sep 2026. The Platinum and Gold lists had not taken in the 26 Aug refresh — Call Me Every Day 🇳🇿 Gold → Platinum, Mood 🇳🇿 Gold new — although both totals had; they do now, and Boom 🇩🇰 joins Platinum.)* *(20 Nov 2026: Fever 🇨🇦 Gold new; Ginger and Call Me Every Day 🇨🇦 Gold → Platinum.)* *(21 Nov 2026: Essence 🇵🇹 Gold new, from Audiogest's emailed answer.)* *(23 Nov 2026: Joro and Brown Skin Girl 🇨🇦 Gold → Platinum.)* *(16 Dec 2026: Essence 🇩🇰 Gold new.)*
 
 ## Award events vs plaques
 
 Two conventions produce two very different numbers from the same registers. This section states both and shows the arithmetic, because fan trackers and this document are not counting the same thing.
 
 **Convention A — plaques (the site's rule, the one used above).**
-One plaque per title per country at its current tier. A Gold that later became Platinum is one plaque. **Wizkid = 162.** Comparable to Burna Boy's 229 on burnaboystats.com.
+One plaque per title per country at its current tier. A Gold that later became Platinum is one plaque. **Wizkid = 163.** Comparable to Burna Boy's 229 on burnaboystats.com.
 
 **Convention B — award events.**
 Every separate announcement the register made, so a Gold→Platinum→2× ladder counts as three. This is what fan tallies count, usually without saying so.
@@ -186,11 +188,11 @@ Award events can only be counted where the register actually exposes the ladder.
 | Music Canada — Joro and Brown Skin Girl, Gold (Feb 2022, Dec 2020) → Platinum, both rows still listed *(23 Nov 2026)* | 2 | 4 | +2 |
 | **documented excess** | | | **+55** |
 
-**162 plaques + 55 documented extra announcements = 217 award events, documented floor.** *(215 until 23 Nov 2026, when Music Canada's Platinum rows for Joro and Brown Skin Girl were added above Golds it still lists.)* *(214 until 21 Nov 2026, when Audiogest's emailed answer added Essence's Portuguese Gold, a single step.)* *(211 until 20 Nov 2026, when Music Canada's Fever Gold and the Platinum rows for Ginger and Call Me Every Day were added above Golds it still lists.)* *(210 until 13 Nov 2026, when IFPI Norway's Boom 2× Platina was added; the register shows no lower Norwegian tier for it.)* *(198 until 2 Oct 2026, when IFPI Danmark's seventh One Dance row and RMNZ's twelve-row ladder were added.)*
+**163 plaques + 55 documented extra announcements = 218 award events, documented floor.** *(217 until 16 Dec 2026, when IFPI Danmark's Essence Gold was added, a single step.)* *(215 until 23 Nov 2026, when Music Canada's Platinum rows for Joro and Brown Skin Girl were added above Golds it still lists.)* *(214 until 21 Nov 2026, when Audiogest's emailed answer added Essence's Portuguese Gold, a single step.)* *(211 until 20 Nov 2026, when Music Canada's Fever Gold and the Platinum rows for Ginger and Call Me Every Day were added above Golds it still lists.)* *(210 until 13 Nov 2026, when IFPI Norway's Boom 2× Platina was added; the register shows no lower Norwegian tier for it.)* *(198 until 2 Oct 2026, when IFPI Danmark's seventh One Dance row and RMNZ's twelve-row ladder were added.)*
 
 Nigeria's internal arithmetic, since it carries most of the movement: 71 plaques → 82 events. The +11 comes from MMS (Platinum→3×→6×, +2), Apala Disco, A Million Blessings, Slow, Troubled Mind, Kese, Bad Girl, Essence, IDK (+1 each) and Ojuelegba (Silver→Gold, +1).
 
-**217 is a floor, and a soft one.** Every remaining multi-tier row was never enumerated step by step: One Dance's climb to Diamond at the RIAA, to 8× Platinum at the BPI, to 8× Platina at AFP, to 7× at Sverigetopplistan, to Diamante at Pro-Música Brasil, to Diamond at Music Canada / BVMI / SNEP; Essence's ladders at RIAA and RiSA; Come Closer's at RiSA. Counted properly, One Dance alone would likely contribute 60–80 announcements. A full award-event figure for Wizkid is plausibly in the 300s, but this sweep did not measure it and will not assert it.
+**218 is a floor, and a soft one.** Every remaining multi-tier row was never enumerated step by step: One Dance's climb to Diamond at the RIAA, to 8× Platinum at the BPI, to 8× Platina at AFP, to 7× at Sverigetopplistan, to Diamante at Pro-Música Brasil, to Diamond at Music Canada / BVMI / SNEP; Essence's ladders at RIAA and RiSA; Come Closer's at RiSA. Counted properly, One Dance alone would likely contribute 60–80 announcements. A full award-event figure for Wizkid is plausibly in the 300s, but this sweep did not measure it and will not assert it.
 
 **Two register limits also cap the event count.** ARIA publishes period snapshots, not a step ledger — tier steps inside one period collapse into one row, so One Dance's five ARIA events are certainly an undercount (it must have passed Gold through 4× Platinum during 2016 alone). TurnTable overwrites one row per title in place rather than appending a dated row per tier, so its 82 is only what two adjacent captures happened to straddle; capture cadence has 14-month gaps.
 
@@ -210,7 +212,7 @@ Nigeria's internal arithmetic, since it carries most of the movement: 71 plaques
 | BVMI (Germany) | **swept ✓** (12 Aug, musikindustrie.de G/P-Datenbank) | 1 entry — One Dance Diamond (2025), listed across 3 award events |
 | IFPI Switzerland (hitparade.ch Edelmetall) | **swept ✓** (12 Aug) | 6 entries — all confirmed. One Dance has no Swiss cert. |
 | IFPI Austria (ifpi.at) | **swept clean ✓** (12 Aug) | 0 entries — "Wiz" returns only Wiz Khalifa and WizTheMc |
-| IFPI Danmark (ifpi.dk) | **swept ✓** (12 Aug; full re-reads 23 Sep 2026, 13,508 rows, and 2 Oct 2026, 13,532 rows) | 2 entries — One Dance **6× Platin** (22.09.2026, read 2 Oct 2026; 5× was 14.05.2024), 7 award events; **Boom Platin ✓⚠** (01.08.2017, after Guld 24.05.2016), credit cut off in the register at "Major Lazer Feat. Moti Ty Dolla $ign...". The 23 Sep read unioned seven sort orders: ifpi.dk's pager reshuffles rows that tie on the sort key, so a single-order crawl silently drops about 7% — which is how *Boom* was missed on 12 Aug. |
+| IFPI Danmark (ifpi.dk) | **swept ✓** (12 Aug; full re-reads 23 Sep 2026, 13,508 rows, and 2 Oct 2026, 13,532 rows; newest batch 16 Dec 2026) | 3 entries — **Essence Guld** (08.12.2026, read 16 Dec 2026); One Dance **6× Platin** (22.09.2026, read 2 Oct 2026; 5× was 14.05.2024), 7 award events; **Boom Platin ✓⚠** (01.08.2017, after Guld 24.05.2016), credit cut off in the register at "Major Lazer Feat. Moti Ty Dolla $ign...". The 23 Sep read unioned seven sort orders: ifpi.dk's pager reshuffles rows that tie on the sort key, so a single-order crawl silently drops about 7% — which is how *Boom* was missed on 12 Aug. |
 | GLF / Sverigetopplistan (Sweden) | **swept ✓** (12 Aug) | 1 entry — One Dance Platina ×7 |
 | FIMI (Italy) | **swept ✓** (12 Aug) | 1 entry — One Dance 6× Platino, 8 award events |
 | Promusicae (Spain) | **swept ✓** (12 Aug) | 1 entry — One Dance 5× Platino |
