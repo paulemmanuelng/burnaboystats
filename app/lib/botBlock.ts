@@ -18,7 +18,9 @@ import { CLOSED_CRAWLERS, COMPARE_VARIANTS } from "../robots";
  * Never blocked: real browsers, search engines and the AI allowlist on every
  * other page, link previews, our own scripts, and the paths in EXEMPT_PATH
  * (the open API, robots.txt, the sitemap, share cards, icons, /_next and
- * files), which the proxy matcher also leaves out.
+ * files), which the proxy matcher also leaves out. The one exception is a
+ * moved page's share picture, which the matcher lets in so proxy.ts can send
+ * it to FaveIQ; that happens before this is asked, and for everyone.
  */
 export type BotVerdict = "block" | "noindex" | "pass";
 
@@ -57,7 +59,7 @@ const CRAWLER = /bot(?=[/;)+]|$)|spider|crawl|slurp|\+https?:\/\//i;
 /** Our own scripts name the site in their agent string (scripts/*.mjs). */
 const OWN = /burnaboystats/i;
 
-/** Mirrors the proxy matcher's exclusions, so the rule holds however it is called. */
+/** Mirrors the proxy matcher's exclusions (its first entry), so the rule holds however it is called. */
 export const EXEMPT_PATH = /^\/(?:api(?:\/|$)|_next\/|.*(?:opengraph|twitter)-image|(?:apple-)?icon(?:$|[-/])|.*\.[^/]*$)/;
 
 const COMPARE_PATH = COMPARE_VARIANTS.slice(0, -1); // "/compare"

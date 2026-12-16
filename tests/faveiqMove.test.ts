@@ -95,22 +95,15 @@ describe("launch day: every moved address answers one 308 to its FaveIQ twin", (
       expect(await answer(`/compare/${p.b}-vs-${p.a}`), p.slug).toEqual({ status: 308, location: `${FAVEIQ}/afrobeats/compare/${p.slug}` });
   });
 
-  it("each share card moves with its page, path for path", async () => {
-    const CARDS = [
-      "/afrobeats/opengraph-image",
-      "/afrobeats/wizkid/opengraph-image",
-      "/afrobeats/wizkid/charts/opengraph-image",
-      "/afrobeats/wizkid/live/opengraph-image",
-      "/compare/opengraph-image",
-      "/compare/wizkid-vs-davido/opengraph-image",
-      "/compare/in/opengraph-image",
-      "/compare/in/portugal/opengraph-image",
-    ];
-    for (const card of CARDS) expect(await answer(card), card).toEqual({ status: 308, location: `${FAVEIQ}/afrobeats${card}`.replace("/afrobeats/afrobeats", "/afrobeats") });
-    expect(await answer("/records/tours/revenue/countries/opengraph-image")).toEqual({
-      status: 308,
-      location: `${FAVEIQ}/afrobeats/box-office/countries/opengraph-image`,
-    });
+  it("a moved page's share picture is left to the proxy, which can drop the query (tests/movedPictures.test.ts)", async () => {
+    const PAGES = ["/afrobeats", "/afrobeats/wizkid", "/afrobeats/wizkid/charts", "/afrobeats/wizkid/live", "/compare",
+      "/compare/wizkid-vs-davido", "/compare/in", "/compare/in/portugal", "/records/tours/revenue/countries"];
+    for (const page of PAGES)
+      for (const picture of ["/opengraph-image", "/opengraph-image/6ypyoi", "/opengraph-image/6ypyoi?8cf474df9b22a532"])
+        expect(await answer(page + picture), page + picture).toEqual(STAYS);
+    // Negative control: only a whole segment of that name is a picture.
+    for (const near of ["/afrobeats/opengraph-images", "/afrobeats/wizkid/my-opengraph-image", "/compare/in/opengraph-image-x"])
+      expect((await answer(near)).status, near).toBe(308);
   });
 });
 

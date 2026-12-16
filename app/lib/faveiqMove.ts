@@ -18,6 +18,10 @@
  *   (pairSlug, which FaveIQ's pages use too), never through a second hop;
  * - /records/tours/revenue/countries → https://faveiq.com/afrobeats/box-office/countries.
  *
+ * A moved page's share picture goes to the card FaveIQ draws for the same
+ * page, with the query dropped (`movedPicture`; proxy.ts answers it):
+ * - /afrobeats/wizkid/opengraph-image/<id>?<hash> → https://faveiq.com/api/og/afrobeats/wizkid/og.png
+ *
  * Sent there, though it never had a page here: /faveiq → https://faveiq.com/,
  * and /faveiq/<path> → https://faveiq.com/<path>. Grok, asked about Davido's
  * certifications on 13 Dec 2026, credited FaveIQ's figures to
@@ -66,6 +70,28 @@ export function movedTo(href: string): string | null {
   if (path === "/faveiq") return to("/");
   if (path.startsWith("/faveiq/")) return to(path.slice("/faveiq".length));
   return null;
+}
+
+/** A page's share picture: its path, then /opengraph-image, then the id Next
+ *  gives the picture, which changes whenever the card's figures do. */
+const PICTURE = /^(.*)\/opengraph-image(?:\/[^/]+)?$/;
+
+/**
+ * Where a moved page's share picture lives now: the card FaveIQ draws for the
+ * same page. Null where the page stays, or where the path is not a picture's.
+ *
+ * X keeps asking for the pictures of links posted before the move: 608 of its
+ * 1,330 picture requests in the 23 hours to 07:36 on 16 Dec 2026. The pages'
+ * own redirects sent them to the same path on FaveIQ, where no picture is.
+ *
+ * The address carries no query. FaveIQ answers a card address that has one
+ * with a 404, and the old picture addresses all carry Next's "?<hash>".
+ */
+export function movedPicture(path: string): string | null {
+  const page = PICTURE.exec(path)?.[1];
+  const twin = page ? movedTo(page) : null;
+  if (!twin?.startsWith(`${FAVEIQ_ORIGIN}/afrobeats`)) return null;
+  return `${FAVEIQ_ORIGIN}/api/og${twin.slice(FAVEIQ_ORIGIN.length)}/og.png`;
 }
 
 /** A link's href on a page that stays here: the FaveIQ address where it
