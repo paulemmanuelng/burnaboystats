@@ -247,7 +247,8 @@ export function registerUrl(cert: PlaqueInput["cert"], country: PlaqueInput["cou
 /** What the plaque was read from: "register" (a row in the body's own
  *  register — every plaque but a handful), "label" (a label-issued award or
  *  the label's own announcement of one: a `source: "label"` board plaque —
- *  Tyla's "Chanel" 🇿🇦 Gold is Sony Music Africa's X post — or a per-cert
+ *  Tyla's "Chanel" 🇿🇦 2× Platinum is Sony Music Africa's own Instagram post —
+ *  or a per-cert
  *  `body` naming an issuer that is not a priced programme, as Dai Dai's
  *  Colombian Gold does) or
  *  "announcement" (the certifying body's own published announcement, absent

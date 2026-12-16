@@ -42,9 +42,10 @@ import explorerStyles from "../../app/certifications/certifications.module.css";
  * address bar's #home=0 and #feat=0 (/compare's own feat param).
  *
  * Tyla's figures, re-read from the data after "Water"'s Turkish 3× Diamond
- * (Epic Records' plaque, owner's ruling, 7 Oct 2026): 76 certifications across
- * 25 countries, 66 international across 24 (her ten South African plaques
- * out), 75 as lead artist, 65 with both switches off. (After #402's "Chanel"
+ * (Epic Records' plaque, owner's ruling, 7 Oct 2026) and Sony Music Africa's
+ * post of 8 Dec 2026 (four new South African titles): 80 certifications across
+ * 25 countries, 66 international across 24 (her fourteen South African
+ * plaques out), 79 as lead artist, 65 with both switches off. (After #402's "Chanel"
  * ZA Gold they were 75 / 24, 65 / 23, 74 and 64.)
  * Burna Boy's Lead figures come from the data's own groups, read here by a
  * separate path (his albums + singles), not by the page.
@@ -73,7 +74,7 @@ const press = (b: HTMLElement) => userEvent.click(b);
 const rows = () => screen.queryAllByRole("group", { name: "Which certifications count" });
 /** The phone's figure: /certifications' h1 ("Burna Boy, certifications:
  *  251Certifications…"); on a board artist's screen the name is the h1 since
- *  J3-9 and the figure row says its count once, as words ("76 certifications
+ *  J3-9 and the figure row says its count once, as words ("80 certifications
  *  across 25 countries"), before the figure, its certKicker and the countries. */
 const mobileH1 = () => document.querySelector(`.${mobileStyles.screen} .${mobileStyles.totalRow}`)!;
 const hashParams = () => Object.fromEntries(new URLSearchParams(window.location.hash.replace(/^#/, "")));
@@ -104,7 +105,7 @@ describe("Tyla's page: both switches in both layouts", () => {
       expect(r.textContent).toContain("Featureson · every cert held");
       expect(r.textContent).not.toMatch(/\bSA\b|\bZA\b/);
     }
-    expect(mobileH1().textContent).toMatch(/^76 certifications across 25 countries/);
+    expect(mobileH1().textContent).toMatch(/^80 certifications across 25 countries/);
   });
 
   it("keeps /compare's own order: its controls row names Featured appearances before Nigeria", () => {
@@ -165,7 +166,7 @@ describe("Tyla's page: both switches in both layouts", () => {
     await press(desktop(ZA));
     expect(desktop(ZA)).toHaveAttribute("aria-checked", "true");
     expect(window.location.hash).toBe("");
-    expect(mobileH1().textContent).toMatch(/^76 certifications across 25 countries/);
+    expect(mobileH1().textContent).toMatch(/^80 certifications across 25 countries/);
     expect(container.textContent).toContain("certifications worldwide");
   });
 
@@ -185,8 +186,8 @@ describe("Tyla's page: both switches in both layouts", () => {
     const { container } = await artist("tyla");
     await press(mobile(FEAT));
     expect(hashParams()).toEqual({ feat: "0" });
-    expect(mobileH1().textContent).toMatch(/^75 certifications as lead artist across 25 countries/);
-    expect(container.textContent).toContain("75 certifications as lead artist across 25 countries");
+    expect(mobileH1().textContent).toMatch(/^79 certifications as lead artist across 25 countries/);
+    expect(container.textContent).toContain("79 certifications as lead artist across 25 countries");
     await press(desktop(ZA));
     expect(hashParams()).toEqual({ feat: "0", home: "0" });
     expect(mobileH1().textContent).toMatch(/^65 international certifications as lead artist across 24 countries/);
@@ -230,7 +231,7 @@ describe("Tyla's page: both switches in both layouts", () => {
       window.location.hash = "#feat=0";
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
-    expect(mobileH1().textContent).toMatch(/^75 certifications as lead artist across 25 countries/);
+    expect(mobileH1().textContent).toMatch(/^79 certifications as lead artist across 25 countries/);
   });
 
   it("the static HTML is the All view — nothing a crawler reads changes", async () => {
@@ -499,7 +500,7 @@ describe("the switched views keep #401's issuer marker and #402's caveat true", 
     const { container } = await artist("tyla");
     const prov = () => container.querySelector(`.${artistStyles.provenance}`)!.textContent ?? "";
     expect(prov()).toContain(
-      "— except 10 certifications in South Africa, 9 read from the label's own plaque and 1 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds"
+      "— except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds"
     );
     await press(desktop(ZA));
     // Turkey's 3× Diamond (Epic Records' plaque, 7 Oct 2026) is international,
@@ -532,8 +533,9 @@ describe("the switched views keep #401's issuer marker and #402's caveat true", 
     const phone = [...container.getElementsByClassName(mobileStyles.badgeProgram)];
     // South Africa and, since 7 Oct 2026, Turkey: one strip marker each.
     expect(strip).toHaveLength(2);
-    // Ten ZA plaques and Water's Turkish one, all lead credits, so all eleven stay in this view.
-    expect(explorer).toHaveLength(11);
+    // Fourteen ZA plaques (ten until 16 Dec 2026) and Water's Turkish one, all
+    // lead credits, so all fifteen stay in this view.
+    expect(explorer).toHaveLength(15);
     expect(phone.length).toBeGreaterThan(0);
     for (const el of strip) expect(el.classList.contains(artistStyles.badgeIssuer)).toBe(true);
     for (const el of explorer) expect(el.classList.contains(explorerStyles.badgeIssuer)).toBe(true);

@@ -414,7 +414,7 @@ describe("units_note carries the notes /compare prints beside the same figure", 
     // (7 Oct 2026) are priced at Sony Music Türkiye's own Diamond figure, which
     // raised nothing — no ‡ at all; Water's 3× carries the † only.
     const issuerRows = body.filter((r) => col(r, "source") === "label" && col(r, "certified_units") !== "" && col(r, "country_code") === "ZA");
-    expect(issuerRows.length).toBeGreaterThan(10); // Tyla's ten, Tems's No.1, Burna's 19×
+    expect(issuerRows.length).toBeGreaterThan(10); // Tyla's fourteen, Tems's No.1, Burna's 19×
     expect(col(find("Burna Boy", "Dai Dai", "TR"), "units_note")).toBe("");
     expect(col(find("Tyla", "Water", "TR"), "units_note")).toBe(PLAQUE_NOTE_HEADINGS.caveat);
     for (const r of issuerRows) {
@@ -568,7 +568,7 @@ describe("source says what each plaque was read from (PR #400 review)", () => {
         // TurnTable's own articles, counted as TCSN's announcement (Paul's
         // ruling, 14 Nov 2026): nine records, "With You" on two boards.
         ...["Tems|Raindance", "Davido|With You", "Omah Lay|With You", "Davido|Fem", "Davido|B4 B4", "BNXN|Back Outside", "BNXN|The Game Needs Us - EP", "Ayra Starr|treat u right", "Asake|Work of Art", "Asake|Mr. Money With The Vibe"].map((x) => `${x}|NG|announcement`),
-        ...["Tyla", "Water", "Push 2 Start", "Truth or Dare", "Jump", "Art", "No.1", "Safer", "Water (Remix) (ft. Travis Scott)", "Chanel"].map(
+        ...["Tyla", "Water", "Push 2 Start", "Truth or Dare", "Jump", "Art", "No.1", "Safer", "Water (Remix) (ft. Travis Scott)", "Chanel", "Is It", "She Did It Again", "That Girl", "Is It Love"].map(
           (t) => `Tyla|${t}|ZA|label`,
         ),
       ].sort(),

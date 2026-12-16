@@ -90,7 +90,7 @@ export function countryChipTitle(name: string, body: string, certs: readonly Cer
   }
   // Every plaque off-register from one issuer, by more than one kind of
   // evidence — Tyla's South Africa: nine from Sony Music Africa's award and
-  // "Chanel" from its own X post (3 Oct 2026). Count each kind.
+  // five from its own Instagram video of 8 Dec 2026. Count each kind.
   if (off.length === certs.length && issuers.size === 1) {
     const kinds = [...tails].map((t) => {
       const n = off.filter((c) => c.provenance === t).length;

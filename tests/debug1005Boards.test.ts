@@ -429,8 +429,11 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // no other artist holds. 1,265 since 13 Dec 2026: "Playboy" in the United
     // Kingdom (Fireboy DML, BPI Silver read by Paul by hand), a record no other
     // artist holds. 1,266 since 16 Dec 2026: "Essence" in Denmark (IFPI Danmark
-    // Gold), Wizkid's and Tems's one record, counted once here.
-    expect(records).toBe(1_266);
+    // Gold), Wizkid's and Tems's one record, counted once here. 1,270 the same
+    // day: Tyla's "Is It", "She Did It Again", "That Girl" and "Is It Love" in
+    // South Africa (Sony Music Africa's own post of 8 Dec 2026), none shared.
+    expect(records).toBe(1_270);
+    expect(records).not.toBe(1_266);
     expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);
   });

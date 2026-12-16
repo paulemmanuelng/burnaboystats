@@ -49,7 +49,9 @@ import { GET as afrobeatsApi } from "../app/api/v1/afrobeats/route";
 // "CHANEL goes Gold in South Africa" on its verified X account on 8 Jan 2026.
 // A label plaque by the same ruling, but its evidence is the post, not the
 // framed award — `source: "label"` with `announced`, and the copy splits the
-// two kinds.
+// two kinds. Since 16 Dec 2026 five of hers rest on one post, the label's
+// Instagram video of 8 Dec 2026: "Chanel" 2× Platinum (the Gold above, raised),
+// "Is It" Platinum, and "She Did It Again", "That Girl" and "Is It Love" Gold.
 //
 // And TURKEY (7 Oct 2026): a market with no certification register for singles
 // or streaming, where Turkish single plaques are label-issued. Paul: label-
@@ -64,7 +66,7 @@ const label = (slug: string) =>
   );
 
 describe("label-issued plaques are exactly the ruled ones", () => {
-  it("Tyla's eleven (nine from the award, Chanel from the label's post, Water's Turkish 3× Diamond) and Tems's featured No.1", () => {
+  it("Tyla's fifteen (nine from the award, five from the label's post of 8 Dec 2026, Water's Turkish 3× Diamond) and Tems's featured No.1", () => {
     expect(label("tyla").sort()).toEqual(
       [
         "Tyla · ZA Platinum",
@@ -76,7 +78,11 @@ describe("label-issued plaques are exactly the ruled ones", () => {
         "No.1 · ZA Gold",
         "Safer · ZA Gold",
         "Water (Remix) (ft. Travis Scott) · ZA Gold",
-        "Chanel · ZA Gold",
+        "Chanel · ZA 2× Platinum",
+        "Is It · ZA Platinum",
+        "She Did It Again · ZA Gold",
+        "That Girl · ZA Gold",
+        "Is It Love · ZA Gold",
         "Water · TR 3× Diamond",
       ].sort(),
     );
@@ -108,10 +114,10 @@ describe("label-issued plaques are exactly the ruled ones", () => {
     // Three groups since 7 Oct 2026 — South Africa, Turkey (a different
     // label's award), France — so the long form takes semicolons.
     expect(offRegisterPhrase(artistBySlug("tyla")!)).toBe(
-      "10 certifications in South Africa, 9 read from the label's own plaque and 1 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
+      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
     );
     expect(offRegisterPhrase(artistBySlug("tyla")!, "short")).toBe(
-      "10 certifications in South Africa, 9 from the label's own plaque and 1 from its own announcement; 1 in Turkey from the label's own plaque; 1 in France from SNEP's own announcement",
+      "14 certifications in South Africa, 9 from the label's own plaque and 5 from its own announcement; 1 in Turkey from the label's own plaque; 1 in France from SNEP's own announcement",
     );
     // Turkey has no register at all, so "the registers do not hold" gave it
     // one (review of 7 Oct 2026): with a no-register country among the
@@ -127,23 +133,36 @@ describe("label-issued plaques are exactly the ruled ones", () => {
   });
 });
 
-describe("a label's own announcement: Tyla's Chanel, Sony Music Africa on X, 8 Jan 2026", () => {
-  const chanel = () => artistBySlug("tyla")!.releases.find((r) => r.title === "Chanel")!.certs.find((c) => c.c === "ZA")!;
+describe("a label's own announcement: five of Tyla's, Sony Music Africa on Instagram, 8 Dec 2026", () => {
+  const za = (title: string) => artistBySlug("tyla")!.releases.find((r) => r.title === title)!.certs.filter((c) => c.c === "ZA");
+  const chanel = () => za("Chanel")[0];
+  const POST = { body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } };
 
-  it("is a label plaque naming its issuer, with the post's place and date", () => {
-    expect(chanel()).toEqual({
-      c: "ZA",
-      level: "Gold",
-      body: "Sony Music Africa",
-      source: "label",
-      announced: { via: "its own X account", on: "2026-01-08" },
-    });
+  // The video's own words, title and tier: "CHANEL: DOUBLE PLATINUM", "IS IT:
+  // PLATINUM", "SHE DID IT AGAIN: GOLD", "THAT GIRL: GOLD", "IS IT LOVE: GOLD".
+  it.each([
+    ["Chanel", { level: "Platinum", x: 2 }],
+    ["Is It", { level: "Platinum" }],
+    ["She Did It Again", { level: "Gold" }],
+    ["That Girl", { level: "Gold" }],
+    ["Is It Love", { level: "Gold" }],
+  ])("%s is one label plaque naming its issuer, with the post's place and date", (title, tier) => {
+    // One plaque per country at its current tier: Chanel's Gold of 8 Jan 2026
+    // (the label's X post) is replaced, never kept beside the 2× Platinum.
+    expect(za(title)).toEqual([{ c: "ZA", ...tier, ...POST }]);
   });
 
-  it("the hover reads 'South Africa — Sony Music Africa, announced on its own X account, 8 Jan 2026'", () => {
+  it("nothing on the board still rests on the post of 8 Jan 2026", () => {
+    const old = afrobeatsArtists.flatMap((a) =>
+      a.releases.flatMap((r) => r.certs.filter((c) => c.announced?.on === "2026-01-08").map((c) => `${a.slug} · ${r.title} · ${c.c}`)),
+    );
+    expect(old).toEqual([]);
+  });
+
+  it("the hover reads 'South Africa — Sony Music Africa, announced on its own Instagram account, 8 Dec 2026'", () => {
     const c = chanel();
     expect(`${countryMeta("ZA").name} — ${c.body ?? countryMeta("ZA").body}, ${certProvenance(c)}`).toBe(
-      "South Africa — Sony Music Africa, announced on its own X account, 8 Jan 2026",
+      "South Africa — Sony Music Africa, announced on its own Instagram account, 8 Dec 2026",
     );
     // Negative control: the award's plaques keep their own tail.
     const water = artistBySlug("tyla")!.releases.find((r) => r.title === "Water")!.certs.find((c) => c.c === "ZA")!;
@@ -159,6 +178,10 @@ describe("a label's own announcement: Tyla's Chanel, Sony Music Africa on X, 8 J
     // the label's own award". With Chanel, ten, and one of them is a post.
     const shipped = "9 plaques in South Africa, read from the label's own award, and 1 in France, read from SNEP's own announcement";
     expect(offRegisterPhrase(artistBySlug("tyla")!)).not.toBe(shipped);
+    // …and at 7c82ded2, verbatim, before the label's post of 8 Dec 2026.
+    const until16Dec =
+      "10 certifications in South Africa, 9 read from the label's own plaque and 1 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement";
+    expect(offRegisterPhrase(artistBySlug("tyla")!)).not.toBe(until16Dec);
   });
 });
 
@@ -241,10 +264,11 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     expect(registerUrl(water, countryMeta("FR"))).toBe(countryMeta("FR").url);
   });
 
-  it("Tyla: 76 plaques, 12 of them off-register; the album holds 11", () => {
+  // 76 and 12 until 16 Dec 2026: four new titles from the label's post of 8 Dec.
+  it("Tyla: 80 plaques, 16 of them off-register; the album holds 11", () => {
     const tyla = artistBySlug("tyla")!;
-    expect(tyla.releases.reduce((n, r) => n + r.certs.length, 0)).toBe(76);
-    expect(offRegisterCount(tyla)).toBe(12);
+    expect(tyla.releases.reduce((n, r) => n + r.certs.length, 0)).toBe(80);
+    expect(offRegisterCount(tyla)).toBe(16);
     expect(tyla.releases.find((r) => r.title === "Tyla")!.certs).toHaveLength(11);
   });
 });
@@ -267,7 +291,7 @@ describe("the certifications FAQ (FAQPage structured data) qualifies the registe
 
   it("Tyla's answer, in full", () => {
     expect(certAnswer("tyla")).toMatch(
-      /Every figure is read from the certifying body's own register, not from press coverage — except 10 certifications in South Africa, 9 read from the label's own plaque and 1 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds\.$/,
+      /Every figure is read from the certifying body's own register, not from press coverage — except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds\.$/,
     );
   });
 });
@@ -395,11 +419,12 @@ describe("the hub tile and the methodology card name what stands without a regis
 
   it("the tile counts every off-register plaque on the board, Burna Boy's included", () => {
     const swept = afrobeatsArtists.filter((a) => a.swept).reduce((n, a) => n + offRegisterCount(a), 0);
-    // Tyla 12, Tems 2, Davido 3, BNXN 2, Asake 2, Ayra Starr 2, Omah Lay 1: 13
+    // Tyla 16, Tems 2, Davido 3, BNXN 2, Asake 2, Ayra Starr 2, Omah Lay 1: 13
     // until 14 Nov 2026, when TurnTable's own articles (Paul's ruling) added ten;
     // 23 until 9 Dec 2026, when SNEP's own post for Ayra Starr's "No Love"
-    // Diamant (Paul's ruling) added one.
-    expect(swept).toBe(24);
+    // Diamant (Paul's ruling) added one; 24 until 16 Dec 2026, when Sony Music
+    // Africa's post of 8 Dec added four titles of Tyla's.
+    expect(swept).toBe(28);
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -423,6 +448,8 @@ describe("the hub tile and the methodology card name what stands without a regis
     expect(provenanceTileSentence()).not.toContain("— 17 of the board's certifications");
     // ...and from 14 Nov to 9 Dec 2026, before "No Love".
     expect(provenanceTileSentence()).not.toContain("— 26 of the board's certifications");
+    // ...and from 9 to 16 Dec 2026, before Sony Music Africa's post of 8 Dec.
+    expect(provenanceTileSentence()).not.toContain("— 27 of the board's certifications");
   });
 
   it("the methodology names every one of them", () => {
@@ -432,7 +459,8 @@ describe("the hub tile and the methodology card name what stands without a regis
     );
     expect([...boardLabelPlaques].sort()).toEqual([
       "Tems's “No.1” Gold in South Africa, issued by Sony Music Africa",
-      "Tyla's 10 certifications in South Africa from Sony Music Africa — 9 on its own plaques and “Chanel” Gold, announced on its own X account, 8 Jan 2026",
+      // Five from one post: its place and date print once, not five times.
+      "Tyla's 14 certifications in South Africa from Sony Music Africa — 9 on its own plaques and 5 announced on its own Instagram account, 8 Dec 2026 (“Chanel” 2× Platinum, “Is It” Platinum, “She Did It Again” Gold, “That Girl” Gold and “Is It Love” Gold)",
       "Tyla's “Water” 3× Diamond in Turkey, issued by Epic Records",
     ]);
     // In board order. TurnTable's ten since 14 Nov 2026 (Paul's ruling).
@@ -466,10 +494,11 @@ describe("the hub tile and the methodology card name what stands without a regis
     // "where the register holds no row", which gave Turkey a register.
     expect(rule).toContain("On the Afrobeats board, a label's own plaque or announcement stands where the register holds no row or, as in Turkey, there is no register:");
     expect(rule).not.toContain("stands where the register holds no row: Tyla's");
-    // The post announces a Gold; it does not say the label issued a plaque, so
-    // the rule must not call all ten "issued by" — the wording this PR first
-    // carried (PR #402 review).
-    expect(rule).not.toContain("Tyla's 10 certifications in South Africa, issued by Sony Music Africa");
+    // The post announces five certifications; it does not say the label issued
+    // plaques for them, so the rule must not call all fourteen "issued by" — the
+    // wording PR #402 first carried, over ten (its review).
+    expect(rule).not.toContain("Tyla's 14 certifications in South Africa, issued by Sony Music Africa");
+    expect(rule.split("its own Instagram account, 8 Dec 2026").length - 1).toBe(1);
     // Every swept artist with an off-register plaque is named.
     for (const a of afrobeatsArtists.filter((x) => x.swept && offRegisterCount(x) > 0)) expect(rule).toContain(`${a.name}'s`);
   });
@@ -485,7 +514,7 @@ describe("the country filter chip says when a country's plaques are not register
 
   it("Tyla's ZA chip names the label, not RiSA", () => {
     expect(chip("tyla", "ZA")).toBe(
-      "South Africa — Sony Music Africa, 9 label-issued plaques and 1 announced on its own X account, 8 Jan 2026",
+      "South Africa — Sony Music Africa, 9 label-issued plaques and 5 announced on its own Instagram account, 8 Dec 2026",
     );
     expect(chip("tems", "ZA")).toBe("South Africa — RiSA (1 not a register row)");
     expect(chip("tyla", "FR")).toBe("France — SNEP (1 not a register row)");
