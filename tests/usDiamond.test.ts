@@ -252,6 +252,15 @@ describe("Tems' hook reads her US award from the row", () => {
   });
 });
 
+describe("the longest pill on the phone's ledger", () => {
+  it("may take a second line under 340px, where its column is narrower than it is", () => {
+    // "Diamante (19× Platino) Latin" is 240px; at 320 the column is 210, and
+    // the page was 332 wide until this rule (read on the preview, 16 Dec 2026).
+    const css = readFileSync(join(process.cwd(), "app/components/mobileCerts.module.css"), "utf8");
+    expect(css).toMatch(/@media \(max-width: 339px\) \{\s*\.badges \.badge \{ white-space: normal; \}\s*\}/);
+  });
+});
+
 describe("the ruling is written where the rows are", () => {
   it("the data file states the rule that holds, and none it replaced", () => {
     const src = readFileSync(join(process.cwd(), "app/data/afrobeats.ts"), "utf8");

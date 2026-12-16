@@ -357,7 +357,9 @@ export function FigurePlaques({ t }: { t: FigureLabels }) {
           const word = t.tiers[g.tier.toLowerCase() as Lowercase<Tier>];
           // "2× Platinum", or a US Diamond with its count: "Diamond (19× Platinum)".
           const name = g.x > 1 ? fill(t.multiple, { n: g.x, tier: word }) : word;
-          const counted = g.platinums ? ` (${fill(t.multiple, { n: g.platinums, tier: t.tiers.platinum })})` : "";
+          // No-break inside the brackets: on a phone the pill takes two lines,
+          // and they are the tier and its count, never "Diamond (19×".
+          const counted = g.platinums ? ` (${fill(t.multiple, { n: g.platinums, tier: t.tiers.platinum }).replace(/ /g, "\u00a0")})` : "";
           return (
             <div key={`${g.tier}${g.x}${g.platinums ?? ""}${g.programme ?? ""}`} className={styles.tierRow}>
               <dt className={`${styles.tier} ${TIER_INK[g.tier]}`}>{`${name}${counted}`}</dt>

@@ -154,6 +154,12 @@ describe("chapter 05: the plaque wall is the certification list", () => {
     expect(d.querySelectorAll("dt").length).toBe(groups.length);
     expect(d.textContent).toContain(String(daiDaiCertCount));
   });
+
+  it("keeps the US Diamond's count in one piece: a phone's two lines are the tier and its count", () => {
+    const d = html(<FigurePlaques t={EN_FIGURE_LABELS} />);
+    const pill = [...d.querySelectorAll("dt")].find((dt) => dt.textContent!.startsWith("Diamond ("));
+    expect(pill?.textContent).toBe("Diamond (19×\u00a0Platinum)");
+  });
 });
 
 describe("chapter 07: the halftime video is a poster until a tap", () => {
