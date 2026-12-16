@@ -5,7 +5,7 @@ import { allChartItems, CHART_COUNTRIES, weeksAtPeak, weeksOnChart } from "../da
 import { DAI_DAI_OTHER_CHARTS } from "../data/daiDai";
 import { plaqueGroups } from "./DaiDaiFigures";
 import { countryName } from "./daiDaiCountryName";
-import { listJoin } from "./daiDaiStoryFacts";
+import { listJoin, proseCountry } from "./daiDaiStoryFacts";
 import type { NationalRow } from "./DaiDaiNumbers";
 import type { Tier } from "../data/certifications";
 
@@ -186,12 +186,13 @@ export function byVisibleName<T extends { name: string; peak: number }>(cells: T
 }
 
 /** The multiple on the song's plaque in one country: 2 for Canada's 2×
- *  Platinum, 19 for the RIAA Latin 19× Platino, 1 for a single plaque. Read from
- *  the plaque wall, so the FAQ answer (FAQPage structured data) moves with it. */
+ *  Platinum, 19 for the Latin Diamante the RIAA prints as 19× Platino, 1 for a
+ *  single plaque. Read from the plaque wall, so the FAQ answer (FAQPage
+ *  structured data) moves with it. */
 export function plaqueX(code: string): number {
   const g = plaqueGroups().find((x) => x.codes.includes(code));
   if (!g) throw new Error(`Dai Dai has no plaque in ${code}`);
-  return g.x;
+  return g.platinums ?? g.x;
 }
 
 /** A whole number with its thousands marked by `sep` ("1,739", "1.739"),
@@ -199,16 +200,21 @@ export function plaqueX(code: string): number {
  *  number ungrouped, and the page has always printed "1.739". */
 export const thousands = (n: number, sep: "," | ".") => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 
-/** The song's top plaque, in words: "Diamond in France and Turkey". Read
- *  from the plaque wall's own grouping, so the caption moves the day a plaque
- *  does. Every country holding that plaque is named: it named the first only,
- *  which was the whole group until Turkey's Diamond joined France's (7 Oct
- *  2026). */
+/** The song's top plaque, in words: "Diamond in France, Turkey and the US
+ *  (Latin)". Read from the plaque wall's own grouping, so the caption moves the
+ *  day a plaque does. Every country holding that plaque is named: it named the
+ *  first only, which was the whole group until Turkey's Diamond joined France's
+ *  (7 Oct 2026); and the RIAA's Latin Diamond, a group of its own on the wall,
+ *  is named with them, its programme in brackets (16 Dec 2026). */
 export function topPlaque(tiers: Record<Lowercase<Tier>, string>, lang: "en" | "es", joiner: string): string {
-  const top = plaqueGroups()[0];
+  const groups = plaqueGroups();
+  const top = groups[0];
   if (!top) return "";
   const tier = tiers[top.tier.toLowerCase() as Lowercase<Tier>];
-  return `${top.x > 1 ? `${top.x}× ` : ""}${tier}${joiner}${listJoin(top.codes.map((c) => countryName(c, lang)), lang)}`;
+  const where = groups
+    .filter((g) => g.tier === top.tier && g.x === top.x)
+    .flatMap((g) => g.codes.map((c) => (g.programme ? `${proseCountry(c, lang)} (${lang === "es" ? "latino" : "Latin"})` : countryName(c, lang))));
+  return `${top.x > 1 ? `${top.x}× ` : ""}${tier}${joiner}${listJoin(where, lang)}`;
 }
 
 /** How many countries the plaques come from. */

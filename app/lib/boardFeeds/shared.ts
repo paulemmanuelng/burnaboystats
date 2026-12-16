@@ -192,6 +192,7 @@ function boardCert(c: BurnaCert): AfroCert {
     level: c.level,
     ...(c.x ? { x: c.x } : {}),
     ...(c.plus ? { plus: c.plus } : {}),
+    ...(c.platinums ? { platinums: c.platinums } : {}),
     ...(c.body ? { body: c.body } : {}),
     ...(source !== "register" ? { source } : {}),
     ...(c.announced?.on ? { announced: { via: c.announced.via, on: c.announced.on } } : {}),

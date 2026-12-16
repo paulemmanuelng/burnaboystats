@@ -100,6 +100,7 @@ export type CertOut = {
   level: Tier;
   x: number;
   plus?: Tier;
+  platinums?: number;
   body: string;
   source?: "label" | "announcement";
   announced?: { via: string; on: string };
@@ -160,6 +161,7 @@ export function certOut(c: AfroCert, home: string | undefined): CertOut {
     level: c.level,
     x: c.x ?? 1,
     ...(c.plus ? { plus: c.plus } : {}),
+    ...(c.platinums ? { platinums: c.platinums } : {}),
     body: c.body ?? own,
     ...(c.source ? { source: c.source } : {}),
     ...(c.announced ? { announced: c.announced } : {}),
@@ -208,12 +210,12 @@ const registersVerifiedOf = (a: BoardArtist) => `${a.name}'s registers last veri
 /** The country strip: the best plaque per country, best first, as the page's
  *  stripFor builds it (its input to plaqueMarker carries no `source`). */
 function stripFor(x: BoardArtist) {
-  const byCountry = new Map<string, { level: Tier; x?: number; plus?: Tier; body?: string; provenance?: string }>();
+  const byCountry = new Map<string, { level: Tier; x?: number; plus?: Tier; platinums?: number; body?: string; provenance?: string }>();
   for (const r of x.releases)
     for (const c of r.certs) {
       const cur = byCountry.get(c.c);
       if (!cur || awardRank(c) > awardRank(cur))
-        byCountry.set(c.c, { level: c.level, x: c.x, plus: c.plus, body: c.body, provenance: certProvenance(c) });
+        byCountry.set(c.c, { level: c.level, x: c.x, plus: c.plus, platinums: c.platinums, body: c.body, provenance: certProvenance(c) });
     }
   return [...byCountry.entries()]
     .sort((p, q) => awardRank(q[1]) - awardRank(p[1]))

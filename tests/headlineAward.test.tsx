@@ -109,10 +109,10 @@ describe("the rule: a label's own plaque never wins the headline pick", () => {
     const tems = artistBySlug("tems")!;
     const plain = tems.releases.flatMap((r) => r.certs).reduce((b, c) => (awardRank(c) > awardRank(b) ? c : b));
     expect(topAward(tems)).toBe(plain);
-    // "Wait For U" 🇺🇸: 11× Platinum as RIAA prints it since 21 Oct 2026 (Diamond
-    // until Paul's ruling that day), still her highest — she holds no Diamond.
+    // "Wait For U" 🇺🇸: RIAA's 11X PLATINUM, a Diamond with that count since
+    // Paul's ruling of 16 Dec 2026 — her only Diamond, so her highest.
     expect(topAward(tems)!.c).toBe("US");
-    expect(plaqueLabel(topAward(tems)!)).toBe("11× Platinum");
+    expect(plaqueLabel(topAward(tems)!)).toBe("Diamond (11× Platinum)");
   });
 
   it("Burna Boy's headline is a register Diamond, and Dai Dai's Turkish label Diamond is not it", () => {

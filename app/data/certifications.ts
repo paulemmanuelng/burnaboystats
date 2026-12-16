@@ -5,7 +5,8 @@
 //  ZPAV, AFP, BVMI (Germany), FIMI (Italy), BEA (Belgium),
 //  Pro-Música Brasil — cross-checked against each body's cited
 //  data, re-verified June 2026. Nigeria via TurnTable (TCSN).
-//  Each cert: { c: countryCode, level, x?: multiplier }
+//  Each cert: { c: countryCode, level, x?: multiplier }; a US award of
+//  10× Platinum or more: { c: "US", level: "Diamond", platinums: 19 }
 // ============================================================
 
 export type Tier = "Diamond" | "Platinum" | "Gold" | "Silver";
@@ -32,6 +33,9 @@ export interface Cert {
    *  multiplier stays on the main tier. Same field as AfroCert.plus in
    *  app/data/afrobeats.ts, which carries the board's only live case. */
   plus?: Tier;
+  /** A US Diamond's Platinum count ("Diamante (19× Platino)"): the same field
+   *  as AfroCert.platinums in app/data/afrobeats.ts, which says why. */
+  platinums?: number;
   body?: string; // overrides the country's default certifying body (e.g. "RIAA Latin")
   /** Hover-text tail for a board plaque that is not a register row ("label-issued
    *  plaque", "announced on its own X account, 6 Apr 2026") — set from
@@ -368,14 +372,15 @@ export const singles: Release[] = [
     // Certification | October 6, 2026 | 19X PLATINO", first certification "July
     // 9, 2026 | ORO", steps 19X PLATINO / 2X PLATINO / PLATINO / ORO. It lists
     // no 6X step; the 6x was RIAA's own post (see the comment above this row).
-    // Stored as Platinum x19, the way the board stores Ayra Starr's "Santa" 16x
-    // Platino (afrobeats.ts): the label reads "19× Platino", /compare prices it
-    // 19 x 60,000. A Diamond tier would price it at one Diamante (600,000) and
-    // drop the multiple RIAA prints. A US award, from the RIAA's Latin
-    // programme — not a Latin American one. One plaque per title per country at
-    // its CURRENT tier, so the 19x replaces the 6x; moved to the end of the
-    // list with the upgrade, as the newest award.
-    { c: "US", level: "Platinum", x: 19, body: "RIAA Latin" },
+    // Stored as a Diamond with its Platino count, like the board's other US
+    // awards of 10x and over (Paul, 16 Dec 2026; the note in afrobeats.ts above
+    // "A US AWARD OF 10× PLATINUM OR MORE"): the label reads "Diamante (19×
+    // Platino)", RIAA's own title and level, and /compare prices it 19 x 60,000,
+    // not at one Diamante (600,000). Platinum x19 until then. A US award, from
+    // the RIAA's Latin programme — not a Latin American one. One plaque per
+    // title per country at its CURRENT tier, so the 19x replaces the 6x; moved
+    // to the end of the list with the upgrade, as the newest award.
+    { c: "US", level: "Diamond", platinums: 19, body: "RIAA Latin" },
     // CZ upgraded Gold -> Platinum, read 21 Oct 2026 on ČNS IFPI's own CZ -
     // SINGLES DIGITAL - TOP 100 (https://ifpicr.cz/hitparada/30, "42. týden
     // 2026", the current issue): No. 29, "Dai Dai | SHAKIRA & BURNA BOY - SONY
@@ -1018,6 +1023,8 @@ export interface CertEvent {
   country: string;
   level: Tier;
   x?: number;
+  /** As Cert.platinums: an event at 10× Platinum or more in the US. */
+  platinums?: number;
   year: number;
   /**
    * The award date as the body's own register prints it, ISO "YYYY-MM-DD" —
@@ -1405,8 +1412,8 @@ export const certHistory: CertEvent[] = [
   // 454813: "SHAKIRA & BURNA BOY | DAI DAI | SONY LATIN | SINGLE | October 6,
   // 2026", badge "LA level 19"; its timeline: "October 6, 2026 | 19X PLATINO"
   // (see the release row). An upgrade, so the plaque count holds; the 2x and
-  // 6x rows above stay.
-  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "US", level: "Platinum", x: 19, year: 2026, date: "2026-10-06", body: "RIAA Latin" }, // RIAA database: "19X PLATINO, October 6, 2026"
+  // 6x rows above stay. 10x and over reads Diamante (Paul, 16 Dec 2026).
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "US", level: "Diamond", platinums: 19, year: 2026, date: "2026-10-06", body: "RIAA Latin" }, // RIAA database: "19X PLATINO, October 6, 2026"
   // 21 Oct 2026 — Czechia, Gold -> Platinum. ČNS IFPI's own CZ Singles Digital
   // Top 100, week 42/2026 (ifpicr.cz/hitparada/30): "Dai Dai | SHAKIRA & BURNA
   // BOY - SONY MUSIC | Platinový singl", No. 29; week 41 read "Zlatý singl"
@@ -1766,14 +1773,16 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
  *  changed, but the lead-credits view's totals and every group count did.
  *  21 Nov 2026: "Last Last"'s South African Platinum taken off on the owner's
  *  word until he finds a source — no register read, and no provenance field,
- *  so the fingerprint holds; the stamp is the read's of the same day. */
-export const CERTS_EDITED_ON = "2026-11-21";
+ *  so the fingerprint holds; the stamp is the read's of the same day.
+ *  16 Dec 2026: "Dai Dai"'s US award prints as Diamante (19× Platino), the
+ *  RIAA's 10×-and-over band named as its Diamond; no read, no plaque added. */
+export const CERTS_EDITED_ON = "2026-12-16";
 
 /** The date the routes that print these plaques are stamped with — the later
  *  of the read and the edit (sitemap lastmod, /certifications' dateModified). */
 export const CERTS_STAMP = [CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1)!;
 
-/** "Dai Dai" Platinum plaques beyond the US Latin 19× — the "Platinum in N more"
+/** "Dai Dai" Platinum plaques beyond the US — the "Platinum in N more"
  *  rail note on the story and its Spanish twin, counted rather than typed after
  *  Greece's upgrade left the Spanish edition saying 5 while English said 6. */
 export const daiDaiPlatinumMore = (allItems.find((r) => r.title === "Dai Dai")?.certs ?? []).filter(

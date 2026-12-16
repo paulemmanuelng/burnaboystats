@@ -81,6 +81,9 @@ export interface ComparableCert {
   /** A lower tier awarded on top of the main one (AMPROFON's "Platino & Oro"):
    *  priced as one more plaque of that tier — see unitsForCert. */
   plus?: Tier;
+  /** A US Diamond's Platinum count (11 = the RIAA's "11X PLATINUM"): what the
+   *  plaque is priced at — see unitsForCert. */
+  platinums?: number;
   /** Names the AWARD PROGRAMME when it is not the country's default. */
   body?: string;
   /** Not a register row: "label" (the label's own plaque) or "announcement".
@@ -269,14 +272,18 @@ export function unitsForCert(
   // certifications.ts had warned against for months.
   const excluded = exclusionFor(cert.c, format, cert.body);
   if (excluded) return { units: null, why: excluded };
-  const base = exactThresholdFor(cert.c, format, cert.level, cert.body);
+  // Rule 2c: a US Diamond is worth the Platinum count the RIAA prints on it,
+  // not one Diamond. "Wait For U" is Diamond (11× Platinum) and 11,000,000
+  // units; a bare Diamond is the 10,000,000 it passed on the way.
+  const [level, times]: [Tier, number] = cert.platinums ? ["Platinum", cert.platinums] : [cert.level, cert.x ?? 1];
+  const base = exactThresholdFor(cert.c, format, level, cert.body);
   if (base === null) {
     // Audited to zero occurrences on 10 Sep 2026 — every plaque's tier exists at
     // its own body. Kept because a new plaque could arrive at a tier the body
     // does not publish, and that must surface rather than score zero.
     return {
       units: null,
-      why: `${cert.body ?? CERT_THRESHOLDS[cert.c]?.body ?? cert.c} publishes no ${cert.level} threshold for ${format}s.`,
+      why: `${cert.body ?? CERT_THRESHOLDS[cert.c]?.body ?? cert.c} publishes no ${level} threshold for ${format}s.`,
     };
   }
   // Rule 2: the multiplier rides whatever tier it is on. Brazil's "2x Diamond"
@@ -286,7 +293,7 @@ export function unitsForCert(
   // awards — "Platino & Oro | 4 & 1" — and One Dance's Mexican plaque is four
   // Platinos AND an Oro, so it is worth 4 × Platino + 1 × Oro at the same
   // body, programme and format, read from the same table. Still one plaque.
-  const multiplied: ExactUnits = { num: base.num * (cert.x ?? 1), den: base.den };
+  const multiplied: ExactUnits = { num: base.num * times, den: base.den };
   if (cert.plus) {
     const extra = exactThresholdFor(cert.c, format, cert.plus, cert.body);
     if (extra === null) {
@@ -367,19 +374,42 @@ export function caveatParagraph(caveats: string[]): string {
  *  A separately-priced programme publishes its own scale, so the country's
  *  threshold notes are not statements about it (rule 5): RIAA Latin's
  *  Platinos carry none. The multiplier note needs a multiple or a half step
- *  on top — a single Gold assumes no rule for multiples, however the body
- *  writes them. */
+ *  on top, or a Diamond's Platinum count — a single Gold assumes no rule for
+ *  multiples, however the body writes them. */
 export function plaqueNotes(cert: ComparableCert, format: CertFormat): PlaqueNotes {
   const own = !programOf(cert);
   return {
     // A half step on top (AMPROFON's "Platino & Oro") is priced by the same
     // assumed stacking rule as a multiple, so it carries the same †.
-    caveat: own && ((cert.x ?? 1) > 1 || cert.plus) ? CERT_THRESHOLDS[cert.c]?.caveat : undefined,
+    caveat: own && ((cert.x ?? 1) > 1 || cert.plus || cert.platinums) ? CERT_THRESHOLDS[cert.c]?.caveat : undefined,
     vintage: own ? vintageFor(cert.c, format) : undefined,
     assumed: own ? assumedFor(cert.c, format) : undefined,
     historic: own ? historicFor(cert.c, format) : undefined,
   };
 }
+
+/** The plaque a line's chip names. */
+export interface LineTop {
+  title: string;
+  level: Tier;
+  x: number;
+  body?: string;
+  source?: "label" | "announcement";
+  plus?: Tier;
+  platinums?: number;
+}
+
+/** One plaque as a line's chip names it: everything awardLabel reads, so no
+ *  chip can lose a half step or a US Diamond's Platinum count on the way. */
+const topOf = (title: string, cert: ComparableCert): LineTop => ({
+  title,
+  level: cert.level,
+  x: cert.x ?? 1,
+  body: cert.body,
+  ...(cert.source ? { source: cert.source } : {}),
+  ...(cert.plus ? { plus: cert.plus } : {}),
+  ...(cert.platinums ? { platinums: cert.platinums } : {}),
+});
 
 export interface CountryLine {
   country: string;
@@ -393,7 +423,7 @@ export interface CountryLine {
   /** The single biggest plaque behind this line, for display. `body` names the
    *  award PROGRAMME when it is not the country's default — RIAA Latin — so the
    *  chip can be marked the way Burna's own page marks "Dai Dai". */
-  top: { title: string; level: Tier; x: number; body?: string; source?: "label" | "announcement"; plus?: Tier } | null;
+  top: LineTop | null;
   /** false = the plaque is real but its body publishes no usable threshold, so
    *  it is LISTED and never summed. A row that vanishes reads as "no plaque",
    *  which is a different and false statement. */
@@ -406,7 +436,7 @@ export interface CountryLine {
    *  also holds priced ones. Sweden is the live case: Burna's album Gold prices
    *  and his five single plaques do not, and the row has to say both — the
    *  first version of this file silently dropped the five. */
-  notCounted?: { plaques: number; top: { title: string; level: Tier; x: number; body?: string; source?: "label" | "announcement"; plus?: Tier }; reason: string };
+  notCounted?: { plaques: number; top: LineTop; reason: string };
   /** The body changed its thresholds inside the window and this line is priced
    *  at today's level regardless — footnote 3, on every line for the country. */
   vintage?: string;
@@ -530,7 +560,7 @@ export function priceArtist(
       // the two together.
       if (rank(cert) > rank(line.top!) || (rank(cert) === rank(line.top!) && units > line.topUnits)) {
         line.topUnits = units;
-        line.top = { title: release.title, level: cert.level, x: cert.x ?? 1, body: cert.body, ...(cert.source ? { source: cert.source } : {}), ...(cert.plus ? { plus: cert.plus } : {}) };
+        line.top = topOf(release.title, cert);
       }
       // Like the caveat, the ¶ is the LINE's: Poland's is singles-only, and
       // Rema's Polish line opens on his album before "Calm Down" joins it.
@@ -545,7 +575,7 @@ export function priceArtist(
         units,
         exact,
         releases: 1,
-        top: { title: release.title, level: cert.level, x: cert.x ?? 1, body: cert.body, ...(cert.source ? { source: cert.source } : {}), ...(cert.plus ? { plus: cert.plus } : {}) },
+        top: topOf(release.title, cert),
         topUnits: units,
         counted: true,
         // A programme publishes its own scale, so the country's threshold
@@ -562,7 +592,7 @@ export function priceArtist(
   // plaques, the unpriced ones attach to that line rather than vanishing.
   for (const { release, cert, why } of unpriced.values()) {
     if (cert.c === "NG" && !options.includeNigeria) continue;
-    const top = { title: release.title, level: cert.level, x: cert.x ?? 1, body: cert.body, ...(cert.source ? { source: cert.source } : {}), ...(cert.plus ? { plus: cert.plus } : {}) };
+    const top = topOf(release.title, cert);
     // Keyed on the market for the same reason the priced lines are: a tier a
     // PROGRAMME does not award (there is no Silver Platino) must not attach
     // itself to the country's line.

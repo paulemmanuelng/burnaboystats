@@ -610,3 +610,14 @@ Applied from the verified 2 Oct 2026 charts sweep — every row below was CONFIR
 ## Two records called Energy, 13 December 2026 — split
 
 The 17 Sep re-read added a Nigerian 15 to the board's "Energy" row, which until then held only Skepta & Wizkid's 2018 single **Energy (Stay Far Away)** (🇬🇧 #59, above). TurnTable's artiste line for that 15 reads "Energy — Wizkid": it is Wizkid's own **Energy** from *S2* (2023). TurnTable's chart starts on 5 Nov 2020, two years after the single, and TCSN's register files the S2 song's Silver to Wizkid alone too. The board now carries them as two rows: Energy (Stay Far Away) 🇬🇧 #59 with the single's cover, and Energy 🇳🇬 #15 with S2's. Both entries stand; the board has one more charting title.
+
+## A fan's list checked, 16 Dec 2026 — no row added
+
+A fan on X sent peaks the board does not carry. Each was looked up at the chart's own source; the total stays **240** entries.
+
+- 🇧🇪 **Belgium** — *Boom* **#48** and *One Dance* **#1** made the Ultratop 50 and are on the board. *My Love*, *Like This*, *Checklist*, *Come Closer* and *Brown Skin Girl* appear on Ultratip only, the list below the Ultratop 50, which is excluded for every artist (*Deliberately excluded*, above).
+- 🇳🇴 **Norway** — *Boom* **#10** stands. VG-lista's own archive (topplista.no, artist search "Wizkid", read 16 Dec 2026) prints BOOM at best position 10, 14 weeks, 2016, and ONE DANCE at 1, 24 weeks. The #11 in the fan's list is aCharts' figure.
+- 🇧🇬 **Bulgaria** — *Boom* #9 (and *One Dance* #8) come from the "Bulgarian National Top 40" that aCharts mirrors, which is not PROPHON's chart: where both can be read, in January 2017, the two lists differ in the same week. PROPHON's own chart archive starts on 5 January 2017, after *Boom*'s run, and its site as archived from April to October 2016 prints no chart. No figure to add.
+- 🏴󠁧󠁢󠁳󠁣󠁴󠁿 **Scotland** — *Come Closer* #96 is on the Official Scottish Singles Chart, a regional breakout of the UK chart (*Deliberately excluded*, above). The record is on the board at 🇬🇧 #58. The #96 itself was not checked.
+- 🇲🇩 **Moldova #15** (14 weeks) and 🇷🇺 **Russia #29** (10 weeks), *Pongo* — both stand as read on 17 Aug 2026 (TopHit track 274708). Not re-read today: tophit.com answered with its security check.
+- **What the questions did find:** the board printed the Russian row, and the three other artists' (*Calm Down* 16, *Raindance* 8, *Good Feelings* 82), as "TopHit streaming", the chart Burna Boy's own Russian row was read from. All four are peaks on TopHit's **Top Radio Hits**, and now say so (`CHART_BODY_OVERRIDES` in `app/data/afrobeats.ts`). No figure moved.

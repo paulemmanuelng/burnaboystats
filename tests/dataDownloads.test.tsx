@@ -141,7 +141,7 @@ describe("the three files", () => {
   it("carry exactly the published headers", async () => {
     const HEADERS = {
       certifications:
-        "artist,release,credit,format,kind,country_code,country,certifying_body,level,multiplier,certified_units,units_note,priced,unpriced_reason,register_url,verified_on,source,plus_level",
+        "artist,release,credit,format,kind,country_code,country,certifying_body,level,multiplier,certified_units,units_note,priced,unpriced_reason,register_url,verified_on,source,plus_level,platinum_count",
       "chart-peaks":
         "artist,release,credit,format,kind,country_code,country,chart,peak,weeks_at_peak,weeks_on_chart,note",
       awards: "ceremony,year,category,work,result",
@@ -232,7 +232,7 @@ describe("RFC 4180 quoting", () => {
 });
 
 describe("figures match /api/v1", () => {
-  it("Dai Dai's US plaque is RIAA Latin 19x Platinum, 1,140,000 units — as the JSON says", async () => {
+  it("Dai Dai's US plaque is RIAA Latin Diamond at 19 Platinos, 1,140,000 units — as the JSON says", async () => {
     const { rows } = await fetchCsv("certifications");
     const [h, ...body] = rows;
     const col = (r: string[], k: string) => r[h.indexOf(k)];
@@ -249,7 +249,10 @@ describe("figures match /api/v1", () => {
     // 6 Oct 2026, read 7 Oct), not to the data module: RIAA Latin's 19x
     // Platino is 1,140,000 units (60,000 each), never the standard
     // programme's 19,000,000. One row: the 6x it replaced is not a plaque.
-    expect(col(csv, "multiplier")).toBe("19");
+    expect(col(csv, "level")).toBe("Diamond");
+    expect(col(csv, "multiplier")).toBe("1");
+    expect(col(csv, "platinum_count")).toBe("19");
+    expect(Number(col(csv, "platinum_count"))).toBe(api.platinums);
     expect(col(csv, "certified_units")).toBe("1140000");
     expect(body.filter((r) => r[0] === "Burna Boy" && r[1] === "Dai Dai" && col(r, "country_code") === "US")).toHaveLength(1);
     expect(col(csv, "priced")).toBe("true");
@@ -446,10 +449,10 @@ describe("units_note carries the notes /compare prints beside the same figure", 
 
   it("stays blank on a programme's plaque and on an unpriced one", async () => {
     const { col, find } = await certSheet();
-    // RIAA Latin publishes its own scale for multiples, so a 19x Platino
-    // assumes nothing.
+    // RIAA Latin publishes its own scale for multiples, so a Diamante of 19
+    // Platinos assumes nothing.
     const us = find("Burna Boy", "Dai Dai", "US");
-    expect(Number(col(us, "multiplier"))).toBeGreaterThan(1);
+    expect(Number(col(us, "platinum_count"))).toBeGreaterThan(1);
     expect(col(us, "units_note")).toBe("");
     // No figure, nothing to qualify — unpriced_reason speaks for it.
     const co = find("Burna Boy", "Dai Dai", "CO");

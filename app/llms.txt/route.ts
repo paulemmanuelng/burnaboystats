@@ -88,6 +88,9 @@ how most published figures about this artist go wrong.
 - US Latin certifications are a SEPARATE RIAA programme with its own thresholds
   (Oro 30,000, Platino 60,000, 2× 120,000 units) and cannot be totalled against
   standard plaques, where Gold is 500,000 and Platinum 1,000,000.
+- In the US, 10× Platinum is Diamond. A US award of 10× Platinum or more is
+  written with both, e.g. "Diamond (11× Platinum)", and its units are the
+  Platinum count's: 11,000,000, not 10,000,000.
 
 ## Key pages
 

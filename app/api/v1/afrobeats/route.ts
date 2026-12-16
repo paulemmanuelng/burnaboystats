@@ -65,6 +65,10 @@ const artists = sweptArtists.map((a) => ({
       // AMPROFON's "Platino & Oro, 4 & 1" on One Dance is level Platinum,
       // multiplier 4, plus Gold — "4× Platinum + Gold", one plaque.
       ...(c.plus ? { plus: c.plus } : {}),
+      // Only on a US Diamond: the Platinum count the RIAA prints on it. Wait
+      // For U is level Diamond, multiplier 1, platinums 11 — "Diamond (11×
+      // Platinum)", 11,000,000 units.
+      ...(c.platinums ? { platinums: c.platinums } : {}),
       // Only on a plaque that is NOT a register row (PR #400 review): "label"
       // for a label-issued award, "announcement" for the certifying body's own
       // published announcement its database omits; `announced` says where and
@@ -110,6 +114,7 @@ const subjectReleases = KINDS.flatMap(([items, kind]) =>
         level: c.level,
         multiplier: c.x ?? 1,
         ...(c.plus ? { plus: c.plus } : {}),
+        ...(c.platinums ? { platinums: c.platinums } : {}),
         ...(source !== "register" ? { source } : {}),
       };
     }),
@@ -120,7 +125,7 @@ export function GET() {
   return apiJson({
     endpoint: "/afrobeats",
     description:
-      `The Afrobeats Board: ${artists.length + 1} artists counted by one rule — a plaque is one title in one country at its CURRENT tier, and an upgrade replaces the earlier certification rather than adding to it. Chart figures are official national charts plus Billboard's two worldwide charts; platform charts (Spotify, Apple Music, iTunes) are never counted here. Re-read at each register sweep, the last full one on ${BOARD_FULL_SWEEP_LONG}; Burna Boy's registers were last verified ${BURNA_REGISTERS_VERIFIED_LONG}. A certification with a \`source\` is not a register row: "label" is a label-issued plaque or the label's own announcement of one, "announcement" the certifying body's own published announcement (\`announced\`, on either, says where and when); without one, it is a row in the body's register. A certification with a \`plus\` carries a lower tier awarded on top of \`level\` in the same certification — Mexico's AMPROFON prints "Platino & Oro, 4 & 1", which is level Platinum, multiplier 4, plus Gold: one plaque, "4× Platinum + Gold".`,
+      `The Afrobeats Board: ${artists.length + 1} artists counted by one rule — a plaque is one title in one country at its CURRENT tier, and an upgrade replaces the earlier certification rather than adding to it. Chart figures are official national charts plus Billboard's two worldwide charts; platform charts (Spotify, Apple Music, iTunes) are never counted here. Re-read at each register sweep, the last full one on ${BOARD_FULL_SWEEP_LONG}; Burna Boy's registers were last verified ${BURNA_REGISTERS_VERIFIED_LONG}. A certification with a \`source\` is not a register row: "label" is a label-issued plaque or the label's own announcement of one, "announcement" the certifying body's own published announcement (\`announced\`, on either, says where and when); without one, it is a row in the body's register. A certification with a \`plus\` carries a lower tier awarded on top of \`level\` in the same certification — Mexico's AMPROFON prints "Platino & Oro, 4 & 1", which is level Platinum, multiplier 4, plus Gold: one plaque, "4× Platinum + Gold". A US certification of 10× Platinum or more is level Diamond with \`platinums\`, the RIAA's own count: Diamond with platinums 11 is "Diamond (11× Platinum)".`,
     // The subject is a row on this board, not an appendix, so he is inside the
     // count — and `countOf` says so, because `data.artists` holds the board alone.
     count: artists.length + 1,

@@ -492,7 +492,7 @@ describe("rule 4 — an award PROGRAMME overrides the country's own scale", () =
     // "LA level 19", timeline "19X PLATINO" (read 7 Oct 2026): 19 × 60,000,
     // not 19,000,000. Anchored to the register's level, not to the data.
     expect(daiDai!.byCountry.find((l) => l.country === "US")?.units).toBe(1_140_000);
-    expect(daiDai!.byCountry.find((l) => l.country === "US")?.top).toMatchObject({ level: "Platinum", x: 19, body: "RIAA Latin" });
+    expect(daiDai!.byCountry.find((l) => l.country === "US")?.top).toMatchObject({ level: "Diamond", platinums: 19, body: "RIAA Latin" });
   });
 
   it("negative control: the superseded 6× Platino is not what the US line prices", () => {
@@ -896,7 +896,8 @@ describe("the RIAA Latin marker is visible on every surface", () => {
     // Premios de Oro y Platino awards a PLATINO, not a Platinum (Paul, 23 Sep
     // 2026). The tier stays canonical in the data so everything can sort and
     // count by it; app/lib/awardName.ts renames it at the point of display.
-    expect(plaqueLabel({ c: "US", level: "Platinum", x: 16, body: "RIAA Latin" })).toBe("16× Platino · Latin");
+    expect(plaqueLabel({ c: "US", level: "Diamond", platinums: 16, body: "RIAA Latin" })).toBe("Diamante (16× Platino) · Latin");
+    expect(plaqueLabel({ c: "US", level: "Platinum", x: 2, body: "RIAA Latin" })).toBe("2× Platino · Latin");
     expect(plaqueLabel({ c: "US", level: "Gold", body: "RIAA Latin" })).toBe("Oro · Latin");
     expect(plaqueLabel({ c: "US", level: "Platinum", x: 5 })).toBe("5× Platinum");
     // A body that IS the country's default adds nothing, and renames nothing.

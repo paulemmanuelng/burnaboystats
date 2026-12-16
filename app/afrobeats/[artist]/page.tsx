@@ -178,12 +178,12 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
   // Ranked by awardRank (lib/awardName): tier, then multiplier, then any half
   // step on top — Wizkid's 🇲🇽 "4× Platinum + Gold" outranks a 4× Platinum.
   const stripFor = (x: AfroArtist) => {
-    const byCountry = new Map<string, { level: Tier; x?: number; plus?: Tier; body?: string; provenance?: string }>();
+    const byCountry = new Map<string, { level: Tier; x?: number; plus?: Tier; platinums?: number; body?: string; provenance?: string }>();
     for (const r of x.releases)
       for (const c of r.certs) {
         const cur = byCountry.get(c.c);
         if (!cur || awardRank(c) > awardRank(cur))
-          byCountry.set(c.c, { level: c.level, x: c.x, plus: c.plus, body: c.body, provenance: certProvenance(c) });
+          byCountry.set(c.c, { level: c.level, x: c.x, plus: c.plus, platinums: c.platinums, body: c.body, provenance: certProvenance(c) });
       }
     return [...byCountry.entries()].sort((p, q) => awardRank(q[1]) - awardRank(p[1]));
   };
@@ -242,8 +242,9 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
     certs: r.certs.map((c) => {
       const provenance = certProvenance(c);
       // `plus` too: the half step AMPROFON prints on top ("4× Platinum + Gold")
-      // is part of the badge's words on both layouts.
-      return { c: c.c, level: c.level, ...(c.x ? { x: c.x } : {}), ...(c.plus ? { plus: c.plus } : {}), ...(c.body ? { body: c.body } : {}), ...(provenance ? { provenance } : {}) };
+      // is part of the badge's words on both layouts. And `platinums`: a US
+      // Diamond's count ("Diamond (11× Platinum)").
+      return { c: c.c, level: c.level, ...(c.x ? { x: c.x } : {}), ...(c.plus ? { plus: c.plus } : {}), ...(c.platinums ? { platinums: c.platinums } : {}), ...(c.body ? { body: c.body } : {}), ...(provenance ? { provenance } : {}) };
     }),
   }));
   const mobileAlbums = mobileReleases.filter((r) =>

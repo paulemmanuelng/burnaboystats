@@ -76,6 +76,8 @@ export interface CountryPlaque {
   /** A lower tier awarded on top (AMPROFON's "Platino & Oro") — the chip
    *  reads "4× Platinum + Gold"; still one plaque. */
   plus?: Tier;
+  /** A US Diamond's Platinum count — the chip reads "Diamond (11× Platinum)". */
+  platinums?: number;
   /** The award PROGRAMME when it is not the country's default (RIAA Latin). */
   body?: string;
   /** "label" for a label's own plaque — its chip names the issuer even where
@@ -412,6 +414,7 @@ export function priceCountry(
           level: cert.level,
           x: cert.x ?? 1,
           ...(cert.plus ? { plus: cert.plus } : {}),
+          ...(cert.platinums ? { platinums: cert.platinums } : {}),
           body: cert.body,
           ...(cert.source ? { source: cert.source } : {}),
           program: programOf(cert),

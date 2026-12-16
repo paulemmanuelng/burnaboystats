@@ -82,9 +82,10 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
     expect(CERTS_STAMP >= "2026-10-07").toBe(true);
   });
 
-  it("the Dai Dai caption names both Diamond countries, in both editions", () => {
-    expect(topPlaque({ diamond: "Diamond", platinum: "Platinum", gold: "Gold", silver: "Silver" }, "en", " in ")).toBe("Diamond in France and Turkey");
-    expect(topPlaque({ diamond: "diamante", platinum: "platino", gold: "oro", silver: "plata" }, "es", " en ")).toBe("diamante en Francia y Turquía");
+  it("the Dai Dai caption names every Diamond country, in both editions", () => {
+    // The US since 16 Dec 2026: the RIAA's Latin Diamante (19× Platino).
+    expect(topPlaque({ diamond: "Diamond", platinum: "Platinum", gold: "Gold", silver: "Silver" }, "en", " in ")).toBe("Diamond in France, Turkey and the US (Latin)");
+    expect(topPlaque({ diamond: "diamante", platinum: "platino", gold: "oro", silver: "plata" }, "es", " en ")).toBe("diamante en Francia, Turquía y Estados Unidos (latino)");
   });
 });
 
@@ -259,18 +260,20 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
 
 describe("finding 3 on /analysis: France no longer holds every Diamond", () => {
   it("names the Turkish Diamond as the label's, and stops saying 'every one'", () => {
-    expect(diamondCerts).toHaveLength(8);
+    // 8 -> 9 on 16 Dec 2026: the RIAA's Latin 19× Platino is a Diamante.
+    expect(diamondCerts).toHaveLength(9);
     expect(diamondsElsewhere).toEqual([
       { title: "Dai Dai", code: "TR", country: "Turkey", body: "Sony Music Türkiye", label: true },
+      { title: "Dai Dai", code: "US", country: "United States", body: "RIAA Latin", label: false },
     ]);
     const f = findings.find((x) => x.id === "diamond-country")!;
     const body = f.body.join(" ");
     expect(body).toContain(
-      "Of his 8 Diamond certifications — the highest tier there is — 7 were awarded by a single body: SNEP in France. The other is “Dai Dai”'s in Turkey, a label-issued plaque from Sony Music Türkiye.",
+      "Of his 9 Diamond certifications — the highest tier there is — 7 were awarded by a single body: SNEP in France. The other 2 are “Dai Dai”'s in Turkey (a label-issued plaque from Sony Music Türkiye) and in the United States (from the RIAA's Latin programme).",
     );
-    expect(f.chartNote).toContain("France holds 7 of the 8 Diamond certifications.");
+    expect(f.chartNote).toContain("France holds 7 of the 9 Diamond certifications.");
     // Negative control: the sentence that shipped, now false.
-    expect(body).not.toContain("Every one of his 8 Diamond certifications");
+    expect(body).not.toMatch(/Every one of his \d+ Diamond certifications/);
   });
 });
 

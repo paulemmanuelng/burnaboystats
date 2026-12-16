@@ -168,9 +168,10 @@ describe("a half step is never a second plaque", () => {
     expect(tierCount(w, "Gold")).toBe(w.releases.flatMap((r) => r.certs).filter((c) => c.level === "Gold").length);
   });
 
-  it("keeps one CSV row per plaque, with the half step in its own last column", () => {
+  it("keeps one CSV row per plaque, with the half step in its own column, after every older one", () => {
     const col = (row: unknown[], name: (typeof CERT_HEADER)[number]) => row[CERT_HEADER.indexOf(name)];
-    expect(CERT_HEADER.at(-1)).toBe("plus_level");
+    // Last until 16 Dec 2026, when platinum_count joined behind it.
+    expect(CERT_HEADER.at(-2)).toBe("plus_level");
     const rows = certificationRows.filter((r) => col(r, "artist") === "Wizkid" && col(r, "release") === "One Dance" && col(r, "country_code") === "MX");
     expect(rows).toHaveLength(1);
     expect(col(rows[0], "level")).toBe("Platinum");

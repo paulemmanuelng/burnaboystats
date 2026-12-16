@@ -76,7 +76,10 @@ function topPlaque(a: AfroArtist): string | undefined {
       if (better) best = { title: r.title, label: awardLabel(c), rank, n, w };
     }
   }
-  return best ? `“${best.title}” (${best.label})` : undefined;
+  if (!best) return undefined;
+  // A label with brackets of its own, "Diamond (11× Platinum)", is not put in
+  // a second pair.
+  return best.label.includes("(") ? `“${best.title}”, certified ${best.label}` : `“${best.title}” (${best.label})`;
 }
 
 /**

@@ -14,7 +14,7 @@ import {
   COUNTRIES as CERT_COUNTRIES,
 } from "../data/certifications";
 import { songs, songBySlug, daiDaiStoryPage } from "../data/songs";
-import { awardRank, plusWord } from "./awardName";
+import { awardRank, platinumsWord, plusWord } from "./awardName";
 import { headlineAward } from "./headlineAward";
 import { albums as studioAlbums } from "../data/albums";
 import { revenueShows } from "../data/tourRevenue";
@@ -91,12 +91,13 @@ const creditFor = (item: (typeof allItems)[number]) => {
 
 /** "4× Platinum" where a release is certified past 1×; plain tier otherwise;
  *  "4× Platinum + Gold" where the biggest one carries a half step on top
- *  (AMPROFON's combined notation — lib/awardName). Ranked by awardRank. */
+ *  (AMPROFON's combined notation — lib/awardName), and "Diamond (11×
+ *  Platinum)" where it is a US Diamond. Ranked by awardRank. */
 const topAward = (item: (typeof allItems)[number], top: Tier) => {
   const held = item.certs.filter((c) => c.level === top);
   if (!held.length) return top;
   const best = held.reduce((a, c) => (awardRank(c) > awardRank(a) ? c : a));
-  return `${(best.x ?? 1) > 1 ? `${best.x}× ` : ""}${top}${plusWord({ plus: best.plus })}`;
+  return `${(best.x ?? 1) > 1 ? `${best.x}× ` : ""}${top}${platinumsWord({ platinums: best.platinums })}${plusWord({ plus: best.plus })}`;
 };
 
 /** Where a release's highest tier was awarded: among its plaques at that tier,

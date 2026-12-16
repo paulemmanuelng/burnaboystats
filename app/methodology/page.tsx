@@ -12,6 +12,7 @@ import { pageMetadata, CANONICAL_ORIGIN, SITE_NAME, asDateTime, BURNA_BOY_REF } 
 import Provenance from "../components/Provenance";
 import { reviewedOn } from "../lib/provenanceSpecs";
 import { totalAwards, countryCount, COUNTRIES, allItems } from "../data/certifications";
+import { awardLabel } from "../lib/awardName";
 import { certificationRule } from "../lib/offRegister";
 import { afrobeatsArtists, countryMeta } from "../data/afrobeats";
 import { chartEntryCount, numberOnes, chartSourceSplit, chartCountryCount } from "../data/charts";
@@ -277,14 +278,14 @@ const fmtUnits = (n: number | null | undefined) => (n == null ? "—" : n.toLoca
 const latinShare = Math.round(
   ((CERT_PROGRAMS["RIAA Latin"].single.platinum ?? 0) / (CERT_THRESHOLDS.US.single?.platinum ?? 1)) * 100,
 );
-/** "Dai Dai"'s US plaque, the registers paragraph's example: its multiple and
- *  its units at the Latin programme's level, read from the data. Typed until
- *  7 Oct 2026, when the RIAA lifted it from 6× to 19× and the paragraph would
- *  have gone on saying 6× and 360,000. */
+/** "Dai Dai"'s US plaque, the registers paragraph's example: its name, its
+ *  Platino count and its units at the Latin programme's level, read from the
+ *  data. Typed until 7 Oct 2026, when the RIAA lifted it from 6× to 19× and the
+ *  paragraph would have gone on saying 6× and 360,000. */
 const daiDaiLatin = allItems.find((r) => r.title === "Dai Dai")?.certs.find((c) => c.body === "RIAA Latin");
 const latinPlatino = CERT_PROGRAMS["RIAA Latin"].single.platinum ?? 0;
 const usPlatinum = CERT_THRESHOLDS.US.single?.platinum ?? 0;
-const daiDaiLatinX = daiDaiLatin?.x ?? 1;
+const daiDaiLatinX = daiDaiLatin?.platinums ?? daiDaiLatin?.x ?? 1;
 const daiDaiLatinUnits = daiDaiLatinX * latinPlatino;
 // The bodies print under ONE name each, the one the registers list above and
 // the /compare boards use (countryMeta's), not the threshold table's own
@@ -542,7 +543,7 @@ export default function MethodologyPage() {
             statement about one market, not a common unit — so the totals on this
             site count <strong>certifications</strong>, and a certification count is never a sales
             figure. The clearest example is on this site already: &ldquo;Dai Dai&rdquo; holds
-            {daiDaiLatinX > 1 ? ` ${daiDaiLatinX}×` : ""} Platino from the RIAA&apos;s <em>Latin</em> programme — Premios de Oro y
+            {" "}{daiDaiLatin ? awardLabel(daiDaiLatin) : "a Platino"} from the RIAA&apos;s <em>Latin</em> programme — Premios de Oro y
             Platino, which certifies a Platino at {fmtUnits(latinPlatino)} units
             {daiDaiLatinX > 1 ? `, so its ${daiDaiLatinX}× is ${fmtUnits(daiDaiLatinUnits)}` : ""}; a standard
             RIAA Platinum is {fmtUnits(usPlatinum)}, more than sixteen times a Platino. Every certification here is
@@ -756,6 +757,12 @@ export default function MethodologyPage() {
             <strong>One plaque per release per country, at its current tier.</strong>{" "}
             Gold → Platinum → 2× Platinum is the same sales recertified, not three
             sales. A release&apos;s own upgrades are never added together.
+          </p>
+          <p className={styles.p}>
+            <strong>In the US, 10× Platinum is Diamond.</strong>{" "}
+            So a US award of 10× Platinum or more is printed as Diamond with the RIAA&apos;s
+            own count in brackets — Diamond (11× Platinum) — and priced at that count, not
+            at a single Diamond.
           </p>
           <p className={styles.p}>
             <strong>Units are not a common currency, so some certifications cannot be

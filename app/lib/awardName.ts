@@ -42,10 +42,24 @@ export const tierWord = (level: string, body?: string): string =>
 export const plusWord = (cert: { plus?: string; body?: string }): string =>
   cert.plus ? ` + ${tierWord(cert.plus, cert.body)}` : "";
 
+/** A US Diamond's own Platinum count, in the programme's words — " (11×
+ *  Platinum)", " (16× Platino)" — or "".
+ *
+ *  Paul, 16 Dec 2026: a US award of 10× Platinum or more is a Diamond, and is
+ *  printed with the count the RIAA prints: "Diamond (11× Platinum)". Both
+ *  halves are the RIAA's. Its Diamond is 10,000,000 units, ten Platinums (the
+ *  Latin programme's Diamante, ten Platinos), and its database files level 11
+ *  and level 15 under Diamond while printing "11X PLATINUM". Only the RIAA's
+ *  two programmes carry it: a body with no Diamond keeps its count as its
+ *  multiple ("11× Platinum" in New Zealand, "19× Platinum" in South Africa).
+ *  tests/usDiamond.test.ts holds the rows to it. */
+export const platinumsWord = (cert: { platinums?: number; body?: string }): string =>
+  cert.platinums ? ` (${cert.platinums}× ${tierWord("Platinum", cert.body)})` : "";
+
 /** The whole award: "2× Platino", "Diamond", "5× Platinum",
- *  "4× Platinum + Gold". */
-export const awardLabel = (cert: { level: string; x?: number; body?: string; plus?: string }): string =>
-  `${(cert.x ?? 1) > 1 ? `${cert.x}× ` : ""}${tierWord(cert.level, cert.body)}${plusWord(cert)}`;
+ *  "4× Platinum + Gold", "Diamond (11× Platinum)". */
+export const awardLabel = (cert: { level: string; x?: number; body?: string; plus?: string; platinums?: number }): string =>
+  `${(cert.x ?? 1) > 1 ? `${cert.x}× ` : ""}${tierWord(cert.level, cert.body)}${platinumsWord(cert)}${plusWord(cert)}`;
 
 const TIER_ORDER: Record<string, number> = { Silver: 1, Gold: 2, Platinum: 3, Diamond: 4 };
 
@@ -53,6 +67,13 @@ const TIER_ORDER: Record<string, number> = { Silver: 1, Gold: 2, Platinum: 3, Di
  *  the multiplier, then the half step on top — so "4× Platinum + Gold" sits
  *  above "4× Platinum" and below "5× Platinum". For ORDERING plaques only
  *  (the strip's best tier, a release's top plaque); what a plaque is worth is
- *  app/lib/certUnits.ts's call. */
-export const awardRank = (cert: { level: string; x?: number; plus?: string }): number =>
-  (TIER_ORDER[cert.level] ?? 0) * 100_000 + (cert.x ?? 1) * 10 + (cert.plus ? TIER_ORDER[cert.plus] ?? 0 : 0);
+ *  app/lib/certUnits.ts's call.
+ *
+ *  A US Diamond's multiple is the Diamonds in its Platinum count, the RIAA's
+ *  own bands: its database titles Latin level 19 "1X Diamante" and level 24
+ *  "2X Diamante". So 11× to 19× rank level with any other single Diamond, and
+ *  the first met, or the units, settles it as for every tie. */
+export const awardRank = (cert: { level: string; x?: number; plus?: string; platinums?: number }): number => {
+  const multiple = cert.platinums ? Math.floor(cert.platinums / 10) : cert.x ?? 1;
+  return (TIER_ORDER[cert.level] ?? 0) * 100_000 + multiple * 10 + (cert.plus ? TIER_ORDER[cert.plus] ?? 0 : 0);
+};
