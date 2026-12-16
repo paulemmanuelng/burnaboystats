@@ -66,6 +66,7 @@ const cert = obj(
     level: tier,
     x: int,
     plus: tier,
+    platinums: int,
     body: str,
     source: oneOfValues("label", "announcement"),
     announced: obj({ via: str, on: day }),
@@ -76,7 +77,7 @@ const cert = obj(
     provenance: str,
     home: bool,
   },
-  ["plus", "source", "announced", "marker", "provenance"],
+  ["plus", "platinums", "source", "announced", "marker", "provenance"],
 );
 
 const dataset = obj({
@@ -472,8 +473,8 @@ const boxOfficeCountriesData = obj({
 // ── §5 The compare engine, and 4.6's three static compare feeds ─────────────
 
 const cPlaque = obj(
-  { title: str, level: tier, x: int, plus: tier, body: str, source: oneOfValues("label", "announcement"), label: str, marker: str },
-  ["plus", "body", "source", "marker"],
+  { title: str, level: tier, x: int, plus: tier, platinums: int, body: str, source: oneOfValues("label", "announcement"), label: str, marker: str },
+  ["plus", "platinums", "body", "source", "marker"],
 );
 const cLine = nullable(
   obj(
@@ -573,7 +574,7 @@ const countryBoard = obj({
             counted: int,
             notCounted: int,
             plaques: int,
-            top: nullable(obj({ ...cPlaque.properties as Record<string, Schema>, format: oneOfValues("single", "album"), units: nullable(num) }, ["plus", "body", "source", "marker"])),
+            top: nullable(obj({ ...cPlaque.properties as Record<string, Schema>, format: oneOfValues("single", "album"), units: nullable(num) }, ["plus", "platinums", "body", "source", "marker"])),
             place: nullable(str),
             ownProgram: bool,
           }),

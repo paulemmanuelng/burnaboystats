@@ -20,6 +20,10 @@ import { headlineAward } from "../app/lib/headlineAward";
  * a Latin American one. An upgrade: one plaque per title per country, so the
  * plaque count does not move.
  *
+ * Since 16 Dec 2026 it prints as the Diamante its badge names, with the count:
+ * "Diamante (19× Platino)" (Paul's ruling for every US award of 10× or more;
+ * tests/usDiamond.test.ts). Same award, same 1,140,000 units.
+ *
  * The figures below are anchored to the register (level 19) and the
  * programme's published Platino (60,000), not read back from the data.
  */
@@ -37,30 +41,31 @@ const OPTS = { includeNigeria: true, includeFeatures: true };
 describe("Dai Dai: 19× Platino in the RIAA's Latin programme", () => {
   // Found by what the plaque is, never by where it sits: the next award on the
   // song lands after it in the list, and a position pin would fail on that.
-  it("holds one US plaque, at its current tier: Platinum ×19, RIAA Latin", () => {
-    expect(daiDai.certs.filter((c) => c.c === "US")).toEqual([{ c: "US", level: "Platinum", x: REGISTER_LEVEL, body: "RIAA Latin" }]);
+  it("holds one US plaque, at its current tier: Diamond at 19 Platinos, RIAA Latin", () => {
+    expect(daiDai.certs.filter((c) => c.c === "US")).toEqual([{ c: "US", level: "Diamond", platinums: REGISTER_LEVEL, body: "RIAA Latin" }]);
   });
 
-  it("is labelled as the programme names it: 19× Platino", () => {
-    expect(awardLabel(daiDai.certs.find((c) => c.c === "US")!)).toBe("19× Platino");
+  it("is labelled as the programme names it: Diamante (19× Platino)", () => {
+    expect(awardLabel(daiDai.certs.find((c) => c.c === "US")!)).toBe("Diamante (19× Platino)");
   });
 
   it("negative control: the 6× is not a plaque any more, only a logged step", () => {
     expect(daiDai.certs.some((c) => c.c === "US" && c.x === 6)).toBe(false);
     const rows = certHistory.filter((e) => e.title === "Dai Dai" && e.country === "US");
-    expect(rows.map((e) => e.x)).toEqual([2, 6, REGISTER_LEVEL]);
-    expect(rows.every((e) => e.body === "RIAA Latin" && e.level === "Platinum")).toBe(true);
+    expect(rows.map((e) => e.platinums ?? e.x)).toEqual([2, 6, REGISTER_LEVEL]);
+    expect(rows.map((e) => e.level)).toEqual(["Platinum", "Platinum", "Diamond"]);
+    expect(rows.every((e) => e.body === "RIAA Latin")).toBe(true);
   });
 
   it("logs the step on the register's own date", () => {
-    const rows = certHistory.filter((e) => e.title === "Dai Dai" && e.country === "US" && e.x === REGISTER_LEVEL);
+    const rows = certHistory.filter((e) => e.title === "Dai Dai" && e.country === "US" && e.platinums === REGISTER_LEVEL);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toEqual({
       title: "Dai Dai",
       credit: "Shakira & Burna Boy",
       country: "US",
-      level: "Platinum",
-      x: REGISTER_LEVEL,
+      level: "Diamond",
+      platinums: REGISTER_LEVEL,
       year: 2026,
       date: "2026-10-06",
       body: "RIAA Latin",
@@ -87,11 +92,11 @@ describe("Dai Dai: 19× Platino in the RIAA's Latin programme", () => {
     expect(COUNTRIES.US.body).toBe("RIAA");
   });
 
-  it("does not change his headline award: a Diamond outranks any Platino multiple", () => {
+  it("does not change his headline award: it ranks level with his French Diamonds, which come first", () => {
     const all = allItems.flatMap((r) => r.certs);
     const head = headlineAward(all, (c) => COUNTRIES[c.c]?.body);
     expect(head).toMatchObject({ c: "FR", level: "Diamond" });
-    expect(awardRank(daiDai.certs.find((c) => c.c === "US")!)).toBeLessThan(awardRank({ level: "Diamond" }));
+    expect(awardRank(daiDai.certs.find((c) => c.c === "US")!)).toBe(awardRank({ level: "Diamond" }));
   });
 });
 
@@ -111,7 +116,7 @@ describe("Dai Dai's 19× Platino on /compare", () => {
     const at6x = {
       ...burna,
       releases: burna.releases.map((r) =>
-        r.title === "Dai Dai" ? { ...r, certs: r.certs.map((c) => (c.c === "US" ? { ...c, x: 6 } : c)) } : r,
+        r.title === "Dai Dai" ? { ...r, certs: r.certs.map((c) => (c.c === "US" ? { c: "US", level: "Platinum" as const, x: 6, body: "RIAA Latin" } : c)) } : r,
       ),
     };
     expect(priceArtist(burna, OPTS).total - priceArtist(at6x, OPTS).total).toBe(UNITS - SHIPPED_UNITS);

@@ -41,8 +41,10 @@ export async function loadSite(root) {
   const nameOf = Object.fromEntries(artists.map((a) => [a.slug, a.name]));
 
   const releases = [];
+  // A US Diamond is compared at the count the RIAA prints on it: our "Diamond
+  // (11× Platinum)" is the register's "11X PLATINUM", so it goes in as that.
   const push = (slug, r, format) =>
-    releases.push({ slug, artist: nameOf[slug], title: r.title, credit: r.credit, format, year: r.year, certs: r.certs.map((c) => ({ c: c.c, level: c.level, x: c.x ?? 1 })) });
+    releases.push({ slug, artist: nameOf[slug], title: r.title, credit: r.credit, format, year: r.year, certs: r.certs.map((c) => ({ c: c.c, level: c.platinums ? "Platinum" : c.level, x: c.platinums ?? c.x ?? 1 })) });
   for (const r of certs.albums) push("burna-boy", r, "album");
   for (const r of certs.singles) push("burna-boy", r, "single");
   for (const r of certs.features) push("burna-boy", r, "single");

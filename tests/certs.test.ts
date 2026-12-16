@@ -12,6 +12,7 @@ import {
   singles,
   type Release,
 } from "../app/data/certifications";
+import { awardLabel } from "../app/lib/awardName";
 import { matches, badgeWeight, byMostCertified, MARKET_WEIGHT } from "../app/lib/certs";
 import { albums as studioAlbums } from "../app/data/albums";
 import { albumCards } from "../app/lib/homeData";
@@ -141,10 +142,11 @@ describe("certHistory (certifications by year)", () => {
     ]);
     // The US, RIAA Latin: 2× Platino (database, 9 Jul), 6× (RIAA's own post,
     // 23 Sep), 19× (database, award 454813, 6 Oct 2026). Three rows, one plaque.
+    // The 19× is a Diamante, ten Platinos and over (Paul, 16 Dec 2026).
     expect(
-      dd.filter((e) => e.country === "US").map((e) => `${e.x ?? 1}× ${e.level} ${e.body ?? ""}`.trim()),
-    ).toEqual(["2× Platinum RIAA Latin", "6× Platinum RIAA Latin", "19× Platinum RIAA Latin"]);
-    expect(dd.find((e) => e.country === "US" && e.x === 19)?.date).toBe("2026-10-06");
+      dd.filter((e) => e.country === "US").map((e) => `${awardLabel(e)} ${e.body ?? ""}`.trim()),
+    ).toEqual(["2× Platino RIAA Latin", "6× Platino RIAA Latin", "Diamante (19× Platino) RIAA Latin"]);
+    expect(dd.find((e) => e.country === "US" && e.platinums === 19)?.date).toBe("2026-10-06");
   });
 
   it("2026 logs 82 international certifications (100 events with Nigeria)", () => {

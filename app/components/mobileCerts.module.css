@@ -591,6 +591,12 @@
   font-size: 11px;
   white-space: nowrap;
 }
+/* "Diamante (19× Platino) Latin" is 240px of pill, and the column a 320px
+   phone leaves beside the cover is 210: there, and only there, a pill wider
+   than its line may take a second one instead of pushing the page wide. */
+@media (max-width: 339px) {
+  .badges .badge { white-space: normal; }
+}
 .flag { font-size: 11px; line-height: 1; }
 /* A plaque the tier chip or #country= focus is not about — the desktop ledger's .badgeDim. */
 .badgeDim { opacity: 0.26; }

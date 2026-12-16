@@ -45,7 +45,7 @@ export const isLabelPlaque = (cert: { body?: string; source?: string }, countryB
  *  wins a tie, as the pick always has. null when every plaque is a label's —
  *  the hub then prints its dashed "top award" slot, which states the absence.
  *  `bodyOf` gives a plaque's country body, for the no-`source` convention. */
-export function headlineAward<T extends { level: string; x?: number; plus?: string; body?: string; source?: string }>(
+export function headlineAward<T extends { level: string; x?: number; plus?: string; platinums?: number; body?: string; source?: string }>(
   certs: Iterable<T>,
   bodyOf?: (cert: T) => string | undefined,
 ): T | null {

@@ -53,8 +53,14 @@ export const MARKET_WEIGHT: Record<string, number> = {
 //
 // A half step on top (AMPROFON's "4× Platinum + Gold") adds a tenth of its own
 // tier's weight: above the bare multiple, never as far as the next one.
+//
+// A US Diamond weighs its Platinum count ("Diamond (11× Platinum)" is eleven
+// Platinums): at one Diamond, 4, it would sort below the 2× Platinum, 6, it
+// passed long ago.
 export const badgeWeight = (c: Cert) =>
-  (MARKET_WEIGHT[c.c] ?? 2) * 100 + (TIER_WEIGHT[c.level] ?? 1) * (c.x ?? 1) + (c.plus ? (TIER_WEIGHT[c.plus] ?? 1) / 10 : 0);
+  (MARKET_WEIGHT[c.c] ?? 2) * 100 +
+  (c.platinums ? TIER_WEIGHT.Platinum * c.platinums : (TIER_WEIGHT[c.level] ?? 1) * (c.x ?? 1)) +
+  (c.plus ? (TIER_WEIGHT[c.plus] ?? 1) / 10 : 0);
 
 export const certWeight = (r: Release) =>
   r.certs.reduce((sum, c) => sum + badgeWeight(c), 0);

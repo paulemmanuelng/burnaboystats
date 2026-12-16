@@ -182,6 +182,11 @@ export const CERT_HEADER = [
   // Platinum, AMPROFON's "Platino & Oro, 4 & 1". Blank on every other row.
   // One plaque, not two; certified_units already includes it.
   "plus_level",
+  // Last again, for the same reason: a US Diamond's Platinum count as the
+  // RIAA prints it — 11 on Wait For U, "Diamond (11× Platinum)". Blank on
+  // every other row. certified_units is priced at this count, not at one
+  // Diamond.
+  "platinum_count",
 ] as const;
 
 interface PlaqueInput {
@@ -189,7 +194,7 @@ interface PlaqueInput {
   release: string;
   credit: string | null;
   kind: string;
-  cert: { c: string; level: "Diamond" | "Platinum" | "Gold" | "Silver"; x?: number; plus?: "Diamond" | "Platinum" | "Gold" | "Silver"; body?: string; source?: "label" | "announcement" };
+  cert: { c: string; level: "Diamond" | "Platinum" | "Gold" | "Silver"; x?: number; plus?: "Diamond" | "Platinum" | "Gold" | "Silver"; platinums?: number; body?: string; source?: "label" | "announcement" };
   country: { name: string; body: string; url?: string };
   verifiedOn: string;
 }
@@ -284,6 +289,7 @@ function plaqueRow(p: PlaqueInput): Cell[] {
     p.verifiedOn,
     plaqueSource(p.cert, p.country),
     p.cert.plus ?? null,
+    p.cert.platinums ?? null,
   ];
 }
 
@@ -539,7 +545,7 @@ export const DATA_DOWNLOADS: DataDownload[] = [
     // records-once total (F-03/C-08, 4 Oct 2026). /press and llms.txt print
     // this word.
     countOf: "artist certifications",
-    what: `Every certification for Burna Boy and the ${sweptArtists.length} artists on the Afrobeats Board — body, level, multiplier (and any lower tier awarded on top, as Mexico's AMPROFON prints "Platino & Oro"), certified units with any note the figure leans on, and the register to check it in. ${kindRule}`,
+    what: `Every certification for Burna Boy and the ${sweptArtists.length} artists on the Afrobeats Board — body, level, multiplier (and any lower tier awarded on top, as Mexico's AMPROFON prints "Platino & Oro", or a US Diamond's own Platinum count), certified units with any note the figure leans on, and the register to check it in. ${kindRule}`,
   },
   {
     slug: "chart-peaks",

@@ -2,7 +2,7 @@ import { totalAwards, countryCount, allItems, tierOf, daiDaiCertCount, COUNTRIES
 import { firstGroups } from "../data/firsts";
 import { titleKey } from "./titleKey";
 import { badgeWeight } from "./certs";
-import { plusWord } from "./awardName";
+import { platinumsWord, plusWord } from "./awardName";
 import { numberOnes, chartEntryCount, daiDaiNumberOnes, daiDaiChartEntryCount } from "../data/charts";
 import { numberOneCountryCount } from "./analysis";
 import { totalWins, totalNominations, ceremonyCount } from "../data/awards";
@@ -242,7 +242,8 @@ export function getStatCards(): StatCard[] {
   // beside a derived count and would have outlived a second Diamond body.
   // Joined as prose ("SNEP and Sony Music Türkiye"): a " · " list inside the
   // sentence read as a slip (live debug, 15 Oct 2026).
-  const diamondBodies = [...new Set(allItems.flatMap((it) => it.certs.filter((c) => tierOf(c.level) === "diamond").map((c) => COUNTRIES[c.c]?.body ?? c.c)))];
+  // A plaque's own `body` first: the RIAA's Latin Diamante is "RIAA Latin"'s.
+  const diamondBodies = [...new Set(allItems.flatMap((it) => it.certs.filter((c) => tierOf(c.level) === "diamond").map((c) => c.body ?? COUNTRIES[c.c]?.body ?? c.c)))];
 
   return [
     {
@@ -388,8 +389,9 @@ const highestTier = (r: (typeof allItems)[number]) => {
   for (const t of order) {
     const hit = r.certs.find((c) => tierOf(c.level) === t);
     // plusWord: a half step on top ("4× Platinum + Gold", AMPROFON's
-    // combined notation) is part of the award's name — lib/awardName.
-    if (hit) return `${hit.x ? `${hit.x}× ` : ""}${hit.level}${plusWord({ plus: hit.plus })}`;
+    // combined notation) is part of the award's name, and so is a US
+    // Diamond's Platinum count (platinumsWord) — lib/awardName.
+    if (hit) return `${hit.x ? `${hit.x}× ` : ""}${hit.level}${platinumsWord({ platinums: hit.platinums })}${plusWord({ plus: hit.plus })}`;
   }
   return r.certs[0]?.level ?? "";
 };

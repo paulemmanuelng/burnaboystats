@@ -142,18 +142,19 @@ export function globalNo1Spells(run: readonly { pos: number | null }[] = DAI_DAI
   return spells;
 }
 
-/** One group per plaque kind, in tier order: Diamond, multi-platinum, the
- *  Latin programme's multi-platinum (its own programme, never merged with the
- *  standard one), Platinum, Gold, Silver. */
+/** One group per plaque kind, in tier order: Diamond, the Latin programme's
+ *  Diamond (its own programme, never merged with the standard one, and carrying
+ *  the Platinum count the RIAA prints on it), multi-platinum, Platinum, Gold,
+ *  Silver. */
 export function plaqueGroups() {
   const certs = certReleases.find((r) => r.title === "Dai Dai")?.certs ?? [];
   const RANK: Record<Tier, number> = { Diamond: 0, Platinum: 1, Gold: 2, Silver: 3 };
-  const groups = new Map<string, { tier: Tier; x: number; programme?: string; codes: string[] }>();
+  const groups = new Map<string, { tier: Tier; x: number; platinums?: number; programme?: string; codes: string[] }>();
   for (const c of certs) {
     const programme = c.body && /latin/i.test(c.body) ? c.body : undefined;
     const x = c.x ?? 1;
-    const key = `${c.level}|${x}|${programme ?? ""}`;
-    const g = groups.get(key) ?? { tier: c.level, x, programme, codes: [] };
+    const key = `${c.level}|${x}|${c.platinums ?? ""}|${programme ?? ""}`;
+    const g = groups.get(key) ?? { tier: c.level, x, ...(c.platinums ? { platinums: c.platinums } : {}), programme, codes: [] };
     g.codes.push(c.c);
     groups.set(key, g);
   }
@@ -354,15 +355,19 @@ export function FigurePlaques({ t }: { t: FigureLabels }) {
       <dl className={styles.tiers}>
         {groups.map((g) => {
           const word = t.tiers[g.tier.toLowerCase() as Lowercase<Tier>];
+          // "2× Platinum", or a US Diamond with its count: "Diamond (19× Platinum)".
           const name = g.x > 1 ? fill(t.multiple, { n: g.x, tier: word }) : word;
+          // No-break inside the brackets: on a phone the pill takes two lines,
+          // and they are the tier and its count, never "Diamond (19×".
+          const counted = g.platinums ? ` (${fill(t.multiple, { n: g.platinums, tier: t.tiers.platinum }).replace(/ /g, "\u00a0")})` : "";
           return (
-            <div key={`${g.tier}${g.x}${g.programme ?? ""}`} className={styles.tierRow}>
-              <dt className={`${styles.tier} ${TIER_INK[g.tier]}`}>
-                {g.programme ? `${name} · ${g.programme}` : name}
-              </dt>
+            <div key={`${g.tier}${g.x}${g.platinums ?? ""}${g.programme ?? ""}`} className={styles.tierRow}>
+              <dt className={`${styles.tier} ${TIER_INK[g.tier]}`}>{`${name}${counted}`}</dt>
+              {/* The programme stands by its country: beside the count, the pill
+                  would take the width the countries' column needs on a phone. */}
               <dd className={styles.codes}>
                 {g.codes.map((c) => (
-                  <span key={c} className={styles.code}>{c}</span>
+                  <span key={c} className={styles.code}>{g.programme ? `${c} · ${g.programme}` : c}</span>
                 ))}
               </dd>
             </div>

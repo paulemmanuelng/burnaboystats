@@ -13,8 +13,9 @@ describe("tools-share-1: the default card's explainer names its Diamond bodies a
   const detail = () => getStatCards().find((c) => c.id === "african-giant")!.detail;
   /** A mid-dot list inside a sentence. */
   const dotInProse = (s: string) => / · /.test(s);
-  /** The bodies behind the Diamond plaques, read from the plaques themselves. */
-  const bodies = [...new Set(allItems.flatMap((it) => it.certs.filter((c) => tierOf(c.level) === "diamond").map((c) => COUNTRIES[c.c]?.body ?? c.c)))];
+  /** The bodies behind the Diamond plaques, read from the plaques themselves:
+   *  a plaque's own `body` before its country's (the RIAA's Latin programme). */
+  const bodies = [...new Set(allItems.flatMap((it) => it.certs.filter((c) => tierOf(c.level) === "diamond").map((c) => c.body ?? COUNTRIES[c.c]?.body ?? c.c)))];
 
   it("there is more than one Diamond body, so the sentence lists them", () => {
     expect(bodies.length).toBeGreaterThan(1);

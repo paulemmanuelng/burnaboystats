@@ -91,16 +91,25 @@ describe("finding 3 — one country awards (almost) every Diamond", () => {
   // designed — when "Dai Dai"'s Turkish Diamond (Sony Music Türkiye, a label
   // plaque in a market with no register; owner's ruling) made it 7 of 8. The
   // prose was rewritten to say so ("Of his 8 … 7 were awarded by a single
-  // body … The other is …"). It still argues that one country crowns him, so
-  // the guard now holds that: one country awards all but label-issued ones.
-  it("every Diamond outside the Diamond country is a label's own plaque", () => {
+  // body … The other is …"). It failed again, as designed, on 16 Dec 2026, when
+  // a US award of 10× Platinum or more became a Diamond (Paul's ruling): the
+  // RIAA Latin programme's 19× Platino for "Dai Dai" is his first Diamond a body
+  // awarded outside France. The prose names it beside Turkey's, and still argues
+  // that one country crowns him, so the guard holds both halves: the two
+  // elsewhere are exactly these, each named with its issuer, and France holds
+  // more than three in four.
+  it("names every Diamond awarded outside the Diamond country, which holds most of them", () => {
     expect(diamondCerts.length).toBeGreaterThan(0);
     expect(diamondHomeCode).toBe("FR");
     expect(
-      diamondsElsewhere.filter((d) => !d.label).map((d) => `${d.title} ${d.code}`),
-      "a body-awarded Diamond outside France — the 'one country crowns him' finding needs rewriting",
-    ).toEqual([]);
-    expect(diamondsAtHome.length).toBeGreaterThan(diamondsElsewhere.length);
+      diamondsElsewhere.map((d) => `${d.title} ${d.code}, ${d.label ? "label" : "body"}`),
+      "a new Diamond outside France — re-read the 'one country crowns him' finding",
+    ).toEqual(["Dai Dai TR, label", "Dai Dai US, body"]);
+    const body = findings.find((x) => x.id === "diamond-country")!.body.join(" ");
+    expect(body).toContain(
+      "The other 2 are “Dai Dai”'s in Turkey (a label-issued plaque from Sony Music Türkiye) and in the United States (from the RIAA's Latin programme).",
+    );
+    expect(diamondsAtHome.length / diamondCerts.length).toBeGreaterThan(0.75);
   });
 
   it("the prose says 'every one' only while one country holds every one", () => {

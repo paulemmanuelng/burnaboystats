@@ -165,7 +165,7 @@ export function normalise(raw: URLSearchParams | SP): { sp: SP; query: [string, 
 
 // ── Shapes ──────────────────────────────────────────────────────────────────
 
-type PlaqueTop = { title: string; level: string; x: number; body?: string; source?: "label" | "announcement"; plus?: string };
+type PlaqueTop = { title: string; level: string; x: number; body?: string; source?: "label" | "announcement"; plus?: string; platinums?: number };
 
 /** A pill as chips.tsx prints it: the award's words, and the programme or
  *  issuer marker beside it. */
@@ -176,6 +176,7 @@ const plaqueOut = (top: PlaqueTop, country: string) => {
     level: top.level,
     x: top.x,
     ...(top.plus ? { plus: top.plus } : {}),
+    ...(top.platinums ? { platinums: top.platinums } : {}),
     ...(top.body ? { body: top.body } : {}),
     ...(top.source ? { source: top.source } : {}),
     label: awardLabel(top),
@@ -315,7 +316,7 @@ function countryBoardOut(code: string, includeFeatures: boolean) {
   const t = board.thresholds;
   const programmes = board.programs.filter((p) => p.program).map((p) => p.name);
   const records = board.programs.flatMap((x) => x.records).filter((r) => r.plaque.units !== null);
-  const multiplied = board.programs.some((x) => x.lines.some((l) => l.plaqueList.some((p) => p.x > 1 || !!p.plus)));
+  const multiplied = board.programs.some((x) => x.lines.some((l) => l.plaqueList.some((p) => p.x > 1 || !!p.plus || !!p.platinums)));
   const onBoard = (format?: CertFormat) => formatOnBoard(board, format);
   const byUnits = records
     .map((r) => ({ p: r.plaque, holders: r.holders.map((h) => ({ name: h.artist.name, featured: h.featured })) }))

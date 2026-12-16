@@ -99,7 +99,7 @@ describe("C-03: the 6,050,000 rebuttal says only what the registers say today", 
     // 935,000), the builder writes the RIAA clause the page printed until 7 Oct.
     const at6x = {
       ...dd,
-      byCountry: dd.byCountry.map((l) => (l.country === "US" && l.top ? { ...l, units: 360_000, top: { ...l.top, x: 6 } } : l)),
+      byCountry: dd.byCountry.map((l) => (l.country === "US" && l.top ? { ...l, units: 360_000, top: { ...l.top, level: "Platinum" as const, x: 6, platinums: undefined } } : l)),
     };
     expect(daiDaiRegisterClauses(at6x)).toEqual(["the RIAA's only certification is its Latin programme's 6× Platino, at least 360,000 units, not 935,000"]);
   });
@@ -125,7 +125,7 @@ describe("C-03: the 6,050,000 rebuttal says only what the registers say today", 
     const shipped =
       "Where a register does speak, it says less: the RIAA's only award is its Latin programme's 6× Platino, at least 360,000 units, not 935,000.";
     expect(contradictions(shipped)).toEqual([
-      "RIAA: says 6× Platino, holds 19× Platino",
+      "RIAA: says 6× Platino, holds Diamante (19× Platino)",
       "RIAA: says at least 360,000, prices 1,140,000",
       "RIAA: rebuts 935,000, but prices 1,140,000 — at or above it",
     ]);
@@ -135,7 +135,7 @@ describe("C-03: the 6,050,000 rebuttal says only what the registers say today", 
     const shipped =
       "Where a register does speak, it says less: the RIAA's only award is the Latin programme's 2× Platino, at least 120,000 units, not 935,000; the BPI's is Silver, at least 200,000, not 370,000; BVMI and Music Canada hold no award for the song.";
     expect(contradictions(shipped)).toEqual([
-      "RIAA: says 2× Platino, holds 19× Platino",
+      "RIAA: says 2× Platino, holds Diamante (19× Platino)",
       "RIAA: says at least 120,000, prices 1,140,000",
       "RIAA: rebuts 935,000, but prices 1,140,000 — at or above it",
       "BPI: says Silver, holds Gold",
@@ -705,16 +705,23 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     // 2026-12-16: IFPI Danmark's register read for the board ("Essence" Danish
     // Gold, Wizkid's and Tems's; docs/sweeps/targeted-sweep-2026-12-16.md).
     // Nothing of his changed, so only the stamp moves.
-    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "f457e9b127125179", stamp: "2026-12-16" });
+    // 2026-12-16 again: "Dai Dai"'s RIAA Latin plaque prints as Diamante (19×
+    // Platino) on Paul's ruling — no read, the same award, so CERTS_EDITED_ON
+    // moved (to the read's own day) and the fingerprint with it.
+    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "09cc17aab168ad57", stamp: "2026-12-16" });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,
-    // marked as the body's own chart.
+    // marked as the body's own chart (and the US plaque as it was stored then).
     const before = allItems.map((r) =>
       r.title === "Dai Dai"
         ? {
             ...r,
             certs: r.certs.map((c) =>
-              c.c === "DK" ? { c: c.c, level: c.level, source: "announcement" as const, announced: { via: "Hitlisten, its official chart, in week 38 of 2026" } } : c,
+              c.c === "DK"
+                ? { c: c.c, level: c.level, source: "announcement" as const, announced: { via: "Hitlisten, its official chart, in week 38 of 2026" } }
+                : c.c === "US"
+                  ? { c: c.c, level: "Platinum" as const, x: 19, body: "RIAA Latin" }
+                  : c,
             ),
           }
         : r,

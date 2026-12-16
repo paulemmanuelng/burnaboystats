@@ -72,7 +72,7 @@ describe("handoff checklist — data integrity", () => {
     expect(certCountryCount).toBe(Object.keys(CERT_COUNTRIES).length);
   });
 
-  it("splits into 8 Diamond / 112 Platinum / 101 Gold / 35 Silver", () => {
+  it("splits into 9 Diamond / 111 Platinum / 101 Gold / 35 Silver", () => {
     // 6 Aug 2026: “Dai Dai” Portugal upgraded Gold → Platinum (AFP week-31 PDF).
     const byLevel = (level: string) =>
       allItems.reduce((n, i) => n + i.certs.filter((c) => c.level === level).length, 0);
@@ -84,9 +84,11 @@ describe("handoff checklist — data integrity", () => {
     // anything BEYOND 7 — the design file that once showed 7 carried a typo,
     // and this is a different route to the same number.
     // 7 -> 8 on 7 Oct 2026: "Dai Dai" Turkey Diamond (Sony Music Türkiye,
-    // label-issued) — his first Diamond outside France. African Giant FR is
-    // still Platinum; the guard now stands for anything beyond 8.
-    expect(byLevel("Diamond")).toBe(8);
+    // label-issued) — his first Diamond outside France.
+    // 8 -> 9 on 16 Dec 2026: "Dai Dai" US, the RIAA Latin programme's 19×
+    // Platino, is a Diamond (Paul: a US award of 10× Platinum or more). African
+    // Giant FR is still Platinum; the guard now stands for anything beyond 9.
+    expect(byLevel("Diamond")).toBe(9);
     // 101 -> 100 and 96 -> 97 on 11 Sep 2026: "Ginger" in Switzerland was
     // carried as Platinum and IFPI Schweiz's register prints Gold, so one plaque
     // moved down a tier. The total is unchanged. Caught because the compare page
@@ -123,7 +125,8 @@ describe("handoff checklist — data integrity", () => {
     // (RMNZ, 2026-12-03), a new plaque: Gold 101 -> 102. Later the same day,
     // "Dai Dai" Italy Gold -> Platinum (FIMI, week 49/2026): Platinum 111 ->
     // 112, Gold 102 -> 101. An upgrade, so the total is unchanged.
-    expect(byLevel("Platinum")).toBe(112); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026)
+    // 16 Dec 2026: "Dai Dai" US leaves this tier for Diamond (above): 112 -> 111.
+    expect(byLevel("Platinum")).toBe(111); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026), − Dai Dai US (a Diamond, 16 Dec 2026)
     // 23 Sep 2026 (TCSN, 21 Feb 2026 capture): Gold 98 -> 103 — No Panic, Buy
     // You Life, 28 Grams and Born Winner new, "Ye" NG up from Silver. Silver
     // 31 -> 35 — No Sign of Weakness (the song), Change Your Mind, Empty

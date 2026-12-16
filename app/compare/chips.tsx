@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import styles from "./compare.module.css";
 import { countryMeta } from "../data/afrobeats";
 import { plaqueMarker } from "../lib/issuerMarker";
-import { awardLabel, plusWord } from "../lib/awardName";
+import { awardLabel, platinumsWord, plusWord } from "../lib/awardName";
 
 /**
  * The compare section's shared display atoms — the tier chip's class, the
@@ -41,16 +41,18 @@ export const keepParens = (title: string) => {
   return m ? <span>{m[1]}<span className={styles.nowrap}>{m[2]}</span></span> : title;
 };
 
-/** "3× Platinum", "16× Platino", "4× Platinum + Gold" — awardLabel, so the
- *  half step AMPROFON prints on top ("Platino & Oro") is never dropped. */
-export const plaque = (top: { level: string; x: number; body?: string; plus?: string } | null) =>
+/** "3× Platinum", "8× Platino", "4× Platinum + Gold", "Diamond (11×
+ *  Platinum)" — awardLabel, so neither the half step AMPROFON prints on top
+ *  ("Platino & Oro") nor a US Diamond's Platinum count is ever dropped. */
+export const plaque = (top: { level: string; x: number; body?: string; plus?: string; platinums?: number } | null) =>
   top ? awardLabel(top) : "";
 
 /** A chip's words, as `.tierWord` runs: "4× Platinum" and, where the body
  *  awarded a half step on top, "+ Gold" as a SECOND unbreakable run, with
  *  `after` (a "+2") riding on the last one. One run per half so a phone chip
  *  can wrap between them: "4× Platinum + Gold † ‡ §" as a single nowrap run
- *  ran 30px off a 390px screen on /compare's Mexico row.
+ *  ran 30px off a 390px screen on /compare's Mexico row. A US Diamond's count
+ *  splits the same way, "Diamond" and "(11× Platinum)".
  *
  *  `marks` (the † ‡ §) follow the last run behind an ordinary space, in one
  *  plain span with it: a phone chip with no room puts them on a line of their
@@ -70,7 +72,7 @@ export function PlaqueWords({
   marks,
   lead,
 }: {
-  top: { level: string; x: number; body?: string; plus?: string } | null;
+  top: { level: string; x: number; body?: string; plus?: string; platinums?: number } | null;
   after?: ReactNode;
   marks?: ReactNode;
   lead?: ReactNode;
@@ -79,12 +81,12 @@ export function PlaqueWords({
     const run = <span className={styles.tierWord}>{first && lead}{words}{after}</span>;
     return marks ? <span>{run}{" "}{marks}</span> : run;
   };
-  if (!top?.plus) return last(plaque(top), true);
-  const { plus: _half, ...main } = top;
+  if (!top?.plus && !top?.platinums) return last(plaque(top), true);
+  const { plus: _half, platinums: _count, ...main } = top;
   return (
     <>
       <span className={styles.tierWord}>{lead}{awardLabel(main)}</span>{" "}
-      {last(plusWord(top).trim(), false)}
+      {last(`${platinumsWord(top)}${plusWord(top)}`.trim(), false)}
     </>
   );
 }

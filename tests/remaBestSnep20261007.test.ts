@@ -71,7 +71,9 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
   });
 
   it("dates both chart-printing pages to the read, without moving verifiedOn", () => {
-    expect(AFROBEATS_EDITED_ON.rema).toBe("2026-10-07");
+    // 16 Dec 2026: his Russian row ("Calm Down", 16) names TopHit's radio chart,
+    // so his pages were edited again, with no read behind it.
+    expect(AFROBEATS_EDITED_ON.rema).toBe("2026-12-16");
     // The 7 Oct chart edit stamped both pages 2026-10-07 and left verifiedOn at
     // 2026-09-25. Paul's hand read of RiSA on 11 Nov 2026 ("Baby (Is It A
     // Crime)" 🇿🇦 Gold) moved verifiedOn past the edit, so the pages take that
@@ -82,9 +84,9 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
     // fan, relayed by Paul on 23 Nov 2026 ("Soundgasm" 🇵🇹 Gold,
     // AFROBEATS_VERIFIED_ON_33), again; and IFPI Danmark's register, read 25
     // Nov 2026 ("Calm Down" 🇩🇰 2× Platinum, AFROBEATS_VERIFIED_ON_34).
-    expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-10-07");
+    expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-12-16");
     expect(rema.verifiedOn).toBe("2026-11-25");
-    expect(chartPageStamp(rema)).toBe("2026-11-25");
+    expect(chartPageStamp(rema)).toBe("2026-12-16");
   });
 
   it("negative control: the lines that shipped before the read are gone", () => {

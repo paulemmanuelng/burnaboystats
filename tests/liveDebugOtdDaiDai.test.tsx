@@ -295,8 +295,9 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     // Portugal's 3× (AFP's week-44 TOP, "3PL", read 4 Nov 2026) leads the
     // multiples; Canada and Spain share the 2×.
     expect(plaqueX("PT")).toBe(3);
-    expect(plaqueSentence("en")).toContain(`${plaqueX("PT")}× Platinum in Portugal, ${plaqueX("CA")}× Platinum in Canada and Spain, ${plaqueX("US")}× Platinum (Latin) in the US`);
-    // Anchored to RIAA's database (award 454813, "19X PLATINO", 6 Oct 2026).
+    expect(plaqueSentence("en")).toContain(`Diamond (${plaqueX("US")}× Platinum, Latin) in the US, ${plaqueX("PT")}× Platinum in Portugal, ${plaqueX("CA")}× Platinum in Canada and Spain`);
+    // Anchored to RIAA's database (award 454813, "19X PLATINO", 6 Oct 2026); a
+    // Diamond with that count since 16 Dec 2026, so it follows the Diamonds.
     expect(plaqueX("US")).toBe(19);
     // Denmark's Gold (Hitlisten, 4 Oct 2026) is the newest Gold and closes the
     // list; Turkey's Diamond (7 Oct 2026, Sony Music Türkiye) joins France's,
@@ -329,9 +330,9 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
       "Tras cuatro semanas consecutivas bajó al N.º 3, y el 22 de agosto recuperó la cima por tres semanas —las listas del 22 y el 29 de agosto y del 5 de septiembre—: siete semanas en el número 1 en total. En el Global 200 Excl. US encadenó diez semanas seguidas en el número 1, del 4 de julio al 5 de septiembre.",
     );
     expect(body(d, 5)).toContain(`La canción ganó sus propias certificaciones: ${plaqueSentence("es")}.`);
-    // 19× is past MULTIPLE_ES's words, so the multiple prints as a figure (RIAA
-    // Latin, 6 Oct 2026; it read "séxtuple platino" at 6×).
-    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, triple platino en Portugal, doble platino en Canadá y España, 19× platino \(latino\) en Estados Unidos, .*, y oro en .*, el Reino Unido, Dinamarca y Nueva Zelanda$/);
+    // The RIAA Latin Diamante's count prints as a figure (6 Oct 2026; it read
+    // "séxtuple platino" at 6×, and "19× platino (latino)" until 16 Dec).
+    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, diamante \(19× platino, latino\) en Estados Unidos, triple platino en Portugal, doble platino en Canadá y España, .*, y oro en .*, el Reino Unido, Dinamarca y Nueva Zelanda$/);
     expect(plaqueSentence("es")).not.toContain("séxtuple platino");
   });
 

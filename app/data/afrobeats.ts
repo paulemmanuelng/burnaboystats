@@ -146,19 +146,27 @@ export type Tier = "Diamond" | "Platinum" | "Gold" | "Silver";
  *  template, which says "Platinum" for BOTH programmes. The badge asset, the
  *  tab and the detail panel are what designate the programme. */
 /**
- * US "ONE DANCE" AND "WAIT FOR U" CARRY RIAA'S PRINTED N× PLATINUM LEVEL (Paul, 21 Oct 2026).
+ * A US AWARD OF 10× PLATINUM OR MORE IS A DIAMOND, PRINTED WITH RIAA'S COUNT (Paul, 16 Dec 2026).
  *
- * History, in two lines: on 10 Sep 2026 both were raised to 11x Platinum from
- * RIAA's own reading and reverted the same hour; Paul held them at Diamond.
- * On 21 Oct 2026 Paul reversed that ("it should be x11 plat"), and this is why:
+ * "Diamond (11× Platinum)". Four rows: "One Dance" 15×, "Wait For U" 11×, and
+ * on RIAA's Latin programme, in its own words, "Santa" Diamante (16× Platino)
+ * and Burna Boy's "Dai Dai" Diamante (19× Platino), in certifications.ts. Each
+ * is { level: "Diamond", platinums: N }. Both halves are RIAA's:
+ * Diamond IS 10,000,000 units, ten Platinums (Latin: 600,000, ten Platinos), and
+ * its database files level 11 and level 15 under Diamond while printing the count.
+ * The plaque counts as a Diamond and is priced at the count, so no units moved
+ * when the words did. US only: a body with no Diamond of its own keeps its
+ * multiple ("11× Platinum" in New Zealand for the same "One Dance").
+ *
+ * History, in three lines: on 10 Sep 2026 both standard rows were raised to 11x
+ * Platinum from RIAA's own reading and reverted the same hour, held at a plain
+ * Diamond. On 21 Oct 2026 Paul reversed that ("it should be x11 plat"), because
+ * a plain Diamond prices at 10,000,000 and loses what RIAA prints. On 16 Dec
+ * 2026 he took both: the Diamond, and the count in brackets after it.
  *
  * On 21 Oct 2026 RIAA printed 11X PLATINUM for both (One Dance rose to 15X on
- * 23 Oct 2026, below), and the site records each plaque at its
- * CURRENT level as the body prints it. RIAA's ladder does not stop at Diamond:
- * Diamond IS 10,000,000 units, and a record past 11,000,000 is printed
- * "11X PLATINUM" — Diamond was an earlier rung. So each is now priced at
- * 11 × 1,000,000 = 11,000,000 units, not 10,000,000. Read at riaa.com
- * (tab_active=default-award) on 21 Oct 2026:
+ * 23 Oct 2026, below). Each is priced at its count × 1,000,000 units. Read at
+ * riaa.com (tab_active=default-award) on 21 Oct 2026:
  *
  *   se=one+dance  row default_424119  DRAKE | ONE DANCE (FEAT. WIZKID & KYLA)
  *                 | YOUNG MONEY / CASH MONEY / REPUBLIC RECORDS | SINGLE |
@@ -168,16 +176,15 @@ export type Tier = "Diamond" | "Platinum" | "Gold" | "Silver";
  *                 | EPIC/FREEBANDZ | SINGLE | July 16, 2026 | badge 11_big.png,
  *                 alt "badge DI level 11", title "11X Platinum"
  *
- * What moved with it: the board holds no US Diamond; Tems holds no Diamond;
- * Wizkid's hook counts "One Dance"'s Diamonds from the row (four: CA, DE, FR,
- * BR, separate bodies with their own Diamond thresholds), and Tems' hook reads
- * her US level from the row too. tests/riaa11xPlatinum.test.ts guards both.
+ * Two hooks read these rows: Wizkid's counts "One Dance"'s Diamonds (five: US,
+ * CA, DE, FR, BR, separate bodies with their own Diamond thresholds), and Tems'
+ * prints her US level. tests/usDiamond.test.ts guards both.
  *
  * 23 Oct 2026: RIAA certified "One Dance" 15X PLATINUM — row default_455530
  * (it replaces default_424119), certification date October 23, 2026, badge
- * 15_big.png, alt "badge DI level 15" — so it now reads 15× Platinum, priced
- * 15 × 1,000,000 = 15,000,000 units; "Wait For U" re-read the same day, still
- * default_451587 at level 11.
+ * 15_big.png, alt "badge DI level 15" — so it is priced 15 × 1,000,000 =
+ * 15,000,000 units; "Wait For U" re-read the same day, still default_451587 at
+ * level 11.
  */
 /**
  * "ESSENCE" IN SOUTH AFRICA IS 3x PLATINUM ON BOTH ARTISTS' ROWS (10 Sep 2026).
@@ -208,6 +215,15 @@ export interface AfroCert {
    *  AMPROFON rows only, until another body's notation needs it —
    *  tests/plusTier.test.tsx holds that. */
   plus?: Tier;
+  /** A US Diamond's Platinum count, as the RIAA prints it: Wait For U is
+   *  { c: "US", level: "Diamond", platinums: 11 } and reads "Diamond (11×
+   *  Platinum)" (app/lib/awardName.ts awardLabel). Paul, 16 Dec 2026: every US
+   *  award of 10× Platinum or more. The plaque counts as a Diamond, and is
+   *  priced at the count, 11 × 1,000,000, never as one 10,000,000 Diamond
+   *  (certUnits.unitsForCert). Never beside `x`, which would multiply the
+   *  Diamond. US rows only, the RIAA's two programmes; 9× and under stay
+   *  { level: "Platinum", x: 9 } — tests/usDiamond.test.ts holds that. */
+  platinums?: number;
   body?: string;
   /** "label" when the evidence is a LABEL-ISSUED plaque the artist shared, not
    *  a row in the certifying body's register — counted on the owner's ruling of
@@ -846,7 +862,12 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // an open-run chart note (above).
   // 6 Oct 2026: "Isaka (6AM)" refiled as a featured appearance (afrobeatsB-02),
   // then a lead single again by Rule C on 7 Oct (note above).
-  tems: "2026-10-07",
+  // 16 Dec 2026, here and on Wizkid, Ayra Starr and Rema below: US awards of 10×
+  // Platinum or more print as Diamond with the RIAA's count ("Diamond (11×
+  // Platinum)"; the note above the board), and the four artists' Russian chart
+  // rows name TopHit's radio chart (CHART_BODY_OVERRIDES). No plaque or peak
+  // changed, so verifiedOn stays put.
+  tems: "2026-12-16",
   tyla: "2026-10-05",
   "fireboy-dml": "2026-10-07",
   bnxn: "2026-10-07",
@@ -861,9 +882,9 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // country boards that list his plaques move to 7 Oct too, though those print
   // plaques only (no chart-only stamp exists yet; the 5 Oct chart-note edits
   // above work the same way).
-  rema: "2026-10-07",
-  wizkid: "2026-10-07",
-  "ayra-starr": "2026-10-07",
+  rema: "2026-12-16",
+  wizkid: "2026-12-16",
+  "ayra-starr": "2026-12-16",
   "omah-lay": "2026-10-07",
   "kizz-daniel": "2026-10-07",
   ruger: "2026-10-07",
@@ -1370,9 +1391,9 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Ayodeji Ibrahim Balogun",
     country: "Nigeria",
     flag: "🇳🇬",
-    // Counted from the "One Dance" row, not typed: it read "five" while RIAA's
-    // award was held at Diamond, and four since it is 11x Platinum (21 Oct 2026)
-    // — still four at RIAA's 15x Platinum (23 Oct 2026).
+    // Counted from the "One Dance" row, not typed: "four" while the US award was
+    // stored as 11x, then 15x Platinum (21 Oct 2026), and five since it is
+    // Diamond (15× Platinum) (16 Dec 2026).
     get hook() {
       return `“One Dance” is Diamond in ${diamondCountriesOf(this, "One Dance")} — the deepest certification count on this board after Burna Boy.`;
     },
@@ -1499,11 +1520,11 @@ export const afrobeatsArtists: AfroArtist[] = [
       // re-read 4 Oct 2026 after a fan's correction on X. One award in
       // AMPROFON's combined notation, so the Oro rides as `plus` (one plaque,
       // Platinum class); it was stored as plain 4x Platinum until then.
-      // US IS 15x PLATINUM, as RIAA prints it (row default_455530, certified
-      // October 23, 2026, read 23 Oct 2026; 11x from 21 Oct 2026, row
-      // default_424119, and Diamond until Paul's ruling that day). See the block
-      // at the top.
-      { title: "One Dance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/56bdb7a86a27fadb96332c0c8f1b8e81/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 15 }, { c: "CA", level: "Diamond" }, { c: "DE", level: "Diamond" }, { c: "FR", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "AU", level: "Platinum", x: 17 }, { c: "NZ", level: "Platinum", x: 11 }, { c: "UK", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 8 }, { c: "SE", level: "Platinum", x: 7 }, { c: "IT", level: "Platinum", x: 6 }, { c: "ES", level: "Platinum", x: 5 }, { c: "DK", level: "Platinum", x: 6 }, { c: "MX", level: "Platinum", x: 4, plus: "Gold" }, { c: "BE", level: "Platinum", x: 3 }, { c: "PL", level: "Platinum", x: 3 }, { c: "GR", level: "Platinum", x: 3 }] },
+      // US IS DIAMOND (15× PLATINUM): RIAA prints 15X PLATINUM (row
+      // default_455530, certified October 23, 2026, read 23 Oct 2026; 11x from
+      // 21 Oct 2026, row default_424119), and 10× and over is a Diamond (Paul,
+      // 16 Dec 2026). See the block at the top.
+      { title: "One Dance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/56bdb7a86a27fadb96332c0c8f1b8e81/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 15 }, { c: "CA", level: "Diamond" }, { c: "DE", level: "Diamond" }, { c: "FR", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "AU", level: "Platinum", x: 17 }, { c: "NZ", level: "Platinum", x: 11 }, { c: "UK", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 8 }, { c: "SE", level: "Platinum", x: 7 }, { c: "IT", level: "Platinum", x: 6 }, { c: "ES", level: "Platinum", x: 5 }, { c: "DK", level: "Platinum", x: 6 }, { c: "MX", level: "Platinum", x: 4, plus: "Gold" }, { c: "BE", level: "Platinum", x: 3 }, { c: "PL", level: "Platinum", x: 3 }, { c: "GR", level: "Platinum", x: 3 }] },
       // CA Gold → Platinum, 20 Nov 2026 — Music Canada's own register: "November
       // 20, 2026 | Platinum Single | Chris Brown, Wizkid | Call Me Every Day | RCA
       // Records / Sony Music Entertainment Canada Inc.", award 90135; the Gold of
@@ -2152,11 +2173,12 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Temilade Openiyi",
     country: "Nigeria",
     flag: "🇳🇬",
-    // The level is read from the "Wait For U" row, not typed: it read "a US
-    // Diamond" until RIAA's 11x Platinum was taken (21 Oct 2026). "Only two"
-    // (with Wizkid's "One Dance") is guarded in tests/riaa11xPlatinum.test.ts.
+    // The level is read from the "Wait For U" row, not typed. "Only two" (with
+    // Wizkid's "One Dance") counts certifications past 10,000,000 units, not US
+    // Diamonds: "Santa" and "Dai Dai" are the RIAA Latin programme's Diamantes,
+    // at 600,000 units and up. Guarded in tests/usDiamond.test.ts.
     get hook() {
-      return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two on this board with a US certification past Diamond.`;
+      return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two US certifications on this board past 10,000,000 units.`;
     },
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
     wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",
@@ -2194,7 +2216,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Raindance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/02552930a9bbf685ec4f683ff0ca2029/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 3 }, { c: "BR", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum", x: 2 }, { c: "FR", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NL", level: "Platinum" }, { c: "NZ", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "SK", level: "Platinum" }, { c: "ZA", level: "Platinum" }, { c: "NG", level: "Platinum", x: 2, source: "announcement", announced: { via: "its own news site", on: "2026-10-15" } }, { c: "IT", level: "Gold" }, { c: "PL", level: "Gold" }, { c: "CZ", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "DE", level: "Gold" }] },
       // US IS 11x PLATINUM, as RIAA prints it (row default_451587, certified
       // 16 Jul 2026, read 21 Oct 2026; Diamond until Paul's ruling that day).
-      { title: "Wait For U", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d1bd3da6698dd5eafc5b4514317039c4/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 11 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "UK", level: "Platinum", x: 2 }, { c: "CA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 2 }, { c: "DK", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "AT", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "PL", level: "Gold" }] },
+      { title: "Wait For U", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/d1bd3da6698dd5eafc5b4514317039c4/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 11 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "UK", level: "Platinum", x: 2 }, { c: "CA", level: "Platinum", x: 2 }, { c: "NG", level: "Platinum", x: 2 }, { c: "AU", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 2 }, { c: "DK", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "AT", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "PL", level: "Gold" }] },
       // PT Gold, certified 25 Jul 2025 — AFP/Audiogest's emailed replies to a
       // fan's enquiry, signed by its Operations Specialist and relayed by Paul
       // on 20–21 Nov 2026: "Essence was certified Gold in Portugal on 25 July
@@ -2432,7 +2454,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       // (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md). A
       // new plaque; Portugal was hers already ("Santa").
       { title: "Rush", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a73bed954d61b52564118ac926925d76/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "NG", level: "Platinum", x: 3 }, { c: "US", level: "Platinum" }, { c: "UK", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "ES", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "PT", level: "Platinum" }] },
-      { title: "Santa", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 16, body: "RIAA Latin" }, { c: "ES", level: "Platinum", x: 5 }, { c: "MX", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "IT", level: "Gold" }] },
+      { title: "Santa", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 16, body: "RIAA Latin" }, { c: "ES", level: "Platinum", x: 5 }, { c: "MX", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "IT", level: "Gold" }] },
       { title: "Bloody Samaritan", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6811d7a880826af2be69b81686f629f2/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Silver" }] },
       // 4 Nov 2026 — FR Or, SNEP's own list (snepmusique.com/les-certifications/):
       // "Singles | COMMAS | AYRA STARR | Or | sortie 01/02/2024 | constat
@@ -3815,6 +3837,15 @@ const CHART_BODY_OVERRIDES: Record<string, string> = {
   // Ecuador Songs (ayra-starr-chart-peaks-v1.md, rema-chart-peaks-v1.md), so
   // the label has to name the chart they came from.
   EC: "Billboard Ecuador Songs",
+  // Russia, added 16 Dec 2026. charts.ts names the TopHit STREAMING chart, where
+  // Burna Boy's own row was read; the board's four Russian rows — Wizkid's
+  // "Pongo" (29), Rema's "Calm Down" (16), Tems' "Raindance" (8) and Ayra
+  // Starr's "Good Feelings" (82) — were read from TopHit's Top Radio Hits, as
+  // each artist's chart-peaks document says. So four radio peaks were published
+  // as "TopHit streaming", until a fan asked which chart "Pongo"'s came from.
+  // It gives charts.ts's reason for Russia, not the other radio charts' "no other
+  // national chart": his row is on TopHit's streaming chart, so there is one.
+  RU: "TopHit Top Radio Hits (airplay — no industry chart since 2022)",
 };
 
 /** Resolves the body that published the CHART a peak was read from.
@@ -3844,10 +3875,10 @@ export const chartCountryMeta = (
 };
 
 // ── Derived ────────────────────────────────────────────────────────────────
-/** "four countries": the countries a release is certified Diamond in, counted
- *  from its own row. Wizkid's hook typed "five" and went false the day RIAA's
- *  "One Dance" was taken at 11x Platinum (21 Oct 2026). Declared as functions
- *  so the hooks that read them never meet them uninitialised. */
+/** "five countries": the countries a release is certified Diamond in, counted
+ *  from its own row. Wizkid's hook typed the number and went false the day the
+ *  US award was restored to its count (21 Oct 2026). Declared as functions so
+ *  the hooks that read them never meet them uninitialised. */
 export function diamondCountriesOf(a: { releases: readonly AfroRelease[] }, title: string): string {
   const certs = a.releases.find((r) => r.title === title)?.certs ?? [];
   const n = new Set(certs.filter((c) => c.level === "Diamond").map((c) => c.c)).size;
@@ -3862,7 +3893,7 @@ export function certsAcrossCountriesOf(a: { releases: readonly AfroRelease[] }):
   const countries = new Set(a.releases.flatMap((r) => r.certs.map((c) => c.c))).size;
   return `${count(n, "certification", "certifications")} across ${cardinalWord(countries)} ${plural(countries, "country", "countries")}`;
 }
-/** A release's US plaque in the site's own words ("11× Platinum"), for a hook. */
+/** A release's US plaque in the site's own words ("Diamond (11× Platinum)"), for a hook. */
 export function usLevelOf(a: { releases: readonly AfroRelease[] }, title: string): string {
   const us = a.releases.find((r) => r.title === title)?.certs.find((c) => c.c === "US");
   if (!us) throw new Error(`${title} holds no US plaque`);

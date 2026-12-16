@@ -437,7 +437,7 @@ export function CountryBoardView({
   // on the board — the Czech card carried it above a single Gold. A half step
   // on top (AMPROFON's "Platino & Oro") leans on the same stacking rule, as in
   // certUnits.plaqueNotes.
-  const multiplied = board.programs.some((x) => x.lines.some((l) => l.plaqueList.some((p) => p.x > 1 || !!p.plus)));
+  const multiplied = board.programs.some((x) => x.lines.some((l) => l.plaqueList.some((p) => p.x > 1 || !!p.plus || !!p.platinums)));
   const onBoard = (format?: CertFormat) => formatOnBoard(board, format);
   // The programme's name sits BEFORE its <dl>, not inside it: a <p> is not
   // allowed in a definition list, and the two-programme US card failed as one.

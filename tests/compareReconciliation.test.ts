@@ -27,6 +27,10 @@ describe("the compare page counts what the certifications pages count", () => {
     for (const { r, c } of certs) {
       const shown = Number(plaqueLabel(c).match(/^(\d+)×/)?.[1] ?? 1);
       expect(c.x ?? 1, `${r.title} ${c.c}: label says ${shown}×`).toBe(shown);
+      // A US Diamond prints its Platinum count in brackets, "Diamond (11×
+      // Platinum)" (Paul, 16 Dec 2026), and the engine prices that count.
+      const bracketed = Number(plaqueLabel(c).match(/ \((\d+)× Platin(?:um|o)\)/)?.[1] ?? 0);
+      expect(c.platinums ?? 0, `${r.title} ${c.c}: brackets say ${bracketed}×`).toBe(bracketed);
       const u = unitsForCert(c, r.format);
       if (u.units !== null) {
         // N × the tier, plus one of the lower tier where the body awarded a
@@ -34,17 +38,18 @@ describe("the compare page counts what the certifications pages count", () => {
         // Taken at the tier's EXACT level and floored once (5 Oct 2026): ČNS
         // IFPI's 2× Platinum is floor(2 × 5,000,000 / 222) = 45,045, where
         // twice the floored level is 45,044.
-        const { plus, ...main } = c;
-        const base = exactThresholdFor(c.c, r.format, c.level, c.body)!;
+        const { plus, platinums, ...main } = c;
+        const [level, times] = platinums ? (["Platinum", platinums] as const) : ([c.level, c.x ?? 1] as const);
+        const base = exactThresholdFor(c.c, r.format, level, c.body)!;
         const half = plus ? exactThresholdFor(c.c, r.format, plus, c.body)! : { num: 0, den: base.den };
         expect(half.den, `${r.title} ${c.c}: one scale`).toBe(base.den);
-        expect(u.units, `${r.title} ${c.c}: N × tier (+ half step)`).toBe(Math.floor((base.num * (c.x ?? 1) + half.num) / base.den));
+        expect(u.units, `${r.title} ${c.c}: N × tier (+ half step)`).toBe(Math.floor((base.num * times + half.num) / base.den));
         // …and where the level is a whole number of units, that is N × the
         // floored tier exactly, as it always was.
         if (base.den === 1) {
-          const whole = unitsForCert({ ...main, x: 1 }, r.format).units!;
+          const whole = unitsForCert({ ...main, level, x: 1 }, r.format).units!;
           const halfUnits = plus ? unitsForCert({ ...main, level: plus, x: 1 }, r.format).units! : 0;
-          expect(u.units).toBe(whole * (c.x ?? 1) + halfUnits);
+          expect(u.units).toBe(whole * times + halfUnits);
         }
       }
     }

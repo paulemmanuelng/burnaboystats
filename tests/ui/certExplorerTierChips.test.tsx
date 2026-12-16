@@ -91,9 +91,9 @@ describe("the desktop Tier row offers only the tiers the page holds", () => {
 
 describe("the row follows the switches", () => {
   // Every Wizkid Diamond is on a featured appearance ("One Dance", "Bella") —
-  // read from the data so the case outlives a new plaque. (Tems held one
-  // Diamond, "Wait For U", until 21 Oct 2026, when it became 11× Platinum as
-  // RIAA prints it.)
+  // read from the data so the case outlives a new plaque. (Tems' one Diamond,
+  // "Wait For U", read 11× Platinum from 21 Oct to 16 Dec 2026; it is a
+  // Diamond again, printed with RIAA's count.)
   const wizkid = artistBySlug("wizkid")!;
   const diamondRows = wizkid.releases.filter((r) => r.certs.some((c) => c.level === "Diamond"));
 

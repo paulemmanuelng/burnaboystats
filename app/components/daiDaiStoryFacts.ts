@@ -84,23 +84,21 @@ export function proseCountry(code: string, lang: StoryLang): string {
 
 /**
  * Every plaque, by tier, in the plaque wall's own grouping and order:
- * "Diamond in France, 2× Platinum in Canada, 19× Platinum (Latin) in the US,
- * Platinum in Spain, …, and Silver in the UK" · "diamante en Francia, doble
- * platino en Canadá, 19× platino (latino) en Estados Unidos, …, y plata en el
- * Reino Unido" — past MULTIPLE_ES's words, the multiple prints as a figure.
+ * "Diamond in France, Diamond (19× Platinum, Latin) in the US, 2× Platinum in
+ * Canada, Platinum in Spain, …, and Silver in the UK" · "diamante en Francia,
+ * diamante (19× platino, latino) en Estados Unidos, doble platino en Canadá, …,
+ * y plata en el Reino Unido" — past MULTIPLE_ES's words, a multiple prints as a
+ * figure.
  */
 export function plaqueSentence(lang: StoryLang): string {
   const groups = plaqueGroups().map((g) => {
-    const tier = TIER_WORDS[lang][g.tier.toLowerCase() as Lowercase<Tier>];
+    const word = (t: Tier) => TIER_WORDS[lang][t.toLowerCase() as Lowercase<Tier>];
+    const tier = word(g.tier);
     const name = g.x > 1 ? (lang === "es" ? `${MULTIPLE_ES[g.x] ?? `${g.x}×`} ${tier}` : `${g.x}× ${tier}`) : tier;
-    const programme = g.programme
-      ? /latin/i.test(g.programme)
-        ? lang === "es"
-          ? " (latino)"
-          : " (Latin)"
-        : ` (${g.programme})`
-      : "";
-    return `${name}${programme} ${lang === "es" ? "en" : "in"} ${listJoin(g.codes.map((c) => proseCountry(c, lang)), lang)}`;
+    const programme = g.programme ? (/latin/i.test(g.programme) ? (lang === "es" ? "latino" : "Latin") : g.programme) : "";
+    // In one pair of brackets: a US Diamond's Platinum count, then the programme.
+    const inside = [g.platinums ? `${g.platinums}× ${word("Platinum")}` : "", programme].filter(Boolean).join(", ");
+    return `${name}${inside ? ` (${inside})` : ""} ${lang === "es" ? "en" : "in"} ${listJoin(g.codes.map((c) => proseCountry(c, lang)), lang)}`;
   });
   if (groups.length < 2) return groups.join("");
   const last = groups[groups.length - 1];

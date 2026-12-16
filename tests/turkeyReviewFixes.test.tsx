@@ -127,11 +127,12 @@ describe("/compare/in/turkey", () => {
 });
 
 describe("Diamond copy that Turkey's one plaque made false", () => {
-  it("/records/visualized groups the eight Diamonds by where they were awarded", () => {
-    expect(diamondCerts).toHaveLength(8);
+  it("/records/visualized groups the nine Diamonds by where they were awarded", () => {
+    // Eight until 16 Dec 2026, when "Dai Dai"'s US award became a Diamond.
+    expect(diamondCerts).toHaveLength(9);
     const t = textOf(renderToStaticMarkup(<VisualizedPage />));
     expect(t).toContain(
-      "crowned by 8 Diamond certifications (Dai Dai in France and Turkey; Last Last, On the Low, Gbona, Location, Be Honest and Jerusalema (Remix) in France).",
+      "crowned by 9 Diamond certifications (Dai Dai in France, Turkey and the United States; Last Last, On the Low, Gbona, Location, Be Honest and Jerusalema (Remix) in France).",
     );
     // Negative control: seven titles for eight awards, "all in France and Turkey".
     expect(t).not.toContain("Be Honest and Jerusalema (Remix), all in France and Turkey)");

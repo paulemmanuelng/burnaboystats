@@ -37,7 +37,7 @@ import { diamondCerts } from "../../lib/analysis";
    in France and Turkey; Last Last, … in France". */
 const andJoin = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : (xs[0] ?? ""));
 const diamondTitles = [...new Set(diamondCerts.map((d) => d.title))];
-const diamondWhere = new Map(diamondTitles.map((t) => [t, andJoin([...new Set(diamondCerts.filter((d) => d.title === t).map((d) => d.country))])]));
+const diamondWhere = new Map(diamondTitles.map((t) => [t, andJoin([...new Set(diamondCerts.filter((d) => d.title === t).map((d) => countryInSentence(d.country)))])]));
 const diamondGroups = [...new Set(diamondWhere.values())].map((where) => ({
   where,
   titles: diamondTitles.filter((t) => diamondWhere.get(t) === where),
@@ -54,6 +54,7 @@ import { A2_TO_ISO } from "../../lib/isoCodes";
 import { LIVE_CADENCE } from "../../lib/liveChartMeta";
 import { shortStamp } from "../../lib/dates";
 import { bodyOwner } from "../../lib/certCountry";
+import { countryInSentence } from "../../lib/revenueByCountry";
 
 export const metadata = pageMetadata({
   title: "Burna Boy, Visualized — Career Stats in Charts",

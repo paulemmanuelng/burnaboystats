@@ -35,14 +35,14 @@ const EXPECTED = {
   asake: { total: 82, diamond: 0 }, // 14 Nov 2026: 80 -> 82, + "Work of Art" and "Mr. Money With The Vibe" 🇳🇬 9× Platinum, TurnTable's own articles 2178 and 2260 counted as TCSN's announcement (Paul's ruling), album levels
   "omah-lay": { total: 63, diamond: 2 }, // 14 Nov 2026: "With You" 🇳🇬 4× → 5× Platinum (TurnTable's own article 2242, Paul's ruling), an upgrade in place, so the total holds; + "understand" 🇵🇹 Ouro, AFP March 2026 card; 2 Oct 2026: + "Bad Influence" 🇳🇬 2× Platinum (TCSN files it under "Asake"; Paul's ruling)
   "seyi-vibez": { total: 102, diamond: 0 },
-  wizkid: { total: 163, diamond: 5 }, // 16 Dec 2026: 162 -> 163, + "Essence" 🇩🇰 Gold (IFPI Danmark, 08.12.2026), no new country; 21 Nov 2026: 161 -> 162, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 20 Nov 2026: 160 -> 161, + "Fever" 🇨🇦 Gold (Music Canada, November 20, 2026), a new plaque; "Ginger" and "Call Me Every Day" 🇨🇦 Gold → Platinum the same day, upgrades in place; 13 Nov 2026: + "Boom" 🇳🇴 2× Platinum (IFPI Norway, 04/11/2026), a new plaque and a new country; 23 Oct 2026: "One Dance" 🇺🇸 11× → 15× Platinum (RIAA row default_455530), an upgrade in place, so the total and the Diamond count hold; 21 Oct 2026: 6 -> 5, "One Dance" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), an upgrade in place, so the total holds; 2 Oct 2026: "One Dance" 🇳🇿 10× → 11× and 🇩🇰 5× → 6× are upgrades, so the total holds; 23 Sep 2026: + "Boom" 🇩🇰 Platin ⚠ (IFPI Danmark truncates the credit; Paul's ruling); 28 Sep 2026: + "Glow in the Dark" 🇬🇧 Silver (BPI, 04.09.2026), read by the owner on the register; + "System" (Dave ft. Wizkid) 🇬🇧 Gold (BPI, 04.10.2024, filed under DAVE alone — Paul's ruling, as with "Boom")
+  wizkid: { total: 163, diamond: 6 }, // 16 Dec 2026: Diamond 5 -> 6, "One Dance" 🇺🇸 15× Platinum -> Diamond (15× Platinum) (Paul's ruling: a US award of 10× or more is a Diamond), the total holds; 162 -> 163, + "Essence" 🇩🇰 Gold (IFPI Danmark, 08.12.2026), no new country; 21 Nov 2026: 161 -> 162, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 20 Nov 2026: 160 -> 161, + "Fever" 🇨🇦 Gold (Music Canada, November 20, 2026), a new plaque; "Ginger" and "Call Me Every Day" 🇨🇦 Gold → Platinum the same day, upgrades in place; 13 Nov 2026: + "Boom" 🇳🇴 2× Platinum (IFPI Norway, 04/11/2026), a new plaque and a new country; 23 Oct 2026: "One Dance" 🇺🇸 11× → 15× Platinum (RIAA row default_455530), an upgrade in place, so the total and the Diamond count hold; 21 Oct 2026: 6 -> 5, "One Dance" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), an upgrade in place, so the total holds; 2 Oct 2026: "One Dance" 🇳🇿 10× → 11× and 🇩🇰 5× → 6× are upgrades, so the total holds; 23 Sep 2026: + "Boom" 🇩🇰 Platin ⚠ (IFPI Danmark truncates the credit; Paul's ruling); 28 Sep 2026: + "Glow in the Dark" 🇬🇧 Silver (BPI, 04.09.2026), read by the owner on the register; + "System" (Dave ft. Wizkid) 🇬🇧 Gold (BPI, 04.10.2024, filed under DAVE alone — Paul's ruling, as with "Boom")
   victony: { total: 24, diamond: 0 }, // + "Soweto" 🇫🇷 Or, SNEP constat 27 Aug 2026
   "fireboy-dml": { total: 37, diamond: 1 }, // 13 Dec 2026: 36 -> 37, + "Playboy" 🇬🇧 Silver (BPI, 27.11.2026: the register's own card, read by Paul by hand), no new country
   davido: { total: 92, diamond: 0 }, // 14 Nov 2026: 91 -> 92, + "B4 B4" 🇳🇬 Silver (TurnTable's own article 2241); "With You" 4× → 5× and "Fem" Gold → Platinum (2242; 2186's 2× is the higher reading, so Platinum) are upgrades in place — TurnTable's own articles, Paul's ruling
   rema: { total: 88, diamond: 5 }, // 23 Nov 2026: 87 -> 88, + "Soundgasm" 🇵🇹 Gold (Audiogest's emailed answer to a fan, relayed by Paul; his ruling of 21 Nov 2026); 15 Nov 2026: 86 -> 87, + "Secondhand" 🇦🇺 Gold (ARIA's year-to-date singles list, "Don Toliver | Secondhand | WAR | GOLD": filed under the lead act alone, counted on Paul's ruling of 28 Sep 2026, as with Wizkid's "System"); 11 Nov 2026: 85 -> 86, + "Baby (Is It A Crime)" 🇿🇦 Gold (RiSA, 2026-10-06, read by Paul by hand), South Africa his 24th country; + "Secondhand" 🇵🇹 Ouro, AFP's own July 2026 award card; 23 Sep 2026: + "Calm Down" 🇨🇿 Gold and 🇸🇰 Platinum (ČNS IFPI chart badges), + "Smooth Criminal" 🇳🇬 Gold (TCSN 21 Feb 2026 capture)
-  tems: { total: 80, diamond: 0 }, // 16 Dec 2026: 79 -> 80, + "Essence" 🇩🇰 Gold (IFPI Danmark, 08.12.2026), no new country; 21 Nov 2026: 78 -> 79, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 14 Nov 2026: "Raindance" 🇳🇬 Gold → 2× Platinum (TurnTable's own article 2297, Paul's ruling), an upgrade in place, so the total holds; 4 Nov 2026: 76 -> 78, + "Raindance" 🇪🇸 Oro (Promusicae 2026 week 44) and 🇩🇪 Gold (BVMI, 2026), Germany her 22nd country; 21 Oct 2026: 1 -> 0, "Wait For U" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), so the total holds; 3 Oct 2026: + "No.1" (Tyla ft. Tems) 🇿🇦 Gold, a disc on Sony Music Africa's framed award to Tyla — a label plaque, not a RiSA row, on Paul's ruling, counted for Tems as a featured credit; + "Fountains" 🇵🇹 Ouro (AFP March 2026 card), + "Love Me JeJe" 🇵🇹 Ouro (May 2026 card, read 18 Sep); 23 Sep 2026: "Raindance" + 🇨🇿 Gold, 🇸🇰 Platinum (ČNS IFPI), 🇿🇦 Platinum (RiSA)
+  tems: { total: 80, diamond: 1 }, // 16 Dec 2026: Diamond 0 -> 1, "Wait For U" 🇺🇸 11× Platinum -> Diamond (11× Platinum) (Paul's ruling), the total holds; 79 -> 80, + "Essence" 🇩🇰 Gold (IFPI Danmark, 08.12.2026), no new country; 21 Nov 2026: 78 -> 79, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 14 Nov 2026: "Raindance" 🇳🇬 Gold → 2× Platinum (TurnTable's own article 2297, Paul's ruling), an upgrade in place, so the total holds; 4 Nov 2026: 76 -> 78, + "Raindance" 🇪🇸 Oro (Promusicae 2026 week 44) and 🇩🇪 Gold (BVMI, 2026), Germany her 22nd country; 21 Oct 2026: 1 -> 0, "Wait For U" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), so the total holds; 3 Oct 2026: + "No.1" (Tyla ft. Tems) 🇿🇦 Gold, a disc on Sony Music Africa's framed award to Tyla — a label plaque, not a RiSA row, on Paul's ruling, counted for Tems as a featured credit; + "Fountains" 🇵🇹 Ouro (AFP March 2026 card), + "Love Me JeJe" 🇵🇹 Ouro (May 2026 card, read 18 Sep); 23 Sep 2026: "Raindance" + 🇨🇿 Gold, 🇸🇰 Platinum (ČNS IFPI), 🇿🇦 Platinum (RiSA)
   tyla: { total: 80, diamond: 3 }, // 16 Dec 2026: 76 -> 80, + "Is It" 🇿🇦 Platinum and + "She Did It Again", "That Girl" and "Is It Love" 🇿🇦 Gold (Sony Music Africa's own Instagram video of 8 Dec 2026, label plaques on Paul's rulings of 3 Oct 2026), no new country; "Chanel" 🇿🇦 Gold -> 2× Platinum in the same post is an upgrade in place; 7 Oct 2026: + "Water" 🇹🇷 3× Diamond, Epic Records' TYLA plaque — a label plaque in a market with no register, on Paul's ruling (Turkey); 3 Oct 2026: + "Chanel" 🇿🇦 Gold, Sony Music Africa's own X post of 8 Jan 2026 — a label plaque, not a RiSA row, on Paul's rulings; + "Tyla" (album) 🇫🇷 Or, SNEP's own announcement on its X account (6 Apr 2026), a row its database does not list; + nine 🇿🇦 plaques from Sony Music Africa's framed award (Water 5×, Truth or Dare 3×, Jump, Art and the album Platinum; Push 2 Start, No.1, Safer and Water (Remix) Gold) — a label plaque, not a RiSA row, counted on Paul's ruling (the AKA "All Eyes on Me" precedent); + "Chanel" 🇧🇪 Goud, Ultratop 2026 list (10 Aug 2026), read 19 Sep 2026; 23 Sep 2026: + "Tyla" 🇸🇪 Guld (cert.nr 11311); "Water" 🇸🇪 Guld → Platina is an upgrade
-  "ayra-starr": { total: 47, diamond: 3 }, // 9 Dec 2026: Diamond 2 -> 3, "No Love" 🇫🇷 Or -> Diamant (SNEP's own X post of 23 Sep 2024, Paul's ruling), the total holds; 21 Nov 2026: 46 -> 47, + "Rush" 🇵🇹 Platinum (Audiogest's emailed answer to a fan, awarded 11 Aug 2025, relayed by Paul; his ruling); 14 Nov 2026: 45 -> 46, + "treat u right" 🇳🇬 Gold (TurnTable's own article 2241, Paul's ruling); 11 Nov 2026: 44 -> 45, + "Last Heartbreak Song" 🇿🇦 Gold (RiSA, 2026-10-06, read by Paul by hand), South Africa her 13th country; 43 -> 44, + "Rush" 🇺🇸 Platinum (RIAA, row default_455979, 5 Nov 2026); 4 Nov 2026: 42 -> 43, + "Commas" 🇫🇷 Or (SNEP, constat 30/10/2026); 23 Sep 2026: + "Many Roads" 🇳🇬 Silver (TCSN; "Ayra Staar" [sic], Paul's ruling)
+  "ayra-starr": { total: 47, diamond: 4 }, // 16 Dec 2026: Diamond 3 -> 4, "Santa" 🇺🇸 16× Platino -> Diamante (16× Platino) (Paul's ruling), the total holds; 9 Dec 2026: Diamond 2 -> 3, "No Love" 🇫🇷 Or -> Diamant (SNEP's own X post of 23 Sep 2024, Paul's ruling), the total holds; 21 Nov 2026: 46 -> 47, + "Rush" 🇵🇹 Platinum (Audiogest's emailed answer to a fan, awarded 11 Aug 2025, relayed by Paul; his ruling); 14 Nov 2026: 45 -> 46, + "treat u right" 🇳🇬 Gold (TurnTable's own article 2241, Paul's ruling); 11 Nov 2026: 44 -> 45, + "Last Heartbreak Song" 🇿🇦 Gold (RiSA, 2026-10-06, read by Paul by hand), South Africa her 13th country; 43 -> 44, + "Rush" 🇺🇸 Platinum (RIAA, row default_455979, 5 Nov 2026); 4 Nov 2026: 42 -> 43, + "Commas" 🇫🇷 Or (SNEP, constat 30/10/2026); 23 Sep 2026: + "Many Roads" 🇳🇬 Silver (TCSN; "Ayra Staar" [sic], Paul's ruling)
   ckay: { total: 29, diamond: 2 }, // + "Emiliana" 🇵🇹 Ouro, AFP April 2026 card, read 18 Sep 2026
   // Added 28 Aug 2026 as artists 13, 14 and 15. Nigeria read deterministically
   // from all 303 weekly issues TurnTable has published; internationals read at
@@ -368,11 +368,12 @@ describe("the board's headline plaques", () => {
   const TOP = [
     ["tyla", "Water", "BR", "2× Diamond"],
     ["tyla", "Water", "FR", "Diamond"],
-    // US: RIAA printed 11X PLATINUM for both (read 21 Oct 2026); Diamond until Paul's ruling that day.
-    // 23 Oct 2026: RIAA prints "One Dance" 15X PLATINUM (row default_455530, certified that day).
-    ["wizkid", "One Dance", "US", "15× Platinum"],
+    // US: RIAA prints "One Dance" 15X PLATINUM (row default_455530, 23 Oct 2026) and "Wait For U"
+    // 11X PLATINUM; each is a Diamond with that count since Paul's ruling of 16 Dec 2026.
+    ["wizkid", "One Dance", "US", "Diamond (15× Platinum)"],
     ["wizkid", "One Dance", "AU", "17× Platinum"],
-    ["tems", "Wait For U", "US", "11× Platinum"],
+    ["tems", "Wait For U", "US", "Diamond (11× Platinum)"],
+    ["ayra-starr", "Santa", "US", "Diamante (16× Platino) · Latin"],
     ["rema", "Calm Down", "FR", "Diamond"],
   ] as const;
 
@@ -584,7 +585,8 @@ describe("records that appear on two boards", () => {
 // 2026). What replaced it is a claim about the register, so it is checked
 // against the register. Since 21 Oct 2026 the count is read from the row itself
 // (it typed "five" and went false when RIAA's 11x Platinum was taken, which left
-// four), so this checks the words follow the row rather than pinning a number.
+// four; five again since 16 Dec 2026, when a US 10× and over became a Diamond),
+// so this checks the words follow the row rather than pinning a number.
 describe("hooks that state a figure", () => {
   it("keeps Wizkid's hook true to the ledger", () => {
     const a = artistBySlug("wizkid")!;
@@ -825,12 +827,14 @@ describe("hooks agree with the data underneath them", () => {
       .find((a) => a.slug === slug)!
       .charts.filter((r) => r.entries.some((e) => e.c === "NG" && e.peak === 1)).length;
 
-  it("no artist can claim a US Diamond — none holds one since 21 Oct 2026", () => {
-    // Wizkid's "One Dance" and Tems' "Wait For U" were the two until RIAA's
-    // 11X PLATINUM was taken for both (Paul, 21 Oct 2026); the "only two" in
-    // Tems' hook is guarded in tests/riaa11xPlatinum.test.ts.
-    expect(usDiamondHolders()).toEqual([]);
-    for (const a of afrobeatsArtists) expect(a.hook, `${a.slug} hook`).not.toMatch(/US Diamond/);
+  it("only an artist who holds a US Diamond can claim one, and Tems' is hers", () => {
+    // A US award of 10× Platinum or more is a Diamond (Paul, 16 Dec 2026):
+    // "One Dance", "Wait For U" and "Santa" here, "Dai Dai" on Burna Boy's own
+    // list. The "only two" in Tems' hook is guarded in tests/usDiamond.test.ts.
+    expect(usDiamondHolders()).toEqual(["ayra-starr", "tems", "wizkid"]);
+    const claims = afrobeatsArtists.filter((a) => /US Diamond/.test(a.hook)).map((a) => a.slug);
+    expect(claims).toEqual(["tems"]);
+    expect(usDiamondHolders()).toEqual(expect.arrayContaining(claims));
     for (const a of afrobeatsArtists)
       expect(a.hook, `${a.slug} hook`).not.toMatch(/only artist in this field/i);
   });
@@ -1244,6 +1248,9 @@ describe("board chart provenance", () => {
     RS: "Radiomonitor Serbia Radio Airplay Chart",
     SI: "Radiomonitor Slovenia airplay (SloTop50's domain no longer resolves)",
     BY: "TopHit Top Radio Hits Belarus",
+    // Four rows (Wizkid, Rema, Tems, Ayra Starr) said "TopHit streaming", the
+    // chart Burna Boy's own Russian row was read from, until 16 Dec 2026.
+    RU: "TopHit Top Radio Hits Russia",
   };
 
   /** Never an official national chart, wherever it appears. */
@@ -1262,7 +1269,7 @@ describe("board chart provenance", () => {
   });
 
   // The mirror, and it corrects the premise of the check above. BOARD_AIRPLAY
-  // lists five countries; the board actually tracks SEVENTEEN airplay markets,
+  // lists six countries; the board actually tracks EIGHTEEN airplay markets,
   // so that constant is a partial registry rather than the authority, and a
   // subset check against it would have failed on twelve legitimate rows.
   //
@@ -1272,7 +1279,9 @@ describe("board chart provenance", () => {
   // may be tracked only if the body says why it is admissible. A bare
   // "Radiomonitor airplay" with no justification is the thing to catch.
   it("every airplay chart the board tracks justifies itself in its own body", () => {
-    const JUSTIFIED = /no other national chart|no other chart|only national|the national chart/i;
+    // Russia's reason is its own: no industry body has published a chart there
+    // since 2022, and Burna Boy's row is on TopHit's other chart, the streaming one.
+    const JUSTIFIED = /no other national chart|no other chart|only national|the national chart|no industry chart since/i;
     const bare = new Map<string, string>();
     for (const a of sweptArtists) {
       for (const r of a.charts) {
@@ -1311,9 +1320,11 @@ describe("board chart provenance", () => {
     }
     expect(
       codes.size,
-      `the board now tracks ${codes.size} airplay markets, not 17 (${[...codes].sort().join(", ")}). ` +
+      `the board now tracks ${codes.size} airplay markets, not 18 (${[...codes].sort().join(", ")}). ` +
         "If a market was added, confirm at the source that it has no other national chart, then move this number."
-    ).toBe(17);
+      // 17 -> 18 on 16 Dec 2026: Russia, relabelled, not added (its four rows
+      // were always TopHit's radio chart; see CHART_BODY_OVERRIDES).
+    ).toBe(18);
   });
 
   // The carve-out only holds where a country has no alternative. Croatia is the

@@ -19,6 +19,7 @@ import {
   numberOneCountriesOutsideEurope,
   numberOneRegionsOutsideEurope,
 } from "./analysis";
+import { countryInSentence } from "./revenueByCountry";
 import { daiDaiChartEntryCount, chartEntryCount } from "../data/charts";
 import { totalAwards } from "../data/certifications";
 
@@ -78,14 +79,17 @@ const ng = marketProfile("NG");
 const topCert = certsByCountry[0];
 const diamondHome = diamondsAtHome[0]?.country ?? "France";
 // The Diamonds the home country did not award, in words: "“Dai Dai”'s in
-// Turkey, a label-issued plaque from Sony Music Türkiye" (7 Oct 2026). Until
-// then France held every one and the finding said "every one".
-const diamondElsewhere = (d: (typeof diamondsElsewhere)[number]) =>
-  `“${d.title}”'s in ${d.country}${d.label ? `, a label-issued plaque from ${d.body}` : `, from ${d.body}`}`;
+// Turkey (a label-issued plaque from Sony Music Türkiye) and in the United
+// States (from the RIAA's Latin programme)". Until 7 Oct 2026 France held every
+// one and the finding said "every one".
+const diamondFrom = (d: (typeof diamondsElsewhere)[number]) =>
+  `in ${countryInSentence(d.country)} (${d.label ? `a label-issued plaque from ${d.body}` : `from ${d.body === "RIAA Latin" ? "the RIAA's Latin programme" : d.body}`})`;
+const diamondsElsewhereWords = () =>
+  listJoin([...new Set(diamondsElsewhere.map((d) => d.title))].map((t) => `“${t}”'s ${listJoin(diamondsElsewhere.filter((d) => d.title === t).map(diamondFrom))}`));
 const diamondSplit = diamondsElsewhere.length
   ? `Of his ${diamondCerts.length} Diamond certifications — the highest tier there is — ${diamondsAtHome.length} were awarded by a single body: ${diamondsAtHome[0]?.body ?? "SNEP"} in ${diamondHome}. The ${
       diamondsElsewhere.length === 1 ? "other is" : `other ${diamondsElsewhere.length} are`
-    } ${listJoin(diamondsElsewhere.map(diamondElsewhere))}.`
+    } ${diamondsElsewhereWords()}.`
   : `Every one of his ${diamondCerts.length} Diamond certifications — the highest tier there is — was awarded by a single body: ${diamondCerts[0]?.body ?? "SNEP"} in ${diamondHome}.`;
 // The most Diamonds any OTHER market has given him. "No other market comes
 // close … at that rate" was true while France held every one; Turkey's one
