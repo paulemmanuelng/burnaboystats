@@ -225,7 +225,7 @@ describe("Copy 2 (B-10), finished: no count, label or line calls a certification
       "One plaque per release per country", // /compare, the rule's card
       "South Africa — Sony Music Africa, label-issued plaque",
       "or, in a market with no current public register, from the label's own plaque",
-      "Tyla's 10 certifications in South Africa from Sony Music Africa — 9 on its own plaques and “Chanel” Gold",
+      "Tyla's 14 certifications in South Africa from Sony Music Africa — 9 on its own plaques and 5 announced on its own Instagram account, 8 Dec 2026",
       "Ziggo presented him a plaque marking the milestone",
       "nearly ten months before his first BRIT Billion plaque",
     ])

@@ -83,7 +83,8 @@ describe("the artist-mode count line never breaks", () => {
   it("one-digit and two-digit counts alike (the 320 rows that broke differently), and one cert says so", async () => {
     const lines = countLines(await pair("tyla-vs-ayra-starr")).map(norm);
     expect(lines).toContain("4 certs");
-    expect(lines).toContain("10 certs");
+    // Tyla's in South Africa: 10 until 16 Dec 2026.
+    expect(lines).toContain("14 certs");
     expect(lines).toContain("1 cert");
   });
 

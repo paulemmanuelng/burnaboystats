@@ -84,25 +84,33 @@ describe("South Africa counts each plaque once", () => {
     const risaGoldSingle = unitsForCert({ c: "ZA", level: "Gold" }, "single").units!;
     const risaPlatinumSingle = unitsForCert({ c: "ZA", level: "Platinum" }, "single").units!;
     const added = 2 * risaGoldSingle - risaPlatinumSingle;
+    // 16 Dec 2026: Sony Music Africa's post of 8 Dec 2026 — Tyla's "Chanel" from
+    // Gold to 2× Platinum, "Is It" Platinum, and "She Did It Again", "That Girl"
+    // and "Is It Love" Gold — none of them another artist's record, so lines and
+    // units move alike, four plaques more. It had read 2,910,000 on 40 lines,
+    // 2,690,000 on 37 records.
+    const tylaDec8 = (2 * risaPlatinumSingle - risaGoldSingle) + risaPlatinumSingle + 3 * risaGoldSingle;
+    expect(tylaDec8).toBe(160_000);
     // The shipped figures, as the live page printed them on 3 Oct 2026: the
     // NEGATIVE CONTROL. They are still exactly the lines' sum…
-    expect(lineSum(za)).toBe(2_910_000 + added);
-    expect(za.lines.reduce((n, l) => n + l.plaques, 0)).toBe(39 + 2 - 1);
+    expect(lineSum(za)).toBe(2_910_000 + added + tylaDec8);
+    expect(za.lines.reduce((n, l) => n + l.plaques, 0)).toBe(39 + 2 - 1 + 4);
     // …and no longer the country's: Essence 3× (120,000) + Ginger 2× (80,000)
     // + No.1 Gold (20,000) were counted twice.
-    expect(za.units).toBe(2_910_000 + added - 120_000 - 80_000 - 20_000);
-    expect(za.units).toBe(2_690_000 + added);
-    expect(za.units).toBe(2_690_000);
+    expect(za.units).toBe(2_910_000 + added + tylaDec8 - 120_000 - 80_000 - 20_000);
+    expect(za.units).toBe(2_690_000 + added + tylaDec8);
+    expect(za.units).toBe(2_850_000);
     expect(za.units).not.toBe(2_730_000);
-    expect(za.plaques).toBe(36 + 2 - 1);
-    expect(za.counted).toBe(36 + 2 - 1);
+    expect(za.units).not.toBe(2_690_000);
+    expect(za.plaques).toBe(36 + 2 - 1 + 4);
+    expect(za.counted).toBe(36 + 2 - 1 + 4);
     expect(za.artists).toBe(6 + 2);
     // Every artist's own line, as shipped, and the two the RiSA read added;
     // Burna Boy's less "Last Last" (it had read 980,000 on 5 plaques).
     expect(Object.fromEntries(za.lines.map((l) => [l.artist.slug, [l.units, l.plaques]]))).toEqual({
       "burna-boy": [980_000 - risaPlatinumSingle, 5 - 1],
       wizkid: [620_000, 13],
-      tyla: [550_000, 10],
+      tyla: [550_000 + tylaDec8, 10 + 4],
       davido: [540_000, 7],
       tems: [180_000, 3],
       "omah-lay": [40_000, 1],
@@ -113,8 +121,8 @@ describe("South Africa counts each plaque once", () => {
 
   it("the page, its description and its share card print the records' figure", async () => {
     const t = text(await html({ mode: "country", country: "south-africa" }));
-    expect(t).toContain("2,690,000");
-    expect(t).toContain("8 of 20 artists certified · 37 of 37 certs counted 3 records shared by two or more artists, counted once");
+    expect(t).toContain("2,850,000");
+    expect(t).toContain("8 of 20 artists certified · 41 of 41 certs counted 3 records shared by two or more artists, counted once");
     // Its own line, never a "·"-led run-on (it wrapped that way at 1440).
     expect(t).not.toContain("· 3 records shared");
     expect(t).toContain("Shared records");
@@ -123,23 +131,28 @@ describe("South Africa counts each plaque once", () => {
     expect(t).not.toContain("2,910,000");
     // The lines' sum from 11 to 21 Nov 2026, and the records' figure then: the
     // board before "Last Last" came off. (2,690,000, the records' figure before
-    // 11 Nov, is the figure again since 21 Nov; 2,910,000 above, the lines'
-    // sum again, is still never printed.)
+    // 11 Nov, was the figure again from 21 Nov to 16 Dec 2026, before Tyla's
+    // five; 2,910,000 above was the lines' sum then, and 3,070,000 is it now.
+    // Neither is ever printed.)
     expect(t).not.toContain("2,950,000");
     expect(t).not.toContain("2,730,000");
     expect(t).not.toContain("38 of 38 certs counted");
+    expect(t).not.toContain("2,690,000");
+    expect(t).not.toContain("3,070,000");
+    expect(t).not.toContain("37 of 37 certs counted");
     // Each holder's line still prints its own figure.
     for (const l of za.lines) expect(t, l.artist.name).toContain(l.units.toLocaleString("en-US"));
     const copy = countryCopy(za);
-    expect(copy.description).toContain("8 artists, 37 plaques, at least 2,690,000 certified units.");
-    expect(copy.sub).toBe("8 artists · 37 plaques · at least 2,690,000 units");
+    expect(copy.description).toContain("8 artists, 41 plaques, at least 2,850,000 certified units.");
+    expect(copy.sub).toBe("8 artists · 41 plaques · at least 2,850,000 units");
   });
 
   it("the market index prints the same figure", async () => {
     const t = text(await html({ mode: "country" }));
     // The row's Leads cell (J2-10, 8 Oct 2026) sits between the coverage
     // line and the market's figure; the figure is still the row's own.
-    expect(t).toMatch(/South Africa ZA 8 artists · 37 certifications · RiSA (?:Leads: [^→]*? )?2,690,000 →/);
+    expect(t).toMatch(/South Africa ZA 8 artists · 41 certifications · RiSA (?:Leads: [^→]*? )?2,850,000 →/);
+    expect(t).not.toMatch(/South Africa ZA 8 artists · 37 certifications/);
     expect(t).not.toMatch(/South Africa ZA 8 artists · 38 certifications/);
     expect(t).not.toMatch(/South Africa ZA 6 artists · 36 certifications/);
     expect(t).not.toMatch(/South Africa ZA 6 artists · 39 plaques/);
@@ -396,6 +409,9 @@ describe("every board: one record, counted once — and only one", () => {
     expect(unitsForCert({ c: "FR", level: "Diamond" }, "single").exact).toEqual({ num: 50_000_000, den: 150 });
     const risaGoldSingle = unitsForCert({ c: "ZA", level: "Gold" }, "single").units!;
     const risaPlatinumSingle = unitsForCert({ c: "ZA", level: "Platinum" }, "single").units!;
+    // Tyla's five of 16 Dec 2026 ("Chanel" Gold -> 2× Platinum, "Is It" Platinum,
+    // three Golds): four plaques more, none shared.
+    const tylaDec8 = 3 * risaPlatinumSingle + 2 * risaGoldSingle;
     const rmnzGoldSingle = unitsForCert({ c: "NZ", level: "Gold" }, "single").units!;
     const mcGoldSingle = unitsForCert({ c: "CA", level: "Gold" }, "single").units!;
     const mcPlatinumStep = unitsForCert({ c: "CA", level: "Platinum" }, "single").units! - mcGoldSingle;
@@ -412,7 +428,7 @@ describe("every board: one record, counted once — and only one", () => {
       UK: { lines: 43_620_000 + 2 * bpiSilverSingle, units: 41_420_000 + 2 * bpiSilverSingle, shared: 8, plaques: 93 + 2 },
       FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!), shared: 1, plaques: 59 + 1 },
       CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep, shared: 4, plaques: 65 + 1 },
-      ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle, shared: 3, plaques: 36 + 2 - 1 },
+      ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, shared: 3, plaques: 36 + 2 - 1 + 4 },
       NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, shared: 3, plaques: 55 + 1 + 1 },
       CH: { lines: 755_000, units: 710_000, shared: 2, plaques: 25 },
       DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle, units: 1_885_000 + ifpiDkGoldSingle, shared: 1, plaques: 21 + 1 },
@@ -581,8 +597,12 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // holds. 1,265 since 13 Dec 2026: "Playboy" in the UK (Fireboy DML, BPI
     // Silver read by Paul by hand), a record no other artist holds. 1,266 since
     // 16 Dec 2026: "Essence" in Denmark (IFPI Danmark Gold), Wizkid's and Tems's
-    // one record, counted once here.
-    expect(hub).toBe(1_266);
+    // one record, counted once here. 1,270 the same day: four South African
+    // titles of Tyla's — "Is It", "She Did It Again", "That Girl" and "Is It
+    // Love" (Sony Music Africa's own post of 8 Dec 2026) — records no other
+    // artist holds; her "Chanel" there is an upgrade.
+    expect(hub).toBe(1_270);
+    expect(hub).not.toBe(1_266);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
     expect(hub).not.toBe(1_258);
