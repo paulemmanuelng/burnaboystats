@@ -522,8 +522,9 @@ describe("core-03/15, otd-03: /methodology", () => {
     expect(src).not.toMatch(/>Four rules</);
     const compare = src.slice(src.indexOf('aria-labelledby="certified-units"'), src.indexOf('aria-labelledby="dates"'));
     const leads = compare.match(/<p className=\{styles\.p\}>\s*<strong>/g) ?? [];
-    expect(leads.length).toBe(5);
-    expect(compare).toMatch(/so five\s+rules govern it/);
+    // Six since 16 Dec 2026: "In the US, 10× Platinum is Diamond."
+    expect(leads.length).toBe(6);
+    expect(compare).toMatch(/so six\s+rules govern it/);
   });
   it("the Latin scale is stated exactly", () => {
     expect(src).not.toMatch(/a sixteenth of the standard scale|1,000,000, sixteen times/);

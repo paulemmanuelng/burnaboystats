@@ -699,7 +699,7 @@ export default function MethodologyPage() {
             <Link href="/compare">The compare page</Link> does the one thing the section
             above says a certification count cannot: it puts two catalogues on a single scale.
             It can only do that by pricing every certification at <em>its own body&apos;s
-            published threshold</em> and being explicit about what that buys, so five
+            published threshold</em> and being explicit about what that buys, so six
             rules govern it.
           </p>
           <p className={styles.p}>

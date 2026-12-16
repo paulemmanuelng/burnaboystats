@@ -237,7 +237,7 @@ describe("Tems' hook reads her US award from the row", () => {
       .sort();
 
   it("says Diamond (11× Platinum)", () => {
-    expect(tems.hook).toBe("Holds a US Diamond (11× Platinum) for “Wait For U” — one of only two US certifications on this board past 10 million units.");
+    expect(tems.hook).toBe("Holds a US Diamond (11× Platinum) for “Wait For U” — one of only two US certifications on this board past 10,000,000 units.");
   });
 
   it("negative control: the same getter over other rows prints those rows' award", () => {
@@ -245,7 +245,7 @@ describe("Tems' hook reads her US award from the row", () => {
     expect(hookOver(tems, withUs(tems, "Wait For U", { level: "Platinum", x: 9 }))).toContain("Holds a US 9× Platinum for “Wait For U”");
   });
 
-  it("'one of only two': two US certifications on the whole board, Burna Boy included, are past 10 million units", () => {
+  it("'one of only two': two US certifications on the whole board, Burna Boy included, are past 10,000,000 units", () => {
     expect(past10m()).toEqual(["tems", "wizkid"]);
     // Counted by record too: one artist could hold two.
     expect(certs.filter((x) => x.cert.c === "US" && (unitsForCert(x.cert, x.format).units ?? 0) > 10 * RIAA_PLATINUM).map((x) => x.title).sort()).toEqual(["One Dance", "Wait For U"]);

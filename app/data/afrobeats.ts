@@ -151,9 +151,9 @@ export type Tier = "Diamond" | "Platinum" | "Gold" | "Silver";
  * "Diamond (11× Platinum)". Four rows: "One Dance" 15×, "Wait For U" 11×, and
  * on RIAA's Latin programme, in its own words, "Santa" Diamante (16× Platino)
  * and Burna Boy's "Dai Dai" Diamante (19× Platino), in certifications.ts. Each
- * is { level: "Diamond", platinums: N }. Both halves are RIAA's: its Diamond is
- * 10,000,000 units, ten Platinums (Latin: 600,000, ten Platinos), and its
- * database files level 11 and level 15 under Diamond while printing the count.
+ * is { level: "Diamond", platinums: N }. Both halves are RIAA's:
+ * Diamond IS 10,000,000 units, ten Platinums (Latin: 600,000, ten Platinos), and
+ * its database files level 11 and level 15 under Diamond while printing the count.
  * The plaque counts as a Diamond and is priced at the count, so no units moved
  * when the words did. US only: a body with no Diamond of its own keeps its
  * multiple ("11× Platinum" in New Zealand for the same "One Dance").
@@ -2156,7 +2156,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     // Diamonds: "Santa" and "Dai Dai" are the RIAA Latin programme's Diamantes,
     // at 600,000 units and up. Guarded in tests/usDiamond.test.ts.
     get hook() {
-      return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two US certifications on this board past 10 million units.`;
+      return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two US certifications on this board past 10,000,000 units.`;
     },
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
     wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",

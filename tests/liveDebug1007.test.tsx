@@ -77,7 +77,8 @@ describe("DATA-1: a year's count of certifications is never called plaques", () 
     // (one plaque), and ES, FR and PT climbed three tiers each in the year.
     expect(intlCertsInYear(2026)).toBeGreaterThan(intlPlaquesInYear(2026));
     const dd = intlCertHistory.filter((e) => e.year === 2026 && e.title === "Dai Dai" && e.country === "US");
-    expect(dd.map((e) => e.x)).toEqual([2, 6, 19]);
+    // The 19x is stored as a Diamond's Platinum count since 16 Dec 2026.
+    expect(dd.map((e) => e.platinums ?? e.x)).toEqual([2, 6, 19]);
   });
 
   it("the /certifications log's 2026 note counts certifications, upgrades included, and says so", () => {
