@@ -117,6 +117,14 @@ export type CareerSong = {
   source?: CareerSource;
 };
 
+/** An album announced and not yet out: the title the artist gave it, and the
+ *  last word on it. Both days are rows of `moments`, which have the sources. */
+export type CareerNextAlbum = {
+  title: string;
+  titled: { date: CareerDate; at: string };
+  finished?: { date: CareerDate; at: string };
+};
+
 /** A dated line with its source: a signing, a deal, a cover. */
 export type CareerMoment = { date: CareerDate; claim: string; source: CareerSource };
 
@@ -139,6 +147,8 @@ export type Career = {
   awards: readonly { ceremony: string; results: readonly CareerAwardResult[] }[];
   firsts: readonly CareerFirst[];
   albums?: readonly CareerAlbum[];
+  /** The album after the last of `albums`, until it is out. */
+  nextAlbum?: CareerNextAlbum;
   /** The songs shared with other artists, by the rule above. */
   songs?: readonly CareerSong[];
   /** The moments of the timeline that no other list holds: the firsts and the

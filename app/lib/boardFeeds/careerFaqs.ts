@@ -119,6 +119,9 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const biggestSong = collaborations?.rows.find((r, i) => i === 0 && r.certs.length > 0);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
+  // The album still to come, until one out after its announcement is in the list.
+  const next = onlyAlbums.some((r) => c.nextAlbum && r.date.iso >= c.nextAlbum.titled.date) ? undefined : c.nextAlbum;
+  const nth = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][onlyAlbums.length];
   const certifiedIn = (r: { certs: readonly { c: string }[] }) => new Set(r.certs.map((x) => x.c)).size;
   const mostCertified = [...onlyAlbums].sort((x, y) => certifiedIn(y) - certifiedIn(x)).find((r) => r.certs.length > 0);
   const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
@@ -265,6 +268,13 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
           `${whose} latest album is ${quoted(onlyAlbums[0].title)}, released ${onlyAlbums[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums[0].date.iso)}.${
             albums!.rows[0].kind === "ep" ? ` The EP ${song(albums!.rows[0]).replace(/,$/, "")}, came after it, ${albums!.rows[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(albums!.rows[0].date.iso)}.` : ""
           }`,
+      ),
+      ...ask(
+        `When is ${whose} new album coming out?`,
+        next &&
+          `${name} had announced no release date by ${fullDate(c.readOn)}. The next album${nth ? `, the ${nth},` : ""} is called ${quoted(next.title)}, the title given at ${next.titled.at} on ${fullDate(next.titled.date)}${
+            next.finished ? `, and ${name} told the crowd at ${next.finished.at} on ${fullDate(next.finished.date)} that it is finished` : ""
+          }.`,
       ),
       ...ask(
         `What is ${whose} most certified album?`,

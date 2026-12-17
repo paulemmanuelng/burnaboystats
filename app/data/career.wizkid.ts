@@ -38,6 +38,7 @@ export const wizkidCareer: Career = {
     { date: "2026-07-18", kind: "festival", status: "unconfirmed", event: "BlastFest", city: "Seattle", c: "US", sources: [["Peoples Gazette", "https://gazettengr.com/wizkid-dj-mustard-tyla-others-to-perform-at-blastfest-july-18/"]] },
     { date: "2026-07-05", kind: "festival", event: "Afro Nation Portugal", venue: "Praia da Rocha", city: "Portimão", c: "PT", headlined: true, sources: [["THISDAY", "https://www.thisdaylive.com/2026/07/11/hosting-major-superstars-afro-nation-festival-wrapped-with-spectacular-performances-from-wizkid-asake-burna-boy/"], ["Clash", "https://www.clashmusic.com/news/live-gallery-afro-nation-portugal/"]] },
     { date: "2026-04-11", kind: "guest", event: "Justin Bieber’s Coachella set", venue: "Empire Polo Club", city: "Indio", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-tems-join-justin-bieber-at-coachella-2026/"]] },
+    { date: "2025-12-31", kind: "guest", event: "Lagos Motor Boat Club’s New Year’s Eve gala", city: "Lagos", c: "NG", sources: [["Afromixx", "https://afromixx.com/wizkid-inducted-as-honorary-member-of-prestigious-lagos-motor-boat-club/"], ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1691204-wizkid-inducted-lagos-motor-boat-club-fans-react-wetin-idolo-dey-receive"]] },
     { date: "2025-12-29", kind: "guest", event: "Gunna at Detty December Fest", venue: "Ilubirin", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2025/12/wizkid-gunna-surprise-detty-december-fest/"]] },
     { date: "2025-12-28", kind: "headline", event: "The GOAT Experience", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["THISDAY", "https://www.thisdaylive.com/2026/01/16/wizkid-goat-concert-experience/"], ["NotJustOk", "https://notjustok.com/?p=509293"], ["BusinessDay", "https://businessday.ng/?p=1067382"]] },
     { date: "2025-12-16", kind: "guest", event: "GTCO End of Year Party", city: "Lagos", c: "NG", sources: [["Leadership, on allAfrica", "https://allafrica.com/stories/202512190069.html"]] },
@@ -1663,6 +1664,8 @@ export const wizkidCareer: Career = {
     { title: "Superstar", kind: "album", date: "2011-06-12", onBoard: ["Superstar"], source: ["BellaNaija", "https://www.bellanaija.com/2024/06/wizkid-superstar-album-13-years/"] },
   ],
 
+  nextAlbum: { title: "Sexy", titled: { date: "2026-06-25", at: "a party in Paris" }, finished: { date: "2026-12-13", at: "Live Out Loud Music Festival in Abuja" } },
+
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify
   // streams. `spotify` is the recording whose own page gives the credits and the
   // year; a song whose page misleads, or has none, names a source instead.
@@ -1757,6 +1760,8 @@ export const wizkidCareer: Career = {
   // Only what no other list here holds: the timeline adds the firsts and the
   // albums by itself.
   moments: [
+    { date: "2026-12-13", claim: "Tells the crowd in Abuja that the next album is finished", source: ["DancehallMag", "https://www.dancehallmag.com/2026/12/14/news/wizkid-confirms-new-album-is-finished-new-album-drops-soon.html"] },
+    { date: "2026-06-25", claim: "Names the next album, “Sexy”, at a party in Paris", source: ["Deeds Magazine", "https://www.deedsmag.com/stories/wizkid-teases-7th-studio-album-sexy"] },
     { date: "2026-05", claim: "Passes 11 billion streams on Spotify, the first African artist to do so", source: ["Nairametrics", "https://nairametrics.com/2026/05/19/wizkid-becomes-first-african-artist-to-surpass-11-billion-spotify-streams/"] },
     { date: "2025-06", claim: "The documentary “Wizkid: Long Live Lagos” premieres at the Tribeca Festival in New York", source: ["Tribeca Festival", "https://tribecafilm.com/films/wizkid-long-live-lagos-2025"] },
     { date: "2023-12-11", claim: "Announces a Christmas donation of 100 million naira to children, starting in Surulere", source: ["NotJustOk", "https://notjustok.com/news/wizkid-to-give-out-100-million-naira-to-children-for-christmas/"] },
@@ -1834,6 +1839,7 @@ export const wizkidCareer: Career = {
   honours: [
     { date: "2026-12-02", claim: "Spotify Wrapped: “Jogodo”, with Asake, the most-streamed song in Nigeria in 2026", source: ["BellaNaija", "https://www.bellanaija.com/2026/12/nigeria-top-10-most-streamed-artists-spotify-wrapped-2026/"] },
     { date: "2026-11", claim: "Soul Train’s 20 greatest R&B songs of the 2020s, voted by fans: “Essence”, at No. 1", source: ["BET", "https://hub.bet.com/soul-train-awards/winners"] },
+    { date: "2026-01", claim: "Honorary member of the Lagos Motor Boat Club", source: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1691204-wizkid-inducted-lagos-motor-boat-club-fans-react-wetin-idolo-dey-receive"] },
     { date: "2025-12-02", claim: "Apple Music’s top artist in Nigeria in 2025", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12-02", claim: "Apple Music’s top album in Nigeria in 2025: “Morayo”", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12", claim: "Spotify Wrapped: the most-streamed artist in Nigeria in 2025", source: ["Music In Africa", "https://musicinafrica.net/magazine/spotify-wrapped-2025-wizkid-most-streamed-artist-nigeria/"] },
