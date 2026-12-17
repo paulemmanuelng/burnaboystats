@@ -107,6 +107,9 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     .slice(0, 3);
 
   const songsStreamed = streaming?.groups.flatMap((g) => g.songs) ?? [];
+  // The first of the shared songs has the most plaques and chart entries beside
+  // it; with no plaque yet, no song is called the biggest.
+  const biggestSong = collaborations?.rows.find((r, i) => i === 0 && r.certs.length > 0);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
   const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
@@ -136,7 +139,8 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
       ),
       ...ask(
         `What is ${whose} biggest song?`,
-        collaborations && collaborations.rows[0].certs.length > 0 && `${whose} biggest song by plaques and chart entries is ${quoted(collaborations.rows[0].title)} (${collaborations.rows[0].year}), with ${collaborations.rows[0].with}: certified in ${count(new Set(collaborations.rows[0].certs.map((x) => x.c)).size, "country", "countries")}, with ${count(collaborations.rows[0].peaks.length, "chart entry", "chart entries")}.`,
+        biggestSong &&
+          `${whose} biggest song by plaques and chart entries is ${quoted(biggestSong.title)} (${biggestSong.year}), with ${biggestSong.with}. It is certified in ${count(new Set(biggestSong.certs.map((x) => x.c)).size, "country", "countries")}${biggestSong.streams ? ` and has ${biggestSong.streams} Spotify streams` : ""}.`,
       ),
     ],
     tours: [
