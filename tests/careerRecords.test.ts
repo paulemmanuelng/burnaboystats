@@ -533,7 +533,7 @@ describe("career records: the feed", () => {
     expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 20, 3, 10]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([58, 84, 364]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([59, 84, 369]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {
