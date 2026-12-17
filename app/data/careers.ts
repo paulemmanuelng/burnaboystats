@@ -36,6 +36,7 @@
 import { CONTINENT_OF, performedCountries, type Continent } from "./performedCountries";
 import { flagFor } from "../lib/flagFor";
 import { temsCareer } from "./career.tems";
+import { tylaCareer } from "./career.tyla";
 import { wizkidCareer } from "./career.wizkid";
 
 /** A source: its name as a reader knows it, and its address. */
@@ -161,7 +162,7 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 
@@ -171,15 +172,20 @@ const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Contine
   CY: { name: "Cyprus", continent: "Europe" },
   GM: { name: "Gambia", continent: "Africa" },
   HR: { name: "Croatia", continent: "Europe" },
+  JP: { name: "Japan", continent: "Asia" },
   ML: { name: "Mali", continent: "Africa" },
   MT: { name: "Malta", continent: "Europe" },
   MW: { name: "Malawi", continent: "Africa" },
   MY: { name: "Malaysia", continent: "Asia" },
   NE: { name: "Niger", continent: "Africa" },
   OM: { name: "Oman", continent: "Asia" },
+  PH: { name: "Philippines", continent: "Asia" },
+  PL: { name: "Poland", continent: "Europe" },
   SA: { name: "Saudi Arabia", continent: "Asia" },
+  SG: { name: "Singapore", continent: "Asia" },
   SL: { name: "Sierra Leone", continent: "Africa" },
   TG: { name: "Togo", continent: "Africa" },
+  TH: { name: "Thailand", continent: "Asia" },
 };
 
 export type CareerCountry = { code: string; name: string; flag: string; continent: Continent };

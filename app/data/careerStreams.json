@@ -177,5 +177,57 @@
     "streams": 106571450
    }
   ]
+ },
+ "tyla": {
+  "spotify": "3SozjO3Lat463tQICI9LcE",
+  "updated": "2026-12-16",
+  "total": 5091352023,
+  "songs": [
+   {
+    "id": "0wYwXrgGrrU1idueX5A1wJ",
+    "title": "Water",
+    "streams": 1522275081
+   },
+   {
+    "id": "6XODwIPXQmVJS1tRabXDiS",
+    "title": "PUSH 2 START",
+    "streams": 546723174
+   },
+   {
+    "id": "2QWAvedowH2qaiQmqIuxWV",
+    "title": "CHANEL",
+    "streams": 438702738
+   },
+   {
+    "id": "7axl6v0Yv4ksLVMt6XItpc",
+    "title": "Truth or Dare",
+    "streams": 377237427
+   },
+   {
+    "id": "22YkP95GjCfXkWKyU5k1zZ",
+    "title": "Show Me Love (with Tyla)",
+    "streams": 371128615
+   },
+   {
+    "id": "6XpEm7VJ7TZxZTawH8BCSW",
+    "title": "Jump",
+    "streams": 327331027
+   },
+   {
+    "id": "40ds3xedbMkWhszkGnZwxi",
+    "title": "ART",
+    "streams": 189216995
+   },
+   {
+    "id": "6NiiHhJPTeSaJR2TfDzpPz",
+    "title": "IS IT",
+    "streams": 112776748
+   },
+   {
+    "id": "6oa1NzHb7APzhIdxEtme3y",
+    "title": "SHE DID IT AGAIN (feat. Zara Larsson)",
+    "streams": 107616147
+   }
+  ]
  }
 }
