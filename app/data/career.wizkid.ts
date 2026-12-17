@@ -482,7 +482,8 @@ export const wizkidCareer: Career = {
     bentv14: ["BellaNaija", "https://www.bellanaija.com/2015/01/bentv-awards-kicks-off-with-a-bang-toyin-aimakhu-ay-makun-victoria-kimani-ice-prince-cynthia-morgan-more/"],
     bet15: ["MyJoyOnline", "https://www.myjoyonline.com/sarkodie-stonebwoy-nominated-for-2015-bet-awards/"],
     bet26: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/general-news/2026-bet-awards-nominations-list-1236600959/"],
-    bmi21: ["NotJustOk", "https://notjustok.com/news/wizkid-bmi-award-for-one-dance/"],
+    bmi17l: ["BMI (archived)", "https://web.archive.org/web/20171109023802/https://www.bmi.com/news/entry/2017-bmi-london-awards"],
+    bmi17r: ["BMI (archived)", "https://web.archive.org/web/20170906230444/https://www.bmi.com/news/entry/2017-rb-hip-hop-awards"],
     bmi22: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"],
     bmi22b: ["MyJoyOnline", "https://www.myjoyonline.com/kuami-eugene-grabs-2022-bmi-london-award/"],
     bn11: ["BellaNaija", "https://www.bellanaija.com/2011/10/the-2011-headies-2face-idibia-wizkid-dr-sid-m-i-darey-ice-prince-shina-peters-rule-the-winners-list/"],
@@ -513,6 +514,7 @@ export const wizkidCareer: Career = {
     cool21: ["Cool FM", "https://www.coolfm.ng/news/editorial/aeausa-awards-2021-wizkid-takes-5-awards-home/"],
     cpma19n: ["City People", "https://citypeopleonline.com/citypeoplemusicawards-nominees-list-out/"],
     cpma19w: ["City People", "https://citypeopleonline.com/winners-emerge-city-people-music-awards/"],
+    dcal19: ["The Daily Californian (archived)", "https://web.archive.org/web/20241130073726/https://www.dailycal.org/archives/the-daily-californians-arts-awards-music-of-2019/article_65ff59a3-675d-5468-8772-a8384c0e8dd6.html"],
     dp17: ["Daily Post", "https://dailypost.ng/2017/11/13/wizkid-wins-big-afrima-2017-see-full-list/"],
     dstv12: ["DStv Mobile (archived)", "https://web.archive.org/web/20140306114746/http://www.dstvmobile.com/nigeria/2012/09/06/nigerian-entertainment-awards-winners-list/"],
     dt11: ["Daily Times (archived)", "https://web.archive.org/web/20140306125701/http://www.dailytimes.com.ng/article/wizkid-nominated-mtv-ema-award-2011"],
@@ -635,6 +637,7 @@ export const wizkidCareer: Career = {
     sec24: ["NotJustOk", "https://notjustok.com/news/wizkid-earns-nomination-at-sec-awards-2024/"],
     sr16: ["Style Rave", "https://www.stylerave.com/tekno-wizkid-others-win-big-soundcity-mvp-awards-2016-full-winners-list-photos/"],
     syte13: ["Graphic Online", "https://www.graphic.com.gh/entertainment/showbiz-news/sarkodie-tops-4syte-music-video-awards-nominations.html"],
+    syte13w: ["GhanaWeb (archived)", "https://web.archive.org/web/20131119003523/http://www.ghanaweb.com:80/GhanaHomePage/NewsArchive/artikel.php?ID=292256"],
     syte15n: ["Music In Africa", "https://musicinafrica.net/magazine/r2bees-4syte-awards"],
     syte15w: ["Music In Africa", "https://musicinafrica.net/magazine/stonebwoy-dominates-4syte-awards/"],
     syte21: ["NotJustOk", "https://notjustok.com/news/wizkid-best-african-4syte-music-video-awards/"],
@@ -1321,7 +1324,8 @@ export const wizkidCareer: Career = {
     {
       ceremony: "BMI Awards",
       results: [
-        { year: 2021, category: "Contribution to the song", work: "One Dance", won: true, from: ["bmi21"] },
+        { year: 2017, category: "Most-Performed Songs of the Year (London)", work: "One Dance", won: true, from: ["bmi17l"] },
+        { year: 2017, category: "Most-Performed R&B/Hip-Hop Songs", work: "One Dance", won: true, from: ["bmi17r"] },
         { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence", won: true, from: ["bmi22b", "bmi22"] },
         { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence (Remix)", won: true, from: ["bmi22"] },
       ],
@@ -1401,7 +1405,7 @@ export const wizkidCareer: Career = {
       ceremony: "4Syte TV Music Video Awards",
       results: [
         { year: 2013, category: "Best African Act Video", work: "Azonto", won: false, from: ["syte13"] },
-        { year: 2013, category: "Best Group Video", work: "Slow Down", won: false, from: ["syte13"] },
+        { year: 2013, category: "Best Group Video", work: "Slow Down", won: true, from: ["syte13w"] },
         { year: 2013, category: "Most Popular Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2013, category: "Overall Best Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2015, category: "Best African Act Video", work: "Ojuelegba", won: false, from: ["syte15n", "syte15w"] },
@@ -1552,6 +1556,12 @@ export const wizkidCareer: Career = {
       ceremony: "Cannes Lions",
       results: [
         { year: 2021, category: "Gold, Entertainment Lions for Music", work: "Brown Skin Girl", won: true, from: ["cannes21", "cannes21b"] },
+      ],
+    },
+    {
+      ceremony: "The Daily Californian’s Arts Awards",
+      results: [
+        { year: 2019, category: "Best Song", work: "Brown Skin Girl", won: true, from: ["dcal19"] },
       ],
     },
     {
