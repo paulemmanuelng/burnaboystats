@@ -145,6 +145,7 @@ const pageKind = oneOfValues(
   "box-office-countries",
 );
 const pairRef = obj({ slug: str, a: str, b: str });
+const careerPart = oneOfValues("tours", "biggest-shows", "places", "festivals", "awards", "firsts");
 
 const indexData = obj({
   pages: arr(
@@ -153,7 +154,8 @@ const indexData = obj({
       ["slug", "pair", "country"],
     ),
   ),
-  artists: arr(obj({ slug: str, name: str, swept: bool, pages: obj({ certs: { const: true }, charts: bool, live: bool }) })),
+  careerPages: arr(obj({ path: str, slug: str, part: nullable(careerPart), canonical: { type: "null" }, noindex: bool, lastModified: day })),
+  artists: arr(obj({ slug: str, name: str, swept: bool, pages: obj({ certs: { const: true }, charts: bool, live: bool, career: bool }) })),
   pairs: arr(pairRef),
   pairOrder: arr(obj({ from: str, to: str })),
   countries: arr(obj({ code: str, slug: str, name: str })),
@@ -251,6 +253,7 @@ const artistData = obj({
   fullSweep: dated,
   chartsCard: nullable(obj({ entries: bb(int), territories: bb(int), no1s: bb(int), note: bb(str) })),
   liveCard: nullable(obj({ placements: int, countries: int, services: int, cadence: str })),
+  careerCard: nullable(obj({ href: str, awardsWon: int, countries: int, firsts: int })),
   notes: obj({ charts: nullable(bb(nullable(str))), live: nullable(str) }),
   headToHead: nullable(
     obj({
@@ -330,6 +333,62 @@ const liveData = obj({
   lead: nullable(obj({ title: str, charts: int, best: int })),
   dataLine,
   seo,
+  lastModified: day,
+});
+
+// ── Artist · Career Records (round 16) ──────────────────────────────────────
+
+const careerDate = obj({ iso: { type: "string", pattern: "^\\d{4}(-\\d{2}(-\\d{2})?)?$" }, short: str });
+const careerCountry = obj({ name: str, flag: str });
+const careerShow = obj({ date: careerDate, city: str, country: careerCountry, under: str, tag: nullable(oneOfValues("sold-out", "headlined")) }, ["under"]);
+const careerFirst = obj({ date: careerDate, claim: str, source: obj({ name: str, url: str }) });
+
+const careerData = obj({
+  artist: artistRef,
+  segments: arr(segment),
+  href: str,
+  figures: obj({ awardsWon: int, awardsNominated: int, countries: int, firsts: int, top: nullable(obj({ tickets: str, shows: int, venue: str, city: str, year: int })) }),
+  parts: arr(obj({ key: careerPart, count: int, href: str })),
+  tours: nullable(
+    obj({
+      count: int,
+      tours: arr(obj({ name: str, from: int, to: int, shows: int, countries: int, rows: arr(careerShow) })),
+      others: nullable(obj({ shows: int, countries: int, rows: arr(careerShow) })),
+    }),
+  ),
+  biggest: nullable(
+    obj({
+      count: int,
+      rows: arr(obj({ rank: str, venue: str, city: str, country: careerCountry, when: str, shows: int, figures: nullable(obj({ tickets: str, revenue: str, width: num })) })),
+      top: nullable(obj({ tickets: str, shows: int, venue: str, city: str, year: int })),
+    }),
+  ),
+  places: nullable(
+    obj({
+      count: int,
+      shows: int,
+      continents: arr(obj({ name: str, shows: int, countries: arr(obj({ name: str, flag: str, shows: int, cities: arr(str) })) })),
+    }),
+  ),
+  festivals: nullable(obj({ count: int, shows: int, countries: int, rows: arr(careerShow) })),
+  awards: nullable(
+    obj({
+      count: int,
+      won: int,
+      nominated: int,
+      ceremonies: arr(obj({ name: str, won: int, nominated: int, results: arr(obj({ year: int, category: str, work: str, won: bool }, ["work"])) })),
+    }),
+  ),
+  firsts: nullable(obj({ count: int, history: arr(careerFirst), career: arr(careerFirst) })),
+  seo: obj({
+    hub: seo,
+    tours: nullable(seo),
+    "biggest-shows": nullable(seo),
+    places: nullable(seo),
+    festivals: nullable(seo),
+    awards: nullable(seo),
+    firsts: nullable(seo),
+  }),
   lastModified: day,
 });
 
@@ -804,6 +863,7 @@ export const FEED_SCHEMAS: Readonly<Record<string, Schema>> = {
   artist: envelope(artistData),
   "artist-charts": envelope(chartsData),
   "artist-live": envelope(liveData),
+  "artist-career": envelope(careerData),
   "box-office": envelope(boxOfficeData),
   "box-office-countries": envelope(boxOfficeCountriesData),
   compare: envelope(compareData),
@@ -818,6 +878,7 @@ export const FEED_ENDPOINTS: readonly { path: string; schema: keyof typeof FEED_
   { path: "/api/v1/board/{artist}", schema: "artist" },
   { path: "/api/v1/board/{artist}/charts", schema: "artist-charts" },
   { path: "/api/v1/board/{artist}/live", schema: "artist-live" },
+  { path: "/api/v1/board/{artist}/career", schema: "artist-career" },
   { path: "/api/v1/box-office", schema: "box-office" },
   { path: "/api/v1/box-office/countries", schema: "box-office-countries" },
   { path: "/api/v1/compare/view?{query}", schema: "compare" },
