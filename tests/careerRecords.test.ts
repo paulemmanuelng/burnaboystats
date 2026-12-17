@@ -401,10 +401,30 @@ describe("career records: the feed", () => {
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
     expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have 2 songs on this page: “One Dance” (2016) and “Come Closer” (2017).");
+    expect(a("How many times has Wizkid sold out The O2 Arena in London?")).toBe("Reports say Wizkid has sold out The O2 Arena in London 5 times: 26 May 2018, 19 October 2019, 28 November 2021, 29 November 2021 and 1 December 2021.");
+    expect(a("Does Wizkid have a Guinness World Record?")).toBe("Yes. Guinness World Records lists Wizkid for the most All Africa Music Awards, 8 (2021) and the most Artist of the Year wins at the All Africa Music Awards, 3 (2021).");
+    expect(a("Which Rolling Stone lists is Wizkid on?")).toBe("Wizkid is on 4 Rolling Stone lists: 250 greatest songs of the 21st century (“Essence”, at No. 22), 250 greatest albums of the 21st century (“Made in Lagos”, at No. 228), 500 Greatest Songs of All Time (“Essence”, at No. 414) and best song of 2021 (“Essence”).");
+    // The album with plaques in the most countries, each plaque as the page has it.
+    const made = feed.albums!.rows.find((r) => r.title === "Made in Lagos")!;
+    expect(a("What is Wizkid's most certified album?")).toContain(`“Made in Lagos” (2020), certified in ${new Set(made.certs.map((x) => x.c)).size} countries: the United States (${made.certs[0].label})`);
+    // An age is whole years, and moves on the birthday.
+    const age = (today: string) => careerFeed("wizkid", today)!.data.faqs.hub.find((f) => f.q === "How old is Wizkid?")!.a;
+    expect([age("2026-12-17"), age("2027-07-15"), age("2027-07-16")].map((x) => /is (\d+) years old, born on 16 July 1990\.$/.exec(x)?.[1])).toEqual(["36", "36", "37"]);
     // The next show, until its day has passed; then the last one played.
     const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
     expect(next("2026-12-17")).toBe("Wizkid's next show on this list is Detty December Fest in Lagos, Nigeria, on 18 December 2026.");
     expect(next("2026-12-19")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+  });
+
+  it("asks after the three biggest partnerships, and after every one with another artist on the board", () => {
+    const board = new Set(boardArtists.map((x) => x.name));
+    const songsWith = (star: string) => feed.collaborations!.rows.filter((r) => r.with.split(/, | and /).includes(star));
+    const asked = feed.faqs.collaborations.flatMap((f) => /^What songs do Wizkid and (.+) have together\?$/.exec(f.q)?.[1] ?? []);
+    expect(asked.slice(0, 3)).toEqual(["Drake", "Tems", "Asake"]);
+    for (const star of asked.slice(3)) expect(board.has(star), star).toBe(true);
+    const stars = new Set(feed.collaborations!.rows.flatMap((r) => r.with.split(/, | and /)));
+    expect([...stars].filter((x) => board.has(x) && songsWith(x).length > 1 && !asked.includes(x))).toEqual([]);
+    for (const star of asked) expect(feed.faqs.collaborations.find((f) => f.q.includes(` and ${star} have`))!.a, star).toContain(` ${songsWith(star).length} songs on this page: `);
   });
 
   it("an album's and a shared song's peaks and plaques are the board's own rows for it", () => {
@@ -482,7 +502,7 @@ describe("career records: the feed", () => {
       awardsWon: 105,
       awardsNominated: 219,
       countries: 33,
-      firsts: 38,
+      firsts: 44,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
     });
     // The streaming count is a machine's reading, so it isn't typed here.
@@ -492,12 +512,12 @@ describe("career records: the feed", () => {
       ["places", 33],
       ["festivals", 61],
       ["awards", 324],
-      ["firsts", 38],
+      ["firsts", 44],
       ["albums", 6],
       ["collaborations", 85],
-      ["timeline", 65],
+      ["timeline", 72],
       ["film-tv", 16],
-      ["brands-honours", 39],
+      ["brands-honours", 48],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
