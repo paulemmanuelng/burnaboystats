@@ -409,6 +409,9 @@ describe("career records: the feed", () => {
     expect(a("Which films and TV series use Wizkid's songs?")).toBe(
       "Wizkid's songs are in, or on the soundtrack of, The Burbs (“Essence”, 2026), Spider-Man: Across the Spider-Verse (“Link Up”, 2023), Ted Lasso (“Essence”, 2023), Sex Education (“Joro”, 2021) and Pacific Rim Uprising (“Daddy Yo”, 2018). Wizkid is also on the music released with Bob Marley: One Love (“One Love”, 2024) and The Lion King: The Gift (“Brown Skin Girl”, 2019).",
     );
+    expect(a("When is Wizkid's new album coming out?")).toBe(
+      "Wizkid had announced no release date by 17 December 2026. The next album, the seventh, is called “Sexy”, the title given at a party in Paris on 25 June 2026, and Wizkid told the crowd at Live Out Loud Music Festival in Abuja on 13 December 2026 that it is finished.",
+    );
     expect(a("Does Wizkid have a Guinness World Record?")).toBe("Yes. Guinness World Records lists Wizkid for the most All Africa Music Awards, 8 (2021) and the most Artist of the Year wins at the All Africa Music Awards, 3 (2021).");
     expect(a("Which Rolling Stone lists is Wizkid on?")).toBe("Wizkid is on 4 Rolling Stone lists: 250 greatest songs of the 21st century (“Essence”, at No. 22), 250 greatest albums of the 21st century (“Made in Lagos”, at No. 228), 500 Greatest Songs of All Time (“Essence”, at No. 414) and best song of 2021 (“Essence”).");
     // The album with plaques in the most countries, each plaque as the page has it.
@@ -421,6 +424,17 @@ describe("career records: the feed", () => {
     const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
     expect(next("2026-12-17")).toBe("Wizkid's next show on this list is Detty December Fest in Lagos, Nigeria, on 18 December 2026.");
     expect(next("2026-12-19")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+  });
+
+  it("an album still to come has its days among the moments, and goes once it is out", () => {
+    for (const c of all) {
+      if (!c.nextAlbum) continue;
+      const { title, titled, finished } = c.nextAlbum;
+      const on = (day: string) => c.moments!.filter((m) => m.date === day).map((m) => m.claim).join(" ");
+      expect(on(titled.date)).toContain(`“${title}”`);
+      if (finished) expect(on(finished.date)).toContain("album is finished");
+      expect(c.albums!.filter((x) => x.title === title || (x.kind === "album" && x.date >= titled.date)).map((x) => x.title)).toEqual([]);
+    }
   });
 
   it("asks after the three biggest partnerships, and after every one with another artist on the board", () => {
@@ -506,8 +520,8 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 17 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 120,
-      awardsNominated: 304,
+      awardsWon: 167,
+      awardsNominated: 332,
       countries: 34,
       firsts: 45,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -518,13 +532,13 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 34],
       ["festivals", 67],
-      ["awards", 424],
+      ["awards", 499],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],
-      ["timeline", 75],
+      ["timeline", 77],
       ["film-tv", 24],
-      ["brands-honours", 52],
+      ["brands-honours", 56],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
@@ -533,7 +547,7 @@ describe("career records: the feed", () => {
     expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([68, 87, 386]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([69, 87, 387]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {

@@ -13,7 +13,12 @@
  * (Abuja's stadium on 30 December 2026, Egbe in May 2026).
  *
  * Nominations for awards not yet given (the 2027 Grammys, the 18th Headies)
- * join the list once they are.
+ * join the list once they are. Awards for a song's other writers, its video's
+ * crew or its label are left out: ASCAP's 2022 award for "Essence", the AICP
+ * Awards' for "Brown Skin Girl", Music Week's for the Tommy Hilfiger campaign.
+ * The Headies' 2018 video award, which it gives to the director, and the Gold
+ * Lion that Cannes gave Parkwood Entertainment are honours, not wins.
+ * Streaming awards (the BRIT Billion, iHeartRadio's Titanium) are honours too.
  */
 
 import type { Career } from "./careers";
@@ -33,6 +38,7 @@ export const wizkidCareer: Career = {
     { date: "2026-07-18", kind: "festival", status: "unconfirmed", event: "BlastFest", city: "Seattle", c: "US", sources: [["Peoples Gazette", "https://gazettengr.com/wizkid-dj-mustard-tyla-others-to-perform-at-blastfest-july-18/"]] },
     { date: "2026-07-05", kind: "festival", event: "Afro Nation Portugal", venue: "Praia da Rocha", city: "Portimão", c: "PT", headlined: true, sources: [["THISDAY", "https://www.thisdaylive.com/2026/07/11/hosting-major-superstars-afro-nation-festival-wrapped-with-spectacular-performances-from-wizkid-asake-burna-boy/"], ["Clash", "https://www.clashmusic.com/news/live-gallery-afro-nation-portugal/"]] },
     { date: "2026-04-11", kind: "guest", event: "Justin Bieber’s Coachella set", venue: "Empire Polo Club", city: "Indio", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-tems-join-justin-bieber-at-coachella-2026/"]] },
+    { date: "2025-12-31", kind: "guest", event: "Lagos Motor Boat Club’s New Year’s Eve gala", city: "Lagos", c: "NG", sources: [["Afromixx", "https://afromixx.com/wizkid-inducted-as-honorary-member-of-prestigious-lagos-motor-boat-club/"], ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1691204-wizkid-inducted-lagos-motor-boat-club-fans-react-wetin-idolo-dey-receive"]] },
     { date: "2025-12-29", kind: "guest", event: "Gunna at Detty December Fest", venue: "Ilubirin", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2025/12/wizkid-gunna-surprise-detty-december-fest/"]] },
     { date: "2025-12-28", kind: "headline", event: "The GOAT Experience", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["THISDAY", "https://www.thisdaylive.com/2026/01/16/wizkid-goat-concert-experience/"], ["NotJustOk", "https://notjustok.com/?p=509293"], ["BusinessDay", "https://businessday.ng/?p=1067382"]] },
     { date: "2025-12-16", kind: "guest", event: "GTCO End of Year Party", city: "Lagos", c: "NG", sources: [["Leadership, on allAfrica", "https://allafrica.com/stories/202512190069.html"]] },
@@ -460,11 +466,15 @@ export const wizkidCareer: Career = {
     afr16n: ["Music In Africa", "https://musicinafrica.net/magazine/all-africa-music-awards-releases-2016-nominees"],
     afr18n: ["Music In Africa", "https://musicinafrica.net/magazine/shekhinah-maitre-gims-top-afrima-2018-full-list-nominees"],
     afr18w: ["Music In Africa", "https://musicinafrica.net/magazine/afrima-2018-full-list-winners"],
+    afx21: ["Afro X Digital (archived)", "https://web.archive.org/web/20220316155255/https://www.afroxdigital.com/winners.php"],
+    alm19: ["African Leadership Magazine", "https://www.africanleadershipmagazine.co.uk/breaking-winners-emerge-in-the-8th-african-persons-of-the-year-poll/"],
     ama22: ["American Music Awards", "https://www.theamas.com/winners/2022-winners/"],
     amap23: ["BellaNaija", "https://www.bellanaija.com/2023/02/davido-wizkid-asake-goya-menor-nominated-for-south-african-amapiano-awards/"],
     apa16: ["Ameyaw Debrah (archived)", "https://web.archive.org/web/20160805230249/http://ameyawdebrah.com/photos-ameyaw-debrah-fuse-odg-wizkid-others-win-african-pride-awards-uk/"],
     apple21: ["Apple", "https://www.apple.com/newsroom/2021/11/apple-announces-third-annual-apple-music-award-winners/"],
     arise26: ["Arise News", "https://www.arise.tv/tyla-wins-best-afrobeats-artist-at-2026-amas-beats-burna-boy-wizkid-and-rema/"],
+    ascap17: ["Culture Custodian", "https://culturecustodian.com/?p=22887"],
+    ascap17b: ["Okay.ng", "https://www.okay.ng/wizkid-bags-american-award-for-writing-one-dance/"],
     ascap23: ["Afrocritik", "https://afrocritik.com/wizkid-tems-record-another-win-at-the-2023-ascap-rhythm-soul-music-awards/"],
     bb16s: ["Billboard", "https://www.billboard.com/music/rb-hip-hop/erykah-badu-2016-soul-train-music-awards-host-7541060/"],
     bb17: ["Billboard", "https://www.billboard.com/articles/news/bbma/7801136/billboard-music-awards-2017-winners-list"],
@@ -475,6 +485,8 @@ export const wizkidCareer: Career = {
     bentv14: ["BellaNaija", "https://www.bellanaija.com/2015/01/bentv-awards-kicks-off-with-a-bang-toyin-aimakhu-ay-makun-victoria-kimani-ice-prince-cynthia-morgan-more/"],
     bet15: ["MyJoyOnline", "https://www.myjoyonline.com/sarkodie-stonebwoy-nominated-for-2015-bet-awards/"],
     bet26: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/general-news/2026-bet-awards-nominations-list-1236600959/"],
+    bmi17l: ["BMI (archived)", "https://web.archive.org/web/20171109023802/https://www.bmi.com/news/entry/2017-bmi-london-awards"],
+    bmi17r: ["BMI (archived)", "https://web.archive.org/web/20170906230444/https://www.bmi.com/news/entry/2017-rb-hip-hop-awards"],
     bmi22: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"],
     bmi22b: ["MyJoyOnline", "https://www.myjoyonline.com/kuami-eugene-grabs-2022-bmi-london-award/"],
     bn11: ["BellaNaija", "https://www.bellanaija.com/2011/10/the-2011-headies-2face-idibia-wizkid-dr-sid-m-i-darey-ice-prince-shina-peters-rule-the-winners-list/"],
@@ -501,12 +513,18 @@ export const wizkidCareer: Career = {
     cho11w: ["BellaNaija", "https://www.bellanaija.com/2011/11/the-channel-o-music-video-awards-2011-winners-where-was-dbanj/"],
     cnn20: ["CNN", "https://www.cnn.com/2020/06/28/entertainment/bet-awards-2020-winners/index.html"],
     cool21: ["Cool FM", "https://www.coolfm.ng/news/editorial/aeausa-awards-2021-wizkid-takes-5-awards-home/"],
+    cpma19n: ["City People", "https://citypeopleonline.com/citypeoplemusicawards-nominees-list-out/"],
+    cpma19w: ["City People", "https://citypeopleonline.com/winners-emerge-city-people-music-awards/"],
+    dcal19: ["The Daily Californian (archived)", "https://web.archive.org/web/20241130073726/https://www.dailycal.org/archives/the-daily-californians-arts-awards-music-of-2019/article_65ff59a3-675d-5468-8772-a8384c0e8dd6.html"],
     dp17: ["Daily Post", "https://dailypost.ng/2017/11/13/wizkid-wins-big-afrima-2017-see-full-list/"],
     dstv12: ["DStv Mobile (archived)", "https://web.archive.org/web/20140306114746/http://www.dstvmobile.com/nigeria/2012/09/06/nigerian-entertainment-awards-winners-list/"],
     dt11: ["Daily Times (archived)", "https://web.archive.org/web/20140306125701/http://www.dailytimes.com.ng/article/wizkid-nominated-mtv-ema-award-2011"],
     dt14: ["Daily Times (archived)", "https://web.archive.org/web/20141022043510/http://www.dailytimes.com.ng/article/nigerian-entertainment-awards-full-list-winners"],
+    dyn11: ["360nobs (archived)", "https://web.archive.org/web/20200926190157/http://360nobs.com/2011/12/360events-some-great-pictures-from-the-dynamix-all-youth-awards-18-12-2011/"],
     eaea25: ["NotJustOk", "https://notjustok.com/news/wizkid-honoured-as-africas-leading-male-songwriter-at-eaea-2025/"],
+    eaea25b: ["NotJustOk", "https://notjustok.com/news/odumodublvcks-big-time-wins-afro-rap-fusion-award-at-eaea-2025/"],
     eagle16: ["Eagle Online", "https://eagle.co.ug/2016/11/11/mtv-strips-wizkid-award-gives-tanzanias-alikiba/"],
+    echo17: ["echo24", "https://www.echo24.de/leben/kino-tv/echo-2017-udo-lindenberg-erhaelt-zwei-preise-favorit-stereoact-geht-leer-aus-zr-8111969.html"],
     ema17: ["BellaNaija", "https://www.bellanaija.com/2017/10/mtv-ema-2017-nominations-davido-wizkid/"],
     fut16: ["BellaNaija", "https://www.bellanaija.com/2016/12/wizkid-mr-eazi-arese-ugwu-somkele-idhalama-odion-ighodalo-dj-cuppy-more-nominated-for-the-the-future-awards-africa-2016/"],
     fut17: ["BellaNaija", "https://www.bellanaija.com/2017/12/nigeriasnewtribe-davido-wizkid-anita-brows-kenny-blaq-nancy-isime-win-tfaa2017-see-full-list/"],
@@ -538,12 +556,15 @@ export const wizkidCareer: Career = {
     hp17: ["Headline Planet", "https://headlineplanet.com/home/2016/11/15/2017-peoples-choice-awards-nominations-revealed-niall-vs-zayn-battle-brewing/"],
     hype12: ["HYPE Magazine", "https://www.hypemagazine.co.za/2012/09/05/channel-o-music-video-awards-2012-nominees-announced/"],
     indy14: ["The Independent", "https://www.independent.co.uk/arts-entertainment/music/news/mobo-awards-2014-nominations-sam-smith-and-krept-and-konan-lead-pack-9750686.html"],
+    ira21: ["Grungecake", "https://grungecake.com/?p=77264"],
+    ira24: ["Jamaica Gleaner", "https://jamaica-gleaner.com/article/entertainment/20240325/teejay-byron-messia-lead-irawma-winners-circle"],
     joy14n: ["MyJoyOnline", "https://www.myjoyonline.com/full-list-of-2014-vodafone-ghana-music-awards-nominations/"],
     joy14w: ["MyJoyOnline", "https://www.myjoyonline.com/full-list-of-winners-at-2014-vodafone-ghana-music-awards/"],
     kca23: ["BellaNaija", "https://www.bellanaija.com/2023/02/nickelodeon-kids-choice-awards/"],
     lat17: ["Los Angeles Times", "https://www.latimes.com/entertainment/music/la-et-ms-drake-iheart-20170104-story.html"],
     mama15: ["MTV Base (archived)", "https://web.archive.org/web/20150614004855/http://mama.mtv.com/news/nominations-are-revealed-for-18-july-showstopper/"],
     mama21: ["BellaNaija", "https://www.bellanaija.com/2020/12/mtv-africa-music-awards-nominee/"],
+    metro16: ["Music In Africa", "https://musicinafrica.net/magazine/newcomers-emtee-and-fifi-cooper-win-big-metro-fm-awards"],
     mg14c: ["Mail & Guardian", "https://mg.co.za/friday/2014-09-05-channel-o-africa-announces-music-video-awards-nominees/"],
     mia15m: ["Music In Africa", "https://musicinafrica.net/magazine/diamond-and-aka-win-big-afrimma-awards-usa/"],
     mia16a: ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-takes-top-honours-mamas/"],
@@ -573,8 +594,12 @@ export const wizkidCareer: Career = {
     nbc22: ["NBC New York", "https://www.nbcnewyork.com/entertainment/entertainment-news/the-2022-iheartradio-music-awards-nominations-are-finally-here/3519201/"],
     nea17n: ["Music In Africa", "https://musicinafrica.net/magazine/nea-awards-wizkid-and-davido-go-head-head/"],
     nea17w: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-full-list-winners/"],
+    net16: ["The Net", "https://thenetng.com/here-are-the-winners-of-2016-net-honours-peoples-choice-awards/"],
     net18n: ["Daily Trust", "https://dailytrust.com/net-announces-2018-award-nominees/"],
+    net18w: ["The Net", "https://thenetng.com/net-honours-wizkid-simi-biggest-winners-music/"],
     net19: ["BellaNaija", "https://www.bellanaija.com/2019/04/davido-chioma-wizkid-odunlade-adekola-buhari-win-at-net-honours-2019-see-full-list/"],
+    net20: ["The Net", "https://thenetng.com/net-honours-2020-wizkid-emerges-most-searched-male-musician/"],
+    net20p: ["The Net", "https://thenetng.com/net-honours-2020-davido-named-most-popular-male-musician/"],
     net21: ["The Net", "https://thenet.ng/net-honours-class-of-2021/"],
     net22n: ["Realnews", "https://realnewsmagazine.net/wizkid-simi-lead-net-honours-class-of-2022-nominees/"],
     net22w: ["Music In Africa", "https://musicinafrica.net/magazine/net-honours-peoples-choice-awards-all-winners/"],
@@ -607,25 +632,45 @@ export const wizkidCareer: Career = {
     pulse20n: ["Pulse Nigeria", "https://www.pulse.ng/entertainment/celebrities/wizkid-sets-new-record-as-first-nigerian-artiste-to-win-an-naacp-image-award/b2ns1k9"],
     pulse30: ["Pulse Nigeria", "https://www.pulse.ng/story/30-things-you-should-know-about-wizkid-on-his-30th-birthday-2024081713564649154"],
     revolt21: ["REVOLT", "https://www.revolt.tv/news/2021/11/2/22760144/her-chris-brown-jazmine-sullivan-nominated-soul-train-awards"],
+    sahh16: ["Music In Africa", "https://musicinafrica.net/?p=150397"],
     sama21: ["BellaNaija", "https://www.bellanaija.com/2021/05/davido-wizkid-nominated-for-sama/"],
     sama21w: ["Music In Africa", "https://www.musicinafrica.net/magazine/samas-2021-all-winners"],
     sec24: ["NotJustOk", "https://notjustok.com/news/wizkid-earns-nomination-at-sec-awards-2024/"],
     sr16: ["Style Rave", "https://www.stylerave.com/tekno-wizkid-others-win-big-soundcity-mvp-awards-2016-full-winners-list-photos/"],
     syte13: ["Graphic Online", "https://www.graphic.com.gh/entertainment/showbiz-news/sarkodie-tops-4syte-music-video-awards-nominations.html"],
+    syte13w: ["GhanaWeb (archived)", "https://web.archive.org/web/20131119003523/http://www.ghanaweb.com:80/GhanaHomePage/NewsArchive/artikel.php?ID=292256"],
     syte15n: ["Music In Africa", "https://musicinafrica.net/magazine/r2bees-4syte-awards"],
     syte15w: ["Music In Africa", "https://musicinafrica.net/magazine/stonebwoy-dominates-4syte-awards/"],
     syte21: ["NotJustOk", "https://notjustok.com/news/wizkid-best-african-4syte-music-video-awards/"],
+    tgj21: ["That Grape Juice", "https://thatgrapejuice.net/2021/12/that-grape-juice-end-year-awards-2021-winners/"],
+    tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
     tl16: ["TimesLIVE", "https://www.timeslive.co.za/tshisa-live/tshisa-live/2016-10-23-wizkid-wins-big-at-2016-mtv-mamas/"],
     tm20n: ["MyJoyOnline", "https://www.myjoyonline.com/3music-2020-see-full-list-of-nominees/"],
     tm20w: ["MyJoyOnline", "https://www.myjoyonline.com/3music-awards-2020-see-the-full-list-of-winners/"],
     trace23: ["Music In Africa", "https://musicinafrica.net/magazine/trace-awards-all-winners/"],
     trace25: ["Music In Africa", "https://musicinafrica.net/magazine/trace-awards-2025-all-winners/"],
     tt17: ["TurnTable Charts", "https://www.turntablecharts.com/news/550"],
+    tx12: ["tooXclusive", "https://tooxclusive.com/songs/tooxclusive-2012-music-awards-winners/"],
+    tx13: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-music-awards-2013-winners/"],
+    tx14: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2014-winners/"],
+    tx15: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2015-winners/"],
+    tx18: ["tooXclusive", "https://tooxclusive.com/content/tooxclusive-awards-2018-winners/"],
+    tx21: ["tooXclusive", "https://tooxclusive.com/artist-album-reviews/2021-recap-wizkid-award-wins/"],
+    uma25n: ["ZiFM Stereo", "https://zifmstereo.co.zw/urban-music-awards-celebrate-20th-anniversary/"],
+    uma25w: ["Music In Africa", "https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/"],
+    uma26n: ["Bizcommunity", "https://www.bizcommunity.com/article/tyla-kabza-de-small-and-zee-nxumalo-lead-2026-urban-music-awards-nominations-417189a"],
+    uma26w: ["SlikourOnLife", "https://slikouronlife.co.za/2026-urban-music-awards-winners-list/"],
     vg21: ["Vanguard", "https://www.vanguardngr.com/2021/11/wizkid-shines-at-afrima-wins-best-african-artiste-award-2-others/"],
     wamva16: ["Beenie Words (archived)", "https://web.archive.org/web/20161019163939/http://www.beeniewords.com/full-list-of-nonimees-watsup-tv-african-music-video-awards-2016/"],
     wamva16w: ["EnterGhana (archived)", "https://web.archive.org/web/20161231043418/http://enterghana.com/full-list-winners-2016-watsup-tv-africa-music-video-awards/"],
+    waop25: ["The Guardian Nigeria (archived)", "https://web.archive.org/web/20260318200743/https://guardian.ng/news/ncc-chairman-idris-olorunnimbe-honoured-at-the-west-africa-on-points-person-of-the-year-awards-2025/"],
+    waop25b: ["Daily Highlight", "https://dailyhighlight9.blogspot.com/2026/02/wizkid-rules-again-named-african.html"],
     yn10: ["YNaija", "https://www.ynaija.com/the-star-studded-dynamix-awards-2010/"],
     yn11: ["YNaija", "https://www.ynaija.com/2011-nigerian-entertainment-awards-winners-list/"],
+    yn17: ["YNaija", "https://ynaija.com/wizkid-ynaija-person-of-the-year-2017/"],
+    yn21: ["YNaija", "https://ynaija.com/?p=710505"],
     wp_2011_Nigeria_Entertainment_Awards: ["Wikipedia", "https://en.wikipedia.org/wiki/2011_Nigeria_Entertainment_Awards"],
     wp_2012_Channel_O_Music_Video_Awards: ["Wikipedia", "https://en.wikipedia.org/wiki/2012_Channel_O_Music_Video_Awards"],
     wp_2012_MTV_Europe_Music_Awards: ["Wikipedia", "https://en.wikipedia.org/wiki/2012_MTV_Europe_Music_Awards"],
@@ -696,6 +741,7 @@ export const wizkidCareer: Career = {
     wp_The_Headies_2020: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2020"],
     wp_The_Headies_2022: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2022"],
     wp_The_Headies_2025: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2025"],
+    wp_tx: ["Wikipedia", "https://en.wikipedia.org/wiki/TooXclusive"],
   },
 
   // By ceremony; the year is the ceremony's own label for its edition.
@@ -1199,11 +1245,15 @@ export const wizkidCareer: Career = {
     {
       ceremony: "Net Honours",
       results: [
-        { year: 2018, category: "Most Searched Musician (Male)", won: false, from: ["net18n"] },
-        { year: 2018, category: "Most Popular Musician (Male)", won: false, from: ["net18n"] },
+        { year: 2016, category: "Most Searched Musician (Male)", won: true, from: ["net16"] },
+        { year: 2016, category: "Most Popular Musician", won: true, from: ["net16"] },
+        { year: 2018, category: "Most Searched Musician (Male)", won: true, from: ["net18w"] },
+        { year: 2018, category: "Most Popular Musician (Male)", won: true, from: ["net18w"] },
         { year: 2018, category: "Most Popular Event", work: "Wizkid: The Concert", won: false, from: ["net18n"] },
         { year: 2019, category: "Most Searched Male Musician", won: true, from: ["net19"] },
         { year: 2019, category: "Most Popular Male Musician", won: true, from: ["net19"] },
+        { year: 2020, category: "Most Searched Musician (Male)", won: true, from: ["net20"] },
+        { year: 2020, category: "Most Popular Musician (Male)", won: false, from: ["net20p"] },
         { year: 2021, category: "Most Popular Musician (Male)", won: true, from: ["net21"] },
         { year: 2021, category: "Most Played RnB Song", work: "Smile", won: true, from: ["net21"] },
         { year: 2021, category: "Most Searched Musician", won: false, from: ["net21"] },
@@ -1228,6 +1278,7 @@ export const wizkidCareer: Career = {
       ceremony: "Dynamix All Youth Awards",
       results: [
         { year: 2010, category: "Most Promising Artiste", won: true, from: ["yn10"] },
+        { year: 2011, category: "Artiste of the Year", won: true, from: ["dyn11"] },
       ],
     },
     {
@@ -1277,10 +1328,12 @@ export const wizkidCareer: Career = {
       ],
     },
     {
-      ceremony: "BMI London Awards",
+      ceremony: "BMI Awards",
       results: [
-        { year: 2022, category: "Most-Performed Songs of the Year", work: "Essence", won: true, from: ["bmi22b", "bmi22"] },
-        { year: 2022, category: "Most-Performed Songs of the Year", work: "Essence (Remix)", won: true, from: ["bmi22"] },
+        { year: 2017, category: "Most-Performed Songs of the Year (London)", work: "One Dance", won: true, from: ["bmi17l"] },
+        { year: 2017, category: "Most-Performed R&B/Hip-Hop Songs", work: "One Dance", won: true, from: ["bmi17r"] },
+        { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence", won: true, from: ["bmi22b", "bmi22"] },
+        { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence (Remix)", won: true, from: ["bmi22"] },
       ],
     },
     {
@@ -1305,6 +1358,7 @@ export const wizkidCareer: Career = {
       ceremony: "Entertainment Arts Excellence Awards",
       results: [
         { year: 2025, category: "Best Continental Male Songwriter (Africa)", won: true, from: ["eaea25"] },
+        { year: 2025, category: "Best Continental Afro-Rap Fusion Hit", work: "Big Time", won: true, from: ["eaea25b"] },
       ],
     },
     {
@@ -1357,7 +1411,7 @@ export const wizkidCareer: Career = {
       ceremony: "4Syte TV Music Video Awards",
       results: [
         { year: 2013, category: "Best African Act Video", work: "Azonto", won: false, from: ["syte13"] },
-        { year: 2013, category: "Best Group Video", work: "Slow Down", won: false, from: ["syte13"] },
+        { year: 2013, category: "Best Group Video", work: "Slow Down", won: true, from: ["syte13w"] },
         { year: 2013, category: "Most Popular Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2013, category: "Overall Best Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2015, category: "Best African Act Video", work: "Ojuelegba", won: false, from: ["syte15n", "syte15w"] },
@@ -1394,9 +1448,156 @@ export const wizkidCareer: Career = {
       ],
     },
     {
-      ceremony: "ASCAP Rhythm & Soul Music Awards",
+      ceremony: "ASCAP Awards",
       results: [
-        { year: 2023, category: "Top R&B/Hip-Hop & Rap Song of the Year", work: "Essence", won: true, from: ["ascap23"] },
+        { year: 2017, category: "Writing a Billboard No. 1 song", work: "One Dance", won: true, from: ["ascap17", "ascap17b"] },
+        { year: 2023, category: "Top R&B/Hip-Hop & Rap Song of the Year (Rhythm & Soul)", work: "Essence", won: true, from: ["ascap23"] },
+      ],
+    },
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2021, category: "Single of the Year", work: "Essence", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best Collaboration", work: "Essence (Remix)", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best Male", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best International Act", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj21"] },
+        { year: 2023, category: "Best International Act", won: true, from: ["tgj23"] },
+        { year: 2023, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj23"] },
+        { year: 2024, category: "Album of the Year", work: "Morayo", won: true, from: ["tgj24"] },
+        { year: 2024, category: "Best Collaboration", work: "Piece of My Heart", won: true, from: ["tgj24"] },
+        { year: 2024, category: "Best International Act", won: true, from: ["tgj24"] },
+        { year: 2024, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj24"] },
+        { year: 2025, category: "Best Collaboration", work: "Dynamite", won: true, from: ["tgj25"] },
+        { year: 2025, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj25"] },
+        { year: 2025, category: "Best Movie", work: "Wizkid: Long Live Lagos", won: true, from: ["tgj25"] },
+        { year: 2025, category: "Best International Act", won: false, from: ["tgj25"] },
+      ],
+    },
+    {
+      ceremony: "tooXclusive Awards",
+      results: [
+        { year: 2012, category: "Male Artiste of the Year", won: true, from: ["tx12"] },
+        { year: 2012, category: "Certified Banger of the Year", work: "Dance for Me", won: false, from: ["tx12"] },
+        { year: 2013, category: "Earth Shaking Collaboration", work: "Jaiye Jaiye", won: true, from: ["tx13"] },
+        { year: 2013, category: "Earth Shaking Collaboration", work: "Sexy Mama", won: false, from: ["tx13"] },
+        { year: 2013, category: "Earth Shaking Collaboration", work: "Pull Over", won: false, from: ["tx13"] },
+        { year: 2013, category: "Certified Banger of the Year", work: "Caro", won: false, from: ["tx13"] },
+        { year: 2014, category: "Album of the Year", work: "Ayo", won: false, from: ["tx14"] },
+        { year: 2014, category: "Male Artiste of the Year", won: false, from: ["tx14"] },
+        { year: 2014, category: "Artiste of the Year", won: false, from: ["tx14"] },
+        { year: 2015, category: "Artiste of the Year", won: false, from: ["tx15"] },
+        { year: 2015, category: "Male Artiste of the Year", won: false, from: ["tx15"] },
+        { year: 2015, category: "Certified Banger of the Year", work: "Ojuelegba", won: false, from: ["tx15"] },
+        { year: 2015, category: "Best Afro-Pop Track", work: "Sisi", won: false, from: ["tx15"] },
+        { year: 2015, category: "Video Wonder of the Year", work: "Crazy", won: false, from: ["wp_tx"] },
+        { year: 2016, category: "Artiste of the Year", won: true, from: ["wp_tx"] },
+        { year: 2016, category: "Male Artiste of the Year", won: true, from: ["wp_tx"] },
+        { year: 2016, category: "Best Street-Hop Track", work: "Nowo E Soke", won: false, from: ["wp_tx"] },
+        { year: 2016, category: "Collaboration of the Year", work: "Feeling the Beat", won: false, from: ["wp_tx"] },
+        { year: 2018, category: "Collaboration of the Year", work: "Soco", won: true, from: ["tx18"] },
+        { year: 2018, category: "Collaboration of the Year", work: "Fake Love", won: false, from: ["tx18"] },
+        { year: 2018, category: "Song of the Year", work: "Soco", won: false, from: ["tx18"] },
+        { year: 2018, category: "Song of the Year", work: "Fake Love", won: false, from: ["tx18"] },
+        { year: 2018, category: "Video Wonder of the Year", work: "Fever", won: false, from: ["tx18"] },
+        { year: 2018, category: "Male Artiste of the Year", won: false, from: ["tx18"] },
+        { year: 2018, category: "Artiste of the Year", won: false, from: ["tx18"] },
+      ],
+    },
+    {
+      ceremony: "Afro X Digital Awards",
+      results: [
+        { year: 2021, category: "Artiste of the Year", won: true, from: ["afx21"] },
+        { year: 2021, category: "Album of the Year", work: "Made in Lagos", won: true, from: ["afx21"] },
+        { year: 2021, category: "Pop Song of the Year by a Male Artiste", work: "Essence", won: true, from: ["afx21"] },
+      ],
+    },
+    {
+      ceremony: "YNaija Person of the Year",
+      results: [
+        { year: 2017, category: "Person of the Year", won: true, from: ["yn17"] },
+        { year: 2021, category: "Person of the Year, Editor’s Pick", won: true, from: ["yn21"] },
+      ],
+    },
+    {
+      ceremony: "MUMA Awards",
+      results: [
+        { year: 2021, category: "Biggest African Music Exporter", won: true, from: ["tx21"] },
+        { year: 2021, category: "Best African Album/EP", won: true, from: ["tx21"] },
+      ],
+    },
+    {
+      ceremony: "International Reggae and World Music Awards",
+      results: [
+        { year: 2021, category: "Best Afrobeat Entertainer", won: false, from: ["ira21"] },
+        { year: 2024, category: "Best Afrobeats Entertainer", won: true, from: ["ira24"] },
+      ],
+    },
+    {
+      ceremony: "Metro FM Music Awards",
+      results: [
+        { year: 2016, category: "Best Remix", work: "Roll Up (Re-Up)", won: true, from: ["metro16"] },
+        { year: 2016, category: "One Africa Award", work: "Ojuelegba", won: false, from: ["metro16"] },
+      ],
+    },
+    {
+      ceremony: "South African Hip Hop Awards",
+      results: [
+        { year: 2016, category: "Best Remix", work: "Roll Up (Re-Up)", won: true, from: ["sahh16"] },
+      ],
+    },
+    {
+      ceremony: "African Leadership Magazine Persons of the Year",
+      results: [
+        { year: 2019, category: "Young Person of the Year", won: true, from: ["alm19"] },
+      ],
+    },
+    {
+      ceremony: "ECHO Awards",
+      results: [
+        { year: 2017, category: "Hit of the Year", work: "One Dance", won: true, from: ["echo17"] },
+      ],
+    },
+    {
+      ceremony: "The Daily Californian’s Arts Awards",
+      results: [
+        { year: 2019, category: "Best Song", work: "Brown Skin Girl", won: true, from: ["dcal19"] },
+      ],
+    },
+    {
+      ceremony: "Gnadoe Magazine Awards",
+      results: [
+        { year: 2021, category: "International Personality of the Year", won: true, from: ["tx21"] },
+      ],
+    },
+    {
+      ceremony: "Amazon Music Awards",
+      results: [
+        { year: 2021, category: "Stone Cold Hustler of the Year", won: true, from: ["tx21"] },
+      ],
+    },
+    {
+      ceremony: "City People Music Awards",
+      results: [
+        { year: 2019, category: "Best Collaboration of the Year", work: "Totori", won: false, from: ["cpma19n", "cpma19w"] },
+        { year: 2019, category: "Best Collaboration of the Year", work: "Money (Remix)", won: false, from: ["cpma19n", "cpma19w"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards South Africa",
+      results: [
+        { year: 2026, category: "Best International Collaboration", work: "Fiesta", won: true, from: ["uma26w", "uma26n"] },
+        { year: 2026, category: "Best International Collaboration", work: "Money Constant", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2026, category: "Best International Collaboration", work: "Abangani", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2026, category: "Best International Collaboration", work: "Dynamite", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2025, category: "International Artist of the Year", won: false, from: ["uma25w", "uma25n"] },
+        { year: 2025, category: "Best International Collaboration", work: "MMS", won: false, from: ["uma25n"] },
+      ],
+    },
+    {
+      ceremony: "West Africa On Point Awards",
+      results: [
+        { year: 2025, category: "African Artiste of the Year", won: true, from: ["waop25b", "waop25"] },
       ],
     },
   ],
@@ -1462,6 +1663,8 @@ export const wizkidCareer: Career = {
     { title: "Ayo", kind: "album", date: "2014-09-17", onBoard: ["Ayo"], source: ["Wikipedia", "https://en.wikipedia.org/wiki/Ayo_(Wizkid_album)"] },
     { title: "Superstar", kind: "album", date: "2011-06-12", onBoard: ["Superstar"], source: ["BellaNaija", "https://www.bellanaija.com/2024/06/wizkid-superstar-album-13-years/"] },
   ],
+
+  nextAlbum: { title: "Sexy", titled: { date: "2026-06-25", at: "a party in Paris" }, finished: { date: "2026-12-13", at: "Live Out Loud Music Festival in Abuja" } },
 
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify
   // streams. `spotify` is the recording whose own page gives the credits and the
@@ -1557,6 +1760,8 @@ export const wizkidCareer: Career = {
   // Only what no other list here holds: the timeline adds the firsts and the
   // albums by itself.
   moments: [
+    { date: "2026-12-13", claim: "Tells the crowd in Abuja that the next album is finished", source: ["DancehallMag", "https://www.dancehallmag.com/2026/12/14/news/wizkid-confirms-new-album-is-finished-new-album-drops-soon.html"] },
+    { date: "2026-06-25", claim: "Names the next album, “Sexy”, at a party in Paris", source: ["Deeds Magazine", "https://www.deedsmag.com/stories/wizkid-teases-7th-studio-album-sexy"] },
     { date: "2026-05", claim: "Passes 11 billion streams on Spotify, the first African artist to do so", source: ["Nairametrics", "https://nairametrics.com/2026/05/19/wizkid-becomes-first-african-artist-to-surpass-11-billion-spotify-streams/"] },
     { date: "2025-06", claim: "The documentary “Wizkid: Long Live Lagos” premieres at the Tribeca Festival in New York", source: ["Tribeca Festival", "https://tribecafilm.com/films/wizkid-long-live-lagos-2025"] },
     { date: "2023-12-11", claim: "Announces a Christmas donation of 100 million naira to children, starting in Surulere", source: ["NotJustOk", "https://notjustok.com/news/wizkid-to-give-out-100-million-naira-to-children-for-christmas/"] },
@@ -1633,6 +1838,8 @@ export const wizkidCareer: Career = {
   // Newest first: days and plaques given, covers, and the lists of the year.
   honours: [
     { date: "2026-12-02", claim: "Spotify Wrapped: “Jogodo”, with Asake, the most-streamed song in Nigeria in 2026", source: ["BellaNaija", "https://www.bellanaija.com/2026/12/nigeria-top-10-most-streamed-artists-spotify-wrapped-2026/"] },
+    { date: "2026-11", claim: "Soul Train’s 20 greatest R&B songs of the 2020s, voted by fans: “Essence”, at No. 1", source: ["BET", "https://hub.bet.com/soul-train-awards/winners"] },
+    { date: "2026-01", claim: "Honorary member of the Lagos Motor Boat Club", source: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1691204-wizkid-inducted-lagos-motor-boat-club-fans-react-wetin-idolo-dey-receive"] },
     { date: "2025-12-02", claim: "Apple Music’s top artist in Nigeria in 2025", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12-02", claim: "Apple Music’s top album in Nigeria in 2025: “Morayo”", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12", claim: "Spotify Wrapped: the most-streamed artist in Nigeria in 2025", source: ["Music In Africa", "https://musicinafrica.net/magazine/spotify-wrapped-2025-wizkid-most-streamed-artist-nigeria/"] },
@@ -1649,12 +1856,14 @@ export const wizkidCareer: Career = {
     { date: "2021-12", claim: "Rolling Stone’s best song of 2021: “Essence”", source: ["Arise News", "https://www.arise.tv/wizkids-essence-featuring-tems-named-best-song-of-2021-by-rolling-stone/"] },
     { date: "2021-11-28", claim: "British Vogue interview", source: ["BellaNaija", "https://www.bellanaija.com/2021/11/wizkid-vogue-magazine/"] },
     { date: "2021-09", claim: "Cover of GQ, October 2021", source: ["BellaNaija", "https://www.bellanaija.com/2021/09/wizkid-gq-magazine-october-issue/"] },
+    { date: "2021-06", claim: "Cannes Lions’ Gold Lion for music: “Brown Skin Girl”, entered by Parkwood Entertainment", source: ["LIONS", "https://www.lovethework.com/work-awards/entries/581767"] },
     { date: "2020-12-30", claim: "British Vogue’s 12 best albums of 2020: “Made in Lagos”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/wizkid-made-in-lagos-vogue/"] },
     { date: "2020-12-20", claim: "Barack Obama’s favourite music of 2020: “Essence”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/barack-obama-favourite-music-2020/"] },
     { date: "2020-12-14", claim: "WizMag, a magazine issue made with The NATIVE", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/wizkid-native-magazine-wizmag/"] },
     { date: "2020-12-02", claim: "The Guardian’s 50 best albums of 2020: “Made in Lagos”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/made-in-lagos-guardian-uk/"] },
     { date: "2020-08-18", claim: "Barack Obama’s summer playlist: “Smile”", source: ["BellaNaija", "https://www.bellanaija.com/2020/08/barack-obama-summer-playlist-2020/"] },
     { date: "2018-10-06", claim: "Wizkid Day in Minnesota, by the governor’s proclamation", source: ["State of Minnesota", "https://mn.gov/gov-stat/pdf/2018_10_06_Wizkid_Day.pdf"] },
+    { date: "2018-05", claim: "The Headies’ Best Music Video of 2018: “Come Closer”, directed by Daps", source: ["The Headies", "https://theheadies.com/the-12th-headies-winners-list/"] },
     { date: "2017-09-22", claim: "Guinness World Records, 2018 edition, for “One Dance”", source: ["OkayAfrica", "https://www.okayafrica.com/wizkid-is-named-in-the-2018-guinness-book-of-world-records/212969"] },
     { date: "2017-06-16", claim: "Feature in Hunger magazine", source: ["BellaNaija", "https://www.bellanaija.com/2017/06/wizkidhunger-magazine/"] },
     { date: "2016-06-13", claim: "Cover of FAB Digital", source: ["BellaNaija", "https://www.bellanaija.com/2016/06/wizkid-set-to-break-the-internet-with-fab-digital-cover/"] },
