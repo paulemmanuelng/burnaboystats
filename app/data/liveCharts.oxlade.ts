@@ -45,13 +45,13 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-16";
+  export const liveChartsUpdated = "2026-12-17";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-16T08:39Z";
+  export const liveChartsBuiltAt = "2026-12-17T05:59Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -64,44 +64,52 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 37,
-            "movement": 2
+            "position": 41,
+            "movement": -2
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 42,
-            "movement": 10
+            "position": 47,
+            "movement": 5
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 66,
-            "movement": 0
+            "position": 62,
+            "movement": 4
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 91,
-            "movement": 0
+            "position": 93,
+            "movement": 2
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 104,
-            "movement": -20
+            "position": 123,
+            "movement": -30
           }
         ]
       },
       {
-        "platform": "Apple Music",
+        "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 159,
-            "movement": -46
+            "country": "SN",
+            "name": "Senegal",
+            "position": 36,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "JO",
+            "name": "Jordan",
+            "position": 84,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -120,8 +128,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 113,
-            "movement": -33
+            "position": 101,
+            "movement": 12
           }
         ]
       }
@@ -129,27 +137,6 @@
     "kind": "song",
     "firstSeen": "2026-11-20",
     "cover": "https://cdn-images.dzcdn.net/images/cover/64cd5d649bd10f7dcf668855c75ba4be/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "AWAY",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 83,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-16",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/91a9a770ae8ba8ebed754d0b08cfcb8b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "ON YOU",
@@ -181,8 +168,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 197,
-            "movement": -8
+            "position": 172,
+            "movement": 25
           }
         ]
       }

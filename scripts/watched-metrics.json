@@ -1232,7 +1232,9 @@
         "date": "2026-12-14",
         "value": 1476934183
       },
-      "readings": {},
+      "readings": {
+        "2026-12-15": 2691441
+      },
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1261,12 +1263,12 @@
         }
       ],
       "lastSeenValue": 1476934183,
-      "lastSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-17",
       "lastChanged": "2026-12-15",
       "lastStamp": {
-        "date": "2026-12-14",
-        "total": 5085905906,
-        "daily": 2419766
+        "date": "2026-12-15",
+        "total": 5088580999,
+        "daily": 2691441
       },
       "derived": []
     }
