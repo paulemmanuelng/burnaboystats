@@ -402,6 +402,13 @@ describe("career records: the feed", () => {
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
     expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have 2 songs on this page: “One Dance” (2016) and “Come Closer” (2017).");
     expect(a("How many times has Wizkid sold out The O2 Arena in London?")).toBe("Reports say Wizkid has sold out The O2 Arena in London 5 times: 26 May 2018, 19 October 2019, 28 November 2021, 29 November 2021 and 1 December 2021.");
+    expect(a("Has Wizkid performed at Coachella?")).toBe(
+      "Only as a guest: Wizkid joined Tems’s Coachella set (14 April 2024) and Justin Bieber’s Coachella set (11 April 2026). Wizkid was billed for 14 April 2018 and 21 April 2018, and didn’t appear.",
+    );
+    expect(a("Has Wizkid performed at Glastonbury?")).toBe("Yes. Wizkid played Glastonbury Festival in Pilton on 23 June 2023.");
+    expect(a("Which films and TV series use Wizkid's songs?")).toBe(
+      "Wizkid's songs are in, or on the soundtrack of, The Burbs (“Essence”, 2026), Spider-Man: Across the Spider-Verse (“Link Up”, 2023), Ted Lasso (“Essence”, 2023), Sex Education (“Joro”, 2021) and Pacific Rim Uprising (“Daddy Yo”, 2018). Wizkid is also on the music released with Bob Marley: One Love (“One Love”, 2024) and The Lion King: The Gift (“Brown Skin Girl”, 2019).",
+    );
     expect(a("Does Wizkid have a Guinness World Record?")).toBe("Yes. Guinness World Records lists Wizkid for the most All Africa Music Awards, 8 (2021) and the most Artist of the Year wins at the All Africa Music Awards, 3 (2021).");
     expect(a("Which Rolling Stone lists is Wizkid on?")).toBe("Wizkid is on 4 Rolling Stone lists: 250 greatest songs of the 21st century (“Essence”, at No. 22), 250 greatest albums of the 21st century (“Made in Lagos”, at No. 228), 500 Greatest Songs of All Time (“Essence”, at No. 414) and best song of 2021 (“Essence”).");
     // The album with plaques in the most countries, each plaque as the page has it.
@@ -499,34 +506,34 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 17 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 105,
-      awardsNominated: 219,
-      countries: 33,
-      firsts: 44,
+      awardsWon: 120,
+      awardsNominated: 304,
+      countries: 34,
+      firsts: 45,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
     });
     // The streaming count is a machine's reading, so it isn't typed here.
     expect(feed.parts.filter((p) => p.key !== "streaming").map((p) => [p.key, p.count])).toEqual([
       ["tours", 5],
       ["biggest-shows", 12],
-      ["places", 33],
-      ["festivals", 61],
-      ["awards", 324],
-      ["firsts", 44],
+      ["places", 34],
+      ["festivals", 67],
+      ["awards", 424],
+      ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],
-      ["timeline", 72],
-      ["film-tv", 16],
-      ["brands-honours", 48],
+      ["timeline", 75],
+      ["film-tv", 24],
+      ["brands-honours", 52],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
       return [t.from, t.to, t.shows, t.countries, t.unplayed?.length ?? 0];
     };
-    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 20, 3, 10]);
+    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([48, 77, 339]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([68, 87, 386]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {

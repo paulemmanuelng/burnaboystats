@@ -123,10 +123,39 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const mostCertified = [...onlyAlbums].sort((x, y) => certifiedIn(y) - certifiedIn(x)).find((r) => r.certs.length > 0);
   const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
   const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
+  // The songs on screen, for a row that opens with the song's name: those in a
+  // series or on a film's soundtrack, and those on the music released with it.
+  const songsIn = (where: RegExp) =>
+    (filmTv?.rows ?? []).flatMap((r) => {
+      const song = /^“([^”]+)”, (.+)$/.exec(r.what);
+      return song && where.test(song[2]) ? [`${r.title} (${quoted(song[1])}, ${r.date.iso.slice(0, 4)})`] : [];
+    });
+  const onScreen = songsIn(/\b(?:series|season|soundtrack)\b/);
+  const withFilm = songsIn(/\b(?:album|EP)\b/);
   const documentaries = filmTv?.rows.filter((r) => /documentary/i.test(r.what)) ?? [];
   const brandNames = [...new Set([...(c.deals ?? [])].sort((x, y) => y.date.localeCompare(x.date)).flatMap((d) => (d.brand ? [d.brand] : [])))];
   const headlined = [...new Set((festivals?.rows ?? []).filter((r) => r.tag === "headlined").map((r) => r.under!))];
   const repeated = [...(festivals?.rows ?? []).reduce((m, r) => m.set(r.under!, (m.get(r.under!) ?? 0) + 1), new Map<string, number>())].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  // The festivals asked after by name: the artist's own sets, then the guest
+  // spots, then the dates billed and not played.
+  const byName = ["Coachella", "Glastonbury"].flatMap((festival) => {
+    const there = (r: { under?: string }) => (r.under ?? "").includes(festival);
+    const oldest = <T extends { date: { iso: string } }>(rows: readonly T[]) => [...rows].sort((x, y) => x.date.iso.localeCompare(y.date.iso));
+    const own = oldest((festivals?.rows ?? []).filter(there));
+    const spots = oldest((tours?.guests?.rows ?? []).filter(there));
+    const missed = oldest([...(festivals?.unplayed ?? [])].filter((r) => there(r) && (r.status === "absent" || r.status === "cancelled")));
+    const sets = listed(spots.map((r) => `${r.under} (${fullDate(r.date.iso)})`));
+    return ask(
+      `Has ${name} performed at ${festival}?`,
+      [
+        own.length > 0 && `Yes. ${name} played ${own[0].under}${own[0].city ? ` in ${own[0].city}` : ""} on ${listed(own.map((r) => fullDate(r.date.iso)))}.`,
+        spots.length > 0 && (own.length > 0 ? `${name} was also a guest in ${sets}.` : `Only as a guest: ${name} joined ${sets}.`),
+        missed.length > 0 && `${name} was billed for ${listed(missed.map((r) => fullDate(r.date.iso)))}, and ${missed.some((r) => r.status === "cancelled") ? "the set was cancelled" : "didn’t appear"}.`,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+  });
   const placeRows = places?.continents.flatMap((x) => x.countries).sort((x, y) => y.shows - x.shows || x.name.localeCompare(y.name)) ?? [];
   const africa = places?.continents.find((x) => x.name === "Africa");
   // "First African artist to headline Rolling Loud" → "the first African artist to headline Rolling Loud (2022)"
@@ -211,6 +240,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
         `How many festivals has ${name} played?`,
         festivals && `${name} has played ${count(festivals.count, "festival", "festivals")} and ${count(festivals.shows, "festival show", "festival shows")} in ${count(festivals.countries, "country", "countries")}.${repeated[0] && repeated[0][1] > 1 ? ` The one played most is ${repeated[0][0]}, ${repeated[0][1]} times.` : ""}`,
       ),
+      ...byName,
     ],
     awards: [
       ...ask(
@@ -268,11 +298,18 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
       ...ask(`When did ${whose} career start?`, start && `${whose} timeline starts in ${fullDate(start.date.iso)}: ${start.claim.replace(/^First\b/, "first")}.`),
       ...ask(`Which record labels has ${name} signed with?`, deals.length > 0 && `${name} ${listed(deals)}.`),
     ],
-    "film-tv": ask(
-      `Is there a documentary about ${name}?`,
-      documentaries.length > 0 &&
-        `Yes. The latest documentary about ${name} is ${dated(documentaries[0])}: ${documentaries[0].what}.${documentaries.length > 1 ? ` This page also lists ${listed(documentaries.slice(1).map(dated))}.` : ""}`,
-    ),
+    "film-tv": [
+      ...ask(
+        `Is there a documentary about ${name}?`,
+        documentaries.length > 0 &&
+          `Yes. The latest documentary about ${name} is ${dated(documentaries[0])}: ${documentaries[0].what}.${documentaries.length > 1 ? ` This page also lists ${listed(documentaries.slice(1).map(dated))}.` : ""}`,
+      ),
+      ...ask(
+        `Which films and TV series use ${whose} songs?`,
+        onScreen.length > 0 &&
+          `${whose} songs are in, or on the soundtrack of, ${listed(onScreen)}.${withFilm.length > 0 ? ` ${name} is also on the music released with ${listed(withFilm)}.` : ""}`,
+      ),
+    ],
     "brands-honours": [
       ...ask(`Which brands has ${name} worked with?`, brandNames.length > 0 && brands && `${name} has worked with ${listed(brandNames)}.`),
       ...ask(`Which Rolling Stone lists is ${name} on?`, rollingStone.length > 0 && `${name} is on ${count(rollingStone.length, "Rolling Stone list", "Rolling Stone lists")}: ${listed(rollingStone)}.`),
