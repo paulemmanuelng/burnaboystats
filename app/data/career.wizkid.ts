@@ -657,9 +657,15 @@ export const wizkidCareer: Career = {
     tx15: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2015-winners/"],
     tx18: ["tooXclusive", "https://tooxclusive.com/content/tooxclusive-awards-2018-winners/"],
     tx21: ["tooXclusive", "https://tooxclusive.com/artist-album-reviews/2021-recap-wizkid-award-wins/"],
+    uma25n: ["ZiFM Stereo", "https://zifmstereo.co.zw/urban-music-awards-celebrate-20th-anniversary/"],
+    uma25w: ["Music In Africa", "https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/"],
+    uma26n: ["Bizcommunity", "https://www.bizcommunity.com/article/tyla-kabza-de-small-and-zee-nxumalo-lead-2026-urban-music-awards-nominations-417189a"],
+    uma26w: ["SlikourOnLife", "https://slikouronlife.co.za/2026-urban-music-awards-winners-list/"],
     vg21: ["Vanguard", "https://www.vanguardngr.com/2021/11/wizkid-shines-at-afrima-wins-best-african-artiste-award-2-others/"],
     wamva16: ["Beenie Words (archived)", "https://web.archive.org/web/20161019163939/http://www.beeniewords.com/full-list-of-nonimees-watsup-tv-african-music-video-awards-2016/"],
     wamva16w: ["EnterGhana (archived)", "https://web.archive.org/web/20161231043418/http://enterghana.com/full-list-winners-2016-watsup-tv-africa-music-video-awards/"],
+    waop25: ["The Guardian Nigeria (archived)", "https://web.archive.org/web/20260318200743/https://guardian.ng/news/ncc-chairman-idris-olorunnimbe-honoured-at-the-west-africa-on-points-person-of-the-year-awards-2025/"],
+    waop25b: ["Daily Highlight", "https://dailyhighlight9.blogspot.com/2026/02/wizkid-rules-again-named-african.html"],
     yn10: ["YNaija", "https://www.ynaija.com/the-star-studded-dynamix-awards-2010/"],
     yn11: ["YNaija", "https://www.ynaija.com/2011-nigerian-entertainment-awards-winners-list/"],
     yn17: ["YNaija", "https://ynaija.com/wizkid-ynaija-person-of-the-year-2017/"],
@@ -1576,6 +1582,23 @@ export const wizkidCareer: Career = {
         { year: 2019, category: "Best Collaboration of the Year", work: "Money (Remix)", won: false, from: ["cpma19n", "cpma19w"] },
       ],
     },
+    {
+      ceremony: "Urban Music Awards South Africa",
+      results: [
+        { year: 2026, category: "Best International Collaboration", work: "Fiesta", won: true, from: ["uma26w", "uma26n"] },
+        { year: 2026, category: "Best International Collaboration", work: "Money Constant", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2026, category: "Best International Collaboration", work: "Abangani", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2026, category: "Best International Collaboration", work: "Dynamite", won: false, from: ["uma26n", "uma26w"] },
+        { year: 2025, category: "International Artist of the Year", won: false, from: ["uma25w", "uma25n"] },
+        { year: 2025, category: "Best International Collaboration", work: "MMS", won: false, from: ["uma25n"] },
+      ],
+    },
+    {
+      ceremony: "West Africa On Point Awards",
+      results: [
+        { year: 2025, category: "African Artiste of the Year", won: true, from: ["waop25b", "waop25"] },
+      ],
+    },
   ],
 
   // Newest first; each claim is the source's own, in plain words.
@@ -1810,6 +1833,7 @@ export const wizkidCareer: Career = {
   // Newest first: days and plaques given, covers, and the lists of the year.
   honours: [
     { date: "2026-12-02", claim: "Spotify Wrapped: “Jogodo”, with Asake, the most-streamed song in Nigeria in 2026", source: ["BellaNaija", "https://www.bellanaija.com/2026/12/nigeria-top-10-most-streamed-artists-spotify-wrapped-2026/"] },
+    { date: "2026-11", claim: "Soul Train’s 20 greatest R&B songs of the 2020s, voted by fans: “Essence”, at No. 1", source: ["BET", "https://hub.bet.com/soul-train-awards/winners"] },
     { date: "2025-12-02", claim: "Apple Music’s top artist in Nigeria in 2025", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12-02", claim: "Apple Music’s top album in Nigeria in 2025: “Morayo”", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-rules-apple-music-year-end-list-2025120216561188615"] },
     { date: "2025-12", claim: "Spotify Wrapped: the most-streamed artist in Nigeria in 2025", source: ["Music In Africa", "https://musicinafrica.net/magazine/spotify-wrapped-2025-wizkid-most-streamed-artist-nigeria/"] },

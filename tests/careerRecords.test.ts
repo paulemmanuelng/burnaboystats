@@ -506,8 +506,8 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 17 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 165,
-      awardsNominated: 327,
+      awardsWon: 167,
+      awardsNominated: 332,
       countries: 34,
       firsts: 45,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -518,13 +518,13 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 34],
       ["festivals", 67],
-      ["awards", 492],
+      ["awards", 499],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],
       ["timeline", 75],
       ["film-tv", 24],
-      ["brands-honours", 54],
+      ["brands-honours", 55],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
