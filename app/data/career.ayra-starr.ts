@@ -203,6 +203,14 @@ export const ayraStarrCareer: Career = {
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2026/"],
     notjus3: ["notjustOK", "https://notjustok.com/news/list-of-winners-17th-edition-of-the-headies-awards/"],
     pulse2: ["The Headies", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-nominations-list-for-the-17th-headies-awards-2025021215214372549"],
+    njo22: ["NotJustOk", "https://notjustok.com/news/see-the-full-list-of-winners-at-africa-entertainment-awards-usa-aeusa-2022/"],
+    njo23: ["NotJustOk", "https://notjustok.com/news/burna-boy-tyla-others-emerge-as-winners-at-aeausa-2023/"],
+    mia24: ["Music in Africa", "https://musicinafrica.net/magazine/african-entertainment-awards-usa-all-winners/"],
+    aea25: ["AEAUSA", "https://vote.aeausa.net/wp-content/uploads/2025/12/AEAUSA-2025-Winners.pdf"],
+    pulse23: ["Pulse Nigeria", "https://www.pulse.ng/story/davido-rema-flavour-ayra-starr-blaqbonez-win-2023-afrimma-awards-2024072617441106336"],
+    los24: ["Wikipedia", "https://en.wikipedia.org/wiki/Los_40_Music_Awards_2024"],
+    aaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-bright-at-2025-aaea-music-awards/"],
+    eaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-as-davido-burna-boy-ayra-starr-sweep-top-honors-at-2025-eaea-awards/"],
   },
   awards: [
     {
@@ -280,6 +288,13 @@ export const ayraStarrCareer: Career = {
       results: [
         { year: 2021, category: "Best New Artist", won: false, from: ["list"] },
         { year: 2024, category: "Best Female Artist - Central/West Africa", won: true, from: ["musici10", "senego"] },
+        { year: 2022, category: "Best Female Artist - Central/West Africa", won: true, from: ["njo22"] },
+        { year: 2023, category: "Best Female Artist - Central/West Africa", won: true, from: ["njo23"] },
+        { year: 2024, category: "Best Female Artist", won: true, from: ["mia24"] },
+        { year: 2024, category: "Album of the Year", work: "The Year I Turned 21", won: false, from: ["mia24"] },
+        { year: 2025, category: "Best Female Artist", won: true, from: ["aea25"] },
+        { year: 2025, category: "Artist of the Year", won: false, from: ["aea25"] },
+        { year: 2025, category: "Song of the Year", work: "Commas", won: false, from: ["aea25"] },
       ],
     },
     {
@@ -340,6 +355,7 @@ export const ayraStarrCareer: Career = {
       ceremony: "African Muzik Magazine Awards",
       results: [
         { year: 2021, category: "Best Newcomer", won: false, from: ["musici6", "list", "list"] },
+        { year: 2023, category: "Best Female West Africa", won: true, from: ["pulse23"] },
       ],
     },
     {
@@ -352,6 +368,25 @@ export const ayraStarrCareer: Career = {
       ceremony: "iHeartRadio Music Awards",
       results: [
         { year: 2026, category: "World Artist of the Year", won: false, from: ["wyldfm", "en2"] },
+      ],
+    },
+    {
+      ceremony: "LOS40 Music Awards",
+      results: [
+        { year: 2024, category: "Best Urban Song (Latin)", work: "Santa", won: true, from: ["los24"] },
+        { year: 2024, category: "Best Urban Collaboration (Latin)", work: "Santa", won: false, from: ["los24"] },
+      ],
+    },
+    {
+      ceremony: "Africa Arts Entertainment Awards",
+      results: [
+        { year: 2025, category: "Best Female Artist - West Africa", won: true, from: ["aaea25"] },
+      ],
+    },
+    {
+      ceremony: "Entertainment Arts Excellence Awards",
+      results: [
+        { year: 2025, category: "Best Continental Female Artist (Africa)", won: true, from: ["eaea25"] },
       ],
     },
   ],
