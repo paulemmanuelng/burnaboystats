@@ -16,7 +16,9 @@
  * join the list once they are. Awards for a song's other writers, its video's
  * crew or its label are left out: ASCAP's 2022 award for "Essence", the AICP
  * Awards' for "Brown Skin Girl", Music Week's for the Tommy Hilfiger campaign.
- * Streaming awards (the BRIT Billion, iHeartRadio's Titanium) are honours.
+ * The Headies' 2018 video award, which it gives to the director, and the Gold
+ * Lion that Cannes gave Parkwood Entertainment are honours, not wins.
+ * Streaming awards (the BRIT Billion, iHeartRadio's Titanium) are honours too.
  */
 
 import type { Career } from "./careers";
@@ -505,8 +507,6 @@ export const wizkidCareer: Career = {
     break21: ["Music In Africa", "https://musicinafrica.net/magazine/top-west-african-musicians-breaktudo-awards-brazil/"],
     bt23: ["Legit.ng", "https://www.legit.ng/entertainment/music/1564014-grammys-snub-wizkid-beats-weeknd-sam-smith-lil-nas-win-intl-act-breaktudo-awards/"],
     bt26: ["Arise News", "https://www.arise.tv/wizkid-beats-burna-boy-justin-bieber-bruno-mars-to-win-2026-breaktudo-male-artiste-award/"],
-    cannes21: ["LIONS", "https://www.lovethework.com/work-awards/entries/581767"],
-    cannes21b: ["NotJustOk", "https://notjustok.com/news/wizkid-brown-skin-girl-video-bags-cannes/"],
     capx24: ["Capital XTRA", "https://www.capitalxtra.com/news/mobo-awards-2024-winners/"],
     cho11n: ["BellaNaija", "https://www.bellanaija.com/2011/08/who-is-the-most-gifted-in-africa-check-out-the-nominees-for-the-2011-channel-o-music-video-awards/"],
     cho11w: ["BellaNaija", "https://www.bellanaija.com/2011/11/the-channel-o-music-video-awards-2011-winners-where-was-dbanj/"],
@@ -772,7 +772,6 @@ export const wizkidCareer: Career = {
         { year: 2018, category: "Album of the Year", work: "Sounds from the Other Side", won: false, from: ["list", "wp_The_Headies_2018"] },
         { year: 2018, category: "Best Reggae/Dancehall Single", work: "Come Closer", won: false, from: ["hd12n", "wp_The_Headies_2018"] },
         { year: 2018, category: "Best Collabo", work: "Come Closer", won: false, from: ["hd12n", "wp_The_Headies_2018"] },
-        { year: 2018, category: "Best Music Video", work: "Come Closer", won: true, from: ["hd18w"] },
         { year: 2019, category: "Artiste of the Year", won: false, from: ["njo19", "pulse19"] },
         { year: 2019, category: "Headies' Viewer's Choice", won: false, from: ["njo19", "pulse19"] },
         { year: 2019, category: "Song of the Year", work: "Fake Love", won: false, from: ["list", "wp_The_Headies_2019"] },
@@ -1553,12 +1552,6 @@ export const wizkidCareer: Career = {
       ],
     },
     {
-      ceremony: "Cannes Lions",
-      results: [
-        { year: 2021, category: "Gold, Entertainment Lions for Music", work: "Brown Skin Girl", won: true, from: ["cannes21", "cannes21b"] },
-      ],
-    },
-    {
       ceremony: "The Daily Californian’s Arts Awards",
       results: [
         { year: 2019, category: "Best Song", work: "Brown Skin Girl", won: true, from: ["dcal19"] },
@@ -1833,12 +1826,14 @@ export const wizkidCareer: Career = {
     { date: "2021-12", claim: "Rolling Stone’s best song of 2021: “Essence”", source: ["Arise News", "https://www.arise.tv/wizkids-essence-featuring-tems-named-best-song-of-2021-by-rolling-stone/"] },
     { date: "2021-11-28", claim: "British Vogue interview", source: ["BellaNaija", "https://www.bellanaija.com/2021/11/wizkid-vogue-magazine/"] },
     { date: "2021-09", claim: "Cover of GQ, October 2021", source: ["BellaNaija", "https://www.bellanaija.com/2021/09/wizkid-gq-magazine-october-issue/"] },
+    { date: "2021-06", claim: "Cannes Lions’ Gold Lion for music: “Brown Skin Girl”, entered by Parkwood Entertainment", source: ["LIONS", "https://www.lovethework.com/work-awards/entries/581767"] },
     { date: "2020-12-30", claim: "British Vogue’s 12 best albums of 2020: “Made in Lagos”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/wizkid-made-in-lagos-vogue/"] },
     { date: "2020-12-20", claim: "Barack Obama’s favourite music of 2020: “Essence”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/barack-obama-favourite-music-2020/"] },
     { date: "2020-12-14", claim: "WizMag, a magazine issue made with The NATIVE", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/wizkid-native-magazine-wizmag/"] },
     { date: "2020-12-02", claim: "The Guardian’s 50 best albums of 2020: “Made in Lagos”", source: ["BellaNaija", "https://www.bellanaija.com/2020/12/made-in-lagos-guardian-uk/"] },
     { date: "2020-08-18", claim: "Barack Obama’s summer playlist: “Smile”", source: ["BellaNaija", "https://www.bellanaija.com/2020/08/barack-obama-summer-playlist-2020/"] },
     { date: "2018-10-06", claim: "Wizkid Day in Minnesota, by the governor’s proclamation", source: ["State of Minnesota", "https://mn.gov/gov-stat/pdf/2018_10_06_Wizkid_Day.pdf"] },
+    { date: "2018-05", claim: "The Headies’ Best Music Video of 2018: “Come Closer”, directed by Daps", source: ["The Headies", "https://theheadies.com/the-12th-headies-winners-list/"] },
     { date: "2017-09-22", claim: "Guinness World Records, 2018 edition, for “One Dance”", source: ["OkayAfrica", "https://www.okayafrica.com/wizkid-is-named-in-the-2018-guinness-book-of-world-records/212969"] },
     { date: "2017-06-16", claim: "Feature in Hunger magazine", source: ["BellaNaija", "https://www.bellanaija.com/2017/06/wizkidhunger-magazine/"] },
     { date: "2016-06-13", claim: "Cover of FAB Digital", source: ["BellaNaija", "https://www.bellanaija.com/2016/06/wizkid-set-to-break-the-internet-with-fab-digital-cover/"] },
