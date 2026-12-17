@@ -27,6 +27,8 @@ import { rereadClause, withLatestRead } from "../boardCadence";
 import { provenanceTileSentence } from "../offRegister";
 import { allPairs, featuredPairs, pairSlug } from "../comparePairs";
 import { certCountryCodes, countrySlug } from "../certCountry";
+import { careerFor } from "../../data/careers";
+import { careerPartsOf, type CareerPart } from "../careerRecords";
 import {
   abs,
   artistHref,
@@ -34,6 +36,7 @@ import {
   boardArtists,
   boardTwin,
   BURNA_SLUG,
+  careerHref,
   certStamp,
   chartsHref,
   dated,
@@ -129,6 +132,19 @@ export type IndexPage = {
 const PAIRS = allPairs().map(([a, b]) => ({ slug: pairSlug(a, b), a: a.slug, b: b.slug }));
 const COUNTRY_CODES = certCountryCodes();
 
+/** A Career Records page: the hub (`part: null`) or one of its parts. Listed
+ *  beside `pages`, not in it: `kind` is a closed set to every FaveIQ build made
+ *  before these pages, and one that met a new kind would refuse the index. */
+export type CareerPage = { path: string; slug: string; part: CareerPart | null; canonical: null; noindex: boolean; lastModified: string };
+
+const careerPages = (): CareerPage[] =>
+  boardArtists.flatMap((a) => {
+    const c = careerFor(a.slug);
+    if (!c) return [];
+    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: false, lastModified: c.readOn });
+    return [page(null), ...careerPartsOf(c).map(page)];
+  });
+
 /** Burna Boy's FaveIQ pages and the burnaboystats original each points to. */
 const BURNA_CANONICAL: Readonly<Record<string, string>> = {
   [`/afrobeats/${BURNA_SLUG}`]: abs("/certifications"),
@@ -149,7 +165,7 @@ export function boardIndex() {
     pages.push({ path: artistHref(a.slug), kind: "artist", slug: a.slug, canonical: own(artistHref(a.slug)), noindex: !a.swept });
     if (charts) pages.push({ path: chartsHref(a.slug), kind: "artist-charts", slug: a.slug, canonical: own(chartsHref(a.slug)), noindex: false });
     if (live) pages.push({ path: liveHref(a.slug), kind: "artist-live", slug: a.slug, canonical: own(liveHref(a.slug)), noindex: false });
-    return { slug: a.slug, name: a.name, swept: a.swept, pages: { certs: true as const, charts, live } };
+    return { slug: a.slug, name: a.name, swept: a.swept, pages: { certs: true as const, charts, live, career: Boolean(careerFor(a.slug)) } };
   });
   pages.push({ path: "/afrobeats/compare", kind: "compare", canonical: null, noindex: false });
   for (const p of PAIRS)
@@ -172,10 +188,13 @@ export function boardIndex() {
   const fallback = withLatestRead(boardArtists.map(certStamp));
   const dated = pages.map((p) => ({ ...p, lastModified: lastModifiedOf(p.path, fallback) }));
 
+  const career = careerPages();
+
   return {
-    dataAsOf: newest(dated.map((p) => p.lastModified)),
+    dataAsOf: newest([...dated, ...career].map((p) => p.lastModified)),
     data: {
       pages: dated,
+      careerPages: career,
       artists,
       pairs: PAIRS,
       // Each reverse order → its canonical slug, read off the 308s. Since

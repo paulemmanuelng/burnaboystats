@@ -65,6 +65,8 @@ import { showsHrefFor } from "../showsBoard";
 import { LIVE_CADENCE_ADVERB } from "../liveChartMeta";
 import { withLatestRead } from "../boardCadence";
 import { BURNA_BOY_ID } from "../seo";
+import { careerFor } from "../../data/careers";
+import { careerTotals } from "../careerRecords";
 import { count } from "../plural";
 import { countryMeta } from "../../data/afrobeats";
 import { boardOrderSlugs } from "./board";
@@ -74,6 +76,7 @@ import {
   artistRef,
   boardArtistBySlug,
   boardArtists,
+  careerHref,
   certStamp,
   chartStamp,
   chartsHref,
@@ -299,6 +302,8 @@ export function artistFeed(slug: string) {
   const place = (list: readonly AfroRelease[], r: AfroRelease) => list.indexOf(r) + 1;
 
   const live = liveBoardOf(a.slug);
+  const records = careerFor(a.slug);
+  const career = records ? careerTotals(records) : null;
   const hasCharts = a.charts.length > 0;
   const rival = a.swept ? opponentByBoard(a) : null;
   const fullSweep: Dated = dated(AFROBEATS_LAST_FULL_SWEEP);
@@ -385,6 +390,7 @@ export function artistFeed(slug: string) {
       liveCard: live
         ? { placements: live.placements, countries: live.countries, services: live.services, cadence: LIVE_CADENCE_ADVERB }
         : null,
+      careerCard: career ? { href: careerHref(a.slug), awardsWon: career.awardsWon, countries: career.countries, firsts: career.firsts } : null,
       notes: {
         charts: hasCharts
           ? twin(a, (x) => {

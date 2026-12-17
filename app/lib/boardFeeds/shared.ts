@@ -63,6 +63,7 @@ import { BURNA_BOY_REAL_NAME, BURNA_BOY_SAME_AS, CANONICAL_ORIGIN } from "../seo
 import { coverFor } from "../covers";
 import { artAt } from "../artAt";
 import { routeDay } from "../routeStamps";
+import type { CareerPart } from "../careerRecords";
 
 // ── Shared types (spec §3) ──────────────────────────────────────────────────
 
@@ -140,6 +141,7 @@ const splitSuffix = (path: string): [string, string?] => {
 export const artistHref = (slug: string) => `/afrobeats/${slug}`;
 export const chartsHref = (slug: string) => `/afrobeats/${slug}/charts`;
 export const liveHref = (slug: string) => `/afrobeats/${slug}/live`;
+export const careerHref = (slug: string, part?: CareerPart) => `/afrobeats/${slug}/career${part ? `/${part}` : ""}`;
 export const pairHref = (pair: string) => `/afrobeats/compare/${pair}`;
 
 /** The methodology sections the pages link to, by name, as absolute

@@ -24,6 +24,7 @@ import { GET as schemaRoute } from "../app/api/v1/board/schema/route";
 import { GET as artistRoute } from "../app/api/v1/board/[artist]/route";
 import { GET as chartsRoute } from "../app/api/v1/board/[artist]/charts/route";
 import { GET as liveRoute } from "../app/api/v1/board/[artist]/live/route";
+import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { GET as boxOfficeRoute } from "../app/api/v1/box-office/route";
 import { GET as boxOfficeCountriesRoute } from "../app/api/v1/box-office/countries/route";
 
@@ -35,6 +36,7 @@ import { metadata as revenueMeta } from "../app/records/tours/revenue/FullBoard"
 import { metadata as revenueCountriesMeta } from "../app/records/tours/revenue/countries/page";
 
 import { afrobeatsArtists, sweptArtists } from "../app/data/afrobeats";
+import { careerFor, careers } from "../app/data/careers";
 import { totalAwards, countryCount as burnaCountries } from "../app/data/certifications";
 import { chartEntryCount, numberOnes } from "../app/data/charts";
 import { livePlacementCount } from "../app/data/liveCharts";
@@ -78,6 +80,7 @@ const bodies = await (async () => {
     out.push({ schema: "artist", res: await read(await artistRoute(req(`/api/v1/board/${s}`), params(s))) });
     out.push({ schema: "artist-charts", res: await read(await chartsRoute(req(`/api/v1/board/${s}/charts`), params(s))) });
     out.push({ schema: "artist-live", res: await read(await liveRoute(req(`/api/v1/board/${s}/live`), params(s))) });
+    if (careerFor(s)) out.push({ schema: "artist-career", res: await read(await careerRoute(req(`/api/v1/board/${s}/career`), params(s))) });
   }
   out.push({ schema: "box-office", res: await read(boxOfficeRoute()) });
   out.push({ schema: "box-office-countries", res: await read(boxOfficeCountriesRoute()) });
@@ -108,7 +111,8 @@ const textOf = (html: string) => unescapeHtml(html.replace(/<[^>]+>/g, ""));
 
 describe("the board feeds: envelope and headers (spec §2)", () => {
   it("answers every page of the section, 200 and JSON", () => {
-    expect(bodies.length).toBe(2 + slugs.length * 3 + 2);
+    // Career records: the artists with a career file, Wizkid alone today.
+    expect(bodies.length).toBe(2 + slugs.length * 3 + Object.keys(careers).length + 2);
     for (const b of bodies) expect(b.res.status, b.res.body.endpoint).toBe(200);
   });
 
@@ -133,6 +137,7 @@ describe("the board feeds: envelope and headers (spec §2)", () => {
       [artistRoute, "/api/v1/board/nobody"],
       [chartsRoute, "/api/v1/board/nobody/charts"],
       [liveRoute, "/api/v1/board/nobody/live"],
+      [careerRoute, "/api/v1/board/nobody/career"],
     ] as const) {
       const { status, headers, body } = await read(await route(req(path), params("nobody")));
       expect(status).toBe(404);
@@ -169,6 +174,7 @@ describe("the board feeds: the schema (spec 4.9, §8)", () => {
       "/api/v1/board/{artist}",
       "/api/v1/board/{artist}/charts",
       "/api/v1/board/{artist}/live",
+      "/api/v1/board/{artist}/career",
       "/api/v1/box-office",
       "/api/v1/box-office/countries",
       "/api/v1/compare/view?{query}",
@@ -271,6 +277,27 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     const withCanonical = Object.fromEntries(pages.filter((p) => p.canonical).map((p) => [p.path, p.canonical]));
     expect(Object.keys(withCanonical).length).toBe(22);
     expect(withCanonical).toEqual(expected);
+  });
+
+  // Beside `pages`, never in it: a page kind the live FaveIQ doesn't know
+  // would fail its index (lib/boardFeeds/board's CareerPage says why), so the
+  // ten types above stay ten.
+  it("lists the Career Records pages beside the rest: Wizkid's hub and six parts", () => {
+    const career = index.careerPages as { path: string; slug: string; part: string | null; canonical: null; noindex: boolean; lastModified: string }[];
+    expect(career.map((p) => [p.path, p.part])).toEqual([
+      ["/afrobeats/wizkid/career", null],
+      ["/afrobeats/wizkid/career/tours", "tours"],
+      ["/afrobeats/wizkid/career/biggest-shows", "biggest-shows"],
+      ["/afrobeats/wizkid/career/places", "places"],
+      ["/afrobeats/wizkid/career/festivals", "festivals"],
+      ["/afrobeats/wizkid/career/awards", "awards"],
+      ["/afrobeats/wizkid/career/firsts", "firsts"],
+    ]);
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid"]));
+    const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
+    expect(withCareer).toEqual(["wizkid"]);
+    const listed = new Set(pages.map((p) => p.path));
+    for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });
 
   it("marks no page noindex today (every artist is swept)", () => {
