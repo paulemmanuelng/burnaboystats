@@ -157,6 +157,7 @@ export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(ca
 /** The countries not on the tour map (performedCountries), by code. */
 const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Continent }>> = {
   CG: { name: "Republic of the Congo", continent: "Africa" },
+  CY: { name: "Cyprus", continent: "Europe" },
   GM: { name: "Gambia", continent: "Africa" },
   HR: { name: "Croatia", continent: "Europe" },
   ML: { name: "Mali", continent: "Africa" },
@@ -167,6 +168,7 @@ const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Contine
   OM: { name: "Oman", continent: "Asia" },
   SA: { name: "Saudi Arabia", continent: "Asia" },
   SL: { name: "Sierra Leone", continent: "Africa" },
+  TG: { name: "Togo", continent: "Africa" },
 };
 
 export type CareerCountry = { code: string; name: string; flag: string; continent: Continent };
