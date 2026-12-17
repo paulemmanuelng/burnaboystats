@@ -145,7 +145,20 @@ const pageKind = oneOfValues(
   "box-office-countries",
 );
 const pairRef = obj({ slug: str, a: str, b: str });
-const careerPart = oneOfValues("tours", "biggest-shows", "places", "festivals", "awards", "firsts");
+const careerPart = oneOfValues(
+  "tours",
+  "biggest-shows",
+  "places",
+  "festivals",
+  "awards",
+  "firsts",
+  "albums",
+  "collaborations",
+  "streaming",
+  "timeline",
+  "film-tv",
+  "brands-honours",
+);
 
 const indexData = obj({
   pages: arr(
@@ -340,20 +353,37 @@ const liveData = obj({
 
 const careerDate = obj({ iso: { type: "string", pattern: "^\\d{4}(-\\d{2}(-\\d{2})?)?$" }, short: str });
 const careerCountry = obj({ name: str, flag: str });
-const careerShow = obj({ date: careerDate, city: str, country: careerCountry, under: str, tag: nullable(oneOfValues("sold-out", "headlined")) }, ["under"]);
-const careerFirst = obj({ date: careerDate, claim: str, source: obj({ name: str, url: str }) });
+const careerSource = obj({ name: str, url: str });
+/** A show that was played. */
+const careerShow = obj({ date: careerDate, city: str, country: careerCountry, under: str, tag: nullable(oneOfValues("sold-out", "headlined")) }, ["city", "under"]);
+/** One that wasn't: what became of it, and the source that says so. */
+const careerUnplayed = obj(
+  { date: careerDate, city: str, country: careerCountry, under: str, status: oneOfValues("upcoming", "cancelled", "postponed", "absent", "unconfirmed"), source: careerSource },
+  ["city", "under"],
+);
+/** A list of shows: the ones played, and the rest where there are any. */
+const careerShows = (more: Record<string, Schema>): Schema => obj({ ...more, rows: arr(careerShow), unplayed: arr(careerUnplayed) }, ["unplayed"]);
+const careerMoment = obj({ date: careerDate, claim: str, source: careerSource });
+/** A release's rows on the board: its chart peaks, best first, and plaques. */
+const careerLedgers = { peaks: arr(obj({ c: str, country: str, flag: str, body: str, peak: int, note: str, billboard: bool }, ["note"])), certs: arr(cert) };
+
+/** The questions under the hub and under each part, with their answers: none
+ *  where the rows behind them are missing. */
+const careerQuestions = arr(obj({ q: str, a: str }));
 
 const careerData = obj({
   artist: artistRef,
   segments: arr(segment),
   href: str,
+  born: obj({ date: careerDate, place: str }),
   figures: obj({ awardsWon: int, awardsNominated: int, countries: int, firsts: int, top: nullable(obj({ tickets: str, shows: int, venue: str, city: str, year: int })) }),
   parts: arr(obj({ key: careerPart, count: int, href: str })),
   tours: nullable(
     obj({
       count: int,
-      tours: arr(obj({ name: str, from: int, to: int, shows: int, countries: int, rows: arr(careerShow) })),
-      others: nullable(obj({ shows: int, countries: int, rows: arr(careerShow) })),
+      tours: arr(careerShows({ name: str, from: int, to: int, shows: int, countries: int })),
+      others: nullable(careerShows({ shows: int, countries: int })),
+      guests: nullable(careerShows({ shows: int })),
     }),
   ),
   biggest: nullable(
@@ -370,7 +400,7 @@ const careerData = obj({
       continents: arr(obj({ name: str, shows: int, countries: arr(obj({ name: str, flag: str, shows: int, cities: arr(str) })) })),
     }),
   ),
-  festivals: nullable(obj({ count: int, shows: int, countries: int, rows: arr(careerShow) })),
+  festivals: nullable(careerShows({ count: int, shows: int, countries: int })),
   awards: nullable(
     obj({
       count: int,
@@ -379,7 +409,38 @@ const careerData = obj({
       ceremonies: arr(obj({ name: str, won: int, nominated: int, results: arr(obj({ year: int, category: str, work: str, won: bool }, ["work"])) })),
     }),
   ),
-  firsts: nullable(obj({ count: int, history: arr(careerFirst), career: arr(careerFirst) })),
+  firsts: nullable(obj({ count: int, history: arr(careerMoment), career: arr(careerMoment) })),
+  albums: nullable(
+    obj({ count: int, eps: int, rows: arr(obj({ title: str, kind: oneOfValues("album", "ep"), with: str, date: careerDate, source: careerSource, ...careerLedgers }, ["with"])) }),
+  ),
+  collaborations: nullable(obj({ count: int, rows: arr(obj({ title: str, with: str, year: int, streams: str, ...careerLedgers }, ["streams"])) })),
+  streaming: nullable(
+    obj({
+      count: int,
+      total: str,
+      readOn: careerDate,
+      source: careerSource,
+      groups: arr(obj({ mark: str, songs: arr(obj({ title: str, with: str, streams: str }, ["with"])) })),
+    }),
+  ),
+  timeline: nullable(obj({ count: int, from: int, years: arr(obj({ year: int, rows: arr(careerMoment) })) })),
+  filmTv: nullable(obj({ count: int, rows: arr(obj({ date: careerDate, title: str, what: str, source: careerSource })) })),
+  brandsHonours: nullable(obj({ count: int, deals: arr(careerMoment), honours: arr(careerMoment) })),
+  faqs: obj({
+    hub: careerQuestions,
+    tours: careerQuestions,
+    "biggest-shows": careerQuestions,
+    places: careerQuestions,
+    festivals: careerQuestions,
+    awards: careerQuestions,
+    firsts: careerQuestions,
+    albums: careerQuestions,
+    collaborations: careerQuestions,
+    streaming: careerQuestions,
+    timeline: careerQuestions,
+    "film-tv": careerQuestions,
+    "brands-honours": careerQuestions,
+  }),
   seo: obj({
     hub: seo,
     tours: nullable(seo),
@@ -388,9 +449,15 @@ const careerData = obj({
     festivals: nullable(seo),
     awards: nullable(seo),
     firsts: nullable(seo),
+    albums: nullable(seo),
+    collaborations: nullable(seo),
+    streaming: nullable(seo),
+    timeline: nullable(seo),
+    "film-tv": nullable(seo),
+    "brands-honours": nullable(seo),
   }),
   lastModified: day,
-});
+}, ["born"]);
 
 // ── 4.7 Box office ──────────────────────────────────────────────────────────
 

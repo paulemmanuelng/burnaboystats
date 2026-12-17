@@ -282,7 +282,7 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
   // Beside `pages`, never in it: a page kind the live FaveIQ doesn't know
   // would fail its index (lib/boardFeeds/board's CareerPage says why), so the
   // ten types above stay ten.
-  it("lists the Career Records pages beside the rest: Wizkid's hub and six parts", () => {
+  it("lists the Career Records pages beside the rest: Wizkid's hub and twelve parts", () => {
     const career = index.careerPages as { path: string; slug: string; part: string | null; canonical: null; noindex: boolean; lastModified: string }[];
     expect(career.map((p) => [p.path, p.part])).toEqual([
       ["/afrobeats/wizkid/career", null],
@@ -292,6 +292,12 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ["/afrobeats/wizkid/career/festivals", "festivals"],
       ["/afrobeats/wizkid/career/awards", "awards"],
       ["/afrobeats/wizkid/career/firsts", "firsts"],
+      ["/afrobeats/wizkid/career/albums", "albums"],
+      ["/afrobeats/wizkid/career/collaborations", "collaborations"],
+      ["/afrobeats/wizkid/career/streaming", "streaming"],
+      ["/afrobeats/wizkid/career/timeline", "timeline"],
+      ["/afrobeats/wizkid/career/film-tv", "film-tv"],
+      ["/afrobeats/wizkid/career/brands-honours", "brands-honours"],
     ]);
     expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);

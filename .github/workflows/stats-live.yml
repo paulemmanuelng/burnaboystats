@@ -99,6 +99,15 @@ jobs:
         continue-on-error: true
         run: node scripts/build-african-500m.mjs
 
+      # The Career Records pages' songs past 100 million plays and each artist's
+      # total (app/data/careerStreams.json, 17 Dec 2026). The same terms again:
+      # a page that fails keeps its last good reading, the step goes red
+      # (surfaced below), and nothing here can block his own refresh.
+      - name: Refresh the career pages' streams
+        id: careerstreams
+        continue-on-error: true
+        run: node scripts/build-career-streams.mjs
+
       # Gate on the working tree, not on one step's output: either generator
       # can be the only thing that changed, and keying off just the first would
       # silently drop the other's work.
@@ -202,6 +211,13 @@ jobs:
         if: ${{ !cancelled() && steps.fivehundred.outcome == 'failure' }}
         run: |
           echo "::error::The 500M songs board kept a previous reading for at least one artist; the 'Refresh the 500M songs board' log says which page and why. Every other page and figure was published."
+          exit 1
+
+      # And for the career pages' streams.
+      - name: Surface a failed career streams read
+        if: ${{ !cancelled() && steps.careerstreams.outcome == 'failure' }}
+        run: |
+          echo "::error::The career pages' streams kept a previous reading for at least one artist; the 'Refresh the career pages' streams' log says which page and why. Every other figure was published."
           exit 1
 
       # An offset that no longer matches its source (the career Spotify total:

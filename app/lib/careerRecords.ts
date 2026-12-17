@@ -6,7 +6,8 @@
  */
 
 import { revenueShows, revenueStands } from "../data/tourRevenue";
-import type { Career, CareerBigShow, CareerDate } from "../data/careers";
+import type { Career, CareerBigShow, CareerDate, CareerShow } from "../data/careers";
+import { careerStreams } from "../data/careerStreams";
 import { usdFull } from "./revenueByCountry";
 import { standDays } from "./multiNightRuns";
 
@@ -41,9 +42,32 @@ export function runWhen(dates: readonly CareerDate[]): string {
 }
 
 /** The parts of an artist's Career Records page, in the order their tiles
- *  stand; each is also the last segment of its page's address. */
-export const CAREER_PARTS = ["tours", "biggest-shows", "places", "festivals", "awards", "firsts"] as const;
+ *  stand (On the road, Awards and firsts, The music, Off stage); each is also
+ *  the last segment of its page's address. */
+export const CAREER_PARTS = [
+  "tours",
+  "biggest-shows",
+  "places",
+  "festivals",
+  "awards",
+  "firsts",
+  "albums",
+  "collaborations",
+  "streaming",
+  "timeline",
+  "film-tv",
+  "brands-honours",
+] as const;
 export type CareerPart = (typeof CAREER_PARTS)[number];
+
+/** Whether a listed show was played: everything else on the list (called off,
+ *  moved, missed, unconfirmed, still to come) is shown and never counted. */
+export const wasPlayed = (s: CareerShow): boolean => s.status === undefined;
+
+/** The shows that count as the artist's own: played, and not a guest spot on
+ *  somebody else's night. Every total of shows, countries and cities starts
+ *  here. */
+export const ownShows = (c: Career): CareerShow[] => c.shows.filter((s) => wasPlayed(s) && s.kind !== "guest");
 
 /** What an artist's records add up to: the figures more than one page prints. */
 export function careerTotals(c: Career) {
@@ -53,21 +77,39 @@ export function careerTotals(c: Career) {
     awardsWon,
     /** Nominations that were not won. */
     awardsNominated: results.length - awardsWon,
-    /** Countries played, whatever the show. */
-    countries: new Set(c.shows.map((s) => s.c)).size,
+    /** Countries played in the artist's own right, whatever the show. */
+    countries: new Set(ownShows(c).map((s) => s.c)).size,
     firsts: c.firsts.length,
   };
 }
 
+/** The rows of the timeline: the moments no other list holds, every first and
+ *  record, and each album's release (but for one a first already tells, the
+ *  same day and the same title). */
+export function timelineOf(c: Career): { date: CareerDate; claim: string; source: Career["firsts"][number]["source"] }[] {
+  const released = (c.albums ?? [])
+    .filter((al) => !c.firsts.some((f) => f.date === al.date && f.claim.includes(`“${al.title}”`)))
+    .map((al) => ({ date: al.date, claim: `${al.kind === "ep" ? "EP" : "Album"} released: “${al.title}”${al.with ? `, with ${al.with}` : ""}`, source: al.source }));
+  return [...(c.moments ?? []), ...c.firsts.map(({ date, claim, source }) => ({ date, claim, source })), ...released];
+}
+
 /** The parts an artist has rows for: the only ones with a tile and a page. */
 export function careerPartsOf(c: Career): CareerPart[] {
+  const own = ownShows(c);
   const rows: Record<CareerPart, number> = {
-    tours: c.shows.filter((s) => s.kind === "headline").length,
+    tours: own.filter((s) => s.kind === "headline").length,
     "biggest-shows": c.biggest.length,
-    places: c.shows.length,
-    festivals: c.shows.filter((s) => s.kind === "festival").length,
+    places: own.length,
+    festivals: own.filter((s) => s.kind === "festival").length,
     awards: c.awards.reduce((n, a) => n + a.results.length, 0),
     firsts: c.firsts.length,
+    albums: c.albums?.length ?? 0,
+    collaborations: c.songs?.length ?? 0,
+    streaming: careerStreams[c.slug]?.songs.length ?? 0,
+    // A list of firsts alone is the Firsts page again, not a timeline.
+    timeline: c.moments?.length ?? 0,
+    "film-tv": c.screen?.length ?? 0,
+    "brands-honours": (c.deals?.length ?? 0) + (c.honours?.length ?? 0),
   };
   return CAREER_PARTS.filter((part) => rows[part] > 0);
 }
