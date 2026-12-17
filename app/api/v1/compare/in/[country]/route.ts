@@ -2,7 +2,7 @@ import { certCountryCodes, countryFromSlug, countrySlug, priceCountry } from "..
 import { compareStamp, compareView } from "../../../../../lib/boardFeeds/compare";
 import { feedBody, feedNotFound, feedResponse } from "../../../../../lib/boardFeeds/envelope";
 
-// One market's ranking (feed spec 4.6), prebuilt for all 28. Only the
+// One market's ranking (feed spec 4.6), prebuilt for every market. Only the
 // country's own slug answers; anything else is a JSON 404.
 export const dynamicParams = true;
 export function generateStaticParams() {

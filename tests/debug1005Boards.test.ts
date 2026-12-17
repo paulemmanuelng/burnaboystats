@@ -330,12 +330,13 @@ describe("compareA-03: the fold counts countries not already on screen", () => {
 
   // The control the Burna Boy pair carried until 7 Oct: a Latin line in the
   // fold whose country (the RIAA line) is already on screen. Rema's "Bubalu"
-  // 2× Platino folds beside Davido.
-  it("Rema vs Davido folds 11 further countries over 12 market rows, the US · LATIN line not among the countries", () => {
+  // 2× Platino folds beside Davido. (11 countries over 12 rows until 17 Dec
+  // 2026, when the same song's Platinum in Central America folded in too.)
+  it("Rema vs Davido folds 12 further countries over 13 market rows, the US · LATIN line not among the countries", () => {
     const c = compare(comparable("rema")!, comparable("davido")!);
     const tail = c.collapsed.find((t) => t.side === "a")!;
-    expect(tail.countries).toBe(11);
-    expect(tail.rows.length).toBe(12); // the control: market rows, which it printed
+    expect(tail.countries).toBe(12);
+    expect(tail.rows.length).toBe(13); // the control: market rows, which it printed
     expect(tail.rows.find((r) => r.program === "RIAA Latin")?.country).toBe("US");
     const onScreen = new Set(c.rows.map((r) => r.country));
     expect(onScreen.has("US")).toBe(true);
@@ -432,7 +433,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // Gold), Wizkid's and Tems's one record, counted once here. 1,270 the same
     // day: Tyla's "Is It", "She Did It Again", "That Girl" and "Is It Love" in
     // South Africa (Sony Music Africa's own post of 8 Dec 2026), none shared.
-    expect(records).toBe(1_270);
+    // 1,272 since 17 Dec 2026: "Bubalu" (Rema) and "Santa" (Ayra Starr) in
+    // Central America (CFC's own list), none shared.
+    expect(records).toBe(1_272);
+    expect(records).not.toBe(1_270);
     expect(records).not.toBe(1_266);
     expect(records).not.toBe(1_260);
     expect(lines).toBeGreaterThan(records);

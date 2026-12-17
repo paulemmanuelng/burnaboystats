@@ -600,8 +600,11 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // one record, counted once here. 1,270 the same day: four South African
     // titles of Tyla's — "Is It", "She Did It Again", "That Girl" and "Is It
     // Love" (Sony Music Africa's own post of 8 Dec 2026) — records no other
-    // artist holds; her "Chanel" there is an upgrade.
-    expect(hub).toBe(1_270);
+    // artist holds; her "Chanel" there is an upgrade. 1,272 since 17 Dec 2026:
+    // "Bubalu" (Rema) and "Santa" (Ayra Starr) in Central America (CFC's own
+    // list), records no other artist holds.
+    expect(hub).toBe(1_272);
+    expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);
     expect(hub).not.toBe(1_260);
     expect(hub).not.toBe(1_261);
