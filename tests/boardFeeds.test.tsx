@@ -282,8 +282,12 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
   // Beside `pages`, never in it: a page kind the live FaveIQ doesn't know
   // would fail its index (lib/boardFeeds/board's CareerPage says why), so the
   // ten types above stay ten.
-  it("lists the Career Records pages beside the rest: Wizkid's hub and twelve parts", () => {
+  it("lists the Career Records pages beside the rest: each career artist's hub and its parts", () => {
     const career = index.careerPages as { path: string; slug: string; part: string | null; canonical: null; noindex: boolean; lastModified: string }[];
+    // Typed here, not read from CAREER_PARTS: a real-string control. A later
+    // artist with a part that has no rows passes its own shorter list.
+    const PARTS = ["tours", "biggest-shows", "places", "festivals", "awards", "firsts", "albums", "collaborations", "streaming", "timeline", "film-tv", "brands-honours"];
+    const hub = (slug: string, parts = PARTS) => [[`/afrobeats/${slug}/career`, null], ...parts.map((p) => [`/afrobeats/${slug}/career/${p}`, p])];
     expect(career.map((p) => [p.path, p.part])).toEqual([
       ["/afrobeats/wizkid/career", null],
       ["/afrobeats/wizkid/career/tours", "tours"],
@@ -298,10 +302,11 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ["/afrobeats/wizkid/career/timeline", "timeline"],
       ["/afrobeats/wizkid/career/film-tv", "film-tv"],
       ["/afrobeats/wizkid/career/brands-honours", "brands-honours"],
+      ...hub("tems"),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "tems"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["wizkid"]);
+    expect(withCareer).toEqual(["wizkid", "tems"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });
