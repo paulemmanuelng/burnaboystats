@@ -304,10 +304,11 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ["/afrobeats/wizkid/career/brands-honours", "brands-honours"],
       ...hub("tems"),
       ...hub("tyla"),
+      ...hub("ayra-starr", PARTS.filter((p) => p !== "biggest-shows")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "tems", "tyla"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "tems", "tyla", "ayra-starr"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["wizkid", "tems", "tyla"]);
+    expect(withCareer).toEqual(["wizkid", "tems", "tyla", "ayra-starr"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });
