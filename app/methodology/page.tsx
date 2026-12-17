@@ -334,6 +334,7 @@ const movedBodies = Object.values(CERT_THRESHOLDS).filter((c) => c.floor).length
 const pricedSingles = Object.values(CERT_THRESHOLDS).filter((c) => c.single !== null).length;
 const streamBodies = Object.values(CERT_THRESHOLDS).filter((c) => c.singleRaw);
 const assumedBodies = streamBodies.filter((c) => c.assumed);
+const assumedNames = assumedBodies.map((c) => countryMeta(c.code).name).sort((x, y) => x.localeCompare(y));
 
 export default function MethodologyPage() {
   const webPageJsonLd = {
@@ -785,8 +786,8 @@ export default function MethodologyPage() {
             {streamBodies.length - assumedBodies.length} of those
             publish their own download-equivalence, which is what this site converts with
             — France at 150 streams to a download, Denmark and Norway at 100, the
-            Netherlands at 215, Czechia at 222, Slovakia at 217. {assumedBodies.length === 2 ? "Two" : String(assumedBodies.length)}{" "}
-            — Sweden and Mexico — publish their levels in streams and no ratio at all;
+            Netherlands at 215, Czechia at 222, Slovakia at 217. {numberWord(assumedBodies.length)}{" "}
+            — {joinNames(assumedNames)} — publish their levels in streams and no ratio at all;
             their certifications are converted at 100 streams to a unit, the ratio Denmark and
             Norway publish for the same measure, and every such line carries a
             &ldquo;§&rdquo; that says so. It is the one place the page applies a ratio a

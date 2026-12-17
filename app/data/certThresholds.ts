@@ -8,7 +8,7 @@
 // each source URL and the body's own wording: docs/sourcing/CERT-THRESHOLDS.md
 // and CERT-THRESHOLDS.json.
 //
-// THE FINDING THAT SHAPES THIS FILE: "units" is NOT a common currency. These 27
+// THE FINDING THAT SHAPES THIS FILE: "units" is NOT a common currency. These
 // bodies do not all measure the same thing. France states a Gold single as
 // 15,000,000 STREAMS; Australia states one as 35,000 UNITS. Poland measures
 // singles in ZŁOTY OF REVENUE. Adding those together would produce a number
@@ -199,11 +199,12 @@ export interface CountryThresholds {
   floor?: { single?: TierUnits; album?: TierUnits };
   /** Set where this file applied a stream-to-unit ratio the body itself does
    *  NOT publish — rendered as the § footnote, on every line for the country.
-   *  Two bodies (Paul, 12 Sep 2026: "no cert should go unseen"): Ifpi Sverige
-   *  and AMPROFON both publish their song levels in streams and no
+   *  Ifpi Sverige and AMPROFON (Paul, 12 Sep 2026: "no cert should go
+   *  unseen") both publish their song levels in streams and no
    *  download-equivalence, so their plaques were listed and never summed.
    *  They are converted at 100 streams to a unit — the ratio IFPI Denmark and
-   *  IFPI Norway publish for the same measure — and the page says so. */
+   *  IFPI Norway publish for the same measure — and the page says so. CFC
+   *  (Central America, 17 Dec 2026) is the same case, on the same ruling. */
   assumed?: string;
   /** Set where the body RAISED its thresholds inside the window. Attached to
    *  every line for the country, not only multiplied ones, and rendered as the
@@ -303,6 +304,33 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     sourceUrl: "https://musiccanada.com/certification/",
     single: { silver: null, gold: 40_000, platinum: 80_000, diamond: 800_000 },
     album: { silver: null, gold: 40_000, platinum: 80_000, diamond: 800_000 },
+  },
+  // Central America, one territory to the body that certifies it: CFC counts
+  // streams in Costa Rica, El Salvador, Guatemala, Panama, Honduras, Nicaragua
+  // and Belize, and its manual prints one table for all of them — «Sin
+  // restricción en la fecha de lanzamiento: Oro 3.5 millones, Platino 7
+  // millones, Diamante 35 millones» — headed «Certificación de streams en forma
+  // directa (sin factor de conversión)». The manual is the 2021 one, the newest
+  // CFC publishes (file last modified 16 July 2021); read 17 Dec 2026. CFC's
+  // register also lists albums and «Doble Platino» rows, and the manual states
+  // a rule for neither.
+  CAM: {
+    code: "CAM",
+    assumedFormat: "single",
+    body: "CFC — Certificación Fonográfica Centroamericana, administered by FONOTICA (Costa Rica)",
+    sourceUrl:
+      "https://img1.wsimg.com/blobby/go/82333d89-295c-472b-b9a2-59f1bce4de30/Servicios%20de%20CFC%202021.pdf",
+    normalised:
+      "SINGLES converted: CFC publishes its levels in streams (Oro 3,500,000), certifies them \"sin factor de conversión\", and states no download-equivalence. Divided by 100 streams to a unit — the ratio IFPI Denmark and IFPI Norway publish — see `assumed`.",
+    assumed:
+      "CFC certifies Central America as one territory (Costa Rica, El Salvador, Guatemala, Panama, Honduras, Nicaragua and Belize) on streams reported there, and publishes no stream-to-unit ratio. Its certifications are converted at 100 streams to a unit, the ratio IFPI Denmark and IFPI Norway publish for the same measure.",
+    caveat:
+      "CFC states no multiplier rule, though its register lists 2× Platinum awards. An N× certification is priced here as N × Platinum.",
+    single: { silver: null, gold: 35_000, platinum: 70_000, diamond: 350_000 },
+    singleRaw: { gold: 3_500_000, platinum: 7_000_000, diamond: 35_000_000 },
+    album: null,
+    albumExcluded:
+      "CFC certifies albums as well, but its manual prints a single table, in streams, and sets no separate level for an album.",
   },
   CH: {
     code: "CH",

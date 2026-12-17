@@ -2,7 +2,10 @@
 
 **Method:** identical to burnaboystats.com — a certification counts when it appears in the issuing body's own records; **one plaque per title per country at its current tier** (a 5× Platinum is one plaque, not five); lead **and** featured artist credits both count, writer/producer-only credits do not. Registers that publish every tier step (Music Canada, BVMI, IFPI Switzerland, IFPI Danmark, FIMI, Promusicae, Ultratop, Pro-Música Brasil, AMPROFON, SNEP, NVPI, ZPAV, IFPI Norge, IFPI Greece) were collapsed to the highest tier per title per country. Wikipedia and fan lists were used only as candidate hints — the register is the truth. First body-side sweep **15 Aug 2026**; **gap sweep 16 Aug 2026** adding the national registers never queried in pass one plus a full TurnTable archive read. ✓ = personally read in the issuing body's own database; **⚠** = the register row was read but its credit line names only the lead artist (see verification notes); **▲** = read in an archived capture of the register itself, not in its currently-displayed rows (see the TurnTable note).
 
-## Total: **88 certifications** across **24 countries**
+## Total: **89 certifications** across **25 countries**
+
+> **17 Dec 2026 — CFC (Central America) — one new plaque, a new market** (88 → **89**, 24 → **25** countries; `docs/sweeps/targeted-sweep-2026-12-17.md`).
+> ***Bubalu* (Feid & Rema) — 🌎 Platinum ✓.** CFC's own list, "CFC a mayo 2026.pdf" on cfc-musica.com/certificaciones-1, read in full on 17 Dec 2026: `Feid & Rema | Bubalu | UNIVERSAL MUSIC GROUP | SINGLE TRACK | USUM72312321 | PLATINO | 14/08/2024`. CFC certifies Central America as one territory (Costa Rica, El Salvador, Guatemala, Panama, Honduras, Nicaragua and Belize), so it is one market here and counts once. **This file had struck the plaque** on the ground that no certifying body exists for the territory. That was wrong: the body exists and publishes its awards. Paul sent the list. Levels are in streams, with no ratio published, and are converted at 100 streams to a unit (§), as Mexico's and Sweden's are: 70,000 units on /compare.
 
 > **25 Nov 2026 — IFPI Danmark — an upgrade, no new plaque** (88 stays **88**; countries stay **24**; `docs/sweeps/targeted-sweep-2026-11-25.md`).
 > ***Calm Down* — 🇩🇰 Platinum → 2× Platinum ✓.** IFPI Danmark's own register (ifpi.dk/certificeringer-0), read 25 Nov 2026 on Paul's word: `19.11.2026. | Rema | Calm Down | Universal Music | Track | 2xPlatin`, the one board row in the only batch posted since the 20 Nov read. The register lists each step as its own row; the earlier steps, read in its full enumeration, are Guld (28.02.2023) and Platin (08.08.2023). An upgrade, so no plaque, tier or section count moves; /compare prices the record as 2 × IFPI Danmark's track Platinum (90,000 units each), 90,000 units more than at Platinum.
@@ -69,7 +72,7 @@
 > `BUBALU | FEID FEAT REMA | UNIVERSAL MUSIC | ÁLBUM | DIAMANTE | 29/11/2023 | COLOMBIA`
 > Net: 80 + 1 = **81**.
 
-> **Why the number moved — pass one.** Wikipedia and the fan tallies carried **60** Rema claims. Ten did not survive a register check (Soweto's Spanish Gold belongs to Victony & Tempoe; two "RCN Nigeria" awards cite a dead domain of a body that is not TCSN; Ginger Me's and Soundgasm's Nigerian awards were absent from TurnTable's *displayed* register; Bubalu's and Rave & Roses' "US Gold" are each a duplicate of a plaque already counted; India, Chile and "Central America" had no register entry at all). That left **50**. Sweeping the registers found **11** certifications no secondary source listed. Net: 60 − 10 + 11 = **61**.
+> **Why the number moved — pass one.** Wikipedia and the fan tallies carried **60** Rema claims. Ten did not survive a register check (Soweto's Spanish Gold belongs to Victony & Tempoe; two "RCN Nigeria" awards cite a dead domain of a body that is not TCSN; Ginger Me's and Soundgasm's Nigerian awards were absent from TurnTable's *displayed* register; Bubalu's and Rave & Roses' "US Gold" are each a duplicate of a plaque already counted; India, Chile and "Central America" had no register entry at all; Central America's was found in CFC's list on 17 Dec 2026 and is counted). That left **50**. Sweeping the registers found **11** certifications no secondary source listed. Net: 60 − 10 + 11 = **61**.
 >
 > **Why the number moved again — gap sweep, 16 Aug 2026.** Reading TurnTable's own archived captures instead of only its live 500-row display added **19** further Nigerian plaques — ten Gold and nine **Silver**, a tier the live register no longer serves at all. Two of pass one's removals are thereby **reinstated**: *Ginger Me* and *Soundgasm* are both certified in Nigeria, at **Gold**, and were simply truncated out of the live view. Nine national registers that were never queried in pass one (Ireland, Finland, Singapore, Malaysia, Turkey, Croatia, Argentina, Chile/Colombia/Peru, Slovakia) returned **zero** — every one of them for a structural reason, not because Rema fell short. Poland, Norway, Australia and Greece — the four entries that were previously unverified or spot-checked — are now **register-confirmed**, moving Rema from 58/61 verified to **80/80 verified**. Net: 61 + 19 = **80** — the total *as of this sweep, 16 Aug 2026*. Two later rows (Colombia's Diamond, and *Secondhand* 🇵🇹 Gold reinstated on 28 Aug) take the file to its published **82**.
 
@@ -83,7 +86,7 @@
 
 *The **HEIS** album (2024) remains uncertified in every register swept. The Nigerian **Gold** listed below under lead singles is for the **title track**, not the album — TurnTable's register is singles-only.*
 
-### Lead singles — 68
+### Lead singles — 69
 | song | certifications |
 |---|---|
 | Calm Down (2022) | 🇵🇹 9× Platinum ✓ · 🇦🇺 8× Platinum ✓ · 🇺🇸 5× Platinum ✓ · 🇳🇿 5× Platinum ✓ *(4× → 5×, 18 Nov 2026: RMNZ `Plat x5`, 2026-10-29)* · 🇨🇭 4× Platinum ✓ · 🇪🇸 4× Platinum ✓ · 🇮🇹 3× Platinum ✓ · 🇬🇧 3× Platinum ✓ · 🇧🇪 2× Platinum ✓ · 🇳🇬 2× Platinum ✓ · 🇩🇰 2× Platinum ✓ *(Platinum → 2×, 25 Nov 2026: IFPI Danmark `2xPlatin`, 19.11.2026)* · 🇫🇷 Diamond ✓ · 🇨🇦 Diamond ✓ · 🇧🇷 Diamond ✓ · 🇵🇱 Diamond ✓ *(now verified)* · 🇩🇪 Platinum ✓ · 🇬🇷 Platinum ✓ · 🇳🇴 Platinum ✓ *(now verified)* · 🇸🇰 Platinový ✓ *(new, 23 Sep — wk 31/2023)* · 🇦🇹 Gold ✓ · 🇳🇱 Gold ✓ · 🇨🇿 Zlatý ✓ *(new, 23 Sep — wk 31/2023)* — **22** |
@@ -91,7 +94,7 @@
 | Charm (2023) | 🇳🇬 3× Platinum ✓ *(Wikipedia says 2×)* · 🇫🇷 Platinum ✓ · 🇬🇧 Silver ✓ — **3** |
 | Dumebi (2019) | 🇫🇷 Platinum ✓ · 🇨🇭 Gold ✓ · 🇬🇧 Silver ✓ — **3** |
 | Soweto (w/ Victony, Tempoe & Don Toliver) (2023) | 🇳🇬 3× Platinum ✓ · 🇬🇧 Gold ✓ — **2** *(the 🇪🇸 Gold was REMOVED — see removals)* |
-| Bubalu (w/ Feid) (2023) | 🇨🇴 **Diamante** ✓ *(new, 27 Aug)* · 🇺🇸 2× Platinum (Latin) ✓ · 🇪🇸 Platinum ✓ — **3** |
+| Bubalu (w/ Feid) (2023) | 🇨🇴 **Diamante** ✓ *(new, 27 Aug)* · 🇺🇸 2× Platinum (Latin) ✓ · 🇪🇸 Platinum ✓ · 🌎 Central America Platinum ✓ *(14.08.2024; CFC's own list, read 17 Dec 2026)* — **4** |
 | Ozeba (2024) | 🇳🇬 3× Platinum ✓ *(Wikipedia says Platinum)* — **1** |
 | Fun (2025) | 🇳🇬 3× Platinum ✓ — **1** |
 | Benin Boys (w/ Shallipopi) (2024) | 🇳🇬 2× Platinum ✓ — **1** |
@@ -142,11 +145,11 @@
 
 ### Tier split (arithmetic check)
 - **Diamond 5** — Calm Down 🇫🇷 🇨🇦 🇧🇷 🇵🇱 · Bubalu 🇨🇴
-- **Platinum tiers 43** — Calm Down ×15 (PT, AU, US, CH, ES, NZ, IT, UK, BE, NG, DE, DK, GR, NO, **SK**) · Rave & Roses ×4 (CA, CH, FR, PL) · Rave & Roses Ultra ×1 (BR) · Charm ×2 (NG, FR) · Bubalu ×2 (US, ES) · one each for Soundgasm (FR), Dumebi (FR), Soweto (NG) = 3 · **15** single-country platinum rows: Ozeba, Fun, Benin Boys, HeHeHe, Baby (Is It a Crime), DND, Holiday, 44, Bout U, Azaman, Yayo (11 lead) + Fi Kan We Kan, Favourite Girl, Who's Dat Girl, Won Da Mo (4 featured) · Secondhand 🇨🇦 (featured, 25 Sep 2026) 1 → 15+4+1+2+2+3+15+1 = **43**
+- **Platinum tiers 44** — Calm Down ×15 (PT, AU, US, CH, ES, NZ, IT, UK, BE, NG, DE, DK, GR, NO, **SK**) · Rave & Roses ×4 (CA, CH, FR, PL) · Rave & Roses Ultra ×1 (BR) · Charm ×2 (NG, FR) · Bubalu ×3 (US, ES, Central America) · one each for Soundgasm (FR), Dumebi (FR), Soweto (NG) = 3 · **15** single-country platinum rows: Ozeba, Fun, Benin Boys, HeHeHe, Baby (Is It a Crime), DND, Holiday, 44, Bout U, Azaman, Yayo (11 lead) + Fi Kan We Kan, Favourite Girl, Who's Dat Girl, Won Da Mo (4 featured) · Secondhand 🇨🇦 (featured, 25 Sep 2026) 1 → 15+4+1+2+3+3+15+1 = **44**
 - **Gold 27** — Calm Down (AT, NL, **CZ**) 3 · Rave & Roses Ultra (US) 1 · Soundgasm (CH, NL, **NG**, and PT since 23 Nov 2026) 4 · Dumebi (CH) 1 · Soweto (UK) 1 · **Baby (Is It a Crime) (ZA) 1** · lead single-country golds: Trouble Maker 🇳🇬, Corny 🇫🇷, Fame – A COLORS ENCORE 🇧🇷, **Ginger Me 🇳🇬, HEIS 🇳🇬, War Machine 🇳🇬, Kelebu 🇳🇬, March Am 🇳🇬, Reason You 🇳🇬, Red Potion 🇳🇬, Smooth Criminal 🇳🇬** = 11 · featured golds: **Secondhand 🇵🇹 🇦🇺**, Toxic 🇫🇷, **Compromise 🇳🇬, Lalala 🇳🇬** = 5 → 3+1+4+1+1+1+11+5 = **27**
 - **Silver 13** — 🇬🇧 ×4: Rave & Roses, Soundgasm, Charm, Dumebi · 🇳🇬 ×9: Bounce, Don't Leave, Egungun, Hov, Now I Know, Time N Affection (lead, 6) + Dimension, Mukulu, Too Correct (featured, 3) → **13**
 
-5 + 43 + 27 + 13 = **88** ✓ · Sections: 7 albums + 68 lead + 13 featured = **88** ✓
+5 + 44 + 27 + 13 = **89** ✓ · Sections: 7 albums + 69 lead + 13 featured = **89** ✓
 
 > Two rows landed after this decomposition was first written and are included
 > above: **Colombia — Diamond** (added 26 Aug, taking Diamond 4 → 5 and lead
@@ -173,13 +176,16 @@
 > On **25 Nov 2026** *Calm Down* 🇩🇰 went from Platinum to 2× Platinum (IFPI
 > Danmark's `2xPlatin`, 19.11.2026). It is also one of the fifteen, so again
 > no count moves.
+>
+> One more landed on **17 Dec 2026** and is included: *Bubalu* 🌎 Platinum, CFC's
+> list for Central America (Platinum 43 → 44, lead singles 68 → 69).
 
 ## Award events vs plaques
 
 This section exists because fan trackers and the site count different things, and the difference is arithmetic rather than disagreement about facts.
 
-- **Plaque convention (this file, and burnaboystats.com):** one plaque per title per country, at its **current highest tier**. Rema = **88**.
-- **Award-event convention (most fan trackers):** every separate dated announcement the register published — Gold, then Platinum, then 2×, then Diamond all count individually. Rema = **at least 131**.
+- **Plaque convention (this file, and burnaboystats.com):** one plaque per title per country, at its **current highest tier**. Rema = **89**.
+- **Award-event convention (most fan trackers):** every separate dated announcement the register published — Gold, then Platinum, then 2×, then Diamond all count individually. Rema = **at least 132**.
 
 ### Where the events are documented
 
@@ -209,12 +215,12 @@ This section exists because fan trackers and the site count different things, an
 ```
  45 plaques with events counted this pass ....................  70 announcements
   5 plaques with pass-one ladders described ..................  ≥23 announcements
- 38 remaining plaques, no step history recorded (≥1 each) ....  ≥38 announcements
+ 39 remaining plaques, no step history recorded (≥1 each) ....  ≥39 announcements
  ---                                                            ---
- 88 plaques                                                     ≥131 announcements
+ 89 plaques                                                     ≥132 announcements
 ```
 
-45 + 5 + 38 = **88** ✓ · 70 + 23 + 38 = **131** ✓ *(87 and 129 until 23 Nov 2026, when Audiogest's emailed reply added Soundgasm's Portuguese Gold, a single step with no ladder shown; 130 until 25 Nov 2026, when IFPI Danmark's 2xPlatin added a step to Calm Down's Danish ladder.)*
+45 + 5 + 39 = **89** ✓ · 70 + 23 + 39 = **132** ✓ *(87 and 129 until 23 Nov 2026, when Audiogest's emailed reply added Soundgasm's Portuguese Gold, a single step with no ladder shown; 130 until 25 Nov 2026, when IFPI Danmark's 2xPlatin added a step to Calm Down's Danish ladder; 88 and 131 until 17 Dec 2026, when CFC's list added Bubalu's Central American Platinum, a single row.)*
 
 > The Colombian Diamond and the reinstated *Secondhand* 🇵🇹 Gold both sit in the
 > no-step-history bucket: neither register publishes the ladder behind them, so
@@ -225,7 +231,7 @@ This section exists because fan trackers and the site count different things, an
 
 ### Honest limits on the event number
 
-**131 is a floor, not a total, and it is a soft floor.** Three registers make that unavoidable:
+**132 is a floor, not a total, and it is a soft floor.** Three registers make that unavoidable:
 
 1. **TurnTable does not keep a ledger.** It rewrites a title's single row when the tier changes. A *Gold → Platinum → 2× Platinum* climb that happened entirely between two Wayback captures reads as **two** events, not three — and the capture cadence has a fourteen-month hole (Sep 2023 → Oct 2024) and another gap between Feb and Apr 2026. Nigeria's true announcement count is materially above 54.
 2. **ARIA publishes snapshots.** Its 2016–2023 year lists show a title's highest tier *reached in that period*, so every intra-period step is invisible.
@@ -275,7 +281,7 @@ This section exists because fan trackers and the site count different things, an
 | **PROFOVI / IFPI Chile** | **partial — 0 entries** *(gap sweep)* | Chile's register is real: `profovi.cl/galardones.html` (ifpichile.cl itself publishes none). But it is a **rolling latest-20-row window** with no search, pagination, API or year listings. Reconstructed from 62 Wayback captures (2018 → Feb 2026), de-duplicated into **six distinct published windows**; zero matches for Rema or Calm Down in any. **Stated honestly: awards dated ~Feb–24 Sep 2023 appeared in no captured window, and that gap overlaps Calm Down's peak.** The Chilean sweep is therefore not provably exhaustive — but nothing was guessed into the gap, and no secondary source claims a Chilean plaque. |
 | **ASINCOL / ACINPRO (Colombia)** | **no certifying body** *(gap sweep)* | ASINCOL, the body Wikipedia's tables still name, has been **defunct since ~2008** (all domains dead). ACINPRO became ISRC agency in 2022 but is a collecting society, not a certification authority, and publishes no register. **Warning: Wikipedia's "List of music recording certifications" still lists ASINCOL thresholds with no indication the body is defunct.** Colombian "disco de oro" announcements are label-issued. |
 | **UNIMPRO (Peru)** | **no certifying body** *(gap sweep)* | Purely a collective-management society. WP search API returns zero for `platino` and `galardon`; `/institucional/certificados-y-licencias/` is UNIMPRO's *own* institutional credentials, not artist awards. No Peruvian register exists. |
-| "Central America" | **no certifying body** | No operating register exists. **Not counted.** |
+| **CFC (Central America)** | **swept ✓** — *corrected 17 Dec 2026 from "no certifying body"* | 1 entry — Bubalu **Platinum**, 14.08.2024, credited `Feid & Rema`. CFC (Certificación Fonográfica Centroamericana, run by Costa Rica's FONOTICA) certifies seven countries as one territory and publishes its awards as one file at cfc-musica.com/certificaciones-1; "CFC a mayo 2026.pdf" holds awards from 29.07.2021 to 26.03.2026. The earlier line here, "No operating register exists", was wrong. |
 
 ## Verification notes — read before quoting
 - **Coverage, honestly stated.** **All 80 entries are register-confirmed. There are now zero Wikipedia-only entries.** Pass one left three unverified — Calm Down 🇵🇱 Diamond, Rave & Roses 🇵🇱 Platinum, Calm Down 🇳🇴 Platinum — and all three were read in ZPAV's and IFPI Norge's own records in the gap sweep. One mark qualifies entries rather than doubting them: **▲** on the 19 Nigerian rows read in TurnTable's archived captures rather than its truncated live view. (*Secondhand* carried a **⚠** until 25 Sep 2026, when Music Canada's Platinum row printed `Secondhand (feat. Rema)`. Its 🇦🇺 Gold, which ARIA files under the lead act, carries a plain note and no ⚠, on Paul's ruling of 2 Oct 2026.)
@@ -293,7 +299,7 @@ This section exists because fan trackers and the site count different things, an
   - **Rave & Roses — 🇺🇸 "RIAA Gold": REASSIGNED, then REMOVED as a duplicate.** The RIAA title string is literally `RAVE & ROSES ULTRA`. The Gold belongs to the deluxe, already listed separately.
   - **Calm Down — 🇮🇳 "IMI 13× Platinum": NOT COUNTED — and now positively traced.** The claim originates from a **legit.ng article of 11 May 2023 citing Notjustok**, and Wikipedia's *Calm Down* article uses that same blog post as its sole certification source. Its "1,560,000 units" is **Wikipedia's own arithmetic** (13 × 120,000 from IMI's published thresholds), not an IMI figure. No IMI press release, no plaque image, no register row; a dump of IMI's 897-item media library returned zero matching files. The article self-contradicts, glossing 13× Platinum as "7.5× Diamond… over 75m people in India have bought" the song against a 120,000 track-equivalent Platinum threshold. Separately: **Calm Down WAS #1 on the IMI International Top 20 Singles Annual Chart 2023** — a chart placement on imicharts.com, which must never be converted into a certification row.
   - **Calm Down — 🇨🇱 "Chile Gold": NOT COUNTED.** Sourced to a Universal Music Chile Instagram post. Chile's real register (PROFOVI) was swept in the gap pass and holds no Rema row in any recovered window.
-  - **Bubalu — "Central America Platinum": NOT COUNTED.** No certifying body exists for that territory.
+  - **Bubalu — "Central America Platinum": REINSTATED, 17 Dec 2026.** Struck on the ground that no certifying body exists for that territory. One does, CFC, and its own list carries the row (see the note at the top).
   - **Calm Down (remix) — "worldwide 1,890,000,000 units": NOT A CERTIFICATION.** A streams/sales statistic, tagged `nocert` in Wikipedia's own wikitext.
 - **Absence is not disproof — and eleven registers can never disprove anything.** Ireland, Finland, Singapore, Malaysia, India, Turkey, Croatia, Argentina, Colombia, Peru and Slovakia all returned zero at the gap sweep (Slovakia's zero was itself wrong — see the 23 Sep 2026 note), but **not one** of those zeroes is evidence Rema fell short: Ireland's register ended in 2013, Finland's in 2015, Turkey's in 2009, Argentina's in 2011, Singapore's in 2021; Malaysia's has never launched; India, Croatia, Colombia and Peru have no register at all; and Slovakia issues certificates privately on label request. Nigeria's TCSN and Norway's IFPI Norge are **also** request-based, so their zeroes are likewise "no plaque on record", not "did not sell". Norway makes the point vividly: its register contains **no Drake rows whatsoever**, which reads as absent licensee filings rather than absent consumption.
 - **Tier corrections a reader must not quote the old way.** US *Calm Down* is **5× Platinum** (27 Sep 2024), not the 4× on the discography page. Nigerian *Charm* is **3×** (Wikipedia: 2×), *Ozeba* **3×** (Wikipedia: Platinum), *HeHeHe* **2×** (Wikipedia: Platinum). French *Charm* and *Rave & Roses* are both **Platine**.
