@@ -517,23 +517,23 @@ describe("career records: the feed", () => {
       ["tours", 5],
       ["biggest-shows", 12],
       ["places", 34],
-      ["festivals", 66],
+      ["festivals", 67],
       ["awards", 424],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],
-      ["timeline", 74],
-      ["film-tv", 23],
+      ["timeline", 75],
+      ["film-tv", 24],
       ["brands-honours", 52],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
       return [t.from, t.to, t.shows, t.countries, t.unplayed?.length ?? 0];
     };
-    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 20, 3, 10]);
+    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([59, 84, 369]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([68, 87, 386]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {
