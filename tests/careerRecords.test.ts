@@ -227,6 +227,7 @@ describe("career records: the albums and the shared songs, against the board's l
   it("every song the board has a row for is a shared song, or one of the artist's own", () => {
     const own: Readonly<Record<string, readonly string[]>> = {
       wizkid: OWN_SONGS,
+      tems: ["Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     };
     for (const c of all) {
       const known = new Set([...(c.songs ?? []).flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);

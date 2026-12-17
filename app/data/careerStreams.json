@@ -100,5 +100,82 @@
     "streams": 100619561
    }
   ]
+ },
+ "tems": {
+  "spotify": "687cZJR45JO7jhk1LHIbgq",
+  "updated": "2026-12-16",
+  "total": 6601482171,
+  "songs": [
+   {
+    "id": "59nOXPmaKlBfGMDeOVGrIK",
+    "title": "WAIT FOR U (feat. Drake & Tems)",
+    "streams": 1461684880
+   },
+   {
+    "id": "3oTuTpF1F3A7rEC6RKsMRz",
+    "title": "Raindance (feat. Tems)",
+    "streams": 983496715
+   },
+   {
+    "id": "31kxPC3ZB9AYwCLyHaqEVX",
+    "title": "Me & U",
+    "streams": 461928333
+   },
+   {
+    "id": "5FG7Tl93LdH117jEKYl3Cm",
+    "title": "Essence (feat. Tems)",
+    "streams": 416704800
+   },
+   {
+    "id": "2mzM4Y0Rnx2BDZqRnhQ5Q6",
+    "title": "Free Mind",
+    "streams": 342012764
+   },
+   {
+    "id": "2QdSb68BzZGMgCbsrFmSLc",
+    "title": "Higher",
+    "streams": 309021906
+   },
+   {
+    "id": "1eDI5oU04SLsXl0TfxfwYf",
+    "title": "Love Me JeJe",
+    "streams": 281421291
+   },
+   {
+    "id": "08XWh5c0BMyD1nKVxxl91z",
+    "title": "Fountains (with Tems)",
+    "streams": 261642785
+   },
+   {
+    "id": "1MZtr7IH5qtjIkqrXj8WOJ",
+    "title": "Essence (feat. Justin Bieber & Tems)",
+    "streams": 193749001
+   },
+   {
+    "id": "7quB4D2OH6Q5WwzeEga1q5",
+    "title": "Found (feat. Brent Faiyaz)",
+    "streams": 181541929
+   },
+   {
+    "id": "2dFqK2ZkYB9Xc47gr3xXWl",
+    "title": "Replay",
+    "streams": 156462452
+   },
+   {
+    "id": "3Xfwu3xtPqmJ4nM4jpBm8O",
+    "title": "Damages",
+    "streams": 149149800
+   },
+   {
+    "id": "5YLGlPYkZBDXieMwzVve7g",
+    "title": "MOVE (feat. Grace Jones & Tems)",
+    "streams": 114666245
+   },
+   {
+    "id": "1D1M805zV8DwhYXsvJdQZx",
+    "title": "Burning",
+    "streams": 106571450
+   }
+  ]
  }
 }
