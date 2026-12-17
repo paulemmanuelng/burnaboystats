@@ -82,7 +82,7 @@ describe("a moved page's share picture goes to FaveIQ's card for the same page",
       ...certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
       "/records/tours/revenue/countries",
     ];
-    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it").toBe(283 - 22 - 1);
+    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it").toBe(284 - 22 - 1);
     for (const page of pages) {
       const twin = new URL(movedTo(page) ?? "").pathname;
       expect(await ask(`${page}/opengraph-image/x1?y2`), page).toEqual({ by: "proxy", status: 308, location: `${FAVEIQ}/api/og${twin}/og.png` });

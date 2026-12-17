@@ -763,7 +763,8 @@ export const AFROBEATS_VERIFIED_ON_33 = "2026-11-23";
  *  acts of their featured records. Its one board row: "19.11.2026. | Rema |
  *  Calm Down | Universal Music | Track | 2xPlatin". The board held Platin
  *  (Guld 28.02.2023, Platin 08.08.2023), so it is an upgrade: 88 stays 88, no
- *  new country. docs/sweeps/rema-certifications-v1.md carries the row. */
+ *  new country. docs/sweeps/rema-certifications-v1.md carries the row.
+ *  Superseded by ON_39 (CFC, "Bubalu" in Central America, 17 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
 
 /** Ayra Starr, 9 Dec 2026. docs/sweeps/targeted-sweep-2026-12-09.md.
@@ -772,7 +773,8 @@ export const AFROBEATS_VERIFIED_ON_34 = "2026-11-25";
  *  it as Single Diamant (50 000 000 équivalents streams), while SNEP's
  *  register lists the same batch (date de constat 19/09/2024) at Or, read
  *  9 Dec 2026. Marked `source: "announcement"`. An upgrade: her plaque count
- *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead. */
+ *  holds and no country is new. A fan post on X (29 Nov 2026) was the lead.
+ *  Superseded by ON_39 (CFC, "Santa" in Central America, 17 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_35 = "2026-12-09";
 
 /** Fireboy DML, 13 Dec 2026. The BPI's register, read by Paul by hand: his
@@ -817,6 +819,24 @@ export const AFROBEATS_VERIFIED_ON_37 = "2026-12-16";
  *  no other register was read for her; her verifiedOn moves to this constant
  *  by the ON_13 bump rule. None of the five is on another artist's board. */
 export const AFROBEATS_VERIFIED_ON_38 = "2026-12-16";
+
+/** Rema and Ayra Starr, 17 Dec 2026. docs/sweeps/targeted-sweep-2026-12-17.md.
+ *  CFC (Certificación Fonográfica Centroamericana) certifies Central America
+ *  as ONE territory: Costa Rica, El Salvador, Guatemala, Panama, Honduras,
+ *  Nicaragua and Belize, on streams reported there, in a programme run by
+ *  Costa Rica's FONOTICA. Its own list, "CFC a mayo 2026.pdf" on
+ *  cfc-musica.com/certificaciones-1 (25 pages, newest award 26 Mar 2026), was
+ *  the owner's lead and was read whole for all twenty artists, on artist and
+ *  on title. Two board records are on it: "Feid & Rema | Bubalu | UNIVERSAL
+ *  MUSIC GROUP | SINGLE TRACK | PLATINO | 14/08/2024", and "Rvssian, Rauw
+ *  Alejandro & Ayra Starr. | Santa | SONY MUSIC | SINGLE TRACK | DIAMANTE |
+ *  2/5/2025", listed again at DIAMANTE on 18/3/2026, the same level and so
+ *  the same plaque. A new plaque in a new market for each: Rema 88 → 89 and
+ *  24 → 25 countries, Ayra Starr 47 → 48 and 13 → 14. The two artists'
+ *  certifications documents carry the rows; Rema's had struck "Central
+ *  America" as a territory with no certifying body, which was wrong. CFC is
+ *  none of Burna Boy's registers, so CERTS_VERIFIED_ON does not move. */
+export const AFROBEATS_VERIFIED_ON_39 = "2026-12-17";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1978,7 +1998,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "46pWGuE3dSwY3bMMXGBvVS",
     wikipedia: "https://en.wikipedia.org/wiki/Rema_(musician)",
     image: "https://i.scdn.co/image/ab6761610000e5ebe3b85a0f16eaab80965c6ef3",
-    verifiedOn: AFROBEATS_VERIFIED_ON_34,
+    verifiedOn: AFROBEATS_VERIFIED_ON_39,
     swept: true,
     // 160 → 161 on 7 Oct 2026: "Best" (Tiakola, Rema) FR 30, SNEP week 40.
     // France was already his, and it is not a No. 1, so only entries moves.
@@ -2018,7 +2038,11 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Charm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "FR", level: "Platinum" }, { c: "UK", level: "Silver" }] },
       { title: "Dumebi", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e01c854fc22ac6a5c685a89bd686d36d/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Soweto", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a21fb655cf3e2fc8b05db68fc6eb34b1/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Gold" }] },
-      { title: "Bubalu", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/56f2de197c8f55917c66611779ff876c/500x500-000000-80-0-0.jpg", certs: [{ c: "CO", level: "Diamond" }, { c: "US", level: "Platinum", x: 2, body: "RIAA Latin" }, { c: "ES", level: "Platinum" }] },
+      // Central America Platinum, 14 Aug 2024 — CFC's own list ("CFC a mayo
+      // 2026.pdf", cfc-musica.com/certificaciones-1): "Feid & Rema | Bubalu |
+      // SINGLE TRACK | PLATINO | 14/08/2024", read 17 Dec 2026
+      // (docs/sweeps/targeted-sweep-2026-12-17.md).
+      { title: "Bubalu", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/56f2de197c8f55917c66611779ff876c/500x500-000000-80-0-0.jpg", certs: [{ c: "CO", level: "Diamond" }, { c: "US", level: "Platinum", x: 2, body: "RIAA Latin" }, { c: "ES", level: "Platinum" }, { c: "CAM", level: "Platinum" }] },
       { title: "Ozeba", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/4891a944de9418f059cabda0c7699160/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Fun", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/c8e5156cfb208f46ca97fd26072becce/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
       { title: "Benin Boys", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5e376f766f35708db51b9c3295fef2ce/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
@@ -2438,7 +2462,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Ayra_Starr",
     image: "https://i.scdn.co/image/ab6761610000e5ebc2074e9ac0e35662936cde67",
     brand: "starrgirl",
-    verifiedOn: AFROBEATS_VERIFIED_ON_35,
+    verifiedOn: AFROBEATS_VERIFIED_ON_39,
     swept: true,
     chartPublished: { entries: 111, territories: 31, no1s: 10 },
     releases: [
@@ -2454,7 +2478,12 @@ export const afrobeatsArtists: AfroArtist[] = [
       // (AFROBEATS_VERIFIED_ON_32; docs/sweeps/targeted-sweep-2026-11-21.md). A
       // new plaque; Portugal was hers already ("Santa").
       { title: "Rush", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a73bed954d61b52564118ac926925d76/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "NG", level: "Platinum", x: 3 }, { c: "US", level: "Platinum" }, { c: "UK", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "ES", level: "Gold" }, { c: "DK", level: "Gold" }, { c: "PT", level: "Platinum" }] },
-      { title: "Santa", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 16, body: "RIAA Latin" }, { c: "ES", level: "Platinum", x: 5 }, { c: "MX", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "IT", level: "Gold" }] },
+      // Central America Diamond, 2 May 2025 — CFC's own list ("CFC a mayo
+      // 2026.pdf", cfc-musica.com/certificaciones-1): "Rvssian, Rauw Alejandro &
+      // Ayra Starr. | Santa | SINGLE TRACK | DIAMANTE | 2/5/2025", listed again at
+      // the same level on 18/3/2026, one plaque; read 17 Dec 2026
+      // (docs/sweeps/targeted-sweep-2026-12-17.md).
+      { title: "Santa", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 16, body: "RIAA Latin" }, { c: "ES", level: "Platinum", x: 5 }, { c: "MX", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum" }, { c: "FR", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "CAM", level: "Diamond" }] },
       { title: "Bloody Samaritan", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6811d7a880826af2be69b81686f629f2/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }, { c: "UK", level: "Silver" }] },
       // 4 Nov 2026 — FR Or, SNEP's own list (snepmusique.com/les-certifications/):
       // "Singles | COMMAS | AYRA STARR | Or | sortie 01/02/2024 | constat
@@ -3779,6 +3808,13 @@ const EXTRA_COUNTRIES: Record<string, { name: string; flag: string; body: string
   // server-rendered in one page. Mexico is board-only — Burna Boy holds no
   // Mexican plaque — so it is not in the certifications COUNTRIES map.
   MX: { name: "Mexico", flag: "🇲🇽", body: "AMPROFON", url: "https://amprofon.com.mx/es/pages/certificaciones.php" },
+  // Central America is one market here because its body certifies it as one:
+  // CFC's manual lists the territory as Costa Rica, El Salvador, Guatemala,
+  // Panama, Honduras, Nicaragua and Belize, and an award is never for one of
+  // them. So it has no ISO code and no flag: CAM and the Americas globe stand
+  // in, and it counts once in a "countries" total (17 Dec 2026). Not Mexico,
+  // which AMPROFON certifies. Board-only, like Mexico.
+  CAM: { name: "Central America", flag: "🌎", body: "CFC", url: "https://cfc-musica.com/certificaciones-1" },
   // No GLB/GLBX, MK or SI here (14 Oct 2026). charts.ts's CHART_COUNTRIES
   // carries all four, and both lookups below read it before this map, so the
   // copies here were never reached — and the two Billboard worldwide charts had

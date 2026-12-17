@@ -168,9 +168,10 @@ const NOW = "@media (max-width: 900px) { .exitPair { display: none; } }";
 const COUNTRIES = certCountryCodes().map((code) => countrySlug(code));
 
 describe("V-compareIn-01: every country board keeps its 'Next' on every layout", () => {
-  // 28 since 7 Oct 2026: Turkey's board (label-issued Diamonds, owner's ruling).
-  it("all 28 markets are checked", () => {
-    expect(COUNTRIES.length).toBe(28);
+  // 28 since 7 Oct 2026: Turkey's board (label-issued Diamonds, owner's ruling);
+  // 29 since 17 Dec 2026: Central America's (CFC).
+  it("all 29 markets are checked", () => {
+    expect(COUNTRIES.length).toBe(29);
   });
 
   it.each(COUNTRIES)("/compare/in/%s: the exit shows at every width, and it is the only way onward", async (slug) => {

@@ -470,3 +470,42 @@ Effect (features on, Nigeria off): Burna Boy +75,000 ("Dai Dai"), Tyla
 +225,000 ("Water" 3×); Turkey's country board opens at 300,000 (2 of 2
 counted). Colombia's "Dai Dai" Gold → Platinum the same day stays unpriced
 under the existing CO rule.
+
+
+## 17 Dec 2026 — Central America (CFC), in streams, at the stated ratio
+
+**A register the board had missed.** CFC (Certificación Fonográfica
+Centroamericana) certifies Central America as one territory. Its manual,
+"Servicios de CFC 2021.pdf" on cfc-musica.com (last modified 16 Jul 2021, the
+newest it publishes), names the countries: "Costa Rica, El Salvador, Guatemala,
+Panamá, Honduras, Nicaragua y Belice". Costa Rica's FONOTICA administers the
+programme ("se ha designado a la Asociación Costarricense de la Industria
+Fonográfica y Afines (FONOTICA)"), and labels affiliated to IFPI there apply.
+
+The manual prints one table, twice (pages 1 and 4), headed on page 4
+"CERTIFICACIÓN DE STREAMS EN FORMA DIRECTA (SIN FACTOR DE CONVERSIÓN)":
+
+| release date | Oro | Platino | Diamante |
+|---|---|---|---|
+| no restriction | 3.5 million | 7 million | 35 million |
+
+Streams count only if reported in Central America, from free and paid plans
+alike; plays under 30 seconds, promotional streams and algorithmic radio do not.
+No download-equivalence is published. That is the Swedish and Mexican case
+exactly, so it is priced on the same ruling (Paul, 12 Sep 2026: "no cert should
+go unseen"), at 100 streams to a unit, the ratio IFPI Denmark and IFPI Norway
+publish for the same measure, and marked §:
+
+| format | Gold | Platinum | Diamond |
+|---|---|---|---|
+| Singles | **35,000** | **70,000** | **350,000** |
+| Albums | excluded — the manual sets no separate level | | |
+
+CFC's register does list albums, and "DOBLE PLATINO" rows; the manual states a
+rule for neither. An N× certification is priced as N × Platinum, carried as a
+`caveat` (†). No plaque on the board needs either today.
+
+Effect (features on, Nigeria off): Rema +70,000 ("Bubalu" Platinum), Ayra Starr
++350,000 ("Santa" Diamond). Central America's country board opens at 420,000 (2
+of 2 counted). The evidence for the two plaques is
+`docs/sweeps/targeted-sweep-2026-12-17.md`.

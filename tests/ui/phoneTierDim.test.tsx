@@ -56,10 +56,11 @@ const desktopLit = () => {
     const title = row.querySelector(`.${ledger.title}, .${ledger.titleLink}`)!.textContent!.trim();
     const badges = [...row.querySelectorAll(`.${desk.cBadge}`)];
     // The desktop pill also prints its territory code ("🇿🇦 ZA · Platinum", J3-2);
-    // the phone pill does not, so the code is set aside for the comparison.
+    // the phone pill does not, so the code is set aside for the comparison. Two
+    // letters, or Central America's three ("🌎 CAM · Diamond").
     out.set(
       `${title}|${badges.length}`,
-      badges.filter((b) => !b.className.includes(desk.badgeDim)).map((b) => b.textContent!.replace(/^(\S*?)[A-Z]{2} · /u, "$1")),
+      badges.filter((b) => !b.className.includes(desk.badgeDim)).map((b) => b.textContent!.replace(/^(\S*?)[A-Z]{2,3} · /u, "$1")),
     );
   }
   return out;

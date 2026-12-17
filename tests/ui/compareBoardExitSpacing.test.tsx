@@ -195,9 +195,10 @@ const COUNTRIES = certCountryCodes().map((code) => countrySlug(code));
 const ADDED = ".exitBoard { margin-bottom: 40px; }";
 
 describe("V-compareIn-03: a country board's 'Next' leaves the same room under its button as above its rule", () => {
-  // 28 since 7 Oct 2026: Turkey's board (label-issued Diamonds, owner's ruling).
-  it("all 28 markets are checked", () => {
-    expect(COUNTRIES.length).toBe(28);
+  // 28 since 7 Oct 2026: Turkey's board (label-issued Diamonds, owner's ruling);
+  // 29 since 17 Dec 2026: Central America's (CFC).
+  it("all 29 markets are checked", () => {
+    expect(COUNTRIES.length).toBe(29);
   });
 
   it.each(COUNTRIES)("/compare/in/%s", async (slug) => {

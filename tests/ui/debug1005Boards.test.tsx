@@ -244,10 +244,11 @@ describe("the pair pages", () => {
     expect(t).toContain("+ 15 further countries where only Burna Boy is certified");
     expect(t).not.toContain("+ 14 further countries");
     // The control a folded Latin line gives: Rema's "Bubalu" folds beside a
-    // RIAA line already on screen, so 12 market rows are 11 countries.
+    // RIAA line already on screen, so 13 market rows are 12 countries (12 and
+    // 11 until 17 Dec 2026: the song's Central America Platinum folds in too).
     const r = text(await compare({ a: "rema", b: "davido" }));
-    expect(r).toContain("+ 11 further countries where only Rema is certified");
-    expect(r).not.toContain("+ 12 further countries");
+    expect(r).toContain("+ 12 further countries where only Rema is certified");
+    expect(r).not.toContain("+ 13 further countries");
   });
 
   it("compareA-04: footnote 1 names both Colombian issuers", async () => {

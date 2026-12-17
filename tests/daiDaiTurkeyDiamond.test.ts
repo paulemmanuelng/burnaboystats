@@ -201,7 +201,7 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     expect(tr).toEqual([{ title: "Water", c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }]);
   });
 
-  it("76 plaques across 25 countries (80 since 16 Dec 2026); the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,115 since 16 Dec)", () => {
+  it("76 plaques across 25 countries (80 since 16 Dec 2026); the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,115 since 16 Dec, 1,117 since 17 Dec)", () => {
     // + 4 on 16 Dec 2026: "Is It", "She Did It Again", "That Girl" and "Is It
     // Love" 🇿🇦 (docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026"); "Chanel"
     // 🇿🇦 Gold → 2× Platinum in the same post adds none.
@@ -252,8 +252,12 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // Gold (IFPI Danmark, 08.12.2026), one record on Wizkid's and Tems's boards.
     // And Tyla's four above, from Sony Music Africa's own post of 8 Dec 2026.
     const ADDED_16_DEC = 2 + TYLA_16_DEC;
+    // + 2 on 17 Dec 2026 (docs/sweeps/targeted-sweep-2026-12-17.md): Rema's
+    // "Bubalu" Platinum and Ayra Starr's "Santa" Diamond in Central America,
+    // both from CFC's own list.
+    const ADDED_17_DEC = 2;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC,
     );
   });
 

@@ -71,8 +71,9 @@ describe("J3-2: every desktop pill prints flag · code · tier", () => {
     const all = pills(doc, releases);
     expect(all.length).toBeGreaterThan(0);
     // The filter card's country chips print "{flag}{code}": the codes a pill may print.
+    // Two letters, or Central America's three (CAM: one market to CFC, so no country's code).
     const chipCodes = new Set(
-      [...doc.getElementById("cert-filters")!.querySelectorAll("button")].map((b) => b.textContent!.match(/([A-Z]{2})$/)?.[1]).filter(Boolean),
+      [...doc.getElementById("cert-filters")!.querySelectorAll("button")].map((b) => b.textContent!.match(/([A-Z]{2,3})$/)?.[1]).filter(Boolean),
     );
     expect(chipCodes.size).toBeGreaterThan(0);
     for (const { title, cert, text } of all) {

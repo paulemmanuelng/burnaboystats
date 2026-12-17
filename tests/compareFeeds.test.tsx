@@ -159,7 +159,7 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     const { body } = await read(inRoute());
     expect(schemaErrors(FEED_SCHEMAS.compare, body)).toEqual([]);
     expect(body.data.seo.title).toBe(inMeta.title);
-    expect(body.data.country.entries.length).toBe(28);
+    expect(body.data.country.entries.length).toBe(29); // Central America since 17 Dec 2026
     expectWordsOnPage(body.data, text(await InPage()), "/compare/in");
   });
 

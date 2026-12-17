@@ -112,7 +112,10 @@ const PLACE: Record<string, Place> = {
   tems: { anchor: "end", dx: -12, dy: 16 },
   tyla: { anchor: "start", dx: 12, dy: 6 },
   "omah-lay": { anchor: "start", dx: 12, dy: 10 },
-  "ayra-starr": { anchor: "start", dx: 12, dy: 2 },
+  // 17 Dec 2026: her Central America Diamond ("Santa", CFC) moved her dot to 48
+  // plaques in 14 countries, one country short of CKay, whose name ran into her
+  // figures. dy 2 → −6 lifts them 5.5px clear at every width.
+  "ayra-starr": { anchor: "start", dx: 12, dy: -6 },
   // 25 Sep 2026: Kizz Daniel, Ruger and Tiwa Savage land in the bottom-left
   // corner with Olamide and Black Sherif — five careers within three countries
   // and 60 plaques, where the y scale gives them about 50px. (Oxlade, the
