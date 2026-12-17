@@ -60,25 +60,24 @@ const artistRefProps = {
 };
 const artistRef = obj(artistRefProps);
 
-const cert = obj(
-  {
-    c: str,
-    level: tier,
-    x: int,
-    plus: tier,
-    platinums: int,
-    body: str,
-    source: oneOfValues("label", "announcement"),
-    announced: obj({ via: str, on: day }),
-    label: str,
-    marker: str,
-    issuerMarker: bool,
-    tierClass,
-    provenance: str,
-    home: bool,
-  },
-  ["plus", "platinums", "source", "announced", "marker", "provenance"],
-);
+const certProps: Record<string, Schema> = {
+  c: str,
+  level: tier,
+  x: int,
+  plus: tier,
+  platinums: int,
+  body: str,
+  source: oneOfValues("label", "announcement"),
+  announced: obj({ via: str, on: day }),
+  label: str,
+  marker: str,
+  issuerMarker: bool,
+  tierClass,
+  provenance: str,
+  home: bool,
+};
+const certOptional = ["plus", "platinums", "source", "announced", "marker", "provenance"];
+const cert = obj(certProps, certOptional);
 
 const dataset = obj({
   name: str,
@@ -364,8 +363,8 @@ const careerUnplayed = obj(
 /** A list of shows: the ones played, and the rest where there are any. */
 const careerShows = (more: Record<string, Schema>): Schema => obj({ ...more, rows: arr(careerShow), unplayed: arr(careerUnplayed) }, ["unplayed"]);
 const careerMoment = obj({ date: careerDate, claim: str, source: careerSource });
-/** A release's rows on the board: its chart peaks, best first, and plaques. */
-const careerLedgers = { peaks: arr(obj({ c: str, country: str, flag: str, body: str, peak: int, note: str, billboard: bool }, ["note"])), certs: arr(cert) };
+/** A release's rows on the board: its chart peaks, best first, and its plaques, each with its country's name and flag. */
+const careerLedgers = { peaks: arr(obj({ c: str, country: str, flag: str, body: str, peak: int, note: str, billboard: bool }, ["note"])), certs: arr(obj({ ...certProps, country: str, flag: str }, certOptional)) };
 
 /** The questions under the hub and under each part, with their answers: none
  *  where the rows behind them are missing. */

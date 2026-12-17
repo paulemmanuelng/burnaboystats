@@ -416,6 +416,9 @@ describe("career records: the feed", () => {
     const dance = feed.collaborations!.rows[0];
     expect([dance.title, dance.with, dance.peaks.length, dance.certs.length]).toEqual(["One Dance", "Drake and Kyla", entries("One Dance"), plaques("One Dance")]);
     for (const r of [...feed.albums!.rows, ...feed.collaborations!.rows]) expect(r.peaks.map((x) => x.peak), r.title).toEqual(r.peaks.map((x) => x.peak).sort((a, b) => a - b));
+    // Every plaque is named by its country, heaviest first (the US Diamond leads One Dance's).
+    for (const r of [...feed.albums!.rows, ...feed.collaborations!.rows]) for (const x of r.certs) expect(x.country.length > 2 && x.flag.length > 0, `${r.title}, ${x.c}`).toBe(true);
+    expect([dance.certs[0].country, dance.certs[0].label]).toEqual(["United States", "Diamond (15× Platinum)"]);
     // The solo song of 2023 keeps its entry: it isn't the one with Skepta.
     expect(feed.collaborations!.rows.find((r) => r.title === "Energy (Stay Far Away)")!.peaks).toHaveLength(1);
   });

@@ -22,7 +22,9 @@
 
 import { bigShowFigures, careerDate, careerPartsOf, careerTotals, ownShows, runWhen, timelineOf, wasPlayed, type CareerPart } from "../careerRecords";
 import { careerCountry, careerFor, type Career, type CareerDate, type CareerMoment, type CareerOnBoard, type CareerShow, type CareerSource } from "../../data/careers";
+import { countryMeta } from "../../data/afrobeats";
 import { careerStreams } from "../../data/careerStreams";
+import { badgeWeight } from "../certs";
 import { CONTINENT_ORDER } from "../revenueByCountry";
 import { count } from "../plural";
 import { homeCodeFor } from "../certScope";
@@ -202,7 +204,8 @@ function firstsOf(c: Career) {
 }
 
 /** A release's rows on the board's two ledgers: every chart peak, best first,
- *  and every plaque, as the Charts and Certifications pages print them. */
+ *  and every plaque, heaviest first, as the Charts and Certifications pages
+ *  print them, each with its country's name and flag. */
 function ledgersOf(a: BoardArtist, onBoard: CareerOnBoard | undefined, albums: boolean) {
   const named = (r: { title: string; kind: string }) => Boolean(onBoard?.includes(r.title)) && (r.kind === "Albums") === albums;
   const home = homeCodeFor(a.country);
@@ -212,7 +215,11 @@ function ledgersOf(a: BoardArtist, onBoard: CareerOnBoard | undefined, albums: b
       .flatMap((r) => r.entries)
       .map((e) => ({ c: e.c, country: peakMeta(a, e.c).name, flag: peakMeta(a, e.c).flag, body: peakMeta(a, e.c).body, peak: e.peak, ...(e.note ? { note: e.note } : {}), billboard: isBillboardRow(a, e.c) }))
       .sort((x, y) => x.peak - y.peak),
-    certs: a.releases.filter(named).flatMap((r) => r.certs.map((x) => certOut(x, home))),
+    certs: a.releases
+      .filter(named)
+      .flatMap((r) => r.certs)
+      .sort((x, y) => badgeWeight(y) - badgeWeight(x))
+      .map((x) => ({ ...certOut(x, home), country: countryMeta(x.c).name, flag: countryMeta(x.c).flag })),
   };
 }
 
