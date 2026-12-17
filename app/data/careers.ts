@@ -35,6 +35,7 @@
 
 import { CONTINENT_OF, performedCountries, type Continent } from "./performedCountries";
 import { flagFor } from "../lib/flagFor";
+import { ayraStarrCareer } from "./career.ayra-starr";
 import { temsCareer } from "./career.tems";
 import { tylaCareer } from "./career.tyla";
 import { wizkidCareer } from "./career.wizkid";
@@ -162,7 +163,7 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 
