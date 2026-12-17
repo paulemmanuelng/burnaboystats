@@ -3,10 +3,11 @@ import { describe, it, expect } from "vitest";
 import { GET as artistRoute } from "../app/api/v1/board/[artist]/route";
 import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { careerCountry, careerFor, careers, type Career } from "../app/data/careers";
+import { careerStreams } from "../app/data/careerStreams";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
-import { bigShowFigures, careerDate, careerPartsOf, careerTotals, runWhen } from "../app/lib/careerRecords";
+import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
 import { careerFeed } from "../app/lib/boardFeeds/career";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
@@ -19,12 +20,58 @@ import { standDays } from "../app/lib/multiNightRuns";
  */
 
 const all = Object.values(careers);
+
+/** Wizkid's songs on the board with nobody else on them. */
+const OWN_SONGS: readonly string[] = [
+  "Kese",
+  "Bad to Me",
+  "Reckless",
+  "No Stress",
+  "Money & Love",
+  "Troubled Mind",
+  "Bend",
+  "Diamonds",
+  "Karamo",
+  "Pray",
+  "Time",
+  "One Love (Bob Marley: One Love)",
+  "A Million Blessings",
+  "Break Me Down",
+  "Energy",
+  "Soji",
+  "Anoti",
+  "Balance",
+  "Mighty Wine",
+  "Don't Care",
+  "Everyday",
+  "Lose",
+  "Sweet One",
+  "Flower Pads",
+  "Grace",
+  "Frames (Who's Gonna Know)",
+  "Gyrate",
+  "Pressure",
+  "Deep",
+  "Plenty Loving",
+  "Ojuelegba",
+  "Joro",
+  "Fever",
+  "Bad To Me",
+  "Love My Baby",
+];
 const req = (path: string) => new Request(`https://burnaboystats.com${path}`);
 const params = (artist: string) => ({ params: Promise.resolve({ artist }) });
 const shape = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
 const key = (d: string) => `${d}${"-00".repeat(3 - d.split("-").length)}`;
 
-const everySource = (c: Career) => [...c.shows.flatMap((s) => s.sources), ...Object.values(c.awardSources), ...c.firsts.map((f) => f.source)];
+/** Every list of dated lines, by name. */
+const datedLines = (c: Career) => ({ firsts: c.firsts, albums: c.albums ?? [], moments: c.moments ?? [], screen: c.screen ?? [], deals: c.deals ?? [], honours: c.honours ?? [] });
+const everySource = (c: Career) => [
+  ...c.shows.flatMap((s) => s.sources),
+  ...Object.values(c.awardSources),
+  ...Object.values(datedLines(c)).flatMap((rows) => rows.map((r) => r.source)),
+  ...(c.songs ?? []).flatMap((s) => (s.source ? [s.source] : [])),
+];
 
 describe("career records: the rows", () => {
   it("belong to an artist on the board, under the artist's own slug", () => {
@@ -40,6 +87,8 @@ describe("career records: the rows", () => {
     for (const c of all) {
       for (const s of c.shows) expect(s.sources.length, `${s.date} ${s.city}`).toBeGreaterThan(0);
       for (const a of c.awards) for (const r of a.results) expect(r.from.length, `${a.ceremony} ${r.year} ${r.category}`).toBeGreaterThan(0);
+      // A shared song's source is its own page on Spotify, or a named one.
+      for (const s of c.songs ?? []) expect(s.spotify ?? s.source, s.title).toBeTruthy();
       for (const [name, url] of everySource(c)) {
         expect(name.trim(), url).not.toBe("");
         expect(new URL(url).protocol, url).toBe("https:");
@@ -57,10 +106,17 @@ describe("career records: the rows", () => {
 
   it("no date is malformed, or later than the day the rows were read", () => {
     for (const c of all) {
-      for (const d of [...c.shows.map((s) => s.date), ...c.firsts.map((f) => f.date), ...c.biggest.flatMap((b) => b.dates)]) {
+      const lines = Object.values(datedLines(c)).flatMap((rows) => rows.map((r) => r.date));
+      for (const d of [...c.shows.filter((s) => s.status !== "upcoming").map((s) => s.date), ...lines, ...c.biggest.flatMap((b) => b.dates)]) {
         expect(d).toMatch(shape);
         expect(d <= c.readOn, d).toBe(true);
       }
+      // Still to come when the rows were read, and dated to the day.
+      for (const s of c.shows.filter((x) => x.status === "upcoming")) {
+        expect(s.date, s.event).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(s.date >= c.readOn, s.date).toBe(true);
+      }
+      for (const s of c.songs ?? []) expect(s.year, s.title).toBeLessThanOrEqual(Number(c.readOn.slice(0, 4)));
       for (const r of c.awards.flatMap((a) => a.results)) expect(r.year, r.category).toBeLessThanOrEqual(Number(c.readOn.slice(0, 4)));
     }
   });
@@ -68,20 +124,34 @@ describe("career records: the rows", () => {
   it("lists each show, each result and each claim once", () => {
     for (const c of all) {
       const once = (xs: string[]) => expect(xs.filter((x, i) => xs.indexOf(x) !== i)).toEqual([]);
-      once(c.shows.map((s) => `${s.date} ${s.city} ${s.venue ?? s.event}`));
+      once(c.shows.map((s) => `${s.date} ${s.city} ${s.kind} ${s.venue ?? ""} ${s.event ?? ""}`));
       once(c.awards.flatMap((a) => a.results.map((r) => `${a.ceremony} ${r.year} ${r.category} ${r.work ?? ""}`)));
       once(c.awards.map((a) => a.ceremony));
-      once(c.firsts.map((f) => f.claim));
+      once(timelineOf(c).map((m) => m.claim));
+      once((c.albums ?? []).map((a) => a.title));
+      once((c.songs ?? []).map((s) => s.title));
+      once((c.songs ?? []).flatMap((s) => (s.spotify ? [s.spotify] : [])));
+      once((c.screen ?? []).map((s) => `${s.title} ${s.date}`));
+      once([...(c.deals ?? []), ...(c.honours ?? [])].map((m) => `${m.claim} ${m.date}`));
     }
   });
 
-  it("a festival has its name, a headline show its venue or its name, and only a tour date a tour", () => {
+  it("a festival and a guest spot have their name, a headline show its venue, its name, its tour or its town, and only a headline show a tour", () => {
     for (const s of all.flatMap((c) => c.shows)) {
-      if (s.kind === "festival") {
-        expect(s.event, `${s.date} ${s.city}`).toBeTruthy();
-        expect(s.tour, `${s.date} ${s.city}`).toBeUndefined();
-      } else expect(s.venue ?? s.event, `${s.date} ${s.city}`).toBeTruthy();
+      const where = `${s.date} ${s.city ?? s.c}`;
+      if (s.kind === "headline") {
+        // Where the source names no hall, the town stands alone.
+        expect(s.venue ?? s.event ?? s.tour ?? s.city, where).toBeTruthy();
+      } else {
+        expect(s.event, where).toBeTruthy();
+        expect(s.tour, where).toBeUndefined();
+      }
     }
+  });
+
+  // Sold out and headlined are said of a night that happened.
+  it("a show that wasn't played is never called sold out or headlined", () => {
+    expect(all.flatMap((c) => c.shows).filter((s) => !wasPlayed(s) && (s.soldOut || s.headlined)).map((s) => `${s.date} ${s.city}`)).toEqual([]);
   });
 
   it("every country has a name, a flag and a continent, and an unknown one throws", () => {
@@ -101,7 +171,7 @@ describe("career records: the biggest shows", () => {
       for (const b of c.biggest)
         for (const d of b.dates)
           expect(
-            c.shows.some((s) => s.kind === "headline" && s.date === d && s.venue === b.venue && s.city === b.city && s.c === b.c),
+            c.shows.some((s) => s.kind === "headline" && wasPlayed(s) && s.date === d && s.venue === b.venue && s.city === b.city && s.c === b.c),
             `${b.venue} ${d}`,
           ).toBe(true);
   });
@@ -124,7 +194,63 @@ describe("career records: the biggest shows", () => {
     const run = revenueStands.find((s) => s.artist === "Wizkid")!;
     expect(standDays(run.dates)).toEqual([...wizkid.biggest[0].dates]);
     expect(runWhen(wizkid.biggest[0].dates)).toBe("28 and 29 Nov, 1 Dec 2021");
-    expect(revenueShows.find((s) => s.artist === "Wizkid")!.tour).toBe(wizkid.shows.find((s) => s.venue === "Madison Square Garden")!.tour);
+    expect(revenueShows.find((s) => s.artist === "Wizkid")!.tour).toBe(wizkid.shows.find((s) => s.venue === "Madison Square Garden" && wasPlayed(s))!.tour);
+  });
+});
+
+/** The titles on the board's two ledgers: the chart entries' and the plaques'. */
+const ledgerOf = (slug: string) => {
+  const a = boardArtists.find((x) => x.slug === slug)!;
+  const titles = (albums: boolean) => new Set([...a.charts, ...a.releases].filter((r) => (r.kind === "Albums") === albums).map((r) => r.title));
+  return { songs: titles(false), albums: titles(true) };
+};
+
+describe("career records: the albums and the shared songs, against the board's ledgers", () => {
+  it("every title they name is on a ledger", () => {
+    for (const c of all) {
+      const ledger = ledgerOf(c.slug);
+      expect((c.albums ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.albums.has(t))).toEqual([]);
+      expect((c.songs ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.songs.has(t))).toEqual([]);
+    }
+  });
+
+  it("every album the board has a row for is listed", () => {
+    for (const c of all) {
+      const named = new Set((c.albums ?? []).flatMap((x) => x.onBoard ?? []));
+      expect([...ledgerOf(c.slug).albums].filter((t) => !named.has(t))).toEqual([]);
+    }
+  });
+
+  // A song added to a ledger and forgotten here would be missing from
+  // Collaborations with nothing to say so: it is either a shared song in
+  // career.<artist>.ts, or one of the artist's own, named here.
+  it("every song the board has a row for is a shared song, or one of the artist's own", () => {
+    const own: Readonly<Record<string, readonly string[]>> = {
+      wizkid: OWN_SONGS,
+    };
+    for (const c of all) {
+      const known = new Set([...(c.songs ?? []).flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
+      expect([...ledgerOf(c.slug).songs].filter((t) => !known.has(t)), c.slug).toEqual([]);
+    }
+  });
+
+  it("a shared song has a plaque, a chart entry or 100 million Spotify streams", () => {
+    for (const c of all) {
+      const streamed = new Set((careerStreams[c.slug]?.songs ?? []).map((s) => s.id));
+      expect((c.songs ?? []).filter((s) => !s.onBoard?.length && !streamed.has(s.spotify ?? "")).map((s) => s.title)).toEqual([]);
+    }
+  });
+
+  it("the streams are one reading per artist with career records: every song past the mark, most first, once", () => {
+    expect(Object.keys(careerStreams).sort()).toEqual(Object.keys(careers).sort());
+    for (const [slug, read] of Object.entries(careerStreams)) {
+      const { songs, total, updated } = read!;
+      expect(updated, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(songs.every((s) => s.streams >= 100_000_000), slug).toBe(true);
+      expect(songs.map((s) => s.streams), slug).toEqual(songs.map((s) => s.streams).sort((a, b) => b - a));
+      expect(new Set(songs.map((s) => s.id)).size, slug).toBe(songs.length);
+      expect(total, slug).toBeGreaterThan(songs.reduce((n, s) => n + s.streams, 0));
+    }
   });
 });
 
@@ -156,12 +282,38 @@ describe("career records: the feed", () => {
 
   it("each tile counts what its page lists", () => {
     const n = Object.fromEntries(feed.parts.map((p) => [p.key, p.count]));
-    expect(n.tours).toBe(feed.tours!.tours.length);
+    // A tour none of whose nights was played is listed, not counted.
+    expect(n.tours).toBe(feed.tours!.tours.filter((t) => t.rows.length > 0).length);
     expect(n["biggest-shows"]).toBe(feed.biggest!.rows.length);
     expect(n.places).toBe(feed.places!.continents.flatMap((c) => c.countries).length);
     expect(n.festivals).toBe(new Set(feed.festivals!.rows.map((r) => r.under)).size);
     expect(n.awards).toBe(feed.awards!.ceremonies.flatMap((c) => c.results).length);
     expect(n.firsts).toBe(feed.firsts!.history.length + feed.firsts!.career.length);
+    expect(n.albums).toBe(feed.albums!.rows.filter((r) => r.kind === "album").length);
+    expect(feed.albums!.count + feed.albums!.eps).toBe(feed.albums!.rows.length);
+    expect(n.collaborations).toBe(feed.collaborations!.rows.length);
+    expect(n.streaming).toBe(feed.streaming!.groups.flatMap((g) => g.songs).length);
+    expect(n.timeline).toBe(feed.timeline!.years.flatMap((y) => y.rows).length);
+    expect(n["film-tv"]).toBe(new Set(feed.filmTv!.rows.map((r) => r.title)).size);
+    expect(n["brands-honours"]).toBe(feed.brandsHonours!.deals.length + feed.brandsHonours!.honours.length);
+  });
+
+  it("the parts are the schema's, in the order their tiles stand", () => {
+    expect(feed.parts.map((p) => p.key)).toEqual([...CAREER_PARTS]);
+    expect(Object.keys(feed.seo)).toEqual(["hub", ...CAREER_PARTS]);
+    for (const p of feed.parts) expect(feed.seo[p.key], p.key).toBeTruthy();
+  });
+
+  // What a search result shows before it cuts: about 60 and 160 characters.
+  it("every page has its own search title and description, short enough to be shown whole", () => {
+    const seos = Object.values(feed.seo).map((s) => s!);
+    expect(new Set(seos.map((s) => s.title)).size).toBe(seos.length);
+    expect(new Set(seos.map((s) => s.description)).size).toBe(seos.length);
+    for (const s of seos) {
+      expect(s.title.length, s.title).toBeLessThanOrEqual(60);
+      expect(s.description.length, s.description).toBeLessThanOrEqual(160);
+      expect(s.title).toContain("Wizkid");
+    }
   });
 
   it("the headline figures, the parts and the certifications page's card say one number each", async () => {
@@ -180,12 +332,109 @@ describe("career records: the feed", () => {
     expect(davido.data.careerCard).toBeNull();
   });
 
-  it("every show is on Places performed, and on Tours or Festivals", () => {
+  it("every show of the artist's own that was played is on Places performed, and on Tours or Festivals", () => {
     const shows = feed.places!.continents.flatMap((c) => c.countries).reduce((s, c) => s + c.shows, 0);
-    const listed = feed.tours!.tours.reduce((s, t) => s + t.rows.length, 0) + (feed.tours!.others?.rows.length ?? 0) + feed.festivals!.rows.length;
+    const listed = feed.tours!.tours.reduce((s, t) => s + t.rows.length, 0) + feed.tours!.others!.rows.length + feed.festivals!.rows.length;
     expect(shows).toBe(feed.places!.shows);
     expect(listed).toBe(feed.places!.shows);
+    expect(listed).toBe(ownShows(careers.wizkid).length);
     for (const c of feed.places!.continents) expect(c.shows).toBe(c.countries.reduce((s, x) => s + x.shows, 0));
+  });
+
+  it("every show announced is on a page once, whatever became of it, and only the played ones are counted", () => {
+    const lists = [...feed.tours!.tours, feed.tours!.others!, feed.tours!.guests!, feed.festivals!];
+    const played = careers.wizkid.shows.filter(wasPlayed).length;
+    expect(lists.reduce((n, l) => n + l.rows.length, 0)).toBe(played);
+    expect(lists.reduce((n, l) => n + (l.unplayed?.length ?? 0), 0)).toBe(careers.wizkid.shows.length - played);
+    for (const l of lists) expect(l.shows).toBe(l.rows.length);
+    // The guest spots stand apart: not one is in the artist's own figures.
+    expect(feed.tours!.guests!.rows.length + ownShows(careers.wizkid).length).toBe(played);
+    // The check has something to check.
+    expect(new Set(lists.flatMap((l) => l.unplayed ?? []).map((r) => r.status))).toEqual(new Set(["upcoming", "unconfirmed", "cancelled", "postponed", "absent"]));
+  });
+
+  it("a show still to come reads as unconfirmed from the day after it, until its report is in", () => {
+    const upcoming = (today: string) =>
+      careerFeed("wizkid", today)!
+        .data.festivals!.unplayed!.filter((r) => r.date.iso === "2026-12-18")
+        .map((r) => r.status);
+    expect(upcoming("2026-12-17")).toEqual(["upcoming"]);
+    expect(upcoming("2026-12-18")).toEqual(["upcoming"]);
+    expect(upcoming("2026-12-19")).toEqual(["unconfirmed"]);
+    expect(careerFeed("wizkid", "2026-12-18")!.data.seo.tours!.description).toContain("with the next show");
+    expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).not.toContain("with the next show");
+  });
+
+  it("the timeline holds every first, every album and the moments no other list has, each once", () => {
+    const rows = feed.timeline!.years.flatMap((y) => y.rows);
+    const claims = rows.map((r) => r.claim);
+    const { firsts, albums = [], moments = [] } = careers.wizkid;
+    for (const x of [...firsts, ...moments]) expect(claims.filter((y) => y === x.claim), x.claim).toHaveLength(1);
+    for (const al of albums) expect(claims.filter((y) => /released: |First album: /.test(y) && y.includes(`“${al.title}”`)), al.title).toHaveLength(1);
+    const years = feed.timeline!.years.map((y) => y.year);
+    expect(years).toEqual([...new Set(years)].sort((a, b) => b - a));
+    expect(feed.timeline!.from).toBe(years.at(-1));
+    for (const y of feed.timeline!.years) expect(new Set(y.rows.map((r) => Number(r.date.iso.slice(0, 4))))).toEqual(new Set([y.year]));
+  });
+
+  it("every part has its questions, each asked once and answered whole", () => {
+    expect(Object.keys(feed.faqs)).toEqual(["hub", ...CAREER_PARTS]);
+    const asked = Object.entries(feed.faqs).flatMap(([part, faqs]) => faqs.map((f) => ({ part, ...f })));
+    for (const part of ["hub", ...CAREER_PARTS]) expect(asked.filter((f) => f.part === part).length, part).toBeGreaterThan(0);
+    expect(new Set(asked.map((f) => f.q)).size).toBe(asked.length);
+    for (const f of asked) {
+      expect(f.q, f.part).toMatch(/Wizkid.*\?$/);
+      // It stands on its own: the artist's name, a full stop, and no gap where a figure should be.
+      expect(f.a, f.q).toMatch(/Wizkid/);
+      expect(f.a, f.q).toMatch(/\.$/);
+      expect(f.a, f.q).not.toMatch(/undefined|null|NaN|\s{2}|,,|\(\)/);
+    }
+  });
+
+  it("the answers say what the rows add up to", () => {
+    const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
+    expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
+    expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
+    expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 5 more nominations. The win is Best Music Video for “Brown Skin Girl” (2021).");
+    expect(a("How many countries has Wizkid performed in?")).toContain(`${feed.places!.shows} shows in ${feed.places!.count} countries`);
+    expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
+    expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
+    expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
+    expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have 2 songs on this page: “One Dance” (2016) and “Come Closer” (2017).");
+    // The next show, until its day has passed; then the last one played.
+    const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
+    expect(next("2026-12-17")).toBe("Wizkid's next show on this list is Detty December Fest in Lagos, Nigeria, on 18 December 2026.");
+    expect(next("2026-12-19")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+  });
+
+  it("an album's and a shared song's peaks and plaques are the board's own rows for it", () => {
+    const wizkid = boardArtists.find((a) => a.slug === "wizkid")!;
+    const entries = (title: string) => wizkid.charts.filter((r) => r.title === title).flatMap((r) => r.entries).length;
+    const plaques = (title: string) => wizkid.releases.filter((r) => r.title === title).flatMap((r) => r.certs).length;
+    const made = feed.albums!.rows.find((r) => r.title === "Made in Lagos")!;
+    expect([made.peaks.length, made.certs.length]).toEqual([entries("Made in Lagos"), plaques("Made in Lagos")]);
+    const dance = feed.collaborations!.rows[0];
+    expect([dance.title, dance.with, dance.peaks.length, dance.certs.length]).toEqual(["One Dance", "Drake and Kyla", entries("One Dance"), plaques("One Dance")]);
+    for (const r of [...feed.albums!.rows, ...feed.collaborations!.rows]) expect(r.peaks.map((x) => x.peak), r.title).toEqual(r.peaks.map((x) => x.peak).sort((a, b) => a - b));
+    // Every plaque is named by its country, heaviest first (the US Diamond leads One Dance's).
+    for (const r of [...feed.albums!.rows, ...feed.collaborations!.rows]) for (const x of r.certs) expect(x.country.length > 2 && x.flag.length > 0, `${r.title}, ${x.c}`).toBe(true);
+    expect([dance.certs[0].country, dance.certs[0].label]).toEqual(["United States", "Diamond (15× Platinum)"]);
+    // The solo song of 2023 keeps its entry: it isn't the one with Skepta.
+    expect(feed.collaborations!.rows.find((r) => r.title === "Energy (Stay Far Away)")!.peaks).toHaveLength(1);
+  });
+
+  it("the streams are grouped by the mark each song is past, and a shared song carries its own", () => {
+    const { groups, total, readOn } = feed.streaming!;
+    const n = (s: string) => Number(s.replace(/,/g, ""));
+    const floor: Readonly<Record<string, number>> = { "1 billion": 1e9, "500 million": 5e8, "100 million": 1e8 };
+    for (const g of groups) for (const s of g.songs) expect(n(s.streams), s.title).toBeGreaterThanOrEqual(floor[g.mark]);
+    const all = groups.flatMap((g) => g.songs.map((s) => n(s.streams)));
+    expect(all).toEqual([...all].sort((a, b) => b - a));
+    expect(n(total)).toBe(careerStreams.wizkid!.total);
+    expect(readOn.iso).toBe(careerStreams.wizkid!.updated);
+    const essence = groups.flatMap((g) => g.songs).find((s) => s.title === "Essence")!;
+    expect(essence.with).toBe("Tems");
+    expect(feed.collaborations!.rows.find((r) => r.title === "Essence")!.streams).toBe(essence.streams);
   });
 
   it("the orders round 16 asks for", () => {
@@ -199,9 +448,20 @@ describe("career records: the feed", () => {
       expect(k).toEqual([...k].sort());
     };
     // Tours newest first, each tour's dates as they were played.
-    const lasts = feed.tours!.tours.map((t) => key(t.rows.at(-1)!.date.iso));
+    const lasts = feed.tours!.tours.map((t) => key((t.rows.at(-1) ?? t.unplayed!.at(-1)!).date.iso));
     expect(lasts).toEqual([...lasts].sort().reverse());
-    for (const t of feed.tours!.tours) played(t.rows);
+    for (const t of feed.tours!.tours) {
+      played(t.rows);
+      played(t.unplayed ?? []);
+    }
+    for (const l of [feed.tours!.others!, feed.tours!.guests!, feed.festivals!]) newest(l.unplayed ?? []);
+    newest(feed.tours!.guests!.rows);
+    newest(feed.albums!.rows);
+    newest(feed.filmTv!.rows);
+    newest(feed.brandsHonours!.deals);
+    newest(feed.brandsHonours!.honours);
+    newest(feed.timeline!.years.flatMap((y) => y.rows));
+    desc(feed.collaborations!.rows.map((r) => r.peaks.length + r.certs.length));
     newest(feed.tours!.others!.rows);
     newest(feed.festivals!.rows);
     newest(feed.firsts!.history);
@@ -219,30 +479,46 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 17 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 97,
-      awardsNominated: 193,
-      countries: 21,
-      firsts: 35,
+      awardsWon: 105,
+      awardsNominated: 219,
+      countries: 33,
+      firsts: 38,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
     });
-    expect(feed.parts.map((p) => [p.key, p.count])).toEqual([
-      ["tours", 3],
+    // The streaming count is a machine's reading, so it isn't typed here.
+    expect(feed.parts.filter((p) => p.key !== "streaming").map((p) => [p.key, p.count])).toEqual([
+      ["tours", 5],
       ["biggest-shows", 12],
-      ["places", 21],
-      ["festivals", 31],
-      ["awards", 290],
-      ["firsts", 35],
+      ["places", 33],
+      ["festivals", 61],
+      ["awards", 324],
+      ["firsts", 38],
+      ["albums", 6],
+      ["collaborations", 85],
+      ["timeline", 65],
+      ["film-tv", 16],
+      ["brands-honours", 39],
     ]);
-    const milTour = feed.tours!.tours.find((t) => t.name === "Made in Lagos Tour")!;
-    expect([milTour.from, milTour.to, milTour.shows, milTour.countries]).toEqual([2021, 2022, 15, 3]);
+    const tour = (name: string) => {
+      const t = feed.tours!.tours.find((x) => x.name === name)!;
+      return [t.from, t.to, t.shows, t.countries, t.unplayed?.length ?? 0];
+    };
+    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 20, 3, 10]);
+    expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
+    expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([48, 77, 339]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {
-    const none: Career = { slug: "wizkid", readOn: "2026-12-17", shows: [], biggest: [], awardSources: {}, awards: [], firsts: [] };
+    const none: Career = { slug: "nobody", readOn: "2026-12-17", shows: [], biggest: [], awardSources: {}, awards: [], firsts: [] };
     expect(careerPartsOf(none)).toEqual([]);
     expect(careerTotals(none)).toEqual({ awardsWon: 0, awardsNominated: 0, countries: 0, firsts: 0 });
-    const oneFestival: Career = { ...none, shows: [careers.wizkid.shows.find((s) => s.kind === "festival")!] };
+    const oneFestival: Career = { ...none, shows: [careers.wizkid.shows.find((s) => s.kind === "festival" && wasPlayed(s))!] };
     expect(careerPartsOf(oneFestival)).toEqual(["places", "festivals"]);
+    // Dates that came to nothing, and nights on somebody else's stage, are not
+    // a career on the road.
+    const never: Career = { ...none, shows: careers.wizkid.shows.filter((s) => !wasPlayed(s) || s.kind === "guest") };
+    expect(careerPartsOf(never)).toEqual([]);
   });
 
   it("the route answers an artist without career records with the JSON 404", async () => {

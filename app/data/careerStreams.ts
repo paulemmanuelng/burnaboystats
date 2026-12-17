@@ -1,0 +1,20 @@
+import readings from "./careerStreams.json";
+
+/**
+ * The Spotify songs past 100 million plays of each artist with a Career
+ * Records page, and the artist's total across every credit: kworb's page of
+ * the artist's songs, read by scripts/build-career-streams.mjs on every Stats
+ * live run. Nothing here is typed by hand but the artist's Spotify id; the
+ * feed (lib/boardFeeds/career.ts) names and groups the songs.
+ */
+export type CareerStreams = {
+  /** The artist's Spotify id: the page that is read. */
+  spotify: string;
+  /** The day the page is stamped. */
+  updated: string;
+  /** Every stream of every song the artist is credited on. */
+  total: number;
+  songs: readonly { id: string; title: string; streams: number }[];
+};
+
+export const careerStreams: Readonly<Record<string, CareerStreams | undefined>> = readings;

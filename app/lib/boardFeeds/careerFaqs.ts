@@ -1,0 +1,251 @@
+/**
+ * The questions under an artist's Career Records page and each of its parts,
+ * with their answers: what people ask a search engine about an artist, put in
+ * the words of the lists above them. Every figure, name and date is read off
+ * the same body the page prints, so an answer can't say what its page doesn't,
+ * and a question whose rows the artist hasn't got is not asked. Each answer
+ * stands on its own: it names the artist and needs no other line to be read.
+ */
+
+import { count } from "../plural";
+import { careerDate, type CareerPart } from "../careerRecords";
+import type { Career, CareerDate } from "../../data/careers";
+import type { CareerBodies } from "./career";
+
+export type CareerFaq = { q: string; a: string };
+
+/** "Wizkid's", "Tems'". */
+export const owner = (name: string): string => `${name}${name.endsWith("s") ? "'" : "'s"}`;
+
+/** "a", "a and b", "a, b and c". */
+export const listed = (xs: readonly string[]): string => (xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "18 December 2026", "December 2019" or "2016": a date in full, as exact as
+ *  its source. */
+export function fullDate(d: CareerDate): string {
+  careerDate(d); // throws on what isn't a date
+  const [year, month, day] = d.split("-");
+  return [day && Number(day), month && MONTHS[Number(month) - 1], year].filter(Boolean).join(" ");
+}
+
+/** A country as a sentence says it: "the United States". (certCountry.ts has
+ *  the same for the certifying countries alone.) */
+const inWords = (country: string) => (/^(?:United |Republic of |(?:Netherlands|Gambia|Philippines|Bahamas|Maldives|Dominican Republic|Democratic Republic of the Congo)$)/.test(country) ? `the ${country}` : country);
+const yearsOf = ({ from, to }: { from: number; to: number }) => (from === to ? `${from}` : `${from} to ${to}`);
+const quoted = (title: string) => `“${title}”`;
+/** "“One Dance”, with Drake and Kyla" */
+const song = (s: { title: string; with?: string }) => `${quoted(s.title)}${s.with ? `, with ${s.with},` : ""}`;
+/** A show as a sentence names it: "Detty December Fest in Lagos, Nigeria, on
+ *  18 December 2026". */
+const showWords = (s: { date: { iso: string }; city?: string; country: { name: string }; under?: string }) =>
+  `${s.under ? `${s.under} in ` : ""}${s.city ? `${s.city}, ` : ""}${inWords(s.country.name)}, ${s.date.iso.length === 10 ? "on" : "in"} ${fullDate(s.date.iso)}`;
+
+/** The ceremonies people ask about by name, as a question calls their awards. */
+const ASKED: Readonly<Record<string, { one: string; many: string }>> = {
+  "Grammy Awards": { one: "Grammy", many: "Grammys" },
+  "The Headies": { one: "Headies award", many: "Headies awards" },
+  "BET Awards": { one: "BET Award", many: "BET Awards" },
+  "MOBO Awards": { one: "MOBO Award", many: "MOBO Awards" },
+};
+
+type Faqs = Record<"hub" | CareerPart, CareerFaq[]>;
+
+export function careerFaqs({ name, fullName }: { name: string; fullName: string }, c: Career, b: CareerBodies): Faqs {
+  const whose = owner(name);
+  const { tours, "biggest-shows": biggest, places, festivals, awards, firsts, albums, collaborations, streaming, timeline, "film-tv": filmTv, "brands-honours": brands } = b;
+  const ask = (q: string, a: string | null | undefined | false): CareerFaq[] => (a ? [{ q, a }] : []);
+
+  // The road: every list of shows on the Tours page, and the festivals.
+  const tourLists = tours ? [...tours.tours, ...(tours.others ? [tours.others] : []), ...(tours.guests ? [tours.guests] : [])] : [];
+  const unplayedOn = (lists: readonly { unplayed?: readonly { status: string }[] }[], status: string) => lists.flatMap((l) => l.unplayed ?? []).filter((r) => r.status === status).length;
+  const toCome = [...tourLists, ...(festivals ? [festivals] : [])]
+    .flatMap((l) => l.unplayed ?? [])
+    .filter((r) => r.status === "upcoming")
+    .sort((x, y) => x.date.iso.localeCompare(y.date.iso));
+  const last = [...(tours?.tours.flatMap((t) => t.rows) ?? []), ...(tours?.others?.rows ?? []), ...(festivals?.rows ?? [])].filter((r) => r.date.iso.length === 10).sort((x, y) => y.date.iso.localeCompare(x.date.iso))[0];
+  const played = tours?.tours.filter((t) => t.shows > 0) ?? [];
+  const off = { cancelled: unplayedOn(tourLists, "cancelled"), postponed: unplayedOn(tourLists, "postponed"), absent: unplayedOn(tourLists, "absent") };
+  const soldOut = c.shows.filter((s) => !s.status && s.kind === "headline" && s.soldOut && s.venue);
+  // A hall with the years it sold out, the hall of the latest night first.
+  const halls = new Map<string, Set<string>>();
+  for (const s of [...soldOut].sort((x, y) => y.date.localeCompare(x.date))) {
+    const hall = `${s.venue}${s.city ? ` in ${s.city}` : ""}`;
+    halls.set(hall, (halls.get(hall) ?? new Set()).add(s.date.slice(0, 4)));
+  }
+  const soldOutVenues = [...halls].map(([hall, years]) => `${hall} (${listed([...years].reverse())})`);
+
+  // The awards: a ceremony's wins and the rest of its nominations.
+  const byWins = [...(awards?.ceremonies ?? [])].sort((x, y) => y.won - x.won || x.name.localeCompare(y.name)).filter((x) => x.won > 0);
+  const asked = Object.entries(ASKED).flatMap(([ceremony, { one, many }]) => {
+    const found = awards?.ceremonies.find((x) => x.name === ceremony);
+    if (!found) return [];
+    const wins = found.results.filter((r) => r.won);
+    const named = wins.slice(0, 3).map((r) => `${r.category}${r.work ? ` for ${quoted(r.work)}` : ""} (${r.year})`);
+    const more = found.nominated > 0 ? `, and ${count(found.nominated, "more nomination", "more nominations")}` : "";
+    return ask(
+      `How many ${many} does ${name} have?`,
+      wins.length === 0
+        ? `${name} hasn't won a ${one} yet, from ${count(found.nominated, "nomination", "nominations")}.`
+        : `${name} has ${count(wins.length, one, many)}${more}. ${wins.length > named.length ? `The latest wins are ${listed(named)}.` : `${wins.length === 1 ? "The win is" : "The wins are"} ${listed(named)}.`}`,
+    );
+  });
+
+  // The other stars, by the songs shared with each and what stands beside them.
+  const partners = new Map<string, { songs: NonNullable<typeof collaborations>["rows"]; weight: number }>();
+  for (const r of collaborations?.rows ?? [])
+    for (const star of r.with.split(/, | and /)) {
+      const p = partners.get(star) ?? { songs: [], weight: 0 };
+      partners.set(star, { songs: [...p.songs, r], weight: p.weight + r.peaks.length + r.certs.length });
+    }
+  const stars = [...partners].map(([star, p]) => ({ star, ...p }));
+  const most = [...stars].sort((x, y) => y.songs.length - x.songs.length || y.weight - x.weight || x.star.localeCompare(y.star)).slice(0, 3);
+  const duos = stars
+    .filter((x) => x.songs.length > 1)
+    .sort((x, y) => y.weight - x.weight || x.star.localeCompare(y.star))
+    .slice(0, 3);
+
+  const songsStreamed = streaming?.groups.flatMap((g) => g.songs) ?? [];
+  // The first of the shared songs has the most plaques and chart entries beside
+  // it; with no plaque yet, no song is called the biggest.
+  const biggestSong = collaborations?.rows.find((r, i) => i === 0 && r.certs.length > 0);
+  const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
+  const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
+  const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
+  const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
+  const documentaries = filmTv?.rows.filter((r) => /documentary/i.test(r.what)) ?? [];
+  const brandNames = [...new Set([...(c.deals ?? [])].sort((x, y) => y.date.localeCompare(x.date)).flatMap((d) => (d.brand ? [d.brand] : [])))];
+  const headlined = [...new Set((festivals?.rows ?? []).filter((r) => r.tag === "headlined").map((r) => r.under!))];
+  const repeated = [...(festivals?.rows ?? []).reduce((m, r) => m.set(r.under!, (m.get(r.under!) ?? 0) + 1), new Map<string, number>())].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const placeRows = places?.continents.flatMap((x) => x.countries).sort((x, y) => y.shows - x.shows || x.name.localeCompare(y.name)) ?? [];
+  const africa = places?.continents.find((x) => x.name === "Africa");
+  // "First African artist to headline Rolling Loud" → "the first African artist to headline Rolling Loud (2022)"
+  const isFirst = (firsts?.history ?? []).filter((f) => /^First (?:[A-Z]\w+ )+artist /.test(f.claim)).map((f) => `the f${f.claim.slice(1)} (${f.date.iso.slice(0, 4)})`);
+  const firstHit = firsts?.career.map((f) => /^First hit: (.+)$/.exec(f.claim)).find(Boolean);
+  const start = timeline?.years.at(-1)?.rows.at(-1);
+  // "Signs to Empire Mates Entertainment" → "signed to Empire Mates Entertainment (2009)"
+  const deals = [...(c.moments ?? [])]
+    .filter((m) => /^Signs /.test(m.claim))
+    .sort((x, y) => x.date.localeCompare(y.date))
+    .map((m) => `${m.claim.replace(/^Signs /, "signed ")} (${m.date.slice(0, 4)})`);
+
+  return {
+    hub: [
+      ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born on ${fullDate(c.born.date)} in ${c.born.place}.`),
+      ...ask(
+        `How many awards, albums and shows does ${name} have?`,
+        awards && albums && places && `${name} has ${count(awards.won, "award win", "award wins")}, ${listed([count(albums.count, "album", "albums"), ...(albums.eps > 0 ? [count(albums.eps, "EP", "EPs")] : [])])}, and ${count(places.shows, "headline and festival show", "headline and festival shows")} played in ${count(places.count, "country", "countries")}.`,
+      ),
+      ...ask(
+        `What is ${whose} biggest song?`,
+        biggestSong &&
+          `${whose} biggest song by plaques and chart entries is ${quoted(biggestSong.title)} (${biggestSong.year}), with ${biggestSong.with}. It is certified in ${count(new Set(biggestSong.certs.map((x) => x.c)).size, "country", "countries")}${biggestSong.streams ? ` and has ${biggestSong.streams} Spotify streams` : ""}.`,
+      ),
+    ],
+    tours: [
+      ...ask(
+        `When is ${whose} next show?`,
+        toCome.length > 0
+          ? `${whose} next ${toCome.length === 1 ? "show on this list is" : "shows on this list are"} ${listed(toCome.slice(0, 3).map(showWords))}.`
+          : last && `This list has no ${name} show still to come. The last one played was ${showWords(last)}.`,
+      ),
+      ...ask(
+        `How many tours has ${name} done?`,
+        played.length > 0 && `${name} has done ${count(played.length, "tour", "tours")} with at least one night played: ${listed(played.map((t) => `${t.name} (${yearsOf(t)}, ${count(t.shows, "show", "shows")})`))}.`,
+      ),
+      ...ask(
+        `Which ${name} shows were cancelled or postponed?`,
+        off.cancelled + off.postponed + off.absent > 0 &&
+          `Of the shows on this page, ${listed(
+            [
+              off.cancelled > 0 && `${count(off.cancelled, "date was", "dates were")} cancelled`,
+              off.postponed > 0 && `${off.postponed} ${off.postponed === 1 ? "was" : "were"} postponed`,
+              off.absent > 0 && `${off.absent} went ahead without ${name}`,
+            ].filter((x): x is string => Boolean(x)),
+          )}. Each is listed with its source, and none is counted as played.`,
+      ),
+    ],
+    "biggest-shows": [
+      ...ask(
+        `What is ${whose} biggest show?`,
+        biggest?.rows[0].figures &&
+          `${whose} biggest reported box office is ${biggest.rows[0].venue} in ${biggest.rows[0].city}, ${biggest.rows[0].when}: ${biggest.rows[0].figures.tickets} tickets and ${biggest.rows[0].figures.revenue}${biggest.rows[0].shows > 1 ? ` over ${biggest.rows[0].shows} nights` : ""}.${
+            biggest.rows[1]?.figures ? ` Next is ${biggest.rows[1].venue} in ${biggest.rows[1].city}, ${biggest.rows[1].when}, with ${biggest.rows[1].figures.tickets} tickets and ${biggest.rows[1].figures.revenue}.` : ""
+          }`,
+      ),
+      ...ask(`Which venues has ${name} sold out?`, soldOutVenues.length > 0 && `Reports say ${name} sold out ${listed([...soldOutVenues.slice(0, 6), ...(soldOutVenues.length > 6 ? [`${soldOutVenues.length - 6} more`] : [])])}.`),
+    ],
+    places: [
+      ...ask(
+        `How many countries has ${name} performed in?`,
+        places && `${name} has played ${count(places.shows, "show", "shows")} in ${count(places.count, "country", "countries")}, the most in ${listed(placeRows.slice(0, 3).map((x) => `${inWords(x.name)} (${x.shows})`))}. Only ${whose} own headline and festival shows count, and only where a report says the show was played.`,
+      ),
+      ...ask(`Which African countries has ${name} performed in?`, africa && `${name} has performed in ${count(africa.countries.length, "African country", "African countries")}: ${listed(africa.countries.map((x) => inWords(x.name)))}.`),
+    ],
+    festivals: [
+      ...ask(`Which festivals has ${name} headlined?`, headlined.length > 0 && `${name} has headlined ${count(headlined.length, "festival", "festivals")}, ${headlined.length > 6 ? "among them " : ""}${listed(headlined.slice(0, 6))}.`),
+      ...ask(
+        `How many festivals has ${name} played?`,
+        festivals && `${name} has played ${count(festivals.count, "festival", "festivals")} and ${count(festivals.shows, "festival show", "festival shows")} in ${count(festivals.countries, "country", "countries")}.${repeated[0] && repeated[0][1] > 1 ? ` The one played most is ${repeated[0][0]}, ${repeated[0][1]} times.` : ""}`,
+      ),
+    ],
+    awards: [
+      ...ask(
+        `How many awards has ${name} won?`,
+        awards && awards.won > 0 && `${name} has won ${count(awards.won, "award", "awards")} and has ${count(awards.nominated, "more nomination", "more nominations")}, across ${count(awards.ceremonies.length, "ceremony", "ceremonies")}. The most wins are from ${listed(byWins.slice(0, 3).map((x) => `${x.name} (${x.won})`))}.`,
+      ),
+      ...asked,
+    ],
+    firsts: [
+      ...ask(`What records does ${name} hold?`, isFirst.length > 0 && `${name} is ${listed(isFirst.slice(0, 3))}. This page has ${count(firsts!.count, "first or record", "firsts and records")}, each with its source.`),
+      ...ask(`What was ${whose} first hit?`, firstHit && `${whose} first hit was ${firstHit[1]}, in ${fullDate(firsts!.career.find((f) => f.claim === firstHit[0])!.date.iso)}.`),
+    ],
+    albums: [
+      ...ask(
+        `How many albums does ${name} have?`,
+        onlyAlbums.length > 0 && `${name} has ${count(onlyAlbums.length, "album", "albums")}: ${listed(oldestFirst(onlyAlbums).map(dated))}.${onlyEps.length > 0 ? ` There ${onlyEps.length === 1 ? "is" : "are"} also ${count(onlyEps.length, "EP", "EPs")}: ${listed(oldestFirst(onlyEps).map(dated))}.` : ""}`,
+      ),
+      ...ask(
+        `What is ${whose} latest album?`,
+        onlyAlbums.length > 0 &&
+          `${whose} latest album is ${quoted(onlyAlbums[0].title)}, released ${onlyAlbums[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums[0].date.iso)}.${
+            albums!.rows[0].kind === "ep" ? ` The EP ${song(albums!.rows[0]).replace(/,$/, "")}, came after it, ${albums!.rows[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(albums!.rows[0].date.iso)}.` : ""
+          }`,
+      ),
+      ...ask(`What was ${whose} first album?`, onlyAlbums.length > 0 && `${whose} first album was ${quoted(onlyAlbums.at(-1)!.title)}, released ${onlyAlbums.at(-1)!.date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums.at(-1)!.date.iso)}.`),
+    ],
+    collaborations: [
+      ...ask(
+        `Which artists has ${name} worked with most?`,
+        most.length > 0 && `${name} has ${count(collaborations!.count, "shared song", "shared songs")} on this page, the most with ${listed(most.map((x) => `${x.star} (${x.songs.length})`))}.`,
+      ),
+      ...duos.flatMap((x) =>
+        ask(
+          `What songs do ${name} and ${x.star} have together?`,
+          `${name} and ${x.star} have ${x.songs.length} songs on this page: ${listed([...x.songs].sort((p, q) => p.year - q.year || p.title.localeCompare(q.title)).map((s) => `${quoted(s.title)} (${s.year})`))}.`,
+        ),
+      ),
+    ],
+    streaming: [
+      ...ask(
+        `What is ${whose} most streamed song on Spotify?`,
+        songsStreamed.length > 0 && `${whose} most streamed song on Spotify is ${song(songsStreamed[0]).replace(/,$/, "")}: ${songsStreamed[0].streams} streams.${songsStreamed[1] ? ` Next is ${song(songsStreamed[1]).replace(/,$/, "")}: ${songsStreamed[1].streams}.` : ""}`,
+      ),
+      ...ask(
+        `How many Spotify streams does ${name} have?`,
+        streaming && `${name} has ${streaming.total} Spotify streams across every song ${name} is credited on, as read on ${fullDate(streaming.readOn.iso)}. ${count(streaming.count, "song is", "songs are")} past 100 million.`,
+      ),
+    ],
+    timeline: [
+      ...ask(`When did ${whose} career start?`, start && `${whose} timeline starts in ${fullDate(start.date.iso)}: ${start.claim.replace(/^First\b/, "first")}.`),
+      ...ask(`Which record labels has ${name} signed with?`, deals.length > 0 && `${name} ${listed(deals)}.`),
+    ],
+    "film-tv": ask(
+      `Is there a documentary about ${name}?`,
+      documentaries.length > 0 &&
+        `Yes. The latest documentary about ${name} is ${dated(documentaries[0])}: ${documentaries[0].what}.${documentaries.length > 1 ? ` This page also lists ${listed(documentaries.slice(1).map(dated))}.` : ""}`,
+    ),
+    "brands-honours": ask(`Which brands has ${name} worked with?`, brandNames.length > 0 && brands && `${name} has worked with ${listed(brandNames)}.`),
+  };
+}
