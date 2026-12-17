@@ -30,7 +30,7 @@ import { count } from "../plural";
 import { homeCodeFor } from "../certScope";
 import { certOut, segmentsOf, type Seo } from "./artist";
 import { careerFaqs, listed, owner } from "./careerFaqs";
-import { artistRef, boardArtistBySlug, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
+import { artistRef, boardArtistBySlug, boardArtists, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
 
 /** A date for sorting: what it leaves out reads as zero, so a month or a year
  *  sorts before every day inside it. */
@@ -365,6 +365,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
 
   const seoOf = (title: string, description: string): Seo => ({ title, description, shareTitle: title, shareDescription: description, noindex: false });
   const since = Math.min(...c.shows.filter(wasPlayed).map((s) => yearOf(s.date)));
+  const guinness = (firsts?.history ?? []).filter((f) => f.claim.startsWith("Guinness World Record for ")).length;
   const toCome = [tours, festivals].some((x) => x && [x, ...("tours" in x ? [...x.tours, x.others, x.guests] : [])].some((l) => l && "unplayed" in l && l.unplayed?.some((r) => r.status === "upcoming")));
   // The two festivals played most, then by name: the ones a reader looks for.
   const festivalNames = festivals
@@ -418,7 +419,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
       firsts &&
       seoOf(
         `${a.name} Firsts and Records — ${firstOfWhom(firsts.history.map((f) => f.claim)) || "History Made"}`,
-        `The history ${a.name} made and the career firsts behind it: ${count(firsts.count, "first or record", "firsts and records")}, each with its date and its source.`,
+        `The history ${a.name} made and the career firsts behind it: ${count(firsts.count, "first or record", "firsts and records")}${guinness > 0 ? `, ${count(guinness, "Guinness World Record", "Guinness World Records")} among them` : ""}, each with its date and its source.`,
       ),
     albums:
       albums &&
@@ -475,7 +476,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
       timeline,
       filmTv,
       brandsHonours,
-      faqs: careerFaqs(a, c, parts),
+      faqs: careerFaqs(a, c, parts, { today, board: new Set(boardArtists.map((x) => x.name)) }),
       seo,
       lastModified: c.readOn,
     },

@@ -30,6 +30,9 @@ export function fullDate(d: CareerDate): string {
   return [day && Number(day), month && MONTHS[Number(month) - 1], year].filter(Boolean).join(" ");
 }
 
+/** Whole years from a birthday to a day. */
+const ageOn = (born: CareerDate, day: string) => Number(day.slice(0, 4)) - Number(born.slice(0, 4)) - (day.slice(5) < born.slice(5) ? 1 : 0);
+
 /** A country as a sentence says it: "the United States". (certCountry.ts has
  *  the same for the certifying countries alone.) */
 const inWords = (country: string) => (/^(?:United |Republic of |(?:Netherlands|Gambia|Philippines|Bahamas|Maldives|Dominican Republic|Democratic Republic of the Congo)$)/.test(country) ? `the ${country}` : country);
@@ -52,7 +55,9 @@ const ASKED: Readonly<Record<string, { one: string; many: string }>> = {
 
 type Faqs = Record<"hub" | CareerPart, CareerFaq[]>;
 
-export function careerFaqs({ name, fullName }: { name: string; fullName: string }, c: Career, b: CareerBodies): Faqs {
+/** `today` is the day the feed is built (an age moves with it); `board` the
+ *  names of the artists on the board. */
+export function careerFaqs({ name, fullName }: { name: string; fullName: string }, c: Career, b: CareerBodies, { today, board }: { today: string; board: ReadonlySet<string> }): Faqs {
   const whose = owner(name);
   const { tours, "biggest-shows": biggest, places, festivals, awards, firsts, albums, collaborations, streaming, timeline, "film-tv": filmTv, "brands-honours": brands } = b;
   const ask = (q: string, a: string | null | undefined | false): CareerFaq[] => (a ? [{ q, a }] : []);
@@ -68,13 +73,14 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const played = tours?.tours.filter((t) => t.shows > 0) ?? [];
   const off = { cancelled: unplayedOn(tourLists, "cancelled"), postponed: unplayedOn(tourLists, "postponed"), absent: unplayedOn(tourLists, "absent") };
   const soldOut = c.shows.filter((s) => !s.status && s.kind === "headline" && s.soldOut && s.venue);
-  // A hall with the years it sold out, the hall of the latest night first.
-  const halls = new Map<string, Set<string>>();
+  // A hall with the nights it sold out, the hall of the latest night first.
+  const halls = new Map<string, CareerDate[]>();
   for (const s of [...soldOut].sort((x, y) => y.date.localeCompare(x.date))) {
     const hall = `${s.venue}${s.city ? ` in ${s.city}` : ""}`;
-    halls.set(hall, (halls.get(hall) ?? new Set()).add(s.date.slice(0, 4)));
+    halls.set(hall, [s.date, ...(halls.get(hall) ?? [])]);
   }
-  const soldOutVenues = [...halls].map(([hall, years]) => `${hall} (${listed([...years].reverse())})`);
+  const soldOutVenues = [...halls].map(([hall, nights]) => `${hall} (${listed([...new Set(nights.map((d) => d.slice(0, 4)))])})`);
+  const [fullest, fullNights] = [...halls].sort(([, x], [, y]) => y.length - x.length)[0] ?? ["", []];
 
   // The awards: a ceremony's wins and the rest of its nominations.
   const byWins = [...(awards?.ceremonies ?? [])].sort((x, y) => y.won - x.won || x.name.localeCompare(y.name)).filter((x) => x.won > 0);
@@ -101,10 +107,11 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     }
   const stars = [...partners].map(([star, p]) => ({ star, ...p }));
   const most = [...stars].sort((x, y) => y.songs.length - x.songs.length || y.weight - x.weight || x.star.localeCompare(y.star)).slice(0, 3);
+  // The three biggest partnerships, and every one with another artist on the board.
   const duos = stars
     .filter((x) => x.songs.length > 1)
     .sort((x, y) => y.weight - x.weight || x.star.localeCompare(y.star))
-    .slice(0, 3);
+    .filter((x, i) => i < 3 || board.has(x.star));
 
   const songsStreamed = streaming?.groups.flatMap((g) => g.songs) ?? [];
   // The first of the shared songs has the most plaques and chart entries beside
@@ -112,6 +119,8 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const biggestSong = collaborations?.rows.find((r, i) => i === 0 && r.certs.length > 0);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
+  const certifiedIn = (r: { certs: readonly { c: string }[] }) => new Set(r.certs.map((x) => x.c)).size;
+  const mostCertified = [...onlyAlbums].sort((x, y) => certifiedIn(y) - certifiedIn(x)).find((r) => r.certs.length > 0);
   const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
   const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
   const documentaries = filmTv?.rows.filter((r) => /documentary/i.test(r.what)) ?? [];
@@ -122,6 +131,17 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const africa = places?.continents.find((x) => x.name === "Africa");
   // "First African artist to headline Rolling Loud" → "the first African artist to headline Rolling Loud (2022)"
   const isFirst = (firsts?.history ?? []).filter((f) => /^First (?:[A-Z]\w+ )+artist /.test(f.claim)).map((f) => `the f${f.claim.slice(1)} (${f.date.iso.slice(0, 4)})`);
+  const guinness = (firsts?.history ?? []).flatMap((f) => {
+    const record = /^Guinness World Record for (.+)$/.exec(f.claim)?.[1];
+    return record ? [`${record} (${f.date.iso.slice(0, 4)})`] : [];
+  });
+  // "Rolling Stone’s best song of 2021: “Essence”" → "best song of 2021 (“Essence”)"
+  const rollingStone = [...(c.honours ?? [])]
+    .sort((x, y) => y.date.localeCompare(x.date))
+    .flatMap((h) => {
+      const [, list, place] = /^Rolling Stone’s (.+?): (.+)$/.exec(h.claim) ?? [];
+      return list ? [`${list} (${place})`] : [];
+    });
   const firstHit = firsts?.career.map((f) => /^First hit: (.+)$/.exec(f.claim)).find(Boolean);
   const start = timeline?.years.at(-1)?.rows.at(-1);
   // "Signs to Empire Mates Entertainment" → "signed to Empire Mates Entertainment (2009)"
@@ -133,6 +153,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   return {
     hub: [
       ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born on ${fullDate(c.born.date)} in ${c.born.place}.`),
+      ...ask(`How old is ${name}?`, c.born?.date.length === 10 && `${name} is ${ageOn(c.born.date, today)} years old, born on ${fullDate(c.born.date)}.`),
       ...ask(
         `How many awards, albums and shows does ${name} have?`,
         awards && albums && places && `${name} has ${count(awards.won, "award win", "award wins")}, ${listed([count(albums.count, "album", "albums"), ...(albums.eps > 0 ? [count(albums.eps, "EP", "EPs")] : [])])}, and ${count(places.shows, "headline and festival show", "headline and festival shows")} played in ${count(places.count, "country", "countries")}.`,
@@ -175,6 +196,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
           }`,
       ),
       ...ask(`Which venues has ${name} sold out?`, soldOutVenues.length > 0 && `Reports say ${name} sold out ${listed([...soldOutVenues.slice(0, 6), ...(soldOutVenues.length > 6 ? [`${soldOutVenues.length - 6} more`] : [])])}.`),
+      ...ask(`How many times has ${name} sold out ${fullest}?`, fullNights.length > 1 && `Reports say ${name} has sold out ${fullest} ${fullNights.length} times: ${listed(fullNights.map(fullDate))}.`),
     ],
     places: [
       ...ask(
@@ -199,6 +221,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     ],
     firsts: [
       ...ask(`What records does ${name} hold?`, isFirst.length > 0 && `${name} is ${listed(isFirst.slice(0, 3))}. This page has ${count(firsts!.count, "first or record", "firsts and records")}, each with its source.`),
+      ...ask(`Does ${name} have a Guinness World Record?`, guinness.length > 0 && `Yes. Guinness World Records lists ${name} for ${listed(guinness)}.`),
       ...ask(`What was ${whose} first hit?`, firstHit && `${whose} first hit was ${firstHit[1]}, in ${fullDate(firsts!.career.find((f) => f.claim === firstHit[0])!.date.iso)}.`),
     ],
     albums: [
@@ -212,6 +235,10 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
           `${whose} latest album is ${quoted(onlyAlbums[0].title)}, released ${onlyAlbums[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums[0].date.iso)}.${
             albums!.rows[0].kind === "ep" ? ` The EP ${song(albums!.rows[0]).replace(/,$/, "")}, came after it, ${albums!.rows[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(albums!.rows[0].date.iso)}.` : ""
           }`,
+      ),
+      ...ask(
+        `What is ${whose} most certified album?`,
+        mostCertified && `${whose} most certified album is ${dated(mostCertified)}, certified in ${count(certifiedIn(mostCertified), "country", "countries")}: ${listed(mostCertified.certs.map((x) => `${inWords(x.country)} (${x.label})`))}.`,
       ),
       ...ask(`What was ${whose} first album?`, onlyAlbums.length > 0 && `${whose} first album was ${quoted(onlyAlbums.at(-1)!.title)}, released ${onlyAlbums.at(-1)!.date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums.at(-1)!.date.iso)}.`),
     ],
@@ -246,6 +273,9 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
       documentaries.length > 0 &&
         `Yes. The latest documentary about ${name} is ${dated(documentaries[0])}: ${documentaries[0].what}.${documentaries.length > 1 ? ` This page also lists ${listed(documentaries.slice(1).map(dated))}.` : ""}`,
     ),
-    "brands-honours": ask(`Which brands has ${name} worked with?`, brandNames.length > 0 && brands && `${name} has worked with ${listed(brandNames)}.`),
+    "brands-honours": [
+      ...ask(`Which brands has ${name} worked with?`, brandNames.length > 0 && brands && `${name} has worked with ${listed(brandNames)}.`),
+      ...ask(`Which Rolling Stone lists is ${name} on?`, rollingStone.length > 0 && `${name} is on ${count(rollingStone.length, "Rolling Stone list", "Rolling Stone lists")}: ${listed(rollingStone)}.`),
+    ],
   };
 }
