@@ -191,7 +191,7 @@ export function careerFeed(slug: string) {
       ),
     places: places && seoOf(`Where ${a.name} Has Performed — ${count(places.count, "Country", "Countries")}`, `${count(places.count, "country", "countries")} ${a.name} has played, with the cities and the number of shows in each: ${count(places.shows, "show", "shows")} checked against a report.`),
     festivals: festivals && seoOf(`${a.name} Festivals — Played & Headlined`, `${count(festivals.shows, "festival show", "festival shows")} by ${a.name} in ${count(festivals.countries, "country", "countries")}, newest first, and which of them ${a.name} headlined.`),
-    awards: awards && seoOf(`${a.name} Awards — ${count(awards.won, "Win", "Wins")} & ${count(awards.nominated, "Nomination", "Nominations")}`, `${owner(a.name)} awards by ceremony: ${count(awards.won, "win", "wins")} and ${count(awards.nominated, "more nomination", "more nominations")} across ${count(awards.ceremonies.length, "ceremony", "ceremonies")}, newest first in each.`),
+    awards: awards && seoOf(`${a.name} Awards — ${count(awards.won, "Win", "Wins")}, ${count(awards.nominated, "More Nomination", "More Nominations")}`, `${owner(a.name)} awards by ceremony: ${count(awards.won, "win", "wins")} and ${count(awards.nominated, "more nomination", "more nominations")} across ${count(awards.ceremonies.length, "ceremony", "ceremonies")}, newest first in each.`),
     firsts: firsts && seoOf(`${a.name} Firsts and Records — First African, First Nigerian`, `The history ${a.name} made and the career firsts behind it: ${count(firsts.count, "first or record", "firsts and records")}, each with its date and its source.`),
   };
 
