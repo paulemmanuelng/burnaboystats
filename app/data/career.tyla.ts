@@ -143,6 +143,7 @@ export const tylaCareer: Career = {
     { dates: ["2025-12-05"], venue: "Singapore Expo", city: "Singapore", c: "SG" },
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Tyla"],
     bet: ["BET Awards", "https://www.bet.com/bet-awards/articles/heik6g/bet-awards-2024-tyla-wins-best-new-artist"],
     okayaf: ["OkayAfrica", "https://www.okayafrica.com/tyla-stays-winning-at-2024-bet-awards/283216"],
@@ -217,6 +218,12 @@ export const tylaCareer: Career = {
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "Best Southern African Artist", won: true, from: ["soa26"] },
+      ],
+    },
     {
       ceremony: "That Grape Juice End of Year Awards",
       results: [

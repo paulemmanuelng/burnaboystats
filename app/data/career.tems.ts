@@ -138,6 +138,7 @@ export const temsCareer: Career = {
     { dates: ["2024-07-10"], venue: "Carlswerk Victoria", city: "Cologne", c: "DE" },
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Tems"],
     grammy: ["Recording Academy", "https://www.grammy.com/awards/categories/best-melodic-rap-performance/2023/"],
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rap-song/2023/"],
@@ -285,6 +286,13 @@ export const temsCareer: Career = {
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "African Global Impact Artist", won: true, from: ["soa26"] },
+        { year: 2026, category: "Most Influential African Woman", won: true, from: ["soa26"] },
+      ],
+    },
     {
       ceremony: "That Grape Juice End of Year Awards",
       results: [

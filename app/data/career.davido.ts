@@ -215,6 +215,7 @@ export const davidoCareer: Career = {
     { dates: ["2022-06-18"], venue: "House of Blues", city: "Boston", c: "US" },
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Davido"],
     thehea: ["The Headies", "https://theheadies.com/2012-winners/"],
     en: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2012"],
@@ -280,6 +281,13 @@ export const davidoCareer: Career = {
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "Most Influential African Man", won: true, from: ["soa26"] },
+        { year: 2026, category: "Album of the Year", work: "5ive", won: true, from: ["soa26"] },
+      ],
+    },
     {
       ceremony: "That Grape Juice End of Year Awards",
       results: [

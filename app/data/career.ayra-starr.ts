@@ -142,6 +142,7 @@ export const ayraStarrCareer: Career = {
   biggest: [
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/Ayra_Starr"],
     thehea: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
     thehea2: ["The Headies", "https://theheadies.com/15th-headies-winners-list/"],
@@ -226,6 +227,14 @@ export const ayraStarrCareer: Career = {
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "Best Female Artist", won: true, from: ["soa26"] },
+        { year: 2026, category: "Song of the Year", work: "Hot Body", won: true, from: ["soa26"] },
+        { year: 2026, category: "Music Video of the Year", work: "Hot Body", won: true, from: ["soa26"] },
+      ],
+    },
     {
       ceremony: "Galaxy Music Awards",
       results: [
