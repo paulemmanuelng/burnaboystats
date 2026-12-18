@@ -627,6 +627,22 @@ describe("career records: the feed", () => {
     expect(res.status).toBe(404);
     expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/olamide/career" });
   });
+
+  // 18 Dec 2026: three files spell it "BRIT Awards", the table "Brit Awards"; the BRITs fell below
+  // every weighed ceremony, the 2026 Urban Music Awards included.
+  it("weighs a ceremony the same however its name is capitalised", () => {
+    expect(ceremonyWeight("BRIT Awards")).toBe(2);
+    expect(ceremonyWeight("Brit Awards")).toBe(2);
+    for (const slug of ["asake", "rema"]) {
+      const names = careerFeed(slug)!.data.awards!.ceremonies.map((c) => c.name);
+      expect(names.indexOf("BRIT Awards")).toBeGreaterThanOrEqual(0);
+      expect(names.indexOf("BRIT Awards")).toBeLessThan(names.indexOf("Urban Music Awards"));
+    }
+    for (const slug of ["asake", "rema", "fireboy-dml"]) {
+      const names = careerFeed(slug)!.data.awards!.ceremonies.map((c) => c.name);
+      expect(names.indexOf("BRIT Awards")).toBeLessThan(names.indexOf("The Headies"));
+    }
+  });
 });
 
 // One result has one winner: where both files list a ceremony's category for
