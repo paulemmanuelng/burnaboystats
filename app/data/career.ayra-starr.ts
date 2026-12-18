@@ -142,6 +142,7 @@ export const ayraStarrCareer: Career = {
   biggest: [
   ],
   awardSources: {
+    waop25: ["The Guardian Nigeria (archived)", "https://web.archive.org/web/20260318200743/https://guardian.ng/news/ncc-chairman-idris-olorunnimbe-honoured-at-the-west-africa-on-points-person-of-the-year-awards-2025/"],
     uncutx26: ["Uncut Xtra Magazine on X", "https://x.com/uncutxtramag"],
     uncutxn26: ["Uncut Xtra Magazine", "https://uncutxtramagazines.com/uncutxtra-awards-5-0-nominees-list/"],
     soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
@@ -229,6 +230,12 @@ export const ayraStarrCareer: Career = {
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "West Africa On Point Awards",
+      results: [
+        { year: 2025, category: "Next Gen Impact (Music)", won: true, from: ["waop25"] },
+      ],
+    },
     {
       ceremony: "UncutXtra Awards",
       results: [
