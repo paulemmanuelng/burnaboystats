@@ -217,8 +217,22 @@ export const ayraStarrCareer: Career = {
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
+    nxt23: ["The News Chronicle", "https://thenews-chronicle.com/don-jazzy-ayra-starr-khosi-twala-shine-at-2023-nxt-honors/"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
+    {
+      ceremony: "NXT Honors",
+      results: [
+        { year: 2023, category: "Best Female Artiste", won: true, from: ["nxt23"] },
+      ],
+    },
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2025, category: "Best International Act", won: true, from: ["tgj25"] },
+      ],
+    },
     {
       ceremony: "Global Music Awards Africa",
       results: [
