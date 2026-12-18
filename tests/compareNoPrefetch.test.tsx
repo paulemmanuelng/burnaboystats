@@ -486,7 +486,8 @@ import Link from "next/link";`;
     expect(FILES.filter((f) => nextLinkLoads(parse(f, SOURCE.get(f)!)).length).map((f) => relative(ROOT, f))).toEqual([
       "app/components/SiteLink.tsx",
     ]);
-  });
+    // Parsing every file in app/ took 5.1 s on CI on 18 Dec 2026, over the 5 s default.
+  }, 30_000);
 
   it("the files that render Links import them from SiteLink, the tour map's card and panel and the home band among them", () => {
     const users = FILES.filter((f) => /^import Link from "(\.\.?\/)+(components\/)?SiteLink";$/m.test(SOURCE.get(f)!)).map((f) => relative(ROOT, f));

@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-17";
+  export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-17T05:59Z";
+  export const liveChartsBuiltAt = "2026-12-18T00:34Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","iTunes"];
@@ -65,31 +65,25 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 41,
-            "movement": -2
+            "movement": 0
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 47,
-            "movement": 5
+            "position": 41,
+            "movement": 6
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 62,
-            "movement": 4
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 93,
-            "movement": 2
+            "movement": 0
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 123,
-            "movement": -30
+            "position": 143,
+            "movement": -20
           }
         ]
       },
@@ -100,16 +94,8 @@
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 36,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "JO",
-            "name": "Jordan",
-            "position": 84,
-            "movement": null,
-            "status": "new"
+            "position": 92,
+            "movement": -56
           }
         ]
       }
@@ -128,8 +114,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 101,
-            "movement": 12
+            "position": 122,
+            "movement": -21
           }
         ]
       }
@@ -137,6 +123,27 @@
     "kind": "song",
     "firstSeen": "2026-11-20",
     "cover": "https://cdn-images.dzcdn.net/images/cover/64cd5d649bd10f7dcf668855c75ba4be/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Want You",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 166,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ba2d633392299170cc0837e27b0e1971/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "ON YOU",
@@ -148,8 +155,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 99,
-            "movement": -4
+            "position": 97,
+            "movement": 2
           }
         ]
       }
@@ -168,8 +175,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 172,
-            "movement": 25
+            "position": 171,
+            "movement": 1
           }
         ]
       }
