@@ -582,7 +582,7 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 18 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 168,
+      awardsWon: 170,
       awardsNominated: 334,
       countries: 34,
       firsts: 45,
@@ -594,7 +594,7 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 34],
       ["festivals", 67],
-      ["awards", 503],
+      ["awards", 505],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],

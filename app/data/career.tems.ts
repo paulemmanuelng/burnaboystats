@@ -138,6 +138,7 @@ export const temsCareer: Career = {
     { dates: ["2024-07-10"], venue: "Carlswerk Victoria", city: "Cologne", c: "DE" },
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Tems"],
     grammy: ["Recording Academy", "https://www.grammy.com/awards/categories/best-melodic-rap-performance/2023/"],
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rap-song/2023/"],
@@ -280,8 +281,30 @@ export const temsCareer: Career = {
     grammy12: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    tgj21: ["That Grape Juice", "https://thatgrapejuice.net/2021/12/that-grape-juice-end-year-awards-2021-winners/"],
+    tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "African Global Impact Artist", won: true, from: ["soa26"] },
+        { year: 2026, category: "Most Influential African Woman", won: true, from: ["soa26"] },
+      ],
+    },
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2021, category: "Single of the Year", work: "Essence", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best Collaboration", work: "Essence (Remix)", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best New Artist", won: true, from: ["tgj21"] },
+        { year: 2022, category: "Best Collaboration", work: "Wait for U", won: false, from: ["tgj22"] },
+        { year: 2022, category: "Best Collaboration", work: "Move", won: false, from: ["tgj22"] },
+        { year: 2022, category: "Best International Act", won: false, from: ["tgj22"] },
+        { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
+      ],
+    },
     {
       ceremony: "The Headies",
       results: [

@@ -154,6 +154,7 @@ export const remaCareer: Career = {
     { dates: ["2023-07-21"], venue: "House of Blues", city: "Boston", c: "US" },
   ],
   awardSources: {
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Rema"],
     thehea: ["The Headies", "https://theheadies.com/2019-winners-2/"],
     notjus: ["The Headies", "https://notjustok.com/news/naira-marley-rexxie-missing-as-headies-announces-2019-nominees-list/"],
@@ -260,6 +261,14 @@ export const remaCareer: Career = {
     gmaa22dg: ["DailyGuide Network", "https://dailyguidenetwork.com/stonebwoy-don-jazzy-honoured-at-global-music-awards/"],
   },
   awards: [
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year", won: true, from: ["soa26"] },
+        { year: 2026, category: "Best Male Artist", won: true, from: ["soa26"] },
+        { year: 2026, category: "Best West African Artist", won: true, from: ["soa26"] },
+      ],
+    },
     {
       ceremony: "Global Music Awards Africa",
       results: [

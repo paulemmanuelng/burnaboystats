@@ -142,6 +142,9 @@ export const ayraStarrCareer: Career = {
   biggest: [
   ],
   awardSources: {
+    uncutx26: ["Uncut Xtra Magazine on X", "https://x.com/uncutxtramag"],
+    uncutxn26: ["Uncut Xtra Magazine", "https://uncutxtramagazines.com/uncutxtra-awards-5-0-nominees-list/"],
+    soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/Ayra_Starr"],
     thehea: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
     thehea2: ["The Headies", "https://theheadies.com/15th-headies-winners-list/"],
@@ -219,8 +222,39 @@ export const ayraStarrCareer: Career = {
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
     nxt23: ["The News Chronicle", "https://thenews-chronicle.com/don-jazzy-ayra-starr-khosi-twala-shine-at-2023-nxt-honors/"],
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
+    odeon25: ["La Higuera", "https://www.lahiguera.net/musicalia/noticias/30770.html"],
+    galaxy25: ["Galaxy Music Awards", "https://galaxymusicawards.com/award-winners/"],
+    tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
+    tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "UncutXtra Awards",
+      results: [
+        { year: 2026, category: "Music Act of the Year", won: true, from: ["uncutx26", "uncutxn26"] },
+      ],
+    },
+    {
+      ceremony: "The Stars of Africa Excellence Awards",
+      results: [
+        { year: 2026, category: "Best Female Artist", won: true, from: ["soa26"] },
+        { year: 2026, category: "Song of the Year", work: "Hot Body", won: true, from: ["soa26"] },
+        { year: 2026, category: "Music Video of the Year", work: "Hot Body", won: true, from: ["soa26"] },
+      ],
+    },
+    {
+      ceremony: "Galaxy Music Awards",
+      results: [
+        { year: 2025, category: "Artiste of the Year (Female)", won: true, from: ["galaxy25"] },
+      ],
+    },
+    {
+      ceremony: "Premios Odeón",
+      results: [
+        { year: 2025, category: "Best International Song", work: "Santa", won: true, from: ["odeon25"] },
+      ],
+    },
     {
       ceremony: "NXT Honors",
       results: [
@@ -230,6 +264,9 @@ export const ayraStarrCareer: Career = {
     {
       ceremony: "That Grape Juice End of Year Awards",
       results: [
+        { year: 2022, category: "Best International Act", won: false, from: ["tgj22"] },
+        { year: 2023, category: "Best International Act", won: false, from: ["tgj23"] },
+        { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
         { year: 2025, category: "Best International Act", won: true, from: ["tgj25"] },
       ],
     },
