@@ -220,11 +220,18 @@ export const ayraStarrCareer: Career = {
     nxt23: ["The News Chronicle", "https://thenews-chronicle.com/don-jazzy-ayra-starr-khosi-twala-shine-at-2023-nxt-honors/"],
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
     odeon25: ["La Higuera", "https://www.lahiguera.net/musicalia/noticias/30770.html"],
+    galaxy25: ["Galaxy Music Awards", "https://galaxymusicawards.com/award-winners/"],
     tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
     tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "Galaxy Music Awards",
+      results: [
+        { year: 2025, category: "Artiste of the Year (Female)", won: true, from: ["galaxy25"] },
+      ],
+    },
     {
       ceremony: "Premios Odeón",
       results: [
