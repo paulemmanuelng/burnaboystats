@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-17";
+  export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-17T05:58Z";
+  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
@@ -62,104 +62,87 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "FJ",
-            "name": "Fiji",
-            "position": 20,
-            "movement": 3
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 28,
-            "movement": 6
-          },
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 35,
-            "movement": 1
-          },
-          {
-            "country": "LC",
-            "name": "St. Lucia",
-            "position": 41,
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 7,
             "movement": null,
             "status": "new"
-          },
-          {
-            "country": "KY",
-            "name": "Cayman Islands",
-            "position": 52,
-            "movement": -23
-          },
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 64,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 66,
-            "movement": -3
-          },
-          {
-            "country": "UZ",
-            "name": "Uzbekistan",
-            "position": 78,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BW",
-            "name": "Botswana",
-            "position": 85,
-            "movement": 48
           },
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 86,
-            "movement": 18
+            "position": 27,
+            "movement": 59
           },
           {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 90,
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 34,
+            "movement": 1
+          },
+          {
+            "country": "BW",
+            "name": "Botswana",
+            "position": 86,
+            "movement": -1
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 86,
+            "movement": -58
+          },
+          {
+            "country": "NA",
+            "name": "Namibia",
+            "position": 96,
+            "movement": -30
+          },
+          {
+            "country": "FJ",
+            "name": "Fiji",
+            "position": 100,
+            "movement": -80
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 124,
             "movement": null,
             "status": "new"
           },
           {
             "country": "GY",
             "name": "Guyana",
-            "position": 92,
-            "movement": 74
-          },
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 122,
-            "movement": -58
-          },
-          {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 181,
-            "movement": -71
+            "position": 126,
+            "movement": -34
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 191,
-            "movement": -75
+            "position": 127,
+            "movement": 64
           },
           {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 199,
-            "movement": -99
+            "country": "MR",
+            "name": "Mauritania",
+            "position": 148,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "SR",
+            "name": "Suriname",
+            "position": 154,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 181,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -170,14 +153,14 @@
           {
             "country": "ZA",
             "name": "South Africa",
-            "position": 15,
+            "position": 113,
             "movement": null,
             "status": "new"
           },
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 59,
+            "position": 130,
             "movement": null,
             "status": "new"
           }
@@ -208,17 +191,37 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 96,
-            "movement": 56
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 24,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "AI",
+            "name": "Anguilla",
+            "position": 115,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "LC",
             "name": "St. Lucia",
-            "position": 116,
+            "position": 146,
+            "movement": -30
+          },
+          {
+            "country": "UY",
+            "name": "Uruguay",
+            "position": 146,
             "movement": null,
             "status": "new"
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 178,
+            "movement": -82
           }
         ]
       },
@@ -240,37 +243,25 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "SHE DID IT AGAIN",
+    "title": "PUSH 2 START",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 53,
+            "country": "SG",
+            "name": "Singapore",
+            "position": 9,
             "movement": null,
             "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "IN",
-            "name": "India",
-            "position": 52,
-            "movement": -26
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Water",
@@ -280,16 +271,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 49,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "TM",
-            "name": "Turkmenistan",
-            "position": 192,
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 42,
             "movement": null,
             "status": "new"
           }
@@ -301,29 +285,36 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "SHE DID IT AGAIN",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "IN",
+            "name": "India",
+            "position": 127,
+            "movement": -76
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "CHANEL",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 138,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "AU",
-            "name": "Australia",
-            "position": 81,
+            "country": "CY",
+            "name": "Cyprus",
+            "position": 22,
             "movement": null,
             "status": "new"
           }
@@ -335,6 +326,48 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "THAT GIRL",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "MR",
+            "name": "Mauritania",
+            "position": 109,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Talk to Me",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "HU",
+            "name": "Hungary",
+            "position": 46,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cd07d0b83bcc8a17928619b3771e42df/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "IS IT LOVE",
     "platforms": [
       {
@@ -344,8 +377,8 @@
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 74,
-            "movement": 3
+            "position": 86,
+            "movement": -12
           }
         ]
       }
@@ -364,8 +397,8 @@
           {
             "country": "LK",
             "name": "Sri Lanka",
-            "position": 57,
-            "movement": -29
+            "position": 67,
+            "movement": -15
           }
         ]
       }
@@ -375,16 +408,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/806d1d13514af239e89368a274d9a0e0/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "MR. MEDIA",
+    "title": "Truth or Dare",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 183,
+            "country": "AI",
+            "name": "Anguilla",
+            "position": 160,
             "movement": null,
             "status": "new"
           }
@@ -392,8 +425,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-17",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b9de2c8e816295f124dd7b227f7fa668/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1ae9486180d1f50e7dbbb099b1e66825/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "WWP - Single",
@@ -403,10 +436,11 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 161,
-            "movement": 25
+            "country": "VC",
+            "name": "St. Vincent and The Grenadines",
+            "position": 189,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
