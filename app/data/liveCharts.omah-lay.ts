@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
+  export const liveChartsBuiltAt = "2026-12-18T05:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -154,8 +154,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 86,
-            "movement": -33
+            "position": 72,
+            "movement": -10
           },
           {
             "country": "ZW",
@@ -236,8 +236,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 54,
-            "movement": -26
+            "position": 55,
+            "movement": -34
           },
           {
             "country": "TZ",
@@ -658,8 +658,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 123,
-            "movement": -120
+            "position": 142,
+            "movement": -134
           }
         ]
       }
@@ -673,26 +673,32 @@
     "platforms": [
       {
         "platform": "iTunes",
-        "numberOnes": 1,
+        "numberOnes": 0,
         "entries": [
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 1,
+            "position": 4,
             "movement": null,
             "status": "new"
           },
           {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 23,
+            "movement": 166
+          },
+          {
             "country": "GH",
             "name": "Ghana",
-            "position": 43,
-            "movement": -19
+            "position": 47,
+            "movement": -12
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 82,
-            "movement": -9
+            "position": 84,
+            "movement": -11
           }
         ]
       },
@@ -816,7 +822,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e51306cd0211b33a043b1fef073026e5/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "WAIST",
+    "title": "Waist",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -867,10 +873,23 @@
             "movement": -5
           }
         ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 43,
+            "movement": null,
+            "status": "new"
+          }
+        ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-10-29",
+    "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/39ef498a2ba8764bae8c87f00ae13441/500x500-000000-80-0-0.jpg"
   },
   {
@@ -934,8 +953,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 48,
-            "movement": -20
+            "position": 31,
+            "movement": 19
           },
           {
             "country": "MR",
@@ -1121,8 +1140,8 @@
           {
             "country": "FR",
             "name": "France",
-            "position": 93,
-            "movement": 6
+            "position": 94,
+            "movement": 5
           },
           {
             "country": "DZ",
@@ -1173,8 +1192,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 99,
-            "movement": -9
+            "position": 93,
+            "movement": -3
           }
         ]
       }
@@ -1270,6 +1289,27 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/f913fed89932ceb56f7809aa7f811c0c/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "woman",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 40,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1724f66c550648b497bd7ccec64b9179/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "10 Toes",

@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
+  export const liveChartsBuiltAt = "2026-12-18T05:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -86,16 +86,16 @@
             "movement": 12
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 31,
-            "movement": -22
-          },
-          {
             "country": "TZ",
             "name": "Tanzania",
             "position": 33,
             "movement": 7
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 35,
+            "movement": -21
           },
           {
             "country": "NE",
@@ -227,15 +227,15 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 8,
+            "position": 10,
             "movement": null,
             "status": "new"
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 141,
-            "movement": -123
+            "position": 159,
+            "movement": -132
           }
         ]
       },
@@ -351,8 +351,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 60,
-            "movement": -28
+            "position": 62,
+            "movement": -40
           },
           {
             "country": "MV",
@@ -444,8 +444,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 54,
-            "movement": -21
+            "position": 57,
+            "movement": -22
           }
         ]
       }
@@ -1205,20 +1205,20 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 22,
-            "movement": -1
+            "position": 21,
+            "movement": 4
           },
           {
             "country": "SI",
             "name": "Slovenia",
-            "position": 36,
-            "movement": -29
+            "position": 46,
+            "movement": -31
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 57,
-            "movement": 1
+            "position": 56,
+            "movement": -1
           }
         ]
       },
@@ -1488,8 +1488,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 37,
-            "movement": -24
+            "position": 46,
+            "movement": -34
           },
           {
             "country": "NG",
@@ -1543,8 +1543,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 135,
-            "movement": -122
+            "position": 153,
+            "movement": -132
           }
         ]
       }
@@ -1946,8 +1946,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 144,
-            "movement": -122
+            "position": 162,
+            "movement": -131
           }
         ]
       }
@@ -2079,26 +2079,6 @@
     "kind": "song",
     "firstSeen": "2026-12-14",
     "cover": "https://cdn-images.dzcdn.net/images/cover/6d416dc66a55cc8914425c365c1e7b74/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Favourite Girl",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 188,
-            "movement": -135
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-17",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6f7959be27296229ca33841aa07d5c79/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Rave & Roses Ultra",

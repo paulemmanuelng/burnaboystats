@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
+  export const liveChartsBuiltAt = "2026-12-18T05:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -235,8 +235,8 @@
           {
             "country": "PE",
             "name": "Peru",
-            "position": 153,
-            "movement": -136
+            "position": 166,
+            "movement": -146
           }
         ]
       },
@@ -275,7 +275,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 3,
-            "movement": 2
+            "movement": 0
           },
           {
             "country": "KE",
@@ -400,6 +400,25 @@
         ]
       },
       {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 29,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 73,
+            "movement": -20
+          }
+        ]
+      },
+      {
         "platform": "Spotify",
         "numberOnes": 0,
         "entries": [
@@ -408,18 +427,6 @@
             "name": "Nigeria",
             "position": 59,
             "movement": -3
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 71,
-            "movement": -20
           }
         ]
       }
@@ -444,7 +451,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 48,
+            "position": 51,
             "movement": null,
             "status": "new"
           },
@@ -562,20 +569,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 67,
-            "movement": -2
+            "position": 65,
+            "movement": 0
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 88,
-            "movement": -19
+            "position": 84,
+            "movement": -13
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 91,
-            "movement": -1
+            "position": 88,
+            "movement": 2
           }
         ]
       },
@@ -606,8 +613,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 5,
-            "movement": 3
+            "position": 6,
+            "movement": -2
           },
           {
             "country": "KE",
@@ -702,14 +709,14 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 76,
+            "position": 78,
             "movement": -20
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 85,
-            "movement": -19
+            "position": 89,
+            "movement": -12
           }
         ]
       },
@@ -774,6 +781,12 @@
             "movement": -6
           },
           {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 32,
+            "movement": 65
+          },
+          {
             "country": "LR",
             "name": "Liberia",
             "position": 33,
@@ -790,12 +803,6 @@
             "name": "Sierra Leone",
             "position": 44,
             "movement": -4
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 49,
-            "movement": 19
           },
           {
             "country": "BJ",
@@ -880,8 +887,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 29,
-            "movement": -8
+            "position": 30,
+            "movement": -9
           }
         ]
       }
@@ -1002,7 +1009,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 33,
+            "position": 44,
             "movement": null,
             "status": "new"
           }
@@ -1187,8 +1194,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 60,
-            "movement": -29
+            "position": 53,
+            "movement": -20
           },
           {
             "country": "SL",
@@ -1367,8 +1374,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 59,
-            "movement": 11
+            "position": 60,
+            "movement": 13
           },
           {
             "country": "UG",
@@ -1433,8 +1440,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 39,
-            "movement": -21
+            "position": 42,
+            "movement": -22
           }
         ]
       }
@@ -1469,17 +1476,17 @@
             "movement": -1
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 56,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "SL",
             "name": "Sierra Leone",
             "position": 73,
             "movement": 7
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 75,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "UG",
@@ -1558,8 +1565,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 43,
-            "movement": -32
+            "position": 44,
+            "movement": -25
           },
           {
             "country": "UG",
@@ -1821,8 +1828,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 37,
-            "movement": -24
+            "position": 46,
+            "movement": -34
           },
           {
             "country": "NG",
@@ -1876,8 +1883,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 135,
-            "movement": -122
+            "position": 153,
+            "movement": -132
           }
         ]
       }
@@ -1896,8 +1903,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 13,
-            "movement": 4
+            "position": 11,
+            "movement": 16
           },
           {
             "country": "LR",
@@ -2035,8 +2042,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 140,
-            "movement": -18
+            "position": 131,
+            "movement": -7
           }
         ]
       }
@@ -2135,9 +2142,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 9,
-            "movement": null,
-            "status": "new"
+            "position": 10,
+            "movement": -4
           }
         ]
       }
@@ -2162,8 +2168,8 @@
           {
             "country": "DM",
             "name": "Dominica",
-            "position": 20,
-            "movement": 1
+            "position": 21,
+            "movement": -1
           }
         ]
       },
@@ -2251,20 +2257,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 49,
-            "movement": -2
+            "position": 47,
+            "movement": 0
           },
           {
             "country": "GD",
             "name": "Grenada",
             "position": 85,
-            "movement": 1
+            "movement": -1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 97,
-            "movement": 1
+            "position": 98,
+            "movement": -1
           }
         ]
       },
@@ -2511,32 +2517,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/332d8393d5c9e2d7c5345b8e5fd2a049/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Apple Music Live: Wizkid",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 92,
-            "movement": -63
-          },
-          {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 134,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-15"
-  },
-  {
     "title": "Naughty Ride",
     "platforms": [
       {
@@ -2555,6 +2535,27 @@
     "kind": "song",
     "firstSeen": "2026-12-16",
     "cover": "https://cdn-images.dzcdn.net/images/cover/a8dc47ce1fd807b1814e8171a91c1fc9/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Dis Love",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BE",
+            "name": "Belgium",
+            "position": 59,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bc0d04683a3ba1691887cf597749de93/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Sweet One",
@@ -2606,7 +2607,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 72,
+            "position": 91,
             "movement": null,
             "status": "new"
           }
@@ -2627,7 +2628,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 19,
+            "position": 24,
             "movement": null,
             "status": "new"
           }
@@ -2648,9 +2649,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 25,
-            "movement": null,
-            "status": "new"
+            "position": 28,
+            "movement": -14
           }
         ]
       }
@@ -2689,7 +2689,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 39,
+            "position": 50,
             "movement": null,
             "status": "new"
           }
@@ -2730,7 +2730,7 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 72,
+            "position": 74,
             "movement": -20
           }
         ]
@@ -2840,6 +2840,26 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/ee5775a4038904759fa2911ca20e4913/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Apple Music Live: Wizkid",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "AG",
+            "name": "Antigua and Barbuda",
+            "position": 134,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-15"
   },
   {
     "title": "S2 - EP",

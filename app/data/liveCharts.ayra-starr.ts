@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
+  export const liveChartsBuiltAt = "2026-12-18T05:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -152,12 +152,6 @@
             "movement": -4
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 57,
-            "movement": -20
-          },
-          {
             "country": "DM",
             "name": "Dominica",
             "position": 64,
@@ -192,6 +186,12 @@
             "name": "Botswana",
             "position": 76,
             "movement": -7
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 77,
+            "movement": -32
           },
           {
             "country": "SB",
@@ -432,20 +432,20 @@
           {
             "country": "BW",
             "name": "Botswana",
-            "position": 48,
-            "movement": -39
+            "position": 55,
+            "movement": -40
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 83,
-            "movement": -9
+            "position": 86,
+            "movement": -12
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 104,
-            "movement": -20
+            "position": 108,
+            "movement": -13
           }
         ]
       },
@@ -568,7 +568,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 81,
-            "movement": -23
+            "movement": -12
           },
           {
             "country": "NA",
@@ -789,39 +789,32 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 15,
-            "movement": -1
+            "position": 14,
+            "movement": 0
           },
           {
             "country": "CV",
             "name": "Cape Verde",
-            "position": 18,
-            "movement": 0
+            "position": 17,
+            "movement": 1
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 22,
-            "movement": -1
+            "position": 20,
+            "movement": 1
           },
           {
             "country": "AG",
             "name": "Antigua and Barbuda",
-            "position": 51,
-            "movement": -1
+            "position": 52,
+            "movement": -3
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 98,
-            "movement": -9
-          },
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 171,
-            "movement": null,
-            "status": "new"
+            "position": 92,
+            "movement": -3
           }
         ]
       },
@@ -895,8 +888,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 32,
-            "movement": -2
+            "position": 23,
+            "movement": 3
           },
           {
             "country": "SL",
@@ -1161,8 +1154,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 66,
-            "movement": -32
+            "position": 63,
+            "movement": -41
           },
           {
             "country": "TZ",
@@ -1303,16 +1296,16 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 70,
+            "movement": 14
+          },
+          {
             "country": "SL",
             "name": "Sierra Leone",
             "position": 82,
             "movement": -6
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 98,
-            "movement": -38
           },
           {
             "country": "LR",
@@ -1356,7 +1349,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 91,
+            "position": 97,
             "movement": null,
             "status": "new"
           },
@@ -1391,6 +1384,50 @@
     "kind": "album",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/b922c719d3a9901f749140e8f532a8d0/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Wo, man",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "EE",
+            "name": "Estonia",
+            "position": 92,
+            "movement": -43
+          },
+          {
+            "country": "IT",
+            "name": "Italy",
+            "position": 182,
+            "movement": -65
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BG",
+            "name": "Bulgaria",
+            "position": 14,
+            "movement": -2
+          },
+          {
+            "country": "IT",
+            "name": "Italy",
+            "position": 132,
+            "movement": -14
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/c4c1696f82feac0a7fa1e26379b9f7e2/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Away",
@@ -1502,8 +1539,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 50,
-            "movement": 0
+            "position": 48,
+            "movement": 2
           }
         ]
       }
@@ -1511,44 +1548,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/7b49d51e89ff07824c8c62043775a2ab/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Wo, man",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BG",
-            "name": "Bulgaria",
-            "position": 14,
-            "movement": -2
-          },
-          {
-            "country": "IT",
-            "name": "Italy",
-            "position": 132,
-            "movement": -14
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "EE",
-            "name": "Estonia",
-            "position": 74,
-            "movement": -25
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/c4c1696f82feac0a7fa1e26379b9f7e2/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "All The Love",
@@ -1634,8 +1633,8 @@
           {
             "country": "DM",
             "name": "Dominica",
-            "position": 29,
-            "movement": 1
+            "position": 30,
+            "movement": -1
           }
         ]
       }
@@ -1728,6 +1727,27 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/965eeb50245f3178580ac5bda885e56b/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Something Good",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 17,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d096ea1c1019d1af67c0a2e434890e1e/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Overloading",

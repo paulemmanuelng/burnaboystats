@@ -185,7 +185,7 @@
 // published figure.
 //
 // Method and full evidence: docs/sourcing/CAREER-STREAMS-OFFSET.md.
-export const spotifyTotalStreams = "11.64B";
+export const spotifyTotalStreams = "11.65B";
 
 /**
  * The day ChartMasters (its Playcounts Tool, or its public artist page) was last read to anchor the offset —
@@ -239,7 +239,7 @@ export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-18";
 // and rounding the one live input forced its derived figures to be rounded too.
 // Both are written by the SAME metric on the same daily run, so they cannot
 // disagree with each other.
-export const spotifyTotalStreamsExact = "11,638,246,206";
+export const spotifyTotalStreamsExact = "11,647,615,419";
 
 // Every video on Burna Boy's own YouTube channel — the total its about page
 // prints for that channel alone, not his videos on other artists' channels.

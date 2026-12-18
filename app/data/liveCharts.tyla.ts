@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T00:33Z";
+  export const liveChartsBuiltAt = "2026-12-18T05:30Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
@@ -153,16 +153,14 @@
           {
             "country": "ZA",
             "name": "South Africa",
-            "position": 113,
-            "movement": null,
-            "status": "new"
+            "position": 127,
+            "movement": -113
           },
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 130,
-            "movement": null,
-            "status": "new"
+            "position": 176,
+            "movement": -117
           }
         ]
       },
@@ -294,8 +292,8 @@
           {
             "country": "IN",
             "name": "India",
-            "position": 127,
-            "movement": -76
+            "position": 153,
+            "movement": -101
           }
         ]
       }
@@ -314,7 +312,7 @@
           {
             "country": "CY",
             "name": "Cyprus",
-            "position": 22,
+            "position": 23,
             "movement": null,
             "status": "new"
           }
@@ -347,27 +345,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Talk to Me",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "HU",
-            "name": "Hungary",
-            "position": 46,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cd07d0b83bcc8a17928619b3771e42df/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "IS IT LOVE",
     "platforms": [
       {
@@ -388,6 +365,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Talk to Me",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "HU",
+            "name": "Hungary",
+            "position": 61,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cd07d0b83bcc8a17928619b3771e42df/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Everything Goes With Blue",
     "platforms": [
       {
@@ -397,8 +395,8 @@
           {
             "country": "LK",
             "name": "Sri Lanka",
-            "position": 67,
-            "movement": -15
+            "position": 68,
+            "movement": -11
           }
         ]
       }
