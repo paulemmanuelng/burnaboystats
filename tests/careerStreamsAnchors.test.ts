@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { careerStreams } from "../app/data/careerStreams";
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { careerFeed, streamsShown } from "../app/lib/boardFeeds/career";
+import { pairedTotal, totalsByDay } from "../scripts/stats-lib.mjs";
 
 // Paul, 18 Dec 2026: "fix all with chartmaster stream count". The figures are
 // the real readings of that morning (ChartMasters through 16 Dec; kworb's page
@@ -44,6 +45,45 @@ describe("career streams: ChartMasters' count", () => {
     );
   });
 
+  // The later kworb figures below are made up for the test.
+  it("pairs itself from kworb's totals by page date, kept by the Stats live run", () => {
+    const tems = { spotify: "687cZJR45JO7jhk1LHIbgq", total: 6_719_986_489, through: "2026-12-16" };
+    const read = { spotify: tems.spotify, updated: "2026-12-18", total: 6_610_000_000, totals: { "2026-12-16": 6_601_482_171, "2026-12-17": 6_605_000_000, "2026-12-18": 6_610_000_000 } };
+    expect(streamsShown(read, tems, "Tems").total).toBe(6_610_000_000 + 6_719_986_489 - 6_605_000_000);
+    // A run that never saw the next day's page holds ChartMasters' own total.
+    const skipped = { "2026-12-16": 6_601_482_171, "2026-12-18": 6_610_000_000 };
+    expect(streamsShown({ ...read, totals: skipped }, tems, "Tems").total).toBe(6_719_986_489);
+  });
+
+  it("keeps kworb's last 14 page dates", () => {
+    expect(totalsByDay(undefined, "2026-12-17", 5)).toEqual({ "2026-12-17": 5 });
+    expect(totalsByDay({ "2026-12-16": 4 }, "2026-12-17", 5)).toEqual({ "2026-12-16": 4, "2026-12-17": 5 });
+    const fortnight = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`2026-12-${String(i + 1).padStart(2, "0")}`, i]));
+    const kept = totalsByDay(fortnight, "2026-12-15", 99);
+    expect(Object.keys(kept)).toHaveLength(14);
+    expect([kept["2026-12-01"], kept["2026-12-02"], kept["2026-12-15"]]).toEqual([undefined, 1, 99]);
+  });
+
+  it("keeps a pairing the Stats live run pinned, after its 14 kept dates move on", () => {
+    const tems = { spotify: "687cZJR45JO7jhk1LHIbgq", total: 6_719_986_489, through: "2026-12-16" };
+    const read = { spotify: tems.spotify, updated: "2027-01-05", total: 6_700_000_000, totals: { "2027-01-05": 6_700_000_000 }, paired: { day: "2026-12-17", total: 6_605_000_000 } };
+    expect(streamsShown(read, tems, "Tems").total).toBe(6_700_000_000 + 6_719_986_489 - 6_605_000_000);
+    // A pin for another reading's day pairs nothing: ChartMasters' own total holds while it is the higher.
+    expect(streamsShown({ ...read, paired: { day: "2026-12-10", total: 6_500_000_000 } }, tems, "Tems").total).toBe(6_719_986_489);
+  });
+
+  it("pins kworb's total on the day after ChartMasters' last day once a run has read that page", () => {
+    const row = { spotify: "687cZJR45JO7jhk1LHIbgq", total: 100, through: "2026-12-16" };
+    expect(pairedTotal(row, { "2026-12-16": 80, "2026-12-17": 90 }, undefined)).toEqual({ day: "2026-12-17", total: 90 });
+    // Kept once the kept dates move on; dropped when a newer reading has another day.
+    expect(pairedTotal(row, { "2027-01-05": 99 }, { day: "2026-12-17", total: 90 })).toEqual({ day: "2026-12-17", total: 90 });
+    expect(pairedTotal({ ...row, through: "2027-01-03" }, { "2027-01-05": 99 }, { day: "2026-12-17", total: 90 })).toBeUndefined();
+    // Over a month's end; none where the row types kworb's total, or where ChartMasters wasn't read.
+    expect(pairedTotal({ ...row, through: "2026-12-31" }, { "2027-01-01": 95 }, undefined)).toEqual({ day: "2027-01-01", total: 95 });
+    expect(pairedTotal({ ...row, kworb: 90 }, { "2026-12-17": 90 }, undefined)).toBeUndefined();
+    expect(pairedTotal(undefined, { "2026-12-17": 90 }, undefined)).toBeUndefined();
+  });
+
   it("keeps kworb's total where ChartMasters wasn't read", () => {
     expect(streamsShown(rema, undefined, "Rema")).toEqual({
       total: 7_036_608_567,
@@ -58,9 +98,12 @@ describe("career streams: ChartMasters' count", () => {
       expect(row!.spotify, slug).toBe(careerStreams[slug]!.spotify);
       expect(row!.through, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       if (row!.kworb !== undefined) expect(row!.kworb, slug).toBeLessThan(row!.total);
-      // The feed never shows less than either count.
-      const total = Number(careerFeed(slug)!.data.streaming!.total.replace(/,/g, ""));
-      expect(total, slug).toBeGreaterThanOrEqual(Math.max(row!.total, careerStreams[slug]!.total));
+      // Each page shows what streamsShown gives for its row; its rules are tested above. No figure
+      // from the data itself: the Stats live run moves it every day (and a song Spotify takes down
+      // lowers kworb's total, so even "never below" isn't a rule the data can be held to).
+      const shown = streamsShown(careerStreams[slug]!, row, "");
+      const streaming = careerFeed(slug)!.data.streaming!;
+      expect([Number(streaming.total.replace(/,/g, "")), streaming.readOn.iso], slug).toEqual([shown.total, shown.updated]);
     }
   });
 });

@@ -21,9 +21,11 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { extractKworbSongsTable, gate500mReading, oneRecording500m } from "./stats-lib.mjs";
+import { extractKworbSongsTable, gate500mReading, oneRecording500m, pairedTotal, totalsByDay } from "./stats-lib.mjs";
 
 const FILE = new URL("../app/data/careerStreams.json", import.meta.url);
+// ChartMasters' readings (app/data/careerStreamsAnchors.ts says what they are).
+const ANCHORS = new URL("../app/data/careerStreamsAnchors.json", import.meta.url);
 const FLOOR = 100_000_000;
 const UA = { "user-agent": "burnaboystats-bot" };
 const DRY = process.argv.includes("--dry");
@@ -53,6 +55,7 @@ const totalOf = (html) => {
 };
 
 const previous = JSON.parse(await readFile(FILE, "utf8"));
+const anchors = JSON.parse(await readFile(ANCHORS, "utf8"));
 const next = {};
 const failures = [];
 for (const [slug, kept] of Object.entries(previous)) {
@@ -69,7 +72,12 @@ for (const [slug, kept] of Object.entries(previous)) {
     songs: oneRecording500m(table.songs)
       .filter((s) => s.streams >= FLOOR)
       .map(({ id, title, streams }) => ({ id, title, streams })),
+    // kworb's total by page date, for pairing ChartMasters' count (careerStreamsAnchors.ts).
+    totals: totalsByDay(kept.totals, table.date, total),
   };
+  // kworb's total on the day after a ChartMasters reading's last day, pinned once read.
+  const paired = reading && pairedTotal(anchors[slug], reading.totals, kept.paired);
+  if (paired) reading.paired = paired;
   const gate = !reading
     ? { ok: false, reason: `${pageUrl(kept.spotify)} did not fetch or parse` }
     : total === null || total < reading.songs.reduce((n, s) => n + s.streams, 0)

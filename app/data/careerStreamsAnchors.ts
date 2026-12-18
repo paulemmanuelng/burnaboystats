@@ -1,3 +1,5 @@
+import rows from "./careerStreamsAnchors.json";
+
 /**
  * ChartMasters' Spotify total for each artist with Career Records, read in
  * Paul's ChartMasters account (18 Dec 2026: "fix all with chartmaster stream
@@ -9,7 +11,15 @@
  * The feed (lib/boardFeeds/career.ts, streamsShown) shows ChartMasters' total.
  * Where kworb's total on that next day is known (kworb), each later kworb
  * reading carries it forward: kworb's total plus the songs only ChartMasters
- * counts, as they stood that day. Until then ChartMasters' own total stands.
+ * counts, as they stood that day. The Stats live run keeps kworb's total for
+ * each page date it sees (careerStreams.json, totals), so a row without kworb
+ * pairs itself once that page has been read. Until then ChartMasters' own
+ * total stands.
+ * The rows are in careerStreamsAnchors.json, so the Stats live run
+ * (scripts/build-career-streams.mjs) can read them: once it reads kworb's page
+ * stamped the day after a row's `through`, it pins that page's total to the
+ * artist's careerStreams.json row (paired), so the pairing outlasts the 14
+ * page dates it keeps.
  * The record of each reading and pairing: ~/burnaboy-work/career-next/
  * streams-offset-2026-12-18/README.md. A new reading replaces the row.
  */
@@ -24,15 +34,4 @@ export type StreamsAnchor = {
   kworb?: number;
 };
 
-export const streamsAnchors: Readonly<Record<string, StreamsAnchor | undefined>> = {
-  "asake": { spotify: "3a1tBryiczPAZpgoZN9Rzg", total: 4_868_558_150, through: "2026-12-16", kworb: 4_852_426_111 },
-  "ayra-starr": { spotify: "3ZpEKRjHaHANcpk10u6Ntq", total: 4_464_773_238, through: "2026-12-16" },
-  "davido": { spotify: "0Y3agQaa6g2r0YmHPOO9rh", total: 4_411_718_277, through: "2026-12-16" },
-  "fireboy-dml": { spotify: "75VKfyoBlkmrJFDqo1o2VY", total: 2_867_006_527, through: "2026-12-16" },
-  "omah-lay": { spotify: "5yOvAmpIR7hVxiS6Ls5DPO", total: 3_969_662_469, through: "2026-12-16" },
-  "rema": { spotify: "46pWGuE3dSwY3bMMXGBvVS", total: 7_123_646_346, through: "2026-12-16", kworb: 7_036_608_567 },
-  "seyi-vibez": { spotify: "4zmZ8lVLzGc84S4v2B1rLx", total: 2_336_489_948, through: "2026-12-16" },
-  "tems": { spotify: "687cZJR45JO7jhk1LHIbgq", total: 6_719_986_489, through: "2026-12-16" },
-  "tyla": { spotify: "3SozjO3Lat463tQICI9LcE", total: 5_101_268_322, through: "2026-12-16" },
-  "wizkid": { spotify: "3tVQdUvClmAT7URs9V3rsp", total: 12_327_501_151, through: "2026-12-16", kworb: 11_715_226_546 },
-};
+export const streamsAnchors: Readonly<Record<string, StreamsAnchor | undefined>> = rows;

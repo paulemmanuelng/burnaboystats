@@ -316,11 +316,18 @@ const dayAfter = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_4
  *  ChartMasters' last day known, every later kworb reading plus the songs only ChartMasters counts,
  *  as they stood that day; otherwise ChartMasters' own total, dated the day after its last day as
  *  kworb's pages are, while it is the higher. kworb's own total where ChartMasters wasn't read. */
-export function streamsShown(read: { spotify: string; updated: string; total: number }, anchor: StreamsAnchor | undefined, name: string) {
+export function streamsShown(
+  read: { spotify: string; updated: string; total: number; totals?: Readonly<Record<string, number>>; paired?: { day: string; total: number } },
+  anchor: StreamsAnchor | undefined,
+  name: string,
+) {
   const kworb = { total: read.total, updated: read.updated, source: { name: "Kworb", url: `https://kworb.net/spotify/artist/${read.spotify}_songs.html` } };
   if (anchor === undefined) return kworb;
   const source = { name: "ChartMasters", url: `https://chartmasters.org/spotify-streaming-numbers-tool/?artist_spotify_id=${read.spotify}&artist_name=${encodeURIComponent(name)}` };
-  if (anchor.kworb !== undefined && read.updated > anchor.through) return { total: read.total + anchor.total - anchor.kworb, updated: read.updated, source };
+  // kworb's total that next day: typed in the readings file, else pinned or kept by the Stats live run.
+  const day = dayAfter(anchor.through);
+  const paired = anchor.kworb ?? (read.paired?.day === day ? read.paired.total : undefined) ?? read.totals?.[day];
+  if (paired !== undefined && read.updated > anchor.through) return { total: read.total + anchor.total - paired, updated: read.updated, source };
   if (anchor.total > read.total) return { total: anchor.total, updated: dayAfter(anchor.through), source };
   return kworb;
 }

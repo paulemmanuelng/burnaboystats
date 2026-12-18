@@ -369,6 +369,32 @@ export function oneRecording500m(songs) {
 // Moliy)" (0ABKtkw5dRWJwHH5Q3dbws, still climbing): the 500M step failed
 // every run from 12 Dec 09:38 UTC. The counted row itself gets every check
 // below when the loop reaches it.
+/**
+ * A career streams reading's kworb totals by page date: the last `keep` dates
+ * the run has seen, so a ChartMasters reading through a day can be paired with
+ * kworb's total on its page stamped the next day (app/data/careerStreamsAnchors.ts).
+ */
+export function totalsByDay(previous, date, total, keep = 14) {
+  const all = { ...(previous ?? {}), [date]: total };
+  return Object.fromEntries(Object.keys(all).sort().slice(-keep).map((d) => [d, all[d]]));
+}
+
+/** The day after an ISO date. */
+export const dayAfter = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * kworb's total on the day after a ChartMasters reading's last day
+ * (app/data/careerStreamsAnchors.json), pinned to the artist's row once a run
+ * has read that page, so the pairing outlasts the dates totalsByDay keeps.
+ * None where the row types kworb's total itself, or for a newer reading's day.
+ */
+export function pairedTotal(anchor, totals, previous) {
+  if (anchor === undefined || anchor.kworb !== undefined) return undefined;
+  const day = dayAfter(anchor.through);
+  if (totals?.[day] !== undefined) return { day, total: totals[day] };
+  return previous?.day === day ? previous : undefined;
+}
+
 export function gate500mReading(prev, next, { maxRise = 0.5, maxStreams = 2e10 } = {}) {
   if (!next || !/^\d{4}-\d{2}-\d{2}$/.test(String(next.updated))) return { ok: false, reason: "no dated reading" };
   for (const s of next.songs ?? []) {
