@@ -185,11 +185,26 @@ describe("career records: the biggest shows", () => {
   // The box office board is the one home of these figures (tourRevenue.ts). A
   // show added there and forgotten here would leave this page "Not reported"
   // under a figure the board prints.
+  // A box-office night that no opened report shows went ahead stays off the
+  // biggest shows, which are played nights only, and is named here by year,
+  // venue and city. Its show is listed as unconfirmed; once a report is in,
+  // this fails until the night joins the biggest shows.
+  const UNREPORTED: Readonly<Record<string, readonly (readonly [string, string, string])[]>> = {
+    rema: [["2024", "Mitsubishi Electric Halle", "Düsseldorf"], ["2023", "House of Blues", "Boston"]],
+  };
+
   it("carry every figure the box office board holds for the artist", () => {
     for (const c of all) {
       const { name } = boardArtists.find((a) => a.slug === c.slug)!;
       const found = c.biggest.map((b) => bigShowFigures(name, b)).filter((f) => f !== null);
-      const rows = [...revenueShows, ...revenueStands].filter((r) => r.artist === name);
+      const skip = UNREPORTED[c.slug] ?? [];
+      for (const [year, venue, city] of skip) {
+        const night = c.shows.filter((s) => s.date.startsWith(year) && s.venue === venue && s.city === city);
+        expect(night.length, venue).toBe(1);
+        expect(wasPlayed(night[0]), venue).toBe(false);
+      }
+      const shows = revenueShows.filter((r) => !skip.some(([y, v, ci]) => r.year === y && r.venue === v && r.city === ci));
+      const rows = [...shows, ...revenueStands].filter((r) => r.artist === name);
       expect(found.map((f) => f.revenue.value).sort()).toEqual(rows.map((r) => r.revenue).sort());
       expect(found.map((f) => f.tickets).sort()).toEqual(rows.map((r) => r.tickets).sort());
     }
@@ -236,6 +251,9 @@ describe("career records: the albums and the shared songs, against the board's l
       tems: ["Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     tyla: ["Art", "Bliss", "Breathe Me", "Chanel", "Double Blind", "Is It", "Is It Love", "Mr. Nonchalant", "Push 2 Start", "Safer", "That Girl", "Truth or Dare", "Water"],
     "ayra-starr": ["All the Love", "Amina", "Away", "Birds Sing of Money", "Bloody Samaritan", "Commas", "Control", "Dangerous", "Fashion Killer", "Hot Body", "Jazzy's Song", "Lagos Love Story", "Midnight in New York", "Misunderstood", "Rhythm & Blues", "Rush", "Sability", "Tornado", "Treasure", "Where Do We Go"],
+    "seyi-vibez": ["234", "40 BTC", "90's", "Abu Dhabi", "Accidentally", "Akpan Akpari", "Alafia", "Alaska", "Albert Einstein", "All The Time", "Alubarika", "AMA", "Ama", "Amdallah", "Apala Interlude", "BACK 2 U", "Bad Type", "Bank Of America", "BD Baby", "Big Vibe", "Billion Dollar", "Blacka Rhythm", "Bullion Van", "C Major", "Cana", "Casablanca", "Cash", "Catalyst", "Chance (Na Ham)", "Dejavu", "Diamonds", "Different Pattern", "Doha", "El Jaja", "Flakky", "For the Gods", "For The Gods", "FUJI HOUSE", "Fuji House", "Fuji Interlude", "Fuji Moto", "FUJI MOTO (single)", "G.O.A.T", "Gangsta", "Gangsta (original)", "Go Low", "GOD", "God Sent", "GTA", "HAPPY SONG", "Happy Song", "Hat-Trick", "HOW ARE YOU", "How Are You", "Hushpuppi", "Ife", "IG Story", "Ilome", "IQ", "Karma", "Kingdom", "Kun Faya Kun (Be and It Is)", "Kun Faya Kun (Be And It Is)", "Lagos", "Man of the Year", "Man Of The Year", "Manchester", "MARIO KART", "Mario Kart", "Melanin", "Migos", "NSNV", "Oble (Original)", "Ogochukwu", "Over Sabi", "Pansa", "Para Boi", "Pressure", "Professor", "Professor Peller", "Psalm 23", "Santorini", "Saro", "SHAOLIN", "Shaolin", "Shazam", "Superstar", "Today", "Tortoise Mambo", "Trumpet", "UNIVERSE", "Universe", "Volume"],
+    rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "VILLAIN", "Woman", "YAYO", "Yayo"],
+    asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
     };
     for (const c of all) {
       const known = new Set([...(c.songs ?? []).flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
@@ -287,6 +305,16 @@ describe("career records: the feed", () => {
   it("answers only for an artist with career records", () => {
     for (const a of afrobeatsArtists.filter((x) => !careerFor(x.slug))) expect(careerFeed(a.slug), a.slug).toBeNull();
     expect(careerFeed("nobody")).toBeNull();
+  });
+
+  it("every career page's search title fits in 60 characters and its description in 160, for every artist", () => {
+    for (const c of all) {
+      for (const [part, s] of Object.entries(careerFeed(c.slug)!.data.seo)) {
+        if (!s) continue;
+        expect(s.title.length, `${c.slug} ${part}: ${s.title}`).toBeLessThanOrEqual(60);
+        expect(s.description.length, `${c.slug} ${part}: ${s.description}`).toBeLessThanOrEqual(160);
+      }
+    }
   });
 
   it("each tile counts what its page lists", () => {
@@ -374,7 +402,8 @@ describe("career records: the feed", () => {
     expect(upcoming("2026-12-18")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-19")).toEqual(["unconfirmed"]);
     expect(careerFeed("wizkid", "2026-12-18")!.data.seo.tours!.description).toContain("with the next show");
-    expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).not.toContain("with the next show");
+    expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).toContain("with the next show");
+    expect(careerFeed("wizkid", "2026-12-25")!.data.seo.tours!.description).not.toContain("with the next show");
   });
 
   it("the timeline holds every first, every album and the moments no other list has, each once", () => {
@@ -434,8 +463,9 @@ describe("career records: the feed", () => {
     expect([age("2026-12-17"), age("2027-07-15"), age("2027-07-16")].map((x) => /is (\d+) years old, born on 16 July 1990\.$/.exec(x)?.[1])).toEqual(["36", "36", "37"]);
     // The next show, until its day has passed; then the last one played.
     const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
-    expect(next("2026-12-17")).toBe("Wizkid's next show on this list is Detty December Fest in Lagos, Nigeria, on 18 December 2026.");
-    expect(next("2026-12-19")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+    expect(next("2026-12-17")).toBe("Wizkid's next shows on this list are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-19")).toBe("Wizkid's next show on this list is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-25")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
   });
 
   it("an album still to come has its days among the moments, and goes once it is out", () => {
@@ -563,7 +593,7 @@ describe("career records: the feed", () => {
     expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([69, 87, 387]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([69, 87, 388]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {

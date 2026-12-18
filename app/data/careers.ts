@@ -35,7 +35,10 @@
 
 import { CONTINENT_OF, performedCountries, type Continent } from "./performedCountries";
 import { flagFor } from "../lib/flagFor";
+import { asakeCareer } from "./career.asake";
 import { ayraStarrCareer } from "./career.ayra-starr";
+import { remaCareer } from "./career.rema";
+import { seyiVibezCareer } from "./career.seyi-vibez";
 import { temsCareer } from "./career.tems";
 import { tylaCareer } from "./career.tyla";
 import { wizkidCareer } from "./career.wizkid";
@@ -167,16 +170,20 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 
 /** The countries not on the tour map (performedCountries), by code. */
 const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Continent }>> = {
+  AO: { name: "Angola", continent: "Africa" },
   CG: { name: "Republic of the Congo", continent: "Africa" },
   CY: { name: "Cyprus", continent: "Europe" },
+  CZ: { name: "Czech Republic", continent: "Europe" },
   GM: { name: "Gambia", continent: "Africa" },
   HR: { name: "Croatia", continent: "Europe" },
+  ID: { name: "Indonesia", continent: "Asia" },
+  IL: { name: "Israel", continent: "Asia" },
   JP: { name: "Japan", continent: "Asia" },
   ML: { name: "Mali", continent: "Africa" },
   MT: { name: "Malta", continent: "Europe" },
@@ -186,11 +193,13 @@ const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Contine
   OM: { name: "Oman", continent: "Asia" },
   PH: { name: "Philippines", continent: "Asia" },
   PL: { name: "Poland", continent: "Europe" },
+  PR: { name: "Puerto Rico", continent: "North America" },
   SA: { name: "Saudi Arabia", continent: "Asia" },
   SG: { name: "Singapore", continent: "Asia" },
   SL: { name: "Sierra Leone", continent: "Africa" },
   TG: { name: "Togo", continent: "Africa" },
   TH: { name: "Thailand", continent: "Asia" },
+  VI: { name: "U.S. Virgin Islands", continent: "North America" },
 };
 
 export type CareerCountry = { code: string; name: string; flag: string; continent: Continent };
