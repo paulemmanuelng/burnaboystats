@@ -471,7 +471,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
     albums:
       albums &&
       seoOf(
-        `${a.name} Albums in Order — Release Dates, Charts & Plaques`,
+        fit(60, `${a.name} Albums in Order — Release Dates, Charts & Plaques`, `${a.name} Albums in Order — Dates, Charts & Plaques`),
         `${owner(a.name)} ${[albums.count > 0 && count(albums.count, "album", "albums"), albums.eps > 0 && count(albums.eps, "EP", "EPs")].filter(Boolean).join(" and ")} in order, from “${albums.rows.at(-1)!.title}” (${albums.rows.at(-1)!.date.iso.slice(0, 4)}) to “${albums.rows[0].title}” (${albums.rows[0].date.iso.slice(0, 4)}), with release dates, chart peaks and plaques.`,
       ),
     collaborations:

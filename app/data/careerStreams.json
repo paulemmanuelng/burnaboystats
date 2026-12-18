@@ -449,5 +449,99 @@
     "streams": 123841060
    }
   ]
+ },
+ "omah-lay": {
+  "spotify": "5yOvAmpIR7hVxiS6Ls5DPO",
+  "updated": "2026-12-15",
+  "total": 3950231089,
+  "songs": [
+   {
+    "id": "1wADwLSkYhrSmy4vdy6BRn",
+    "title": "soso",
+    "streams": 445068741
+   },
+   {
+    "id": "6oOCGD2Sp9UTcDsuDz8Hdu",
+    "title": "understand",
+    "streams": 245997314
+   },
+   {
+    "id": "5beMc2eYiJfKowqq6GIFWV",
+    "title": "HOLY GHOST",
+    "streams": 223176673
+   },
+   {
+    "id": "5DS9LiyEdw2zY8bM6kjjgM",
+    "title": "Infinity (feat. Omah Lay)",
+    "streams": 193630414
+   },
+   {
+    "id": "4AxG1T6UJJ4xCX4Wz6JDLG",
+    "title": "People (feat. Ayra Starr & Omah Lay)",
+    "streams": 178761952
+   },
+   {
+    "id": "0ectw8g5yRkC7GNsh6gP4h",
+    "title": "reason",
+    "streams": 161392763
+   },
+   {
+    "id": "65v99AWZyNz3aRmfrT2I7N",
+    "title": "i'm a mess",
+    "streams": 153465623
+   },
+   {
+    "id": "5GyaXqMfcIGHfmTUITFacS",
+    "title": "With You (feat. Omah Lay)",
+    "streams": 143629591
+   },
+   {
+    "id": "2IhARxCm5lBKHgQvGw8RPo",
+    "title": "attention (with Justin Bieber)",
+    "streams": 134463549
+   },
+   {
+    "id": "7MzPNlEPwAir9GXwhZsHSH",
+    "title": "Bad Influence",
+    "streams": 121912981
+   }
+  ]
+ },
+ "fireboy-dml": {
+  "spotify": "75VKfyoBlkmrJFDqo1o2VY",
+  "updated": "2026-12-16",
+  "total": 2810191330,
+  "songs": [
+   {
+    "id": "4vb777iaycnlFxVkJMmtfd",
+    "title": "Peru",
+    "streams": 435797729
+   },
+   {
+    "id": "2qWwuCVeMjF9mUT0S5Iqvl",
+    "title": "Bandana",
+    "streams": 232119507
+   },
+   {
+    "id": "2ZFAAhOIIFuIKFWuE59UtM",
+    "title": "Peru",
+    "streams": 155448759
+   },
+   {
+    "id": "2AKS1HhpLu2rgkojECUm3V",
+    "title": "Playboy",
+    "streams": 122975920
+   },
+   {
+    "id": "35056uy2b4M1qJ3Z1ed3sf",
+    "title": "Sere",
+    "streams": 111011411
+   },
+   {
+    "id": "7u0z6FcJDqkZwdpqAqUzmO",
+    "title": "Vibration",
+    "streams": 103203593
+   }
+  ]
  }
 }
