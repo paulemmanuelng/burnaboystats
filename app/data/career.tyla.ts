@@ -212,8 +212,15 @@ export const tylaCareer: Career = {
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2026/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2025, category: "Best Collaboration", work: "Dynamite", won: true, from: ["tgj25"] },
+      ],
+    },
     {
       ceremony: "South African Music Awards",
       results: [
