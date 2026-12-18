@@ -54,10 +54,11 @@ describe("More with {A} and More with {B}, above Next", () => {
     const rows = [...page.querySelectorAll(`nav.${styles.moreWith}`)];
     expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual(["More pairs with Burna Boy", "More pairs with Wizkid"]);
     expect(rows.map((r) => norm(r.querySelector("h2")?.textContent))).toEqual(["More with Burna Boy", "More with Wizkid"]);
-    // Read on 14 Oct 2026 (the picker's order is by certifications held).
+    // Read on 14 Oct 2026 (the picker's order is by certifications held); since
+    // 18 Dec 2026 Tyla (81) holds one more than Tems (80), so she comes first.
     expect(rows.map((r) => [...r.querySelectorAll(`li a`)].map((a) => norm(a.textContent)))).toEqual([
-      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tems", "vs Tyla"],
-      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tems", "vs Tyla"],
+      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tyla", "vs Tems"],
+      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tyla", "vs Tems"],
     ]);
     const all = rows.map((r) => r.querySelector(`a.${styles.allPairs}`)!);
     expect(all.map((a) => norm(a.textContent))).toEqual([`All ${comparableArtists.length - 1} pairs ↗`, `All ${comparableArtists.length - 1} pairs ↗`]);

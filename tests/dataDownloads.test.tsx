@@ -43,7 +43,7 @@ import { totalAwards, COUNTRIES as BURNA_COUNTRIES } from "../app/data/certifica
 import { chartEntryCount } from "../app/data/charts";
 import { totalNominations, totalWins, pendingNominations } from "../app/data/awards";
 import { sweptArtists, certCount, chartEntries, countryMeta } from "../app/data/afrobeats";
-import { CERT_PROGRAMS, exclusionFor, type CertFormat } from "../app/data/certThresholds";
+import { CERT_PROGRAMS, exclusionFor, type CertFormat, CERT_THRESHOLDS } from "../app/data/certThresholds";
 import {
   comparableArtists,
   priceArtist,
@@ -460,7 +460,7 @@ describe("units_note carries the notes /compare prints beside the same figure", 
     expect(col(co, "units_note")).toBe("");
   });
 
-  it("units are blank ONLY where the body publishes no threshold, as /press says", async () => {
+  it("units are blank ONLY where the body publishes no threshold for the tier, as /press says", async () => {
     const { body, col } = await certSheet();
     for (const r of body) {
       const blank = col(r, "certified_units") === "";
@@ -468,10 +468,18 @@ describe("units_note carries the notes /compare prints beside the same figure", 
       expect(col(r, "unpriced_reason") !== "", `${col(r, "release")} ${col(r, "country_code")}`).toBe(blank);
       if (blank) {
         const b = col(r, "certifying_body");
+        const whole = exclusionFor(col(r, "country_code"), col(r, "format") as CertFormat, CERT_PROGRAMS[b] ? b : undefined);
+        // Since 18 Dec 2026 (owner's ruling) a body that publishes some tiers but not
+        // this one leaves this one blank: Tyla's "Jump" Platinum in Turkey, where only
+        // a Diamond level is published. /press says "no threshold for the tier".
+        const tier = /publishes no (\w+) threshold for/.exec(col(r, "unpriced_reason"))?.[1]?.toLowerCase();
+        const tierOnly =
+          tier !== undefined &&
+          (CERT_THRESHOLDS[col(r, "country_code")]?.[col(r, "format") as CertFormat] as Record<string, number | null> | null | undefined)?.[tier] === null;
         expect(
-          exclusionFor(col(r, "country_code"), col(r, "format") as CertFormat, CERT_PROGRAMS[b] ? b : undefined),
-          `${col(r, "release")} ${col(r, "country_code")} is blank but its body publishes a threshold`,
-        ).not.toBeNull();
+          whole !== null || tierOnly,
+          `${col(r, "release")} ${col(r, "country_code")} is blank but its body publishes a threshold for its tier`,
+        ).toBe(true);
       }
     }
   });
@@ -560,6 +568,8 @@ describe("source says what each plaque was read from (PR #400 review)", () => {
         // Turkey, label-issued (owner's ruling, 7 Oct 2026).
         "Burna Boy|Dai Dai|TR|label",
         "Tyla|Water|TR|label",
+        // Jump's Platinum, the same Epic Records plaque, since 18 Dec 2026 (owner's ruling).
+        "Tyla|Jump|TR|label",
         "Tems|No.1|ZA|label",
         "Tyla|Tyla|FR|announcement",
         // SNEP's own X post of 23 Sep 2024, counted on Paul's ruling of 9 Dec 2026
@@ -736,7 +746,7 @@ describe("/press offers the downloads", () => {
         expect(text, tree).toContain(`${c} `);
         expect(downloadBySlug("certifications").header).toContain(c);
       }
-      expect(text, tree).toContain("Units are blank only where a body publishes no threshold at all");
+      expect(text, tree).toContain("Units are blank only where a body publishes no threshold for the tier");
       // The tool moved to FaveIQ on launch day (S2, app/lib/faveiqMove.ts).
       expect(section.querySelector('a[href="https://faveiq.com/afrobeats/compare"]'), tree).not.toBeNull();
     }

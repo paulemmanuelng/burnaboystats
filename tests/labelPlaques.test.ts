@@ -66,13 +66,14 @@ const label = (slug: string) =>
   );
 
 describe("label-issued plaques are exactly the ruled ones", () => {
-  it("Tyla's fifteen (nine from the award, five from the label's post of 8 Dec 2026, Water's Turkish 3× Diamond) and Tems's featured No.1", () => {
+  it("Tyla's sixteen (nine from the award, five from the label's post of 8 Dec 2026, Water's Turkish 3× Diamond and, since 18 Dec 2026, Jump's Turkish Platinum) and Tems's featured No.1", () => {
     expect(label("tyla").sort()).toEqual(
       [
         "Tyla · ZA Platinum",
         "Water · ZA 5× Platinum",
         "Push 2 Start · ZA Gold",
         "Truth or Dare · ZA 3× Platinum",
+        "Jump · TR Platinum",
         "Jump · ZA Platinum",
         "Art · ZA Platinum",
         "No.1 · ZA Gold",
@@ -114,10 +115,10 @@ describe("label-issued plaques are exactly the ruled ones", () => {
     // Three groups since 7 Oct 2026 — South Africa, Turkey (a different
     // label's award), France — so the long form takes semicolons.
     expect(offRegisterPhrase(artistBySlug("tyla")!)).toBe(
-      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
+      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
     );
     expect(offRegisterPhrase(artistBySlug("tyla")!, "short")).toBe(
-      "14 certifications in South Africa, 9 from the label's own plaque and 5 from its own announcement; 1 in Turkey from the label's own plaque; 1 in France from SNEP's own announcement",
+      "14 certifications in South Africa, 9 from the label's own plaque and 5 from its own announcement; 2 in Turkey from the label's own plaque; 1 in France from SNEP's own announcement",
     );
     // Turkey has no register at all, so "the registers do not hold" gave it
     // one (review of 7 Oct 2026): with a no-register country among the
@@ -265,11 +266,12 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     expect(registerUrl(water, countryMeta("FR"))).toBe(countryMeta("FR").url);
   });
 
-  // 76 and 12 until 16 Dec 2026: four new titles from the label's post of 8 Dec.
-  it("Tyla: 80 plaques, 16 of them off-register; the album holds 11", () => {
+  // 76 and 12 until 16 Dec 2026: four new titles from the label's post of 8 Dec;
+  // 80 and 16 until 18 Dec 2026: Jump's Turkish Platinum, Epic Records' plaque (owner's ruling).
+  it("Tyla: 81 plaques, 17 of them off-register; the album holds 11", () => {
     const tyla = artistBySlug("tyla")!;
-    expect(tyla.releases.reduce((n, r) => n + r.certs.length, 0)).toBe(80);
-    expect(offRegisterCount(tyla)).toBe(16);
+    expect(tyla.releases.reduce((n, r) => n + r.certs.length, 0)).toBe(81);
+    expect(offRegisterCount(tyla)).toBe(17);
     expect(tyla.releases.find((r) => r.title === "Tyla")!.certs).toHaveLength(11);
   });
 });
@@ -292,7 +294,7 @@ describe("the certifications FAQ (FAQPage structured data) qualifies the registe
 
   it("Tyla's answer, in full", () => {
     expect(certAnswer("tyla")).toMatch(
-      /Every figure is read from the certifying body's own register, not from press coverage — except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds\.$/,
+      /Every figure is read from the certifying body's own register, not from press coverage — except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds\.$/,
     );
   });
 });
@@ -426,7 +428,7 @@ describe("the hub tile and the methodology card name what stands without a regis
     // Diamant (Paul's ruling) added one; 24 until 16 Dec 2026, when Sony Music
     // Africa's post of 8 Dec added four titles of Tyla's; 28 until 18 Dec 2026,
     // when TurnTable's article of 23 Nov lifted Davido's "Nakupenda" to 2× Platinum.
-    expect(swept).toBe(29);
+    expect(swept).toBe(30); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -463,7 +465,8 @@ describe("the hub tile and the methodology card name what stands without a regis
       "Tems's “No.1” Gold in South Africa, issued by Sony Music Africa",
       // Five from one post: its place and date print once, not five times.
       "Tyla's 14 certifications in South Africa from Sony Music Africa — 9 on its own plaques and 5 announced on its own Instagram account, 8 Dec 2026 (“Chanel” 2× Platinum, “Is It” Platinum, “She Did It Again” Gold, “That Girl” Gold and “Is It Love” Gold)",
-      "Tyla's “Water” 3× Diamond in Turkey, issued by Epic Records",
+      // "Water" 3× Diamond and, since 18 Dec 2026, "Jump" Platinum.
+      "Tyla's 2 certifications in Turkey, issued by Epic Records",
     ]);
     // In board order. TurnTable's ten since 14 Nov 2026 (Paul's ruling), and
     // Davido's "Nakupenda" since 18 Dec 2026.

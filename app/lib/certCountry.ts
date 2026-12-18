@@ -638,8 +638,13 @@ export function countryCopy(board: CountryBoard) {
   return {
     title: long.length <= 60 ? long : `Certified Units in ${where}`,
     description: priced
-      ? `Every Afrobeats plaque awarded in ${where}, priced at ${priced} — ` +
-        `${artists}, ${plaques}, at least ${n(board.units)} certified units.`
+      ? board.notCounted > 0
+        ? // Some plaques here have no published level (Turkey since 18 Dec 2026: Tyla's
+          // "Jump" Platinum), so the line says how many were priced, not "every".
+          `Every Afrobeats plaque awarded in ${where} — ${artists}, ${plaques}; ` +
+          `${n(board.plaques - board.notCounted)} priced at ${priced}, at least ${n(board.units)} certified units.`
+        : `Every Afrobeats plaque awarded in ${where}, priced at ${priced} — ` +
+          `${artists}, ${plaques}, at least ${n(board.units)} certified units.`
       : `Every Afrobeats plaque awarded in ${where}, listed, not priced: ${board.body} publishes ` +
         `no unit threshold — ${artists}, ${plaques}.`,
     /** The share card's second line. */

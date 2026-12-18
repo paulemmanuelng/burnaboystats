@@ -612,7 +612,7 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // "Bubalu" (Rema) and "Santa" (Ayra Starr) in Central America (CFC's own
     // list), records no other artist holds. 1,274 since 18 Dec 2026: CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026,
     // none shared.
-    expect(hub).toBe(1_274);
+    expect(hub).toBe(1_275); // 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
     expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);

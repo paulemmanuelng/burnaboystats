@@ -2,7 +2,7 @@
 
 **Method:** identical to burnaboystats.com — a certification counts when it appears in the issuing body's own records; one plaque per title per country at its **current** tier (a 4× Platinum is one plaque, not four); lead and featured artist credits both count, writer/producer-only credits do not; Wikipedia and fan lists are candidate hints, never evidence. Registers that publish every tier step (Music Canada, BVMI, IFPI Switzerland, IFPI Danmark, FIMI, Promusicae, Pro-Música Brasil, Ultratop, NVPI, AMPROFON, RMNZ, ZPAV, IFPI Norge, IFPI Greece) were collapsed to the highest tier per title per country. Body-side sweep 15 Aug 2026; **gap-closing pass 16 Aug 2026** added the national registers never queried in the first pass plus a full TurnTable archive read. ✓ = personally read in the issuing body's own register; no tick = Wikipedia-cited only, because that body was not swept or could not be reached; **▣ = counted from a label-issued plaque, or the label's own announcement of one, on the owner's ruling, not a register row** (South Africa — see 3 Oct 2026 below — and 16 Dec 2026 below — and, from 7 Oct 2026, Turkey: *Water*'s 3× Diamond, read off Epic Records' plaque); **✓ᴾ = the certifying body's own published announcement (a post on its verified account), where its searchable register does not list the row** (France's album Or only — see 3 Oct 2026 below). Both marks are defined in `README.md`.
 
-## Total: **80 certifications** across 25 countries
+## Total: **81 certifications** across 25 countries
 
 > **16 Dec 2026 — South Africa: five certifications named in Sony Music Africa's own post of 8 Dec 2026** (76 → **80**; South Africa is already hers, so countries stay 25; *Chanel* stays on **9** plaques, its 🇿🇦 Gold raised to 2× Platinum).
 >
@@ -32,7 +32,8 @@
 >
 > **Priced on /compare** at the one Turkish level ever published: Sony Music Türkiye's own "certified DIAMOND SINGLE for 75,000 units sold in Türkiye" (its *Dai Dai* graphic, 7 Oct 2026) — **3 × 75,000 = 225,000 units**, with the † note that the multiplier rule is assumed (`CERT_THRESHOLDS.TR`). Turkey gets its own country board, /compare/in/turkey.
 >
-> **Pending — not added: *Jump* "PLATINUM TURKEY".** The same plaque's *Jump* line reads "PLATINUM TURKEY, SPAIN, MALAYSIA". No Turkish Platinum unit level has been published anywhere, so the plaque could not be priced on /compare, and the unpriced set is pinned to Colombia's singles alone — it waits for a published Platinum figure (or the owner's word on how to price it). Spain and Malaysia on that line were checked on 3 Oct 2026 (PROMUSICAE has no Tyla *Jump* row; Malaysia is not a counted market). **The TYLA album line names no Turkey.**
+> **Added 18 Dec 2026, listed but not priced (owner's ruling): *Jump* "PLATINUM TURKEY".** Until then: The same plaque's *Jump* line reads "PLATINUM TURKEY, SPAIN, MALAYSIA". No Turkish Platinum unit level has been published anywhere, so the plaque could not be priced on /compare, and the unpriced set is pinned to Colombia's singles alone — it waits for a published Platinum figure (or the owner's word on how to price it). Spain and Malaysia on that line were checked on 3 Oct 2026 (PROMUSICAE has no Tyla *Jump* row; Malaysia is not a counted market). **The TYLA album line names no Turkey.**
+> 18 Dec 2026: the owner ruled to list it without pricing it, as Colombia's single plaques are listed (`source: "label"`, issuer Epic Records). Tyla 80 → 81 plaques; Turkey was already hers, so the countries stay 25; her units do not change. Her verifiedOn moves to AFROBEATS_VERIFIED_ON_40 (2026-12-18) by the ON_13 bump rule; no register was read.
 
 > **3 Oct 2026 — South Africa: *Chanel* is Gold, on Sony Music Africa's own announcement** (74 → **75**; South Africa is already hers, so countries stay 24; *Chanel* 8 → **9** plaques). *(16 Dec 2026: raised to 2× Platinum by the label's post of 8 Dec 2026, above. What follows is the October record.)*
 >
@@ -147,17 +148,17 @@
 
 ### Tier split (arithmetic check)
 - **Diamond 3** — Water 🇧🇷 (2× Diamond) · Water 🇫🇷 (Diamond) · **Water 🇹🇷 (3× Diamond) ▣**
-- **Platinum tiers 32** — Water ×18 (**ZA 5×**, US 4×, CA 4×, PT 4×, AU 4×, NZ 4×, UK 2×, CH 2×, HU 2×, GR 2×, AT, DK, ES, BE, NL, NO, PL, SE) · Tyla album ×5 (CA, BR, NL, NZ, **ZA**) · Push 2 Start ×3 (US, BR, NZ) · Truth or Dare ×2 (**ZA 3×**, NZ) · **Jump ×1 (ZA)** · **Art ×1 (ZA)** · **Chanel ×1 (ZA 2×)** · **Is It ×1 (ZA)** → 18 + 5 + 3 + 2 + 1 + 1 + 1 + 1 = **32**
+- **Platinum tiers 33** — Water ×18 (**ZA 5×**, US 4×, CA 4×, PT 4×, AU 4×, NZ 4×, UK 2×, CH 2×, HU 2×, GR 2×, AT, DK, ES, BE, NL, NO, PL, SE) · Tyla album ×5 (CA, BR, NL, NZ, **ZA**) · Push 2 Start ×3 (US, BR, NZ) · Truth or Dare ×2 (**ZA 3×**, NZ) · **Jump ×2 (ZA, TR ▣)** · **Art ×1 (ZA)** · **Chanel ×1 (ZA 2×)** · **Is It ×1 (ZA)** → 18 + 5 + 3 + 2 + 1 + 1 + 1 + 1 = **32**
 - **Gold 42** — Water ×4 (DE, IT, MX, NG) · Tyla album ×6 (US, UK, CH, DK, SE, **FR** ✓ᴾ) · Tyla + ×1 (NO) · Push 2 Start ×6 (CA, FR, GR, HU, UK, **ZA**) · Truth or Dare ×4 (US, BR, CA, PT) · Art ×2 (US, NZ) · Jump ×4 (US, BR, CA, NZ) · Chanel ×7 (US, AU, FR, NZ, PT, CH, BE) · **She Did It Again ×1 (ZA)** · **That Girl ×1 (ZA)** · **Is It Love ×1 (ZA)** · Dynamite ×1 (NG) · **No.1 ×1 (ZA)** · **Safer ×1 (ZA)** · **Water (Remix) ×1 (ZA)** · Show Me Love ×1 (GR) → 4+6+1+6+4+2+4+7+1+1+1+1+1+1+1+1 = **42**
 - **Silver 3** — Truth or Dare 🇬🇧 · Jump 🇬🇧 · Chanel 🇬🇧 (the UK is the only body in this sweep with a Silver tier that Tyla appears in; TCSN Nigeria also runs a Silver tier but holds no Tyla Silver row)
 
-3 + 32 + 42 + 3 = **80** ✓  ·  Sections: 12 albums + 67 lead + 1 featured = **80** ✓
+3 + 33 + 42 + 3 = **81** ✓  ·  Sections: 12 albums + 68 lead + 1 featured = **81** ✓
 
 ## Award events vs plaques
 
-This document counts **80 plaques** — one per title per country at its current highest tier, the burnaboystats.com convention that produced Burna Boy's 236 when this section was written. Fan trackers generally count **announcements** instead: every time a body publishes a new tier for a title, that is one more line on the tally. The two numbers are both defensible; they answer different questions. This section shows the arithmetic so nobody has to guess which convention a given figure came from.
+This document counts **81 plaques** — one per title per country at its current highest tier, the burnaboystats.com convention that produced Burna Boy's 236 when this section was written. Fan trackers generally count **announcements** instead: every time a body publishes a new tier for a title, that is one more line on the tally. The two numbers are both defensible; they answer different questions. This section shows the arithmetic so nobody has to guess which convention a given figure came from.
 
-**Documented award events: 98.** That is 80 plaques plus 18 additional announcements recorded on titles whose registers publish the full tier ladder:
+**Documented award events: 99.** That is 81 plaques plus 18 additional announcements recorded on titles whose registers publish the full tier ladder:
 
 | register | title | plaque (current tier) | announcements | extra beyond first |
 |---|---|---|---|---|
