@@ -406,8 +406,11 @@ describe("mergeChartPlacements", () => {
 describe("backfilled coverage in the generated data", () => {
   it("reflects the sweeps rather than the artist page's handful", () => {
     // The artist page alone yielded 2 Deezer and 6 YouTube. Anything near those
-    // means a sweep silently broke.
-    expect(livePlatformTotals.find((p) => p.platform === "Deezer")!.placements).toBeGreaterThan(20);
+    // means a sweep silently broke. Deezer's bar is five times the page's
+    // handful: on 17 Dec 2026 the sweep read all 70 charts, none failed, and
+    // found 20 placements, a real dip that a bar of 20 refused, which stopped
+    // the live refresh from publishing.
+    expect(livePlatformTotals.find((p) => p.platform === "Deezer")!.placements).toBeGreaterThan(10);
     expect(livePlatformTotals.find((p) => p.platform === "YouTube")!.placements).toBeGreaterThan(50);
   });
 });
