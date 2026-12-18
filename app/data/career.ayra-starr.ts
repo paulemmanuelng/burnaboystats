@@ -211,6 +211,8 @@ export const ayraStarrCareer: Career = {
     los24: ["Wikipedia", "https://en.wikipedia.org/wiki/Los_40_Music_Awards_2024"],
     aaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-bright-at-2025-aaea-music-awards/"],
     eaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-as-davido-burna-boy-ayra-starr-sweep-top-honors-at-2025-eaea-awards/"],
+    grammy3: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
+    grammy4: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
   },
   awards: [
     {
@@ -342,6 +344,8 @@ export const ayraStarrCareer: Career = {
       results: [
         { year: 2024, category: "Best African Music Performance", work: "Rush", won: false, from: ["grammy", "list"] },
         { year: 2026, category: "Best African Music Performance", work: "Gimme Dat", won: false, from: ["grammy2", "list"] },
+        { year: 2027, category: "Best African Music Performance", work: "Aye Kan (Are You Coming Back?)", won: false, pending: true, from: ["grammy3"] },
+        { year: 2027, category: "Best Global Music Album", work: "Starrgirl", won: false, pending: true, from: ["grammy4"] },
       ],
     },
     {
