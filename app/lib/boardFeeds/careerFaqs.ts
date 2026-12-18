@@ -127,6 +127,10 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   // it; with no plaque yet, no song is called the biggest.
   const biggestSong = collaborations?.rows.find((r, i) => i === 0 && r.certs.length > 0);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
+  // A compilation or a live album is listed and counted, but the first and
+  // the latest album are studio albums: the ones a reader means.
+  const formOf = (title: string) => c.albums?.find((x) => x.title === title)?.form;
+  const studioAlbums = onlyAlbums.filter((r) => !formOf(r.title));
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
   // The album still to come, until one out after its announcement is in the list.
   const next = onlyAlbums.some((r) => c.nextAlbum && r.date.iso >= c.nextAlbum.titled.date) ? undefined : c.nextAlbum;
@@ -135,6 +139,10 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
   const mostCertified = [...onlyAlbums].sort((x, y) => certifiedIn(y) - certifiedIn(x)).find((r) => r.certs.length > 0);
   const oldestFirst = <T,>(xs: readonly T[]) => [...xs].reverse();
   const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
+  const albumDated = (r: { title: string; date: { iso: string } }) => {
+    const form = formOf(r.title);
+    return form ? `${quoted(r.title)} (${r.date.iso.slice(0, 4)}, ${form === "live" ? "a live album" : "a compilation"})` : dated(r);
+  };
   // The songs on screen, for a row that opens with the song's name: those in a
   // series or on a film's soundtrack, and those on the music released with it.
   const songsIn = (where: RegExp) =>
@@ -269,13 +277,13 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     albums: [
       ...ask(
         `How many albums does ${name} have?`,
-        onlyAlbums.length > 0 && `${name} has ${count(onlyAlbums.length, "album", "albums")}: ${listed(oldestFirst(onlyAlbums).map(dated))}.${onlyEps.length > 0 ? ` There ${onlyEps.length === 1 ? "is" : "are"} also ${count(onlyEps.length, "EP", "EPs")}: ${listed(oldestFirst(onlyEps).map(dated))}.` : ""}`,
+        onlyAlbums.length > 0 && `${name} has ${count(onlyAlbums.length, "album", "albums")}: ${listed(oldestFirst(onlyAlbums).map(albumDated))}.${onlyEps.length > 0 ? ` There ${onlyEps.length === 1 ? "is" : "are"} also ${count(onlyEps.length, "EP", "EPs")}: ${listed(oldestFirst(onlyEps).map(dated))}.` : ""}`,
       ),
       ...ask(
         `What is ${whose} latest album?`,
-        onlyAlbums.length > 0 &&
-          `${whose} latest album is ${quoted(onlyAlbums[0].title)}, released ${onlyAlbums[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums[0].date.iso)}.${
-            albums!.rows[0].kind === "ep" ? ` The EP ${song(albums!.rows[0]).replace(/,$/, "")}, came after it, ${albums!.rows[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(albums!.rows[0].date.iso)}.` : ""
+        studioAlbums.length > 0 &&
+          `${whose} latest album is ${quoted(studioAlbums[0].title)}, released ${studioAlbums[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(studioAlbums[0].date.iso)}.${
+            albums!.rows[0].kind === "ep" ? ` The EP ${song(albums!.rows[0])} came after it, ${albums!.rows[0].date.iso.length === 10 ? "on" : "in"} ${fullDate(albums!.rows[0].date.iso)}.` : ""
           }`,
       ),
       ...ask(
@@ -289,7 +297,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
         `What is ${whose} most certified album?`,
         mostCertified && `${whose} most certified album is ${dated(mostCertified)}, certified in ${count(certifiedIn(mostCertified), "country", "countries")}: ${listed(mostCertified.certs.map((x) => `${inWords(x.country)} (${x.label})`))}.`,
       ),
-      ...ask(`What was ${whose} first album?`, onlyAlbums.length > 0 && `${whose} first album was ${quoted(onlyAlbums.at(-1)!.title)}, released ${onlyAlbums.at(-1)!.date.iso.length === 10 ? "on" : "in"} ${fullDate(onlyAlbums.at(-1)!.date.iso)}.`),
+      ...ask(`What was ${whose} first album?`, studioAlbums.length > 0 && `${whose} first album was ${quoted(studioAlbums.at(-1)!.title)}, released ${studioAlbums.at(-1)!.date.iso.length === 10 ? "on" : "in"} ${fullDate(studioAlbums.at(-1)!.date.iso)}.`),
     ],
     collaborations: [
       ...ask(
@@ -306,7 +314,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     streaming: [
       ...ask(
         `What is ${whose} most streamed song on Spotify?`,
-        songsStreamed.length > 0 && `${whose} most streamed song on Spotify is ${song(songsStreamed[0]).replace(/,$/, "")}: ${songsStreamed[0].streams} streams.${songsStreamed[1] ? ` Next is ${song(songsStreamed[1]).replace(/,$/, "")}: ${songsStreamed[1].streams}.` : ""}`,
+        songsStreamed.length > 0 && `${whose} most streamed song on Spotify is ${song(songsStreamed[0]).replace(/,$/, "")}: ${songsStreamed[0].streams} streams.${songsStreamed[1] ? ` Next is ${songsStreamed[1].title === songsStreamed[0].title && !songsStreamed[1].with ? "the solo " : ""}${song(songsStreamed[1]).replace(/,$/, "")}: ${songsStreamed[1].streams}.` : ""}`,
       ),
       ...ask(
         `How many Spotify streams does ${name} have?`,

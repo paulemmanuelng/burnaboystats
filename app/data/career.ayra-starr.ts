@@ -21,6 +21,7 @@ export const ayraStarrCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
+    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
     { date: "2026-10-11", kind: "guest", event: "NFL London Game halftime show", venue: "Tottenham Hotspur Stadium", city: "London", c: "GB", sources: [["BusinessDay", "https://businessday.ng/sports/article/nigerian-afrobeats-star-ayra-starr-makes-nfl-history-with-london-halftime-show/"], ["BellaNaija", "https://www.bellanaija.com/2026/10/watch-ayra-starrs-2026-nfl-halftime-performance/"], ["NotJustOk", "https://notjustok.com/news/ayra-starr-performance-at-nfl-london-halftime-show/"]] },
     { date: "2026-08-21", kind: "festival", event: "All Points East 2026", venue: "Victoria Park", city: "London", c: "GB", sources: [["BellaNaija", "https://www.bellanaija.com/2026/08/ayra-starr-heaven-baby-all-points-east-2026-zayn-performance/"], ["Songkick", "https://www.songkick.com/concerts/43093247-jorja-smith-at-victoria-park"]] },
     { date: "2026-08-14", kind: "headline", status: "unconfirmed", venue: "Vinyl + Thread", city: "Brooklyn", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43365752-ayra-starr-at-vinyl-thread"]] },

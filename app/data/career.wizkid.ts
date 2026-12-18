@@ -30,6 +30,7 @@ export const wizkidCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
+    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
     { date: "2026-12-18", kind: "festival", status: "upcoming", event: "Detty December Fest", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-announced-as-detty-december-fest-2026s-first-headliner/"]] },
     { date: "2026-12-13", kind: "festival", event: "Live Out Loud Music Festival", venue: "Eagle Square", city: "Abuja", c: "NG", soldOut: true, headlined: true, sources: [["Arise News", "https://www.arise.tv/video-wizkids-jam-packed-abuja-concert-raises-concerns-over-security-failures-robbery-allegations/"]] },
     { date: "2026-12-12", kind: "festival", event: "Detty Dezemba Festival", venue: "Laureate Gardens", city: "Nairobi", c: "KE", headlined: true, sources: [["Benin Web TV", "https://beninwebtv.bj/en/wizkid-returns-to-kenyan-stage-after-eight-years-away/"]] },

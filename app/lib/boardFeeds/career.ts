@@ -403,6 +403,10 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
   };
 
   const seoOf = (title: string, description: string): Seo => ({ title, description, shareTitle: title, shareDescription: description, noindex: false });
+  // The first wording that fits: search results cut a title past 60
+  // characters and a description past 160, so a longer artist or guest name
+  // drops to the shorter wording instead of being cut mid-word.
+  const fit = (limit: number, ...wordings: string[]) => wordings.find((w) => w.length <= limit) ?? wordings.at(-1)!;
   const since = Math.min(...c.shows.filter(wasPlayed).map((s) => yearOf(s.date)));
   const guinness = (firsts?.history ?? []).filter((f) => f.claim.startsWith("Guinness World Record for ")).length;
   const toCome = [tours, festivals].some((x) => x && [x, ...("tours" in x ? [...x.tours, x.others, x.guests] : [])].some((l) => l && "unplayed" in l && l.unplayed?.some((r) => r.status === "upcoming")));
@@ -446,7 +450,11 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
       festivals &&
       seoOf(
         `${a.name} Festivals — Every Festival Played & Headlined`,
-        `${count(festivals.shows, "festival show", "festival shows")} by ${a.name} in ${count(festivals.countries, "country", "countries")}${festivalNames.length > 1 ? `, ${listed(festivalNames)} among them` : ""}, newest first, with the ones headlined marked.`,
+        fit(
+          160,
+          `${count(festivals.shows, "festival show", "festival shows")} by ${a.name} in ${count(festivals.countries, "country", "countries")}${festivalNames.length > 1 ? `, ${listed(festivalNames)} among them` : ""}, newest first, with the ones headlined marked.`,
+          `${count(festivals.shows, "festival show", "festival shows")} by ${a.name} in ${count(festivals.countries, "country", "countries")}${festivalNames.length > 0 ? `, ${festivalNames[0]} among them` : ""}, newest first, with the ones headlined marked.`,
+        ),
       ),
     awards:
       awards &&
@@ -469,7 +477,11 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
     collaborations:
       collaborations &&
       seoOf(
-        `${a.name} Collaborations — Songs With ${stars.slice(0, 2).join(", ")}${stars.length > 2 ? " & More" : ""}`,
+        fit(
+          60,
+          `${a.name} Collaborations — Songs With ${stars.slice(0, 2).join(", ")}${stars.length > 2 ? " & More" : ""}`,
+          `${a.name} Collaborations — Songs With ${stars[0]}${stars.length > 1 ? " & More" : ""}`,
+        ),
         `${owner(a.name)} ${count(collaborations.count, "biggest song", "biggest songs")} with other stars, ${listed([...stars.slice(0, 4), ...(stars.length > 4 ? ["more"] : [])])}, with every official chart peak and plaque.`,
       ),
     streaming:

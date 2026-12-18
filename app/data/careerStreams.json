@@ -281,5 +281,136 @@
     "streams": 100833532
    }
   ]
+ },
+ "asake": {
+  "spotify": "3a1tBryiczPAZpgoZN9Rzg",
+  "updated": "2026-12-16",
+  "total": 4846772679,
+  "songs": [
+   {
+    "id": "2qWwuCVeMjF9mUT0S5Iqvl",
+    "title": "Bandana",
+    "streams": 232119507
+   },
+   {
+    "id": "5ZtK8XAVnoaGdBXZWCEVCY",
+    "title": "Lonely At The Top",
+    "streams": 211310056
+   },
+   {
+    "id": "5ycsqezujKrwviU3VFhci1",
+    "title": "Terminator",
+    "streams": 159470050
+   },
+   {
+    "id": "0Q1bMs3xLQiDEeaneehdxv",
+    "title": "Remember",
+    "streams": 149522814
+   },
+   {
+    "id": "1YgIvHDTvi1vosins1jyAC",
+    "title": "Amapiano",
+    "streams": 131856748
+   },
+   {
+    "id": "13VXuHw3O8Yt7VwRIDqSo4",
+    "title": "MMS",
+    "streams": 116682083
+   },
+   {
+    "id": "46gfN72BxmLvACx6Pve4XU",
+    "title": "Dull",
+    "streams": 115829683
+   },
+   {
+    "id": "3Y1hrPPs0FFtXodEE7HkrN",
+    "title": "Happiness (feat. Asake, Gunna)",
+    "streams": 113248722
+   },
+   {
+    "id": "0VjzaXw81JQJM61pzWwP8b",
+    "title": "Nzaza",
+    "streams": 111192984
+   },
+   {
+    "id": "5UwxpuGHkwiojKDaPC5ZNu",
+    "title": "Joha",
+    "streams": 110565958
+   },
+   {
+    "id": "2wgvxtggKVzPkl0smF2UzI",
+    "title": "Organise",
+    "streams": 105432854
+   },
+   {
+    "id": "4k4pdUWX8632g7yByxC3rS",
+    "title": "Sungba (feat. Burna Boy) - Remix",
+    "streams": 104960612
+   }
+  ]
+ },
+ "rema": {
+  "spotify": "46pWGuE3dSwY3bMMXGBvVS",
+  "updated": "2026-12-16",
+  "total": 7031669233,
+  "songs": [
+   {
+    "id": "1s7oOCT8vauUh01PbJD6ps",
+    "title": "Calm Down (with Selena Gomez)",
+    "streams": 2005096499
+   },
+   {
+    "id": "64B8ewx0cEcn6UHwDm33Gm",
+    "title": "Calm Down",
+    "streams": 773428981
+   },
+   {
+    "id": "1lZI1Dt20u4EsIwLmwiTII",
+    "title": "Soweto - Sped Up",
+    "streams": 307711829
+   },
+   {
+    "id": "62xla8336vUnmxTWNzCfRt",
+    "title": "BUBALU",
+    "streams": 269521143
+   },
+   {
+    "id": "0h1bZv4IoNi4Fx7zu6XM7b",
+    "title": "Soundgasm",
+    "streams": 252779685
+   },
+   {
+    "id": "4Z5KKoBGxpJo8YbDcGQXd5",
+    "title": "Secondhand (feat. Rema)",
+    "streams": 231227371
+   },
+   {
+    "id": "1iBWjQ9af9NnUd5xnQDB3k",
+    "title": "Charm",
+    "streams": 221812777
+   },
+   {
+    "id": "0SjQBdIddPvKSWxr8vk6QX",
+    "title": "Dumebi",
+    "streams": 204271764
+   },
+   {
+    "id": "6NOrpcicPUh2eaj8bAD44u",
+    "title": "Baby (Is it a Crime)",
+    "streams": 127035486
+   }
+  ]
+ },
+ "seyi-vibez": {
+  "spotify": "4zmZ8lVLzGc84S4v2B1rLx",
+  "updated": "2026-12-14",
+  "total": 2228495707,
+  "songs": [
+   {
+    "id": "0YeUYYOh25Cn57DKTC8uS4",
+    "title": "GWAGWALADA",
+    "streams": 110867191
+   }
+  ]
  }
 }
