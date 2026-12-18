@@ -38,6 +38,8 @@ import { flagFor } from "../lib/flagFor";
 import { asakeCareer } from "./career.asake";
 import { ayraStarrCareer } from "./career.ayra-starr";
 import { davidoCareer } from "./career.davido";
+import { fireboyDmlCareer } from "./career.fireboy-dml";
+import { omahLayCareer } from "./career.omah-lay";
 import { remaCareer } from "./career.rema";
 import { seyiVibezCareer } from "./career.seyi-vibez";
 import { temsCareer } from "./career.tems";
@@ -174,7 +176,7 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer, [omahLayCareer.slug]: omahLayCareer, [fireboyDmlCareer.slug]: fireboyDmlCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 
@@ -189,6 +191,7 @@ const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Contine
   ID: { name: "Indonesia", continent: "Asia" },
   IL: { name: "Israel", continent: "Asia" },
   JP: { name: "Japan", continent: "Asia" },
+  LU: { name: "Luxembourg", continent: "Europe" },
   ML: { name: "Mali", continent: "Africa" },
   MT: { name: "Malta", continent: "Europe" },
   MW: { name: "Malawi", continent: "Africa" },
