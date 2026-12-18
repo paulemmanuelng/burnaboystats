@@ -215,6 +215,7 @@ export const davidoCareer: Career = {
     { dates: ["2022-06-18"], venue: "House of Blues", city: "Boston", c: "US" },
   ],
   awardSources: {
+    gleams25: ["Gleams Awards on X", "https://x.com/thegleamsawards/status/1989487009250042189"],
     soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Davido"],
     thehea: ["The Headies", "https://theheadies.com/2012-winners/"],
@@ -281,6 +282,12 @@ export const davidoCareer: Career = {
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
+    {
+      ceremony: "Gleams Awards",
+      results: [
+        { year: 2025, category: "Artist of the Year (Africa)", won: true, from: ["gleams25"] },
+      ],
+    },
     {
       ceremony: "The Stars of Africa Excellence Awards",
       results: [
