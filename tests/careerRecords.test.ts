@@ -190,7 +190,7 @@ describe("career records: the biggest shows", () => {
   // venue and city. Its show is listed as unconfirmed; once a report is in,
   // this fails until the night joins the biggest shows.
   const UNREPORTED: Readonly<Record<string, readonly (readonly [string, string, string])[]>> = {
-    davido: [["2025", "Agganis Arena", "Boston"], ["2025", "Merriweather Post Pavilion", "Columbia, MD"]],
+    davido: [["2025", "Agganis Arena", "Boston"]],
     rema: [["2024", "Mitsubishi Electric Halle", "Düsseldorf"], ["2023", "House of Blues", "Boston"]],
   };
 
