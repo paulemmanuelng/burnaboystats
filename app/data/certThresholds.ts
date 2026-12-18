@@ -741,11 +741,12 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     // /compare and the unpriced pin stays ["CO/single"].
     //
     // Gold and Platinum are null because no level for them has been published
-    // anywhere, NOT because the label does not award them — it does (Tyla's
-    // "Jump" carries a Turkish Platinum on Epic Records' plaque, held back in
-    // docs/sweeps/tyla-certifications-v1.md until a Platinum figure exists).
-    // A Turkish Gold or Platinum added before then would surface as "publishes
-    // no Platinum threshold" — price it or ask; never widen the pin.
+    // anywhere, NOT because the label does not award them — it does: Tyla's
+    // "Jump" carries a Turkish Platinum on Epic Records' plaque. Owner's ruling,
+    // 18 Dec 2026: list it without pricing it, as Colombia's single plaques are
+    // listed, so the unpriced pin is ["CO/single", "TR/single"] and its Turkish
+    // half is exactly that one plaque (tests/compareReconciliation.test.ts).
+    // Any other Turkish Gold or Platinum: price it or ask; never widen the pin.
     // sourceUrl: the label's own site, the closest honest link (robots.txt
     // allows all; it carries no thresholds and no register), so its link text
     // names the site, not the level (sourceLinkText).

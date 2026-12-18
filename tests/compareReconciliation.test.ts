@@ -55,14 +55,23 @@ describe("the compare page counts what the certifications pages count", () => {
     }
   });
 
-  it("what cannot be priced is exactly Colombia (no thresholds)", () => {
+  it("what cannot be priced is exactly Colombia (no thresholds) and Tyla's one Turkish Platinum (no Platinum level)", () => {
     // Greece (GR/single, 7 plaques) left this set on 20 Sep 2026 when it was
     // priced at IFPI's June 2013 level and marked ¶, and Poland (PL/single,
     // 8 plaques) on 23 Sep 2026 when ZPAV's złoty were divided by its own 2 zł
     // a single, ¶ too — see certThresholds.ts.
+    // Turkey (TR/single) joined on 18 Dec 2026, on the owner's ruling: Tyla's
+    // "Jump" Platinum, read off Epic Records' plaque, is listed but not priced,
+    // because no Turkish Platinum level is published; Turkey's Diamonds stay
+    // priced. Only that one Turkish plaque may sit here.
     const bodies = new Set<string>();
+    let turkish = 0;
     for (const a of comparableArtists)
-      for (const e of priceArtist(a, { includeNigeria: true, includeFeatures: true }).excluded) bodies.add(`${e.country}/${e.format}`);
-    expect([...bodies].sort()).toEqual(["CO/single"]);
+      for (const e of priceArtist(a, { includeNigeria: true, includeFeatures: true }).excluded) {
+        bodies.add(`${e.country}/${e.format}`);
+        if (e.country === "TR") turkish += e.plaques;
+      }
+    expect([...bodies].sort()).toEqual(["CO/single", "TR/single"]);
+    expect(turkish).toBe(1);
   });
 });

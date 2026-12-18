@@ -542,8 +542,10 @@ export const AFROBEATS_VERIFIED_ON_20 = "2026-10-04";
  *  2025), whose Water line opens "3X DIAMOND TURKEY". `source: "label"`, issuer
  *  "Epic Records"; 75 → 76, and Turkey is her 25th country. Priced on /compare
  *  at Sony Music Türkiye's own 75,000 units a Diamond single (225,000).
- *  The same plaque's Jump "PLATINUM TURKEY" waits for a published Turkish
- *  Platinum level. docs/sweeps/tyla-certifications-v1.md, "7 Oct 2026".
+ *  The same plaque's Jump "PLATINUM TURKEY" went in on the owner's ruling of
+ *  18 Dec 2026 (ON_40): listed, but not priced, because no Turkish Platinum
+ *  level is published, as Colombia's single plaques are listed.
+ *  docs/sweeps/tyla-certifications-v1.md, "7 Oct 2026" and "18 Dec 2026".
  *
  *  Not a re-read: only the plaque photo was read; Tyla's verifiedOn moves to
  *  this constant by the ON_13 bump rule. Superseded by ON_38 (Sony Music
@@ -817,7 +819,8 @@ export const AFROBEATS_VERIFIED_ON_37 = "2026-12-16";
  *
  *  Not a re-read: only the post was read. RiSA's register bars our reader, and
  *  no other register was read for her; her verifiedOn moves to this constant
- *  by the ON_13 bump rule. None of the five is on another artist's board. */
+ *  by the ON_13 bump rule. None of the five is on another artist's board. Superseded by ON_40
+ *  ("Jump" 🇹🇷 Platinum, 18 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_38 = "2026-12-16";
 
 /** Rema and Ayra Starr, 17 Dec 2026. docs/sweeps/targeted-sweep-2026-12-17.md.
@@ -837,6 +840,21 @@ export const AFROBEATS_VERIFIED_ON_38 = "2026-12-16";
  *  America" as a territory with no certifying body, which was wrong. CFC is
  *  none of Burna Boy's registers, so CERTS_VERIFIED_ON does not move. */
 export const AFROBEATS_VERIFIED_ON_39 = "2026-12-17";
+
+/** Tyla — "Jump" 🇹🇷 Platinum, added on the owner's ruling of 18 Dec 2026. It
+ *  is read off the same Epic Records TYLA plaque as "Water" 🇹🇷 3× Diamond
+ *  (ON_21; Getty Images 2206148592, Natasha Campos, Los Angeles, 30 Jan 2025),
+ *  whose Jump line opens "PLATINUM TURKEY". `source: "label"`, issuer "Epic
+ *  Records". No Turkish Platinum level is published anywhere, so the plaque is
+ *  listed but NOT priced on /compare, as Colombia's single plaques are: the
+ *  unpriced pin is now ["CO/single", "TR/single"], its Turkish half exactly
+ *  this one plaque (tests/compareReconciliation.test.ts). 80 → 81; Turkey was
+ *  already hers, so the countries stay 25.
+ *
+ *  Not a re-read: only the plaque photo was read again, in the owner's
+ *  screenshot of 18 Dec 2026; no register was read for her. Her verifiedOn
+ *  moves to this constant by the ON_13 bump rule. */
+export const AFROBEATS_VERIFIED_ON_40 = "2026-12-18";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -2333,7 +2351,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3SozjO3Lat463tQICI9LcE",
     wikipedia: "https://en.wikipedia.org/wiki/Tyla",
     image: "https://i.scdn.co/image/ab6761610000e5eb69719e4164b893213a525d25",
-    verifiedOn: AFROBEATS_VERIFIED_ON_38,
+    verifiedOn: AFROBEATS_VERIFIED_ON_40,
     swept: true,
     chartPublished: { entries: 187, territories: 52, no1s: 3 },
     releases: [
@@ -2379,10 +2397,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       // Water line opens "3X DIAMOND TURKEY". Issuer Epic Records, as the plaque
       // names it. Priced on /compare at the one Turkish level published, Sony
       // Music Türkiye's 75,000 units a Diamond single: 3 × 75,000 = 225,000.
-      // NOT added from the same plaque: Jump's "PLATINUM TURKEY" (no Turkish
-      // Platinum level is published, so it could not be priced — pending in
-      // docs/sweeps/tyla-certifications-v1.md, "7 Oct 2026"); the TYLA album
-      // line names no Turkey. The photo is not committed.
+      // Jump's "PLATINUM TURKEY", from the same plaque, went in on the owner's
+      // ruling of 18 Dec 2026 (see Jump below; ON_40): listed, NOT priced, as no
+      // Turkish Platinum level is published. The TYLA album line names no
+      // Turkey. The photo is not committed.
       { title: "Water", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Diamond", x: 2 }, { c: "FR", level: "Diamond" }, { c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }, { c: "ZA", level: "Platinum", x: 5, body: "Sony Music Africa", source: "label" }, { c: "US", level: "Platinum", x: 4 }, { c: "CA", level: "Platinum", x: 4 }, { c: "PT", level: "Platinum", x: 4 }, { c: "AU", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 4 }, { c: "UK", level: "Platinum", x: 2 }, { c: "CH", level: "Platinum", x: 2 }, { c: "HU", level: "Platinum", x: 2 }, { c: "GR", level: "Platinum", x: 2 }, { c: "AT", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "ES", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NL", level: "Platinum" }, { c: "NO", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "SE", level: "Platinum" }, { c: "DE", level: "Gold" }, { c: "IT", level: "Gold" }, { c: "MX", level: "Gold" }, { c: "NG", level: "Gold" }] }, // ZA ▣: Sony Music Africa plaque, five discs (owner's ruling, 3 Oct 2026); TR ▣: Epic Records' TYLA plaque, "3X DIAMOND TURKEY" (owner's ruling, 7 Oct 2026; see the note above)
       { title: "Push 2 Start", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "BR", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "CA", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "GR", level: "Gold" }, { c: "HU", level: "Gold" }, { c: "UK", level: "Gold" }, { c: "ZA", level: "Gold", body: "Sony Music Africa", source: "label" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
       // ZA (▣), 16 Dec 2026 — the LABEL'S OWN ANNOUNCEMENT, not a register row
@@ -2404,7 +2422,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       // docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026".
       { title: "Chanel", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 2, body: "Sony Music Africa", source: "label", announced: { via: "its own Instagram account", on: "2026-12-08" } }, { c: "US", level: "Gold" }, { c: "AU", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "CH", level: "Gold" }, { c: "BE", level: "Gold" }, { c: "UK", level: "Silver" }] }, // BE: Ultratop 2026 singles list, "10/08/2026: Goud", read 19 Sep 2026; ZA ▣: see the note above
       { title: "Truth or Dare", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1ae9486180d1f50e7dbbb099b1e66825/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", x: 3, body: "Sony Music Africa", source: "label" }, { c: "NZ", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "BR", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "PT", level: "Gold" }, { c: "UK", level: "Silver" }] }, // ZA ▣: Sony Music Africa plaque, three discs (owner's ruling, 3 Oct 2026)
-      { title: "Jump", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label" }, { c: "US", level: "Gold" }, { c: "BR", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
+      { title: "Jump", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label" }, { c: "TR", level: "Platinum", body: "Epic Records", source: "label" }, { c: "US", level: "Gold" }, { c: "BR", level: "Gold" }, { c: "CA", level: "Gold" }, { c: "NZ", level: "Gold" }, { c: "UK", level: "Silver" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026); TR ▣: Epic Records' TYLA plaque, "PLATINUM TURKEY", listed but not priced, as no Turkish Platinum level is published (owner's ruling, 18 Dec 2026; ON_40)
       { title: "Art", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/373ba020e129cca1360301be7dc5701a/500x500-000000-80-0-0.jpg", certs: [{ c: "ZA", level: "Platinum", body: "Sony Music Africa", source: "label" }, { c: "US", level: "Gold" }, { c: "NZ", level: "Gold" }] }, // ZA ▣: Sony Music Africa plaque (owner's ruling, 3 Oct 2026)
       // Four titles certified nowhere else, each named with its tier in Sony Music
       // Africa's video of 8 Dec 2026 (▣, the note above "Chanel"), each wearing

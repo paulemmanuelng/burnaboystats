@@ -71,15 +71,15 @@ describe("homeCodeFor: home is read off the artist's own record", () => {
 describe("certsInScope", () => {
   // 7 Oct 2026: + "Water" 🇹🇷 3× Diamond (Epic Records' plaque, owner's ruling), an international plaque in a new country.
   // 16 Dec 2026: + four 🇿🇦 titles from Sony Music Africa's post of 8 Dec 2026, all at home, so the international view holds.
-  it("Tyla: 80 certifications in 25 countries, 66 international in 24 (her fourteen ZA plaques out)", () => {
+  it("Tyla: 81 certifications in 25 countries, 67 international in 24 (her fourteen ZA plaques out; 80 and 66 until 18 Dec 2026)", () => {
     const tyla = artistBySlug("tyla")!;
     const home = homeCodeFor(tyla.country)!;
     const all = certTotals(certsInScope(tyla.releases, home, "all"));
     const intl = certTotals(certsInScope(tyla.releases, home, "intl"));
-    expect([all.total, all.countries]).toEqual([80, 25]);
-    expect([intl.total, intl.countries]).toEqual([66, 24]);
-    expect(certCountPhrase(all.total, all.countries, ALL_VIEW)).toBe("80 certifications across 25 countries");
-    expect(certCountPhrase(intl.total, intl.countries, INTL)).toBe("66 international certifications across 24 countries");
+    expect([all.total, all.countries]).toEqual([81, 25]);
+    expect([intl.total, intl.countries]).toEqual([67, 24]);
+    expect(certCountPhrase(all.total, all.countries, ALL_VIEW)).toBe("81 certifications across 25 countries");
+    expect(certCountPhrase(intl.total, intl.countries, INTL)).toBe("67 international certifications across 24 countries");
   });
 
   it("a Nigerian artist (Wizkid) loses exactly his NG plaques, and only them", () => {
@@ -303,10 +303,10 @@ describe("creditInScope: the board, from each release's own `kind`", () => {
   // would make it a lead (it is her own single "Show Me Love (with Tyla)");
   // it is one of the three overrides to featured (Paul, 7 Oct 2026), as
   // ChartMasters files it.
-  it("Tyla: 79 as lead artist in 25 countries — “Show Me Love” stays featured (an override)", () => {
+  it("Tyla: 80 as lead artist in 25 countries (79 until 18 Dec 2026) — “Show Me Love” stays featured (an override)", () => {
     const tyla = artistBySlug("tyla")!;
     const t = certTotals(creditInScope(tyla.releases, featuredTitles(tyla), "lead"));
-    expect([t.total, t.countries]).toEqual([79, 25]);
+    expect([t.total, t.countries]).toEqual([80, 25]);
     expect([...featuredTitles(tyla)]).toEqual(["Show Me Love"]);
     expect(tyla.releases.find((r) => r.title === "Show Me Love")?.kind).toBe("Featured appearances");
   });
@@ -340,10 +340,10 @@ describe("certsInView: the two switches compose", () => {
     expect(certsInScope(creditInScope(allItems, burnaFeatured, "lead"), "NG", "intl")).toEqual(both);
   });
 
-  it("Tyla, International + Lead: 65 in 24 countries (“Show Me Love” stays out: an override)", () => {
+  it("Tyla, International + Lead: 66 in 24 countries (65 until 18 Dec 2026; “Show Me Love” stays out: an override)", () => {
     const tyla = artistBySlug("tyla")!;
     const t = certTotals(certsInView(tyla.releases, { home: "ZA", featured: featuredTitles(tyla) }, BOTH));
-    expect([t.total, t.countries]).toEqual([65, 24]);
+    expect([t.total, t.countries]).toEqual([66, 24]);
   });
 
   // BNXN was the example until 7 Oct 2026, when Rule C made "Finesse" and
@@ -478,7 +478,9 @@ describe("every view, pinned per artist", () => {
     // "Is It Love" ZA Gold (Sony Music Africa's post of 8 Dec 2026), lead singles at
     // home, so only the two views that keep South Africa move; "Chanel" ZA Gold ->
     // 2× Platinum in the same post is an upgrade.
-    tyla: { all: [80, 25], homeOff: [66, 24], featOff: [79, 25], bothOff: [65, 24] },
+    // 18 Dec 2026: + "Jump" 🇹🇷 Platinum (Epic Records' plaque, listed unpriced on Paul's ruling), a
+    // lead single outside South Africa, so every view moves by one.
+    tyla: { all: [81, 25], homeOff: [67, 24], featOff: [80, 25], bothOff: [66, 24] },
     // 13 Nov 2026: + "Boom" NO 2× Platinum (IFPI Norway), a featured appearance in a new country.
     // 20 Nov 2026: + "Fever" CA Gold (Music Canada), a lead single, not Nigerian;
     // "Ginger" and "Call Me Every Day" CA Gold → Platinum, upgrades.
@@ -533,9 +535,9 @@ describe("the 'except …' caveat follows the view", () => {
     releases: certsInView(a.releases, { home: homeCodeFor(a.country), featured: new Set(featuredTitlesOf(a.slug)) }, v),
   });
 
-  it("Tyla, all: fourteen in South Africa (nine award, five from one post), one in Turkey and one in France", () => {
+  it("Tyla, all: fourteen in South Africa (nine award, five from one post), two in Turkey and one in France", () => {
     expect(offRegisterPhrase(view(tyla, ALL_VIEW))).toBe(
-      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement"
+      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement"
     );
     expect(offRegisterHold(view(tyla, ALL_VIEW))).toBe("which no register holds");
   });
@@ -546,7 +548,7 @@ describe("the 'except …' caveat follows the view", () => {
   it("Tyla, South Africa left out: Turkey's label plaque and the French post remain", () => {
     for (const v of [INTL, BOTH]) {
       expect(offRegisterPhrase(view(tyla, v))).toBe(
-        "1 certification in Turkey, read from the label's own plaque, and 1 in France, read from SNEP's own announcement",
+        "2 certifications in Turkey, read from the label's own plaque, and 1 in France, read from SNEP's own announcement",
       );
       expect(offRegisterHold(view(tyla, v))).toBe("which no register holds");
     }
@@ -589,7 +591,7 @@ describe("26b: offRegisterPhrase takes the view", () => {
   const tems = artistBySlug("tems")!;
 
   it("Tyla outside South Africa reads Turkey's label plaque and France's one announced plaque", () => {
-    const want = "1 certification in Turkey from the label's own plaque; 1 in France from SNEP's own announcement";
+    const want = "2 certifications in Turkey from the label's own plaque; 1 in France from SNEP's own announcement";
     expect(offRegisterPhrase(tyla, "short", INTL)).toBe(want);
     expect(offRegisterPhrase(tyla, "short", BOTH)).toBe(want);
     expect(offRegisterHold(tyla, INTL)).toBe("which no register holds");

@@ -134,9 +134,10 @@ describe("Turkey and Colombia on /compare", () => {
       ["burna-boy", 75_000],
     ]);
     expect(board.units).toBe(300_000);
-    expect(board.notCounted).toBe(0);
+    expect(board.notCounted).toBe(1); // since 18 Dec 2026: Tyla's "Jump" Platinum, listed but not counted (Turkey publishes no Platinum level; owner's ruling)
     expect(countryCopy(board).description).toBe(
-      "Every Afrobeats plaque awarded in Turkey, priced at Sony Music Türkiye's own Diamond level — 2 artists, 2 plaques, at least 300,000 certified units.",
+      // Since 18 Dec 2026 one of the three ("Jump" Platinum) has no published level.
+      "Every Afrobeats plaque awarded in Turkey — 2 artists, 3 plaques; 2 priced at Sony Music Türkiye's own Diamond level, at least 300,000 certified units.",
     );
   });
 });
@@ -177,7 +178,8 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     expect(certificationRule()).toContain(
       `In Burna Boy's own record, the ${burnaLabelPlaques.length} exceptions are markets with no current public register, where the labels' own plaques stand: “Dai Dai”'s Platinum in Colombia, issued by Sony Music, and “Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye; and a register that holds no row for the title,`,
     );
-    expect(boardLabelPlaques).toContain("Tyla's “Water” 3× Diamond in Turkey, issued by Epic Records");
+    // "Water" 3× Diamond and, since 18 Dec 2026, "Jump" Platinum: one plaque, two certifications.
+    expect(boardLabelPlaques).toContain("Tyla's 2 certifications in Turkey, issued by Epic Records");
     // Both Turkish Diamonds join the off-register count (17 on 7 Oct); one
     // left it on 15 Oct 2026, when IFPI Danmark's register listed "Dai Dai"'s
     // Danish Gold (29.09.2026) and it became a register row. Ten more joined on
@@ -194,22 +196,30 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     // One more on 18 Dec 2026: Davido's "Nakupenda" 2× Platinum in Nigeria, from
     // TurnTable's own news article of 23 Nov 2026 (the register's row is Gold).
     const ADDED_18_DEC_ANNOUNCED = 1;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED);
+    // + 1 on 18 Dec 2026: Tyla's "Jump" 🇹🇷 Platinum, Epic Records' plaque (owner's ruling).
+    const ADDED_18_DEC_LABEL = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL);
   });
 });
 
 describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
-  it("is a label plaque naming Epic Records, and her only Turkish plaque (Jump's Platinum waits)", () => {
+  it("is a label plaque naming Epic Records; since 18 Dec 2026 Jump's Platinum, from the same plaque, sits beside it, listed but not priced", () => {
     const tr = tyla.releases.flatMap((r) => r.certs.filter((c) => c.c === "TR").map((c) => ({ title: r.title, ...c })));
-    expect(tr).toEqual([{ title: "Water", c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" }]);
+    expect(tr).toEqual([
+      { title: "Water", c: "TR", level: "Diamond", x: 3, body: "Epic Records", source: "label" },
+      { title: "Jump", c: "TR", level: "Platinum", body: "Epic Records", source: "label" },
+    ]);
   });
 
-  it("76 plaques across 25 countries (80 since 16 Dec 2026); the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,115 since 16 Dec, 1,117 since 17 Dec)", () => {
+  it("76 plaques across 25 countries (80 since 16 Dec 2026, 81 since 18 Dec 2026); the board 1,089 (1,092 since 4 Nov 2026, 1,095 since 11 Nov, 1,096 since 13 Nov, 1,102 since 14 Nov, 1,103 since 15 Nov, 1,104 since 20 Nov, 1,107 since 21 Nov, 1,108 since 23 Nov, 1,109 since 13 Dec, 1,115 since 16 Dec, 1,117 since 17 Dec, 1,120 since 18 Dec)", () => {
     // + 4 on 16 Dec 2026: "Is It", "She Did It Again", "That Girl" and "Is It
     // Love" 🇿🇦 (docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026"); "Chanel"
     // 🇿🇦 Gold → 2× Platinum in the same post adds none.
     const TYLA_16_DEC = 4;
-    expect(certCount(tyla)).toBe(SHIPPED_TYLA + 1 + TYLA_16_DEC);
+    // + 1 on 18 Dec 2026: "Jump" 🇹🇷 Platinum, read off the same Epic Records plaque as
+    // "Water", listed but not priced (owner's ruling).
+    const TYLA_18_DEC = 1;
+    expect(certCount(tyla)).toBe(SHIPPED_TYLA + 1 + TYLA_16_DEC + TYLA_18_DEC);
     expect(boardCountryCount(tyla)).toBe(25);
     // + 3 on 4 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-04.md): Ayra Starr's
     // "Commas" 🇫🇷 Or and Tems's "Raindance" 🇪🇸 Oro and 🇩🇪 Gold.
@@ -260,7 +270,7 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // both from CFC's own list.
     const ADDED_17_DEC = 2;
     // + 2 on 18 Dec 2026: CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026.
-    const ADDED_18_DEC = 2;
+    const ADDED_18_DEC = 2 + TYLA_18_DEC; // and Tyla's "Jump" 🇹🇷 Platinum the same day
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
       SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC,
     );
@@ -268,7 +278,7 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
 
   it("her page names Turkey apart from South Africa: a different label's award", () => {
     expect(offRegisterPhrase(tyla)).toBe(
-      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 1 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
+      "14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement",
     );
     // Negative control: one label group across both countries, which the
     // grouping by kind alone produced — one award, one label, neither true.

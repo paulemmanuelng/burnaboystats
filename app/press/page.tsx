@@ -144,7 +144,7 @@ const unitsProse = (link: string) => (
     published, a level or rate from an older rulebook — or is today&apos;s level at a
     body that has since raised it, in the words the{" "}
     <Link href={siteHref("/compare")} className={link}>comparison tool</Link> prints beside
-    the same figure. Units are blank only where a body publishes no threshold at all,
+    the same figure. Units are blank only where a body publishes no threshold for the tier,
     and unpriced_reason says why. The source column says what each certification was read
     from: a register row, a label&apos;s own plaque or the certifying body&apos;s own
     announcement. Nigeria&apos;s TCSN register is request-based, so a
