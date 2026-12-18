@@ -252,7 +252,7 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
         `How many countries has ${name} performed in?`,
         places && `${name} has played ${count(places.shows, "show", "shows")} in ${count(places.count, "country", "countries")}, the most in ${listed(placeRows.slice(0, 3).map((x) => `${inWords(x.name)} (${x.shows})`))}. Only ${whose} own headline and festival shows count, and only where a report says the show was played.`,
       ),
-      ...ask(`Which African countries has ${name} performed in?`, africa && `${name} has performed in ${count(africa.countries.length, "African country", "African countries")}: ${listed(africa.countries.map((x) => inWords(x.name)))}.`),
+      ...ask(`Which African countries has ${name} performed in?`, africa && `${name} has played shows in ${count(africa.countries.length, "African country", "African countries")} on this page: ${listed(africa.countries.map((x) => inWords(x.name)))}.`),
     ],
     festivals: [
       ...ask(`Which festivals has ${name} headlined?`, headlined.length > 0 && `${name} has headlined ${count(headlined.length, "festival", "festivals")}, ${headlined.length > 6 ? "among them " : ""}${listed(headlined.slice(0, 6))}.`),
