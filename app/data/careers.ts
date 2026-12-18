@@ -81,6 +81,10 @@ export type CareerAwardResult = {
   /** The song or the album it was for, if one was named. */
   work?: string;
   won: boolean;
+  /** The nomination is in and the ceremony is still to come: `won` stays
+   *  false until it has been held, and it is not a nomination that didn't
+   *  win. Clear it, and set `won`, once the result is out. */
+  pending?: true;
   /** Keys of the artist's `awardSources`. */
   from: readonly string[];
 };

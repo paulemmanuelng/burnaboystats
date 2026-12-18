@@ -274,6 +274,10 @@ export const temsCareer: Career = {
     notjus8: ["notjustOK", "https://notjustok.com/news/list-of-winners-17th-edition-of-the-headies-awards/"],
     pulse4: ["Pulse Nigeria", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-winners-list-for-the-17th-headies-awards-2025042809123282509"],
     pulse5: ["The Headies", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-nominations-list-for-the-17th-headies-awards-2025021215214372549"],
+    grammy9: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
+    grammy10: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rb-solo-performance/2027/"],
+    grammy11: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rb-song/2027/"],
+    grammy12: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
   },
   awards: [
     {
@@ -398,6 +402,10 @@ export const temsCareer: Career = {
         { year: 2025, category: "Best African Music Performance", work: "Love Me JeJe", won: true, from: ["grammy7", "list"] },
         { year: 2025, category: "Best Global Music Album", work: "Born in the Wild", won: false, from: ["grammy8", "list"] },
         { year: 2025, category: "Best R&B Song", work: "Burning", won: false, from: ["grammy4", "list", "list"] },
+        { year: 2027, category: "Best African Music Performance", work: "Big Daddy", won: false, pending: true, from: ["grammy9"] },
+        { year: 2027, category: "Best R&B Solo Performance", work: "What You Need", won: false, pending: true, from: ["grammy10"] },
+        { year: 2027, category: "Best R&B Song", work: "What You Need", won: false, pending: true, from: ["grammy11"] },
+        { year: 2027, category: "Best Global Music Album", work: "Love Is A Kingdom", won: false, pending: true, from: ["grammy12"] },
       ],
     },
     {
