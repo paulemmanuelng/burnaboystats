@@ -450,7 +450,7 @@ describe("career records: the feed", () => {
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
     expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
     expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
-    expect(a("How many countries has Wizkid performed in?")).toContain(`${feed.places!.shows} shows in ${feed.places!.count} countries`);
+    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. This page counts ${feed.places!.shows} shows`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);

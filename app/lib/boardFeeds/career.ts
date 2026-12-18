@@ -445,7 +445,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
         `${owner(a.name)} Biggest Shows — Tickets & Box Office`,
         `${owner(a.name)} biggest shows, with the tickets and money taken where reported${biggest.top ? `, led by ${biggest.top.tickets} tickets at ${biggest.top.venue}, ${biggest.top.city} in ${biggest.top.year}` : ""}.`,
       ),
-    places: places && seoOf(`Where ${a.name} Has Performed — ${count(places.count, "Country", "Countries")}`, `${count(places.count, "country", "countries")} ${a.name} has played, with the cities and the number of shows in each: ${count(places.shows, "show", "shows")} checked against a report.`),
+    places: places && seoOf(`Where ${a.name} Has Performed — ${places.count}+ ${places.count === 1 ? "Country" : "Countries"}`, `The countries and cities ${a.name} has played, with the number of shows in each: ${count(places.shows, "show", "shows")} in ${count(places.count, "country", "countries")}, each checked against a report.`),
     festivals:
       festivals &&
       seoOf(
