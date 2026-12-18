@@ -15,6 +15,10 @@ export type CareerStreams = {
   /** Every stream of every song the artist is credited on. */
   total: number;
   songs: readonly { id: string; title: string; streams: number }[];
+  /** kworb's total by page date, the last 14 the run has seen (scripts/stats-lib.mjs, totalsByDay). */
+  totals?: Readonly<Record<string, number>>;
+  /** kworb's total on the day after a ChartMasters reading's last day, pinned once a run read that page (scripts/stats-lib.mjs, pairedTotal). */
+  paired?: { day: string; total: number };
 };
 
 export const careerStreams: Readonly<Record<string, CareerStreams | undefined>> = readings;
