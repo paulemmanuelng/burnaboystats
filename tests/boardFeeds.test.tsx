@@ -302,6 +302,7 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ["/afrobeats/wizkid/career/timeline", "timeline"],
       ["/afrobeats/wizkid/career/film-tv", "film-tv"],
       ["/afrobeats/wizkid/career/brands-honours", "brands-honours"],
+      ...hub("davido"),
       ...hub("rema"),
       ...hub("tems"),
       ...hub("tyla"),
@@ -309,9 +310,9 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ...hub("asake", PARTS.filter((p) => p !== "brands-honours")),
       ...hub("seyi-vibez", PARTS.filter((p) => p !== "biggest-shows" && p !== "film-tv")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "rema", "tems", "tyla", "ayra-starr", "asake", "seyi-vibez"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "seyi-vibez"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["wizkid", "rema", "tems", "tyla", "ayra-starr", "asake", "seyi-vibez"]);
+    expect(withCareer).toEqual(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "seyi-vibez"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });

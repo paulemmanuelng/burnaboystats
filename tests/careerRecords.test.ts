@@ -190,6 +190,7 @@ describe("career records: the biggest shows", () => {
   // venue and city. Its show is listed as unconfirmed; once a report is in,
   // this fails until the night joins the biggest shows.
   const UNREPORTED: Readonly<Record<string, readonly (readonly [string, string, string])[]>> = {
+    davido: [["2025", "Agganis Arena", "Boston"]],
     rema: [["2024", "Mitsubishi Electric Halle", "Düsseldorf"], ["2023", "House of Blues", "Boston"]],
   };
 
@@ -251,6 +252,7 @@ describe("career records: the albums and the shared songs, against the board's l
       tems: ["Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     tyla: ["Art", "Bliss", "Breathe Me", "Chanel", "Double Blind", "Is It", "Is It Love", "Mr. Nonchalant", "Push 2 Start", "Safer", "That Girl", "Truth or Dare", "Water"],
     "ayra-starr": ["All the Love", "Amina", "Away", "Birds Sing of Money", "Bloody Samaritan", "Commas", "Control", "Dangerous", "Fashion Killer", "Hot Body", "Jazzy's Song", "Lagos Love Story", "Midnight in New York", "Misunderstood", "Rhythm & Blues", "Rush", "Sability", "Tornado", "Treasure", "Where Do We Go"],
+    davido: ["10 Kilo", "Activate (Stonebwoy & Davido)", "Activate (Stonebwoy ft. Davido)", "Alaska", "All (Rexxie ft. Davido)", "Already Falling", "Anything", "Assurance", "Away", "Baddest Boy", "Be There Still", "Bum Bum (PaBrymo ft. Davido)", "CFMF", "Constantly", "Dodo", "Don't Know", "E Pain Me", "Easy On Me (Logos Olori & Davido)", "Fall", "Feel", "FEM", "Fem", "Five By Alhanislam", "For the Road", "Godfather", "Guide", "Heaven", "If", "Jowo", "Julie", "Lately", "LCND", "Magician (Morravey & Davido)", "Maserati (Remix) (Olakira ft. Davido)", "Nuttin Dey", "On the Road", "Over Dem", "Precision", "Risky / Risk", "Something Fishy", "Sunlight", "Very Special", "Yebo Lapho", "Zanzibar"],
     "seyi-vibez": ["234", "40 BTC", "90's", "Abu Dhabi", "Accidentally", "Akpan Akpari", "Alafia", "Alaska", "Albert Einstein", "All The Time", "Alubarika", "AMA", "Ama", "Amdallah", "Apala Interlude", "BACK 2 U", "Bad Type", "Bank Of America", "BD Baby", "Big Vibe", "Billion Dollar", "Blacka Rhythm", "Bullion Van", "C Major", "Cana", "Casablanca", "Cash", "Catalyst", "Chance (Na Ham)", "Dejavu", "Diamonds", "Different Pattern", "Doha", "El Jaja", "Flakky", "For the Gods", "For The Gods", "FUJI HOUSE", "Fuji House", "Fuji Interlude", "Fuji Moto", "FUJI MOTO (single)", "G.O.A.T", "Gangsta", "Gangsta (original)", "Go Low", "GOD", "God Sent", "GTA", "HAPPY SONG", "Happy Song", "Hat-Trick", "HOW ARE YOU", "How Are You", "Hushpuppi", "Ife", "IG Story", "Ilome", "IQ", "Karma", "Kingdom", "Kun Faya Kun (Be and It Is)", "Kun Faya Kun (Be And It Is)", "Lagos", "Man of the Year", "Man Of The Year", "Manchester", "MARIO KART", "Mario Kart", "Melanin", "Migos", "NSNV", "Oble (Original)", "Ogochukwu", "Over Sabi", "Pansa", "Para Boi", "Pressure", "Professor", "Professor Peller", "Psalm 23", "Santorini", "Saro", "SHAOLIN", "Shaolin", "Shazam", "Superstar", "Today", "Tortoise Mambo", "Trumpet", "UNIVERSE", "Universe", "Volume"],
     rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "VILLAIN", "Woman", "YAYO", "Yayo"],
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
@@ -379,8 +381,8 @@ describe("career records: the feed", () => {
   });
 
   it("no card for an artist without career records", async () => {
-    const davido = (await (await artistRoute(req("/api/v1/board/davido"), params("davido"))).json()) as { data: { careerCard: unknown } };
-    expect(davido.data.careerCard).toBeNull();
+    const olamide = (await (await artistRoute(req("/api/v1/board/olamide"), params("olamide"))).json()) as { data: { careerCard: unknown } };
+    expect(olamide.data.careerCard).toBeNull();
   });
 
   it("every show of the artist's own that was played is on Places performed, and on Tours or Festivals", () => {
@@ -448,7 +450,7 @@ describe("career records: the feed", () => {
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
     expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
     expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
-    expect(a("How many countries has Wizkid performed in?")).toContain(`${feed.places!.shows} shows in ${feed.places!.count} countries`);
+    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. This page counts ${feed.places!.shows} shows`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
@@ -620,9 +622,9 @@ describe("career records: the feed", () => {
   });
 
   it("the route answers an artist without career records with the JSON 404", async () => {
-    const res = await careerRoute(req("/api/v1/board/davido/career"), params("davido"));
+    const res = await careerRoute(req("/api/v1/board/olamide/career"), params("olamide"));
     expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/davido/career" });
+    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/olamide/career" });
   });
 });
 
