@@ -254,6 +254,8 @@ export const remaCareer: Career = {
     grammy: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2025/"],
     pulse3: ["The Headies", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-nominations-list-for-the-17th-headies-awards-2025021215214372549"],
     pulse4: ["Pulse Nigeria", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-winners-list-for-the-17th-headies-awards-2025042809123282509"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -483,6 +485,13 @@ export const remaCareer: Career = {
       ceremony: "Swiss Music Awards",
       results: [
         { year: 2024, category: "Best Hit International", work: "Calm Down", won: false, from: ["watson", "en15"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],

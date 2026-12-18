@@ -210,6 +210,8 @@ export const tylaCareer: Career = {
     en2: ["Wikipedia", "https://en.wikipedia.org/wiki/2024_Telecel_Ghana_Music_Awards"],
     grammy: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2024/"],
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2026/"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -445,6 +447,7 @@ export const tylaCareer: Career = {
         { year: 2025, category: "Best Music Video", work: "Push 2 Start", won: false, from: ["list"] },
         { year: 2025, category: "Best Viral Breakthrough Song", work: "Water", won: false, from: ["list"] },
         { year: 2025, category: "International Artist of the Year", won: false, from: ["list"] },
+        { year: 2026, category: "Best International Act", won: true, from: ["uma26", "uma26n"] },
       ],
     },
     {

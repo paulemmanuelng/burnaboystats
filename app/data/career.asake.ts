@@ -132,6 +132,8 @@ export const asakeCareer: Career = {
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2025/"],
     pulse3: ["Pulse Nigeria", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-winners-list-for-the-17th-headies-awards-2025042809123282509"],
     g27bamp: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -249,6 +251,12 @@ export const asakeCareer: Career = {
       ceremony: "BRIT Awards",
       results: [
         { year: 2024, category: "International Artist of the Year", won: false, from: ["musici", "notjus2", "en4", "list"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],

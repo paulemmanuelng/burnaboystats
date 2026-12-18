@@ -214,6 +214,8 @@ export const ayraStarrCareer: Career = {
     eaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-as-davido-burna-boy-ayra-starr-sweep-top-honors-at-2025-eaea-awards/"],
     grammy3: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
     grammy4: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -392,6 +394,14 @@ export const ayraStarrCareer: Career = {
       ceremony: "Entertainment Arts Excellence Awards",
       results: [
         { year: 2025, category: "Best Continental Female Artist (Africa)", won: true, from: ["eaea25"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Afrobeats Act", won: true, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best International Act", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],
