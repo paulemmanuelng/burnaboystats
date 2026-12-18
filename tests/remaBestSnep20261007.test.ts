@@ -26,7 +26,9 @@ const best = rema.charts.find((r) => r.title === "Best" && r.kind === "Singles")
 describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
   it("is one French single row, filed under the plain title", () => {
     expect(best).toBeTruthy();
-    expect(best!.entries.map((e) => [e.c, e.peak])).toEqual([["FR", 30]]);
+    // 18 Dec 2026: TurnTable's Top 100 charted it in Nigeria too (No. 80, from
+    // 1 Oct 2026), on the same row (docs/sweeps/turntable-refresh-2026-12-18.md).
+    expect(best!.entries.map((e) => [e.c, e.peak])).toEqual([["FR", 30], ["NG", 80]]);
   });
 
   it("carries an open-run note dated to the read, naming the chart's own credit", () => {
@@ -38,8 +40,9 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
   });
 
   it("moves entries only: France was already his and No. 30 is not a No. 1", () => {
-    expect(rema.chartPublished).toEqual({ entries: 161, territories: 55, no1s: 17 });
-    expect(chartEntries(rema)).toBe(161);
+    // 161 at the French read; 162 since the Nigerian entry of 18 Dec 2026.
+    expect(rema.chartPublished).toEqual({ entries: 162, territories: 55, no1s: 17 });
+    expect(chartEntries(rema)).toBe(162);
     expect(chartTerritories(rema)).toBe(55);
     expect(chartNo1s(rema)).toBe(17);
     const withoutBest = rema.charts.filter((r) => r !== best);
@@ -73,7 +76,7 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
   it("dates both chart-printing pages to the read, without moving verifiedOn", () => {
     // 16 Dec 2026: his Russian row ("Calm Down", 16) names TopHit's radio chart,
     // so his pages were edited again, with no read behind it.
-    expect(AFROBEATS_EDITED_ON.rema).toBe("2026-12-16");
+    expect(AFROBEATS_EDITED_ON.rema).toBe("2026-12-18");
     // The 7 Oct chart edit stamped both pages 2026-10-07 and left verifiedOn at
     // 2026-09-25. Paul's hand read of RiSA on 11 Nov 2026 ("Baby (Is It A
     // Crime)" 🇿🇦 Gold) moved verifiedOn past the edit, so the pages take that
@@ -86,9 +89,10 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
     // Nov 2026 ("Calm Down" 🇩🇰 2× Platinum, AFROBEATS_VERIFIED_ON_34); and
     // CFC's list for Central America, read 17 Dec 2026 ("Bubalu" Platinum,
     // AFROBEATS_VERIFIED_ON_39), past the 16 Dec edit too.
-    expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-12-16");
+    expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-12-18");
     expect(rema.verifiedOn).toBe("2026-12-17");
-    expect(chartPageStamp(rema)).toBe("2026-12-17");
+    // The TurnTable refresh of 18 Dec 2026 (his "Best" NG No. 80) dates it past that.
+    expect(chartPageStamp(rema)).toBe("2026-12-18");
   });
 
   it("negative control: the lines that shipped before the read are gone", () => {

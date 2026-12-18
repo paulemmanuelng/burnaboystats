@@ -191,7 +191,10 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     const ADDED_14_NOV_ANNOUNCED = 10;
     const ADDED_9_DEC_ANNOUNCED = 1;
     const ADDED_16_DEC_LABEL = 4;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL);
+    // One more on 18 Dec 2026: Davido's "Nakupenda" 2× Platinum in Nigeria, from
+    // TurnTable's own news article of 23 Nov 2026 (the register's row is Gold).
+    const ADDED_18_DEC_ANNOUNCED = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED);
   });
 });
 

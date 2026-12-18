@@ -158,7 +158,10 @@ describe("the Afrobeats board", () => {
     expect(boardPeak("omah-lay", "Attention", "NG")).toBe(4);
     expect(boardPeak("victony", "Holy Father", "NG")).toBe(2);
     expect(boardPeak("asake", "Palazzo (SPINALL & Asake)", "NG")).toBe(2);
-    expect(boardPeak("kizz-daniel", "Owo Oluwa", "NG")).toBe(8);
+    // "Owo Oluwa" is one 2026 run, from 17 Sep at No. 81: this sweep read No. 8
+    // (24 Sep), and TurnTable's Top 100 took it to No. 3 on 8 Oct, recorded by
+    // the TurnTable refresh of 18 Dec 2026 (docs/sweeps/turntable-refresh-2026-12-18.md).
+    expect(boardPeak("kizz-daniel", "Owo Oluwa", "NG")).toBe(3);
   });
 
   it("the Nigeria backfill, with disambiguated titles where an album shares the name", () => {

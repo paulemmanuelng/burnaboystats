@@ -422,8 +422,11 @@ describe("every board: one record, counted once — and only one", () => {
       unitsForCert({ c: "NZ", level: "Platinum", x: 5 }, "single").units! - unitsForCert({ c: "NZ", level: "Platinum", x: 4 }, "single").units!;
     // One step is one Platinum single at RMNZ's level (N× is priced N × Platinum).
     expect(calmDownNzStep).toBe(unitsForCert({ c: "NZ", level: "Platinum" }, "single").units);
+    // 18 Dec 2026: Davido's "Nakupenda" Gold -> 2× Platinum in Nigeria, from
+    // TurnTable's own news article of 23 Nov 2026: one board, no new plaque.
+    const nakupendaStep = unitsForCert({ c: "NG", level: "Platinum", x: 2 }, "single").units! - unitsForCert({ c: "NG", level: "Gold" }, "single").units!;
     expect(changed).toEqual({
-      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep, units: 70_500_000 + ngNew + ngUp + withYouStep, shared: 71, plaques: 672 + 6 },
+      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep, units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep, shared: 71, plaques: 672 + 6 },
       US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum, shared: 4, plaques: 46 + 1 },
       UK: { lines: 43_620_000 + 2 * bpiSilverSingle, units: 41_420_000 + 2 * bpiSilverSingle, shared: 8, plaques: 93 + 2 },
       FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!), shared: 1, plaques: 59 + 1 },
@@ -552,7 +555,7 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     const uk = countryCopy(priceCountry("UK"));
     // 672 -> 678 and +1,387,500 on 14 Nov 2026: TurnTable's own articles (Paul's
     // ruling) — six new Nigerian records and three upgrades (the test above).
-    expect(ng.description).toContain("20 artists, 678 plaques, at least 71,887,500 certified units.");
+    expect(ng.description).toContain("20 artists, 678 plaques, at least 72,037,500 certified units.");
     // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
     // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
     expect(uk.description).toContain("17 artists, 95 plaques, at least 41,820,000 certified units.");

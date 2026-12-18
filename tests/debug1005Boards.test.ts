@@ -131,7 +131,7 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
     const tail = (n: string) =>
       `${n} more ${n === "One" ? "comes" : "come"} from TurnTable's own news site, at a tier the register shows lower or not at all.`;
     expect(faq("tems", /TurnTable/)).toContain(`search Tems's name to see it. ${tail("One")}`);
-    expect(faq("davido", /TurnTable/)).toContain(`which the register does not list. ${tail("Two")}`);
+    expect(faq("davido", /TurnTable/)).toContain(`which the register does not list. ${tail("Three")}`);
     expect(faq("asake", /TurnTable/)).toContain(`search Asake's name to see them. ${tail("Two")}`);
     // Negative control: Seyi Vibez holds no article plaque, and his answer ends
     // where it always did.
@@ -212,7 +212,7 @@ describe("compareIn-01: Tyla & Wizkid's 'Dynamite' is one Nigerian record", () =
     expect(dynamite.map((r) => r.holders.map((h) => h.artist.slug).sort())).toEqual([["tyla", "wizkid"]]);
     // 70,500,000 / 672 until 14 Nov 2026, when TurnTable's own articles (Paul's
     // ruling) added six Nigerian records and lifted three: +1,387,500 units.
-    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 71_887_500, plaques: 678, shared: 71 });
+    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 72_037_500, plaques: 678, shared: 71 });
     // Negative control: the figures the live board printed.
     expect(ng.plaques).not.toBe(673);
     expect(ng.units).not.toBe(70_550_000);

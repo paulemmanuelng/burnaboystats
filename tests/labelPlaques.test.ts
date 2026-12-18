@@ -194,7 +194,8 @@ describe("body announcements the register omits are exactly the ruled ones", () 
   // Two rulings: SNEP's own post for Tyla's album (3 Oct 2026), and, since 14 Nov
   // 2026, TurnTable's own news articles for TCSN tiers its register shows no row
   // for, or a lower one (Paul's ruling; docs/sweeps/targeted-sweep-2026-11-14.md):
-  // nine Nigerian records, "With You" on two boards. "Fem" is the cautious
+  // nine Nigerian records, "With You" on two boards, and a tenth since 18 Dec
+  // 2026 (Davido's "Nakupenda" 2×, its article of 23 Nov). "Fem" is the cautious
   // reading of two articles (Platinum, not 2×); "Work of Art" the stated 9×.
   // A third since 9 Dec 2026: SNEP's own X post for Ayra Starr's "No Love"
   // Diamant (23 Sep 2024), where SNEP's register holds the row at Or (Paul's
@@ -202,7 +203,7 @@ describe("body announcements the register omits are exactly the ruled ones", () 
   const SNEP_POSTS: Record<string, string[]> = { tyla: ["Tyla · FR Gold"], "ayra-starr": ["No Love · FR Diamond"] };
   const TCSN_ARTICLES: Record<string, string[]> = {
     tems: ["Raindance · NG 2× Platinum"],
-    davido: ["With You · NG 5× Platinum", "Fem · NG Platinum", "B4 B4 · NG Silver"],
+    davido: ["With You · NG 5× Platinum", "Fem · NG Platinum", "B4 B4 · NG Silver", "Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan) · NG 2× Platinum"],
     "omah-lay": ["With You · NG 5× Platinum"],
     bnxn: ["The Game Needs Us - EP · NG Silver", "Back Outside · NG Platinum"],
     "ayra-starr": ["treat u right · NG Gold"],
@@ -220,10 +221,10 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     const ng = afrobeatsArtists.flatMap((a) =>
       a.releases.flatMap((r) => r.certs.filter((c) => c.source === "announcement" && c.c === "NG").map((c) => ({ a: a.slug, r: r.title, c }))),
     );
-    expect(ng).toHaveLength(10);
+    expect(ng).toHaveLength(11);
     for (const { a, r, c } of ng) {
       expect(c.announced?.via, `${a} · ${r}`).toBe("its own news site");
-      expect(c.announced?.on, `${a} · ${r}`).toMatch(/^2026-(0[6-9]|10)-\d{2}$/);
+      expect(c.announced?.on, `${a} · ${r}`).toMatch(/^2026-(0[6-9]|1[01])-\d{2}$/);
       expect(c.body, `${a} · ${r}`).toBeUndefined();
       expect(certProvenance(c), `${a} · ${r}`).toMatch(/^announced on its own news site, \d{1,2} \w{3} 2026$/);
     }
@@ -423,8 +424,9 @@ describe("the hub tile and the methodology card name what stands without a regis
     // until 14 Nov 2026, when TurnTable's own articles (Paul's ruling) added ten;
     // 23 until 9 Dec 2026, when SNEP's own post for Ayra Starr's "No Love"
     // Diamant (Paul's ruling) added one; 24 until 16 Dec 2026, when Sony Music
-    // Africa's post of 8 Dec added four titles of Tyla's.
-    expect(swept).toBe(28);
+    // Africa's post of 8 Dec added four titles of Tyla's; 28 until 18 Dec 2026,
+    // when TurnTable's article of 23 Nov lifted Davido's "Nakupenda" to 2× Platinum.
+    expect(swept).toBe(29);
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -463,7 +465,8 @@ describe("the hub tile and the methodology card name what stands without a regis
       "Tyla's 14 certifications in South Africa from Sony Music Africa — 9 on its own plaques and 5 announced on its own Instagram account, 8 Dec 2026 (“Chanel” 2× Platinum, “Is It” Platinum, “She Did It Again” Gold, “That Girl” Gold and “Is It Love” Gold)",
       "Tyla's “Water” 3× Diamond in Turkey, issued by Epic Records",
     ]);
-    // In board order. TurnTable's ten since 14 Nov 2026 (Paul's ruling).
+    // In board order. TurnTable's ten since 14 Nov 2026 (Paul's ruling), and
+    // Davido's "Nakupenda" since 18 Dec 2026.
     const tcsn = (who: string, what: string, on: string) =>
       `${who} ${what} in Nigeria, announced by TurnTable (TCSN) on its own news site, ${on}, and not in its database`;
     expect(boardAnnouncements).toEqual([
@@ -472,6 +475,7 @@ describe("the hub tile and the methodology card name what stands without a regis
       tcsn("Davido's", "“With You” 5× Platinum", "23 Aug 2026"),
       tcsn("Davido's", "“Fem” Platinum", "23 Aug 2026"),
       tcsn("Davido's", "“B4 B4” Silver", "23 Aug 2026"),
+      tcsn("Davido's", "“Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)” 2× Platinum", "23 Nov 2026"),
       tcsn("Tems's", "“Raindance” 2× Platinum", "15 Oct 2026"),
       "Tyla's “Tyla” Gold in France, announced by SNEP on its own X account, 6 Apr 2026, and not in its database",
       tcsn("Ayra Starr's", "“treat u right” Gold", "23 Aug 2026"),
@@ -524,13 +528,13 @@ describe("the country filter chip says when a country's plaques are not register
   // that are not register rows on six boards. The body's name carries its own
   // brackets, so the count's pair follows the name without them.
   it("Nigeria's chip takes one pair of brackets, not two", () => {
-    expect(chip("davido", "NG")).toBe("Nigeria — TurnTable (3 not register rows)");
+    expect(chip("davido", "NG")).toBe("Nigeria — TurnTable (4 not register rows)");
     expect(chip("tems", "NG")).toBe("Nigeria — TurnTable (1 not a register row)");
     expect(chip("asake", "NG")).toBe("Nigeria — TurnTable (2 not register rows)");
     // With no bracket after it, the body keeps its full name.
     expect(chip("wizkid", "NG")).toBe("Nigeria — TurnTable (TCSN)");
     // Negative control: the chip as PR #540's first push built it.
-    expect(chip("davido", "NG")).not.toBe("Nigeria — TurnTable (TCSN) (3 not register rows)");
+    expect(chip("davido", "NG")).not.toBe("Nigeria — TurnTable (TCSN) (4 not register rows)");
   });
 
   // Tyla's ZA chip now takes the mixed-kind branch, so the single-kind wording
