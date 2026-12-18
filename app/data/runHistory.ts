@@ -2140,7 +2140,7 @@
     "date": "2026-12-18",
     "release": "Dai Dai",
     "platform": "Spotify",
-    "position": 142
+    "position": 151
   },
   {
     "date": "2026-12-18",

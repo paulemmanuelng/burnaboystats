@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-18";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T12:53Z";
+  export const liveChartsBuiltAt = "2026-12-18T22:04Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -62,34 +62,28 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 2,
+            "movement": 133
+          },
+          {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 39,
+            "position": 40,
             "movement": 2
           },
           {
             "country": "CV",
             "name": "Cape Verde",
             "position": 46,
-            "movement": -5
+            "movement": 1
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 61,
             "movement": 1
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 96,
-            "movement": -2
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 147,
-            "movement": -9
           }
         ]
       }
@@ -108,8 +102,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 122,
-            "movement": -21
+            "position": 104,
+            "movement": 18
           }
         ]
       }
@@ -128,9 +122,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 166,
-            "movement": null,
-            "status": "new"
+            "position": 122,
+            "movement": 44
           }
         ]
       }
@@ -138,6 +131,27 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/ba2d633392299170cc0837e27b0e1971/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "OFA",
+    "platforms": [
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 194,
+            "movement": null,
+            "status": "re"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/01f0709ec5285b59d21dca79ede2da59/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "ON YOU",
@@ -169,8 +183,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 171,
-            "movement": 1
+            "position": 194,
+            "movement": -23
           }
         ]
       }
