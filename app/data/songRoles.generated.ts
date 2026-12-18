@@ -828,6 +828,8 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
   },
   "ckay": {
     "love nwantiti (ah ah ah)": {"role":"lead","rule":"own-release","ownRelease":"CKay The First","spotifyTitle":"love nwantiti (ah ah ah)","billedFirst":true},
+    "love nwantiti (Remix) (ft. DJ Yo! & AX'EL)": {"role":"lead","rule":"own-release","ownRelease":"love nwantiti (feat. Dj Yo! & AX'EL) [Remix]","spotifyTitle":"love nwantiti (feat. Dj Yo! & AX'EL) - Remix","billedFirst":true},
+    "love nwantiti (Remix) (ft. ElGrande Toto)": {"role":"lead","rule":"own-release","ownRelease":"love nwantiti (feat. ElGrande Toto) [North African Remix]","spotifyTitle":"love nwantiti (feat. ElGrande Toto) - North African Remix","billedFirst":true},
     "Emiliana": {"role":"lead","rule":"own-release","ownRelease":"Sad Romance (Deluxe)","spotifyTitle":"emiliana","billedFirst":true},
     "BODY (danz)": {"role":"lead","rule":"own-release","ownRelease":"BANGER BOY","spotifyTitle":"BODY (danz)","billedFirst":true},
     "Beggie Beggie": {"role":"featured","rule":"neither","spotifyTitle":"Beggie Beggie"},

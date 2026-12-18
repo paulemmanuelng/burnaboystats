@@ -277,7 +277,9 @@ describe("creditInScope: the board, from each release's own `kind`", () => {
     expect(titles(lead)).toContain("Trumpet (Olamide & CKay)");
     expect(ckay.releases.some((r) => r.title === "Trumpet")).toBe(false);
     // Anchored on the published figures, not re-derived from the same filter.
-    expect(certTotals(lead)).toMatchObject({ total: 27, releases: 8, countries: 15 });
+    // 18 Dec 2026: 27 -> 29 plaques on 8 -> 10 releases, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026
+    // (both on his own Spotify releases, so lead by Rule C).
+    expect(certTotals(lead)).toMatchObject({ total: 29, releases: 10, countries: 15 });
     // /compare reads the same `kind` (certUnits' isFeature): with features off
     // and Nigeria in, his Nigerian line holds 8 plaques.
     const units = priceArtist(comparableArtists.find((a) => a.slug === "ckay")!, { includeFeatures: false, includeNigeria: true });

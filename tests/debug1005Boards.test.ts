@@ -434,8 +434,11 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // day: Tyla's "Is It", "She Did It Again", "That Girl" and "Is It Love" in
     // South Africa (Sony Music Africa's own post of 8 Dec 2026), none shared.
     // 1,272 since 17 Dec 2026: "Bubalu" (Rema) and "Santa" (Ayra Starr) in
-    // Central America (CFC's own list), none shared.
-    expect(records).toBe(1_272);
+    // Central America (CFC's own list), none shared. 1,274 since 18 Dec 2026:
+    // CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as
+    // its own product, own rows on Paul's ruling of that day, none shared.
+    expect(records).toBe(1_274);
+    expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);
     expect(records).not.toBe(1_266);
     expect(records).not.toBe(1_260);

@@ -244,6 +244,10 @@ describe("every board: one record, counted once — and only one", () => {
     "NG mood": "Mood[asake] | Mood[wizkid+bnxn]",
     // No credit, sleeve or register line links Olamide's to BNXN's — two until one does.
     "NG modupe": "Modupe[bnxn] | Modupe[olamide]",
+    // CKay's two remixes of one song: AFP certified each as its own product (DJ Yo! &
+    // AX'EL Platinum, April 2026 card; ElGrande Toto Gold, weekly of 22.10.2021), so two
+    // records, each its own row (Paul, 18 Dec 2026). No other artist holds either.
+    "PT love nwantiti (remix)": "love nwantiti (Remix) (ft. DJ Yo! & AX'EL)[ckay] | love nwantiti (Remix) (ft. ElGrande Toto)[ckay]",
   };
 
   it("every same-title collision on every board is decided", () => {
@@ -437,7 +441,8 @@ describe("every board: one record, counted once — and only one", () => {
       DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle, units: 1_885_000 + ifpiDkGoldSingle, shared: 1, plaques: 21 + 1 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
-      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle), units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle), shared: 1, plaques: 27 + 3 + 3 },
+      // PT, 18 Dec 2026: + one Platinum and one Gold, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026: on both, none shared.
+      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), shared: 1, plaques: 27 + 3 + 3 + 2 },
     });
   });
 });
@@ -605,8 +610,10 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // Love" (Sony Music Africa's own post of 8 Dec 2026) — records no other
     // artist holds; her "Chanel" there is an upgrade. 1,272 since 17 Dec 2026:
     // "Bubalu" (Rema) and "Santa" (Ayra Starr) in Central America (CFC's own
-    // list), records no other artist holds.
-    expect(hub).toBe(1_272);
+    // list), records no other artist holds. 1,274 since 18 Dec 2026: CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026,
+    // none shared.
+    expect(hub).toBe(1_274);
+    expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);
     expect(hub).not.toBe(1_260);
