@@ -24,6 +24,7 @@ import { bigShowFigures, careerDate, careerPartsOf, careerTotals, ownShows, runW
 import { careerCountry, careerFor, type Career, type CareerDate, type CareerMoment, type CareerOnBoard, type CareerShow, type CareerSource } from "../../data/careers";
 import { countryMeta } from "../../data/afrobeats";
 import { careerStreams } from "../../data/careerStreams";
+import { streamsAnchors, type StreamsAnchor } from "../../data/careerStreamsAnchors";
 import { badgeWeight } from "../certs";
 import { CONTINENT_ORDER } from "../revenueByCountry";
 import { count } from "../plural";
@@ -308,6 +309,22 @@ function spotifyTitle(raw: string, own: string): { title: string; with?: string 
   return { title: m[1], ...(names.length > 0 ? { with: names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] } : {}) };
 }
 
+const dayAfter = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/** The Streaming page's total, its day and whose count it is: ChartMasters' where it was read
+ *  (../../data/careerStreamsAnchors.ts; Paul, 18 Dec 2026). With kworb's total on the day after
+ *  ChartMasters' last day known, every later kworb reading plus the songs only ChartMasters counts,
+ *  as they stood that day; otherwise ChartMasters' own total, dated the day after its last day as
+ *  kworb's pages are, while it is the higher. kworb's own total where ChartMasters wasn't read. */
+export function streamsShown(read: { spotify: string; updated: string; total: number }, anchor: StreamsAnchor | undefined, name: string) {
+  const kworb = { total: read.total, updated: read.updated, source: { name: "Kworb", url: `https://kworb.net/spotify/artist/${read.spotify}_songs.html` } };
+  if (anchor === undefined) return kworb;
+  const source = { name: "ChartMasters", url: `https://chartmasters.org/spotify-streaming-numbers-tool/?artist_spotify_id=${read.spotify}&artist_name=${encodeURIComponent(name)}` };
+  if (anchor.kworb !== undefined && read.updated > anchor.through) return { total: read.total + anchor.total - anchor.kworb, updated: read.updated, source };
+  if (anchor.total > read.total) return { total: anchor.total, updated: dayAfter(anchor.through), source };
+  return kworb;
+}
+
 function streamingOf(a: BoardArtist, c: Career) {
   const read = careerStreams[c.slug];
   if (!read?.songs.length) return null;
@@ -318,11 +335,12 @@ function streamingOf(a: BoardArtist, c: Career) {
       return { ...(named ? { title: named.title, with: named.with } : spotifyTitle(s.title, a.name)), value: s.streams, streams: s.streams.toLocaleString("en-US") };
     });
   const groups = MARKS.map((m, i) => ({ mark: m.label, songs: songs.filter((s) => s.value >= m.from && (i === 0 || s.value < MARKS[i - 1].from)).map(({ value, ...s }) => (void value, s)) })).filter((g) => g.songs.length > 0);
+  const shown = streamsShown(read, streamsAnchors[c.slug], a.name);
   return {
     count: songs.length,
-    total: read.total.toLocaleString("en-US"),
-    readOn: careerDate(read.updated),
-    source: { name: "Kworb", url: `https://kworb.net/spotify/artist/${read.spotify}_songs.html` },
+    total: shown.total.toLocaleString("en-US"),
+    readOn: careerDate(shown.updated),
+    source: shown.source,
     groups,
   };
 }

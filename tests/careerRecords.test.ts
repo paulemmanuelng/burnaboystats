@@ -8,7 +8,8 @@ import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
 import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
-import { careerFeed, ceremonyWeight } from "../app/lib/boardFeeds/career";
+import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/career";
+import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
 
@@ -527,8 +528,10 @@ describe("career records: the feed", () => {
     for (const g of groups) for (const s of g.songs) expect(n(s.streams), s.title).toBeGreaterThanOrEqual(floor[g.mark]);
     const all = groups.flatMap((g) => g.songs.map((s) => n(s.streams)));
     expect(all).toEqual([...all].sort((a, b) => b - a));
-    expect(n(total)).toBe(careerStreams.wizkid!.total);
-    expect(readOn.iso).toBe(careerStreams.wizkid!.updated);
+    // ChartMasters' count (Paul, 18 Dec 2026), never below kworb's: tests/careerStreamsAnchors.test.ts.
+    const shown = streamsShown(careerStreams.wizkid!, streamsAnchors.wizkid, "Wizkid");
+    expect([n(total), readOn.iso]).toEqual([shown.total, shown.updated]);
+    expect(n(total)).toBeGreaterThanOrEqual(Math.max(streamsAnchors.wizkid!.total, careerStreams.wizkid!.total));
     const essence = groups.flatMap((g) => g.songs).find((s) => s.title === "Essence")!;
     expect(essence.with).toBe("Tems");
     expect(feed.collaborations!.rows.find((r) => r.title === "Essence")!.streams).toBe(essence.streams);
