@@ -8,35 +8,41 @@ tier**. A 5× Platinum is one plaque, not five. Lead and featured credits both
 count; writer and producer credits do not. Every plaque below was read in an
 issuing body's own register.
 
-## Total: **29 certifications**
+## Total: **31 certifications**
 
-Across **15 countries**, on **10 titles**.
+Across **15 countries**, on **12 titles**.
 
 ## The shape of it
 
-Fifteen of the twenty-nine belong to one record. "love nwantiti (ah ah ah)"
+Fifteen of the thirty-one are one record's. "love nwantiti (ah ah ah)"
 is certified in fifteen countries — the widest single-record spread on the
 board — and it reaches that spread through versions the registers name
 differently: the original, the ElGrande Toto North African remix, the Joeboy &
 Kuami Eugene remix, the Franglish French remix, the Pronto & Eunique German
-remix. **They are one record and are counted once per country.** Counting the
-remixes separately is the single easiest way to inflate this artist's total,
+remix. **Where a register files those versions under one award, that award is
+one plaque, whatever the version is called.** Counting one award again under
+each version's name is the single easiest way to inflate this artist's total,
 and several fan tallies do exactly that.
 
-**Portugal proves the rule is load-bearing rather than theoretical.** A full read
-of AFP/Audiogest's register on 28 Aug 2026 — 8 annual reports plus 295 weekly
-PDFs, 218,649 rows — shows AFP certifying **two** *love nwantiti* recordings as
+**18 Dec 2026 — a remix a body certifies on its own gets its own row (29 →
+31).** Paul's ruling, so that certified units are counted in full: when a
+register awards a version as its OWN product, at its own tier, that award is a
+separate plaque with its own units; only a register that folds versions into
+one award gives one row. Portugal is where it applies. A full read of
+AFP/Audiogest's register on 28 Aug 2026 — 8 annual reports plus 295 weekly
+PDFs, 218,649 rows — shows AFP certifying *love nwantiti* recordings as
 separate products: the main one, laddering `2PL` (TOP Anual 2021) → `3PL` →
 `4PL` → `5PL` → `6PL` (TOP Anual 2023), and **`love nwantiti / CKay feat.
-ElGrande Toto / WARNER` at `OU`, badged in the weekly of 22.10.2021**. Two more
-versions appear unbadged: *feat. Joeboy & Kuami Eugene* and *feat. Eunique &
-Pronto*. Counting the ElGrande Toto Ouro would give CKay a second Portuguese
-plaque for one song, so it is deliberately not counted — recorded here so a
-later sweep does not "discover" it and add it. The same rule covers AFP's
-**April 2026** monthly card, which prints "Love Nwantiti / CKay feat. DJ Yo! &
-AX'EL / Warner Music" at **1ª Platina** — a fresh registration of the remix,
-not an upgrade of the `6PL` main product; one Portuguese plaque for the song,
-at 6×, stands.
+ElGrande Toto / WARNER` at `OU`, badged in the weekly of 22.10.2021**. AFP's
+**April 2026** monthly card adds a third, "Love Nwantiti / CKay feat. DJ Yo! &
+AX'EL / Warner Music" at **1ª Platina**: a fresh registration of the remix, not
+an upgrade of the `6PL` main product. Both remixes were left out until 18 Dec
+under the old one-plaque-per-song rule; they now stand as their own rows,
+*love nwantiti (Remix) (ft. DJ Yo! & AX'EL)* at Platinum and *love nwantiti
+(Remix) (ft. ElGrande Toto)* at Gold, as Tyla's *Water (Remix)* has its own
+South African row. Two more versions appear in AFP's weeklies unbadged, *feat.
+Joeboy & Kuami Eugene* and *feat. Eunique & Pronto*: no award, nothing to
+count.
 
 **Added 18 Sep 2026 — a Portuguese Gold for *Emiliana*.** The same April 2026
 card ("Galardões de Ouro de Abril de 2026", Audiogest's Facebook post of 11 May
@@ -67,12 +73,14 @@ gave him two.
 | 🇩🇰 Denmark | love nwantiti (ah ah ah) | Platinum |
 | 🇪🇸 Spain | love nwantiti (ah ah ah) | Platinum |
 | 🇮🇹 Italy | love nwantiti (ah ah ah) | Platinum |
+| 🇵🇹 Portugal | love nwantiti (Remix) (ft. DJ Yo! & AX'EL) | Platinum |
 | 🇳🇬 Nigeria | Emiliana | Platinum |
 | 🇳🇬 Nigeria | Felony | Platinum |
 | 🇦🇺 Australia | love nwantiti (ah ah ah) | Gold |
 | 🇨🇦 Canada | Emiliana | Gold |
 | 🇳🇱 Netherlands | Emiliana | Gold |
 | 🇵🇹 Portugal | Emiliana | Gold |
+| 🇵🇹 Portugal | love nwantiti (Remix) (ft. ElGrande Toto) | Gold |
 | 🇳🇬 Nigeria | love nwantiti (ah ah ah) | Gold |
 | 🇳🇬 Nigeria | HALLELUJAH | Gold |
 | 🇳🇬 Nigeria | Trumpet | Gold |
@@ -82,7 +90,7 @@ gave him two.
 | 🇳🇬 Nigeria | by now | Silver |
 | 🇳🇬 Nigeria | WATAWI | Silver |
 
-**Per country:** 🇳🇬 10, 🇫🇷 2, 🇨🇦 2, 🇬🇧 2, 🇳🇱 2, 🇵🇹 2, and one each in 🇺🇸 🇵🇱 🇦🇹 🇩🇪 🇩🇰 🇪🇸 🇮🇹 🇦🇺 🇳🇿. Sum: 10 + 2 + 2 + 2 + 2 + 2 + 9 = **29** ✓
+**Per country:** 🇳🇬 10, 🇵🇹 4, 🇫🇷 2, 🇨🇦 2, 🇬🇧 2, 🇳🇱 2, and one each in 🇺🇸 🇵🇱 🇦🇹 🇩🇪 🇩🇰 🇪🇸 🇮🇹 🇦🇺 🇳🇿. Sum: 10 + 4 + 2 + 2 + 2 + 2 + 9 = **31** ✓
 
 **Featured credits, counted as the rules require:** "La La" is Davido's record
 and "Beggie Beggie" is Ayra Starr's. Both carry his credit, so both count. The

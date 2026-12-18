@@ -64,7 +64,9 @@ describe("the generated roles are current", () => {
     // Away) (w/ Skepta)", the 2018 Skepta & Wizkid single.
     // 731 -> 735 board titles on 16 Dec 2026: Tyla's "Is It", "She Did It Again",
     // "That Girl" and "Is It Love" (Sony Music Africa's own post of 8 Dec 2026).
-    expect(rows.length).toBe(119 + 735);
+    // 735 -> 737 on 18 Dec 2026: CKay's two "love nwantiti" remixes, each certified
+    // in Portugal as its own product (own rows on Paul's ruling of that day).
+    expect(rows.length).toBe(119 + 737);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 

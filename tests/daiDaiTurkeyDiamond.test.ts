@@ -259,8 +259,10 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // "Bubalu" Platinum and Ayra Starr's "Santa" Diamond in Central America,
     // both from CFC's own list.
     const ADDED_17_DEC = 2;
+    // + 2 on 18 Dec 2026: CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026.
+    const ADDED_18_DEC = 2;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC,
     );
   });
 
