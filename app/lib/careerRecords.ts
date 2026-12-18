@@ -75,8 +75,9 @@ export function careerTotals(c: Career) {
   const awardsWon = results.filter((r) => r.won).length;
   return {
     awardsWon,
-    /** Nominations that were not won. */
-    awardsNominated: results.length - awardsWon,
+    /** Nominations that were not won: one whose ceremony is still to come
+     *  isn't among them. */
+    awardsNominated: results.filter((r) => !r.won && !r.pending).length,
     /** Countries played in the artist's own right, whatever the show. */
     countries: new Set(ownShows(c).map((s) => s.c)).size,
     firsts: c.firsts.length,

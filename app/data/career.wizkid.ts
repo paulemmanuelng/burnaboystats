@@ -544,6 +544,7 @@ export const wizkidCareer: Career = {
     gr22p: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-performance/2022/"],
     gr25: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2025/"],
     gr26: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2026/"],
+    gr27: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
     grart: ["Recording Academy", "https://www.grammy.com/artists/wizkid/20080/"],
     hd12n: ["The Headies", "https://theheadies.com/12th-headies-nominees-list/"],
     hd14n: ["The Headies", "https://theheadies.com/the-14th-headies-nominees-list/"],
@@ -888,6 +889,7 @@ export const wizkidCareer: Career = {
         { year: 2022, category: "Best Global Music Album", work: "Made in Lagos", won: false, from: ["gr22a", "grart"] },
         { year: 2025, category: "Best African Music Performance", work: "MMS", won: false, from: ["gr25", "grart"] },
         { year: 2026, category: "Best African Music Performance", work: "Gimme Dat", won: false, from: ["gr26", "grart"] },
+        { year: 2027, category: "Best African Music Performance", work: "Jogodo", won: false, pending: true, from: ["gr27", "grart"] },
       ],
     },
     {

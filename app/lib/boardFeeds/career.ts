@@ -172,8 +172,46 @@ function biggestOf(a: BoardArtist, c: Career) {
   };
 }
 
+/** How much a ceremony weighs, lightest number first: the Grammys, the
+ *  Oscars and the Golden Globes in that order; then the big international
+ *  music awards; then Africa's big music awards; then other international
+ *  awards and honours; then every other ceremony. */
+const CEREMONY_WEIGHT: Readonly<Record<string, number>> = {
+  "Grammy Awards": 1,
+  "Academy Awards": 1.1,
+  "Golden Globe Awards": 1.2,
+  ...Object.fromEntries(
+    [
+      "Brit Awards", "American Music Awards", "Billboard Music Awards", "BET Awards", "MTV Video Music Awards", "MTV Europe Music Awards",
+      "MOBO Awards", "iHeartRadio Music Awards", "Soul Train Music Awards", "NAACP Image Awards", "Juno Awards", "ECHO Awards",
+      "Ivor Novello Awards", "Critics' Choice Awards", "Latin American Music Awards", "BET Hip Hop Awards",
+    ].map((name) => [name, 2]),
+  ),
+  ...Object.fromEntries(
+    [
+      "The Headies", "All Africa Music Awards", "MTV Africa Music Awards", "South African Music Awards", "Trace Awards", "Soundcity MVP Awards",
+      "Channel O Music Video Awards", "Metro FM Music Awards", "Ghana Music Awards", "African Muzik Magazine Awards", "Net Honours",
+      "TurnTable Music Awards", "The Future Awards", "Nigeria Entertainment Awards",
+    ].map((name) => [name, 3]),
+  ),
+  ...Object.fromEntries(
+    [
+      "People's Choice Awards", "Nickelodeon Kids' Choice Awards", "Teen Choice Awards", "MTV Movie & TV Awards", "Billboard Women in Music",
+      "Billboard Global Power Players", "Billboard R&B's No. 1s", "Apple Music Awards", "Amazon Music Awards", "World Music Awards",
+      "LOS40 Music Awards", "Les Flammes", "Music Awards Japan", "Myx Music Awards", "iHeartRadio Much Music Video Awards", "Satellite Awards",
+      "Black Reel Awards", "Hollywood Music in Media Awards", "Society of Composers & Lyricists Awards", "Guild of Music Supervisors Awards",
+      "Hollywood Critics Association Creative Arts Awards", "Houston Film Critics Society Awards", "Georgia Film Critics Association Awards",
+      "African-American Film Critics Association Awards", "ASCAP Awards", "BMI Awards", "BMI London Awards", "BMI R&B/Hip-Hop Awards",
+      "O2 Silver Clef Awards", "GQ Men of the Year", "Glamour Awards", "Elle Style Awards", "International Reggae and World Music Awards",
+    ].map((name) => [name, 4]),
+  ),
+};
+export const ceremonyWeight = (name: string): number => CEREMONY_WEIGHT[name] ?? 5;
+
 function awardsOf(c: Career) {
-  const { awardsWon: won, awardsNominated: nominated } = careerTotals(c);
+  const { awardsWon: won, awardsNominated: lost } = careerTotals(c);
+  // The page lists every nomination not won, the ones still to be decided too.
+  const nominated = lost + c.awards.reduce((n, a) => n + a.results.filter((r) => r.pending).length, 0);
   if (won + nominated === 0) return null;
   const ceremonies = c.awards
     .map(({ ceremony, results }) => {
@@ -186,10 +224,11 @@ function awardsOf(c: Career) {
         results: results
           .map((r, i) => ({ r, i }))
           .sort((x, y) => y.r.year - x.r.year || Number(y.r.won) - Number(x.r.won) || x.i - y.i)
-          .map(({ r }) => ({ year: r.year, category: r.category, ...(r.work ? { work: r.work } : {}), won: r.won })),
+          .map(({ r }) => ({ year: r.year, category: r.category, ...(r.work ? { work: r.work } : {}), won: r.won, ...(r.pending ? { pending: true as const } : {}) })),
       };
     })
-    .sort((x, y) => y.results.length - x.results.length || y.won - x.won || x.name.localeCompare(y.name));
+    // The weightiest ceremonies first; within a weight, the most results.
+    .sort((x, y) => ceremonyWeight(x.name) - ceremonyWeight(y.name) || y.results.length - x.results.length || y.won - x.won || x.name.localeCompare(y.name));
   return { count: won + nominated, won, nominated, ceremonies };
 }
 

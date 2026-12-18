@@ -89,11 +89,20 @@ export function careerFaqs({ name, fullName }: { name: string; fullName: string 
     if (!found) return [];
     const wins = found.results.filter((r) => r.won);
     const named = wins.slice(0, 3).map((r) => `${r.category}${r.work ? ` for ${quoted(r.work)}` : ""} (${r.year})`);
-    const more = found.nominated > 0 ? `, and ${count(found.nominated, "more nomination", "more nominations")}` : "";
+    // Nominations whose ceremony is still to come are said to be so.
+    const pending = found.results.filter((r) => r.pending);
+    const due = [...new Set(pending.map((r) => r.year))].join(" and ");
+    const still =
+      pending.length === 0
+        ? ""
+        : pending.length === found.nominated
+          ? `, ${found.nominated === 1 ? "still" : "all still"} to be decided at the ${due} ${many}`
+          : `, ${pending.length} of them still to be decided at the ${due} ${many}`;
+    const more = found.nominated > 0 ? `, and ${count(found.nominated, "more nomination", "more nominations")}${still}` : "";
     return ask(
       `How many ${many} does ${name} have?`,
       wins.length === 0
-        ? `${name} hasn't won a ${one} yet, from ${count(found.nominated, "nomination", "nominations")}.`
+        ? `${name} hasn't won a ${one} yet, from ${count(found.nominated, "nomination", "nominations")}${still}.`
         : `${name} has ${count(wins.length, one, many)}${more}. ${wins.length > named.length ? `The latest wins are ${listed(named)}.` : `${wins.length === 1 ? "The win is" : "The wins are"} ${listed(named)}.`}`,
     );
   });

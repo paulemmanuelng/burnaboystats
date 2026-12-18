@@ -8,7 +8,7 @@ import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
 import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
-import { careerFeed } from "../app/lib/boardFeeds/career";
+import { careerFeed, ceremonyWeight } from "../app/lib/boardFeeds/career";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
 
@@ -117,7 +117,13 @@ describe("career records: the rows", () => {
         expect(s.date >= c.readOn, s.date).toBe(true);
       }
       for (const s of c.songs ?? []) expect(s.year, s.title).toBeLessThanOrEqual(Number(c.readOn.slice(0, 4)));
-      for (const r of c.awards.flatMap((a) => a.results)) expect(r.year, r.category).toBeLessThanOrEqual(Number(c.readOn.slice(0, 4)));
+      // A result still to be decided is from the ceremony's coming edition and isn't a win yet; every other was decided.
+      for (const r of c.awards.flatMap((a) => a.results)) {
+        if (r.pending) {
+          expect(r.won, r.category).toBe(false);
+          expect(r.year, r.category).toBeGreaterThanOrEqual(Number(c.readOn.slice(0, 4)));
+        } else expect(r.year, r.category).toBeLessThanOrEqual(Number(c.readOn.slice(0, 4)));
+      }
     }
   });
 
@@ -323,7 +329,10 @@ describe("career records: the feed", () => {
     const card = ((await (await artistRoute(req("/api/v1/board/wizkid"), params("wizkid"))).json()) as { data: { careerCard: unknown } }).data.careerCard;
     expect(card).toEqual({ href: feed.href, awardsWon: feed.figures.awardsWon, countries: feed.figures.countries, firsts: feed.figures.firsts });
     expect(feed.figures.awardsWon).toBe(feed.awards!.won);
-    expect(feed.figures.awardsNominated).toBe(feed.awards!.nominated);
+    // The nominations that didn't win: every nomination but those still to be decided.
+    const pending = feed.awards!.ceremonies.reduce((s, c) => s + c.results.filter((r) => r.pending).length, 0);
+    expect(pending).toBeGreaterThan(0);
+    expect(feed.figures.awardsNominated).toBe(feed.awards!.nominated - pending);
     expect(feed.awards!.ceremonies.reduce((s, c) => s + c.won, 0)).toBe(feed.awards!.won);
     expect(feed.awards!.ceremonies.reduce((s, c) => s + c.nominated, 0)).toBe(feed.awards!.nominated);
     expect(feed.figures.countries).toBe(feed.places!.count);
@@ -398,7 +407,7 @@ describe("career records: the feed", () => {
     const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
     expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
-    expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 5 more nominations. The win is Best Music Video for “Brown Skin Girl” (2021).");
+    expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
     expect(a("How many countries has Wizkid performed in?")).toContain(`${feed.places!.shows} shows in ${feed.places!.count} countries`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
@@ -512,7 +521,11 @@ describe("career records: the feed", () => {
     newest(feed.firsts!.career);
     desc(feed.places!.continents.map((c) => c.shows));
     for (const c of feed.places!.continents) desc(c.countries.map((x) => x.shows));
-    desc(feed.awards!.ceremonies.map((c) => c.results.length));
+    // The weightiest ceremonies first (Paul, 18 Dec 2026: the Grammys at the top); within a weight, the most results.
+    const weights = feed.awards!.ceremonies.map((c) => ceremonyWeight(c.name));
+    expect(weights).toEqual([...weights].sort((a, b) => a - b));
+    expect(feed.awards!.ceremonies[0].name).toBe("Grammy Awards");
+    for (const w of new Set(weights)) desc(feed.awards!.ceremonies.filter((c) => ceremonyWeight(c.name) === w).map((c) => c.results.length));
     for (const c of feed.awards!.ceremonies) desc(c.results.map((r) => r.year));
     // Reported box office first, most money first, "Not reported" after it.
     const money = feed.biggest!.rows.map((r) => (r.figures ? Number(r.figures.revenue.replace(/[$,]/g, "")) : -1));
@@ -535,7 +548,7 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 34],
       ["festivals", 67],
-      ["awards", 499],
+      ["awards", 500],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],
