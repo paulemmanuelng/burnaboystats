@@ -142,6 +142,8 @@ export const ayraStarrCareer: Career = {
   biggest: [
   ],
   awardSources: {
+    uncutx26: ["Uncut Xtra Magazine on X", "https://x.com/uncutxtramag"],
+    uncutxn26: ["Uncut Xtra Magazine", "https://uncutxtramagazines.com/uncutxtra-awards-5-0-nominees-list/"],
     soa26: ["The Stars of Africa", "https://thestarsofafrica.com/en/voting-winner"],
     list: ["Wikipedia", "https://en.wikipedia.org/wiki/Ayra_Starr"],
     thehea: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
@@ -227,6 +229,12 @@ export const ayraStarrCareer: Career = {
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "UncutXtra Awards",
+      results: [
+        { year: 2026, category: "Music Act of the Year", won: true, from: ["uncutx26", "uncutxn26"] },
+      ],
+    },
     {
       ceremony: "The Stars of Africa Excellence Awards",
       results: [
