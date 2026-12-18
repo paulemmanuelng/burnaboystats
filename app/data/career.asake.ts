@@ -134,8 +134,15 @@ export const asakeCareer: Career = {
     g27bamp: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2027/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
+      ],
+    },
     {
       ceremony: "The Headies",
       results: [

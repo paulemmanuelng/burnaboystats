@@ -747,6 +747,7 @@ export const wizkidCareer: Career = {
     wp_The_Headies_2025: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2025"],
     wp_tx: ["Wikipedia", "https://en.wikipedia.org/wiki/TooXclusive"],
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
+    tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
   },
 
   // By ceremony; the year is the ceremony's own label for its edition.
@@ -1469,6 +1470,8 @@ export const wizkidCareer: Career = {
         { year: 2021, category: "Best Male", won: true, from: ["tgj21"] },
         { year: 2021, category: "Best International Act", won: true, from: ["tgj21"] },
         { year: 2021, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj21"] },
+        { year: 2022, category: "Best International Act", won: true, from: ["tgj22"] },
+        { year: 2022, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj22"] },
         { year: 2023, category: "Best International Act", won: true, from: ["tgj23"] },
         { year: 2023, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj23"] },
         { year: 2024, category: "Album of the Year", work: "Morayo", won: true, from: ["tgj24"] },

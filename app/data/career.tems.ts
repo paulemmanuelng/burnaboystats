@@ -280,8 +280,23 @@ export const temsCareer: Career = {
     grammy12: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    tgj21: ["That Grape Juice", "https://thatgrapejuice.net/2021/12/that-grape-juice-end-year-awards-2021-winners/"],
+    tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2021, category: "Single of the Year", work: "Essence", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best Collaboration", work: "Essence (Remix)", won: true, from: ["tgj21"] },
+        { year: 2021, category: "Best New Artist", won: true, from: ["tgj21"] },
+        { year: 2022, category: "Best Collaboration", work: "Wait for U", won: false, from: ["tgj22"] },
+        { year: 2022, category: "Best Collaboration", work: "Move", won: false, from: ["tgj22"] },
+        { year: 2022, category: "Best International Act", won: false, from: ["tgj22"] },
+        { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
+      ],
+    },
     {
       ceremony: "The Headies",
       results: [

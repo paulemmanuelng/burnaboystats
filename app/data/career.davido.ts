@@ -276,8 +276,18 @@ export const davidoCareer: Career = {
     g27gma: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2023, category: "Best Collaboration", work: "Sensational", won: true, from: ["tgj23"] },
+        { year: 2023, category: "Viral Hit of the Year", work: "Unavailable", won: false, from: ["tgj23"] },
+        { year: 2025, category: "Best International Act", won: false, from: ["tgj25"] },
+      ],
+    },
     {
       ceremony: "The Headies",
       results: [

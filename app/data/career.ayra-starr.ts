@@ -219,8 +219,18 @@ export const ayraStarrCareer: Career = {
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
     nxt23: ["The News Chronicle", "https://thenews-chronicle.com/don-jazzy-ayra-starr-khosi-twala-shine-at-2023-nxt-honors/"],
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
+    odeon25: ["La Higuera", "https://www.lahiguera.net/musicalia/noticias/30770.html"],
+    tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
+    tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
+    tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
   },
   awards: [
+    {
+      ceremony: "Premios Odeón",
+      results: [
+        { year: 2025, category: "Best International Song", work: "Santa", won: true, from: ["odeon25"] },
+      ],
+    },
     {
       ceremony: "NXT Honors",
       results: [
@@ -230,6 +240,9 @@ export const ayraStarrCareer: Career = {
     {
       ceremony: "That Grape Juice End of Year Awards",
       results: [
+        { year: 2022, category: "Best International Act", won: false, from: ["tgj22"] },
+        { year: 2023, category: "Best International Act", won: false, from: ["tgj23"] },
+        { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
         { year: 2025, category: "Best International Act", won: true, from: ["tgj25"] },
       ],
     },
