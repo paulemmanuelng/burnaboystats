@@ -216,8 +216,15 @@ export const ayraStarrCareer: Career = {
     grammy4: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
   },
   awards: [
+    {
+      ceremony: "Global Music Awards Africa",
+      results: [
+        { year: 2022, category: "Female Artist of the Year", won: true, from: ["gmaa22w"] },
+      ],
+    },
     {
       ceremony: "The Headies",
       results: [

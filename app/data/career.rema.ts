@@ -256,8 +256,16 @@ export const remaCareer: Career = {
     pulse4: ["Pulse Nigeria", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-winners-list-for-the-17th-headies-awards-2025042809123282509"],
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
+    gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
+    gmaa22dg: ["DailyGuide Network", "https://dailyguidenetwork.com/stonebwoy-don-jazzy-honoured-at-global-music-awards/"],
   },
   awards: [
+    {
+      ceremony: "Global Music Awards Africa",
+      results: [
+        { year: 2022, category: "Afrobeat Artist of the Year", won: true, from: ["gmaa22w", "gmaa22dg"] },
+      ],
+    },
     {
       ceremony: "African Muzik Magazine Awards",
       results: [
