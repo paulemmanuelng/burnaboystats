@@ -197,7 +197,7 @@ const CEREMONY_WEIGHT: Readonly<Record<string, number>> = {
   ...Object.fromEntries(
     [
       "People's Choice Awards", "Nickelodeon Kids' Choice Awards", "Teen Choice Awards", "MTV Movie & TV Awards", "Billboard Women in Music",
-      "Billboard Global Power Players", "Billboard R&B's No. 1s", "Apple Music Awards", "Amazon Music Awards", "World Music Awards",
+      "Billboard Global Power Players", "Billboard R&B's No. 1s", "Apple Music Awards", "Amazon Music Awards", "World Music Awards", "Urban Music Awards",
       "LOS40 Music Awards", "Les Flammes", "Music Awards Japan", "Myx Music Awards", "iHeartRadio Much Music Video Awards", "Satellite Awards",
       "Black Reel Awards", "Hollywood Music in Media Awards", "Society of Composers & Lyricists Awards", "Guild of Music Supervisors Awards",
       "Hollywood Critics Association Creative Arts Awards", "Houston Film Critics Society Awards", "Georgia Film Critics Association Awards",

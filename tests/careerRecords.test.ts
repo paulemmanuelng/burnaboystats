@@ -578,10 +578,10 @@ describe("career records: the feed", () => {
     expect(feed.biggest!.rows[0].figures!.width).toBe(100);
   });
 
-  it("Wizkid's figures, typed as they were read on 17 Dec 2026", () => {
+  it("Wizkid's figures, typed as they were read on 18 Dec 2026", () => {
     expect(feed.figures).toEqual({
       awardsWon: 167,
-      awardsNominated: 332,
+      awardsNominated: 334,
       countries: 34,
       firsts: 45,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -592,7 +592,7 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 34],
       ["festivals", 67],
-      ["awards", 500],
+      ["awards", 502],
       ["firsts", 45],
       ["albums", 6],
       ["collaborations", 85],

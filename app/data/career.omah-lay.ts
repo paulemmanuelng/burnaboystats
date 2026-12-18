@@ -163,6 +163,8 @@ export const omahLayCareer: Career = {
     grammy2: ["Recording Academy", "https://www.grammy.com/awards/categories/best-african-music-performance/2026/"],
     notjus4: ["notjustOK", "https://notjustok.com/news/list-of-winners-17th-edition-of-the-headies-awards/"],
     pulse3: ["The Headies", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-nominations-list-for-the-17th-headies-awards-2025021215214372549"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -251,6 +253,12 @@ export const omahLayCareer: Career = {
       ceremony: "NAACP Image Awards",
       results: [
         { year: 2022, category: "Outstanding International Song", work: "Understand", won: false, from: ["bellan3", "grammy"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best Collaboration", work: "Company", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],

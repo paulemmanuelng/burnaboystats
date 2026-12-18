@@ -664,6 +664,8 @@ export const wizkidCareer: Career = {
     uma25w: ["Music In Africa", "https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/"],
     uma26n: ["Bizcommunity", "https://www.bizcommunity.com/article/tyla-kabza-de-small-and-zee-nxumalo-lead-2026-urban-music-awards-nominations-417189a"],
     uma26w: ["SlikourOnLife", "https://slikouronlife.co.za/2026-urban-music-awards-winners-list/"],
+    umauk26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    umauk26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     vg21: ["Vanguard", "https://www.vanguardngr.com/2021/11/wizkid-shines-at-afrima-wins-best-african-artiste-award-2-others/"],
     wamva16: ["Beenie Words (archived)", "https://web.archive.org/web/20161019163939/http://www.beeniewords.com/full-list-of-nonimees-watsup-tv-african-music-video-awards-2016/"],
     wamva16w: ["EnterGhana (archived)", "https://web.archive.org/web/20161231043418/http://enterghana.com/full-list-winners-2016-watsup-tv-africa-music-video-awards/"],
@@ -1584,6 +1586,13 @@ export const wizkidCareer: Career = {
       results: [
         { year: 2019, category: "Best Collaboration of the Year", work: "Totori", won: false, from: ["cpma19n", "cpma19w"] },
         { year: 2019, category: "Best Collaboration of the Year", work: "Money (Remix)", won: false, from: ["cpma19n", "cpma19w"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["umauk26", "umauk26n"] },
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["umauk26", "umauk26n"] },
       ],
     },
     {

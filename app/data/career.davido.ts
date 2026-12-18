@@ -274,6 +274,8 @@ export const davidoCareer: Career = {
     grammy5: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-performance/2024/"],
     pulse3: ["Pulse Nigeria", "https://www.pulse.ng/articles/entertainment/music/here-is-the-full-winners-list-for-the-17th-headies-awards-2025042809123282509"],
     g27gma: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -515,6 +517,13 @@ export const davidoCareer: Career = {
       ceremony: "The Future Awards",
       results: [
         { year: 2014, category: "African Young Person of the Year", won: false, from: ["list"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],

@@ -278,6 +278,8 @@ export const temsCareer: Career = {
     grammy10: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rb-solo-performance/2027/"],
     grammy11: ["Recording Academy", "https://www.grammy.com/awards/categories/best-rb-song/2027/"],
     grammy12: ["Recording Academy", "https://www.grammy.com/awards/categories/best-global-music-album/2027/"],
+    uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
   },
   awards: [
     {
@@ -645,6 +647,17 @@ export const temsCareer: Career = {
       ceremony: "The Beatz Awards",
       results: [
         { year: 2021, category: "Songwriter of the Year", work: "Damages", won: false, from: ["list"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Collaboration", work: "Raindance", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best International Act", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Music Video", work: "Raindance", won: false, from: ["uma26", "uma26n"] },
+        { year: 2026, category: "Best Single", work: "Raindance", won: false, from: ["uma26", "uma26n"] },
       ],
     },
   ],
