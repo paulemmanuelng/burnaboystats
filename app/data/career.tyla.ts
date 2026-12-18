@@ -216,6 +216,7 @@ export const tylaCareer: Career = {
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
     tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
+    aaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-bright-at-2025-aaea-music-awards/"],
   },
   awards: [
     {
@@ -461,6 +462,13 @@ export const tylaCareer: Career = {
       ceremony: "South African Style Awards",
       results: [
         { year: 2024, category: "Most Stylish Performing Artist", won: true, from: ["list"] },
+      ],
+    },
+    {
+      ceremony: "Africa Arts Entertainment Awards",
+      results: [
+        { year: 2025, category: "Overall Female Artist of the Year", won: true, from: ["aaea25"] },
+        { year: 2025, category: "Best Female Artist - Southern Africa", won: true, from: ["aaea25"] },
       ],
     },
     {
