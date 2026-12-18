@@ -317,6 +317,17 @@ describe("career records: the feed", () => {
     }
   });
 
+  it("the first and the latest album the answers name are studio albums, never a compilation or a live recording", () => {
+    for (const c of all) {
+      for (const { q, a } of careerFeed(c.slug)!.data.faqs.albums ?? []) {
+        if (!/(first|latest) album\?$/.test(q)) continue;
+        const row = c.albums?.find((x) => x.title === /“([^”]+)”/.exec(a)?.[1]);
+        expect(row?.kind, `${c.slug}: ${a}`).toBe("album");
+        expect(row?.form, `${c.slug}: ${a}`).toBeUndefined();
+      }
+    }
+  });
+
   it("each tile counts what its page lists", () => {
     const n = Object.fromEntries(feed.parts.map((p) => [p.key, p.count]));
     // A tour none of whose nights was played is listed, not counted.

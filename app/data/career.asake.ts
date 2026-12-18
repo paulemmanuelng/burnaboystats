@@ -260,7 +260,7 @@ export const asakeCareer: Career = {
   ],
   // Newest first. Chart peaks and plaques are read off the board by `onBoard`.
   albums: [
-    { title: "M$NEY Live in London (Spotify Live)", kind: "album", date: "2026-07", onBoard: ["M$NEY Live In London (Spotify Live)"], source: ["Apple Music", "https://music.apple.com/us/album/m%24ney-live-in-london-spotify-live/6793294871"] },
+    { title: "M$NEY Live in London (Spotify Live)", kind: "album", date: "2026-07", form: "live", onBoard: ["M$NEY Live In London (Spotify Live)"], source: ["Apple Music", "https://music.apple.com/us/album/m%24ney-live-in-london-spotify-live/6793294871"] },
     { title: "M$NEY", kind: "album", date: "2026-05-01", onBoard: ["M$NEY"], source: ["Apple Music", "https://music.apple.com/gb/album/m%24ney/1891869190"] },
     { title: "REAL, Vol. 1", kind: "ep", date: "2026-01-23", with: "Wizkid", onBoard: ["REAL, Vol. 1 – EP"], source: ["The FADER", "https://www.thefader.com/2026/01/23/wizkid-asake-heat-up-winter-real-vol-1"] },
     { title: "Lungu Boy", kind: "album", date: "2024-08-09", onBoard: ["Lungu Boy"], source: ["Apple Music", "https://music.apple.com/gb/album/lungu-boy/1760853689"] },

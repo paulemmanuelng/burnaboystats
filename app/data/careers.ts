@@ -111,6 +111,9 @@ export type CareerAlbum = {
   date: CareerDate;
   /** The artist it was made with. */
   with?: string;
+  /** A compilation or a live recording: listed with the albums, but never
+   *  named as the artist's first or latest album. */
+  form?: "compilation" | "live";
   onBoard?: CareerOnBoard;
   source: CareerSource;
 };
