@@ -746,6 +746,7 @@ export const wizkidCareer: Career = {
     wp_The_Headies_2022: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2022"],
     wp_The_Headies_2025: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2025"],
     wp_tx: ["Wikipedia", "https://en.wikipedia.org/wiki/TooXclusive"],
+    gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
   },
 
   // By ceremony; the year is the ceremony's own label for its edition.
@@ -1438,6 +1439,7 @@ export const wizkidCareer: Career = {
     {
       ceremony: "Global Music Awards Africa",
       results: [
+        { year: 2022, category: "Album of the Year", work: "Made in Lagos", won: true, from: ["gmaa22w"] },
         { year: 2021, category: "Global Artist of the Year", won: false, from: ["gmaa21"] },
         { year: 2022, category: "Artist of the Year", won: false, from: ["gmaa22"] },
         { year: 2022, category: "Afrobeat Artist of the Year", won: false, from: ["gmaa22"] },
