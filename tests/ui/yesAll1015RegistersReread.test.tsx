@@ -232,7 +232,8 @@ describe("Q2: the routes that print the newest read are never dated before it", 
   });
 
   it("negative control: main's rule, the newer side's pageStamp, dates a board pair before the read it prints", () => {
-    const [a, b] = allPairs().find(([x, y]) => new Set([x.slug, y.slug]).has("black-sherif") && new Set([x.slug, y.slug]).has("tiwa-savage"))!;
+    // Victony, not Tiwa Savage: her board moved to 18 Dec 2026 (TurnTable refresh).
+    const [a, b] = allPairs().find(([x, y]) => new Set([x.slug, y.slug]).has("black-sherif") && new Set([x.slug, y.slug]).has("victony"))!;
     expect([pageStamp(a), pageStamp(b)].sort().at(-1)! < LATEST_REGISTER_READ!).toBe(true);
   });
 });

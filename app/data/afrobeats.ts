@@ -877,7 +877,7 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // Tyla's "A*POP" and "Dynamite (Tyla & Wizkid)", Davido's "Ke Star (Remix)"
   // and BNXN's "Loose Emotions"; and the maintainer's "Re-read in a later
   // capture." taken off 31 open-run chart notes.
-  olamide: "2026-10-07",
+  olamide: "2026-12-18",
   // 5 Oct 2026: "Isaka" retitled "Isaka (6AM)", as TCSN prints it (C-01); and
   // an open-run chart note (above).
   // 6 Oct 2026: "Isaka (6AM)" refiled as a featured appearance (afrobeatsB-02),
@@ -889,12 +889,12 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // changed, so verifiedOn stays put.
   tems: "2026-12-16",
   tyla: "2026-10-05",
-  "fireboy-dml": "2026-10-07",
-  bnxn: "2026-10-07",
+  "fireboy-dml": "2026-12-18",
+  bnxn: "2026-12-18",
   victony: "2026-10-07",
   "black-sherif": "2026-10-07",
-  "seyi-vibez": "2026-10-07",
-  davido: "2026-10-07",
+  "seyi-vibez": "2026-12-18",
+  davido: "2026-12-18",
   // 7 Oct 2026: "Best" (Tiakola, Rema) FR 30 added from SNEP's week-40 Top
   // Singles — a chart read, not a register read, so verifiedOn stays put. This
   // dates the two pages that print his chart rows (chartPageStamp). Like every
@@ -902,13 +902,13 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // country boards that list his plaques move to 7 Oct too, though those print
   // plaques only (no chart-only stamp exists yet; the 5 Oct chart-note edits
   // above work the same way).
-  rema: "2026-12-16",
-  wizkid: "2026-12-16",
+  rema: "2026-12-18",
+  wizkid: "2026-12-18",
   "ayra-starr": "2026-12-16",
-  "omah-lay": "2026-10-07",
-  "kizz-daniel": "2026-10-07",
-  ruger: "2026-10-07",
-  "tiwa-savage": "2026-10-07",
+  "omah-lay": "2026-12-18",
+  "kizz-daniel": "2026-12-18",
+  ruger: "2026-12-18",
+  "tiwa-savage": "2026-12-18",
   asake: "2026-10-07",
 };
 
@@ -951,13 +951,13 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Olamide Gbenga Adedeji",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "A hundred and three charted records in Nigeria — fourth on this board behind Seyi Vibez, Davido and Wizkid, and all but three of his chart entries came at home.",
+    hook: "A hundred and eleven charted records in Nigeria — third on this board behind Seyi Vibez and Davido, and all but three of his chart entries came at home.",
     spotifyId: "4ovtyvs7j1jSmwhkBGHqSr",
     wikipedia: "https://en.wikipedia.org/wiki/Olamide",
     image: "https://i.scdn.co/image/ab6761610000e5eb690d9ec39523c7159ada0426",
     verifiedOn: AFROBEATS_VERIFIED_ON_7,
     swept: true,
-    chartPublished: { entries: 106, territories: 3, no1s: 7 },
+    chartPublished: { entries: 114, territories: 3, no1s: 8 },
     releases: [
       { title: "Amapiano", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ca53dc32e25c8249389aa28d80ad8fe7/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }, { c: "UK", level: "Silver" }] },
       { title: "99", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
@@ -1121,6 +1121,14 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Ikigai, Vol. 1", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d54453224f17a5f5271d50f793fca7b/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Carpe Diem", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/2f5c91242bfb5ed7be4ccb2b435b6f7f/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 33 }] },
       { title: "UY Scuti", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/bdfe7c01a5c1aff44cfd2345a67fa4b4/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 84 }] },
+      { title: "Burukutu", kind: "Singles", entries: [{ c: "NG", peak: 9 }] },
+      { title: "Alujon", kind: "Singles", entries: [{ c: "NG", peak: 14 }] },
+      { title: "Elohim", kind: "Singles", entries: [{ c: "NG", peak: 86 }] },
+      { title: "Jaiye", kind: "Singles", entries: [{ c: "NG", peak: 1 }] },
+      { title: "Jogor", kind: "Singles", entries: [{ c: "NG", peak: 55 }] },
+      { title: "Skoskola", kind: "Singles", entries: [{ c: "NG", peak: 52 }] },
+      { title: "My Dear (FirstKlaz ft. Olamide)", kind: "Singles", entries: [{ c: "NG", peak: 47 }] },
+      { title: "Time And Space", kind: "Albums", entries: [{ c: "NG", peak: 4 }] },
     ],
   },
   {
@@ -1213,7 +1221,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb54047830689ea245d14a390f",
     verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
-    chartPublished: { entries: 104, territories: 7, no1s: 7 },
+    chartPublished: { entries: 111, territories: 7, no1s: 7 },
     releases: [
       // 14 Nov 2026 — NG Silver, new, at TCSN's album levels (12,500 units; an EP is
       // an album by TurnTable's own definition, more than three singles or over 15
@@ -1397,12 +1405,19 @@ export const afrobeatsArtists: AfroArtist[] = [
       // r.cover]))), so the two rows would collide. Needs a decision, not a guess.
       { title: "WHO THIS", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/eae1950cf642fef40ae06c76d29dc1b8/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 24, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 5 weeks in (27 Aug to 24 Sep 2026), after reaching No. 24 on 10 Sep." }] }, // TurnTable week 37: rank 24, highestPosition 24, 3 weeks (read 17 Sep 2026)
       // ── Charts sweep, 2 Oct 2026 (docs/sweeps/charts-sweep-2026-10-02.md) ──
-      { title: "Online", kind: "Singles", entries: [{ c: "NG", peak: 20, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
+      { title: "Online", kind: "Singles", entries: [{ c: "NG", peak: 10, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
       { title: "CAPTAIN", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/47b72924cef36764e12e24f894bb0bd9/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Sincerely, Benson", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/a8c088ce8f133901305e47938b4f981a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "RnB", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/589173416a36ce1395e49b85c4e6a9f8/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "The Game Needs Us - EP", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/aaf7372a5d512f3beb4dbebfcc391936/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "Bad Since '97", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/332d8b3586d040e4d5ef670f3987dcfc/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 14 }] },
+      { title: "16", kind: "Singles", entries: [{ c: "NG", peak: 20 }] },
+      { title: "Deliberate Work", kind: "Singles", entries: [{ c: "NG", peak: 43 }] },
+      { title: "If You Like", kind: "Singles", entries: [{ c: "NG", peak: 3 }] },
+      { title: "Shamaya", kind: "Singles", entries: [{ c: "NG", peak: 21 }] },
+      { title: "my type (FOLA & BNXN)", kind: "Singles", entries: [{ c: "NG", peak: 28 }] },
+      { title: "Oh My (Kidd Carder ft. BNXN)", kind: "Singles", entries: [{ c: "NG", peak: 5 }] },
+      { title: "Still In Charge", kind: "Albums", entries: [{ c: "NG", peak: 2 }] },
     ],
   },
   {
@@ -1735,7 +1750,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       // Albums, same read: TurnTable Official Top 100 Albums. S2 – EP entered at No. 1 on the 28 Dec 2023 issue — a tenth Nigerian No. 1 for the board.
       { title: "S2 – EP", kind: "Albums", entries: [{ c: "NG", peak: 1 }] },
       { title: "SoundMan, Vol. 1", kind: "Albums", entries: [{ c: "NG", peak: 82 }] },
-      { title: "Superstar", kind: "Albums", entries: [{ c: "NG", peak: 92 }] },
+      { title: "Superstar", kind: "Albums", entries: [{ c: "NG", peak: 81 }] },
       { title: "Morayo", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/2538836fe7ba780c5a3a4c04aef4fac5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }, { c: "UK", peak: 14 }, { c: "CH", peak: 35 }, { c: "CA", peak: 48 }, { c: "IE", peak: 50 }, { c: "FR", peak: 84 }, { c: "NL", peak: 87 }, { c: "US", peak: 98 }, { c: "BE", peak: 148 }, { c: "PT", peak: 181 }] },
       { title: "Made in Lagos", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg", entries: [{ c: "UK", peak: 15 }, { c: "NG", peak: 17 }, { c: "US", peak: 28 }, { c: "NL", peak: 33 }, { c: "IE", peak: 42 }, { c: "CA", peak: 45 }, { c: "FR", peak: 60 }, { c: "BE", peak: 69 }, { c: "CH", peak: 73 }] },
       { title: "More Love, Less Ego", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }, { c: "UK", peak: 16 }, { c: "NL", peak: 30 }, { c: "CA", peak: 45 }, { c: "CH", peak: 54 }, { c: "US", peak: 59 }, { c: "BE", peak: 91 }, { c: "IE", peak: 100 }, { c: "FR", peak: 135 }] },
@@ -1849,7 +1864,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Grooving (ODUMODUBLVCK, Davido & Seun Kuti)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/0af8d1b7ecebd4fec1dbb6c048f2105f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Like (Iyanya ft. Davido & Kizz Daniel)", kind: "Lead singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2e/ab/c3/2eabc3ee-2870-6ff3-b39d-65ee6f1b1f74/190296200144.jpg/300x300bb.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Money (Zlatan ft. Davido)", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/fbd27ba3a7f60e17a3a1f8b628ac3888/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
-      { title: "Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/86051e2caa464c95b96cef12d3ae570a/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
+      { title: "Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/86051e2caa464c95b96cef12d3ae570a/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2, source: "announcement", announced: { via: "its own news site", on: "2026-11-23" } }] },
       { title: "Somebody Baby (Peruzzi ft. Davido)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/aca3c337c528c1f3c6d7eee96b29d339/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "Activate (Stonebwoy & Davido)", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/1d5dfc880396e953e316456a394d7353/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
       { title: "All (Rexxie ft. Davido)", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/798485d74c5c9cd451070cd502092ea6/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Silver" }] },
@@ -2002,7 +2017,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     swept: true,
     // 160 → 161 on 7 Oct 2026: "Best" (Tiakola, Rema) FR 30, SNEP week 40.
     // France was already his, and it is not a No. 1, so only entries moves.
-    chartPublished: { entries: 161, territories: 55, no1s: 17 },
+    chartPublished: { entries: 162, territories: 55, no1s: 17 },
     releases: [
       { title: "Rave & Roses", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "CA", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "UK", level: "Silver" }] },
       { title: "Rave & Roses Ultra", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Platinum", x: 2 }, { c: "US", level: "Gold" }] },
@@ -2184,7 +2199,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       // re-entry), and week 40 is the newest chart SNEP lists. Co-billed, Tiakola
       // first, so filed under the plain title like "Toxic" and "Lalala". Chart
       // only: no certification, so no `releases` row.
-      { title: "Best", kind: "Singles", entries: [{ c: "FR", peak: 30, note: "Peak still open — a new entry at No. 30 on SNEP's Top Singles for the week of 2 Oct 2026 (week 40, tracking 25 Sep–2 Oct), credited \"Tiakola, Rema\"; the newest chart when read 7 Oct 2026." }] },
+      { title: "Best", kind: "Singles", entries: [{ c: "FR", peak: 30, note: "Peak still open — a new entry at No. 30 on SNEP's Top Singles for the week of 2 Oct 2026 (week 40, tracking 25 Sep–2 Oct), credited \"Tiakola, Rema\"; the newest chart when read 7 Oct 2026." }, { c: "NG", peak: 80 }] },
       { title: "Rave & Roses / Rave & Roses Ultra", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }, { c: "NL", peak: 13 }, { c: "CA", peak: 15 }, { c: "FR", peak: 31 }, { c: "US", peak: 81 }, { c: "BE", peak: 189 }] },
       { title: "HEIS", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/4891a944de9418f059cabda0c7699160/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }, { c: "UK", peak: 90 }, { c: "CH", peak: 99 }, { c: "BE", peak: 131 }, { c: "FR", peak: 136 }] },
       { title: "Ravage", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/9f343b559a9382c0d35ba0c9eca79159/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
@@ -2823,7 +2838,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb35ba3ee6067196268c5528cb",
     verifiedOn: AFROBEATS_VERIFIED_ON_28,
     swept: true,
-    chartPublished: { entries: 98, territories: 18, no1s: 9 },
+    chartPublished: { entries: 100, territories: 18, no1s: 9 },
     releases: [
       { title: "Boy Alone", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/e51306cd0211b33a043b1fef073026e5/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "soso", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e51306cd0211b33a043b1fef073026e5/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "NG", level: "Platinum", x: 6 }, { c: "PT", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "ES", level: "Gold" }, { c: "UK", level: "Silver" }] },
@@ -2932,7 +2947,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "never forget", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/fc81a1daef5228b3e31fb1f37bc1ad67/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 90 }] },
       { title: "recognize", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/e51306cd0211b33a043b1fef073026e5/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 94 }] },
       // ── Charts sweep, 2 Oct 2026 (docs/sweeps/charts-sweep-2026-10-02.md) ──
-      { title: "Company", kind: "Singles", entries: [{ c: "MK", peak: 4, note: "Radiomonitor's widget shows the current week only; read 2 Oct 2026, the run's best may be higher." }, { c: "NG", peak: 100, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
+      { title: "Company", kind: "Singles", entries: [{ c: "MK", peak: 4, note: "Radiomonitor's widget shows the current week only; read 2 Oct 2026, the run's best may be higher." }, { c: "NG", peak: 62, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
       { title: "Godly", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ed64774f56cf5d0f3fcb8e25c9fe39f6/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Forever (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ada9bcfee9900dd72f862562ae032550/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Infinity", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2f5c91242bfb5ed7be4ccb2b435b6f7f/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
@@ -2956,6 +2971,8 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "CLARITY OF MIND", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/b38a20520a3084e0e07332273a98158a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Get Layd", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/c9d87c5a3f02efbf52b0a27d553f1a87/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 29 }] },
       { title: "What Have We Done", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/ed64774f56cf5d0f3fcb8e25c9fe39f6/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 31 }] },
+      { title: "BACK TO LAGOS", kind: "Singles", entries: [{ c: "NG", peak: 19 }] },
+      { title: "TAKE", kind: "Singles", entries: [{ c: "NG", peak: 86 }] },
     ],
   },
   {
@@ -2973,7 +2990,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb9902f473df31601d5938e0bd",
     verifiedOn: AFROBEATS_VERIFIED_ON_7,
     swept: true,
-    chartPublished: { entries: 129, territories: 1, no1s: 13 },
+    chartPublished: { entries: 129, territories: 1, no1s: 14 },
     releases: [
       { title: "Cana", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7811d182331cada5bb161fbb2edf0f40/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 6 }] },
       { title: "Different Pattern", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7811d182331cada5bb161fbb2edf0f40/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }] },
@@ -3186,7 +3203,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Mamba", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6c4eaf373c6d7442169ed566f72638c0/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 92 }] },
       // ── Charts sweep, 2 Oct 2026 (docs/sweeps/charts-sweep-2026-10-02.md) ──
       { title: "Volume", kind: "Singles", entries: [{ c: "NG", peak: 1, note: "No. 1 on its debut, the issue of 24 Sep 2026 — the newest read 2 Oct 2026, so the run is still open." }] },
-      { title: "Ilome", kind: "Singles", entries: [{ c: "NG", peak: 3, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
+      { title: "Ilome", kind: "Singles", entries: [{ c: "NG", peak: 1, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
       { title: "Diamonds", kind: "Singles", entries: [{ c: "NG", peak: 5, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
       { title: "Pansa", kind: "Singles", entries: [{ c: "NG", peak: 7, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
       { title: "GOD", kind: "Singles", entries: [{ c: "NG", peak: 9, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 1 week in (24 Sep 2026)." }] },
@@ -3313,7 +3330,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb0a244d35a311e51fcbf794d4",
     verifiedOn: AFROBEATS_VERIFIED_ON_36,
     swept: true,
-    chartPublished: { entries: 81, territories: 15, no1s: 2 },
+    chartPublished: { entries: 85, territories: 15, no1s: 2 },
     releases: [
       { title: "Bandana", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/3a0ea8b02098effdf5ecce496d515176/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 7 }, { c: "US", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "NZ", level: "Gold" }] },
       { title: "Dealer", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/149a623f2423b057b53f3c8082f52464/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
@@ -3407,7 +3424,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "change your life", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/a687087e03dff683b56b53044b52c551/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 100 }] },
       { title: "Body", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/c98671159d2fdba497f51ba29f0d610d/500x500-000000-80-0-0.jpg", entries: [{ c: "BE", peak: 17 }, { c: "NL", peak: 17 }] },
       // ── Charts sweep, 2 Oct 2026 (docs/sweeps/charts-sweep-2026-10-02.md) ──
-      { title: "IMALI", kind: "Singles", entries: [{ c: "NG", peak: 22, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 2 weeks in (17 to 24 Sep 2026), after reaching No. 22 on 24 Sep." }] },
+      { title: "IMALI", kind: "Singles", entries: [{ c: "NG", peak: 18, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 2 weeks in (17 to 24 Sep 2026), after reaching No. 22 on 24 Sep." }] },
       { title: "Playboy (single)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/20b709c21edd2d8924cf88132a94ff1e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "History", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/a0db260ae940d4870a73c5a735408d67/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 4 }] },
       { title: "Ozumba Mbadiwe (Remix)", kind: "Singles", entries: [{ c: "NG", peak: 4 }] },
@@ -3418,6 +3435,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Spell", kind: "Singles", entries: [{ c: "NG", peak: 28 }] },
       { title: "She Knows", kind: "Singles", entries: [{ c: "NG", peak: 38 }] },
       { title: "Coming Back For You", kind: "Singles", entries: [{ c: "NG", peak: 100 }] },
+      { title: "BY FIRE!", kind: "Singles", entries: [{ c: "NG", peak: 82 }] },
+      { title: "GODDESS", kind: "Singles", entries: [{ c: "NG", peak: 86 }] },
+      { title: "ONE MAN REGIMENT", kind: "Singles", entries: [{ c: "NG", peak: 64 }] },
+      { title: "ZUKO!", kind: "Albums", entries: [{ c: "NG", peak: 6 }] },
     ],
   },
   {
@@ -3512,7 +3533,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5ebac3bab90f4cb7b14f36ea00c",
     verifiedOn: AFROBEATS_VERIFIED_ON_15,
     swept: true,
-    chartPublished: { entries: 55, territories: 3, no1s: 10 },
+    chartPublished: { entries: 56, territories: 3, no1s: 10 },
     releases: [
       { title: "Twe Twe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/f0a8912bba25b958294948c435c99a8a/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
       { title: "Gwagwalada", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/7f89da381e2508e30a82f7dc2d18287f/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 5 }] },
@@ -3597,12 +3618,13 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Anchovy", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2ac63dd6fe23d319b5b6ef545f36f642/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 49 }] },
       { title: "Eyo", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/7f5dd177b9c16d06857bf6e30c74e558/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 60 }] },
       { title: "Holy Romance", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/9658aebc4a65018fae791d3573774830/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 68 }] },
-      { title: "Owo Oluwa", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/45fa3c5eefecb0ca4d057277f419af7a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 8, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 2 weeks in (17 to 24 Sep 2026), after reaching No. 8 on 24 Sep." }] },
+      { title: "Owo Oluwa", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/45fa3c5eefecb0ca4d057277f419af7a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 3, note: "Peak still open — still on the Top 100 when read 2 Oct 2026, 2 weeks in (17 to 24 Sep 2026), after reaching No. 8 on 24 Sep." }] },
       { title: "Red & Green", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2ac63dd6fe23d319b5b6ef545f36f642/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 92 }] },
       { title: "Uncle K: Lemon Chase", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/7f5dd177b9c16d06857bf6e30c74e558/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "TZA - EP", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/69d136ea3b7e745bfeda1796e2494289/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       { title: "Maverick", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/2ac63dd6fe23d319b5b6ef545f36f642/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 2 }] },
       { title: "Barnabas", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/3b72a2abeaf0a982b9c093667d6d1440/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 16, note: "Best rank since TurnTable's albums chart began on 2 Nov 2022 (16 on that first issue); the EP was released in Nov 2021, before any Nigerian albums chart existed." }] },
+      { title: "Loner (Zinoleesky ft. Kizz Daniel)", kind: "Singles", entries: [{ c: "NG", peak: 24 }] },
     ],
   },
   {
@@ -3617,7 +3639,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb26c5385b3d2b2dc901bcba49",
     verifiedOn: AFROBEATS_VERIFIED_ON_13,
     swept: true,
-    chartPublished: { entries: 45, territories: 2, no1s: 2 },
+    chartPublished: { entries: 46, territories: 2, no1s: 2 },
     releases: [
       { title: "Asiwaju", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/78b014342472081dff80a8cafe54b8ca/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 4 }, { c: "FR", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Poe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/12b39d25fb640779483f443dcbedf748/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }] },
@@ -3680,6 +3702,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "The Second Wave (Deluxe)", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/b42b9963b567481843c14d0f3991639c/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 13, note: "Best rank since TurnTable's albums chart began on 2 Nov 2022: it was 13 on that very first issue, so the release predates the chart and any earlier peak was never charted." }] },
       { title: "PANDEMIC - EP", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/47ff5c26da8186dd164697a1371d48eb/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 36, note: "Best rank since TurnTable's albums chart began on 2 Nov 2022: the EP was already on that first issue (40), so it predates the chart; 36 came three weeks later." }] },
       { title: "R.U. (Raw & Unfiltered), Vol. 1 - EP", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/572b0dc0138ad1d2b37264e18cd75bf2/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 61 }] },
+      { title: "DRTY", kind: "Singles", entries: [{ c: "NG", peak: 17 }] },
     ],
   },
   {
@@ -3743,7 +3766,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5ebf50933ec70ba9ca9648fcadf",
     verifiedOn: AFROBEATS_VERIFIED_ON_12,
     swept: true,
-    chartPublished: { entries: 34, territories: 2, no1s: 0 },
+    chartPublished: { entries: 35, territories: 2, no1s: 0 },
     releases: [
       { title: "Who Is Your Guy? (Remix)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/c30e36dcd1d84bddc05343a97acf3eaa/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 2 }] },
       { title: "Jaiye Foreign", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/8feb72523177276c2e6d4afb9f1f704b/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum" }] },
@@ -3795,6 +3818,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "African Sugar", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ac87d848cb127f6359b6b307b10b9aa5/500x500-000000-80-0-0.jpg", entries: [{ c: "FR", peak: 148 }] },
       { title: "Water & Garri (Original Motion Picture Soundtrack)", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/13bdca0e12011753a0c1912e8c8a63c1/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 30 }] },
       { title: "This One Is Personal", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/ce4277e03a5b88cc40761c56f24043ae/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 79 }] },
+      { title: "African Baddie", kind: "Singles", entries: [{ c: "NG", peak: 5 }] },
     ],
   },
 ];
