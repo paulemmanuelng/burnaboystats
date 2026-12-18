@@ -185,14 +185,13 @@ describe("career records: the biggest shows", () => {
   // The box office board is the one home of these figures (tourRevenue.ts). A
   // show added there and forgotten here would leave this page "Not reported"
   // under a figure the board prints.
-  // A box-office night that no opened report shows went ahead stays off the
-  // biggest shows, which are played nights only, and is named here by year,
-  // venue and city. Its show is listed as unconfirmed; once a report is in,
-  // this fails until the night joins the biggest shows.
-  const UNREPORTED: Readonly<Record<string, readonly (readonly [string, string, string])[]>> = {
-    davido: [["2025", "Agganis Arena", "Boston"]],
-    rema: [["2024", "Mitsubishi Electric Halle", "Düsseldorf"], ["2023", "House of Blues", "Boston"]],
-  };
+  // A box-office night that no report shows went ahead would stay off the
+  // biggest shows, which are played nights only, and be named here by year,
+  // venue and city. A TouringData figure on the box office board is such a
+  // report (Paul, 18 Dec: a night with TouringData's ticket figures happened),
+  // so every night the board holds a figure for is played and joins the
+  // biggest shows: none is named.
+  const UNREPORTED: Readonly<Record<string, readonly (readonly [string, string, string])[]>> = {};
 
   it("carry every figure the box office board holds for the artist", () => {
     for (const c of all) {
