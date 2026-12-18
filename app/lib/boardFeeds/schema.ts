@@ -405,7 +405,7 @@ const careerData = obj({
       count: int,
       won: int,
       nominated: int,
-      ceremonies: arr(obj({ name: str, won: int, nominated: int, results: arr(obj({ year: int, category: str, work: str, won: bool, pending: oneOfValues(true) }, ["work", "pending"])) })),
+      ceremonies: arr(obj({ name: str, won: int, nominated: int, results: arr(obj({ year: int, category: str, work: str, won: bool, pending: { const: true } }, ["work", "pending"])) })),
     }),
   ),
   firsts: nullable(obj({ count: int, history: arr(careerMoment), career: arr(careerMoment) })),
