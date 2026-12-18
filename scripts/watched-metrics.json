@@ -177,7 +177,7 @@
         }
       ],
       "lastChanged": "2026-12-16",
-      "lastSeenValue": 1542457161,
+      "lastSeenValue": 1543778977,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
@@ -209,7 +209,7 @@
         }
       ],
       "lastChanged": "2026-12-13",
-      "lastSeenValue": 375436891,
+      "lastSeenValue": 375495545,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -222,7 +222,7 @@
       "extractor": "youtubeViews",
       "kind": "peak",
       "threshold": 0.005,
-      "baseline": 315532486,
+      "baseline": 316517949,
       "live": true,
       "sanity": {
         "maxJump": 0.2,
@@ -240,8 +240,8 @@
           "describes": "displayed YouTube views on /music/ye"
         }
       ],
-      "lastChanged": "2026-12-06",
-      "lastSeenValue": 316485115,
+      "lastChanged": "2026-12-18",
+      "lastSeenValue": 316517949,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -273,7 +273,7 @@
         }
       ],
       "lastChanged": "2026-12-15",
-      "lastSeenValue": 498268051,
+      "lastSeenValue": 498351457,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -305,7 +305,7 @@
         }
       ],
       "lastChanged": "2026-12-06",
-      "lastSeenValue": 123348251,
+      "lastSeenValue": 123373663,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -337,7 +337,7 @@
         }
       ],
       "lastChanged": "2026-12-16",
-      "lastSeenValue": 53574535,
+      "lastSeenValue": 53589085,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -369,7 +369,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 13144416,
+      "lastSeenValue": 13145811,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -401,7 +401,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1829363,
+      "lastSeenValue": 1829388,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -433,7 +433,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1052816,
+      "lastSeenValue": 1052873,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -465,7 +465,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1259301,
+      "lastSeenValue": 1259345,
       "lastSeenAt": "2026-12-18",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -1058,7 +1058,9 @@
         "date": "2026-12-16",
         "value": 2362258944
       },
-      "readings": {},
+      "readings": {
+        "2026-12-17": 5867686
+      },
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1090,9 +1092,9 @@
       "lastSeenAt": "2026-12-18",
       "lastChanged": "2026-12-18",
       "lastStamp": {
-        "date": "2026-12-16",
-        "total": 11709654193,
-        "daily": 6192883
+        "date": "2026-12-17",
+        "total": 11715226546,
+        "daily": 5867686
       },
       "derived": []
     },
@@ -1230,7 +1232,9 @@
         "date": "2026-12-16",
         "value": 1482414280
       },
-      "readings": {},
+      "readings": {
+        "2026-12-17": 2588226
+      },
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1262,9 +1266,9 @@
       "lastSeenAt": "2026-12-18",
       "lastChanged": "2026-12-18",
       "lastStamp": {
-        "date": "2026-12-16",
-        "total": 5091352023,
-        "daily": 2788656
+        "date": "2026-12-17",
+        "total": 5093980425,
+        "daily": 2588226
       },
       "derived": []
     }
