@@ -206,7 +206,11 @@ const CEREMONY_WEIGHT: Readonly<Record<string, number>> = {
     ].map((name) => [name, 4]),
   ),
 };
-export const ceremonyWeight = (name: string): number => CEREMONY_WEIGHT[name] ?? 5;
+// Looked up without regard to letter case, so "BRIT Awards" and "Brit Awards" weigh the same.
+const WEIGHT_BY_LOWER_CASE: Readonly<Record<string, number>> = Object.fromEntries(
+  Object.entries(CEREMONY_WEIGHT).map(([name, weight]) => [name.toLowerCase(), weight]),
+);
+export const ceremonyWeight = (name: string): number => WEIGHT_BY_LOWER_CASE[name.toLowerCase()] ?? 5;
 
 function awardsOf(c: Career) {
   const { awardsWon: won, awardsNominated: lost } = careerTotals(c);
