@@ -39,7 +39,7 @@ const boardNames = [BURNA.name, ...[...sweptArtists].sort((a, b) => certCount(b)
 const nameList = `${boardNames.slice(0, 5).join(", ")} and ${boardNames.length - 5} more`;
 
 export const metadata = pageMetadata({
-  title: "The Afrobeats Board — Certifications & Charts",
+  title: "Most Certified Afrobeats Artists — The Afrobeats Board",
   description:
     `${nameList}, counted by one rule — every plaque read from the body or label that issued it, never a fan tally.`,
   path: "/afrobeats",
