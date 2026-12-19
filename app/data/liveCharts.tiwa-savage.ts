@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-19";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-19T05:18Z";
+  export const liveChartsBuiltAt = "2026-12-19T17:13Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -88,26 +88,14 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 22,
-            "movement": 5
+            "position": 20,
+            "movement": 2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 174,
-            "movement": -3
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 176,
-            "movement": -158
+            "position": 186,
+            "movement": -12
           }
         ]
       }
@@ -170,6 +158,26 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf6ef6a0ff87376e90afb8fe01235ae4/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Once Upon A Time",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 191,
+            "movement": -2
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-15",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/556df097d6c975617e593855e293e4e7/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Somebody's Son",
     "platforms": [
       {
@@ -179,7 +187,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 6,
+            "position": 14,
             "movement": null,
             "status": "new"
           }
@@ -191,26 +199,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/4eafcb4aaf8c114be22cb15604860a21/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Once Upon A Time",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 184,
-            "movement": 8
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-15",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/556df097d6c975617e593855e293e4e7/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "African Baddie",
     "platforms": [
       {
@@ -220,8 +208,9 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 19,
-            "movement": 146
+            "position": 118,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -229,26 +218,6 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Lova Lova",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 193,
-            "movement": -154
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e17918a3b7f7137fd1e2f716d87590d1/500x500-000000-80-0-0.jpg"
   }
 ];
   

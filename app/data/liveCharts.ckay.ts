@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-19";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-19T05:18Z";
+  export const liveChartsBuiltAt = "2026-12-19T17:13Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Spotify","Spotify Albums","iTunes"];
@@ -62,23 +62,23 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "RU",
+            "name": "Russia",
+            "position": 6,
+            "movement": 0
+          },
+          {
             "country": "KE",
             "name": "Kenya",
-            "position": 6,
+            "position": 10,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "RU",
-            "name": "Russia",
-            "position": 8,
-            "movement": 0
-          },
-          {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 42,
-            "movement": 0
+            "position": 45,
+            "movement": -3
           }
         ]
       }
@@ -109,9 +109,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 52,
-            "movement": null,
-            "status": "new"
+            "position": 150,
+            "movement": -122
           }
         ]
       }
@@ -194,7 +193,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/71000d4cdf0e9d662dd70c614e1de2a8/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "love nwantiti (ah ah ah)",
+    "title": "BODY (danz)",
     "kind": "song",
     "platforms": [
       {
@@ -202,16 +201,17 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TH",
-            "name": "Thailand",
-            "position": 25,
-            "movement": 52
+            "country": "SG",
+            "name": "Singapore",
+            "position": 35,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
-    "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ed3944c139089af1359c26d78843d435/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/9459473384eb531223194f0960de6ee8/500x500-000000-80-0-0.jpg"
   }
 ];
   

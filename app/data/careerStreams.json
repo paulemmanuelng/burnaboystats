@@ -244,57 +244,58 @@
  },
  "ayra-starr": {
   "spotify": "3ZpEKRjHaHANcpk10u6Ntq",
-  "updated": "2026-12-16",
-  "total": 4255528676,
+  "updated": "2026-12-18",
+  "total": 4260902196,
   "songs": [
    {
     "id": "6a9Z1jUms915w4O7N1PxjY",
     "title": "Santa",
-    "streams": 971634014
+    "streams": 972198187
    },
    {
     "id": "1xs8bOvm3IzEYmcLJVOc34",
     "title": "Rush",
-    "streams": 602489406
+    "streams": 602990999
    },
    {
     "id": "4GXW3Ne1jzdORKHvHjK31V",
     "title": "Commas",
-    "streams": 191729913
+    "streams": 191955624
    },
    {
     "id": "4AxG1T6UJJ4xCX4Wz6JDLG",
     "title": "People (feat. Ayra Starr & Omah Lay)",
-    "streams": 178843695
+    "streams": 178997249
    },
    {
     "id": "1A1ifX8sWzelNpkL5PxcHT",
     "title": "Last Heartbreak Song (feat. Giveon)",
-    "streams": 129979369
+    "streams": 130141764
    },
    {
     "id": "6RALexvW509Dy9kppmNiKT",
     "title": "Bloody Samaritan",
-    "streams": 126753904
+    "streams": 126835736
    },
    {
     "id": "1SgQOAxmkXQOboaBqaOjjZ",
     "title": "BOOMPALA (feat. Ayra Starr)",
-    "streams": 115932282
+    "streams": 116484225
    },
    {
     "id": "5mhM7bfzv52bzfCzlq8vH1",
     "title": "Ngozi",
-    "streams": 103774272
+    "streams": 103893709
    },
    {
     "id": "7mOQnTNnEGVAjI0OF49GMj",
     "title": "Love Don't Cost A Dime - Re-Up",
-    "streams": 100833532
+    "streams": 100963834
    }
   ],
   "totals": {
-   "2026-12-16": 4255528676
+   "2026-12-16": 4255528676,
+   "2026-12-18": 4260902196
   }
  },
  "asake": {
