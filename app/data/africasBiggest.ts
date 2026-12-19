@@ -960,13 +960,13 @@ export const statBoxes: LeaderboardBox[] = [
         // calls the lead the count gives, as the trackers do — so no row
         // carries the mark now, though the loader below still honours one.
         entries: [
-          /* live:streams-2026-burna */ { name: "Burna Boy", value: "2.438B" },
-          /* live:streams-2026-wizkid */ { name: "Wizkid", value: "2.362B" },
-          /* live:streams-2026-tems */ { name: "Tems", value: "2.273B" },
-          /* live:streams-2026-asake */ { name: "Asake", value: "1.959B" },
-          /* live:streams-2026-tyla */ { name: "Tyla", value: "1.482B" },
+          /* live:streams-2026-burna */ { name: "Burna Boy", value: "2.452B" },
+          /* live:streams-2026-wizkid */ { name: "Wizkid", value: "2.374B" },
+          /* live:streams-2026-tems */ { name: "Tems", value: "2.284B" },
+          /* live:streams-2026-asake */ { name: "Asake", value: "1.970B" },
+          /* live:streams-2026-tyla */ { name: "Tyla", value: "1.488B" },
         ],
-        /* live:streams-2026-asof */ asOf: "2026-12-16",
+        /* live:streams-2026-asof */ asOf: "2026-12-18",
         inProgress: true,
         // {{billions2026}} and {{asOf2026}} are filled from the row itself at
         // load (see billionsSentence below), so the sentence follows the
