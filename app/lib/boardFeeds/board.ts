@@ -217,7 +217,7 @@ export function boardIndex() {
 export const LIVE_CADENCE_NOTE =
   "Live placements across Spotify, Apple Music, iTunes, Deezer, Shazam and YouTube country charts — platform charts, not official ones.";
 
-export const BOARD_TITLE = "The Afrobeats Board — Certifications & Charts";
+export const BOARD_TITLE = "Most Certified Afrobeats Artists — The Afrobeats Board";
 export const BOARD_COLLECTION_DESCRIPTION =
   "Certification and chart records for Afrobeats' biggest artists, each read in the issuing body's own register or, where it holds no row or only a lower tier, the body's own announcement or the label's own award.";
 
