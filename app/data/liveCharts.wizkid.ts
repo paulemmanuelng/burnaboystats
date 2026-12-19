@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-18";
+  export const liveChartsUpdated = "2026-12-19";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T22:03Z";
+  export const liveChartsBuiltAt = "2026-12-19T05:18Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -387,9 +387,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 147,
-            "movement": null,
-            "status": "new"
+            "position": 185,
+            "movement": -156
           }
         ]
       }
@@ -409,7 +408,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 3,
-            "movement": 45
+            "movement": 48
           },
           {
             "country": "KE",
@@ -504,8 +503,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 36,
-            "movement": 0
+            "position": 35,
+            "movement": 1
           },
           {
             "country": "UG",
@@ -516,20 +515,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 66,
+            "position": 65,
             "movement": 0
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 82,
-            "movement": 4
+            "position": 79,
+            "movement": 5
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 91,
-            "movement": 0
+            "position": 89,
+            "movement": -1
           }
         ]
       },
@@ -560,8 +559,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 6,
-            "movement": -2
+            "position": 5,
+            "movement": 1
           },
           {
             "country": "KE",
@@ -657,13 +656,13 @@
             "country": "KE",
             "name": "Kenya",
             "position": 3,
-            "movement": 69
+            "movement": 75
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 99,
-            "movement": -15
+            "position": 102,
+            "movement": -13
           }
         ]
       },
@@ -816,8 +815,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 160,
-            "movement": -131
+            "position": 195,
+            "movement": -151
           }
         ]
       }
@@ -933,7 +932,7 @@
             "country": "UG",
             "name": "Uganda",
             "position": 37,
-            "movement": -9
+            "movement": -7
           }
         ]
       }
@@ -992,16 +991,16 @@
             "movement": 18
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 72,
-            "movement": -18
-          },
-          {
             "country": "ML",
             "name": "Mali",
             "position": 78,
             "movement": 46
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 84,
+            "movement": -31
           },
           {
             "country": "CM",
@@ -1162,9 +1161,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 9,
-            "movement": null,
-            "status": "new"
+            "position": 15,
+            "movement": -13
           }
         ]
       }
@@ -1181,12 +1179,6 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 34,
-            "movement": 25
-          },
-          {
             "country": "TD",
             "name": "Chad",
             "position": 37,
@@ -1197,6 +1189,12 @@
             "name": "Nigeria",
             "position": 41,
             "movement": -2
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 42,
+            "movement": 18
           },
           {
             "country": "UG",
@@ -1263,14 +1261,14 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 13,
-            "movement": -4
+            "position": 14,
+            "movement": -5
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 41,
-            "movement": -5
+            "position": 48,
+            "movement": -6
           }
         ]
       }
@@ -1368,7 +1366,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 7,
+            "position": 6,
             "movement": -4
           }
         ]
@@ -1539,7 +1537,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 21,
+            "position": 30,
             "movement": null,
             "status": "new"
           }
@@ -1578,8 +1576,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 30,
-            "movement": 13
+            "position": 46,
+            "movement": -2
           },
           {
             "country": "BJ",
@@ -1721,7 +1719,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 14,
+            "position": 25,
             "movement": null,
             "status": "new"
           },
@@ -1818,8 +1816,8 @@
           {
             "country": "DM",
             "name": "Dominica",
-            "position": 21,
-            "movement": -1
+            "position": 20,
+            "movement": 1
           }
         ]
       },
@@ -1947,7 +1945,7 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 129,
-            "movement": 9
+            "movement": 2
           }
         ]
       }
@@ -1966,8 +1964,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 18,
-            "movement": 4
+            "position": 21,
+            "movement": 25
           },
           {
             "country": "SL",
@@ -2016,8 +2014,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 23,
-            "movement": -7
+            "position": 29,
+            "movement": -18
           },
           {
             "country": "LR",
@@ -2141,8 +2139,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 128,
-            "movement": -121
+            "position": 168,
+            "movement": -158
           }
         ]
       }
@@ -2206,7 +2204,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 48,
+            "position": 47,
             "movement": 0
           },
           {
@@ -2219,7 +2217,7 @@
             "country": "UG",
             "name": "Uganda",
             "position": 97,
-            "movement": 0
+            "movement": 1
           }
         ]
       },
@@ -2380,7 +2378,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 60,
+            "position": 52,
             "movement": null,
             "status": "new"
           }
@@ -2393,9 +2391,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 142,
-            "movement": null,
-            "status": "new"
+            "position": 181,
+            "movement": -157
           }
         ]
       }
@@ -2403,6 +2400,39 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/abc1e9a3c70d9ee2784cdefc48a3ae3b/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Alaye",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 196,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 73,
+            "movement": 18
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-02",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a4c216574fd4d381c73a4df2f512f599/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Show You the Money",
@@ -2446,7 +2476,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 37,
+            "position": 50,
             "movement": null,
             "status": "new"
           }
@@ -2517,7 +2547,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/9be0538ebbb9c6fd3dcb74844e7e2e2a/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Mood",
+    "title": "Reckless",
     "platforms": [
       {
         "platform": "iTunes",
@@ -2526,7 +2556,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 28,
+            "position": 21,
             "movement": null,
             "status": "new"
           }
@@ -2534,8 +2564,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cddddd44067c884f6959f8d8c229fab8/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "BROWN SKIN GIRL",
@@ -2558,7 +2588,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5e6885c10ca9b754020bd97ae4df040a/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Bad To Me",
+    "title": "Mood",
     "platforms": [
       {
         "platform": "iTunes",
@@ -2567,7 +2597,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 35,
+            "position": 38,
             "movement": null,
             "status": "new"
           }
@@ -2576,7 +2606,7 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ec446ac1b021f7777dec6ebbc990404f/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cddddd44067c884f6959f8d8c229fab8/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Kese",
@@ -2588,8 +2618,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 38,
-            "movement": -17
+            "position": 42,
+            "movement": -14
           }
         ]
       }
@@ -2597,6 +2627,27 @@
     "kind": "song",
     "firstSeen": "2026-12-17",
     "cover": "https://cdn-images.dzcdn.net/images/cover/b83e12a893bcd9bca6f6e84283dbedaa/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Bad To Me",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 47,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-18",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ec446ac1b021f7777dec6ebbc990404f/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Naughty Ride",
@@ -2619,16 +2670,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/a8dc47ce1fd807b1814e8171a91c1fc9/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Alaye",
+    "title": "Anoti",
     "platforms": [
       {
-        "platform": "Spotify",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 196,
+            "position": 49,
             "movement": null,
             "status": "new"
           }
@@ -2636,8 +2687,50 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-02",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/a4c216574fd4d381c73a4df2f512f599/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cddddd44067c884f6959f8d8c229fab8/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Money & Love",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 65,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Balance",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 73,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Slow",
@@ -2740,7 +2833,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/8f2d40ca3352120f01ae569e541c6e84/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Piece of Me",
+    "title": "forever be mine",
     "platforms": [
       {
         "platform": "iTunes",
@@ -2749,15 +2842,16 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 166,
-            "movement": -131
+            "position": 68,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-18",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-19",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/332d8393d5c9e2d7c5345b8e5fd2a049/500x500-000000-80-0-0.jpg"
   }
 ];
   

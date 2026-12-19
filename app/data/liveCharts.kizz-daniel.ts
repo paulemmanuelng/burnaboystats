@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-18";
+  export const liveChartsUpdated = "2026-12-19";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-18T22:04Z";
+  export const liveChartsBuiltAt = "2026-12-19T05:18Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -64,7 +64,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 45,
+            "position": 97,
             "movement": null,
             "status": "new"
           },
@@ -159,7 +159,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 5,
+            "position": 8,
             "movement": null,
             "status": "new"
           }
@@ -317,13 +317,13 @@
             "country": "CV",
             "name": "Cape Verde",
             "position": 18,
-            "movement": 1
+            "movement": 0
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 22,
-            "movement": 2
+            "position": 21,
+            "movement": 1
           }
         ]
       }
@@ -342,15 +342,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 26,
+            "position": 36,
             "movement": null,
             "status": "new"
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 63,
-            "movement": 0
+            "position": 61,
+            "movement": 2
           }
         ]
       }
@@ -381,7 +381,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 47,
+            "position": 60,
             "movement": null,
             "status": "new"
           }
@@ -491,7 +491,7 @@
             "country": "NE",
             "name": "Niger",
             "position": 51,
-            "movement": 2
+            "movement": 0
           }
         ]
       }
@@ -551,8 +551,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 140,
-            "movement": 2
+            "position": 139,
+            "movement": 3
           }
         ]
       }
