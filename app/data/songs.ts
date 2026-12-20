@@ -359,7 +359,7 @@ export const songs: Song[] = [
     slug: "rizzla",
     title: "Rizzla",
     year: 2015,
-    spotifyStreams: "3.9M",
+    spotifyStreams: "4.0M",
     album: "On a Spaceship",
     cover: "https://i.scdn.co/image/ab67616d0000b2737e09ba6174aec9958461aa44",
     spotify: "https://open.spotify.com/track/0ASsiTKxkcMmGS52fHx3Gn",

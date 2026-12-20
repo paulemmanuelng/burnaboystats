@@ -2170,7 +2170,13 @@
     "date": "2026-12-20",
     "release": "Hello",
     "platform": "Shazam",
-    "position": 27
+    "position": 52
+  },
+  {
+    "date": "2026-12-20",
+    "release": "Korin",
+    "platform": "Shazam",
+    "position": 103
   }
 ];
   
