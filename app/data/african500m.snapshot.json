@@ -1,36 +1,36 @@
 {
  "pages": {
   "3wcj11K77LjEY1PkEazffa": {
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "songs": [
     {
      "id": "6KFWubocLBhrLs31RpEdR9",
      "title": "Location (feat. Burna Boy)",
-     "streams": 752898215,
+     "streams": 753053761,
+     "kworbStar": true
+    },
+    {
+     "id": "0kosUz0jePvjiz4ctmR6wL",
+     "title": "Dai Dai",
+     "streams": 632220633,
      "kworbStar": true
     },
     {
      "id": "4LPNkxES0zCGn6S2Y1vmJN",
      "title": "Last Last",
-     "streams": 631428403,
+     "streams": 631672210,
      "kworbStar": false
-    },
-    {
-     "id": "0kosUz0jePvjiz4ctmR6wL",
-     "title": "Dai Dai",
-     "streams": 630613020,
-     "kworbStar": true
     },
     {
      "id": "1zIk8RJEKGvoH4FioFnGyJ",
      "title": "On the Low",
-     "streams": 450145258,
+     "streams": 450403912,
      "kworbStar": false
     },
     {
      "id": "4QPEwDdOMhY7rNS05mTyMR",
      "title": "Own It (feat. Ed Sheeran & Burna Boy)",
-     "streams": 420844124,
+     "streams": 421417890,
      "kworbStar": true
     }
    ]
@@ -157,12 +157,12 @@
   },
   "7AcV1lk8Zrgo1691PDWEle": {
    "page": "0EmeFodog0BfCgMzAIvKQp",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "songs": [
     {
      "id": "3XyCSaEvFQeflTqlF8FAjL",
      "title": "Waka Waka (This Time for Africa) [The Official 2010 FIFA World Cup (TM) Song] (feat. Freshlyground)",
-     "streams": 1193887372,
+     "streams": 1194223950,
      "kworbStar": false
     }
    ]

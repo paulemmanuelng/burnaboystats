@@ -302,74 +302,75 @@
  },
  "asake": {
   "spotify": "3a1tBryiczPAZpgoZN9Rzg",
-  "updated": "2026-12-19",
-  "total": 4863763403,
+  "updated": "2026-12-20",
+  "total": 4869478884,
   "songs": [
    {
     "id": "2qWwuCVeMjF9mUT0S5Iqvl",
     "title": "Bandana",
-    "streams": 232540107
+    "streams": 232685583
    },
    {
     "id": "5ZtK8XAVnoaGdBXZWCEVCY",
     "title": "Lonely At The Top",
-    "streams": 211682793
+    "streams": 211810691
    },
    {
     "id": "5ycsqezujKrwviU3VFhci1",
     "title": "Terminator",
-    "streams": 159749785
+    "streams": 159840070
    },
    {
     "id": "0Q1bMs3xLQiDEeaneehdxv",
     "title": "Remember",
-    "streams": 150049387
+    "streams": 150214726
    },
    {
     "id": "1YgIvHDTvi1vosins1jyAC",
     "title": "Amapiano",
-    "streams": 132000089
+    "streams": 132049537
    },
    {
     "id": "13VXuHw3O8Yt7VwRIDqSo4",
     "title": "MMS",
-    "streams": 116968631
+    "streams": 117064026
    },
    {
     "id": "46gfN72BxmLvACx6Pve4XU",
     "title": "Dull",
-    "streams": 115985748
+    "streams": 116038016
    },
    {
     "id": "3Y1hrPPs0FFtXodEE7HkrN",
     "title": "Happiness (feat. Asake, Gunna)",
-    "streams": 113501829
+    "streams": 113580100
    },
    {
     "id": "0VjzaXw81JQJM61pzWwP8b",
     "title": "Nzaza",
-    "streams": 111590949
+    "streams": 111710867
    },
    {
     "id": "5UwxpuGHkwiojKDaPC5ZNu",
     "title": "Joha",
-    "streams": 110764581
+    "streams": 110830215
    },
    {
     "id": "2wgvxtggKVzPkl0smF2UzI",
     "title": "Organise",
-    "streams": 105565867
+    "streams": 105609822
    },
    {
     "id": "4k4pdUWX8632g7yByxC3rS",
     "title": "Sungba (feat. Burna Boy) - Remix",
-    "streams": 105099919
+    "streams": 105147195
    }
   ],
   "totals": {
    "2026-12-17": 4852426111,
    "2026-12-18": 4857986326,
-   "2026-12-19": 4863763403
+   "2026-12-19": 4863763403,
+   "2026-12-20": 4869478884
   }
  },
  "rema": {
