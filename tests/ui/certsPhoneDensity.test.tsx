@@ -162,10 +162,11 @@ describe("the provenance caption", () => {
   });
 
   it("an all-register artist's caption is the date alone", async () => {
-    at("/afrobeats/wizkid");
-    const { container } = await artist("wizkid");
+    // Wizkid until 21 Dec 2026, when IFPI Finland's own certificate joined his.
+    at("/afrobeats/rema");
+    const { container } = await artist("rema");
     expect(heroOf(container).querySelector(`.${mobileStyles.provenance}`)!.textContent).toMatch(
-      /^Wizkid's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}\.$/,
+      /^Rema's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}\.$/,
     );
   });
 

@@ -79,6 +79,11 @@ const switchOf = (page: HTMLElement) => norm(page.querySelector('a[data-keep-foc
 const nameOf = (page: HTMLElement) => norm(page.querySelector(`.${styles.cbHeadName}`)?.textContent);
 
 const codes = certCountryCodes();
+/** Markets where every certification is a featured appearance: with features off
+ *  they hold nothing, so the index has no row for them (Finland, 21 Dec 2026;
+ *  its own page in that state: tests/finlandCertificate.test.tsx). */
+const FEATURES_ONLY = ["FI"];
+const codesOff = codes.filter((c) => !FEATURES_ONLY.includes(c));
 let off: Row[] = [];
 let on: Row[] = [];
 beforeAll(async () => {
@@ -87,12 +92,13 @@ beforeAll(async () => {
 });
 
 describe("the country index opens each board in the reader's features state", () => {
-  it("lists every board both ways", () => {
-    expect(off).toHaveLength(codes.length);
+  it("lists every board both ways, less the markets certified on features alone", () => {
+    expect(off).toHaveLength(codesOff.length);
     expect(on).toHaveLength(codes.length);
+    for (const c of FEATURES_ONLY) expect(off.some((r) => r.href.includes(countrySlug(c))), c).toBe(false);
   });
 
-  it.each(codes.map((c) => [c]))("features off: %s opens with features off, at the row's figure", async (code) => {
+  it.each(codesOff.map((c) => [c]))("features off: %s opens with features off, at the row's figure", async (code) => {
     const row = off.find((r) => r.href.includes(`country=${countrySlug(code)}&`) || r.href.endsWith(`/${countrySlug(code)}`));
     expect(row, `no row links ${countrySlug(code)}`).toBeDefined();
     expect(row!.href).toBe(`/compare?mode=country&country=${countrySlug(code)}&feat=0`);

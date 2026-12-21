@@ -59,12 +59,13 @@ const MOVED: [string, string][] = [
 ];
 
 describe("launch day: every moved address answers one 308 to its FaveIQ twin", () => {
-  // 283 until 17 Dec 2026: Central America's market page is the 284th.
-  it("covers the whole moved section: 284 FaveIQ pages, less Burna Boy's 22 and the new box-office page", () => {
+  // 283 until 17 Dec 2026: Central America's market page is the 284th, and
+  // Finland's the 285th since 21 Dec 2026.
+  it("covers the whole moved section: 285 FaveIQ pages, less Burna Boy's 22 and the new box-office page", () => {
     expect(burnaPairs.length).toBe(19);
     expect(otherPairs.length).toBe(171);
     expect(new Set(MOVED.map(([from]) => from)).size).toBe(MOVED.length);
-    expect(MOVED.length).toBe(284 - 22 - 1);
+    expect(MOVED.length).toBe(285 - 22 - 1);
   });
 
   it("each one: a 308 straight to its exact twin, which is on FaveIQ, so there is no second hop here", async () => {

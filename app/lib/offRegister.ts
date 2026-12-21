@@ -1,7 +1,7 @@
 import { allItems, announcedPlaques, COUNTRIES, features, type Release } from "../data/certifications";
 import { CERT_PROGRAMS, hasNoRegister } from "../data/certThresholds";
 import { awardLabel } from "./awardName";
-import { BURNA, sweptArtists, countryMeta, offRegisterCount, type AfroCert } from "../data/afrobeats";
+import { BURNA, sweptArtists, countryMeta, isCertificate, offRegisterCount, type AfroCert } from "../data/afrobeats";
 import { enGbDate } from "./dates";
 import { certsInView, homeCodeFor, type CertView } from "./certScope";
 
@@ -101,7 +101,11 @@ export function burnaOffRegisterPhrase(view?: CertView): string | undefined {
     byBody.set(body, [...(byBody.get(body) ?? []), c]);
   }
   for (const [body, here] of byBody) {
-    const kind = here.every((c) => /\bchart\b/.test(c.announced?.via ?? "")) ? "chart" : "announcement";
+    const kind = here.every((c) => /\bchart\b/.test(c.announced?.via ?? ""))
+      ? "chart"
+      : here.every(isCertificate)
+        ? "certificate"
+        : "announcement";
     const where = and([...new Set(here.map((c) => name(c.c)))].sort((a, b) => a.localeCompare(b, "en")));
     // No possessive after a parenthesis (compareIn-15, lib/certCountry.ts
     // bodyOwner): a TurnTable article plaque of his would read "from TurnTable's
@@ -194,11 +198,18 @@ export const boardAnnouncements: string[] = swept.flatMap((a) =>
       .filter((c) => c.source === "announcement")
       .map((c) => {
         const body = c.body ?? countryMeta(c.c).body;
+        // The body's own certificate, not an announcement (Finland, 21 Dec 2026).
+        if (isCertificate(c))
+          return `${a.name}'s “${r.title}” ${awardLabel(c)} in ${countryMeta(c.c).name}, on ${body.replace(/\s*\([^)]*\)$/, "")}'s own certificate, ${dateLabel(c.announced?.on ?? "")}, and not in its database`;
         const how = c.announced ? ` on ${c.announced.via}, ${dateLabel(c.announced.on)}` : "";
         return `${a.name}'s “${r.title}” ${awardLabel(c)} in ${countryMeta(c.c).name}, announced by ${body}${how}, and not in its database`;
       }),
   ),
 );
+
+/** Whether any of the board's off-register plaques is the body's own
+ *  certificate — the rule and the hub's tile name that kind when it is. */
+const certificates = swept.some((a) => a.releases.some((r) => r.certs.some(isCertificate)));
 
 /** The methodology's Certifications rule, with its exceptions named from the
  *  data. Burna Boy's own exception keeps the words Paul's ruling of 24 Sep 2026
@@ -259,7 +270,7 @@ export function certificationRule(): string {
   // Gold, "With You" at 4× on two boards, "Fem" at Gold).
   if (announced.length)
     parts.push(
-      `${boardLabelPlaques.length ? "And" : "On the Afrobeats board,"} the certifying body's own published announcement stands where its database omits the row or holds only a lower tier: ${announced.join("; ")}.`,
+      `${boardLabelPlaques.length ? "And" : "On the Afrobeats board,"} the certifying body's own published announcement${certificates ? " or certificate" : ""} stands where its database omits the row or holds only a lower tier: ${announced.join("; ")}.`,
     );
   return [rule, ...parts].join(" ");
 }
@@ -270,6 +281,6 @@ export function certificationRule(): string {
  *  stands instead, and how many. */
 export function provenanceTileSentence(): string {
   return boardOffRegisterTotal > 0
-    ? `A figure with no register row behind it is published only where the body itself announced it or the label ${labelAnnounced ? "issued or announced" : "issued"} the plaque — ${boardOffRegisterTotal} of the board's certifications, each named in the methodology.`
+    ? `A figure with no register row behind it is published only where the body itself announced it${certificates ? ", its own certificate shows it" : ""} or the label ${labelAnnounced ? "issued or announced" : "issued"} the plaque — ${boardOffRegisterTotal} of the board's certifications, each named in the methodology.`
     : "A figure with no register behind it is not published.";
 }

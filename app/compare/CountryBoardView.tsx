@@ -6,10 +6,12 @@ import type { SP } from "../lib/compareUrl";
 import { artAt, artSrcSet } from "../lib/artAt";
 import { canonicalPair, pairSlug } from "../lib/comparePairs";
 import { comparableArtists } from "../lib/certUnits";
+import { numberWord } from "../lib/homeData";
 import {
   bodyOwner,
   countryBoards,
   countrySlug,
+  emptyBoardWords,
   marketLeader,
   priceCountry,
   type CountryArtistLine,
@@ -416,6 +418,8 @@ export function CountryBoardView({
   if (!code) return <CountryIndex options={options} />;
 
   const board = priceCountry(code, options);
+  /** Features off, in a market certified on features alone (Finland). */
+  const empty = emptyBoardWords(board, numberWord(comparableArtists.length).toLowerCase());
   const t = board.thresholds;
   // Programmes whose plaques are on this board and are NOT the country's own
   // body — RIAA Latin in the US. Priced at that programme's levels, which is a
@@ -525,7 +529,9 @@ export function CountryBoardView({
               wrapped at 1440 with a stray leading "·" (US) and Nigeria's
               left "COUNTED" alone on a line (debug pass, 5 Oct 2026). */}
           <p className={styles.cbFigureMeta}>
-            {board.counted
+            {empty
+              ? nb(empty.figureMeta)
+              : board.counted
               ? [
                   "certified units",
                   `${board.artists} of ${comparableArtists.length} artists certified`,
@@ -692,8 +698,14 @@ export function CountryBoardView({
             {/* One artist certified here — there is no head-to-head to offer,
                 so the way onward is the board itself. */}
             <p className={styles.exitLead}>
-              {board.lines[0]?.artist.name} is the only one of the {comparableArtists.length} certified in{" "}
-              {board.inSentence}. Every other market is one tap away.
+              {empty ? (
+                empty.next
+              ) : (
+                <>
+                  {board.lines[0]?.artist.name} is the only one of the {comparableArtists.length} certified in{" "}
+                  {board.inSentence}. Every other market is one tap away.
+                </>
+              )}
             </p>
             <Link href={indexHref(includeFeatures)} className="btn btnPrimary">
               Every market <span aria-hidden="true">↗</span>

@@ -130,7 +130,10 @@ describe("label-issued plaques are exactly the ruled ones", () => {
       "1 certification in South Africa, read from the label's own plaque, and 1 in Nigeria, read from TurnTable's own announcement",
     );
     expect(offRegisterHold(artistBySlug("tems")!)).toBe("which the registers do not hold");
-    expect(offRegisterPhrase(artistBySlug("wizkid")!)).toBeUndefined();
+    // 21 Dec 2026: "One Dance"'s 🇫🇮 2× Platinum is read on IFPI Finland's own
+    // certificate, and the phrase says certificate, not announcement.
+    expect(offRegisterPhrase(artistBySlug("wizkid")!)).toBe("1 certification in Finland, read from IFPI Finland's own certificate");
+    expect(offRegisterPhrase(artistBySlug("rema")!)).toBeUndefined();
   });
 });
 
@@ -211,10 +214,14 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     asake: ["Mr. Money With The Vibe · NG 9× Platinum", "Work of Art · NG 9× Platinum"],
   };
 
-  it("SNEP's own posts in France (Tyla's album, 6 Apr 2026; Ayra Starr's \"No Love\", 23 Sep 2024); TurnTable's own articles in Nigeria; and nothing else", () => {
-    for (const slug of new Set([...Object.keys(SNEP_POSTS), ...Object.keys(TCSN_ARTICLES)]))
-      expect(announced(slug), slug).toEqual([...(TCSN_ARTICLES[slug] ?? []), ...(SNEP_POSTS[slug] ?? [])]);
-    const others = afrobeatsArtists.filter((a) => !(a.slug in SNEP_POSTS) && !(a.slug in TCSN_ARTICLES));
+  // A fourth since 21 Dec 2026: IFPI Finland's own certificate for Wizkid's
+  // "One Dance" (docs/sweeps/wizkid-certifications-v1.md).
+  const CERTIFICATES: Record<string, string[]> = { wizkid: ["One Dance · FI 2× Platinum"] };
+
+  it("SNEP's own posts in France (Tyla's album, 6 Apr 2026; Ayra Starr's \"No Love\", 23 Sep 2024); TurnTable's own articles in Nigeria; IFPI Finland's one certificate; and nothing else", () => {
+    for (const slug of new Set([...Object.keys(SNEP_POSTS), ...Object.keys(TCSN_ARTICLES), ...Object.keys(CERTIFICATES)]))
+      expect(announced(slug), slug).toEqual([...(TCSN_ARTICLES[slug] ?? []), ...(SNEP_POSTS[slug] ?? []), ...(CERTIFICATES[slug] ?? [])]);
+    const others = afrobeatsArtists.filter((a) => !(a.slug in SNEP_POSTS) && !(a.slug in TCSN_ARTICLES) && !(a.slug in CERTIFICATES));
     expect(others.filter((a) => announcementCount(a) > 0).map((a) => a.slug)).toEqual([]);
   });
 
@@ -428,7 +435,9 @@ describe("the hub tile and the methodology card name what stands without a regis
     // Diamant (Paul's ruling) added one; 24 until 16 Dec 2026, when Sony Music
     // Africa's post of 8 Dec added four titles of Tyla's; 28 until 18 Dec 2026,
     // when TurnTable's article of 23 Nov lifted Davido's "Nakupenda" to 2× Platinum.
-    expect(swept).toBe(30); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
+    // 30 until 21 Dec 2026, when IFPI Finland's own certificate added Wizkid's
+    // "One Dance" 2× Platinum.
+    expect(swept).toBe(31); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -443,7 +452,7 @@ describe("the hub tile and the methodology card name what stands without a regis
     // The tile counts every one of them, Burna Boy's and the swept artists'.
     expect(boardOffRegisterTotal).toBe(burnaLabelPlaques.length + burnaAnnouncements.length + swept);
     expect(provenanceTileSentence()).toBe(
-      `A figure with no register row behind it is published only where the body itself announced it or the label issued or announced the plaque — ${boardOffRegisterTotal} of the board's certifications, each named in the methodology.`,
+      `A figure with no register row behind it is published only where the body itself announced it, its own certificate shows it or the label issued or announced the plaque — ${boardOffRegisterTotal} of the board's certifications, each named in the methodology.`,
     );
     // Negative controls: the tile as it shipped on 4 Oct 2026 (live /afrobeats),
     // as it shipped from 5 Oct, and from 7 Oct to 15 Oct with the Danish Gold.
@@ -475,6 +484,8 @@ describe("the hub tile and the methodology card name what stands without a regis
     expect(boardAnnouncements).toEqual([
       tcsn("BNXN's", "“The Game Needs Us - EP” Silver", "14 Jun 2026"),
       tcsn("BNXN's", "“Back Outside” Platinum", "14 Jun 2026"),
+      // 21 Dec 2026: the body's certificate, so it reads "on", not "announced by".
+      "Wizkid's “One Dance” 2× Platinum in Finland, on IFPI Finland's own certificate, 21 Dec 2026, and not in its database",
       tcsn("Davido's", "“With You” 5× Platinum", "23 Aug 2026"),
       tcsn("Davido's", "“Fem” Platinum", "23 Aug 2026"),
       tcsn("Davido's", "“B4 B4” Silver", "23 Aug 2026"),
@@ -494,7 +505,7 @@ describe("the hub tile and the methodology card name what stands without a regis
     // shows no row OR a lower tier, and four of the ten sit on lower rows
     // ("Raindance" Gold, "With You" 4× on two boards, "Fem" Gold). The rule said
     // only the first half on PR #540's first push.
-    expect(rule).toContain("the certifying body's own published announcement stands where its database omits the row or holds only a lower tier: ");
+    expect(rule).toContain("the certifying body's own published announcement or certificate stands where its database omits the row or holds only a lower tier: ");
     expect(rule).not.toContain("stands where its database omits the row: ");
     // Tyla's Turkish 3× Diamond sits in a country with no register, so the
     // sentence names that route too (review of 7 Oct 2026); it said only
@@ -678,7 +689,9 @@ describe("the countries FAQ does not credit a label's plaque to the certifying b
   });
 
   it("negative control: an all-register artist keeps the sentence that shipped", () => {
-    expect(offRegisterCount(artistBySlug("wizkid")!)).toBe(0);
-    expect(countriesAnswer("wizkid")).toContain(SHIPPED);
+    // Wizkid stood here until 21 Dec 2026, when IFPI Finland's certificate made
+    // one of his an off-register plaque.
+    expect(offRegisterCount(artistBySlug("rema")!)).toBe(0);
+    expect(countriesAnswer("rema")).toContain(SHIPPED);
   });
 });

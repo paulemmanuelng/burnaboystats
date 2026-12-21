@@ -222,9 +222,9 @@ const SHIPPED_PHONE = "  .kicker { margin-top: 16px; }";
 
 describe("V-compareIn-10: the kicker clears the breadcrumb bar's rule on every width", () => {
   // 28 since 7 Oct 2026: Turkey's board (label-issued Diamonds, owner's ruling);
-  // 29 since 17 Dec 2026: Central America's (CFC).
-  it("all 29 country boards are checked", () => {
-    expect(certCountryCodes().length).toBe(29);
+  // 29 since 17 Dec 2026: Central America's (CFC). 30 since 21 Dec 2026: Finland's.
+  it("all 30 country boards are checked", () => {
+    expect(certCountryCodes().length).toBe(30);
   });
 
   it.each(PAGES)("%s: 16px between the bar's rule and the kicker", async (_path, load) => {

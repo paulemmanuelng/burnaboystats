@@ -488,7 +488,9 @@ describe("every view, pinned per artist", () => {
     // a lead single, not Nigerian; Portugal joins his lead set (9 -> 10 countries).
     // 16 Dec 2026: + "Essence" DK Gold (IFPI Danmark), a lead single, not Nigerian;
     // Denmark was his through two features, so it joins his lead set (10 -> 11).
-    wizkid: { all: [163, 22], homeOff: [92, 21], featOff: [119, 11], bothOff: [59, 10] },
+    // 21 Dec 2026: + "One Dance" FI 2× Platinum (IFPI Finland's own certificate), a
+    // featured appearance in a new country, so both lead views hold.
+    wizkid: { all: [164, 23], homeOff: [93, 22], featOff: [119, 11], bothOff: [59, 10] },
     olamide: { all: [54, 2], homeOff: [2, 1], featOff: [46, 2], bothOff: [2, 1] },
     // No Ghanaian plaque: the home switch is not offered, so home-off IS all.
     "black-sherif": { all: [25, 1], homeOff: [25, 1], featOff: [22, 1], bothOff: [22, 1] },

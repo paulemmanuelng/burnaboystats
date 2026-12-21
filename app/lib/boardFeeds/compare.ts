@@ -43,6 +43,7 @@ import {
 import {
   bodyOwner,
   certCountryCodes,
+  emptyBoardWords,
   countryBoards,
   countryCopy,
   countryFromSlug,
@@ -334,8 +335,11 @@ function countryBoardOut(code: string, includeFeatures: boolean) {
     ls.length < 2 ? ls.map((l) => l.artist.name).join("") : `${ls.slice(0, -1).map((l) => l.artist.name).join(", ")} and ${ls[ls.length - 1].artist.name}`;
   const pair = top2.length === 2 ? canonicalPair(top2[0], top2[1]) : null;
   const n = comparableArtists.length;
+  const empty = emptyBoardWords(board, numberWord(n).toLowerCase());
 
-  const figureMeta = board.counted
+  const figureMeta = empty
+    ? nb(empty.figureMeta)
+    : board.counted
     ? ["certified units", `${board.artists} of ${n} artists certified`, `${board.counted} of ${board.plaques} cert${board.plaques === 1 ? "" : "s"} counted`, board.notCounted ? `${board.notCounted} not counted` : ""]
         .filter(Boolean)
         .map(nb)
@@ -346,7 +350,9 @@ function countryBoardOut(code: string, includeFeatures: boolean) {
     ? (t.sourceLinkText ?? t.pricedAt ?? (t.single || t.album ? `${bodyOwner(board.body)}'s own levels` : `${bodyOwner(board.body)}'s register`))
     : null;
 
-  const nextLead = pair
+  const nextLead = empty
+    ? empty.next
+    : pair
     ? board.counted && tiedTop.length > 2
       ? `${tiedTop.slice(0, -1).map((l) => l.artist.name).join(", ")} and ${tiedTop[tiedTop.length - 1].artist.name} share the lead in ${board.inSentence}. The head-to-head puts ${board.lines[0].artist.name} and ${board.lines[1].artist.name} side by side in every country at once.`
       : board.counted && tiedTop.length === 1 && tiedSecond.length > 1
@@ -679,8 +685,11 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
     after: ` ${fmt(ukPlatinum)}, and could be ${fmt(ukPlatinum * 2 - 10_000)}. This page adds those floors up for two records or two artists, at each certifying body's own published threshold, under identical rules.`,
   };
   const roster = numberWord(comparableArtists.length).toLowerCase();
+  const emptyBoard = countryBoard ? emptyBoardWords(countryBoard, roster) : null;
   const lede = pairView
     ? null
+    : emptyBoard
+      ? { before: emptyBoard.lede, em: null, after: "" }
     : countryBoard
       ? countryBoard.counted
         ? {

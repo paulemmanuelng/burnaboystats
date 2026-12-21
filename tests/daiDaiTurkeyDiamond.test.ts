@@ -198,7 +198,9 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     const ADDED_18_DEC_ANNOUNCED = 1;
     // + 1 on 18 Dec 2026: Tyla's "Jump" 🇹🇷 Platinum, Epic Records' plaque (owner's ruling).
     const ADDED_18_DEC_LABEL = 1;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL);
+    // + 1 on 21 Dec 2026: Wizkid's "One Dance" 🇫🇮 2× Platinum, IFPI Finland's own certificate.
+    const ADDED_21_DEC_CERTIFICATE = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE);
   });
 });
 
@@ -271,8 +273,11 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     const ADDED_17_DEC = 2;
     // + 2 on 18 Dec 2026: CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026.
     const ADDED_18_DEC = 2 + TYLA_18_DEC; // and Tyla's "Jump" 🇹🇷 Platinum the same day
+    // + 1 on 21 Dec 2026: Wizkid's "One Dance" 🇫🇮 2× Platinum, read on IFPI
+    // Finland's own certificate (docs/sweeps/wizkid-certifications-v1.md).
+    const ADDED_21_DEC = 1;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC,
     );
   });
 

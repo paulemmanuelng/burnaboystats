@@ -785,7 +785,7 @@ export default function MethodologyPage() {
             and {streamBodies.length} publish it in streams.{" "}
             {streamBodies.length - assumedBodies.length} of those
             publish their own download-equivalence, which is what this site converts with
-            — France at 150 streams to a download, Denmark and Norway at 100, the
+            — France at 150 streams to a download, Denmark, Finland and Norway at 100, the
             Netherlands at 215, Czechia at 222, Slovakia at 217. {numberWord(assumedBodies.length)}{" "}
             — {joinNames(assumedNames)} — publish their levels in streams and no ratio at all;
             their certifications are converted at 100 streams to a unit, the ratio Denmark and

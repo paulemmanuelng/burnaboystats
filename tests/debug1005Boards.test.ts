@@ -437,7 +437,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // Central America (CFC's own list), none shared. 1,274 since 18 Dec 2026:
     // CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as
     // its own product, own rows on Paul's ruling of that day, none shared.
-    expect(records).toBe(1_275); // 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    // 1,276 since 21 Dec 2026: "One Dance" in Finland (Wizkid, IFPI Finland's own
+    // certificate), a record no other artist holds.
+    expect(records).toBe(1_276); // 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    expect(records).not.toBe(1_275);
     expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);
     expect(records).not.toBe(1_266);
