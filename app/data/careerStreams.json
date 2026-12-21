@@ -1,68 +1,68 @@
 {
  "wizkid": {
   "spotify": "3tVQdUvClmAT7URs9V3rsp",
-  "updated": "2026-12-19",
-  "total": 11726558485,
+  "updated": "2026-12-20",
+  "total": 11732340360,
   "songs": [
    {
     "id": "1zi7xx7UVEFkmKfv06H8x0",
     "title": "One Dance",
-    "streams": 4623909225
+    "streams": 4625684920
    },
    {
     "id": "5FG7Tl93LdH117jEKYl3Cm",
     "title": "Essence (feat. Tems)",
-    "streams": 417211602
+    "streams": 417382816
    },
    {
     "id": "1B5I5yqLpVI5EosZS6bJFs",
     "title": "Call Me Every Day (feat. Wizkid)",
-    "streams": 218674961
+    "streams": 218738407
    },
    {
     "id": "2zYs4BonN2ydkbrRk333SN",
     "title": "Come Closer (feat. Drake)",
-    "streams": 196709862
+    "streams": 196810214
    },
    {
     "id": "1MZtr7IH5qtjIkqrXj8WOJ",
     "title": "Essence (feat. Justin Bieber & Tems)",
-    "streams": 193876546
+    "streams": 193917925
    },
    {
     "id": "3Yt1ovsh3v3VEzRuhI1TL5",
     "title": "Joro",
-    "streams": 184058633
+    "streams": 184198294
    },
    {
     "id": "054Z6a1OBWAtXMlSs96P53",
     "title": "Boom (feat. MOTi, Ty Dolla $ign, Wizkid & Kranium)",
-    "streams": 182826477
+    "streams": 182848001
    },
    {
     "id": "11RIJRbBfyLlJut96itSFd",
     "title": "Energy (Stay Far Away)",
-    "streams": 168444214
+    "streams": 168487945
    },
    {
     "id": "0B3FovCVaGKS5w1FTidEUP",
     "title": "BROWN SKIN GIRL",
-    "streams": 165601585
+    "streams": 165629025
    },
    {
     "id": "1kEOLjp8iAb8WvoiVC9rzi",
     "title": "My Love (feat. Major Lazer, WizKid, Dua Lipa) - Spotify Single Version",
-    "streams": 155927457
+    "streams": 155934877
    },
    {
     "id": "51mLQ3w7yR7vjdSTFLWaY5",
     "title": "Ginger (feat. Burna Boy)",
-    "streams": 142874308
+    "streams": 142934106
    },
    {
     "id": "0NA5xAtDra50d0Lfs2uvoh",
     "title": "Borrowed Love (feat. Swae Lee & WizKid)",
-    "streams": 142727795
+    "streams": 142758311
    },
    {
     "id": "0O4XHiuVt3dBaOzSI49BtF",
@@ -72,232 +72,236 @@
    {
     "id": "5gOtq0sKU24ZF8hnXlSp1V",
     "title": "System (feat. WizKid)",
-    "streams": 120334202
+    "streams": 120361756
    },
    {
     "id": "0y8Pu7x5jXgUjOIJvQIF5L",
     "title": "Link Up (Metro Boomin & Don Toliver, Wizkid feat. BEAM & Toian) - Spider-Verse Remix (Spider-Man: A",
-    "streams": 119963438
+    "streams": 120004634
    },
    {
     "id": "13VXuHw3O8Yt7VwRIDqSo4",
     "title": "MMS",
-    "streams": 116968631
+    "streams": 117064026
    },
    {
     "id": "1AtBzcUzKLh4BGwXhFA9K6",
     "title": "Ojuelegba",
-    "streams": 113778670
+    "streams": 113879294
    },
    {
     "id": "1m7j6RWUxeBzTOY4hcWsoj",
     "title": "forever be mine (feat. Wizkid)",
-    "streams": 101012139
+    "streams": 101135172
    },
    {
     "id": "6JvWMLscnWYkgX1zPufIGT",
     "title": "Kese (Dance)",
-    "streams": 100747877
+    "streams": 100793200
    }
   ],
   "totals": {
    "2026-12-17": 11715226546,
    "2026-12-18": 11720786188,
-   "2026-12-19": 11726558485
+   "2026-12-19": 11726558485,
+   "2026-12-20": 11732340360
   }
  },
  "tems": {
   "spotify": "687cZJR45JO7jhk1LHIbgq",
-  "updated": "2026-12-18",
-  "total": 6611820054,
+  "updated": "2026-12-20",
+  "total": 6622137742,
   "songs": [
    {
     "id": "59nOXPmaKlBfGMDeOVGrIK",
     "title": "WAIT FOR U (feat. Drake & Tems)",
-    "streams": 1462807892
+    "streams": 1463887964
    },
    {
     "id": "3oTuTpF1F3A7rEC6RKsMRz",
     "title": "Raindance (feat. Tems)",
-    "streams": 987049080
+    "streams": 990626573
    },
    {
     "id": "31kxPC3ZB9AYwCLyHaqEVX",
     "title": "Me & U",
-    "streams": 463036579
+    "streams": 464158745
    },
    {
     "id": "5FG7Tl93LdH117jEKYl3Cm",
     "title": "Essence (feat. Tems)",
-    "streams": 417041743
+    "streams": 417382816
    },
    {
     "id": "2mzM4Y0Rnx2BDZqRnhQ5Q6",
     "title": "Free Mind",
-    "streams": 342381523
+    "streams": 342743141
    },
    {
     "id": "2QdSb68BzZGMgCbsrFmSLc",
     "title": "Higher",
-    "streams": 309433684
+    "streams": 309827276
    },
    {
     "id": "1eDI5oU04SLsXl0TfxfwYf",
     "title": "Love Me JeJe",
-    "streams": 281773863
+    "streams": 282114408
    },
    {
     "id": "08XWh5c0BMyD1nKVxxl91z",
     "title": "Fountains (with Tems)",
-    "streams": 261802128
+    "streams": 261957796
    },
    {
     "id": "1MZtr7IH5qtjIkqrXj8WOJ",
     "title": "Essence (feat. Justin Bieber & Tems)",
-    "streams": 193833560
+    "streams": 193917925
    },
    {
     "id": "7quB4D2OH6Q5WwzeEga1q5",
     "title": "Found (feat. Brent Faiyaz)",
-    "streams": 181658262
+    "streams": 181763572
    },
    {
     "id": "2dFqK2ZkYB9Xc47gr3xXWl",
     "title": "Replay",
-    "streams": 156550310
+    "streams": 156632166
    },
    {
     "id": "3Xfwu3xtPqmJ4nM4jpBm8O",
     "title": "Damages",
-    "streams": 149404390
+    "streams": 149651658
    },
    {
     "id": "5YLGlPYkZBDXieMwzVve7g",
     "title": "MOVE (feat. Grace Jones & Tems)",
-    "streams": 114706150
+    "streams": 114747132
    },
    {
     "id": "1D1M805zV8DwhYXsvJdQZx",
     "title": "Burning",
-    "streams": 106810332
+    "streams": 107047697
    }
   ],
   "totals": {
    "2026-12-16": 6601482171,
-   "2026-12-18": 6611820054
+   "2026-12-18": 6611820054,
+   "2026-12-20": 6622137742
   }
  },
  "tyla": {
   "spotify": "3SozjO3Lat463tQICI9LcE",
-  "updated": "2026-12-19",
-  "total": 5099118879,
+  "updated": "2026-12-20",
+  "total": 5101576502,
   "songs": [
    {
     "id": "0wYwXrgGrrU1idueX5A1wJ",
     "title": "Water",
-    "streams": 1523727696
+    "streams": 1524191211
    },
    {
     "id": "6XODwIPXQmVJS1tRabXDiS",
     "title": "PUSH 2 START",
-    "streams": 547406476
+    "streams": 547633090
    },
    {
     "id": "2QWAvedowH2qaiQmqIuxWV",
     "title": "CHANEL",
-    "streams": 439545316
+    "streams": 439823367
    },
    {
     "id": "7axl6v0Yv4ksLVMt6XItpc",
     "title": "Truth or Dare",
-    "streams": 377847850
+    "streams": 378034746
    },
    {
     "id": "22YkP95GjCfXkWKyU5k1zZ",
     "title": "Show Me Love (with Tyla)",
-    "streams": 371754994
+    "streams": 371965398
    },
    {
     "id": "6XpEm7VJ7TZxZTawH8BCSW",
     "title": "Jump",
-    "streams": 327572525
+    "streams": 327647181
    },
    {
     "id": "40ds3xedbMkWhszkGnZwxi",
     "title": "ART",
-    "streams": 189385429
+    "streams": 189438961
    },
    {
     "id": "6NiiHhJPTeSaJR2TfDzpPz",
     "title": "IS IT",
-    "streams": 113060119
+    "streams": 113149417
    },
    {
     "id": "6oa1NzHb7APzhIdxEtme3y",
     "title": "SHE DID IT AGAIN (feat. Zara Larsson)",
-    "streams": 108196823
+    "streams": 108385804
    }
   ],
   "totals": {
    "2026-12-17": 5093980425,
    "2026-12-18": 5096542715,
-   "2026-12-19": 5099118879
+   "2026-12-19": 5099118879,
+   "2026-12-20": 5101576502
   }
  },
  "ayra-starr": {
   "spotify": "3ZpEKRjHaHANcpk10u6Ntq",
-  "updated": "2026-12-18",
-  "total": 4260902196,
+  "updated": "2026-12-20",
+  "total": 4266377521,
   "songs": [
    {
     "id": "6a9Z1jUms915w4O7N1PxjY",
     "title": "Santa",
-    "streams": 972198187
+    "streams": 972738992
    },
    {
     "id": "1xs8bOvm3IzEYmcLJVOc34",
     "title": "Rush",
-    "streams": 602990999
+    "streams": 603541406
    },
    {
     "id": "4GXW3Ne1jzdORKHvHjK31V",
     "title": "Commas",
-    "streams": 191955624
+    "streams": 192186989
    },
    {
     "id": "4AxG1T6UJJ4xCX4Wz6JDLG",
     "title": "People (feat. Ayra Starr & Omah Lay)",
-    "streams": 178997249
+    "streams": 179153737
    },
    {
     "id": "1A1ifX8sWzelNpkL5PxcHT",
     "title": "Last Heartbreak Song (feat. Giveon)",
-    "streams": 130141764
+    "streams": 130296170
    },
    {
     "id": "6RALexvW509Dy9kppmNiKT",
     "title": "Bloody Samaritan",
-    "streams": 126835736
+    "streams": 126914026
    },
    {
     "id": "1SgQOAxmkXQOboaBqaOjjZ",
     "title": "BOOMPALA (feat. Ayra Starr)",
-    "streams": 116484225
+    "streams": 117045967
    },
    {
     "id": "5mhM7bfzv52bzfCzlq8vH1",
     "title": "Ngozi",
-    "streams": 103893709
+    "streams": 104018339
    },
    {
     "id": "7mOQnTNnEGVAjI0OF49GMj",
     "title": "Love Don't Cost A Dime - Re-Up",
-    "streams": 100963834
+    "streams": 101109780
    }
   ],
   "totals": {
    "2026-12-16": 4255528676,
-   "2026-12-18": 4260902196
+   "2026-12-18": 4260902196,
+   "2026-12-20": 4266377521
   }
  },
  "asake": {
@@ -375,117 +379,120 @@
  },
  "rema": {
   "spotify": "46pWGuE3dSwY3bMMXGBvVS",
-  "updated": "2026-12-19",
-  "total": 7046652304,
+  "updated": "2026-12-20",
+  "total": 7051583513,
   "songs": [
    {
     "id": "1s7oOCT8vauUh01PbJD6ps",
     "title": "Calm Down (with Selena Gomez)",
-    "streams": 2006681099
+    "streams": 2007210100
    },
    {
     "id": "64B8ewx0cEcn6UHwDm33Gm",
     "title": "Calm Down",
-    "streams": 774001452
+    "streams": 774201533
    },
    {
     "id": "1lZI1Dt20u4EsIwLmwiTII",
     "title": "Soweto - Sped Up",
-    "streams": 308256388
+    "streams": 308439967
    },
    {
     "id": "62xla8336vUnmxTWNzCfRt",
     "title": "BUBALU",
-    "streams": 269752928
+    "streams": 269832957
    },
    {
     "id": "0h1bZv4IoNi4Fx7zu6XM7b",
     "title": "Soundgasm",
-    "streams": 253151287
+    "streams": 253276427
    },
    {
     "id": "4Z5KKoBGxpJo8YbDcGQXd5",
     "title": "Secondhand (feat. Rema)",
-    "streams": 233704606
+    "streams": 234470182
    },
    {
     "id": "1iBWjQ9af9NnUd5xnQDB3k",
     "title": "Charm",
-    "streams": 222154087
+    "streams": 222267388
    },
    {
     "id": "0SjQBdIddPvKSWxr8vk6QX",
     "title": "Dumebi",
-    "streams": 204485558
+    "streams": 204557257
    },
    {
     "id": "6NOrpcicPUh2eaj8bAD44u",
     "title": "Baby (Is it a Crime)",
-    "streams": 127317599
+    "streams": 127416148
    }
   ],
   "totals": {
    "2026-12-17": 7036608567,
    "2026-12-18": 7041598340,
-   "2026-12-19": 7046652304
+   "2026-12-19": 7046652304,
+   "2026-12-20": 7051583513
   }
  },
  "seyi-vibez": {
   "spotify": "4zmZ8lVLzGc84S4v2B1rLx",
-  "updated": "2026-12-18",
-  "total": 2240502822,
+  "updated": "2026-12-20",
+  "total": 2253481570,
   "songs": [
    {
     "id": "0YeUYYOh25Cn57DKTC8uS4",
     "title": "GWAGWALADA",
-    "streams": 111169341
+    "streams": 111316060
    }
   ],
   "totals": {
    "2026-12-14": 2228495707,
-   "2026-12-18": 2240502822
+   "2026-12-18": 2240502822,
+   "2026-12-20": 2253481570
   }
  },
  "davido": {
   "spotify": "0Y3agQaa6g2r0YmHPOO9rh",
-  "updated": "2026-12-19",
-  "total": 3998058438,
+  "updated": "2026-12-20",
+  "total": 4000651729,
   "songs": [
    {
     "id": "2kaH2Z8ezDUKf6fNw250rZ",
     "title": "UNAVAILABLE (feat. Musa Keys)",
-    "streams": 252549536
+    "streams": 252631571
    },
    {
     "id": "7vKXc90NT5WBm3UTT4iTVG",
     "title": "KANTE (feat. Fave)",
-    "streams": 202926285
+    "streams": 203103851
    },
    {
     "id": "4JQIGTLXz4oULctglUDpw6",
     "title": "Sensational (feat. Davido & Lojay)",
-    "streams": 166731143
+    "streams": 166788687
    },
    {
     "id": "1hEXElwyPez2z7m5dZ56Mc",
     "title": "Fall",
-    "streams": 149643097
+    "streams": 149707453
    },
    {
     "id": "5GyaXqMfcIGHfmTUITFacS",
     "title": "With You (feat. Omah Lay)",
-    "streams": 144072304
+    "streams": 144182784
    },
    {
     "id": "1mk8ZC9OeTZMr8Wy31LqRj",
     "title": "FEEL",
-    "streams": 124001429
+    "streams": 124063112
    }
   ],
   "totals": {
    "2026-12-17": 3993138278,
    "2026-12-18": 3995648121,
-   "2026-12-19": 3998058438
+   "2026-12-19": 3998058438,
+   "2026-12-20": 4000651729
   },
   "paired": {
    "day": "2026-12-17",
@@ -555,42 +562,43 @@
  },
  "fireboy-dml": {
   "spotify": "75VKfyoBlkmrJFDqo1o2VY",
-  "updated": "2026-12-16",
-  "total": 2810191330,
+  "updated": "2026-12-20",
+  "total": 2816448563,
   "songs": [
    {
     "id": "4vb777iaycnlFxVkJMmtfd",
     "title": "Peru",
-    "streams": 435797729
+    "streams": 436211520
    },
    {
     "id": "2qWwuCVeMjF9mUT0S5Iqvl",
     "title": "Bandana",
-    "streams": 232119507
+    "streams": 232685583
    },
    {
     "id": "2ZFAAhOIIFuIKFWuE59UtM",
     "title": "Peru",
-    "streams": 155448759
+    "streams": 155709291
    },
    {
     "id": "2AKS1HhpLu2rgkojECUm3V",
     "title": "Playboy",
-    "streams": 122975920
+    "streams": 123259689
    },
    {
     "id": "35056uy2b4M1qJ3Z1ed3sf",
     "title": "Sere",
-    "streams": 111011411
+    "streams": 111283601
    },
    {
     "id": "7u0z6FcJDqkZwdpqAqUzmO",
     "title": "Vibration",
-    "streams": 103203593
+    "streams": 103533571
    }
   ],
   "totals": {
-   "2026-12-16": 2810191330
+   "2026-12-16": 2810191330,
+   "2026-12-20": 2816448563
   }
  }
 }

@@ -177,7 +177,7 @@
         }
       ],
       "lastChanged": "2026-12-20",
-      "lastSeenValue": 1556651507,
+      "lastSeenValue": 1557853542,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
@@ -209,7 +209,7 @@
         }
       ],
       "lastChanged": "2026-12-19",
-      "lastSeenValue": 375992366,
+      "lastSeenValue": 376045232,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -241,7 +241,7 @@
         }
       ],
       "lastChanged": "2026-12-18",
-      "lastSeenValue": 316780792,
+      "lastSeenValue": 316809392,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -273,7 +273,7 @@
         }
       ],
       "lastChanged": "2026-12-19",
-      "lastSeenValue": 499071689,
+      "lastSeenValue": 499157404,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -305,7 +305,7 @@
         }
       ],
       "lastChanged": "2026-12-20",
-      "lastSeenValue": 123588723,
+      "lastSeenValue": 123610676,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
@@ -337,7 +337,7 @@
         }
       ],
       "lastChanged": "2026-12-16",
-      "lastSeenValue": 53705788,
+      "lastSeenValue": 53718843,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -369,7 +369,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 13158181,
+      "lastSeenValue": 13159633,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -401,7 +401,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1829623,
+      "lastSeenValue": 1829663,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -433,7 +433,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1053162,
+      "lastSeenValue": 1053193,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -465,7 +465,7 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1259646,
+      "lastSeenValue": 1259668,
       "lastSeenAt": "2026-12-21",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
@@ -992,15 +992,15 @@
       "extractor": "kworbArtistPage",
       "group": "streams-2026",
       "kind": "peak",
-      "baseline": 2283506478,
+      "baseline": 2293824166,
       "anchor": {
         "date": "2026-12-11",
         "value": 2248936489,
         "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Tems', the Total row; see reads/2026-12-12.json), total through 2026-12-10 (6,690,161,467) minus the 2025 close (4,441,224,978, confirmed 8 Oct 2026: ChartMasters' own 'December 2025' point (the running total through 31 Dec 2025) on its public artist page chartmasters.org/artist/tems/, captured 2026-10-08 05:07 UTC in docs/sourcing/chartmasters/reads/2026-10-08-series.json, equal to the unit to the value derived 17 Sep 2026 (ChartMasters total through 15 Sep (6,248,869,339) minus @BurnaBoyStats' 2026 figure of the same day (1,807,644,361))); read 2026-12-12 with --kworb-frozen (kworb's newest page was 2026-12-10; dailies resume from the first page stamped after 2026-12-11)"
       },
       "checkpoint": {
-        "date": "2026-12-18",
-        "value": 2283506478
+        "date": "2026-12-20",
+        "value": 2293824166
       },
       "readings": {},
       "dailyMax": 25000000,
@@ -1030,13 +1030,13 @@
           "describes": "the kworb day the five 2026 totals are read through"
         }
       ],
-      "lastSeenValue": 2283506478,
-      "lastSeenAt": "2026-12-19",
-      "lastChanged": "2026-12-19",
+      "lastSeenValue": 2293824166,
+      "lastSeenAt": "2026-12-21",
+      "lastChanged": "2026-12-21",
       "lastStamp": {
-        "date": "2026-12-18",
-        "total": 6611820054,
-        "daily": 5172629
+        "date": "2026-12-20",
+        "total": 6622137742,
+        "daily": 5109756
       },
       "derived": []
     },
@@ -1048,19 +1048,17 @@
       "extractor": "kworbArtistPage",
       "group": "streams-2026",
       "kind": "peak",
-      "baseline": 2374007175,
+      "baseline": 2386065531,
       "anchor": {
         "date": "2026-12-11",
         "value": 2331195960,
         "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Wizkid', the Total row; see reads/2026-12-12.json), total through 2026-12-10 (12,288,167,988) minus the 2025 close (9,956,972,028, confirmed 8 Oct 2026: ChartMasters' own 'December 2025' point (the running total through 31 Dec 2025) on its public artist page chartmasters.org/artist/wizkid/, captured 2026-10-08 05:07 UTC in docs/sourcing/chartmasters/reads/2026-10-08-series.json, equal to the unit to the value derived 17 Sep 2026 (ChartMasters total through 15 Sep (11,765,176,755) minus @BurnaBoyStats' 2026 figure of the same day (1,808,204,727))); read 2026-12-12"
       },
       "checkpoint": {
-        "date": "2026-12-18",
-        "value": 2374007175
+        "date": "2026-12-20",
+        "value": 2386065531
       },
-      "readings": {
-        "2026-12-19": 6047351
-      },
+      "readings": {},
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1088,13 +1086,13 @@
           "describes": "the kworb day the five 2026 totals are read through"
         }
       ],
-      "lastSeenValue": 2374007175,
-      "lastSeenAt": "2026-12-20",
-      "lastChanged": "2026-12-19",
+      "lastSeenValue": 2386065531,
+      "lastSeenAt": "2026-12-21",
+      "lastChanged": "2026-12-21",
       "lastStamp": {
-        "date": "2026-12-19",
-        "total": 11726558485,
-        "daily": 6047351
+        "date": "2026-12-20",
+        "total": 11732340360,
+        "daily": 6011005
       },
       "derived": []
     },
@@ -1106,20 +1104,17 @@
       "extractor": "kworbArtistPage",
       "group": "streams-2026",
       "kind": "peak",
-      "baseline": 2451818667,
+      "baseline": 2465786567,
       "anchor": {
         "date": "2026-12-11",
         "value": 2405479918,
         "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Burna Boy', the Total row; see reads/2026-12-12.json), total through 2026-12-10 (11,605,032,592) minus the 2025 close (9,199,552,674, this site's corrected 2025 close — 9,508,991,024 on 31 Dec 2025 less the 309,438,350 Spotify reallocated to two originals in Feb 2026 (/analysis/spotify-unmerge, 21 Aug 2026); ChartMasters through 15 Sep 2026 minus it reproduces the tracker's 1,810,927,983 to the unit; the 9,508,991,024 is ChartMasters' own 'December 2025' point (the running total through 31 Dec 2025) on its public artist page chartmasters.org/artist/burna-boy/, captured 2026-10-08 05:04 UTC in docs/sourcing/chartmasters/reads/2026-10-08-series.json, the same figure /analysis/spotify-unmerge has printed since 21 Aug. Do NOT subtract that raw point instead: it would count the reallocation as 2026 streams lost (2026 = 1,644,482,152 on the 5 Oct total)); read 2026-12-12"
       },
       "checkpoint": {
-        "date": "2026-12-18",
-        "value": 2451818667
+        "date": "2026-12-20",
+        "value": 2465786567
       },
-      "readings": {
-        "2026-12-19": 7005871,
-        "2026-12-20": 6962029
-      },
+      "readings": {},
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1147,9 +1142,9 @@
           "describes": "the kworb day the five 2026 totals are read through"
         }
       ],
-      "lastSeenValue": 2451818667,
+      "lastSeenValue": 2465786567,
       "lastSeenAt": "2026-12-21",
-      "lastChanged": "2026-12-19",
+      "lastChanged": "2026-12-21",
       "lastStamp": {
         "date": "2026-12-20",
         "total": 11489158679,
@@ -1165,20 +1160,17 @@
       "extractor": "kworbArtistPage",
       "group": "streams-2026",
       "kind": "peak",
-      "baseline": 1970030276,
+      "baseline": 1981711002,
       "anchor": {
         "date": "2026-12-11",
         "value": 1931067789,
         "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Asake', the Total row; see reads/2026-12-12.json), total through 2026-12-10 (4,835,217,598) minus the 2025 close (2,904,149,809, ChartMasters' own 'December 2025' point (the running total through 31 Dec 2025) on its public artist page chartmasters.org/artist/asake/, captured 2026-10-08 05:07 UTC in docs/sourcing/chartmasters/reads/2026-10-08-series.json; replaced 8 Oct 2026 the close derived 22 Sep (2,904,229,392 = ChartMasters through 15 Sep minus this site's kworb-daily ledger on kworb's 16 Sep page), which carried that ledger's small error and sat 79,583 high); read 2026-12-12"
       },
       "checkpoint": {
-        "date": "2026-12-18",
-        "value": 1970030276
+        "date": "2026-12-20",
+        "value": 1981711002
       },
-      "readings": {
-        "2026-12-19": 5831871,
-        "2026-12-20": 5848855
-      },
+      "readings": {},
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1206,9 +1198,9 @@
           "describes": "the kworb day the five 2026 totals are read through"
         }
       ],
-      "lastSeenValue": 1970030276,
+      "lastSeenValue": 1981711002,
       "lastSeenAt": "2026-12-21",
-      "lastChanged": "2026-12-19",
+      "lastChanged": "2026-12-21",
       "lastStamp": {
         "date": "2026-12-20",
         "total": 4869478884,
@@ -1224,19 +1216,17 @@
       "extractor": "kworbArtistPage",
       "group": "streams-2026",
       "kind": "peak",
-      "baseline": 1487575256,
+      "baseline": 1492641359,
       "anchor": {
         "date": "2026-12-11",
         "value": 1468825231,
         "source": "ChartMasters Playcounts Tool (Paul's own account, read 12 Dec 2026 on the page Paul opened at valid_as_of=20261210: 'Streams updated through December 10, 2026', 'Audio streams for Tyla', the Total row; see reads/2026-12-12.json), total through 2026-12-10 (5,085,063,620) minus the 2025 close (3,616,238,389, ChartMasters' own 'December 2025' point (the running total through 31 Dec 2025) on its public artist page chartmasters.org/artist/tyla/, captured 2026-10-08 05:07 UTC in docs/sourcing/chartmasters/reads/2026-10-08-series.json; replaced 8 Oct 2026 the close derived 22 Sep (3,617,292,368 = ChartMasters through 15 Sep minus this site's kworb-daily ledger on kworb's 16 Sep page), which carried that ledger's small error and sat 1,053,979 high); read 2026-12-12"
       },
       "checkpoint": {
-        "date": "2026-12-18",
-        "value": 1487575256
+        "date": "2026-12-20",
+        "value": 1492641359
       },
-      "readings": {
-        "2026-12-19": 2591221
-      },
+      "readings": {},
       "dailyMax": 25000000,
       "live": true,
       "sanity": {
@@ -1264,13 +1254,13 @@
           "describes": "the kworb day the five 2026 totals are read through"
         }
       ],
-      "lastSeenValue": 1487575256,
-      "lastSeenAt": "2026-12-20",
-      "lastChanged": "2026-12-19",
+      "lastSeenValue": 1492641359,
+      "lastSeenAt": "2026-12-21",
+      "lastChanged": "2026-12-21",
       "lastStamp": {
-        "date": "2026-12-19",
-        "total": 5099118879,
-        "daily": 2591221
+        "date": "2026-12-20",
+        "total": 5101576502,
+        "daily": 2474882
       },
       "derived": []
     }
