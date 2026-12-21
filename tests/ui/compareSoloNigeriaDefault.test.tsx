@@ -79,8 +79,8 @@ describe("one side filled takes the artist's Nigeria default", () => {
     expect(solo.switchLabel).toBe("Nigeria: included · by default");
     expect(solo.switchHref).toBe("/compare?a=seyi-vibez&ng=0");
     // 28 since 7 Oct 2026: Turkey (label-issued Diamonds, owner's ruling); 29
-    // since 17 Dec 2026: Central America (CFC).
-    expect(solo.text).toContain("29 countries checked · Nigeria included");
+    // since 17 Dec 2026: Central America (CFC); 30 since 21 Dec 2026: Finland.
+    expect(solo.text).toContain("30 countries checked · Nigeria included");
 
     // Negative control: the strings the live page shipped.
     expect(solo.meta).not.toBe("artist totals · 0 counted · 0 countries");

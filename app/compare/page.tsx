@@ -91,7 +91,7 @@ import { CountryBoardView } from "./CountryBoardView";
 import { CompareBackBar } from "./CompareBackBar";
 import { HeadSync } from "./HeadSync";
 import { KeepFocus } from "./KeepFocus";
-import { certCountryCodes, countryBoards, countryCopy, countryFromSlug, countryIndexCopy, countrySlug, priceCountry, pricingPhrase, sameRecord } from "../lib/certCountry";
+import { certCountryCodes, countryBoards, countryCopy, countryFromSlug, countryIndexCopy, countrySlug, emptyBoardWords, priceCountry, pricingPhrase, sameRecord } from "../lib/certCountry";
 import { artAt, artSrcSet } from "../lib/artAt";
 import {
   artistBySlug,
@@ -777,6 +777,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
   const countryMode = mode === "country";
   const countryCode = countryMode ? countryFromSlug(one(sp.country) ?? "") : null;
   const countryBoard = countryCode ? priceCountry(countryCode, { includeNigeria: true, includeFeatures: one(sp.feat) !== "0" }) : null;
+  /** Features off, in a market certified on features alone (Finland). */
+  const emptyBoard = countryBoard ? emptyBoardWords(countryBoard, numberWord(comparableArtists.length).toLowerCase()) : null;
   const a = artistBySlug(one(sp.a) ?? "") ?? null;
   const b = artistBySlug(one(sp.b) ?? "") ?? null;
   const showAll = one(sp.all) === "1";
@@ -1151,7 +1153,9 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
         <div className={`${styles.flow} ${pairView ? styles.flowPair : ""}`}>
         {!pairView && (
         <p className={styles.lede}>
-          {countryBoard ? (
+          {emptyBoard ? (
+            emptyBoard.lede
+          ) : countryBoard ? (
             countryBoard.counted ? (
               <>
                 Every certification the {numberWord(comparableArtists.length).toLowerCase()} artists hold in {countryBoard.inSentence}, priced at{" "}

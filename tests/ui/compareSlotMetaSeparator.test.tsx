@@ -105,7 +105,7 @@ describe("the slot meta never opens a line with its separator", () => {
       { mode: "songs", a: "burna-boy", b: "wizkid", sa: "Dai Dai", sb: "One Dance" },
       // 19 since 7 Oct 2026: Dai Dai's Turkey Diamond (the live read had 18).
       // 20 since 18 Nov 2026: its New Zealand Gold (RMNZ's register, 2026-10-22).
-      ["Burna Boy · lead single · Shakira & Burna Boy · 20 certs", "Wizkid · featured · 17 certs"],
+      ["Burna Boy · lead single · Shakira & Burna Boy · 20 certs", "Wizkid · featured · 18 certs"],
     ],
     [
       "a song with a Nigerian plaque (a long segment wraps inside)",
@@ -113,7 +113,7 @@ describe("the slot meta never opens a line with its separator", () => {
       // 12 outside Nigeria on 21 Nov 2026 with its Portugal Platinum (Audiogest's
       // card of October's Platinum awards), and 11 again the same day: its South
       // African Platinum taken off on the owner's word until he finds a source.
-      ["Burna Boy · lead single · 11 certs outside Nigeria + 1 Nigerian", "Wizkid · featured · 17 certs"],
+      ["Burna Boy · lead single · 11 certs outside Nigeria + 1 Nigerian", "Wizkid · featured · 18 certs"],
     ],
     ["albums", { mode: "albums", a: "burna-boy", b: "rema", sa: "African Giant", sb: "Rave & Roses" }, null],
     ["a record mode with nothing chosen", { mode: "songs", a: "burna-boy", b: "wizkid" }, null],

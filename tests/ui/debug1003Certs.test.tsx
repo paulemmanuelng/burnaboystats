@@ -80,7 +80,7 @@ describe("tyla-totals-5: the phone lede says when plaques were not read in a reg
   const qualified = (lede: string) => Number(lede.match(QUALIFIER)?.[1] ?? 0);
   const caption = (c: HTMLElement) => c.querySelector(`.${mobileStyles.provenance}`)?.textContent ?? null;
   const cases = offeredViews()
-    .filter((x) => ["tyla", "tems", "wizkid"].includes(x.a.slug))
+    .filter((x) => ["tyla", "tems", "wizkid", "rema"].includes(x.a.slug))
     .map((x) => [x.a.slug, viewKey(x.v), x] as const);
 
   it.each(cases)("%s %s", async (slug, _key, x) => {
@@ -103,7 +103,9 @@ describe("tyla-totals-5: the phone lede says when plaques were not read in a reg
   // Tems's lead views held no off-register plaque until 7 Oct 2026, when
   // Rule C made "No.1" (her one label plaque) a lead for her: the single is
   // in her own Spotify discography.
-  it("the views the review named: Tyla every view, Tems every view; not Wizkid", () => {
+  // Wizkid was the all-register control until 21 Dec 2026, when IFPI Finland's
+  // own certificate for "One Dance" (a feature) joined his; Rema is it now.
+  it("the views the review named: Tyla every view, Tems every view, Wizkid's two with features on; not Rema", () => {
     const n = (slug: string, v: CertView) => offRegisterCount(artistInView(artistBySlug(slug)!, v));
     const ALL: CertView = { scope: "all", credit: "all" };
     const INTL: CertView = { scope: "intl", credit: "all" };
@@ -114,7 +116,8 @@ describe("tyla-totals-5: the phone lede says when plaques were not read in a reg
     expect(n("tems", INTL)).toBeGreaterThan(0);
     expect(n("tems", LEAD)).toBe(1);
     expect(n("tems", BOTH)).toBe(1);
-    expect(n("wizkid", ALL)).toBe(0);
+    expect([ALL, INTL, LEAD, BOTH].map((v) => n("wizkid", v))).toEqual([1, 1, 0, 0]);
+    expect([ALL, INTL, LEAD, BOTH].map((v) => n("rema", v))).toEqual([0, 0, 0, 0]);
   });
 
   it("negative controls: the lede as it shipped, and the canvas's round-2 lede", () => {

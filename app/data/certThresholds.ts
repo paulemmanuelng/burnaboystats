@@ -15,7 +15,7 @@
 // that means nothing, so this file puts everything it can on ONE scale —
 // sales-equivalent units — and refuses to price the rest.
 //
-// NORMALISATION USES THE BODY'S OWN ARITHMETIC, NEVER AN ESTIMATE. Six
+// NORMALISATION USES THE BODY'S OWN ARITHMETIC, NEVER AN ESTIMATE. Seven
 // countries publish in streams AND publish a sale-equivalence; those are divided
 // by it and the printed figure is kept alongside in `*Raw` so the conversion can
 // be checked. Where a body publishes thresholds in something other than units and
@@ -419,6 +419,42 @@ export const CERT_THRESHOLDS: Record<string, CountryThresholds> = {
     single: { silver: null, gold: 50_000, platinum: 100_000, diamond: null },
     floor: { single: { silver: null, gold: 20_000, platinum: 40_000, diamond: null } },
     album: { silver: null, gold: 20_000, platinum: 40_000, diamond: null },
+  },
+  FI: {
+    code: "FI",
+    vintageFormat: "single",
+    // Musiikkituottajat – IFPI Finland ry, read at ifpi.fi on 21 Dec 2026. Its
+    // song levels are streams from Finnish accounts, keyed to release date:
+    // «1.1.2014 jälkeen julkaistuilla singleillä 2 000 000 striimiä, platinaraja
+    // 4 000 000 striimiä jne.», then «1.7.2026 jälkeen julkaistuilla singleillä
+    // 3 000 000 (kolme miljoonaa) striimiä, platinaraja 6 000 000 (kuusi
+    // miljoonaa) striimiä»; «Muutosta ei sovelleta takautuvasti». It publishes
+    // its own equivalence («1 lataus = 100 striimiä»), so nothing is assumed (§).
+    // Its one plaque here, Wizkid's "One Dance" (2016), was certified at the
+    // earlier level — the certificate prints 8,000,000 streams for 2× Platinum —
+    // and is priced at today's, as BVMI's release-date bands are (DE above).
+    body: "Musiikkituottajat – IFPI Finland ry",
+    sourceUrl: "https://ifpi.fi/tilastot/tietoa-kulta-ja-platinalevyista/kulta-ja-platinalevyjen-myontaminen/",
+    normalised:
+      "SINGLES normalised: IFPI Finland sets song levels in streams (Gold 3,000,000) and counts one download as 100 streams («1 lataus = 100 striimiä»). Divided by 100. Albums were already units.",
+    vintage:
+      "IFPI Finland raised its song levels on 1 July 2026 from 2 and 4 million streams to 3 and 6 million — 20,000 / 40,000 to 30,000 / 60,000 units at its own 100 streams to a download. It keys levels to release date, so a song released before then is still certified at 2 and 4 million, as “One Dance” was. Priced at today's level; a certification of an earlier release cleared the lower bar.",
+    history: {
+      levels: [
+        {
+          on: { iso: "2026-07-01", long: "1 July 2026" },
+          format: "single",
+          measure: "streams",
+          byReleaseDate: true,
+          from: { gold: 2_000_000, platinum: 4_000_000 },
+        },
+        { on: { iso: "2026-07-01", long: "1 July 2026" }, format: "single", measure: "units", byReleaseDate: true },
+      ],
+    },
+    single: { silver: null, gold: 30_000, platinum: 60_000, diamond: null },
+    singleRaw: { gold: 3_000_000, platinum: 6_000_000 },
+    floor: { single: { silver: null, gold: 20_000, platinum: 40_000, diamond: null } },
+    album: { silver: null, gold: 10_000, platinum: 20_000, diamond: null },
   },
   FR: {
     code: "FR",

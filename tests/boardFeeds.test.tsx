@@ -235,10 +235,11 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
   const index = data("/api/v1/board/index");
   const pages = index.pages as { path: string; kind: string; canonical: string | null; noindex: boolean }[];
 
-  // 284 and 29 markets since 17 Dec 2026: Central America (CFC).
-  it("holds 284 pages, ten types, each once", () => {
-    expect(pages.length).toBe(284);
-    expect(new Set(pages.map((p) => p.path)).size).toBe(284);
+  // 284 and 29 markets since 17 Dec 2026: Central America (CFC). 285 and 30
+  // since 21 Dec 2026: Finland (IFPI Finland's own certificate).
+  it("holds 285 pages, ten types, each once", () => {
+    expect(pages.length).toBe(285);
+    expect(new Set(pages.map((p) => p.path)).size).toBe(285);
     const kinds = Object.fromEntries([...new Set(pages.map((p) => p.kind))].map((k) => [k, pages.filter((p) => p.kind === k).length]));
     expect(kinds).toEqual({
       board: 1,
@@ -248,13 +249,13 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       compare: 1,
       pair: 190,
       "country-index": 1,
-      country: 29,
+      country: 30,
       "box-office": 1,
       "box-office-countries": 1,
     });
     expect(index.pairs.length).toBe(190);
     expect(index.pairOrder.length).toBe(190);
-    expect(index.countries.length).toBe(29);
+    expect(index.countries.length).toBe(30);
     expect(index.featuredPairs.length).toBe(11);
     expect(index.pairs.map((p: { slug: string }) => p.slug)).toEqual(allPairs().map(([a, b]) => pairSlug(a, b)));
   });

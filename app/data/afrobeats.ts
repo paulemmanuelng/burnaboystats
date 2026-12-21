@@ -260,7 +260,13 @@ export interface AfroCert {
    *  also counts where its register lists the same batch at a lower tier: Ninho
    *  feat. Ayra Starr's "No Love" 🇫🇷 Diamant, announced by SNEP on its X account
    *  (@snep) on 23 Sep 2024, where snepmusique.com's database lists that week's
-   *  row (date de constat 19/09/2024) at Or. */
+   *  row (date de constat 19/09/2024) at Or.
+   *
+   *  A body's own CERTIFICATE counts the same way where its register does not
+   *  reach the award (21 Dec 2026): Wizkid's "One Dance" 🇫🇮 2× Platinum, on
+   *  IFPI Finland's certificate of that day, since its online archive ends with
+   *  2015. `announced.via` is then "its own certificate", and every sentence
+   *  calls it a certificate, not an announcement (isCertificate). */
   source?: "label" | "announcement";
   /** Where the plaque was announced ("its own X account") and the ISO date of
    *  the post — by the body itself (`source: "announcement"`) or by the label
@@ -802,7 +808,8 @@ export const AFROBEATS_VERIFIED_ON_36 = "2026-12-13";
  *  two boards, a new plaque on each: Wizkid 162 → 163, Tems 79 → 80. Denmark
  *  was already his ("One Dance", "Boom") and hers ("Wait For U",
  *  "Raindance"), so no country count moves. Applied on Paul's word that day.
- *  The two artists' certifications documents carry the row. */
+ *  The two artists' certifications documents carry the row. Superseded for
+ *  Wizkid by ON_41 ("One Dance" 🇫🇮 2× Platinum, 21 Dec 2026). */
 export const AFROBEATS_VERIFIED_ON_37 = "2026-12-16";
 
 /** Tyla, 16 Dec 2026. docs/sweeps/tyla-certifications-v1.md, "16 Dec 2026".
@@ -855,6 +862,28 @@ export const AFROBEATS_VERIFIED_ON_39 = "2026-12-17";
  *  screenshot of 18 Dec 2026; no register was read for her. Her verifiedOn
  *  moves to this constant by the ON_13 bump rule. */
 export const AFROBEATS_VERIFIED_ON_40 = "2026-12-18";
+
+/** Wizkid — "One Dance" 🇫🇮 2× Platinum, 21 Dec 2026, on IFPI Finland's own
+ *  certificate: "We hereby confirm that ONE DANCE single by DRAKE, WIZKID, KYLA
+ *  has reached the double platinum single status of 8 000 000 streams", Espoo,
+ *  21 December 2026, signed by Tommi Kyyrä, Deputy Director. The owner sent its
+ *  picture that day, to be counted. No register can hold the row: the body's
+ *  online archive ends with 2015. What the body does publish, read the same
+ *  day, matches it: the contact page names the signatory (Apulaisjohtaja) and
+ *  the address, and the rules set Platinum at 4,000,000 streams for a single
+ *  released from 2014 to June 2026, so 8,000,000 is 2×. No public post of the
+ *  certificate was found that day. `source: "announcement"`, with `announced.via`
+ *  "its own certificate". A new plaque in a country new to the whole board:
+ *  163 → 164, 22 → 23 countries. docs/sweeps/wizkid-certifications-v1.md.
+ *
+ *  Twelve registers were read the same evening for his 2026 awards: RIAA,
+ *  Music Canada, SNEP, BVMI, FIMI, Promusicae, NVPI, Pro-Música Brasil, IFPI
+ *  Norge, Sverigetopplistan, RMNZ, and IFPI Danmark by title (its date order
+ *  repeats some tied rows and hides others). None held a 2026 award of his that
+ *  the board lacked. Not a full re-read: BPI, ARIA, Ultratop, IFPI Schweiz and
+ *  the rest were not read. His verifiedOn moves to this constant by the ON_13
+ *  bump rule. The picture is not committed. */
+export const AFROBEATS_VERIFIED_ON_41 = "2026-12-21";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1453,7 +1482,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "3tVQdUvClmAT7URs9V3rsp",
     wikipedia: "https://en.wikipedia.org/wiki/Wizkid",
     image: "https://i.scdn.co/image/ab6761610000e5ebe6ef803356b45ee5a9fa7a8a",
-    verifiedOn: AFROBEATS_VERIFIED_ON_37,
+    verifiedOn: AFROBEATS_VERIFIED_ON_41,
     swept: true,
     chartPublished: { entries: 240, territories: 33, no1s: 25 },
     releases: [
@@ -1577,7 +1606,10 @@ export const afrobeatsArtists: AfroArtist[] = [
       // default_455530, certified October 23, 2026, read 23 Oct 2026; 11x from
       // 21 Oct 2026, row default_424119), and 10× and over is a Diamond (Paul,
       // 16 Dec 2026). See the block at the top.
-      { title: "One Dance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/56bdb7a86a27fadb96332c0c8f1b8e81/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 15 }, { c: "CA", level: "Diamond" }, { c: "DE", level: "Diamond" }, { c: "FR", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "AU", level: "Platinum", x: 17 }, { c: "NZ", level: "Platinum", x: 11 }, { c: "UK", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 8 }, { c: "SE", level: "Platinum", x: 7 }, { c: "IT", level: "Platinum", x: 6 }, { c: "ES", level: "Platinum", x: 5 }, { c: "DK", level: "Platinum", x: 6 }, { c: "MX", level: "Platinum", x: 4, plus: "Gold" }, { c: "BE", level: "Platinum", x: 3 }, { c: "PL", level: "Platinum", x: 3 }, { c: "GR", level: "Platinum", x: 3 }] },
+      // FINLAND IS 2x PLATINUM on the body's own certificate of 21 Dec 2026
+      // (8,000,000 streams), not a register row: IFPI Finland's online archive
+      // ends with 2015. See AFROBEATS_VERIFIED_ON_41.
+      { title: "One Dance", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/56bdb7a86a27fadb96332c0c8f1b8e81/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Diamond", platinums: 15 }, { c: "CA", level: "Diamond" }, { c: "DE", level: "Diamond" }, { c: "FR", level: "Diamond" }, { c: "BR", level: "Diamond" }, { c: "AU", level: "Platinum", x: 17 }, { c: "NZ", level: "Platinum", x: 11 }, { c: "UK", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 8 }, { c: "SE", level: "Platinum", x: 7 }, { c: "IT", level: "Platinum", x: 6 }, { c: "ES", level: "Platinum", x: 5 }, { c: "DK", level: "Platinum", x: 6 }, { c: "MX", level: "Platinum", x: 4, plus: "Gold" }, { c: "BE", level: "Platinum", x: 3 }, { c: "PL", level: "Platinum", x: 3 }, { c: "GR", level: "Platinum", x: 3 }, { c: "FI", level: "Platinum", x: 2, source: "announcement", announced: { via: "its own certificate", on: "2026-12-21" } }] },
       // CA Gold → Platinum, 20 Nov 2026 — Music Canada's own register: "November
       // 20, 2026 | Platinum Single | Chris Brown, Wizkid | Call Me Every Day | RCA
       // Records / Sony Music Entertainment Canada Inc.", award 90135; the Gold of
@@ -3887,16 +3919,34 @@ const EXTRA_COUNTRIES: Record<string, { name: string; flag: string; body: string
   TW: { name: "Taiwan", flag: "🇹🇼", body: "Billboard Taiwan Songs" },
 };
 
+/** The certifying body, for a country whose CHART Burna Boy has entered but
+ *  where only a board artist is certified. charts.ts already carries such a
+ *  country under its chart's compiler, and countryMeta reads that map before
+ *  EXTRA_COUNTRIES, so without this a Finnish certification would be credited
+ *  to "Suomen virallinen lista", the chart. The name and flag stay charts.ts's.
+ *  Not in COUNTRIES, for EXTRA_COUNTRIES's reason: that map is his ledger, and
+ *  his country total is counted from it.
+ *
+ *  Finland, added 21 Dec 2026 with Wizkid's "One Dance". IFPI Finland's online
+ *  gold and platinum archive ends with 2015 (it lists 1953 to 2015, read that
+ *  day), so no award since is in it, and what stands for one is the body's own
+ *  certificate (`source: "announcement"`). The link opens the body's gold and
+ *  platinum section, which holds its rules and that archive. */
+export const BOARD_CERTIFIERS: Record<string, { body: string; url?: string }> = {
+  FI: { body: "IFPI Finland", url: "https://ifpi.fi/tilastot/tietoa-kulta-ja-platinalevyista/" },
+};
+
 /** Resolves a country in the order the site already defines them: the
  *  certification ledger first (it names the certifying body), then the chart
- *  map (which covers 71 chart territories Burna has entered), then this
- *  module's own extension for places none of his data reaches.
+ *  map (which covers 71 chart territories Burna has entered; the certifier in
+ *  BOARD_CERTIFIERS replaces the chart's compiler), then this module's own
+ *  extension for places none of his data reaches.
  *
  *  This answers "who awarded the plaque?" and ONLY that. A chart row must go
  *  through chartCountryMeta below — see the note there. */
 export const countryMeta = (code: string): { name: string; flag: string; body: string; url?: string } =>
   BURNA_COUNTRIES[code] ??
-  CHART_COUNTRIES[code] ??
+  (BOARD_CERTIFIERS[code] ? { ...CHART_COUNTRIES[code], ...BOARD_CERTIFIERS[code] } : CHART_COUNTRIES[code]) ??
   EXTRA_COUNTRIES[code] ?? { name: code, flag: "🏳️", body: code };
 
 /** Board countries whose CHART body is not the body EXTRA_COUNTRIES names.
@@ -4023,13 +4073,20 @@ export const artistInView = (a: AfroArtist, view?: CertView): AfroArtist =>
       }
     : a;
 
+/** A certifying body's own certificate for the award, told from its
+ *  announcements by the words of `announced.via` ("its own certificate").
+ *  First use: Wizkid's "One Dance" 🇫🇮, IFPI Finland's of 21 Dec 2026. */
+export const isCertificate = (c: { announced?: { via: string } }): boolean =>
+  /\bcertificate\b/.test(c.announced?.via ?? "");
+
 /** The off-register plaques, one group per kind of evidence, in a fixed order
- *  (label plaques, then body announcements) — the parts every "read in the
- *  issuing body's own register" sentence qualifies itself with. A label group
- *  holding both the label's award and the label's own announcement (`announced`
- *  set) carries `split`, so the copy says how many came from each — Tyla's 9
- *  from Sony Music Africa's framed award and 5 from its Instagram video of
- *  8 Dec 2026 ("Chanel" alone, from its X post, until 16 Dec 2026).
+ *  (label plaques, then body announcements, then body certificates) — the
+ *  parts every "read in the issuing body's own register" sentence qualifies
+ *  itself with. A label group holding both the label's award and the label's
+ *  own announcement (`announced` set) carries `split`, so the copy says how
+ *  many came from each — Tyla's 9 from Sony Music Africa's framed award and 5
+ *  from its Instagram video of 8 Dec 2026 ("Chanel" alone, from its X post,
+ *  until 16 Dec 2026).
  *
  *  Label plaques group per COUNTRY, in the order the artist's releases first
  *  meet them: each country's are a different label's award (Tyla's South
@@ -4043,7 +4100,6 @@ export const offRegisterGroups = (
   (["label", "announcement"] as const).flatMap((source) => {
     const certs = a.releases.flatMap((r) => r.certs.filter((c) => c.source === source));
     if (!certs.length) return [];
-    const where = andList([...new Set(certs.map((c) => countryMeta(c.c).name))]);
     if (source === "label") {
       const byCountry = new Map<string, AfroCert[]>();
       for (const c of certs) byCountry.set(c.c, [...(byCountry.get(c.c) ?? []), c]);
@@ -4069,9 +4125,16 @@ export const offRegisterGroups = (
     // because that module imports this one. Until TurnTable's own articles were
     // counted (14 Nov 2026) every announcing body was a bare name like SNEP.
     const owner = (body: string) => body.replace(/\s*\([^)]*\)$/, "");
-    const bodies = [...new Set(certs.map((c) => c.body ?? countryMeta(c.c).body))];
-    const from = bodies.length === 1 ? `${owner(bodies[0])}'s own announcement` : "the certifying bodies' own announcements";
-    return [{ n: certs.length, where, from }];
+    // A body's certificate is named as one, in a group of its own, never as an
+    // announcement (Finland's "One Dance", 21 Dec 2026).
+    return (["announcement", "certificate"] as const).flatMap((kind) => {
+      const here = certs.filter((c) => isCertificate(c) === (kind === "certificate"));
+      if (!here.length) return [];
+      const where = andList([...new Set(here.map((c) => countryMeta(c.c).name))]);
+      const bodies = [...new Set(here.map((c) => c.body ?? countryMeta(c.c).body))];
+      const from = bodies.length === 1 ? `${owner(bodies[0])}'s own ${kind}` : `the certifying bodies' own ${kind}s`;
+      return [{ n: here.length, where, from }];
+    });
   });
 
 /** "9 certifications in South Africa, read from the label's own plaque, and 1
@@ -4121,7 +4184,8 @@ export const offRegisterHold = (a: AfroArtist, view?: CertView): string => {
 
 /** The hover text's tail for a plaque that is not a register row: "label-issued
  *  plaque", or "announced on its own X account, 6 Apr 2026" for a body's or a
- *  label's own post. Undefined for a register row, whose hover stays
+ *  label's own post, or "its own certificate, 21 Dec 2026" for the body's
+ *  certificate. Undefined for a register row, whose hover stays
  *  "Country — Body". */
 export const certProvenance = (c: AfroCert): string | undefined => {
   // A label's own announcement reads like a body's ("South Africa — Sony
@@ -4135,7 +4199,8 @@ export const certProvenance = (c: AfroCert): string | undefined => {
       year: "numeric",
       timeZone: "UTC",
     });
-    return `announced on ${c.announced.via}, ${on}`;
+    // A certificate is not an announcement: "its own certificate, 21 Dec 2026".
+    return isCertificate(c) ? `${c.announced.via}, ${on}` : `announced on ${c.announced.via}, ${on}`;
   }
   if (c.source === "announcement") return "announced by the body, not in its register";
   return undefined;

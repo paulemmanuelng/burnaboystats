@@ -159,7 +159,7 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     const { body } = await read(inRoute());
     expect(schemaErrors(FEED_SCHEMAS.compare, body)).toEqual([]);
     expect(body.data.seo.title).toBe(inMeta.title);
-    expect(body.data.country.entries.length).toBe(29); // Central America since 17 Dec 2026
+    expect(body.data.country.entries.length).toBe(30); // Central America since 17 Dec 2026, Finland since 21 Dec
     expectWordsOnPage(body.data, text(await InPage()), "/compare/in");
   });
 
@@ -196,6 +196,8 @@ const STATES = [
   "mode=albums&a=burna-boy&sa=Love%2C%20Damini&b=wizkid&sb=Made%20in%20Lagos",
   "mode=country&feat=0",
   "mode=country&country=nigeria&feat=0",
+  // Certified on a feature alone, so this board is empty (21 Dec 2026).
+  "mode=country&country=finland&feat=0",
 ];
 
 describe("the engine API equals the tool, state by state (spec 5.4)", () => {

@@ -635,8 +635,16 @@ export function countryCopy(board: CountryBoard) {
   const plaques = `${n(board.plaques)} plaque${board.plaques === 1 ? "" : "s"}`;
   const artists = `${board.artists} artist${board.artists === 1 ? "" : "s"}`;
   const priced = pricingPhrase(board);
+  const title = long.length <= 60 ? long : `Certified Units in ${where}`;
+  // Features off, in a market certified on features alone (emptyBoardWords).
+  if (board.plaques === 0)
+    return {
+      title,
+      description: `Every Afrobeats plaque awarded in ${where} is a featured appearance, and featured appearances are off here.`,
+      sub: "no lead credits certified here",
+    };
   return {
-    title: long.length <= 60 ? long : `Certified Units in ${where}`,
+    title,
     description: priced
       ? board.notCounted > 0
         ? // Some plaques here have no published level (Turkey since 18 Dec 2026: Tyla's
@@ -649,6 +657,25 @@ export function countryCopy(board: CountryBoard) {
         `no unit threshold — ${artists}, ${plaques}.`,
     /** The share card's second line. */
     sub: `${artists} · ${plaques} · ${board.counted ? `at least ${n(board.units)} units` : "not priceable"}`,
+  };
+}
+
+/**
+ * What a country's page says when its board holds nothing. That happens in one
+ * state only: features off, in a market where every certification is a
+ * featured appearance. Finland is the first (21 Dec 2026: Wizkid's "One Dance"
+ * is its one certification). The board has no figure to count there, and the
+ * page took that for a body with no published level: it said IFPI Finland
+ * "publishes no unit threshold", which is false, and that an artist with no
+ * name was the only one certified. Null for every board with a plaque on it.
+ * The feed (lib/boardFeeds/compare) and this site's own page both read it.
+ */
+export function emptyBoardWords(board: CountryBoard, roster: string): { lede: string; figureMeta: string; next: string } | null {
+  if (board.plaques > 0) return null;
+  return {
+    lede: `Every certification the ${roster} artists hold in ${board.inSentence} is a featured appearance. Featured appearances are off here, so there is nothing to rank.`,
+    figureMeta: "no lead credits certified here",
+    next: `No lead credit is certified in ${board.inSentence}. Every other market is one tap away.`,
   };
 }
 

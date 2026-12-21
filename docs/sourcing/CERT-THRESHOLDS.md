@@ -509,3 +509,41 @@ Effect (features on, Nigeria off): Rema +70,000 ("Bubalu" Platinum), Ayra Starr
 +350,000 ("Santa" Diamond). Central America's country board opens at 420,000 (2
 of 2 counted). The evidence for the two plaques is
 `docs/sweeps/targeted-sweep-2026-12-17.md`.
+
+
+## 21 Dec 2026 — Finland priced at IFPI Finland's own levels
+
+**Musiikkituottajat – IFPI Finland ry.** Its rules page
+(`https://ifpi.fi/tilastot/tietoa-kulta-ja-platinalevyista/kulta-ja-platinalevyjen-myontaminen/`,
+read 21 Dec 2026) sets song levels in audio streams from Finnish accounts, keyed
+to a single's release date, in its own words:
+
+- «Kultasingletunnustukseen oikeuttava raja on 1.1.2014 jälkeen julkaistuilla
+  singleillä 2 000 000 striimiä, platinaraja 4 000 000 striimiä jne.»
+- «Kultasingletunnustukseen oikeuttava raja on 1.7.2026 jälkeen julkaistuilla
+  singleillä 3 000 000 (kolme miljoonaa) striimiä, platinaraja 6 000 000 (kuusi
+  miljoonaa) striimiä»
+- «Muutosta ei sovelleta takautuvasti» (the change is not applied
+  retroactively).
+- «1 lataus = 100 striimiä» (one download is 100 streams).
+- Albums: «kulta 10 000 kpl, platina 20 000 kpl».
+
+So `CERT_THRESHOLDS.FI`, songs divided by the body's own 100:
+
+| format | Gold | Platinum | Diamond |
+|---|---|---|---|
+| Singles, released since 1 July 2026 (priced) | 3,000,000 streams = **30,000** | 6,000,000 streams = **60,000** | none |
+| Singles, released 2014 to June 2026 (`floor`) | 2,000,000 streams = 20,000 | 4,000,000 streams = 40,000 | none |
+| Albums | **10,000** | **20,000** | none |
+
+The body publishes its own equivalence, so nothing is assumed (no §). The rise
+is a ‡ like any other body's: the figure is today's level, and the note says a
+single released before July 2026 is still certified at the lower one. That is
+the case for the one plaque here, Wizkid's *One Dance* (2016): IFPI Finland's
+certificate of 21 Dec 2026 prints 8,000,000 streams for its double Platinum,
+which is 80,000 units at the body's rate, and the board prices it at today's
+level, 2 × 60,000 = 120,000, by the rule that prices every plaque so (Paul, 11
+Sep 2026). Germany is the precedent: BVMI's bands are keyed to release date too.
+
+Effect: Wizkid +120,000; Finland's country board opens at 120,000 (1 of 1
+plaque priced). Unpriced pin unchanged.
