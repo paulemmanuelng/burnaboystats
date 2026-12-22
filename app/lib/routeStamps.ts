@@ -19,7 +19,7 @@ import { monthlyListenersSeries } from "../data/trends";
 import { ANALYSIS_STAMP } from "./analysisStamp";
 import { lastUpdated } from "./api";
 import { withLatestRead } from "./boardCadence";
-import { comparisonDay, countryDay, countryIndexDay } from "./pageDates";
+import { artistDay, comparisonDay, countryDay, countryIndexDay } from "./pageDates";
 
 /*
  * Each route's evidence-backed date: the sitemap's <lastmod> (app/sitemap.ts)
@@ -153,11 +153,12 @@ const contentStamp: Record<string, string> = {
       // 18 Sep and 6 Sep) — and, since both pages print chart rows, the last
       // chart sweep (chartPageStamp; 5 Oct 2026: Seyi Vibez's charts page said
       // 6 Sep beside rows re-read on 2 Oct). It is the same date the pages
-      // declare as their Dataset's dateModified (D-05, 4 Oct 2026).
-      const stamp = chartPageStamp(a);
+      // declare as their Dataset's dateModified (D-05, 4 Oct 2026). The artist's
+      // page also asks and answers questions, so since 22 Dec 2026 new words on
+      // it count too (artistDay); its Dataset keeps the day of its figures.
       return [
-        [`/afrobeats/${a.slug}`, stamp],
-        [`/afrobeats/${a.slug}/charts`, stamp],
+        [`/afrobeats/${a.slug}`, artistDay(a)],
+        [`/afrobeats/${a.slug}/charts`, chartPageStamp(a)],
       ];
     }),
   ),

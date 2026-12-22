@@ -1,5 +1,7 @@
 import pageDates from "../data/boardPageDates.json";
+import { chartPageStamp } from "../data/afrobeats";
 import { PAGE_WORDS_ON } from "../data/pageWordsOn";
+import type { CareerPart } from "./careerRecords";
 
 /**
  * The date a comparison or a country page carries: its sitemap <lastmod>, its
@@ -14,8 +16,10 @@ import { PAGE_WORDS_ON } from "../data/pageWordsOn";
  * gave 150 of FaveIQ's 171 comparisons a new date, and the figures had changed
  * on 45 of them. Search engines stop believing dates that move without the page.
  *
- * Artist pages keep pageStamp (app/data/afrobeats.ts), a day moved by hand;
- * the file only checks that it moved with the plaques.
+ * An artist's page takes the later of chartPageStamp (app/data/afrobeats.ts), a
+ * day moved by hand which the file only checks moved with the plaques, and the
+ * day of its words; a Career Records page, of the day the career was last read
+ * and the day of its words.
  */
 type Row = { on: string; figures: string };
 export type PageDatesFile = {
@@ -50,3 +54,11 @@ export const countryDay = (code: string): string => later([file.countries[code]?
  *  new words of its own. New words on the countries' pages don't change it. */
 export const countryIndexDay = (): string =>
   later([...Object.values(file.countries).map((r) => r.on), PAGE_WORDS_ON.countryIndex]);
+
+/** The day an artist's page last changed. The artist's charts page asks no
+ *  questions, so new ones here don't date it: it stays on chartPageStamp. */
+export const artistDay = (a: { slug: string; verifiedOn: string }): string => later([chartPageStamp(a), PAGE_WORDS_ON.artists]);
+
+/** The day a Career Records page last changed: the hub (`part` null) or a part. */
+export const careerDay = (readOn: string, part: CareerPart | null): string =>
+  later([readOn, (PAGE_WORDS_ON as Readonly<Record<string, string | undefined>>)[part ? `career/${part}` : "career"]]);

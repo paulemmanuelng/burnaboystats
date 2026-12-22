@@ -70,9 +70,11 @@ describe("a page that prints chart rows is dated no earlier than the chart sweep
     for (const a of swept) expect(chartPageStamp(a), a.slug).toBe([pageStamp(a), AFROBEATS_LAST_CHART_SWEEP].sort().at(-1));
   });
 
-  it("the sitemap and both pages' Dataset agree, for every artist whose pages print chart rows", () => {
+  it("the sitemap dates both pages by it, and the artist's page by new words too, for every artist whose pages print chart rows", () => {
     for (const a of swept.filter((x) => x.charts.length > 0)) {
-      for (const path of [`/afrobeats/${a.slug}`, `/afrobeats/${a.slug}/charts`]) expect(lastmod(path), path).toBe(chartPageStamp(a));
+      expect(lastmod(`/afrobeats/${a.slug}/charts`), a.slug).toBe(chartPageStamp(a));
+      // The artist's page also answers questions: new words date it too (22 Dec 2026).
+      expect(lastmod(`/afrobeats/${a.slug}`), a.slug).toBe([chartPageStamp(a), PAGE_WORDS_ON.artists].sort().at(-1));
       expect(chartPageStamp(a) >= AFROBEATS_LAST_CHART_SWEEP, a.slug).toBe(true);
     }
     // Seyi Vibez's routes served 6 Sep on 5 Oct 2026, his plaque stamp then.

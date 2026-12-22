@@ -21,6 +21,7 @@
  */
 
 import { bigShowFigures, careerDate, careerPartsOf, careerTotals, festivalName, ownShows, runWhen, timelineOf, wasPlayed, type CareerPart } from "../careerRecords";
+import { careerDay } from "../pageDates";
 import { careerCountry, careerFor, type Career, type CareerDate, type CareerMoment, type CareerOnBoard, type CareerShow, type CareerSource } from "../../data/careers";
 import { countryMeta } from "../../data/afrobeats";
 import { careerStreams } from "../../data/careerStreams";
@@ -454,7 +455,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
       brandsHonours,
       faqs: careerFaqs(a, c, parts, { today, board: new Set(boardArtists.map((x) => x.name)) }),
       seo,
-      lastModified: c.readOn,
+      lastModified: careerDay(c.readOn, null),
     },
   };
 }

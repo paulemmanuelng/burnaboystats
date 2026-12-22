@@ -2,9 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMMAND, FILE, RECIPE_FILE, artistDays, changedPages, format, rebuild, savedFile, siteNow, toDo, today } from "../scripts/page-dates-lib.mjs";
+import { afrobeatsArtists, chartPageStamp } from "../app/data/afrobeats";
+import { careerFor } from "../app/data/careers";
 import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { updates } from "../app/data/updates";
+import { boardIndex } from "../app/lib/boardFeeds/board";
 import { compareStamp, compareView } from "../app/lib/boardFeeds/compare";
+import { CAREER_PARTS } from "../app/lib/careerRecords";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { comparableArtists } from "../app/lib/certUnits";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
@@ -33,6 +37,10 @@ const ownDays: Any = await artistDays();
 const settled: Any = rebuild({ recipe: now.recipe, comparisons: {}, countries: {}, artists: {} }, now, { day: "2026-12-12", ownDays });
 
 const later = (...days: (string | undefined)[]) => days.filter(Boolean).sort().at(-1)!;
+const swept = afrobeatsArtists.filter((a) => a.swept);
+const index = boardIndex().data;
+/** The row for a Career Records page: the hub's, or a part's if it has one. */
+const careerWords = (words: Any, part: string | null): string | undefined => words[part ? `career/${part}` : "career"];
 const key = (a: string, b: string) => [a, b].sort().join("-vs-");
 const source = (path: string) => readFileSync(join(process.cwd(), path), "utf8").split("\n");
 
@@ -237,6 +245,25 @@ describe("the pages carry the later of two days: their figures' and their kind's
     expect(sitemapDay("/compare/in")).toBe(later(due, feedDay("/compare/in")));
   });
 
+  it("an artist's page: its chart rows' day, or its new words; the charts page has no questions and keeps the first", () => {
+    expect(swept.length).toBeGreaterThan(15);
+    for (const a of swept) {
+      const [page, charts] = [`/afrobeats/${a.slug}`, `/afrobeats/${a.slug}/charts`];
+      const due = later(chartPageStamp(a), PAGE_WORDS_ON.artists, feedDay(page));
+      expect(sitemapDay(page), page).toBe(due);
+      expect(index.pages.find((p) => p.path === page)?.lastModified, page).toBe(due);
+      if (a.charts.length > 0) expect(sitemapDay(charts), charts).toBe(later(chartPageStamp(a), feedDay(charts)));
+    }
+  });
+
+  it("every Career Records page: the day the career was read, or its new words", () => {
+    expect(index.careerPages.length).toBeGreaterThan(100);
+    for (const p of index.careerPages) expect(p.lastModified, p.path).toBe(later(careerFor(p.slug)!.readOn, careerWords(PAGE_WORDS_ON, p.part)));
+    // A row for a part that doesn't exist would date nothing.
+    const parts = Object.keys(PAGE_WORDS_ON).filter((k) => k.startsWith("career/"));
+    expect(parts.filter((k) => !(CAREER_PARTS as readonly string[]).includes(k.slice("career/".length)))).toEqual([]);
+  });
+
   afterEach(() => {
     vi.doUnmock("../app/data/pageWordsOn");
     vi.resetModules();
@@ -246,13 +273,16 @@ describe("the pages carry the later of two days: their figures' and their kind's
     vi.resetModules();
     const words = { ...PAGE_WORDS_ON, [kind]: "2099-01-02" };
     vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: words }));
-    const { comparisonDay, countryDay, countryIndexDay } = await import("../app/lib/pageDates");
+    const { artistDay, careerDay, comparisonDay, countryDay, countryIndexDay } = await import("../app/lib/pageDates");
     const codes = certCountryCodes();
     expect(allPairs().map(([a, b]) => comparisonDay(a.slug, b.slug))).toEqual(
       allPairs().map(([a, b]) => later(file.comparisons[key(a.slug, b.slug)]?.on, words.comparisons)),
     );
     expect(codes.map(countryDay)).toEqual(codes.map((c) => later(file.countries[c]?.on, words.countries)));
     expect(countryIndexDay()).toBe(later(...codes.map((c) => file.countries[c]?.on), words.countryIndex));
+    expect(swept.map(artistDay)).toEqual(swept.map((a) => later(chartPageStamp(a), words.artists)));
+    const parts = [null, ...CAREER_PARTS];
+    expect(parts.map((part) => careerDay("2026-12-17", part))).toEqual(parts.map((part) => later("2026-12-17", careerWords(words, part))));
   });
 });
 

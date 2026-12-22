@@ -30,6 +30,7 @@ import { allPairs, featuredPairs, pairSlug } from "../comparePairs";
 import { certCountryCodes, countrySlug } from "../certCountry";
 import { careerFor } from "../../data/careers";
 import { careerPartsOf, type CareerPart } from "../careerRecords";
+import { careerDay } from "../pageDates";
 import {
   abs,
   artistHref,
@@ -142,7 +143,7 @@ const careerPages = (): CareerPage[] =>
   boardArtists.flatMap((a) => {
     const c = careerFor(a.slug);
     if (!c) return [];
-    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: false, lastModified: c.readOn });
+    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: false, lastModified: careerDay(c.readOn, part) });
     return [page(null), ...careerPartsOf(c).map(page)];
   });
 
