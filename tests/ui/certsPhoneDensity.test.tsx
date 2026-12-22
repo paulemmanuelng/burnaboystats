@@ -20,6 +20,8 @@ vi.mock("next/link", () => ({
 import ArtistPage from "../../app/afrobeats/[artist]/page";
 import CertificationsPage from "../../app/certifications/page";
 import mobileStyles from "../../app/components/mobileCerts.module.css";
+import { artistBySlug } from "../../app/data/afrobeats";
+import { registersVerifiedOf } from "../../app/lib/boardCadence";
 import { burnaOffRegisterPhrase } from "../../app/lib/offRegister";
 import { CERTS_VERIFIED_ON } from "../../app/data/certifications";
 
@@ -166,9 +168,9 @@ describe("the provenance caption", () => {
     at("/afrobeats/rema");
     const { container } = await artist("rema");
     // The day, and any later read of a register the artist is in (22 Dec 2026).
-    expect(heroOf(container).querySelector(`.${mobileStyles.provenance}`)!.textContent).toMatch(
-      /^Rema's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}(?:, then re-read \(latest\s\d{1,2}\s[A-Z][a-z]+\s\d{4}\))?\.$/,
-    );
+    const caption = heroOf(container).querySelector(`.${mobileStyles.provenance}`)!.textContent!;
+    expect(caption).toMatch(/^Rema's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}(?:, then re-read \(latest\s\d{1,2}\s[A-Z][a-z]+\s\d{4}\))?\.$/);
+    expect(caption).toBe(`${registersVerifiedOf(artistBySlug("rema")!)}.`);
   });
 
   it("no source URL reaches the caption", async () => {
