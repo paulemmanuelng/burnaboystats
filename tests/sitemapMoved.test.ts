@@ -59,7 +59,8 @@ describe("the list: every page that moved on launch day, at the address it had",
       expect(pages.has(location!), `${path} goes to ${location}`).toBe(true);
     }
     expect((await answer("/compare/tems-vs-tyla")).location).toBe("https://faveiq.com/afrobeats/compare/tyla-vs-tems");
-  });
+    // The whole redirect table, 260 times over: seconds, on a busy machine.
+  }, 30000);
 
   it("none is Burna Boy's, and none is still in the sitemap", () => {
     expect(paths.filter((p) => p.includes("burna-boy"))).toEqual([]);
