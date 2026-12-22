@@ -12,6 +12,7 @@ import {
   certProvenance,
 } from "../app/data/afrobeats";
 import { artistFaqs } from "../app/lib/boardFaqs";
+import { verifiedDays } from "../app/lib/boardCadence";
 import { registerUrl, plaqueSource, certificationRows, CERT_HEADER } from "../app/lib/dataDownloads";
 import {
   burnaLabelPlaques,
@@ -300,9 +301,18 @@ describe("the certifications FAQ (FAQPage structured data) qualifies the registe
   });
 
   it("Tyla's answer, in full", () => {
-    expect(certAnswer("tyla")).toMatch(
-      /Every figure is read from the certifying body's own register, not from press coverage — except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds\.$/,
-    );
+    // The exceptions, then the day her registers were last read, and nothing after it (22 Dec 2026).
+    // tests/boardAnswers.test.ts holds the day to the log of register reads.
+    const end =
+      "Every figure is read from the certifying body's own register, not from press coverage — except 14 certifications in South Africa, 9 read from the label's own plaque and 5 from its own announcement; 2 in Turkey, read from the label's own plaque; and 1 in France, read from SNEP's own announcement, which no register holds." +
+      ` Registers last verified ${verifiedDays(artistBySlug("tyla")!)}.`;
+    const answer = certAnswer("tyla");
+    expect(answer.slice(-end.length)).toBe(end);
+  });
+
+  it("Wizkid's Finnish award is one of the exceptions", () => {
+    // IFPI Finland's own certificate, counted 21 Dec 2026: its online list stops at 2015.
+    expect(certAnswer("wizkid")).toContain("not from press coverage — except 1 certification in Finland, read from IFPI Finland's own certificate, which the register does not hold.");
   });
 });
 

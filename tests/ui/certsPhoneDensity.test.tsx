@@ -161,12 +161,13 @@ describe("the provenance caption", () => {
     expect(within(screenOf(container) as HTMLElement).getByRole("status").textContent).toContain("Nothing matches these filters.");
   });
 
-  it("an all-register artist's caption is the date alone", async () => {
+  it("an all-register artist's caption is the registers line alone", async () => {
     // Wizkid until 21 Dec 2026, when IFPI Finland's own certificate joined his.
     at("/afrobeats/rema");
     const { container } = await artist("rema");
+    // The day, and any later read of a register the artist is in (22 Dec 2026).
     expect(heroOf(container).querySelector(`.${mobileStyles.provenance}`)!.textContent).toMatch(
-      /^Rema's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}\.$/,
+      /^Rema's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}(?:, then re-read \(latest\s\d{1,2}\s[A-Z][a-z]+\s\d{4}\))?\.$/,
     );
   });
 

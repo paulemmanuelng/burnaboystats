@@ -487,9 +487,15 @@ describe("the feeds say what the pages say, word for word", () => {
     for (const pill of all.strip) expect(text).toContain(pill.label);
     // Every question, the comparison included: the feed and the page both ask
     // it about the artist's FAQ peer (lib/headToHead's FAQ_PEER, 12 Dec 2026).
-    for (const f of feed.faqs as Any[]) {
+    // The first answer says whose board it is, once: FaveIQ's in the feed, which
+    // FaveIQ draws, and "The Afrobeats Board" on this site's own page (22 Dec
+    // 2026). Every other word is the page's.
+    for (const [i, f] of (feed.faqs as Any[]).entries()) {
       expect(text).toContain(f.q);
-      expect(text).toContain(f.a.all);
+      const own = f.a.all.replace("FaveIQ's Afrobeats Board counts each title", "The Afrobeats Board counts each title");
+      expect(own !== f.a.all, f.q).toBe(i === 0);
+      expect(own, f.q).not.toContain("FaveIQ");
+      expect(text).toContain(own);
     }
   });
 

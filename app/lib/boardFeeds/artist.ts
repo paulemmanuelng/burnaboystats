@@ -60,10 +60,10 @@ import { boardRegisterBodies, dataLineFor } from "../provenanceSpecs";
 import { artistFaqs } from "../boardFaqs";
 import { andMore, topBody, topPlatform } from "../boardNotes";
 import { compareWithLinks } from "../comparePairs";
-import { FAQ_PEER } from "../headToHead";
+import { FAQ_PEER, outsideNigeria } from "../headToHead";
 import { showsHrefFor } from "../showsBoard";
 import { LIVE_CADENCE_ADVERB } from "../liveChartMeta";
-import { withLatestRead } from "../boardCadence";
+import { registersVerifiedOf, withLatestRead } from "../boardCadence";
 import { BURNA_BOY_ID } from "../seo";
 import { careerFor } from "../../data/careers";
 import { careerTotals } from "../careerRecords";
@@ -86,7 +86,6 @@ import {
   lastModifiedOf,
   liveBoardOf,
   liveHref,
-  longDay,
   peakMeta,
   sameAsOf,
   twin,
@@ -208,8 +207,6 @@ export function faqPeerByBoard(a: BoardArtist): BoardArtist | null {
 
 // ── The page's inline builders, word for word ───────────────────────────────
 
-const registersVerifiedOf = (a: BoardArtist) => `${a.name}'s registers last verified ${longDay(lastVerifiedOn(a))}`;
-
 /** The country strip: the best plaque per country, best first, as the page's
  *  stripFor builds it (its input to plaqueMarker carries no `source`). */
 function stripFor(x: BoardArtist) {
@@ -310,8 +307,8 @@ export function artistFeed(slug: string) {
   // Not the head-to-head's rival: Burna Boy is in Wizkid's FAQ alone (Paul,
   // 12 Dec 2026), so the question asks about the artist's FAQ peer.
   const peer = a.swept ? faqPeerByBoard(a) : null;
-  const peerFor = peer ? { name: peer.name, total: certCount(peer), countries: countryCount(peer) } : null;
-  const faqs = twin(a, (x) => artistFaqs(x, peerFor));
+  const peerFor = peer ? { name: peer.name, total: certCount(peer), countries: countryCount(peer), outside: outsideNigeria(peer) } : null;
+  const faqs = twin(a, (x) => artistFaqs(x, peerFor, "FaveIQ's Afrobeats Board"));
   faqs.all.forEach((f, i) => {
     if (faqs.withoutBillboard[i]?.q !== f.q) throw new Error(`boardFeeds: ${a.slug}'s FAQ questions differ between the Billboard twins`);
   });

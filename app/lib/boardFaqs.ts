@@ -19,7 +19,11 @@
 //   - Singulars are handled, because one artist here charts in exactly one
 //     country and another has single-plaque releases.
 //
-// These are not written for query permutations — they are the four questions a
+// Each answer is read on its own: an assistant quotes one and leaves the page
+// it stood on. So every answer names the artist, says what is counted and by
+// whom, and never points at "this page", "this list" or "here" (22 Dec 2026).
+//
+// These are not written for query permutations — they are the questions a
 // reader actually arrives with, which is also the line the scaled-content-abuse
 // policy draws.
 
@@ -32,21 +36,51 @@ import {
   offRegisterHold,
   countryMeta,
   type AfroArtist,
+  type AfroCert,
+  type AfroRelease,
 } from "../data/afrobeats";
-import { cardinalWord, count } from "./plural";
-import { faqPeerOf, type Opponent } from "./headToHead";
+import { TIER_ORDER } from "../data/certifications";
+import { verifiedDays } from "./boardCadence";
+import { cardinalWord, count, listed, owner } from "./plural";
+import { faqPeerOf, outsideNigeria, type Opponent } from "./headToHead";
 import { certWeight } from "./certs";
+import { homeCodeFor } from "./certScope";
 import { awardLabel, awardRank } from "./awardName";
 import { isLabelPlaque } from "./headlineAward";
-import { inSentence } from "./certCountry";
+import { mostCertified } from "./mostCertified";
+import { bodyOwner, inSentence } from "./certCountry";
 
 export interface Faq {
   q: string;
   a: string;
 }
 
+/** The rival in "Is X more certified than Y?", as much of an Opponent as the
+ *  answer reads. */
+export type FaqRival = Pick<Opponent, "name" | "total" | "countries" | "outside">;
+
+/** "5 Diamond, 44 Platinum, 27 Gold and 13 Silver": every certification by its
+ *  level, a level with none left out, so the numbers add up to the list's. */
+const levelsOf = (certs: readonly AfroCert[]): string =>
+  listed(
+    TIER_ORDER.map((tier) => ({ tier, n: certs.filter((c) => c.level === tier).length }))
+      .filter((x) => x.n > 0)
+      .map((x) => `${x.n} ${x.tier}`),
+  );
+
+/** "the United States (RIAA)", "the United States (RIAA and RIAA Latin)": a
+ *  country with whoever awarded these certifications there, read off each row.
+ *  The one behind the most comes first, then the country's own body. */
+function whereAwarded(code: string, certs: readonly AfroCert[]): string {
+  const own = countryMeta(code).body;
+  const issuers = new Map<string, number>();
+  for (const c of certs) if (c.c === code) issuers.set(c.body ?? own, (issuers.get(c.body ?? own) ?? 0) + 1);
+  const named = [...issuers].sort(([x, m], [y, n]) => n - m || Number(y === own) - Number(x === own) || x.localeCompare(y, "en")).map(([body]) => bodyOwner(body));
+  return `${inSentence(code)} (${listed(named)})`;
+}
+
 /**
- * The artist's single most decorated release, as a phrase.
+ * The artist's highest certification and the release that holds it.
  * Returns undefined rather than a guess when the register is empty.
  *
  * Ties on the top plaque (two releases both 3× Platinum somewhere) break the
@@ -55,14 +89,14 @@ export interface Faq {
  * seen at the top. Victony's FAQ named "Pity This Boy" (one 3× Platinum) over
  * "Soweto" (3× Platinum plus five more plaques) until 17 Sep 2026.
  */
-function topPlaque(a: AfroArtist): string | undefined {
+function topPlaque(a: AfroArtist): { title: string; cert: AfroCert } | undefined {
   // awardRank (lib/awardName): tier, then multiplier, then any half step on
   // top; the label is awardLabel's — "Diamond", "6× Platinum", "4× Platinum +
   // Gold" — the words the ledger above prints. A label's own plaque never
   // heads the record (owner's ruling, 7 Oct 2026; lib/headlineAward), so
   // Tyla's answer names "Water" at Brazil's 2× Diamond, the same plaque her
   // tile, meta description and share card lead with (topAward).
-  let best: { title: string; label: string; rank: number; n: number; w: number } | undefined;
+  let best: { title: string; cert: AfroCert; rank: number; n: number; w: number } | undefined;
   for (const r of a.releases) {
     for (const c of r.certs) {
       if (isLabelPlaque(c, countryMeta(c.c).body)) continue;
@@ -73,13 +107,146 @@ function topPlaque(a: AfroArtist): string | undefined {
         !best ||
         rank > best.rank ||
         (rank === best.rank && (n > best.n || (n === best.n && w > best.w)));
-      if (better) best = { title: r.title, label: awardLabel(c), rank, n, w };
+      if (better) best = { title: r.title, cert: c, rank, n, w };
     }
   }
-  if (!best) return undefined;
-  // A label with brackets of its own, "Diamond (11× Platinum)", is not put in
-  // a second pair.
-  return best.label.includes("(") ? `“${best.title}”, certified ${best.label}` : `“${best.title}” (${best.label})`;
+  return best;
+}
+
+/**
+ * "The highest certification is Diamond, for “Calm Down” in France (SNEP)."
+ *
+ * Tyla's highest is Brazil's 2× Diamond by the ruling above, while her list
+ * also holds the 3× Diamond Epic Records awarded “Water” in Turkey. Where a
+ * label's own plaque ranks higher, the sentence says whose highest it means.
+ */
+function highestCertification(a: AfroArtist): string {
+  const top = topPlaque(a);
+  if (!top) return "";
+  const outranked = a.releases.some((r) => r.certs.some((c) => awardRank(c) > awardRank(top.cert)));
+  return ` The highest certification${outranked ? " from a certifying body" : ""} is ${awardLabel(top.cert)}, for “${top.title}” in ${whereAwarded(top.cert.c, [top.cert])}.`;
+}
+
+/**
+ * How many of the artist's certifications come from outside their own country,
+ * and from where. The scope is the page's "International" switch (certScope):
+ * a certification from the artist's own country never counts as international,
+ * so South Africa's are international for Wizkid and home ones for Tyla.
+ *
+ * The two registers people ask about first are the United States' and the
+ * United Kingdom's, so those lead whenever the artist is in them; the rest
+ * follow by number, then by name. Six countries are named in full; a longer
+ * list keeps five and counts the rest.
+ */
+function internationalAnswer(a: AfroArtist): string {
+  const home = homeCodeFor(a.country);
+  const all = a.releases.flatMap((r) => r.certs);
+  const abroad = all.filter((c) => c.c !== home);
+  const atHome = all.length - abroad.length;
+  if (abroad.length === 0)
+    return (
+      `None yet. ${atHome === 1 ? `The one certification ${a.name} has was` : `All ${atHome} certifications ${a.name} has were`} awarded in ` +
+      `${inSentence(home!)}, the home country, and only those awarded outside it count as international.`
+    );
+  const by = new Map<string, number>();
+  for (const c of abroad) by.set(c.c, (by.get(c.c) ?? 0) + 1);
+  const asked = ["US", "UK"];
+  const place = (code: string) => (asked.includes(code) ? asked.indexOf(code) : asked.length);
+  const rows = [...by].sort(([x, m], [y, n]) => place(x) - place(y) || n - m || countryMeta(x).name.localeCompare(countryMeta(y).name, "en"));
+  const named = rows.length > 6 ? 5 : rows.length;
+  const rest = rows.slice(named);
+  const parts = [
+    ...rows.slice(0, named).map(([code, n]) => `${n} in ${whereAwarded(code, abroad)}`),
+    ...(rest.length > 0 ? [`${rest.reduce((t, [, n]) => t + n, 0)} across ${rest.length} more countries`] : []),
+  ];
+  // From one country the number is said once: "2 …, both in the United Kingdom
+  // (BPI)", never "2 …: 2 in the United Kingdom".
+  const from =
+    rows.length > 1
+      ? `: ${listed(parts)}`
+      : `, ${abroad.length === 1 ? "" : abroad.length === 2 ? "both " : `all ${abroad.length} `}in ${whereAwarded(rows[0][0], abroad)}`;
+  return (
+    `${a.name} has ${count(abroad.length, "international certification", "international certifications")}, counting only ` +
+    `those awarded outside ${a.country}${from}. ` +
+    (atHome > 0 ? `With ${atHome} from ${a.country}, the total is ${all.length}.` : `None is from ${a.country}, so that is every certification ${a.name} has.`)
+  );
+}
+
+/** "5× Platinum in the United States (RIAA) and 3× Platinum in the United
+ *  Kingdom (BPI)"; a level that is the same everywhere is named once: "Gold in
+ *  the United States (RIAA) and the United Kingdom (BPI)". */
+function awardsByCountry(certs: readonly AfroCert[]): string {
+  const awards = certs.map((c) => ({ label: awardLabel(c), where: whereAwarded(c.c, [c]) }));
+  return awards.every((x) => x.label === awards[0].label)
+    ? `${awards[0].label} in ${listed(awards.map((x) => x.where))}`
+    : listed(awards.map((x) => `${x.label} in ${x.where}`));
+}
+
+/**
+ * The song certified in the most countries, in the order the page's own "Most
+ * certified" strip keeps (lib/mostCertified), so the answer and the strip name
+ * the same one. Songs only: an album is never somebody's song.
+ *
+ * Undefined, so not asked, when no song is certified in a second country: Seyi
+ * Vibez's each hold one Nigerian certification, and the strip's order among
+ * them is by size, not by how far one travelled. Songs level on countries are
+ * all named, up to three; past that none stands out, and it isn't asked.
+ */
+function mostCertifiedSong(a: AfroArtist): string | undefined {
+  const songs = mostCertified(
+    a.releases.filter((r) => r.kind !== "Albums"),
+    a.releases.length,
+  );
+  const countriesOf = (r: AfroRelease) => new Set(r.certs.map((c) => c.c)).size;
+  const most = Math.max(0, ...songs.map(countriesOf));
+  const level = songs.filter((r) => countriesOf(r) === most);
+  if (most < 2 || level.length > 3) return undefined;
+  if (level.length > 1) {
+    // In two or three countries each certification is said, highest first; in
+    // more, the levels are.
+    const awardsOf = (r: AfroRelease) => (most > 3 ? `has ${levelsOf(r.certs)}` : `is ${awardsByCountry([...r.certs].sort((x, y) => awardRank(y) - awardRank(x)))}`);
+    return (
+      `${owner(a.name)} most certified songs are ${listed(level.map((r) => `“${r.title}”`))}, each certified in ${most} countries. ` +
+      `${level.map((r) => `“${r.title}” ${awardsOf(r)}`).join("; ")}.`
+    );
+  }
+  const [song] = level;
+  // The two registers people quote, where the song is in them.
+  const quoted = ["US", "UK"].flatMap((code) => song.certs.filter((c) => c.c === code));
+  return (
+    `${owner(a.name)} most certified song is “${song.title}”, ` +
+    `${song.certs.length === most ? `certified in ${most} countries` : `with ${song.certs.length} certifications in ${most} countries`}: ${levelsOf(song.certs)}.` +
+    (quoted.length > 0 ? ` It is ${awardsByCountry(quoted)}.` : "")
+  );
+}
+
+/**
+ * The comparison's last sentence, where it changes the answer: a home register
+ * can outnumber a career abroad. Rema holds more certifications than Tems, and
+ * Tems more than Rema outside Nigeria, the scope /compare opens on, so the two
+ * pages looked like they disagreed. Empty when both scopes have the same
+ * leader.
+ *
+ * An artist from another country has home certifications outside Nigeria too,
+ * and those are never international, so the brackets count them out of the same
+ * number the sentence gives: "14 of Tyla's 79 are home certifications, from
+ * South Africa".
+ */
+export function outsideNigeriaSplit(a: Pick<FaqRival, "name" | "total" | "outside">, b: Pick<FaqRival, "name" | "total" | "outside">): string {
+  if (Math.sign(a.total - b.total) === Math.sign(a.outside.total - b.outside.total)) return "";
+  const [more, less] = a.outside.total >= b.outside.total ? [a, b] : [b, a];
+  const said =
+    more.outside.total === less.outside.total
+      ? more.outside.total === 0
+        ? "neither has any"
+        : `they are level on ${more.outside.total} each`
+      : less.outside.total === 0
+        ? `${more.name} has ${more.outside.total} and ${less.name} none`
+        : `${more.name} leads ${more.outside.total} to ${less.outside.total}`;
+  const home = [more, less].flatMap(({ name, outside }) =>
+    outside.home ? [`${outside.home.total} of ${owner(name)} ${outside.total} ${outside.home.total === 1 ? "is a home certification" : "are home certifications"}, from ${outside.home.country}`] : [],
+  );
+  return ` Outside Nigeria ${said}${home.length > 0 ? ` (${home.join("; ")})` : ""}.`;
 }
 
 /**
@@ -98,11 +265,12 @@ function topPlaque(a: AfroArtist): string | undefined {
  * (lib/boardFeeds) passes the same peer, read from its own artists so the
  * figures are the ones each board page prints. Its head-to-head panel keeps the
  * board's order (round 14); the question no longer follows it.
+ *
+ * `board` is whose count it is, said once, in the first answer: FaveIQ's feed
+ * says "FaveIQ's Afrobeats Board", and this site's own page only the board's
+ * name. Every other answer says "the Afrobeats Board".
  */
-export function artistFaqs(
-  a: AfroArtist,
-  rival: Pick<Opponent, "name" | "total" | "countries"> | null = faqPeerOf(a),
-): Faq[] {
+export function artistFaqs(a: AfroArtist, rival: FaqRival | null = faqPeerOf(a), board = "The Afrobeats Board"): Faq[] {
   const total = certCount(a);
   const countries = countryCount(a);
   // chartNo1s counts every peak-1 entry, Billboard's two global charts
@@ -123,36 +291,43 @@ export function artistFaqs(
         ? "Billboard's Global 200"
         : "Billboard's Global 200 Excl. US";
   const entries = chartEntries(a);
-  const plaque = topPlaque(a);
+  const certs = a.releases.flatMap((r) => r.certs);
   const offRegister = offRegisterPhrase(a);
+  const verified = ` Registers last verified ${verifiedDays(a)}.`;
+  const song = mostCertifiedSong(a);
 
   const faqs: Faq[] = [
     {
       q: `How many certifications does ${a.name} have?`,
       a:
-        `${a.name} has ${count(total, "certification", "certifications")} across ` +
-        `${count(countries, "country", "countries")}, counted one plaque per title per country at ` +
-        `its current tier${plaque ? `. The most decorated is ${plaque}` : ""}. Every figure is read ` +
-        `from the certifying body's own register, not from press coverage` +
+        `${a.name} has ${count(total, "certification", "certifications")}` +
+        // From one country, the country is the answer: "102 certifications, all in Nigeria".
+        (countries === 1
+          ? `, ${total === 1 ? "" : total === 2 ? "both " : "all "}in ${inSentence(certs[0].c)}`
+          : ` across ${count(countries, "country", "countries")}`) +
+        `${total > 0 ? `: ${levelsOf(certs)}` : ""}. ${board} counts each title once per country, at its current ` +
+        `level.${highestCertification(a)} Every figure is read from the certifying body's own register, not from press coverage` +
         // A label-issued plaque (source: "label", the owner's ruling of 3 Oct
         // 2026) or a body's own announcement the register omits (source:
         // "announcement") is not a register row, and this answer ships as
         // FAQPage structured data — so it says which plaques are the exception.
-        (offRegister ? ` — except ${offRegister}, ${offRegisterHold(a)}.` : "."),
+        (offRegister ? ` — except ${offRegister}, ${offRegisterHold(a)}.` : ".") +
+        verified,
     },
+    ...(total > 0 ? [{ q: `How many international certifications does ${a.name} have?`, a: `${internationalAnswer(a)}${verified}` }] : []),
+    ...(song ? [{ q: `What is ${owner(a.name)} most certified song?`, a: song }] : []),
     {
       q: `How many No. 1s does ${a.name} have?`,
       a:
         no1s === 0
-          ? `${a.name} has no official chart No. 1 on the charts this site tracks, from ` +
+          ? `${a.name} has no official chart No. 1 on the national charts the Afrobeats Board reads, from ` +
             `${count(entries, "entry", "entries")} in total. Peaks are read from each country's own ` +
-            `principal singles or albums chart — platform charts like Spotify or Apple Music are ` +
-            `counted separately, on the live board.`
+            `principal singles or albums chart — platform charts such as Spotify and Apple Music are not counted.`
           : `${a.name} has ${count(nationalNo1s, "No. 1 placement", "No. 1 placements")} on official national ` +
             `charts, from ${count(entries, "entry", "entries")} in total` +
             `${globalNo1s.length ? `, plus No. 1 on ${globalPhrase}` : ""}. A No. 1 counts each time a ` +
             `release reaches the top of a country's chart, not the number of releases that have done ` +
-            `it, and platform charts are counted separately on the live board.`,
+            `it, and platform charts such as Spotify and Apple Music are not counted.`,
     },
   ];
 
@@ -177,7 +352,7 @@ export function artistFaqs(
   const inCaptures = (n: number, all: boolean) =>
     `${all ? (n === 1 ? "It is" : "They are") : `${n} ${n === 1 ? "is" : "are"}`} read from the same register's own archived ` +
     `captures rather than inferred — open the February 2026 capture and search ` +
-    `${a.name}'s name to see ${n === 1 ? "it" : "them"}`;
+    `${owner(a.name)} name to see ${n === 1 ? "it" : "them"}`;
   const silverSource =
     ngSilverAnnounced === 0
       ? `${inCaptures(ngSilver, true)}.`
@@ -198,12 +373,12 @@ export function artistFaqs(
     : "";
   if (ngSilver > 0) {
     faqs.push({
-      q: `Why don't ${a.name}'s Nigerian certifications match TurnTable's website?`,
+      q: `Why don't ${owner(a.name)} Nigerian certifications match TurnTable's website?`,
       a:
         `Because TurnTable's public certification page shows only part of its own register: it ` +
         `serves a hard cap of 500 rows and currently displays no Silver certifications at all, for any ` +
-        `artist. ${a.name} holds ${count(ngSilver, "Silver certification", "Silver certifications")} among ` +
-        `${count(ngCerts.length, "Nigerian certification", "Nigerian certifications")} here, so at least ` +
+        `artist. ${a.name} holds ${count(ngSilver, "Silver certification", "Silver certifications")} among the ` +
+        `${count(ngCerts.length, "Nigerian certification", "Nigerian certifications")} the Afrobeats Board counts, so at least ` +
         `${ngSilver === 1 ? "that one" : "that many"} cannot appear on the live page. ${silverSource}${articleTail}`,
     });
   }
@@ -212,6 +387,9 @@ export function artistFaqs(
   // anyone decides who they belong next to, and a comparison against nobody is
   // worse than no question.
   if (rival) {
+    const split = outsideNigeriaSplit({ name: a.name, total, outside: outsideNigeria(a) }, rival);
+    // Said only while it is true: two artists can be certified in as many countries.
+    const spread = (mark: string) => (countries === rival.countries ? "" : ` The country spread differs too${mark}${countries} against ${rival.countries}.`);
     faqs.push({
       q: `Is ${a.name} more certified than ${rival.name}?`,
       a:
@@ -219,14 +397,14 @@ export function artistFaqs(
           ? `They are level: ${a.name} and ${rival.name} both hold ` +
             `${count(total, "certification", "certifications")}, counted under the same rule — one plaque per title ` +
             `per country at its current tier. ${a.name} holds them across ` +
-            `${count(countries, "country", "countries")}, ${rival.name} across ${rival.countries}.`
+            `${count(countries, "country", "countries")}, ${rival.name} across ${rival.countries}.${split}`
           : total > rival.total
-            ? `Yes. ${a.name} holds ${count(total, "certification", "certifications")} to ${rival.name}'s ` +
+            ? `Yes. ${a.name} holds ${count(total, "certification", "certifications")} to ${owner(rival.name)} ` +
               `${rival.total}, counted under the same rule: one plaque per title per country at its ` +
-              `current tier. The country spread differs too — ${countries} against ${rival.countries}.`
+              `current tier.${spread(" — ")}${split}`
             : `No. ${a.name} holds ${count(total, "certification", "certifications")}; ${rival.name} holds ` +
               `${rival.total}, counted under the same rule — one plaque per title per country at its ` +
-              `current tier. The country spread differs too: ${countries} against ${rival.countries}.`,
+              `current tier.${spread(": ")}${split}`,
     });
   }
 
@@ -262,7 +440,7 @@ export function artistFaqs(
         (offRegister
           ? "Each is awarded by the certifying body or label that issued it, "
           : "Each is awarded by that country's own certifying body, ") +
-        `and the full country-by-country breakdown is on this page.`,
+        `and the Afrobeats Board lists every one.`,
     });
   }
 
