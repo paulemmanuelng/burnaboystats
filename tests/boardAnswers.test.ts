@@ -126,14 +126,13 @@ describe("the certification answers add up", () => {
   });
 
   it("names both bodies where one country has two, and only there", () => {
-    const two = boardArtists.filter((a) => {
-      const bodies = new Set(intlOf(a).filter((c) => c.c === "US").map((c) => c.body ?? countryMeta("US").body));
-      return bodies.size > 1;
-    });
-    expect(two.length).toBeGreaterThan(0);
-    for (const a of boardArtists) {
-      const us = /\d+ in the United States \(([^)]+)\)/.exec(answer(a, /^How many international /)!)?.[1];
-      if (us) expect(us, a.name).toBe(two.includes(a) ? "RIAA and RIAA Latin" : "RIAA");
+    const inUS = boardArtists.map((a) => ({ a, bodies: new Set(intlOf(a).filter((c) => c.c === "US").map((c) => c.body ?? countryMeta("US").body)) })).filter((x) => x.bodies.size > 0);
+    // RIAA Latin's are rows of their own, so there is something to check.
+    expect(inUS.filter((x) => x.bodies.size > 1).length).toBeGreaterThan(0);
+    expect(inUS.filter((x) => x.bodies.size === 1).length).toBeGreaterThan(0);
+    for (const { a, bodies } of inUS) {
+      const named = / in the United States \(([^)]+)\)/.exec(answer(a, /^How many international /)!)?.[1];
+      expect(named, a.name).toBe(bodies.size > 1 ? "RIAA and RIAA Latin" : "RIAA");
     }
   });
 });
