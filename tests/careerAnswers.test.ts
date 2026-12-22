@@ -67,7 +67,8 @@ describe("the career pages' answers stand alone", () => {
         expect(f.q, day).toContain(name);
         expect(f.a, `${day}: ${f.q}`).toContain(name);
         expect(f.a, f.q).toMatch(/\.$/);
-        expect(f.a, f.q).not.toMatch(/\bthis (?:page|list|site|board)\b|\bon this\b|\bright now\b|\bstill to come\b/i);
+        // A song's own title may say it (Tyla's “RIGHT NOW”): what stands in quotes is a name.
+        expect(f.a.replace(/“[^”]*”/g, "“”"), f.q).not.toMatch(/\bthis (?:page|list|site|board)\b|\bon this\b|\bright now\b|\bstill to come\b/i);
         expect(f.a, f.q).not.toMatch(/undefined|null|NaN|\s{2}|,,|\(\)|\.\./);
         // No sentence stops on a word that needs the next one: a row cut short
         // (“mixing interviews with”) is a broken answer.

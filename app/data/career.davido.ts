@@ -1647,6 +1647,10 @@ export const davidoCareer: Career = {
     { title: "On My Way", with: "Sauti Sol", year: 2020, onBoard: ["On My Way (ft. Sauti Sol)"], spotify: "3dDZtDWCHDuOgQZSOavpfA" },
     { title: "Birthday Cake", with: "Nas and Hit-Boy", year: 2020, onBoard: ["Birthday Cake (ft. Nas & Hit-Boy)"], spotify: "0qsAtXAFnkSDCKigldElG8" },
     { title: "Mandeman (Remix)", with: "Small Doctor", year: 2021, onBoard: ["Mandeman (Remix) (Small Doctor ft. Davido)"], spotify: "6AfRJGSQqfKxPeOrGCgEMq" },
+    { title: "2am in toronto", with: "FOLA", year: 2026, onBoard: ["2am in toronto"], spotify: "6Y4gGndf0AXpLGXi1P0HTE" },
+    { title: "Spend Dat (International Remix)", with: "Yung Miami, Shenseea and Vybz Kartel", year: 2026, onBoard: ["Spend Dat (International Remix)"], spotify: "1LAxyuzqEkzDfW0FwNsL5f" },
+    { title: "Hope In You", with: "Kirk Franklin", year: 2026, onBoard: ["Hope In You"], spotify: "1jVbr4dzmLdS5jWzxz0BqL" },
+    { title: "PARTY", with: "Didi B", year: 2026, onBoard: ["PARTY"], spotify: "4uyr0Cw61kDhk0JBJOfDAK" },
   ],
   moments: [
     { date: "2026-05-09", claim: "5IVE Alive tour, 42 dates on four continents", source: ["Music In Africa", "https://www.musicinafrica.net/node/391487"] },

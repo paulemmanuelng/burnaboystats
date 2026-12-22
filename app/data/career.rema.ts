@@ -846,6 +846,7 @@ export const remaCareer: Career = {
   ],
   // Newest first. Chart peaks and plaques are read off the board by `onBoard`.
   albums: [
+    { title: "E-Mortal Boy", kind: "ep", date: "2026-11-20", onBoard: ["E-Mortal Boy"], source: ["Apple Music", "https://music.apple.com/gb/album/e-mortal-boy/6831560084"] },
     { title: "HEIS", kind: "album", date: "2024-07-11", onBoard: ["HEIS"], source: ["Apple Music", "https://music.apple.com/gb/album/heis/1755408609"] },
     { title: "RAVAGE", kind: "ep", date: "2023-10-27", onBoard: ["Ravage"], source: ["Apple Music", "https://music.apple.com/gb/album/ravage-ep/1712475886"] },
     { title: "Rave & Roses Ultra", kind: "album", date: "2023-04-28", onBoard: ["Rave & Roses Ultra"], source: ["Apple Music", "https://music.apple.com/gb/album/rave-roses-ultra/1683358108"] },
@@ -886,6 +887,9 @@ export const remaCareer: Career = {
     { title: "Moviestar", with: "Sofiane Pamart", year: 2026, onBoard: ["Moviestar"], spotify: "0dvKv9g7eveN4YNjHeYw6T" },
     { title: "Can’t Let You Go (Remix)", with: "Stefflon Don and Tiwa Savage", year: 2021, onBoard: ["Can't Let You Go"], spotify: "1jpWdlkRzrWWSg3tESHf34" },
     { title: "Alle", with: "Mavins, Ladipoe, Bayanni, Crayon, Boy Spyce, Magixx and Ayra Starr", year: 2022, onBoard: ["Alle"], spotify: "6CKgZehueFBpT33CzhF5gD" },
+    { title: "Feel Alright", with: "Wizkid", year: 2026, onBoard: ["Feel Alright"], spotify: "4ItksXO3Zrd6WwhzD42cjN" },
+    { title: "TANZANIA", with: "BNYX", year: 2026, onBoard: ["TANZANIA"], spotify: "2iz77djY2EC2swPRvRbFco" },
+    { title: "Bang Bang", with: "Thisizlondon and Kah-Lo", year: 2026, onBoard: ["Bang Bang"], spotify: "1lhxS1l7VGjmvKP0xRDPEc" },
   ],
   moments: [
     { date: "2026-01", claim: "Topicals", source: ["The Business of Fashion", "https://www.businessoffashion.com/articles/beauty/angel-reese-investing-in-topicals/"] },

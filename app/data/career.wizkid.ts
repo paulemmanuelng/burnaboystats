@@ -2038,6 +2038,7 @@ export const wizkidCareer: Career = {
     { title: "Lighter", with: "A7S and David Guetta", year: 2025, onBoard: ["Lighter"], spotify: "0yfuV7ZI2e4baQxZUBegUr" },
     { title: "Anxious", with: "Latto and Odeal", year: 2026, onBoard: ["Anxious"], spotify: "5JcLoePE4FisG4y5vLRXzD" },
     { title: "My Love", with: "Wale, Major Lazer and Dua Lipa", year: 2017, spotify: "1kEOLjp8iAb8WvoiVC9rzi" },
+    { title: "Feel Alright", with: "Rema", year: 2026, onBoard: ["Feel Alright"], spotify: "1ZxXUnXPNUBXVLDXY9rypW" },
   ],
 
   // Only what no other list here holds: the timeline adds the firsts and the

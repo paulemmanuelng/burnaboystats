@@ -317,7 +317,6 @@ export const bnxnCareer: Career = {
     { title: "Sincerely, Benson", kind: "album", date: "2023-10-05", onBoard: ["Sincerely, Benson"], source: ["Apple Music", "https://music.apple.com/us/album/sincerely-benson/1703820043"] },
     { title: "Bad Since ’97", kind: "ep", date: "2022-08-25", onBoard: ["Bad Since '97"], source: ["Apple Music", "https://music.apple.com/us/album/bad-since-97/1625795480"] },
     { title: "Sorry I’m Late", kind: "ep", date: "2021-10-28", source: ["Apple Music", "https://music.apple.com/us/album/sorry-im-late/1581689107"] },
-    { title: "To Your Ears", kind: "ep", date: "2019-10-25", source: ["Apple Music", "https://music.apple.com/us/album/to-your-ears-single/1484821698"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [

@@ -212,9 +212,8 @@ const albums = (name: string, a: Body<"albums">, studio: readonly { title: strin
       : first && a.count === 1
         ? [`the album ${dated(first)}${eps}`]
         : [];
-  const has = (what: "peaks" | "certs") => a.rows.some((r) => r[what].length > 0);
-  const held = [...when(has("peaks"), "chart peaks"), ...when(has("certs"), "plaques")];
-  const withThese = [held, held.slice(0, 1), []].flatMap((more) => ["release dates", "dates"].map((dates) => `, with ${listed([dates, ...more])}.`));
+  const songs = when(a.rows.some((r) => r.tracklist), "tracklists");
+  const withThese = [songs, []].flatMap((more) => ["release dates", "dates"].map((dates) => `, with ${listed([dates, ...more])}.`));
   const open = `${owner(name)} discography in order: `;
   return {
     title: titled(`${head}, Release Dates`, head),

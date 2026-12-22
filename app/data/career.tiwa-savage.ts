@@ -950,13 +950,10 @@ export const tiwaSavageCareer: Career = {
     { title: "This One Is Personal", kind: "album", date: "2025-08-29", onBoard: ["This One Is Personal"], source: ["BellaNaija", "https://www.bellanaija.com/2025/08/tiwa-savage-this-one-is-personal-album/"] },
     { title: "Water & Garri (Original Motion Picture Soundtrack)", kind: "album", date: "2024-05-10", form: "compilation", onBoard: ["Water & Garri (Original Motion Picture Soundtrack)"], source: ["BellaNaija", "https://www.bellanaija.com/2024/05/tiwa-savage-releases-water-garri-soundtrack/"] },
     { title: "Water & Garri", kind: "ep", date: "2021-08-20", source: ["BellaNaija", "https://www.bellanaija.com/2021/08/tiwa-savage-water-and-garri-2/"] },
-    { title: "Rhythms of Zamunda", kind: "album", date: "2021-03-05", with: "Various artists; Dangerous Love remixed by DJ Ganyani", form: "compilation", source: ["BellaNaija", "https://www.bellanaija.com/2021/02/rhythms-of-zamunda/"] },
     { title: "Celia", kind: "album", date: "2020-08-28", source: ["BellaNaija", "https://www.bellanaija.com/2020/08/tiwa-savages-celia-album/"] },
-    { title: "The Lion King: The Gift", kind: "album", date: "2019-07-19", with: "Beyoncé; she sings Keys to the Kingdom with Mr Eazi", form: "compilation", source: ["BellaNaija", "https://www.bellanaija.com/2019/07/its-here-listen-to-beyonces-the-lion-king-the-gift-album-feat-wizkid-tiwa-savage-burna-boy-mr-eazi-yemi-alade-tekno/"] },
     { title: "Sugarcane", kind: "ep", date: "2017-09-22", source: ["BellaNaija", "https://www.bellanaija.com/2017/09/sugarcane-tiwa-savage-ep-22-sept/"] },
     { title: "R.E.D", kind: "album", date: "2015-12", source: ["BellaNaija", "https://www.bellanaija.com/2015/12/listen-to-tiwa-savages-new-album-r-e-d-here-on-bn/"] },
     { title: "Once Upon a Time", kind: "album", date: "2013-07-03", source: ["BellaNaija", "https://www.bellanaija.com/2013/07/nigerian-music-diva-tiwa-savage-announces-new-debut-album-release-date-3rd-july-2013/"] },
-    { title: "Solar Plexus", kind: "album", date: "2012-05-08", form: "compilation", source: ["BellaNaija", "https://www.bellanaija.com/2012/05/bn-exclusive-from-mohits-to-mavin-the-new-music-powerhouse-label-don-jazzy-tiwa-savage-dr-sid-wande-coal-dprince/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [

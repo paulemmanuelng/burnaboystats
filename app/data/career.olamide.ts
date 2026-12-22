@@ -731,7 +731,6 @@ export const olamideCareer: Career = {
     { title: "UY Scuti", kind: "album", date: "2021-06-18", onBoard: ["UY Scuti"], source: ["NotJustOk", "https://notjustok.com/article/olamide-cements-why-hes-an-enigma/"] },
     { title: "Carpe Diem", kind: "album", date: "2020-10-08", onBoard: ["Carpe Diem"], source: ["BellaNaija", "https://www.bellanaija.com/2020/10/olamide-carpe-diem-album-out/"] },
     { title: "999", kind: "ep", date: "2020-02-10", source: ["BellaNaija", "https://www.bellanaija.com/2020/02/listen-olamide-new-ep-999/"] },
-    { title: "YBNL Mafia Family", kind: "album", date: "2018-12-14", with: "the YBNL artists", form: "compilation", source: ["NotJustOk", "https://notjustok.com/songs/albums/the-ybnl-mafia-family-album-is-finally-out-listen-here/"] },
     { title: "Lagos Nawa", kind: "album", date: "2017-11-17", source: ["BellaNaija", "https://www.bellanaija.com/2017/11/olamide-7th-album-lagos-nawa/"] },
     { title: "The Glory", kind: "album", date: "2016-12-26", source: ["BellaNaija", "https://www.bellanaija.com/2016/11/olamide-set-to-release-his-6th-studio-album-the-glory/"] },
     { title: "Eyan Mayweather", kind: "album", date: "2015-11-23", source: ["Music In Africa", "https://musicinafrica.net/magazine/olamide-releases-fifth-album-five-years/"] },

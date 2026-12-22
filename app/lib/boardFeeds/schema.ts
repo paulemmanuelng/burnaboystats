@@ -411,7 +411,25 @@ const careerData = obj({
   ),
   firsts: nullable(obj({ count: int, history: arr(careerMoment), career: arr(careerMoment) })),
   albums: nullable(
-    obj({ count: int, eps: int, rows: arr(obj({ title: str, kind: oneOfValues("album", "ep"), with: str, date: careerDate, source: careerSource, ...careerLedgers }, ["with"])) }),
+    obj({
+      count: int,
+      eps: int,
+      rows: arr(
+        obj(
+          {
+            title: str,
+            kind: oneOfValues("album", "ep"),
+            with: str,
+            date: careerDate,
+            source: careerSource,
+            cover: str,
+            tracklist: obj({ songs: arr(obj({ title: str, with: str }, ["with"])), source: careerSource }),
+            ...careerLedgers,
+          },
+          ["with", "cover", "tracklist"],
+        ),
+      ),
+    }),
   ),
   collaborations: nullable(obj({ count: int, rows: arr(obj({ title: str, with: str, year: int, streams: str, ...careerLedgers }, ["streams"])) })),
   streaming: nullable(

@@ -598,8 +598,6 @@ export const blackSherifCareer: Career = {
   albums: [
     { title: "Sun Sherif", kind: "ep", date: "2026-09", onBoard: ["SUN SHERIF - EP"], source: ["MyJoyOnline", "https://www.myjoyonline.com/black-sherif-drops-new-6-track-ep-sun-sherif/"] },
     { title: "Iron Boy", kind: "album", date: "2025-04-03", onBoard: ["IRON BOY"], source: ["3News", "https://3news.com/showbiz/music/black-sherifs-iron-boy-most-streamed-ghanaian-album"] },
-    { title: "House of Empire", kind: "album", date: "2023-10-20", with: "EMPIRE artists", form: "compilation", source: ["NotJustOk", "https://notjustok.com/songs/albums/house-of-empire-album-featuring-fireboy-dml-asake-and-others/"] },
-    { title: "Where We Come From, Vol. 1", kind: "album", date: "2022-11-30", with: "EMPIRE artists", form: "compilation", source: ["NotJustOk", "https://notjustok.com/songs/albums/empire-where-we-come-from-vol-1-album/"] },
     { title: "The Villain I Never Was", kind: "album", date: "2022-10-06", onBoard: ["The Villain I Never Was"], source: ["The NATIVE", "https://thenativemag.com/black-sherif-shares-anticipated-debut-album-the-villain-i-never-was/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.

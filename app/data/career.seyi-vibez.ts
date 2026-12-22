@@ -222,6 +222,7 @@ export const seyiVibezCareer: Career = {
     { title: "Para Mode", with: "Teni", year: 2021, onBoard: ["Para Mode"], spotify: "0Jl3xyz3lNxlmEjUaZE04d" },
     { title: "CBN", with: "Skiibii, Teni, Reekado Banks and Mayorkun", year: 2023, onBoard: ["CBN"], spotify: "5J16DL8jxllKceT3ngAzX6" },
     { title: "Love Is War", with: "YXNG K.A", year: 2024, onBoard: ["Love Is War"], spotify: "1CrEkpGdOrIAmoF4GqXotl" },
+    { title: "Ndu Ka Aku", with: "Phyno", year: 2026, onBoard: ["Ndu Ka Aku"], spotify: "5lElgpZdAd2UtOmuxXV3mT" },
   ],
   // The register files two songs called “On God”, each with its own award. One
   // row held both until 22 Dec 2026, so Vibez Inc's Gold and Kashy's Silver

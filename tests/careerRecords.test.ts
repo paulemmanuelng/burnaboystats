@@ -4,6 +4,7 @@ import { GET as artistRoute } from "../app/api/v1/board/[artist]/route";
 import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { careerCountry, careerFor, careers, type Career } from "../app/data/careers";
 import { careerStreams } from "../app/data/careerStreams";
+import { careerTracklists } from "../app/data/careerTracklists";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
@@ -237,6 +238,47 @@ const ledgerOf = (slug: string) => {
   return { songs: titles(false), albums: titles(true) };
 };
 
+describe("career records: the cover and the songs of each album and EP", () => {
+  /** Not on Apple Music, and no page opened so far gives its songs in order. */
+  const UNLISTED: readonly string[] = ["olamide: 2 Kings"];
+  const listed = Object.entries(careerTracklists).flatMap(([slug, own]) => Object.entries(own!).map(([title, x]) => ({ slug, title, ...x! })));
+
+  it("every release has both, but the ones Apple Music doesn't list", () => {
+    expect(all.flatMap((c) => (c.albums ?? []).filter((al) => !careerTracklists[c.slug]?.[al.title]).map((al) => `${c.slug}: ${al.title}`))).toEqual(UNLISTED);
+  });
+
+  it("no cover or song waits for a release the pages don't list", () => {
+    expect(listed.filter((x) => !careers[x.slug]?.albums?.some((al) => al.title === x.title)).map((x) => `${x.slug}: ${x.title}`)).toEqual([]);
+  });
+
+  it("each cover is Apple's own picture, and each song a title with its guests beside it", () => {
+    for (const x of listed) {
+      const at = `${x.slug}, ${x.title}`;
+      expect(x.cover, at).toMatch(/^https:\/\/is1-ssl\.mzstatic\.com\/image\/thumb\/\S+\/600x600bb\.jpg$/);
+      expect(x.songs.length, at).toBeGreaterThan(2);
+      // One song twice is two recordings, told apart by who is on it.
+      expect(new Set(x.songs.map((s) => `${s.title}, ${s.with}`)).size, at).toBe(x.songs.length);
+      for (const s of x.songs) {
+        expect(s.title, at).toBe(s.title.trim());
+        expect(`${s.title} ${s.with ?? ""}`, `${at}, ${s.title}`).not.toMatch(/[([](?:feat|ft|featuring)\b|[\u200b-\u200f\u2060\ufeff\u00ae]/i);
+        expect((s.with ?? "").split(/, | and /).map((n) => n.toLowerCase()), `${at}, ${s.title}`).not.toContain(boardArtists.find((a) => a.slug === x.slug)!.name.toLowerCase());
+      }
+    }
+  });
+
+  it("the feed sends them beside the release, and says where they were read", () => {
+    const rows = careerFeed("wizkid")!.data.albums!.rows;
+    const made = rows.find((r) => r.title === "Made in Lagos")!;
+    expect(made.cover).toBe(careerTracklists.wizkid!["Made in Lagos"]!.cover);
+    expect(made.tracklist!.songs).toHaveLength(14);
+    expect(made.tracklist!.songs[5]).toEqual({ title: "Smile", with: "H.E.R." });
+    expect(made.tracklist!.source).toEqual({ name: "Apple Music", url: "https://music.apple.com/gb/album/1531532301" });
+    // A release without them goes out plain, never with an empty list.
+    const plain = careerFeed("olamide")!.data.albums!.rows.find((r) => r.title === "2 Kings")!;
+    expect("cover" in plain || "tracklist" in plain).toBe(false);
+  });
+});
+
 describe("career records: the albums and the shared songs, against the board's ledgers", () => {
   it("every title they name is on a ledger", () => {
     for (const c of all) {
@@ -292,14 +334,14 @@ describe("career records: the albums and the shared songs, against the board's l
   it("every song the board has a row for is a shared song, or one of the artist's own", () => {
     const own: Readonly<Record<string, readonly string[]>> = {
       wizkid: OWN_SONGS,
-      tems: ["Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
+      tems: ["African Love Story", "Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     tyla: ["Art", "Bliss", "Breathe Me", "Chanel", "Double Blind", "Is It", "Is It Love", "Mr. Nonchalant", "Push 2 Start", "Safer", "That Girl", "Truth or Dare", "Water"],
     "ayra-starr": ["All the Love", "Amina", "Away", "Birds Sing of Money", "Bloody Samaritan", "Commas", "Control", "Dangerous", "Fashion Killer", "Hot Body", "Jazzy's Song", "Lagos Love Story", "Midnight in New York", "Misunderstood", "Rhythm & Blues", "Rush", "Sability", "Tornado", "Treasure", "Where Do We Go"],
     "fireboy-dml": ["Afro Highlife", "Airplane Mode", "All Of Us (Ashawo)", "All of Us (Ashawo)", "BY FIRE!", "call me", "Change", "change your life", "Coming Back For You", "Count On Me", "Dopamine", "Everyday", "Hell And Back", "hell and back", "Hustler", "iseoluwa", "Iseoluwa", "Like I Do", "Nobody", "Obaa Sima", "Ogaranya", "Oh My", "ONE MAN REGIMENT", "One Of A Kind", "Outside", "Ozumba Mbadiwe (Remix)", "Playboy", "Playboy (single)", "Pressure", "She Knows", "Sofri", "Someone", "Timoti", "Vibration", "Yawa", "YAWA"],
     "omah-lay": ["AMEN", "ARTIFICIAL HAPPINESS", "Bad Influence", "Bend You", "bend you", "Blessings", "Can't Relate", "CANADA BREEZE", "come closer", "Come Closer", "Confession", "Damn", "Do Not Disturb", "DON'T LOVE ME", "Free My Mind", "Godly", "Hello Brother", "Holy Ghost", "How To Luv", "how to luv", "i", "I", "I AM", "I'm A Mess", "i'm a mess", "It's Yours", "it's yours", "JAH JAH KNOWS", "Joanna", "joanna", "JULIA", "Lo Lo", "MARY GO ROUND", "Moving", "My Bebe", "Never Forget", "never forget", "Peaches (Masterkraft Remix)", "reason", "Reason", "recognize", "Recognize", "Safe Haven", "safe haven", "soso", "Take It On (Sprite Limelight)", "Temptations", "temptations", "understand", "Understand", "Waist", "WATER SPIRIT", "Woman", "Ye Ye Ye", "You"],
     davido: ["10 Kilo", "Activate (Stonebwoy & Davido)", "Activate (Stonebwoy ft. Davido)", "Alaska", "All (Rexxie ft. Davido)", "Already Falling", "Anything", "Assurance", "Away", "Baddest Boy", "Be There Still", "Bum Bum (PaBrymo ft. Davido)", "CFMF", "Constantly", "Dodo", "Don't Know", "E Pain Me", "Easy On Me (Logos Olori & Davido)", "Fall", "Feel", "FEM", "Fem", "Five By Alhanislam", "For the Road", "Godfather", "Guide", "Heaven", "If", "Jowo", "Julie", "Lately", "LCND", "Magician (Morravey & Davido)", "Maserati (Remix) (Olakira ft. Davido)", "Nuttin Dey", "On the Road", "Over Dem", "Precision", "Risky / Risk", "Something Fishy", "Sunlight", "Very Special", "Yebo Lapho", "Zanzibar"],
     "seyi-vibez": ["234", "40 BTC", "90's", "Abu Dhabi", "Accidentally", "Akpan Akpari", "Alafia", "Alaska", "Albert Einstein", "All The Time", "Alubarika", "AMA", "Ama", "Amdallah", "Apala Interlude", "BACK 2 U", "Bad Type", "Bank Of America", "BD Baby", "Big Vibe", "Billion Dollar", "Blacka Rhythm", "Bullion Van", "C Major", "Cana", "Casablanca", "Cash", "Catalyst", "Chance (Na Ham)", "Dejavu", "Diamonds", "Different Pattern", "Doha", "El Jaja", "Flakky", "For the Gods", "For The Gods", "FUJI HOUSE", "Fuji House", "Fuji Interlude", "Fuji Moto", "FUJI MOTO (single)", "G.O.A.T", "Gangsta", "Gangsta (original)", "Go Low", "GOD", "God Sent", "GTA", "HAPPY SONG", "Happy Song", "Hat-Trick", "HOW ARE YOU", "How Are You", "Hushpuppi", "Ife", "IG Story", "Ilome", "IQ", "Karma", "Kingdom", "Kun Faya Kun (Be and It Is)", "Kun Faya Kun (Be And It Is)", "Lagos", "Man of the Year", "Man Of The Year", "Manchester", "MARIO KART", "Mario Kart", "Melanin", "Migos", "NSNV", "Oble (Original)", "Ogochukwu", "Over Sabi", "Pansa", "Para Boi", "Pressure", "Professor", "Professor Peller", "Psalm 23", "Santorini", "Saro", "SHAOLIN", "Shaolin", "Shazam", "Superstar", "Today", "Tortoise Mambo", "Trumpet", "UNIVERSE", "Universe", "Volume"],
-    rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "VILLAIN", "Woman", "YAYO", "Yayo"],
+    rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "SUGA", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "Velvet", "VILLAIN", "Woman", "YAYO", "Yayo"],
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
     "black-sherif": ["45", "Body", "Dreamer", "Eye Open", "First Sermon", "January 9th", "Jolie", "Konongo Zongo", "Kwaku The Traveller", "OH NO", "Oh Paradise", "Oil In My Head", "One", "PopStar", "Rebel Music", "Sacrifice", "Soja", "Soma Obi", "SWAGGA", "The Homeless Song", "The Victory Song", "Top Of The Morning", "Wasteman"],
     bnxn: ["16", "5hrs Till Nairobi", "Ashimolowo", "Bad Man Wicked", "Bad Since '97", "Best Of Me", "Captain", "Cutesy", "Daniel Benson", "Deliberate Work", "Eleyi", "For Days", "I Alone", "If You Like", "In My Mind", "In My Mind - A COLORS SHOW", "Jies", "Laye Mi", "Loose Emotions", "Mukulu", "My Life", "Never Stopped", "Omo Elewa", "Online", "Outside", "Party Don't Stop", "Phenomena", "Pidgin & English", "Pray", "Right Energy", "Say My Name", "So Lovely", "Sweet Tea (Aduke)", "Testimony", "Totori", "Toxic", "Traboski", "Yes Sir"],
@@ -716,7 +758,7 @@ describe("career records: the feed", () => {
       ["awards", 602],
       ["firsts", 61],
       ["albums", 6],
-      ["collaborations", 85],
+      ["collaborations", 86],
       ["timeline", 93],
       ["film-tv", 28],
       ["brands-honours", 69],

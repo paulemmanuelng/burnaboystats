@@ -427,6 +427,10 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
           }`,
       ),
       ...ask(
+        `What songs are on ${whose} ${quoted(studioAlbums[0]?.title ?? "")}?`,
+        studioAlbums[0]?.tracklist && `${whose} ${quoted(studioAlbums[0].title)} has ${count(studioAlbums[0].tracklist.songs.length, "song", "songs")}: ${listed(studioAlbums[0].tracklist.songs.map((s) => quoted(s.title)))}.`,
+      ),
+      ...ask(
         `When is ${whose} new album coming out?`,
         next &&
           `${name} had announced no release date by ${fullDate(c.readOn)}. The next album${nth ? `, the ${nth},` : ""} is called ${quoted(next.title)}, the title given at ${next.titled.at} on ${fullDate(next.titled.date)}${

@@ -619,6 +619,9 @@ export const asakeCareer: Career = {
     { title: "Satisfaction", with: "Gunna", year: 2025, onBoard: ["Satisfaction"], spotify: "4ZWwAR58cXnPhuLcK3AdxJ" },
     { title: "Whine", with: "LUDMILLA", year: 2024, onBoard: ["Whine"], spotify: "1RMEvuPu0Lq5GzBedlzEdA" },
     { title: "C’mon Look!", with: "Sarz", year: 2024, onBoard: ["C'mon Look!"], spotify: "0PmnXWLh2KXKF4K65HH0SY" },
+    { title: "IKEBE 3000", with: "Blaqbonez", year: 2026, onBoard: ["IKEBE 3000"], spotify: "6AtTuFf3UXFFaCVglNwCGw" },
+    { title: "Aloe Vera", with: "Skepta, Lex Luger and Vanco", year: 2026, onBoard: ["Aloe Vera"], spotify: "3JL7OwWcUt045JNYKOOD9A" },
+    { title: "Playtime", with: "Shenseea", year: 2026, onBoard: ["Playtime"], spotify: "2roMAjSYH4LosdF1VtvCjy" },
   ],
   moments: [
     { date: "2025-12", claim: "Announced REAL, Vol. 1 on Apple Music Radio", source: ["REVOLT", "https://www.revolt.tv/article/wizkid-asake-announce-real-joint-project"] },
