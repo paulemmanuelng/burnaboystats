@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-19";
+  export const liveChartsUpdated = "2026-12-22";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-19T21:25Z";
+  export const liveChartsBuiltAt = "2026-12-22T00:56Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -62,22 +62,22 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 11,
-            "movement": -9
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 40,
+            "movement": 6
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 42,
-            "movement": -2
+            "position": 43,
+            "movement": -6
           },
           {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 46,
-            "movement": 0
+            "country": "GH",
+            "name": "Ghana",
+            "position": 49,
+            "movement": -22
           },
           {
             "country": "GM",
@@ -103,7 +103,7 @@
             "country": "KE",
             "name": "Kenya",
             "position": 153,
-            "movement": -49
+            "movement": -39
           }
         ]
       }
@@ -122,8 +122,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 91,
-            "movement": -2
+            "position": 94,
+            "movement": -6
           }
         ]
       }
@@ -163,8 +163,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 178,
-            "movement": 16
+            "position": 193,
+            "movement": -1
           }
         ]
       }

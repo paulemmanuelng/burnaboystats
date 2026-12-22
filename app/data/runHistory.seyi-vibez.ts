@@ -438,6 +438,12 @@
     "release": "Back 2 U",
     "platform": "Shazam",
     "position": 200
+  },
+  {
+    "date": "2026-12-22",
+    "release": "Korin",
+    "platform": "Shazam",
+    "position": 58
   }
 ];
   
