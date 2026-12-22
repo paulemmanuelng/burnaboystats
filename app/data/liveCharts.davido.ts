@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-22";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-22T00:41Z";
+  export const liveChartsBuiltAt = "2026-12-22T00:55Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -383,7 +383,7 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 67,
-            "movement": -22
+            "movement": -20
           }
         ]
       }
@@ -1060,7 +1060,7 @@
             "country": "GD",
             "name": "Grenada",
             "position": 23,
-            "movement": -6
+            "movement": -5
           }
         ]
       },
@@ -1827,7 +1827,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 52,
-            "movement": -3
+            "movement": -5
           }
         ]
       }
@@ -1921,8 +1921,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 98,
-            "movement": -4
+            "position": 82,
+            "movement": 12
           }
         ]
       },
@@ -2127,7 +2127,7 @@
             "country": "NE",
             "name": "Niger",
             "position": 29,
-            "movement": -2
+            "movement": -1
           },
           {
             "country": "BF",
@@ -2242,8 +2242,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 56,
-            "movement": -16
+            "position": 72,
+            "movement": -32
           },
           {
             "country": "MW",
@@ -2275,7 +2275,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 51,
-            "movement": -1
+            "movement": -5
           }
         ]
       }
@@ -2422,7 +2422,7 @@
             "country": "NE",
             "name": "Niger",
             "position": 53,
-            "movement": -2
+            "movement": -1
           }
         ]
       }
