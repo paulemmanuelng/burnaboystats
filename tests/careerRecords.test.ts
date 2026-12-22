@@ -7,7 +7,7 @@ import { careerStreams } from "../app/data/careerStreams";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
-import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
+import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, festivalName, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
 import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/career";
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
@@ -350,6 +350,21 @@ describe("career records: the feed", () => {
     expect(n["brands-honours"]).toBe(feed.brandsHonours!.deals.length + feed.brandsHonours!.honours.length);
   });
 
+  // Some rows of the data give a festival's edition and some don't: Ayra
+  // Starr's "Wireless Festival 2024" and "Wireless Festival" were counted as two
+  // festivals until 22 Dec 2026, which her page's title would have repeated.
+  it("a festival played in two years is one festival, whether or not its data gives the year", () => {
+    expect(["Wireless Festival 2024", "2024 Wireless Festival", "Wireless Festival"].map(festivalName)).toEqual(Array(3).fill("Wireless Festival"));
+    // A number that is part of the name stays.
+    expect(["Stadium 5000", "1000 Drums Festival"].map(festivalName)).toEqual(["Stadium 5000", "1000 Drums Festival"]);
+    for (const c of all) {
+      const f = careerFeed(c.slug)!.data.festivals;
+      if (!f) continue;
+      for (const r of [...f.rows, ...(f.unplayed ?? [])]) expect(r.under, `${c.slug} ${r.date.iso}`).not.toMatch(/^(?:19|20)\d{2} | (?:19|20)\d{2}$/);
+      expect(f.count, c.slug).toBe(new Set(f.rows.map((r) => r.under)).size);
+    }
+  });
+
   it("the parts are the schema's, in the order their tiles stand", () => {
     expect(feed.parts.map((p) => p.key)).toEqual([...CAREER_PARTS]);
     expect(Object.keys(feed.seo)).toEqual(["hub", ...CAREER_PARTS]);
@@ -419,6 +434,19 @@ describe("career records: the feed", () => {
     expect(careerFeed("wizkid", "2026-12-18")!.data.seo.tours!.description).toContain("with the next show");
     expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).toContain("with the next show");
     expect(careerFeed("wizkid", "2026-12-25")!.data.seo.tours!.description).not.toContain("with the next show");
+  });
+
+  it("a show that wasn't played says the venue it was announced for, wherever its record has one", () => {
+    let venues = 0;
+    for (const c of all) {
+      const { tours, festivals } = careerFeed(c.slug)!.data;
+      const rows = [...(tours ? [...tours.tours, tours.others, tours.guests] : []), festivals].flatMap((l) => l?.unplayed ?? []);
+      const sent = rows.map((r) => `${r.date.iso} ${r.venue ?? "-"}`).sort();
+      const held = c.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      expect(sent, c.slug).toEqual(held);
+      venues += rows.filter((r) => r.venue).length;
+    }
+    expect(venues).toBeGreaterThan(0);
   });
 
   it("the timeline holds every first, every album and the moments no other list has, each once", () => {

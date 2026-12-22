@@ -20,7 +20,7 @@
  * date less exact than its neighbours (a month, a year) comes after them.
  */
 
-import { bigShowFigures, careerDate, careerPartsOf, careerTotals, ownShows, runWhen, timelineOf, wasPlayed, type CareerPart } from "../careerRecords";
+import { bigShowFigures, careerDate, careerPartsOf, careerTotals, festivalName, ownShows, runWhen, timelineOf, wasPlayed, type CareerPart } from "../careerRecords";
 import { careerCountry, careerFor, type Career, type CareerDate, type CareerMoment, type CareerOnBoard, type CareerShow, type CareerSource } from "../../data/careers";
 import { countryMeta } from "../../data/afrobeats";
 import { careerStreams } from "../../data/careerStreams";
@@ -49,10 +49,12 @@ const momentOut = (m: CareerMoment) => ({ date: careerDate(m.date), claim: m.cla
 
 /** One show as a row: its day, its city and country (the country alone where
  *  the source names no town), the line under them (the venue; the event's name
- *  for a festival or a guest spot) and its tag. */
+ *  for a festival or a guest spot) and its tag. A festival is named without
+ *  its year, which the day already gives: some rows had it and some hadn't,
+ *  and one festival was then counted as two. */
 function showRow(s: CareerShow) {
   const country = careerCountry(s.c);
-  const under = s.kind === "headline" ? (s.venue ?? s.event) : s.event;
+  const under = s.kind === "headline" ? (s.venue ?? s.event) : s.kind === "festival" ? s.event && festivalName(s.event) : s.event;
   return {
     date: careerDate(s.date),
     ...(s.city ? { city: s.city } : {}),
@@ -66,13 +68,14 @@ function showRow(s: CareerShow) {
 }
 
 /** A show that wasn't played, with what became of it by `today` and the source
- *  that says so. One still to come whose day has passed has no report yet, so
- *  it reads as unconfirmed until one is in. */
+ *  that says so, and the venue it was announced for: `under` names a festival
+ *  or a guest spot by its event. One still to come whose day has passed has no
+ *  report yet, so it reads as unconfirmed until one is in. */
 function unplayedRow(s: CareerShow, today: string) {
   const { tag, ...row } = showRow(s);
   void tag; // sold out is a word for a night that happened
   const past = s.date < today.slice(0, s.date.length);
-  return { ...row, status: s.status === "upcoming" && past ? ("unconfirmed" as const) : s.status!, source: sourceOut(s.sources[0]) };
+  return { ...row, ...(s.venue ? { venue: s.venue } : {}), status: s.status === "upcoming" && past ? ("unconfirmed" as const) : s.status!, source: sourceOut(s.sources[0]) };
 }
 
 /** A list's two halves: the shows played, then the rest of what was announced
@@ -119,7 +122,7 @@ function festivalsOf(c: Career, today: string) {
   const played = shows.filter(wasPlayed);
   if (played.length === 0) return null;
   // A festival played twice is one festival and two shows.
-  return { count: distinct(played.map((s) => s.event)).length, shows: played.length, countries: countriesIn(played), ...halves(shows, newestFirst, today) };
+  return { count: distinct(played.map((s) => festivalName(s.event!))).length, shows: played.length, countries: countriesIn(played), ...halves(shows, newestFirst, today) };
 }
 
 /** Most first, then by name. */
