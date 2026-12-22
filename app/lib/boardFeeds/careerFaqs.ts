@@ -53,6 +53,9 @@ type ShowRow = { date: { iso: string }; city?: string; country: { name: string }
  *  London, …". */
 const showWords = (s: ShowRow, venues: ReadonlySet<string>) =>
   `${s.under ? `${venues.has(s.under) ? "at " : ""}${s.under} in ` : "in "}${s.city ? `${s.city}, ` : ""}${inWords(s.country.name)}, ${s.date.iso.length === 10 ? "on" : "in"} ${fullDate(s.date.iso)}`;
+/** Shows in a row. Each has commas of its own, so three are kept apart by
+ *  semicolons; one or two read as they are. */
+const listedShows = (shows: readonly string[]) => (shows.length > 2 ? `${shows.slice(0, -1).join("; ")}; and ${shows.at(-1)}` : listed(shows));
 
 /** The names "the most" can fairly give: up to three from the front of a
  *  ranking, never stopping between two that are level, and never one with a
@@ -339,7 +342,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
       ...ask(
         `When is ${whose} next show?`,
         toCome.length > 0
-          ? `As of ${fullDate(asOf)}, ${whose} next ${toCome.length === 1 ? "show is" : "shows are"} ${listed(toCome.slice(0, 3).map(show))}.`
+          ? `As of ${fullDate(asOf)}, ${whose} next ${toCome.length === 1 ? "show is" : "shows are"} ${listedShows(toCome.slice(0, 3).map(show))}.`
           : last && `As of ${fullDate(asOf)}, the Afrobeats Board lists no announced ${name} show. The most recent one it lists ${laterUnplayed ? "as played " : ""}${show(last).startsWith("at ") ? "was" : "is"} ${show(last)}.`,
       ),
       // From three shows on: in January the year has none to speak of, and the
