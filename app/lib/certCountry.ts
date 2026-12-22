@@ -623,7 +623,7 @@ export function pricingPhrase(board: CountryBoard, own = "own thresholds"): stri
  *  the page's subject. */
 export const bodyOwner = (body: string): string => body.replace(/\s*\([^)]*\)$/, "");
 
-/** The two bodies people look up by name. Their countries' titles say it. */
+/** The two bodies best known by name: their countries' titles say it. */
 const BODY_IN_TITLE: ReadonlySet<string> = new Set(["US", "UK"]);
 
 /**

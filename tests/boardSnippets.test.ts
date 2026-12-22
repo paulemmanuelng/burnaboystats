@@ -233,7 +233,7 @@ describe("the career pages", () => {
     words("places", { count: 134, shows: 1_161 });
   });
 
-  it("festivals: one, two and many, the ones people look for first, and the headlined ones only where there are any", () => {
+  it("festivals: one, two and many, the best known first, and the headlined ones only where there are any", () => {
     const played = (...names: [name: string, tag?: string][]) => {
       const rows = names.map(([under, tag]) => show("2024-01-01", { under, tag: tag ?? null }));
       return words("festivals", { count: new Set(names.map(([n]) => n)).size, shows: rows.length, countries: 1, rows });

@@ -93,19 +93,19 @@ const places = (name: string, p: Body<"places">): Snippet => ({
   ),
 });
 
-/** The two festivals people look for by name, where the artist has played them. */
-const ASKED_FESTIVALS = ["Coachella", "Glastonbury"];
+/** The two best-known festivals, named first where the artist has played them. */
+const KNOWN_FESTIVALS = ["Coachella", "Glastonbury"];
 
 /**
  * "At least": the page also lists dates no report was found for, and counts
- * none of them. The two named are the ones people look for, then the ones
- * played most, then by name.
+ * none of them. The two named are the best known, then the ones played most,
+ * then by name.
  */
 const festivals = (name: string, f: Body<"festivals">): Snippet => {
   const names = f.rows.map((r) => r.under!);
   const times = (event: string) => names.filter((x) => x === event).length;
-  const asked = (event: string) => ASKED_FESTIVALS.findIndex((x) => event.includes(x)) + 1 || Infinity;
-  const order = distinct(names).sort((a, b) => (asked(a) === asked(b) ? times(b) - times(a) || a.localeCompare(b, "en") : asked(a) - asked(b)));
+  const known = (event: string) => KNOWN_FESTIVALS.findIndex((x) => event.includes(x)) + 1 || Infinity;
+  const order = distinct(names).sort((a, b) => (known(a) === known(b) ? times(b) - times(a) || a.localeCompare(b, "en") : known(a) - known(b)));
   const headlined = distinct(f.rows.filter((r) => r.tag === "headlined").map((r) => r.under)).length;
 
   const head = `${name} Festivals — At Least ${f.count} Played${headlined > 0 ? `, ${headlined} Headlined` : ""}`;
@@ -119,8 +119,8 @@ const festivals = (name: string, f: Body<"festivals">): Snippet => {
   };
 };
 
-/** The ceremonies people ask about by name, as a sentence counts their awards. */
-const ASKED_AWARDS: readonly (readonly [ceremony: string, one: string, many: string])[] = [
+/** The best-known ceremonies, as a sentence counts their awards. */
+const KNOWN_AWARDS: readonly (readonly [ceremony: string, one: string, many: string])[] = [
   ["Grammy Awards", "Grammy", "Grammys"],
   ["BET Awards", "BET Award", "BET Awards"],
   ["MOBO Awards", "MOBO Award", "MOBO Awards"],
@@ -136,7 +136,7 @@ const awards = (name: string, { won, nominated, ceremonies }: Body<"awards">): S
       description: described(`${open}: every nomination, by ceremony and year.`, `${open}.`),
     };
   }
-  const known = ASKED_AWARDS.flatMap(([ceremony, one, many]) => ceremonies.filter((c) => c.name === ceremony && c.won > 0).map((c) => ({ won: c.won, words: counted(c.won, one, many) })));
+  const known = KNOWN_AWARDS.flatMap(([ceremony, one, many]) => ceremonies.filter((c) => c.name === ceremony && c.won > 0).map((c) => ({ won: c.won, words: counted(c.won, one, many) })));
   const names = listed(known.map((k) => k.words));
   const all = known.reduce((n, k) => n + k.won, 0) === won;
   const open = `${name} has won ${counted(won, "award", "awards")} in total`;
