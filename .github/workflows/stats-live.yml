@@ -196,13 +196,13 @@ jobs:
 
       # The board rebuild is allowed to fail without blocking his refresh — that
       # is what continue-on-error buys, and it is the right trade. What it must
-      # not buy is silence: without this every board live page can freeze on a
+      # not buy is silence: without this a board live page can freeze on a
       # stale snapshot behind a green tick, indefinitely. Runs last so the commit
       # above still publishes.
       - name: Surface a failed board rebuild
         if: steps.board.outcome == 'failure'
         run: |
-          echo "::error::The board's live charts failed to rebuild. His own figures were published; the board's live pages are serving the previous snapshot until this is fixed."
+          echo "::error::At least one board artist's live charts were not rebuilt, and that page keeps its previous snapshot. The 'Rebuild the board's live charts' log says who and why: its last line starts REFUSED, or names what stopped the whole step. His own figures were published."
           exit 1
 
       # Same as above for the 500M board: its good pages published; the log
