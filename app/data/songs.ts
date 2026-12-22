@@ -136,7 +136,7 @@ export const songs: Song[] = [
     // and placed on 2019's African Giant — the kicker dates the album from
     // albums.ts, this field dates the song.
     year: 2018,
-    spotifyStreams: "450M",
+    spotifyStreams: "451M",
     album: "African Giant",
     cover: "https://i.scdn.co/image/ab67616d0000b273a9c13c1a5538f87146ac8ca5",
     spotify: "https://open.spotify.com/track/1zIk8RJEKGvoH4FioFnGyJ",
@@ -295,7 +295,7 @@ export const songs: Song[] = [
     slug: "23",
     title: "23",
     year: 2020,
-    spotifyStreams: "82M",
+    spotifyStreams: "83M",
     album: "Twice as Tall",
     cover: "https://i.scdn.co/image/ab67616d0000b2735b069390c128a4b4c3197d80",
     spotify: "https://open.spotify.com/track/7EqoATlXAKNwzv45LAlqRt",

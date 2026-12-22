@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-22";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-22T00:55Z";
+  export const liveChartsBuiltAt = "2026-12-22T14:09Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -141,7 +141,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 8,
+            "position": 20,
             "movement": null,
             "status": "new"
           },
@@ -149,12 +149,12 @@
             "country": "MU",
             "name": "Mauritius",
             "position": 30,
-            "movement": -2
+            "movement": -1
           },
           {
-            "country": "PH",
-            "name": "Philippines",
-            "position": 136,
+            "country": "IN",
+            "name": "India",
+            "position": 197,
             "movement": null,
             "status": "new"
           }
@@ -215,14 +215,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 7,
+            "position": 19,
             "movement": null,
             "status": "new"
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 14,
+            "position": 21,
             "movement": null,
             "status": "new"
           }
@@ -243,7 +243,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 66,
+            "position": 75,
             "movement": null,
             "status": "new"
           }
@@ -252,48 +252,6 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-22",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "BLISS",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 42,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-22",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6614157bd80488fdd3dbb466867ab066/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "CHANEL",
-    "platforms": [
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "JO",
-            "name": "Jordan",
-            "position": 76,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-17",
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
   },
   {
@@ -306,8 +264,8 @@
           {
             "country": "NZ",
             "name": "New Zealand",
-            "position": 93,
-            "movement": -1
+            "position": 91,
+            "movement": 2
           }
         ]
       }
