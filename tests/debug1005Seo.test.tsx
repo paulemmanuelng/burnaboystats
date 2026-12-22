@@ -162,12 +162,17 @@ describe("a live page's description and share card read the same rows", () => {
   it("every description's lead, best position and charts are the card's first row", async () => {
     let named = 0;
     for (const b of LIVE_BOARDS) {
-      const top = liveTitleRows(b.releases)[0];
+      const charting = liveTitleRows(b.releases);
+      const [top] = charting;
       if (!top) continue;
       const d = await description(b.slug);
-      const lead = `, led by “${top.title}”`;
+      // Alone, a release leads nothing: the placements are "with" it.
+      const by = charting.length > 1 ? ", led by “" : ", with “";
+      const lead = `${by}${top.title}”`;
       const figures = `: best No. ${top.best}, on ${top.reach.toLocaleString("en-US")} chart${top.reach === 1 ? "" : "s"}.`;
-      const head = d.split(", led by “")[0].replace(/\.$/, "");
+      const head = d.split(by)[0].replace(/\.$/, "");
+      // The day ends the first half, so a lead worded another way is not passed over.
+      expect(head.endsWith(` on ${longDate(b.updated)}`), `${b.slug}: ${d}`).toBe(true);
       if (`${head}${lead}${figures}`.length <= 155) {
         expect(d, b.slug).toContain(`${lead}${figures}`);
         named += 1;

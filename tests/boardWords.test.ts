@@ -316,17 +316,20 @@ describe("a title promises what its page has", () => {
     for (const slug of live) {
       const d = liveFeed(slug)!.data;
       const names = new Set(d.releases.filter((r) => r.platforms.some((p) => p.entries.length > 0)).map((r) => r.title));
-      if (/, led by “/.test(d.seo.description)) expect(names.size, slug).toBeGreaterThan(1);
-      if (/, with “/.test(d.seo.description)) expect(names.size, slug).toBe(1);
+      const { description } = d.seo;
+      // Wherever a release is named: the lead of several, or the one the placements are "with".
+      if (!description.includes("“")) continue;
+      expect(description.includes(", led by “"), description).toBe(names.size > 1);
+      expect(description.includes(", with “"), description).toBe(names.size === 1);
     }
     for (const d of careers) {
       const { "biggest-shows": shows, streaming } = d.seo;
-      if (/, led by /.test(shows?.description ?? "")) expect(d.biggest!.rows.length, d.artist.slug).toBeGreaterThan(1);
-      if (/, led by /.test(streaming?.description ?? "")) expect(d.streaming!.groups.flatMap((g) => g.songs).length, d.artist.slug).toBeGreaterThan(1);
+      if (shows && /\d/.test(shows.description)) expect(/, led by [\d,]+ tickets at /.test(shows.description), shows.description).toBe(d.biggest!.rows.length > 1);
+      if (streaming?.description.includes("“")) expect(streaming.description.includes(", led by “"), streaming.description).toBe(d.streaming!.groups.flatMap((g) => g.songs).length > 1);
     }
     for (const slug of artists) {
       const { seo, share } = artistFeed(slug)!.data;
-      if (/, topped by /.test(seo.all.description)) expect(share.total, slug).toBeGreaterThan(1);
+      if (share.topAward) expect(seo.all.description.includes(", topped by "), seo.all.description).toBe(share.total > 1);
     }
   });
 
@@ -356,7 +359,7 @@ describe("a title promises what its page has", () => {
       }
       if (brands) {
         const { deals, honours } = d.brandsHonours!;
-        const covers = honours.some((h) => /\bcover\b/i.test(h.claim));
+        const covers = honours.some((h) => /\bcovers?\b/i.test(h.claim));
         for (const line of [brands.title, brands.description]) {
           expect(/\bdeals?\b/i.test(line), line).toBe(deals.length > 0);
           expect(/\bhonours?\b/i.test(line), line).toBe(honours.length > 0);
@@ -412,6 +415,7 @@ describe("a title promises what its page has", () => {
       const { title, description } = d.seo.albums!;
       if (/Release Dates/.test(title)) for (const r of rows) expect(r.date.iso, `${d.artist.slug} ${r.title}`).toMatch(/^\d{4}/);
       const named = [...description.matchAll(/“([^”]+)” \((\d{4})\)/g)].map((m) => ({ title: m[1], year: Number(m[2]) }));
+      expect(named, description).toHaveLength(description.split("“").length - 1);
       for (const n of named) {
         const row = rows.find((r) => r.title === n.title)!;
         expect(row.kind, `${d.artist.slug} ${n.title}`).toBe("album");
