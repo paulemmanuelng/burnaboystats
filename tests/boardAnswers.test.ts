@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countryMeta, lastVerifiedOn } from "../app/data/afrobeats";
+import { AFROBEATS_LAST_FULL_SWEEP, countryMeta, lastVerifiedOn } from "../app/data/afrobeats";
 import { TARGETED_REGISTER_READS } from "../app/data/certifications";
 import { awardRank } from "../app/lib/awardName";
 import { laterRegisterRead, registersVerifiedOf, verifiedDays } from "../app/lib/boardCadence";
@@ -16,7 +16,9 @@ import { isLabelPlaque } from "../app/lib/headlineAward";
  * true and complete with nothing around it (22 Dec 2026).
  *
  * Every figure is worked out again here from the certifications themselves, so
- * nothing below has to change when an artist gains one.
+ * a new one moves the answers and these tests together. Olamide's two level
+ * songs and Seyi Vibez's missing question are the only two examples held by
+ * name.
  */
 
 const certsOf = (a: BoardArtist) => a.releases.flatMap((r) => r.certs);
@@ -223,11 +225,12 @@ describe("the day an artist's registers were last read", () => {
     const reads = [...TARGETED_REGISTER_READS].sort((x, y) => x.on.localeCompare(y.on));
     const newest = reads.at(-1)!;
     const inOne = (c: string, source?: string) => ({ name: "Nobody", verifiedOn: "2026-09-06", releases: [{ certs: [{ c, ...(source ? { source } : {}) }] }] });
-    expect(laterRegisterRead(inOne(newest.codes[0]))).toBe(newest.on);
+    // Until the next full sweep, which reads every register again.
+    expect(laterRegisterRead(inOne(newest.codes[0]))).toBe(newest.on > AFROBEATS_LAST_FULL_SWEEP ? newest.on : null);
     expect(laterRegisterRead(inOne(newest.codes[0], "label"))).toBeNull();
     expect(laterRegisterRead(inOne("XX"))).toBeNull();
     // Their own day is already the later one.
     expect(laterRegisterRead({ ...inOne(newest.codes[0]), verifiedOn: newest.on })).toBeNull();
-    expect(registersVerifiedOf(inOne("XX"))).toBe("Nobody's registers last verified 2 October 2026");
+    expect(registersVerifiedOf(inOne("XX"))).toBe(`Nobody's registers last verified ${longDay(lastVerifiedOn(inOne("XX")))}`);
   });
 });
