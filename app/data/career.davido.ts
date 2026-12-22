@@ -666,7 +666,7 @@ export const davidoCareer: Career = {
     { date: "2016", claim: "Davido Music Worldwide (DMW)", source: ["notJustOK", "https://notjustok.com/article/lists/davido-career-highlight/"] },
     { date: "2016", claim: "Shelving The Baddest after the Sony deal", source: ["notJustOK", "https://notjustok.com/article/lists/davido-career-highlight/"] },
     { date: "2013", claim: "The Skelewu dance craze", source: ["The NATIVE", "https://thenativemag.com/how-to-a-guide-to-africas-most-popular-dance-moves-from-the-2010s/"] },
-    { date: "2011", claim: "Back When, his debut single", source: ["Sony Music Entertainment (PR Newswire)", "https://www.prnewswire.com/news-releases/sony-music-entertainment-sign-nigerian-musician-davido-to-a-worldwide-deal-300211193.html"] },
+    { date: "2011", claim: "“Back When”, his debut single", source: ["Sony Music Entertainment (PR Newswire)", "https://www.prnewswire.com/news-releases/sony-music-entertainment-sign-nigerian-musician-davido-to-a-worldwide-deal-300211193.html"] },
     { date: "2011", claim: "Dami Duro, his breakout hit", source: ["notJustOK", "https://notjustok.com/article/davido-notjustok-hype/"] },
   ],
   screen: [

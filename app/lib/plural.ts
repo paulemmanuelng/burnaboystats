@@ -20,6 +20,14 @@ export function count(n: number, one: string, many: string): string {
   return `${n} ${plural(n, one, many)}`;
 }
 
+/** Whose it is, in a sentence: "Wizkid's", "Tems'". The board's answers and its
+ *  registers line said "Tems's" on some pages and "Tems'" on others until
+ *  22 Dec 2026; a name that ends in s takes the apostrophe alone. */
+export const owner = (name: string): string => `${name}${name.endsWith("s") ? "'" : "'s"}`;
+
+/** A list in a sentence: "a", "a and b", "a, b and c". */
+export const listed = (xs: readonly string[]): string => (xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
 /**
  * Numbers as words, for prose that counts.
  *

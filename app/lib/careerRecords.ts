@@ -69,6 +69,11 @@ export const wasPlayed = (s: CareerShow): boolean => s.status === undefined;
  *  here. */
 export const ownShows = (c: Career): CareerShow[] => c.shows.filter((s) => wasPlayed(s) && s.kind !== "guest");
 
+/** A festival's name without its year. Some rows give the edition and some
+ *  don't ("Wireless Festival 2024", "Wireless Festival"), and both are one
+ *  festival. */
+export const festivalName = (event: string): string => event.replace(/^(?:19|20)\d{2} | (?:19|20)\d{2}$/g, "");
+
 /** What an artist's records add up to: the figures more than one page prints. */
 export function careerTotals(c: Career) {
   const results = c.awards.flatMap((a) => a.results);

@@ -151,7 +151,9 @@ export const seyiVibezCareer: Career = {
     { title: "Emo (Remix)", with: "Muyeez", year: 2024, onBoard: ["Emo (Remix)"], spotify: "1fBzU9kseA8Tmq8rV2R1eC" },
     { title: "Let There Be Light", with: "Zlatan", year: 2023, onBoard: ["Let There Be Light"], spotify: "7qcOfwTMGLkzOmC1sIFwfr" },
     { title: "Goated", with: "Tml Vibez", year: 2023, onBoard: ["Goated"], spotify: "33j3dZqaSkgIktA8geVsuL" },
-    { title: "On God", with: "Tml Vibez and ODUMODUBLVCK", year: 2024, onBoard: ["On God", "On God (Kashy)", "On God (Vibez Inc, ODUMODUBLVCK & Tml Vibez)"], spotify: "5MK0laOw0gGrdzejgs2viA" },
+    // Vibez Inc's song: the 2024 recording, the chart entry and the Gold are its
+    // own. Kashy's of the same name is another song (undatedSongs, below).
+    { title: "On God", with: "Tml Vibez and ODUMODUBLVCK", year: 2024, onBoard: ["On God", "On God (Vibez Inc, ODUMODUBLVCK & Tml Vibez)"], spotify: "5MK0laOw0gGrdzejgs2viA" },
     { title: "Ogo", with: "Tion Wayne", year: 2024, onBoard: ["Ogo"], spotify: "1zM2WWrMOt5Jt2jR39cBDp" },
     { title: "Macho", with: "NLE Choppa", year: 2025, onBoard: ["MACHO", "Macho"], spotify: "0pKSwyEL3dcOTbSenJOYXV" },
     { title: "Darling", with: "Simi", year: 2022, onBoard: ["Darling"], spotify: "4poZqVkmRcBoR04BZGnHEw" },
@@ -180,6 +182,12 @@ export const seyiVibezCareer: Career = {
     { title: "Para Mode", with: "Teni", year: 2021, onBoard: ["Para Mode"], spotify: "0Jl3xyz3lNxlmEjUaZE04d" },
     { title: "CBN", with: "Skiibii, Teni, Reekado Banks and Mayorkun", year: 2023, onBoard: ["CBN"], spotify: "5J16DL8jxllKceT3ngAzX6" },
     { title: "Love Is War", with: "YXNG K.A", year: 2024, onBoard: ["Love Is War"], spotify: "1CrEkpGdOrIAmoF4GqXotl" },
+  ],
+  // The register files two songs called “On God”, each with its own award. One
+  // row held both until 22 Dec 2026, so Vibez Inc's Gold and Kashy's Silver
+  // stood under Vibez Inc's year, names and Spotify page.
+  undatedSongs: [
+    { title: "On God", with: "Kashy", onBoard: ["On God (Kashy)"], source: ["TurnTable", "https://turntablecharts.com/certification"] },
   ],
   moments: [
     { date: "2026-09", claim: "Burna Boy executive-produced SWAGUU", source: ["notjustOK", "https://notjustok.com/songs/albums/seyi-vibez-swaguu/"] },

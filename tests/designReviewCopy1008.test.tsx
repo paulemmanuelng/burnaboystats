@@ -43,6 +43,7 @@ import songStyles from "../app/music/[song]/song.module.css";
 import { chartEntryCount, allChartItems } from "../app/data/charts";
 import { numberWord } from "../app/lib/homeData";
 import { artistBySlug, chartEntries, lastVerifiedOn, AFROBEATS_LAST_FULL_SWEEP, afrobeatsArtists, certCount, countryCount as countryCountOf } from "../app/data/afrobeats";
+import { registersVerifiedOf } from "../app/lib/boardCadence";
 import ChartsPage from "../app/records/charts/page";
 import ArtistChartsPage from "../app/afrobeats/[artist]/charts/page";
 import certStyles from "../app/certifications/certifications.module.css";
@@ -397,7 +398,9 @@ describe("Copy 3 (B-22): an artist page's two dates each say what they date", ()
     expect(lastVerifiedOn(tyla) > AFROBEATS_LAST_FULL_SWEEP).toBe(true); // two different dates on one page
     const t = text(dom(renderToStaticMarkup(await ArtistPage({ params: Promise.resolve({ artist: "tyla" }) }))).body);
     expect(unnamed(t)).toBe(0);
-    expect(t.split(`Tyla's registers last verified ${longDate(lastVerifiedOn(tyla))}.`).length - 1).toBe(2);
+    // Her own day, and any later read of a register she is in (22 Dec 2026).
+    expect(t.split(`${registersVerifiedOf(tyla).replace(/\s/g, " ")}.`).length - 1).toBe(2);
+    expect(registersVerifiedOf(tyla).startsWith(`Tyla's registers last verified ${longDate(lastVerifiedOn(tyla))}`)).toBe(true);
     expect(t).toContain(`the last full board sweep re-read every register on ${longDate(AFROBEATS_LAST_FULL_SWEEP)}.`);
   });
 

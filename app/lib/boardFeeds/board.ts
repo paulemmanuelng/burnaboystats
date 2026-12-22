@@ -21,6 +21,7 @@ import {
   chartNo1s,
   AFROBEATS_LAST_FULL_SWEEP,
 } from "../../data/afrobeats";
+import { boardDescription } from "../boardSnippets";
 import { boardOrder, rankLabel, rankRows, type HubRow, type HubSortKey, type RankedRow } from "../hubTable";
 import { hubLists } from "../hubRows";
 import { rereadClause, withLatestRead } from "../boardCadence";
@@ -272,11 +273,6 @@ export function boardFeed() {
   const liveRows = inBoardOrder(boardArtists.filter((a) => liveBoardOf(a.slug))).map(hubRowOf);
   const fullSweep: Dated = dated(AFROBEATS_LAST_FULL_SWEEP);
 
-  // The names the description leads with: the swept board's first five, in
-  // the board's order, and how many more (the page's own count, which leaves
-  // a scheduled artist out).
-  const names = rows.all.map((r) => r.name);
-  const nameList = `${names.slice(0, 5).join(", ")} and ${names.length - 5} more`;
   const stamp = withLatestRead(boardArtists.map(certStamp));
 
   const lists = hubLists(rows.all).map((l) => ({
@@ -324,7 +320,7 @@ export function boardFeed() {
       liveNote: LIVE_CADENCE_NOTE,
       seo: {
         title: BOARD_TITLE,
-        description: `${nameList}, counted by one rule — every plaque read from the body or label that issued it, never a fan tally.`,
+        description: boardDescription(rows.all),
         shareTitle: "The Afrobeats Board",
         shareDescription: "The genre's biggest names, counted by one rule.",
         noindex: false,

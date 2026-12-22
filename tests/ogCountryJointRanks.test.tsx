@@ -22,7 +22,8 @@ import { PREVIEW_BYTES } from "../app/lib/onThisDayImages";
  * the helper the card ranks with.
  */
 
-vi.setConfig({ testTimeout: 180_000 });
+// The cards are drawn in beforeAll, and a hook has a limit of its own (10 s).
+vi.setConfig({ testTimeout: 180_000, hookTimeout: 180_000 });
 
 const drawn = vi.hoisted(() => [] as unknown[]);
 vi.mock("next/og", async (orig) => {

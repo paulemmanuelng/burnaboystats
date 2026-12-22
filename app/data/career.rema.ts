@@ -587,7 +587,7 @@ export const remaCareer: Career = {
     { date: "2020", claim: "Cosigned by Drake and Rihanna", source: ["BellaNaija", "https://www.bellanaija.com/2020/04/rihanna-rema-dumebi/"] },
     { date: "2019-03-22", claim: "Unveiled as Jonzing World’s first artist", source: ["The FADER", "https://www.thefader.com/2019/06/24/rema-dumebi-interview"] },
     { date: "2019", claim: "Dumebi", source: ["The FADER", "https://www.thefader.com/2019/06/24/rema-dumebi-interview"] },
-    { date: "2018-02", claim: "Gucci Gang freestyle", source: ["The FADER", "https://www.thefader.com/2019/06/24/rema-dumebi-interview"] },
+    { date: "2018-02", claim: "“Gucci Gang” freestyle", source: ["The FADER", "https://www.thefader.com/2019/06/24/rema-dumebi-interview"] },
   ],
   screen: [
     { date: "2024-09", title: "The Breakfast Club", what: "In September 2024 he went on The Breakfast Club, the Power 105.1 radio show, to promote HEIS", source: ["BellaNaija", "https://www.bellanaija.com/2024/09/rema-on-the-breakfast-club/"] },

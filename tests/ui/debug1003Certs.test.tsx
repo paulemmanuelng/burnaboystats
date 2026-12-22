@@ -27,8 +27,10 @@ import {
   artistInView,
   AFROBEATS_LAST_FULL_SWEEP,
   AFROBEATS_LAST_CHART_SWEEP,
+  lastVerifiedOn,
 } from "../../app/data/afrobeats";
 import { featuredTitlesOf } from "../../app/lib/certUnits";
+import { registersVerifiedOf } from "../../app/lib/boardCadence";
 import {
   certTotals,
   certsInView,
@@ -80,7 +82,8 @@ describe("tyla-totals-5: the phone lede says when plaques were not read in a reg
   const qualified = (lede: string) => Number(lede.match(QUALIFIER)?.[1] ?? 0);
   const caption = (c: HTMLElement) => c.querySelector(`.${mobileStyles.provenance}`)?.textContent ?? null;
   const cases = offeredViews()
-    .filter((x) => ["tyla", "tems", "wizkid", "rema"].includes(x.a.slug))
+    // Davido's registers were read again after his own day (22 Dec 2026).
+    .filter((x) => ["tyla", "tems", "wizkid", "rema", "davido"].includes(x.a.slug))
     .map((x) => [x.a.slug, viewKey(x.v), x] as const);
 
   it.each(cases)("%s %s", async (slug, _key, x) => {
@@ -95,9 +98,10 @@ describe("tyla-totals-5: the phone lede says when plaques were not read in a reg
     expect(lede).not.toContain("(except");
     const phrase = offRegisterPhrase(x.a, "short", x.v);
     expect(Boolean(phrase)).toBe(n > 0);
-    expect(caption(container)).toBe(
-      `${phrase ? `Read off-register: ${phrase}. ` : ""}${x.a.name}'s registers last verified ${longDate(x.a.verifiedOn)}.`,
-    );
+    // The registers line is lib/boardCadence's; tests/boardAnswers.test.ts holds
+    // its days to the log of register reads.
+    expect(caption(container)).toBe(`${phrase ? `Read off-register: ${phrase}. ` : ""}${registersVerifiedOf(x.a)}.`);
+    expect(registersVerifiedOf(x.a).startsWith(`${x.a.name}${x.a.name.endsWith("s") ? "'" : "'s"} registers last verified ${longDate(lastVerifiedOn(x.a))}`)).toBe(true);
   });
 
   // Tems's lead views held no off-register plaque until 7 Oct 2026, when

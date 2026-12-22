@@ -9,6 +9,7 @@ import MobileAfrobeatsHub from "../components/MobileAfrobeatsHub";
 import HubScatter, { type ScatterDot } from "../components/HubScatter";
 import HubBoardView from "../components/HubBoardView";
 import HubLists from "../components/HubLists";
+import { boardDescription } from "../lib/boardSnippets";
 import { hubRows, certRankOf, hubLists } from "../lib/hubRows";
 import { rankLabel } from "../lib/hubTable";
 import { pageMetadata, CANONICAL_ORIGIN } from "../lib/seo";
@@ -34,14 +35,10 @@ import { livePlacementCount as burnaLivePlacements } from "../data/liveCharts";
 // Names, and the count in the eyebrow, come from the data: adding an artist to
 // the board must not leave the copy describing the old one.
 const boardNames = [BURNA.name, ...[...sweptArtists].sort((a, b) => certCount(b) - certCount(a)).map((a) => a.name)];
-// Ten names no longer fit a meta description, so the biggest five lead and the
-// rest are counted. Still derived: adding an artist moves the number.
-const nameList = `${boardNames.slice(0, 5).join(", ")} and ${boardNames.length - 5} more`;
 
 export const metadata = pageMetadata({
   title: "Most Certified Afrobeats Artists — The Afrobeats Board",
-  description:
-    `${nameList}, counted by one rule — every plaque read from the body or label that issued it, never a fan tally.`,
+  description: boardDescription(hubRows),
   path: "/afrobeats",
   shareTitle: "The Afrobeats Board",
   shareDescription: "The genre's biggest names, counted by one rule.",

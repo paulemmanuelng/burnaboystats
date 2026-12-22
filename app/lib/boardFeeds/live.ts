@@ -10,6 +10,7 @@
  */
 
 import { LICENSE } from "../api";
+import { liveSnippet } from "../boardSnippets";
 import { CREDIT_LINE } from "../credit";
 import {
   cadenceOf,
@@ -26,32 +27,16 @@ import {
 } from "../liveChartMeta";
 import { catalogueTitle } from "../liveChartTitles";
 import { releaseArt } from "../liveReleaseArt";
-import { count } from "../plural";
 import type { LiveBoard } from "../../data/liveBoards";
 import { aboutOf, segmentsOf, type DataLineOut, type Seo } from "./artist";
 import { abs, artistRef, boardArtistBySlug, dated, isBurna, liveBoardOf, type BoardArtist } from "./shared";
 
-/** The record doing the most work on the board right now (the page's
- *  leadRelease). */
+/** The record doing the most work on the board right now: the one the
+ *  description names (lib/boardSnippets.ts). */
 const leadRelease = (board: LiveBoard) => {
   const top = liveTitleRows(board.releases)[0];
   return top ? { title: top.title, charts: top.reach, best: top.best } : null;
 };
-
-const LIVE_TAILS = [`Spotify, Apple Music, Shazam and more, ${LIVE_CADENCE}.`, `Spotify, Apple Music and more, ${LIVE_CADENCE}.`, `${LIVE_CADENCE_LABEL}.`];
-
-/** The page's meta description: the head, then the longest tail that keeps
- *  it within 160 characters. */
-function liveDescription(name: string, board: { placements: number; countries: number }, lead: { title: string; best: number; charts: number } | null): string {
-  const head = lead
-    ? `${name} has ${count(board.placements, "placement", "placements")} on platform charts in ${count(board.countries, "country", "countries")} right now, led by “${lead.title}”, best No. ${lead.best}, on ${count(lead.charts, "chart", "charts")}.`
-    : `Every ${name} release charting right now: ${board.placements} live placements across ${board.countries} countries.`;
-  for (const tail of LIVE_TAILS) {
-    const full = `${head} ${tail}`;
-    if (full.length <= 160) return full;
-  }
-  return head.slice(0, 160);
-}
 
 type Raw = LiveBoard["releases"][number];
 
@@ -104,8 +89,7 @@ export function liveFeed(slug: string) {
     cite: CREDIT_LINE,
   };
   const seo: Seo = {
-    title: `${a.name} Live Charts — Charting Right Now, Worldwide`,
-    description: liveDescription(a.name, board, lead),
+    ...liveSnippet(a.name, board),
     shareTitle: `${a.name} — Live Charts`,
     shareDescription: `${board.placements} live placements across ${board.countries} countries, ${LIVE_CADENCE}.`,
     noindex: false,

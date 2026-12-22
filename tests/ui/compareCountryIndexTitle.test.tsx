@@ -34,13 +34,17 @@ import { rules, winning } from "../fixtures/cssRules";
  * the h1 "Certified units by country" under the hub's title. Read live in
  * headless Chrome: the tab said "Compare Certified Units — Burna Boy vs Wizkid
  * & More" on all three, with the canonical already /compare/in, whose own
- * title is "Certified Units by Country — Afrobeats Artists".
+ * title was "Certified Units by Country — Afrobeats Artists" until 22 Dec 2026
+ * ("Top-Certified Afrobeats Artists by Country" since).
  *
  * Each state must carry /compare/in's head — title, description, canonical
- * and share card — and its title must begin with the words of the h1 it sits
- * over. HeadSync puts the same title on the tab after a client-side toggle.
+ * and share card — and its title must be about what the h1 it sits over is
+ * about: certifications, by country. HeadSync puts the same title on the tab
+ * after a client-side toggle.
  */
 const SHIPPED_TITLE = "Compare Certified Units — Burna Boy vs Wizkid & More";
+/** The h1's own subject, "certified" and "by country", both in the title. */
+const namesTheIndex = (title: string) => /certified/i.test(title) && / by country\b/i.test(title);
 
 const states: [string, Record<string, string>][] = [
   ["/compare?mode=country", { mode: "country" }],
@@ -73,13 +77,14 @@ describe("the country index by query carries the index's own head", () => {
   it.each(states)("%s: the title names what the h1 says", async (_url, sp) => {
     const [h1] = await h1Of(sp);
     expect(h1).toBe("Certified units by country");
+    expect(namesTheIndex(h1)).toBe(true);
     const title = String((await head(sp)).title);
-    expect(title.toLowerCase().startsWith(h1.toLowerCase())).toBe(true);
+    expect(namesTheIndex(title), title).toBe(true);
   });
 
   it("negative control: the title the live site shipped does not name its h1", () => {
     // The literal string read off the three URLs, against the same rule.
-    expect(SHIPPED_TITLE.toLowerCase().startsWith("certified units by country")).toBe(false);
+    expect(namesTheIndex(SHIPPED_TITLE)).toBe(false);
   });
 
   it("a toggle onto the index by query puts the index's title on the tab", async () => {

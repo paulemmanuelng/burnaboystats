@@ -167,9 +167,17 @@ export type Career = {
   nextAlbum?: CareerNextAlbum;
   /** The songs shared with other artists, by the rule above. */
   songs?: readonly CareerSong[];
+  /** Shared songs the board has a row for and `songs` can't carry yet: a row
+   *  needs the year the song came out, and no source opened so far gives it.
+   *  Nothing here is on a page. Find the year and the song moves to `songs`. */
+  undatedSongs?: readonly (Omit<CareerSong, "year"> & { onBoard: CareerOnBoard; source: CareerSource })[];
   /** The moments of the timeline that no other list holds: the firsts and the
    *  albums join it by themselves. */
   moments?: readonly CareerMoment[];
+  /** The timeline's oldest row isn't how this career began, and no source
+   *  opened so far gives a row that is, so "When did …'s career start?" isn't
+   *  asked. Add the row with its source and take this off. */
+  startUnsourced?: true;
   screen?: readonly CareerScreen[];
   deals?: readonly CareerDeal[];
   honours?: readonly CareerMoment[];

@@ -6,11 +6,11 @@ import bar from "../artist.module.css";
 import KeepExploring from "../../../components/KeepExploring";
 import MobileLiveCharts, { type ReleasePreview } from "../../../components/MobileLiveCharts";
 import LiveReleaseBlock, { type ReleaseSummary } from "../../../components/LiveReleaseBlock";
-import { cadenceOf, previewTop, reachOf, numberOnesOf, platformCountries, releaseKey, liveTitleRows, LIVE_CADENCE, LIVE_CADENCE_LABEL, LIVE_CADENCE_ADVERB } from "../../../lib/liveChartMeta";
+import { liveSnippet } from "../../../lib/boardSnippets";
+import { cadenceOf, previewTop, reachOf, numberOnesOf, platformCountries, releaseKey, LIVE_CADENCE, LIVE_CADENCE_ADVERB } from "../../../lib/liveChartMeta";
 import { pageMetadata, CANONICAL_ORIGIN, SITE_NAME, asDateTime } from "../../../lib/seo";
 import { artistBySlug } from "../../../data/afrobeats";
 import { releaseArt } from "../../../lib/liveReleaseArt";
-import { count } from "../../../lib/plural";
 import { LIVE_BOARDS, liveBoardFor, type LiveBoard } from "../../../data/liveBoards";
 import ArtistSwitcher from "../../../components/ArtistSwitcher";
 import { artistPageSegments } from "../../../lib/artistPages";
@@ -20,66 +20,13 @@ export function generateStaticParams() {
   return LIVE_BOARDS.map((b) => ({ artist: b.slug }));
 }
 
-/** The record doing the most work on a board right now — most charts, best
- *  position as the tie-break. It names the page rather than leaving nine
- *  descriptions identical but for two numbers. Read off liveTitleRows, the
- *  rows the share card prints, so the two previews name the same title with
- *  the same count (debug pass 5 Oct 2026). */
-function leadRelease(board: LiveBoard) {
-  const top = liveTitleRows(board.releases)[0];
-  return top ? { title: top.title, charts: top.reach, best: top.best } : undefined;
-}
-
-/**
- * The live page's meta description, kept under Google's ~160 characters
- * whatever the data does. Tails run longest-first; the first that fits wins,
- * and the shortest is short enough that nothing can overflow it.
- */
-const LIVE_TAILS = [
-  `Spotify, Apple Music, Shazam and more, ${LIVE_CADENCE}.`,
-  `Spotify, Apple Music and more, ${LIVE_CADENCE}.`,
-  `${LIVE_CADENCE_LABEL}.`,
-];
-
-function liveDescription(
-  name: string,
-  board: { placements: number; countries: number },
-  lead?: { title: string; best: number; charts: number }
-): string {
-  const head = lead
-    // "at No. N across M" read as if the release held that position on all M
-    // charts — Black Sherif's lead was published as "at No. 1 across 33" off a
-    // single No. 1. `best` is its best position ANYWHERE; `charts` is how many
-    // charts it sits on. Two different facts, so the sentence names both.
-    // "is on 281 platform charts" until 5 Oct 2026: 281 is PLACEMENTS — one
-    // release per chart, so several releases on one chart count several times
-    // (Wizkid's 281 sit on 89 platform charts). The share card says placements.
-    ? `${name} has ${count(board.placements, "placement", "placements")} on platform charts in ${count(board.countries, "country", "countries")} right now, led by \u201C${lead.title}\u201D, best No. ${lead.best}, on ${count(lead.charts, "chart", "charts")}.`
-    : `Every ${name} release charting right now: ${board.placements} live placements across ${board.countries} countries.`;
-  for (const tail of LIVE_TAILS) {
-    const full = `${head} ${tail}`;
-    if (full.length <= 160) return full;
-  }
-  return head.slice(0, 160);
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ artist: string }> }) {
   const { artist: slug } = await params;
   const board = liveBoardFor(slug);
   const a = artistBySlug(slug);
   if (!board || !a) return {};
-  const lead = leadRelease(board);
   return pageMetadata({
-    title: `${a.name} Live Charts — Charting Right Now, Worldwide`,
-    // The budget is 160 characters and these were spending 110, which throws
-    // away the surface long-tail queries land on. Naming the platforms is what
-    // a reader searching "wizkid spotify chart" is actually asking for.
-    //
-    // The length turns on the lead title, which is data, so a fixed tail cannot
-    // be safe: "Understand" fits and "Holy Ghost (Reverse Interlude)" does not.
-    // Take the longest tail that still clears 160 rather than tuning a string
-    // that the next sweep breaks.
-    description: liveDescription(a.name, board, lead),
+    ...liveSnippet(a.name, board),
     path: `/afrobeats/${slug}/live`,
     shareTitle: `${a.name} — Live Charts`,
     shareDescription: `${board.placements} live placements across ${board.countries} countries, ${LIVE_CADENCE}.`,

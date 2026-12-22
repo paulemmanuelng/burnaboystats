@@ -26,8 +26,8 @@ import { afrobeatsArtists, chartNo1s } from "../app/data/afrobeats";
  * one, and the templates printed the zero into the page title, the
  * descriptions and both layouts' intros. The review's line: "It is not wrong,
  * but it reads badly in search results." The clause is now left out when the
- * count is 0; the stat tiles still show the 0 as a figure. Artists with a No. 1
- * read exactly as before.
+ * count is 0; the stat tiles still show the 0 as a figure. The titles and
+ * descriptions have their words from lib/boardSnippets.ts since 22 Dec 2026.
  *
  * The negative controls are the strings the branch built on 25 Sep 2026 for
  * Oxlade before this fix, when he stood at 34 entries in 11 territories (32 in
@@ -75,7 +75,7 @@ describe("no '0 No. 1' clause for a board artist without a No. 1", () => {
 
   it.each(zeroes.map((a) => [a.slug, a.name]))("%s: no zero in any title, description or intro", async (slug, name) => {
     const s = await surfaces(slug);
-    expect(s.title).toBe(`${name} Chart History & Chart Peaks`);
+    expect(s.title).toBe(`${name} Chart Positions & History — Every Official Peak`);
     const { page, ...meta } = s;
     for (const [k, v] of Object.entries(meta)) expect(v, k).not.toMatch(/\b0 (No\. 1|of them at No\. 1)/);
     // The page keeps "0 No. 1 peaks" in its stat tiles, a figure in a grid of
@@ -85,7 +85,8 @@ describe("no '0 No. 1' clause for a board artist without a No. 1", () => {
     // The figures themselves are still there.
     expect(s.shareDescription).toMatch(/^\d+ entries, \d+ territor(y|ies)\.$/);
     expect(s.page).toMatch(/\d+ entries across \d+ territor(y|ies) — every peak read from/);
-    expect(s.artistDescription).toMatch(/official chart entries — every figure read at source\.$/);
+    expect(s.description).toMatch(/: \d+ entries(?: in|,(?: \d+ countries and)?) \d+ countries\./);
+    expect(s.artistDescription).toMatch(/, plus \d+ official chart entries\. Read at source\.$/);
   });
 
   it("negative controls: the strings the branch built for Oxlade are gone", async () => {
@@ -100,17 +101,20 @@ describe("no '0 No. 1' clause for a board artist without a No. 1", () => {
     for (const v of Object.values(SHIPPED)) expect(v).toMatch(/\b0 (No\. 1|of them at No\. 1)/);
   });
 
-  it("artists with a No. 1 are unchanged", async () => {
+  it("artists with a No. 1 have it counted in every one of them", async () => {
     expect(withOnes.length).toBeGreaterThanOrEqual(16);
     for (const a of withOnes) {
       const n = chartNo1s(a);
       const ones = n === 1 ? "1 No. 1" : `${n} No. 1s`;
       const s = await surfaces(a.slug);
-      expect(s.title, a.slug).toBe(`${a.name} Chart History — ${ones} & Chart Peaks`);
+      // "Every Peak" gives way where the name and the count leave no room for it.
+      const full = `${a.name} Chart Positions & History — ${ones}, Every Peak`;
+      expect(s.title, a.slug).toBe(full.length <= 60 ? full : `${a.name} Chart Positions & History — ${ones}`);
+      expect(s.description, a.slug).toContain(` and ${ones}.`);
       expect(s.shareDescription, a.slug).toMatch(new RegExp(`, ${ones.replace(/\./g, "\\.")}\\.$`));
       expect(s.page, a.slug).toContain(`, ${n} of them at No. 1`);
       expect(s.page, a.slug).toContain(`including ${n === 1 ? "1 No. 1 peak" : `${n} No. 1 peaks`}.`);
-      expect(s.artistDescription, a.slug).toContain(` and ${ones} — every figure read at source.`);
+      expect(s.artistDescription, a.slug).toContain(` and ${ones}. Read at source.`);
     }
   });
 });

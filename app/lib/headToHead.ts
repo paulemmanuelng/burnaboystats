@@ -15,13 +15,15 @@
 
 import {
   artistBySlug,
+  BURNA,
   certCount,
   countryCount,
   chartNo1s,
   type AfroArtist,
 } from "../data/afrobeats";
-import { totalAwards, countryCount as burnaCountries } from "../data/certifications";
+import { allItems as burnaReleases, totalAwards, countryCount as burnaCountries } from "../data/certifications";
 import { numberOnes as burnaNo1s } from "../data/charts";
+import { homeCodeFor } from "./certScope";
 
 /** slug → opponent slug. "burna-boy" is not a board slug; it means his own pages. */
 export const HEAD_TO_HEAD: Record<string, string> = {
@@ -107,11 +109,26 @@ export const FAQ_PEER: Record<string, string> = {
   "burna-boy": "wizkid",
 };
 
+/** An artist's certifications from outside Nigeria, the scope /compare opens
+ *  on. `home` is the part of them awarded in the artist's own country, for one
+ *  who isn't Nigerian: South Africa's among Tyla's. Null when there are none. */
+export interface OutsideNigeria {
+  total: number;
+  home: { country: string; total: number } | null;
+}
+
+export function outsideNigeria(a: { country: string; releases: readonly { certs: readonly { c: string }[] }[] }): OutsideNigeria {
+  const codes = a.releases.flatMap((r) => r.certs.map((c) => c.c)).filter((c) => c !== "NG");
+  const home = codes.filter((c) => c === homeCodeFor(a.country)).length;
+  return { total: codes.length, home: home > 0 ? { country: a.country, total: home } : null };
+}
+
 export interface Opponent {
   name: string;
   href: string;
   total: number;
   countries: number;
+  outside: OutsideNigeria;
   no1s: number;
   /** Burna is the site's subject: his cell reads gold and his figures move daily. */
   isBurna: boolean;
@@ -141,6 +158,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
       href: "/certifications",
       total: totalAwards(),
       countries: burnaCountries,
+      outside: outsideNigeria({ country: BURNA.country, releases: burnaReleases }),
       no1s: burnaNo1s,
       isBurna: true,
     };
@@ -156,6 +174,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
     href: `/afrobeats/${o.slug}`,
     total: certCount(o),
     countries: countryCount(o),
+    outside: outsideNigeria(o),
     no1s: chartNo1s(o),
     isBurna: false,
   };
