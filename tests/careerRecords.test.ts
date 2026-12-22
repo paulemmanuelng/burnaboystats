@@ -7,7 +7,7 @@ import { careerStreams } from "../app/data/careerStreams";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
-import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
+import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, festivalName, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
 import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/career";
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
@@ -311,12 +311,12 @@ describe("career records: the feed", () => {
     expect(careerFeed("nobody")).toBeNull();
   });
 
-  it("every career page's search title fits in 60 characters and its description in 160, for every artist", () => {
+  it("every career page's search title fits in 60 characters and its description in 155, for every artist", () => {
     for (const c of all) {
       for (const [part, s] of Object.entries(careerFeed(c.slug)!.data.seo)) {
         if (!s) continue;
         expect(s.title.length, `${c.slug} ${part}: ${s.title}`).toBeLessThanOrEqual(60);
-        expect(s.description.length, `${c.slug} ${part}: ${s.description}`).toBeLessThanOrEqual(160);
+        expect(s.description.length, `${c.slug} ${part}: ${s.description}`).toBeLessThanOrEqual(155);
       }
     }
   });
@@ -350,20 +350,35 @@ describe("career records: the feed", () => {
     expect(n["brands-honours"]).toBe(feed.brandsHonours!.deals.length + feed.brandsHonours!.honours.length);
   });
 
+  // Some rows of the data give a festival's edition and some don't: Ayra
+  // Starr's "Wireless Festival 2024" and "Wireless Festival" were counted as two
+  // festivals until 22 Dec 2026, which her page's title would have repeated.
+  it("a festival played in two years is one festival, whether or not its data gives the year", () => {
+    expect(["Wireless Festival 2024", "2024 Wireless Festival", "Wireless Festival"].map(festivalName)).toEqual(Array(3).fill("Wireless Festival"));
+    // A number that is part of the name stays.
+    expect(["Stadium 5000", "1000 Drums Festival"].map(festivalName)).toEqual(["Stadium 5000", "1000 Drums Festival"]);
+    for (const c of all) {
+      const f = careerFeed(c.slug)!.data.festivals;
+      if (!f) continue;
+      for (const r of [...f.rows, ...(f.unplayed ?? [])]) expect(r.under, `${c.slug} ${r.date.iso}`).not.toMatch(/^(?:19|20)\d{2} | (?:19|20)\d{2}$/);
+      expect(f.count, c.slug).toBe(new Set(f.rows.map((r) => r.under)).size);
+    }
+  });
+
   it("the parts are the schema's, in the order their tiles stand", () => {
     expect(feed.parts.map((p) => p.key)).toEqual([...CAREER_PARTS]);
     expect(Object.keys(feed.seo)).toEqual(["hub", ...CAREER_PARTS]);
     for (const p of feed.parts) expect(feed.seo[p.key], p.key).toBeTruthy();
   });
 
-  // What a search result shows before it cuts: about 60 and 160 characters.
+  // What a search result shows before it cuts: about 60 and 155 characters.
   it("every page has its own search title and description, short enough to be shown whole", () => {
     const seos = Object.values(feed.seo).map((s) => s!);
     expect(new Set(seos.map((s) => s.title)).size).toBe(seos.length);
     expect(new Set(seos.map((s) => s.description)).size).toBe(seos.length);
     for (const s of seos) {
       expect(s.title.length, s.title).toBeLessThanOrEqual(60);
-      expect(s.description.length, s.description).toBeLessThanOrEqual(160);
+      expect(s.description.length, s.description).toBeLessThanOrEqual(155);
       expect(s.title).toContain("Wizkid");
     }
   });
@@ -416,9 +431,38 @@ describe("career records: the feed", () => {
     expect(upcoming("2026-12-17")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-18")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-19")).toEqual(["unconfirmed"]);
-    expect(careerFeed("wizkid", "2026-12-18")!.data.seo.tours!.description).toContain("with the next show");
-    expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).toContain("with the next show");
-    expect(careerFeed("wizkid", "2026-12-25")!.data.seo.tours!.description).not.toContain("with the next show");
+  });
+
+  // It said "with the next show" up to the day itself until 22 Dec 2026. A
+  // result outlives the day it was read, so the line speaks only of dates more
+  // than two weeks off, and says how many there are: one, or more than one.
+  it("the tour page's description has dates still to come only while they are more than two weeks off", () => {
+    const seen = new Set<string>();
+    for (const c of all) {
+      for (const today of ["2026-12-01", "2026-12-22", "2027-01-15", "2027-06-24", "2027-06-25", "2027-06-26", "2099-01-01"]) {
+        const { tours, seo } = careerFeed(c.slug, today)!.data;
+        if (!tours) continue;
+        const twoWeeksOn = new Date(Date.parse(today) + 14 * 86_400_000).toISOString().slice(0, 10);
+        const ahead = [...tours.tours, tours.others, tours.guests].flatMap((l) => l?.unplayed ?? []).filter((r) => r.status === "upcoming" && r.date.iso > twoWeeksOn).length;
+        const said = /(a date|the dates) still to come/.exec(seo.tours!.description)?.[1] ?? "none";
+        expect(said, `${c.slug} on ${today}: ${seo.tours!.description}`).toBe(ahead === 0 ? "none" : ahead === 1 ? "a date" : "the dates");
+        seen.add(said);
+      }
+    }
+    expect(seen).toContain("none");
+  });
+
+  it("a show that wasn't played says the venue it was announced for, wherever its record has one", () => {
+    let venues = 0;
+    for (const c of all) {
+      const { tours, festivals } = careerFeed(c.slug)!.data;
+      const rows = [...(tours ? [...tours.tours, tours.others, tours.guests] : []), festivals].flatMap((l) => l?.unplayed ?? []);
+      const sent = rows.map((r) => `${r.date.iso} ${r.venue ?? "-"}`).sort();
+      const held = c.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      expect(sent, c.slug).toEqual(held);
+      venues += rows.filter((r) => r.venue).length;
+    }
+    expect(venues).toBeGreaterThan(0);
   });
 
   it("the timeline holds every first, every album and the moments no other list has, each once", () => {

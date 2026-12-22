@@ -16,6 +16,7 @@ import { isIssuerMarker } from "../../lib/certs";
 import { plaqueMarker } from "../../lib/issuerMarker";
 import { pageMetadata, CANONICAL_ORIGIN, datasetJsonLd } from "../../lib/seo";
 import { artistFaqs, faqJsonLd } from "../../lib/boardFaqs";
+import { artistDescription } from "../../lib/boardSnippets";
 import { tierOf, type Release, type Country } from "../../data/certifications";
 import { opponentOf } from "../../lib/headToHead";
 import { compareWithLinks } from "../../lib/comparePairs";
@@ -34,12 +35,10 @@ import {
   type AfroArtist,
   countryMeta,
   chartCountryMeta,
-  plaqueLabel,
   chartEntries,
   chartTerritories,
   chartNo1s,
   chartGlobalsClause,
-  topAward,
   offRegisterPhrase,
   offRegisterHold,
   offRegisterCount,
@@ -85,10 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ artist: s
         }`
       : `${a.name} — The Afrobeats Board`,
     description: a.swept
-      ? `${a.name}: ${count(certCount(a), "certification", "certifications")} across ${count(countryCount(a), "country", "countries")}, topped by ${topAward(a) ? plaqueLabel(topAward(a)!) : "a plaque"}, plus ${count(chartEntries(a), "official chart entry", "official chart entries")}${
-          // No "and 0 No. 1s" for an artist without one (Oxlade, Tiwa Savage).
-          chartNo1s(a) ? ` and ${count(chartNo1s(a), "No. 1", "No. 1s")}` : ""
-        } — every figure read at source.`
+      ? artistDescription(a)
       : `${a.name} on The Afrobeats Board. The certification and chart registers are scheduled to be read at source — no figures are published here until they are.`,
     path: `/afrobeats/${a.slug}`,
     shareTitle: `${a.name} — The Afrobeats Board`,

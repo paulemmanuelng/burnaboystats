@@ -143,7 +143,7 @@ describe("South Africa counts each plaque once", () => {
     // Each holder's line still prints its own figure.
     for (const l of za.lines) expect(t, l.artist.name).toContain(l.units.toLocaleString("en-US"));
     const copy = countryCopy(za);
-    expect(copy.description).toContain("8 artists, 41 plaques, at least 2,850,000 certified units.");
+    expect(copy.description).toContain("8 of the Board's 20 Afrobeats artists hold 41 certifications in South Africa, at least 2,850,000 certified units.");
     expect(copy.sub).toBe("8 artists · 41 plaques · at least 2,850,000 units");
   });
 
@@ -560,19 +560,19 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     const uk = countryCopy(priceCountry("UK"));
     // 672 -> 678 and +1,387,500 on 14 Nov 2026: TurnTable's own articles (Paul's
     // ruling) — six new Nigerian records and three upgrades (the test above).
-    expect(ng.description).toContain("20 artists, 678 plaques, at least 72,037,500 certified units.");
+    expect(ng.description).toContain("All 20 of the Board's Afrobeats artists hold 678 TurnTable certifications in Nigeria, at least 72,037,500 certified units.");
     // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
     // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
-    expect(uk.description).toContain("17 artists, 95 plaques, at least 41,820,000 certified units.");
-    // Live, 5 Oct 2026 (curl; debug pass C-01/D-01).
-    expect(ng.description).not.toContain("675 plaques, at least 71,050,000");
+    expect(uk.description).toContain("17 of the Board's 20 Afrobeats artists hold 95 BPI certifications in the United Kingdom, at least 41,820,000 units.");
+    // Live, 5 Oct 2026 (curl; debug pass C-01/D-01): 675 plaques, 71,050,000.
+    expect(ng.description).not.toMatch(/\b675\b|71,050,000/);
     // The UK's shipped figure (94 / 41,620,000 on 4 Oct) counted "Sungba" and
     // "Sungba (Remix)" as two records. Since 13 Nov 2026 the true figure is
     // 94 / 41,620,000 by coincidence ("Sekkle Down" UK Silver joined), and since
     // 13 Dec 2026 it is 95 / 41,820,000 ("Playboy" UK Silver joined), so the
     // control is the same double count on today's records: one more plaque and
     // one more 200,000-unit Silver.
-    expect(uk.description).not.toContain("96 plaques, at least 42,020,000");
+    expect(uk.description).not.toMatch(/\b96\b|42,020,000/);
     const hub = countryBoards().reduce((n, b) => n + b.plaques, 0);
     // 1,240 until "Dynamite" was one Nigerian record (5 Oct 2026, compareIn-01).
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water"

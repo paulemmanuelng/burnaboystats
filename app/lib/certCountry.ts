@@ -63,6 +63,7 @@ import type { ExactUnits } from "../data/certThresholds";
 import { SHARED_RECORDS } from "../data/sharedRecords";
 import { isBilledFirst } from "../data/songRoles";
 import { siteHref } from "./faveiqMove";
+import { andList, BOARD_DESCRIPTION_MAX, counted, firstThatFits, TITLE_MAX } from "./searchSnippets";
 
 /** One release's highest plaque in this country, priced. */
 export interface CountryPlaque {
@@ -622,41 +623,88 @@ export function pricingPhrase(board: CountryBoard, own = "own thresholds"): stri
  *  the page's subject. */
 export const bodyOwner = (body: string): string => body.replace(/\s*\([^)]*\)$/, "");
 
+/** The two bodies best known by name: their countries' titles say it. */
+const BODY_IN_TITLE: ReadonlySet<string> = new Set(["US", "UK"]);
+
 /**
  * Title, description and share copy for one country page, from the live
- * figures. Lengths sit inside Google's display limits for every one of the boards
- * — the post-build gate (scripts/check-seo.mjs) reads them off the rendered
- * HTML, and tests/compareCountry.test.ts checks them before the build runs.
+ * figures: the fullest wording first, and a last one that always fits
+ * (lib/searchSnippets).
+ *
+ * The title and the description read the country's OWN body's table,
+ * `programs[0]`, as marketLeader does: RIAA Latin's units are never added to
+ * RIAA's (engine rule 5). The share card's line keeps the page's totals. The
+ * body is named only where it awarded every plaque in that table, since South
+ * Africa's and Turkey's hold a label's own awards too, and never beside a
+ * country already in its name ("IFPI Denmark").
  */
 export function countryCopy(board: CountryBoard) {
   const n = (x: number) => x.toLocaleString("en-US");
   const where = board.inSentence;
-  const long = `Certified Units in ${where} — Afrobeats Artists Ranked`;
-  const plaques = `${n(board.plaques)} plaque${board.plaques === 1 ? "" : "s"}`;
-  const artists = `${board.artists} artist${board.artists === 1 ? "" : "s"}`;
-  const priced = pricingPhrase(board);
-  const title = long.length <= 60 ? long : `Certified Units in ${where}`;
+  const body = bodyOwner(board.body);
+  const head = BODY_IN_TITLE.has(board.code) ? `Afrobeats ${body} Certifications — ${board.name}` : `Afrobeats Certifications in ${where}`;
   // Features off, in a market certified on features alone (emptyBoardWords).
   if (board.plaques === 0)
     return {
-      title,
+      title: head,
       description: `Every Afrobeats plaque awarded in ${where} is a featured appearance, and featured appearances are off here.`,
       sub: "no lead credits certified here",
     };
+
+  const own = board.programs[0];
+  const artists = own.lines.length;
+  const lead = marketLeader(board);
+  const features = board.options.includeFeatures;
+  const roster = comparableArtists.length;
+  // With features off the counts are of lead credits alone: the title leaves
+  // them out, and the description says so.
+  const title = !features
+    ? head
+    : BODY_IN_TITLE.has(board.code)
+      ? firstThatFits([`${head}, ${counted(artists, "Artist", "Artists")}`, head], TITLE_MAX)
+      : firstThatFits(
+          [`${head} — ${counted(artists, "Artist", "Artists")}, ${counted(own.plaques, "Plaque", "Plaques")}`, `${head} — ${counted(artists, "Artist", "Artists")}`, head],
+          TITLE_MAX,
+        );
+
+  const byBody = own.lines.every((l) => l.plaqueList.every((p) => !p.body));
+  const certs = own.plaques === 1 ? "certification" : "certifications";
+  const priced = own.notCounted > 0 ? `, ${n(own.plaques - own.notCounted)} of them priced` : "";
+  const units = `at least ${n(own.units)}`;
+  const names = own.lines.map((l) => l.artist.name);
+  const none = `${body} publishes no unit level, so none is priced.`;
+
+  // One artist holds them all: who it is matters more than a count of one.
+  const sole = `${names[0]} holds ${n(own.plaques)} ${certs} in ${where}`;
+  const only = `the only one of the Board's ${n(roster)} Afrobeats artists with one there`;
+
+  const who = artists === roster ? `All ${n(roster)} of the Board's Afrobeats artists hold` : `${n(artists)} of the Board's ${n(roster)} Afrobeats artists hold`;
+  const held = `${who} ${n(own.plaques)} ${byBody ? `${body} ` : ""}${certs}${byBody && body.includes(where) ? "" : ` in ${where}`}`;
+  const leads =
+    lead.kind === "one"
+      ? `${lead.artist.name} leads with ${n(lead.units)}`
+      : lead.kind === "level"
+        ? `${andList(lead.artists.map((a) => a.name))} are level on ${n(lead.units)}`
+        : "";
+
+  const wordings =
+    lead.kind === "none"
+      ? artists === 1
+        ? [`${sole}: ${only}. ${none}`, `${sole}. ${none}`, `${sole}.`]
+        : [`${who} certifications in ${where}: ${andList(names)}. ${none}`, `${held}. ${none}`, `${held}.`]
+      : artists === 1
+        ? [`${sole}${priced}, ${units} certified units: ${only}.`, `${sole}${priced}, ${units} units: ${only}.`, `${sole}${priced}, ${units} certified units.`]
+        : [
+            `${held}${priced}, ${units} certified units. ${leads}.`,
+            `${held}${priced}, ${units} units. ${leads}.`,
+            `${held}${priced}. ${leads} certified units.`,
+            `${held}${priced}, ${units} certified units.`,
+          ];
   return {
     title,
-    description: priced
-      ? board.notCounted > 0
-        ? // Some plaques here have no published level (Turkey since 18 Dec 2026: Tyla's
-          // "Jump" Platinum), so the line says how many were priced, not "every".
-          `Every Afrobeats plaque awarded in ${where} — ${artists}, ${plaques}; ` +
-          `${n(board.plaques - board.notCounted)} priced at ${priced}, at least ${n(board.units)} certified units.`
-        : `Every Afrobeats plaque awarded in ${where}, priced at ${priced} — ` +
-          `${artists}, ${plaques}, at least ${n(board.units)} certified units.`
-      : `Every Afrobeats plaque awarded in ${where}, listed, not priced: ${board.body} publishes ` +
-        `no unit threshold — ${artists}, ${plaques}.`,
+    description: firstThatFits(features ? wordings : wordings.map((w) => `On lead credits: ${w}`), BOARD_DESCRIPTION_MAX),
     /** The share card's second line. */
-    sub: `${artists} · ${plaques} · ${board.counted ? `at least ${n(board.units)} units` : "not priceable"}`,
+    sub: `${counted(board.artists, "artist", "artists")} · ${counted(board.plaques, "plaque", "plaques")} · ${board.counted ? `at least ${n(board.units)} units` : "not priceable"}`,
   };
 }
 
@@ -705,21 +753,42 @@ export function marketLeader(board: CountryBoard): MarketLeader {
     : { kind: "one", artist: top.artist, units: top.units };
 }
 
+/** The three countries the index names a leader for, as its sentence says them. */
+const INDEX_LEADERS: readonly (readonly [code: string, where: string])[] = [
+  ["US", "in the United States"],
+  ["NG", "in Nigeria"],
+  ["UK", "in the UK"],
+];
+
 /**
  * The same for the index of those pages: /compare/in, and the index as the
  * query reaches it — /compare?mode=country, the By-country segment's link with
  * features off (&feat=0), or a slug that names no market. Those kept the hub's
  * "Compare Certified Units — Burna Boy vs Wizkid & More" over a "Certified
  * units by country" h1 (V-compareA-11, full-site debug of 5 Oct 2026); the
- * route and the query now read this one copy.
+ * route and the query now read this one copy. Each country named reads its own
+ * page's leader (marketLeader), a level top names everyone level, and a country
+ * with nothing priced is left out.
  */
 export function countryIndexCopy() {
+  const codes = certCountryCodes();
+  const leaders = INDEX_LEADERS.flatMap(([code, where]) => {
+    const lead = codes.includes(code) ? marketLeader(priceCountry(code)) : { kind: "none" as const };
+    if (lead.kind === "none") return [];
+    return [`${lead.kind === "one" ? lead.artist.name : andList(lead.artists.map((a) => a.name))} ${where}`];
+  });
+  const named = leaders.length ? `: ${leaders.join(", ")}` : "";
+  const roster = comparableArtists.length;
   return {
-    title: "Certified Units by Country — Afrobeats Artists",
-    // Not "every plaque priced at that country's own body's threshold": Greece's
-    // are priced at IFPI's June 2013 level and Colombia's not at all, as their
-    // own pages say (debug pass, 5 Oct 2026).
-    description: `Where Afrobeats is certified: ${certCountryCodes().length} markets, each plaque priced at the threshold its country page names, artists ranked market by market.`,
+    title: firstThatFits([`Top-Certified Afrobeats Artists by Country — ${codes.length} Rankings`, "Top-Certified Afrobeats Artists by Country"], TITLE_MAX),
+    description: firstThatFits(
+      [
+        `Who leads in each country that has certified any of the Board's ${roster} Afrobeats artists${named}.`,
+        `Who leads in each country that has certified the Board's Afrobeats artists${named}.`,
+        `Who leads in each country that has certified any of the Board's ${roster} Afrobeats artists.`,
+      ],
+      BOARD_DESCRIPTION_MAX,
+    ),
     shareTitle: "Certified units by country",
     shareDescription: "One market, every artist — priced market by market.",
   };

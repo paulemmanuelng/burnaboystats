@@ -101,8 +101,11 @@ describe("a board that holds nothing: features off, where every certification is
     expect(off.description).toBe("Every Afrobeats plaque awarded in Finland is a featured appearance, and featured appearances are off here.");
     expect(off.sub).toBe("no lead credits certified here");
     const on = countryCopy(priceCountry("FI", { includeNigeria: true, includeFeatures: true }));
-    expect(on.title).toBe(off.title);
-    expect(on.description).toBe("Every Afrobeats plaque awarded in Finland, priced at IFPI Finland's own thresholds — 1 artist, 1 plaque, at least 120,000 certified units.");
+    // Nothing to count with features off, so the title has no figure then.
+    expect(off.title).toBe("Afrobeats Certifications in Finland");
+    expect(on.title).toBe(`${off.title} — 1 Artist, 1 Plaque`);
+    expect(on.description).toBe("Wizkid holds 1 certification in Finland, at least 120,000 certified units: the only one of the Board's 20 Afrobeats artists with one there.");
+    expect(on.sub).toBe("1 artist · 1 plaque · at least 120,000 units");
   });
 
   it("with features on, the page counts it and names him", async () => {

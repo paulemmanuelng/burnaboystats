@@ -19,6 +19,9 @@
 /** What the post-build gate allows (scripts/check-seo.mjs). */
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 160;
+/** The Board's pages keep their descriptions to this, five inside the gate: a
+ *  result cuts by width, and these lines are mostly names and figures. */
+export const BOARD_DESCRIPTION_MAX = 155;
 
 /** The first candidate inside `max` characters; the last is the floor. */
 export function firstThatFits(candidates: string[], max: number): string {
@@ -32,7 +35,11 @@ export const longDate = (iso: string) => {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 };
 
-const andList = (xs: string[]) =>
+/** "1 placement", "2,070 placements". */
+export const counted = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+
+/** "a", "a and b", "a, b and c". */
+export const andList = (xs: readonly string[]) =>
   xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 
 /* ── Home ─────────────────────────────────────────────────────────────── */

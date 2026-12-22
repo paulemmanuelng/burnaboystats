@@ -355,10 +355,11 @@ const careerCountry = obj({ name: str, flag: str });
 const careerSource = obj({ name: str, url: str });
 /** A show that was played. */
 const careerShow = obj({ date: careerDate, city: str, country: careerCountry, under: str, tag: nullable(oneOfValues("sold-out", "headlined")) }, ["city", "under"]);
-/** One that wasn't: what became of it, and the source that says so. */
+/** One that wasn't: where it was announced for, what became of it, and the
+ *  source that says so. */
 const careerUnplayed = obj(
-  { date: careerDate, city: str, country: careerCountry, under: str, status: oneOfValues("upcoming", "cancelled", "postponed", "absent", "unconfirmed"), source: careerSource },
-  ["city", "under"],
+  { date: careerDate, city: str, country: careerCountry, under: str, venue: str, status: oneOfValues("upcoming", "cancelled", "postponed", "absent", "unconfirmed"), source: careerSource },
+  ["city", "under", "venue"],
 );
 /** A list of shows: the ones played, and the rest where there are any. */
 const careerShows = (more: Record<string, Schema>): Schema => obj({ ...more, rows: arr(careerShow), unplayed: arr(careerUnplayed) }, ["unplayed"]);

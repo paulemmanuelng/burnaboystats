@@ -59,6 +59,7 @@ import { wholePercents } from "../wholePercents";
 import { boardRegisterBodies, dataLineFor } from "../provenanceSpecs";
 import { artistFaqs } from "../boardFaqs";
 import { andMore, topBody, topPlatform } from "../boardNotes";
+import { artistDescription } from "../boardSnippets";
 import { compareWithLinks } from "../comparePairs";
 import { FAQ_PEER } from "../headToHead";
 import { showsHrefFor } from "../showsBoard";
@@ -327,7 +328,7 @@ export function artistFeed(slug: string) {
       ? `${a.name} Certifications — ${count(certCount(a), "Plaque", "Plaques")} in ${countryCount(a)} ${countryCount(a) === 1 ? "Country" : "Countries"}`
       : `${a.name} — The Afrobeats Board`,
     description: a.swept
-      ? `${a.name}: ${count(certCount(a), "certification", "certifications")} across ${count(countryCount(a), "country", "countries")}, topped by ${top ? plaqueLabel(top) : "a plaque"}, plus ${count(chartEntries(x), "official chart entry", "official chart entries")}${chartNo1s(x) ? ` and ${count(chartNo1s(x), "No. 1", "No. 1s")}` : ""} — every figure read at source.`
+      ? artistDescription(a, x)
       : `${a.name} on The Afrobeats Board. The certification and chart registers are scheduled to be read at source — no figures are published here until they are.`,
     shareTitle: `${a.name} — The Afrobeats Board`,
     shareDescription: a.swept

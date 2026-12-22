@@ -28,6 +28,7 @@ import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { comparableArtists, unitsForCert } from "../app/lib/certUnits";
 import { countryBoards } from "../app/lib/certCountry";
 import { liveTitleRows } from "../app/lib/liveChartMeta";
+import { longDate } from "../app/lib/searchSnippets";
 import { LIVE_BOARDS } from "../app/data/liveBoards";
 import { songCardStats, albumCardStats } from "../app/lib/musicCards";
 import { cardSig } from "../app/lib/boardCards";
@@ -155,11 +156,29 @@ describe("the /compare share cards claim only the pricing the data supports", ()
 describe("a live page's description and share card read the same rows", () => {
   const description = async (slug: string) => String((await liveMetadata({ params: Promise.resolve({ artist: slug }) })).description);
 
-  it("Seyi Vibez: the description's SWAGUU count is the card's", async () => {
-    const seyi = LIVE_BOARDS.find((b) => b.slug === "seyi-vibez")!;
-    const top = liveTitleRows(seyi.releases)[0];
-    const d = await description("seyi-vibez");
-    expect(d).toContain(`led by “${top.title}”, best No. ${top.best}, on ${top.reach} chart`);
+  // It held Seyi Vibez's alone until 22 Dec 2026. The lead's best place and its
+  // charts, then the lead itself, give way when a title is too long for the
+  // line, so each is held wherever it is said and must be said wherever it fits.
+  it("every description's lead, best position and charts are the card's first row", async () => {
+    let named = 0;
+    for (const b of LIVE_BOARDS) {
+      const charting = liveTitleRows(b.releases);
+      const [top] = charting;
+      if (!top) continue;
+      const d = await description(b.slug);
+      // Alone, a release leads nothing: the placements are "with" it.
+      const by = charting.length > 1 ? ", led by “" : ", with “";
+      const lead = `${by}${top.title}”`;
+      const figures = `: best No. ${top.best}, on ${top.reach.toLocaleString("en-US")} chart${top.reach === 1 ? "" : "s"}.`;
+      const head = d.split(by)[0].replace(/\.$/, "");
+      // The day ends the first half, so a lead worded another way is not passed over.
+      expect(head.endsWith(` on ${longDate(b.updated)}`), `${b.slug}: ${d}`).toBe(true);
+      if (`${head}${lead}${figures}`.length <= 155) {
+        expect(d, b.slug).toContain(`${lead}${figures}`);
+        named += 1;
+      } else expect(d, b.slug).toBe(`${head}${`${head}${lead}.`.length <= 155 ? lead : ""}.`);
+    }
+    expect(named).toBeGreaterThan(0);
   });
 
   it("ties go to the better position on both, so Ruger's lead is the card's first row", () => {
@@ -183,15 +202,22 @@ describe("a live page's description and share card read the same rows", () => {
     ]);
   });
 
-  it("every description counts placements as placements, inside 160 characters", async () => {
+  // And as the snapshot's own day has them, in the past: a result can show the
+  // line weeks after the snapshot, so "right now" beside its figures went.
+  it("every description counts placements as placements, on the snapshot's day, inside 155 characters", async () => {
+    const wrong = /is on \d+ platform charts|right now/;
     for (const b of LIVE_BOARDS) {
       const d = await description(b.slug);
-      expect(d.length, b.slug).toBeLessThanOrEqual(160);
-      expect(d, b.slug).not.toMatch(/is on \d+ platform charts/);
-      expect(d, b.slug).toMatch(/has \d+ placements? on platform charts/);
+      expect(d.length, b.slug).toBeLessThanOrEqual(155);
+      expect(d, b.slug).not.toMatch(wrong);
+      expect(d, b.slug).toMatch(b.placements === 0 ? /had no placement on a platform chart on / : /had [\d,]+ placements? on platform charts /);
+      if (b.placements > 0) expect(d, b.slug).toContain(` had ${b.placements.toLocaleString("en-US")} placement`);
+      expect(d, b.slug).toContain(` on ${longDate(b.updated)}`);
     }
-    // Negative control: Wizkid's description as it read on 5 Oct 2026.
-    expect("Wizkid is on 281 platform charts in 64 countries right now").toMatch(/is on \d+ platform charts/);
+    // Negative controls: Wizkid's description as it read on 5 Oct 2026, and on
+    // 21 Dec 2026.
+    expect("Wizkid is on 281 platform charts in 64 countries").toMatch(wrong);
+    expect("Wizkid has 336 placements on platform charts in 62 countries right now").toMatch(wrong);
   });
 
   it("the live card draws three title rows, not four", () => {

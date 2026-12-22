@@ -12,6 +12,7 @@ import ArtistSwitcher from "../../../components/ArtistSwitcher";
 import { artistPageSegments } from "../../../lib/artistPages";
 import { liveBoardFor } from "../../../data/liveBoards";
 import { lastUpdated } from "../../../lib/api";
+import { chartsSnippet } from "../../../lib/boardSnippets";
 import { pageMetadata, datasetJsonLd } from "../../../lib/seo";
 import { numberOnes as burnaNo1s, chartEntryCount as burnaEntries } from "../../../data/charts";
 import {
@@ -36,13 +37,9 @@ const sourceClause = chartSourceClause;
 /** The No. 1 clause, or nothing. Oxlade and Tiwa Savage (25 Sep 2026) were
  *  the first board artists with no chart No. 1, and the templates printed the
  *  zero: "Oxlade Chart History — 0 No. 1s & Chart Peaks", "including 0 No. 1
- *  peaks", "0 of them at No. 1". A count that is zero is left out of the prose;
- *  the stat grid still shows it as a figure. Artists with a No. 1 read exactly
- *  as before. */
-const chartTitle = (a: AfroArtist) => {
-  const n = chartNo1s(a);
-  return n ? `${a.name} Chart History — ${count(n, "No. 1", "No. 1s")} & Chart Peaks` : `${a.name} Chart History & Chart Peaks`;
-};
+ *  peaks", "0 of them at No. 1". A count that is zero is left out of the prose
+ *  (the title and description's too: lib/boardSnippets.ts); the stat grid still
+ *  shows it as a figure. */
 const no1Tail = (n: number, one: string, many: string, lead: string) => (n ? `${lead}${count(n, one, many)}` : "");
 const ofThemAtNo1 = (n: number) => (n ? `, ${n} of them at No. 1` : "");
 
@@ -57,8 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ artist: s
   const a = artistBySlug(slug);
   if (!a) return {};
   return pageMetadata({
-    title: chartTitle(a),
-    description: `Every ${a.name} official chart peak worldwide — ${count(chartEntries(a), "entry", "entries")} across ${count(chartTerritories(a), "territory", "territories")}, read from ${sourceClause(a, true)}.`,
+    ...chartsSnippet(a),
     path: `/afrobeats/${a.slug}/charts`,
     shareTitle: `${a.name} — Official Chart Peaks`,
     shareDescription: `${count(chartEntries(a), "entry", "entries")}, ${count(chartTerritories(a), "territory", "territories")}${no1Tail(chartNo1s(a), "No. 1", "No. 1s", ", ")}.`,

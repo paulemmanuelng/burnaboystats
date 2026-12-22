@@ -145,9 +145,9 @@ describe("Tyla's headline, on every surface that prints it", () => {
     expect(html).not.toContain("3× Diamond · Epic Records");
   }, 60_000);
 
-  it("meta description: topped by 2× Diamond", async () => {
+  it("meta description: topped by 2× Diamond, and in Brazil, not Turkey", async () => {
     const meta = await artistMetadata({ params: Promise.resolve({ artist: "tyla" }) });
-    expect(String(meta.description)).toContain("topped by 2× Diamond,");
+    expect(String(meta.description)).toContain(", topped by 2× Diamond in Brazil,");
     expect(String(meta.description)).not.toContain("3× Diamond");
   }, 60_000);
 
