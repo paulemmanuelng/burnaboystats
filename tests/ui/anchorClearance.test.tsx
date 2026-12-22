@@ -35,6 +35,13 @@ import { GROUPS, faqs } from "../../app/data/faqs";
 import PairPage from "../../app/compare/[pair]/page";
 import { decl, read, rules } from "../fixtures/cssRules";
 
+// Africa's Biggest is the longest page drawn here: 3 to 5 s a layout with the
+// file on its own, so vitest's 5 s default fails it on time alone when the
+// machine is busy (16 s at worst, with other builds running).
+// The limit is raised here, per file, never with --testTimeout on the CLI:
+// a CLI flag would hide every other slow test from the CI-style gate.
+vi.setConfig({ testTimeout: 30_000 });
+
 /**
  * anchorClearance (Job 4 · J4-6; the design response's test): every [id]
  * under a dock has a scroll-margin-top at least the dock's bottom + 12, and
