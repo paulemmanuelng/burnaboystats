@@ -186,6 +186,9 @@ function evidenceFor(path: string): string[] {
   // Both pages print chart rows, re-read in the board's last chart sweep
   // ("Last re-read in the board's chart sweep of 2 October 2026").
   if (artist) dates.push(AFROBEATS_LAST_CHART_SWEEP);
+  // The artist's own page also asks and answers questions, so new words on
+  // every artist's page date it, and not the charts page (22 Dec 2026).
+  if (artist && path === `/afrobeats/${artist.slug}`) dates.push(PAGE_WORDS_ON.artists);
   return dates.filter((d): d is string => Boolean(d));
 }
 
