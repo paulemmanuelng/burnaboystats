@@ -10,8 +10,8 @@ import { plural } from "./plural";
  *
  * The market's name heads the figure's column, one line (Paul, 15 Oct 2026:
  * the picture alone did not say which market it was): the board's own
- * `name`, the name the page title prints ("Certified Units in the United
- * Kingdom"), without the article the title's sentence takes.
+ * `name`, the name the page title prints ("Afrobeats BPI Certifications —
+ * United Kingdom, 17 Artists"), without the article a sentence takes.
  *
  * The figure says which metric it is: "at least {units} certified units",
  * then "{artists} artists · {plaques} plaques", and the top three in units.
