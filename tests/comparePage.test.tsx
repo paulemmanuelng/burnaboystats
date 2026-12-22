@@ -23,7 +23,7 @@ import { winning } from "./fixtures/cssRules";
 import { CERT_THRESHOLDS } from "../app/data/certThresholds";
 import { countryMeta } from "../app/data/afrobeats";
 import { compare, comparableArtists, priceRelease } from "../app/lib/certUnits";
-import { PICKER_FOLD, pickerArtists, pickerReleases } from "../app/lib/comparePicker";
+import { PICKER_FOLD, pickerArtists, pickerReleases, plaqueCount } from "../app/lib/comparePicker";
 
 /**
  * /compare rendered off the query string, the way the server does it.
@@ -412,6 +412,48 @@ describe("the pair pages", () => {
     expect(parsePair("nobody-vs-wizkid")).toBeNull();
     expect(parsePair("burna-boy")).toBeNull();
     expect(featuredPairs().length).toBeGreaterThan(5);
+  });
+
+  // An address is stored for good (22 Dec 2026). It was worked out from the
+  // plaque counts on every build, so an award could turn a live page round:
+  // omah-lay-vs-tyla on 19 Sep 2026, bnxn-vs-tyla on 3 Oct, tems-vs-tyla on 18 Dec.
+  it("every pair's address is stored, once, and is the one its page has", async () => {
+    const { allPairs, pairSlug } = await import("../app/lib/comparePairs");
+    const stored = JSON.parse(readFileSync(join(process.cwd(), "app/data/pairOrder.json"), "utf8")) as string[];
+    const slugs = allPairs().map(([a, b]) => pairSlug(a, b));
+    expect(
+      slugs.filter((s) => !stored.includes(s)),
+      "a comparison with no stored address. Run: npx tsx scripts/build-compare-redirects.mjs, and commit app/data/pairOrder.json with the change",
+    ).toEqual([]);
+    expect(
+      stored.filter((s) => !slugs.includes(s)),
+      "a stored address that no comparison has: an artist left the board or changed slug, or the pair is stored both ways round. Take the line out by hand, and send the old address on if the page was ever out",
+    ).toEqual([]);
+    expect(stored, "one a line, in alphabetical order, as scripts/build-compare-redirects.mjs writes them").toEqual([...new Set(stored)].sort());
+  });
+
+  it("an award changes no address: Tems passing Tyla leaves tyla-vs-tems where it is", async () => {
+    const { allPairs, featuredPairs, pairSlug } = await import("../app/lib/comparePairs");
+    const artist = (slug: string) => comparableArtists.find((a) => a.slug === slug)!;
+    const addresses = () => allPairs().map(([a, b]) => pairSlug(a, b)).sort();
+    const before = addresses();
+    expect(before).toContain("tyla-vs-tems");
+    const featured = featuredPairs().map(([a, b]) => pairSlug(a, b)).sort();
+    const [tems, tyla] = [artist("tems"), artist("tyla")];
+    // One more than she needs, whatever either holds the day this runs.
+    const more = Math.max(plaqueCount(tyla) - plaqueCount(tems), 0) + 1;
+    const releases = tems.releases as (typeof tems.releases)[number][];
+    releases.push({ ...releases[0], title: "A song only this test knows", certs: Array.from({ length: more }, () => releases[0].certs[0]) });
+    try {
+      // The picker sees it: she is listed before Tyla. The old rule went by that
+      // list, and would have moved the page to tems-vs-tyla.
+      const order = pickerArtists().map((a) => a.slug);
+      expect(order.indexOf("tems")).toBeLessThan(order.indexOf("tyla"));
+      expect(addresses()).toEqual(before);
+      expect(featuredPairs().map(([a, b]) => pairSlug(a, b)).sort()).toEqual(featured);
+    } finally {
+      releases.pop();
+    }
   });
 
   it("the checked-in reverse-order redirects match the data", async () => {

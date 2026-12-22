@@ -3,9 +3,9 @@ import { compareStamp, compareView } from "../../../../lib/boardFeeds/compare";
 import { feedBody, feedNotFound, feedResponse } from "../../../../lib/boardFeeds/envelope";
 
 // One head-to-head page (feed spec 4.6): the engine's answer for the pair,
-// prebuilt at deploy for all 190. A pair is canonical in one order (by plaques
-// held); the reversed slug is a 404 here, and FaveIQ redirects it with the
-// index's pairOrder.
+// prebuilt at deploy for all 190. A pair has one address
+// (app/data/pairOrder.json); the reversed slug is a 404 here, and FaveIQ
+// redirects it with the index's pairOrder.
 export const dynamicParams = true;
 export function generateStaticParams() {
   return allPairs().map(([a, b]) => ({ pair: pairSlug(a, b) }));
