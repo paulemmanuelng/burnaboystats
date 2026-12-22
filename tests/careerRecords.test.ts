@@ -703,7 +703,7 @@ describe("career records: the feed", () => {
     expect(feed.figures).toEqual({
       awardsWon: 176,
       awardsNominated: 418,
-      countries: 34,
+      countries: 35,
       firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
     });
@@ -711,8 +711,8 @@ describe("career records: the feed", () => {
     expect(feed.parts.filter((p) => p.key !== "streaming").map((p) => [p.key, p.count])).toEqual([
       ["tours", 5],
       ["biggest-shows", 12],
-      ["places", 34],
-      ["festivals", 69],
+      ["places", 35],
+      ["festivals", 70],
       ["awards", 602],
       ["firsts", 61],
       ["albums", 6],
@@ -728,7 +728,7 @@ describe("career records: the feed", () => {
     expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([73, 88, 393]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([74, 90, 394]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {

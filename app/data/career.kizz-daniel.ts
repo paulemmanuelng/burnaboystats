@@ -594,10 +594,10 @@ export const kizzDanielCareer: Career = {
     { date: "2009", claim: "Makes a first song, Sondoko, featuring Jahbless", source: ["Notion", "https://notion.online/firsts-with-kizz-daniel/"] },
   ],
   screen: [
-    { date: "2023-11", title: "Vevo Ctrl", what: "filmed live session", source: ["BellaNaija", "https://www.bellanaija.com/2023/11/watch-kizz-daniels-vevo-ctrl-performance/"] },
-    { date: "2016-10-09", title: "Coke Studio Africa, season 4", what: "music series", source: ["BellaNaija", "https://www.bellanaija.com/2016/10/the-stage-is-set-coke-studio-4-premieres-on-sunday-october-9th/"] },
-    { date: "2016-07", title: "The Bigger Friday Show", what: "television appearance", source: ["BellaNaija", "https://www.bellanaija.com/2016/07/kiss-daniel-walks-off-after-falling-for-a-prank-on-the-bigger-friday-show/"] },
-    { date: "2016-04-17", title: "Rubbin’ Minds", what: "television interview", source: ["BellaNaija", "https://www.bellanaija.com/2016/04/my-age-is-my-business-kiss-daniel-speaks-on-age-controversy-new-album-more-on-rubbin-minds/"] },
+    { date: "2023-11", title: "Vevo Ctrl", what: "Performed “Anchovy” and “My G”", source: ["BellaNaija", "https://www.bellanaija.com/2023/11/watch-kizz-daniels-vevo-ctrl-performance/"] },
+    { date: "2016-10-09", title: "Coke Studio Africa, season 4", what: "One of the season’s Nigerian acts", source: ["BellaNaija", "https://www.bellanaija.com/2016/10/the-stage-is-set-coke-studio-4-premieres-on-sunday-october-9th/"] },
+    { date: "2016-07", title: "The Bigger Friday Show", what: "Guest on MTV Base’s show", source: ["BellaNaija", "https://www.bellanaija.com/2016/07/kiss-daniel-walks-off-after-falling-for-a-prank-on-the-bigger-friday-show/"] },
+    { date: "2016-04-17", title: "Rubbin’ Minds", what: "Guest of Ebuka Obi-Uchendu, a month before his first album", source: ["BellaNaija", "https://www.bellanaija.com/2016/04/my-age-is-my-business-kiss-daniel-speaks-on-age-controversy-new-album-more-on-rubbin-minds/"] },
   ],
   deals: [
     { date: "2023-10", brand: "Globacom (Glo)", claim: "Globacom named him a brand ambassador in October 2023, with Asake and Chike", source: ["NotJustOk", "https://notjustok.com/news/asake-chike-and-kizz-daniel-bag-ambassadorial-deal-with-globacom/"] },

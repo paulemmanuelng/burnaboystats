@@ -1010,7 +1010,7 @@ export const tiwaSavageCareer: Career = {
     { date: "2021-12", title: "Tonight with Target", what: "Live set on the Lekki bridge in Lagos", source: ["BellaNaija", "https://www.bellanaija.com/2021/12/tiwa-savage-tonight-with-target/"] },
     { date: "2021-09-17", title: "Sex Education", what: "Attention, at the end of season 3’s Lagos episode", source: ["Pulse Nigeria", "https://www.pulse.ng/story/the-nine-nigerian-songs-featured-in-british-tv-series-sex-education-soundtrack-2024081823451927469"] },
     { date: "2021", title: "Coming 2 America", what: "Her song Koroba is in the film and on its soundtrack album", source: ["Afrocritik", "https://afrocritik.com/how-nigerian-music-hollywood/"] },
-    { date: "2020-10", title: "BBC Radio 1Xtra Live 2020", what: "Performed Koroba", source: ["BellaNaija", "https://www.bellanaija.com/2020/10/burna-boy-tiwa-savage-1xtra/"] },
+    { date: "2020-10", title: "BBC Radio 1Xtra Live 2020", what: "Performed “Koroba”", source: ["BellaNaija", "https://www.bellanaija.com/2020/10/burna-boy-tiwa-savage-1xtra/"] },
     { date: "2020-09-01", title: "NPR Tiny Desk (Home) Concert", what: "Dangerous Love, Like and Koroba, filmed at Jazzhole in Lagos", source: ["BellaNaija", "https://www.bellanaija.com/2020/09/tiwa-savage-npr-tiny-desk/"] },
     { date: "2020-08-20", title: "The Tonight Show Starring Jimmy Fallon (NBC)", what: "Performed Dangerous Love, filmed at Eko Atlantic in Lagos", source: ["BellaNaija", "https://www.bellanaija.com/2020/08/tiwa-savage-jimmy-fallon/"] },
     { date: "2020-05", title: "uduX XSwitch", what: "Online performance of some of 2Baba’s songs", source: ["BellaNaija", "https://www.bellanaija.com/2020/05/tiwa-savage-2baba-udux/"] },
@@ -1040,7 +1040,7 @@ export const tiwaSavageCareer: Career = {
   honours: [
     { date: "2023-05-28", claim: "Officer of the Order of the Niger (OON), Federal Government of Nigeria", source: ["BellaNaija", "https://www.bellanaija.com/2023/05/davido-tiwa-savage-ay-victor-osimhen-among-national-honours-2023-recipients-full-list/"] },
     { date: "2022-07-15", claim: "Honorary Doctor of Music, University of Kent", source: ["University of Kent", "https://www.kent.ac.uk/news/kentlife/32062/tiwa-savage-celebrates-honorary-degree"] },
-    { date: "2022-03", claim: "3Music Awards, Ghana’s Top 50 Women in African Music", source: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-shares-list-top-50-women-african-music/"] },
+    { date: "2022-03", claim: "Top 50 Women in African Music, 3Music Awards", source: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-shares-list-top-50-women-african-music/"] },
     { date: "2021-04-15", claim: "Allure cover, Best of Global Beauty issue", source: ["NotJustOk", "https://notjustok.com/news/tiwa-savage-covers-for-allure-magazines/"] },
     { date: "2021-02-21", claim: "Glamour South Africa cover, March 2021", source: ["NotJustOk", "https://notjustok.com/news/tiwa-savage-is-the-cover-girl-for-glamours-march-issue/"] },
     { date: "2021-02", claim: "100 Most Influential Young Nigerians of 2020, Avance Media", source: ["BellaNaija", "https://www.bellanaija.com/2021/02/avance-media-100-most-influential-young-nigerians/"] },

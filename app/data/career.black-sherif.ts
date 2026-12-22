@@ -635,7 +635,7 @@ export const blackSherifCareer: Career = {
   ],
   screen: [
     { date: "2026-11", title: "Telecel Project X Live (TikTok)", what: "A live session of songs and talk on his own channel", source: ["MyJoyOnline", "https://www.myjoyonline.com/black-sherifs-first-telecel-project-x-live-on-tiktok-draws-over-200000-fans/"] },
-    { date: "2025-05-22", title: "A COLORS SHOW", what: "Performed One", source: ["Mixtape Madness", "https://www.mixtapemadness.com/blog/music/black-sherif-performs-on-colors-and-confirms-new-london-birmingham-dates"] },
+    { date: "2025-05-22", title: "A COLORS SHOW", what: "Performed “One”", source: ["Mixtape Madness", "https://www.mixtapemadness.com/blog/music/black-sherif-performs-on-colors-and-confirms-new-london-birmingham-dates"] },
     { date: "2024-05-10", title: "Water & Garri", what: "Kilimanjaro, with Tiwa Savage, on the film’s soundtrack", source: ["Yen", "https://yen.com.gh/entertainment/music/257469-black-sherif-featured-tiwa-savages-ep-water-garri/"] },
     { date: "2023-08", title: "CNN", what: "Interview, filmed at Afro Nation Miami", source: ["Yen", "https://yen.com.gh/entertainment/celebrities/240805-black-sherif-ghanaian-musician-interviewd-by-cnn-talks-music-journey/"] },
     { date: "2023-02-22", title: "Creed III", what: "Soundtrack: Blood, Sweat & Tears, with Bas and Kel-P", source: ["Citi Newsroom", "https://www.citinewsroom.com/2023/02/black-sherif-featured-on-soundtrack-by-j-coles-dream-ville-records-for-hollywood-movie-creed/"] },

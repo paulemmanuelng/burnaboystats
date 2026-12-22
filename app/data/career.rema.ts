@@ -312,6 +312,9 @@ export const remaCareer: Career = {
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
     gmaa22dg: ["DailyGuide Network", "https://dailyguidenetwork.com/stonebwoy-don-jazzy-honoured-at-global-music-awards/"],
+    citypeopl: ["City People", "https://citypeopleonline.com/citypeoplemusicawards-nominees-list-out/"],
+    bellanaij: ["BellaNaija", "https://www.bellanaija.com/2020/11/the-future-africa-awards-2020-winners/"],
+    kost: ["KOST 103.5, iHeartRadio", "https://kost1035.iheart.com/content/2024-03-31-2024-iheartradio-music-awards-see-the-full-list-of-winners"],
     notjustok: ["NotJustOk", "https://notjustok.com/news/2026-afrimma-awards-full-list-of-nominees/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/xtreem-awards-kenya-all-nominees/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-announce-2023-winners/"],
@@ -326,7 +329,7 @@ export const remaCareer: Career = {
     notjustok4: ["NotJustOk", "https://notjustok.com/news/afrimma-2019-when-dallas-stood-still-for-africa-full-winners-list/"],
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/afrimas-2019-full-list-winners/"],
     musicinaf9: ["Music In Africa", "https://musicinafrica.net/magazine/muzikol-music-awards-2020-all-nominees/"],
-    bellanaij: ["BellaNaija", "https://www.bellanaija.com/2020/01/soundcity-mvp-2020-winners/"],
+    bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2020/01/soundcity-mvp-2020-winners/"],
     musicinaf10: ["Music In Africa", "https://musicinafrica.net/magazine/net-honours-2023-all-nominees/"],
     thenet2: ["The NET", "https://thenet.ng/net-honours-class-of-2020/"],
     aeausa: ["African Entertainment Awards USA", "https://aeausa.net/wp-content/uploads/2026/12/AEAUSA-2026-Winners.pdf"],
@@ -345,7 +348,7 @@ export const remaCareer: Career = {
     musicinaf14: ["Music In Africa", "https://musicinafrica.net/node/196741"],
     desiblitz: ["DESIblitz", "https://www.desiblitz.com/content/the-urban-music-awards-2023-nominees"],
     mdundo: ["Mdundo", "https://mdundo.com/news/37802"],
-    bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
+    bellanaij3: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
     notjustok6: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
     theheadie: ["The Headies", "https://theheadies.com/the-three-new-categories-added-to-the-15th-headies/"],
     ozap: ["Puremédias", "https://www.ozap.com/actu/orelsan-aya-nakamura-david-guetta-la-liste-complete-des-nommes-pour-les-nrj-music-awards-2022/622307"],
@@ -421,10 +424,10 @@ export const remaCareer: Career = {
     {
       ceremony: "The Headies",
       results: [
-        { year: 2026, category: "Afrobeats Single of the Year", work: "Fun", won: false, pending: true, from: ["bellanaij2", "notjustok6"] },
-        { year: 2026, category: "Best Male Artiste", won: false, pending: true, from: ["bellanaij2", "notjustok6"] },
-        { year: 2026, category: "Best Recording of the Year", work: "Baby (Is It a Crime)", won: false, pending: true, from: ["bellanaij2", "notjustok6"] },
-        { year: 2026, category: "Headies’ Viewers’ Choice", work: "Baby (Is It a Crime)", won: false, pending: true, from: ["bellanaij2"] },
+        { year: 2026, category: "Afrobeats Single of the Year", work: "Fun", won: false, pending: true, from: ["bellanaij3", "notjustok6"] },
+        { year: 2026, category: "Best Male Artiste", won: false, pending: true, from: ["bellanaij3", "notjustok6"] },
+        { year: 2026, category: "Best Recording of the Year", work: "Baby (Is It a Crime)", won: false, pending: true, from: ["bellanaij3", "notjustok6"] },
+        { year: 2026, category: "Headies’ Viewers’ Choice", work: "Baby (Is It a Crime)", won: false, pending: true, from: ["bellanaij3"] },
         { year: 2022, category: "Digital Artiste of the Year", won: false, from: ["theheadie"] },
         { year: 2019, category: "Headies’ Viewer’s Choice", won: false, from: ["notjus", "en", "thehea", "list", "pulse"] },
         { year: 2019, category: "Next Rated", won: true, from: ["thehea", "notjus", "en", "list", "thehea8", "pulse"] },
@@ -481,7 +484,7 @@ export const remaCareer: Career = {
       results: [
         { year: 2023, category: "African Artist of the Year", won: false, from: ["bellan"] },
         { year: 2023, category: "Male MVP", won: false, from: ["bellan"] },
-        { year: 2020, category: "Song of the Year", work: "Dumebi", won: false, from: ["bellanaij"] },
+        { year: 2020, category: "Song of the Year", work: "Dumebi", won: false, from: ["bellanaij2"] },
         { year: 2020, category: "Best New MVP", won: true, from: ["musici10", "thenat2"] },
         { year: 2020, category: "Listeners’ Choice", work: "Dumebi", won: false, from: ["musici10", "thenat2"] },
         { year: 2023, category: "Best Pop", work: "Calm Down", won: false, from: ["bellan14", "en15"] },
@@ -496,12 +499,12 @@ export const remaCareer: Career = {
       results: [
         { year: 2023, category: "Top Afrobeats Artist", won: false, from: ["vangua", "en6", "list"] },
         { year: 2023, category: "Top Afrobeats Song", work: "Calm Down", won: true, from: ["vangua", "americ", "list"] },
-        { year: 2023, category: "Top Afrobeats Song", work: "Soweto", won: false, from: ["vangua", "list", "list"] },
+        { year: 2023, category: "Top Afrobeats Song", work: "Soweto", won: false, from: ["vangua", "list"] },
         { year: 2023, category: "Top Billboard Global (Excl. U.S.) Song", work: "Calm Down", won: false, from: ["vangua", "en6"] },
         { year: 2023, category: "Top Billboard Global 200 Song", work: "Calm Down", won: false, from: ["vangua", "en6"] },
         { year: 2023, category: "Top Collaboration", work: "Calm Down", won: false, from: ["vangua", "en6", "list"] },
         { year: 2023, category: "Top Radio Song", work: "Calm Down", won: false, from: ["vangua", "en6"] },
-        { year: 2024, category: "Top Afrobeats Artist", won: false, from: ["bellan6", "list", "list"] },
+        { year: 2024, category: "Top Afrobeats Artist", won: false, from: ["bellan6", "list"] },
       ],
     },
     {
@@ -509,7 +512,7 @@ export const remaCareer: Career = {
       results: [
         { year: 2023, category: "Best Music Video", work: "Calm Down", won: false, from: ["etonli", "en8", "list"] },
         { year: 2024, category: "Best African Music Artist", won: false, from: ["iheart", "en9"] },
-        { year: 2024, category: "Best Collaboration", work: "Calm Down (Remix)", won: true, from: ["list"] },
+        { year: 2024, category: "Best Collaboration", work: "Calm Down (Remix)", won: true, from: ["kost"] },
         { year: 2024, category: "Best New Artist (Pop)", won: false, from: ["iheart", "en9"] },
         { year: 2024, category: "Pop Song of the Year", work: "Calm Down", won: false, from: ["iheart", "en9", "list"] },
         { year: 2024, category: "Song of the Year", work: "Calm Down", won: false, from: ["iheart", "en9", "list"] },
@@ -537,16 +540,16 @@ export const remaCareer: Career = {
     {
       ceremony: "City People Music Awards",
       results: [
-        { year: 2019, category: "Best New Act of the Year", won: false, from: ["list"] },
-        { year: 2019, category: "Most Promising Act of the Year", won: false, from: ["list"] },
-        { year: 2019, category: "Revelation of the Year", won: true, from: ["citype", "list", "list"] },
+        { year: 2019, category: "Best New Act of the Year", won: false, from: ["citypeopl", "citype"] },
+        { year: 2019, category: "Most Promising Act of the Year", won: false, from: ["citypeopl", "citype"] },
+        { year: 2019, category: "Revelation of the Year", won: true, from: ["citype", "list"] },
       ],
     },
     {
       ceremony: "The Future Awards",
       results: [
-        { year: 2020, category: "Prize for Music", won: true, from: ["dailyt2", "list", "bellan11", "list"] },
-        { year: 2020, category: "Young Person of the Year", won: false, from: ["list"] },
+        { year: 2020, category: "Prize for Music", won: true, from: ["dailyt2", "list", "bellan11"] },
+        { year: 2020, category: "Young Person of the Year", won: false, from: ["bellan11", "bellanaij"] },
       ],
     },
     {
@@ -573,7 +576,7 @@ export const remaCareer: Career = {
       ceremony: "BET Awards",
       results: [
         { year: 2020, category: "Best New International Act", won: false, from: ["okayaf2", "en2", "bellan2", "list"] },
-        { year: 2025, category: "Best International Act", won: false, from: ["bellan3", "list", "list"] },
+        { year: 2025, category: "Best International Act", won: false, from: ["bellan3", "list"] },
       ],
     },
     {
@@ -628,7 +631,7 @@ export const remaCareer: Career = {
     {
       ceremony: "Edison Awards",
       results: [
-        { year: 2021, category: "Edison Jazz/World: World", work: "Rema Compilation", won: false, from: ["edison", "list", "list"] },
+        { year: 2021, category: "Edison Jazz/World: World", work: "Rema Compilation", won: false, from: ["edison", "list"] },
       ],
     },
     {
@@ -655,7 +658,7 @@ export const remaCareer: Career = {
     {
       ceremony: "MTV Africa Music Awards",
       results: [
-        { year: 2021, category: "Best Male", won: false, from: ["bellan12", "list", "list"] },
+        { year: 2021, category: "Best Male", won: false, from: ["bellan12", "list"] },
       ],
     },
     {
@@ -824,7 +827,7 @@ export const remaCareer: Career = {
     { kind: "history", date: "2023-11", claim: "First winner of Billboard’s Top Afrobeats Song", source: ["OkayAfrica", "https://www.okayafrica.com/burna-boy-and-rema-make-history-at-2023-billboard-music-awards/199478"] },
     { kind: "history", date: "2023-11", claim: "First winner of Best Afrobeats at the MTV EMAs", source: ["THEWILL", "https://thewillnews.com/rema-wins-best-afrobeats-award-at-2023-mtv-emas/"] },
     { kind: "history", date: "2023-10-17", claim: "Most weeks on the Billboard Hot 100 of any African song: Calm Down, 57", source: ["MyJoyOnline", "https://www.myjoyonline.com/remas-calm-down-falls-off-billboard-hot-100-after-setting-new-record/"] },
-    { kind: "history", date: "2023-10", claim: "Longest-running No. 1 on US Afrobeats Songs", source: ["Wikipedia", "https://en.wikipedia.org/wiki/Calm_Down_(Rema_song)"] },
+    { kind: "history", date: "2023-10", claim: "Longest-running No. 1 on US Afrobeats Songs", source: ["Billboard, on Yahoo", "https://www.yahoo.com/entertainment/tyla-water-hits-no-1-151726364.html"] },
     { kind: "history", date: "2023-10", claim: "First African to perform at the Ballon d’Or", source: ["Pulse Nigeria", "https://www.pulse.ng/story/rema-performs-at-2023-ballon-dor-ceremony-2024072619472712789"] },
     { kind: "history", date: "2023-09-11", claim: "First song led by an African artist past 1 billion streams on Spotify: Calm Down, with Selena Gomez", source: ["Spotify", "https://newsroom.spotify.com/tag/calm-down/"] },
     { kind: "career", date: "2023-05-09", claim: "First No. 1 in Nigeria as lead artist: Charm, straight in at the top", source: ["The NATIVE", "https://thenativemag.com/turntable-top-100-asake-230-2/"] },

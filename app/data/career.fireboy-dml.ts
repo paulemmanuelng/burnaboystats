@@ -264,9 +264,9 @@ export const fireboyDmlCareer: Career = {
       results: [
         { year: 2020, category: "Music Album of the Year", work: "Apollo", won: false, from: ["citypeopl"] },
         { year: 2019, category: "Popular Song of the Year", work: "Jealous", won: false, from: ["citype2", "citype"] },
-        { year: 2019, category: "Best New Act of the Year", won: false, from: ["citype2", "list", "list"] },
-        { year: 2019, category: "Most Promising Act of the Year", won: true, from: ["citype", "list", "list"] },
-        { year: 2019, category: "Revelation of the Year", won: false, from: ["citype2", "list", "list"] },
+        { year: 2019, category: "Best New Act of the Year", won: false, from: ["citype2", "list"] },
+        { year: 2019, category: "Most Promising Act of the Year", won: true, from: ["citype", "list"] },
+        { year: 2019, category: "Revelation of the Year", won: false, from: ["citype2", "list"] },
       ],
     },
     {
@@ -553,7 +553,7 @@ export const fireboyDmlCareer: Career = {
     { date: "2020-08", claim: "24 (Interlude), his most personal song", source: ["OkayAfrica", "https://www.okayafrica.com/interview-fireboy-dml-gets-deep-personal-with-apollo/151692"] },
     { date: "2020-08", claim: "Airplane Mode, on hiding from fame", source: ["OkayAfrica", "https://www.okayafrica.com/interview-fireboy-dml-gets-deep-personal-with-apollo/151692"] },
     { date: "2019-11", claim: "Debut album with no guest acts", source: ["OkayAfrica", "https://www.okayafrica.com/interview-fireboy-dml-gets-deep-personal-with-apollo/151692"] },
-    { date: "2019-03", claim: "Jealous", source: ["Wikipedia", "https://en.wikipedia.org/wiki/Fireboy_DML"] },
+    { date: "2019-03", claim: "Jealous", source: ["The NATIVE", "https://thenativemag.com/watch-cinematic-music-video-fireboy-dmls/"] },
     { date: "2019", claim: "Joined Wizkid at Starboy Fest at The O2", source: ["Zikoko", "https://www.zikoko.com/pop/how-fireboy-dml-went-from-jealous-lover-to-playboy-a-timeline-of-hits/"] },
     { date: "2018", claim: "Signed to YBNL through a WhatsApp message", source: ["notJustOK", "https://notjustok.com/news/fireboy-dml-reveals-he-nearly-sold-rechargeable-lamps-before-music-breakthrough/"] },
     { date: "2018", claim: "Olamide lifted his freeze on signings for him", source: ["notJustOK", "https://notjustok.com/news/olamide-fireboy-dml-okayafrica/"] },
