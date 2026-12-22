@@ -10,7 +10,7 @@ import { ceremonies } from "../app/data/awards";
 import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
 import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/career";
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
-import { boardArtists } from "../app/lib/boardFeeds/shared";
+import { boardArtists, longDay } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
 
 /**
@@ -487,7 +487,7 @@ describe("career records: the feed", () => {
   it("the answers say what the rows add up to", () => {
     const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
-    expect(a("How many awards has Wizkid won?")).toContain(`As of 17 December 2026, Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
+    expect(a("How many awards has Wizkid won?")).toContain(`As of ${longDay(careers.wizkid.readOn)}, Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
     expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
     expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. The Afrobeats Board counts ${feed.places!.shows} shows a report says were played`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
