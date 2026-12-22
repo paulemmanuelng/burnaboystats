@@ -48,6 +48,15 @@ export function rereadClause(after: readonly string[], apos: "'" | "\u2019" = "'
   return `, then re-read on each register${apos}s publishing day (${nb(`latest ${longDay(LATEST_REGISTER_READ)}`)})`;
 }
 
+/** The stamp of a route that prints rereadClause: the newest of its own
+ *  `dates` and LATEST_REGISTER_READ. The pair pages and the /afrobeats hub
+ *  print "(latest 14 October 2026)", so their sitemap lastmod and the pairs'
+ *  Dataset dateModified may not say an older day (the floor in
+ *  tests/sitemapLastmod.test.ts). Reviewer of question 2, 15 Oct 2026: they
+ *  still said 7 October beside it. */
+export const withLatestRead = (dates: readonly string[]): string =>
+  [...dates, ...(LATEST_REGISTER_READ ? [LATEST_REGISTER_READ] : [])].sort().at(-1)!;
+
 /** What the lines below read of a board artist: the name, the day their own
  *  registers were last verified, and each certification's country. */
 type OnRegisters = {
@@ -96,12 +105,3 @@ export function verifiedDays(a: OnRegisters, { together = false } = {}): string 
  *  21 November 2026)": the line an artist's certifications page draws, and its
  *  feed. */
 export const registersVerifiedOf = (a: OnRegisters): string => `${owner(a.name)} registers last verified ${verifiedDays(a, { together: true })}`;
-
-/** The stamp of a route that prints rereadClause: the newest of its own
- *  `dates` and LATEST_REGISTER_READ. The pair pages and the /afrobeats hub
- *  print "(latest 14 October 2026)", so their sitemap lastmod and the pairs'
- *  Dataset dateModified may not say an older day (the floor in
- *  tests/sitemapLastmod.test.ts). Reviewer of question 2, 15 Oct 2026: they
- *  still said 7 October beside it. */
-export const withLatestRead = (dates: readonly string[]): string =>
-  [...dates, ...(LATEST_REGISTER_READ ? [LATEST_REGISTER_READ] : [])].sort().at(-1)!;
