@@ -12,6 +12,7 @@ import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { boardArtists, longDay } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
+import { withRows } from "./fixtures/careerRows";
 
 /**
  * The career records (data/careers.ts) and their feed
@@ -75,6 +76,11 @@ const everySource = (c: Career) => [
   ...(c.undatedSongs ?? []).map((s) => s.source),
 ];
 
+/** The register titles that tell a song from another of its name by who is
+ *  credited, in brackets: "On God (Kashy)", "On God (Vibez Inc, …)". */
+const creditedTitles = (x: { title: string; onBoard?: readonly string[] }) =>
+  (x.onBoard ?? []).filter((t) => t !== x.title && t.startsWith(`${x.title} (`) && !/\b(?:remix|mix|version|live|single|sped|slowed|acoustic|reimagined|re-up)\b/i.test(t));
+
 describe("career records: the rows", () => {
   it("belong to an artist on the board, under the artist's own slug", () => {
     for (const [slug, c] of Object.entries(careers)) {
@@ -137,7 +143,10 @@ describe("career records: the rows", () => {
       once(c.awards.map((a) => a.ceremony));
       once(timelineOf(c).map((m) => m.claim));
       once((c.albums ?? []).map((a) => a.title));
-      once((c.songs ?? []).map((s) => s.title));
+      // Two songs of one name are two rows only where the register tells each of them apart.
+      const songs = (c.songs ?? []).map((s) => ({ title: s.title, credited: creditedTitles(s)[0] }));
+      once(songs.map((s) => s.credited ?? s.title));
+      expect(songs.filter((s) => !s.credited && songs.filter((x) => x.title === s.title).length > 1), c.slug).toEqual([]);
       once((c.songs ?? []).flatMap((s) => (s.spotify ? [s.spotify] : [])));
       once((c.screen ?? []).map((s) => `${s.title} ${s.date}`));
       once([...(c.deals ?? []), ...(c.honours ?? [])].map((m) => `${m.claim} ${m.date}`));
@@ -244,33 +253,30 @@ describe("career records: the albums and the shared songs, against the board's l
     for (const c of all) {
       const titles = [...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []);
       expect(titles.filter((t, i) => titles.indexOf(t) !== i), c.slug).toEqual([]);
-      // The register tells two songs of one name apart by who is credited, in
-      // brackets: "On God (Kashy)", "On God (Vibez Inc, …)". One row may carry
-      // the plain title and one bracket, never two.
-      for (const x of c.songs ?? []) {
-        const credited = (x.onBoard ?? []).filter((t) => t !== x.title && t.startsWith(`${x.title} (`) && !/\b(?:remix|mix|version|live|single|sped|slowed|acoustic|reimagined|re-up)\b/i.test(t));
-        expect(credited.length, `${c.slug}, ${x.title}`).toBeLessThanOrEqual(1);
-      }
+      // One row may carry the plain title and one credited title, never two.
+      for (const x of [...(c.songs ?? []), ...(c.undatedSongs ?? [])]) expect(creditedTitles(x).length, `${c.slug}, ${x.title}`).toBeLessThanOrEqual(1);
     }
-    const songs = careers["seyi-vibez"];
-    const certs = (row: { onBoard?: readonly string[] }) =>
-      boardArtists
-        .find((a) => a.slug === "seyi-vibez")!
-        .releases.filter((r) => row.onBoard!.includes(r.title))
-        .flatMap((r) => r.certs.map((x) => `${x.c} ${x.level}`));
-    expect(songs.songs!.filter((x) => x.title === "On God").map((x) => [x.with, certs(x)])).toEqual([["Tml Vibez and ODUMODUBLVCK", ["NG Gold"]]]);
-    expect(songs.undatedSongs!.map((x) => [x.title, x.with, certs(x)])).toEqual([["On God", "Kashy", ["NG Silver"]]]);
+    // The two of them, each with the certification of its own, wherever Kashy's
+    // stands: among the shared songs once its year is found.
+    const { songs = [], undatedSongs = [] } = careers["seyi-vibez"];
+    const onGod = [...songs, ...undatedSongs].filter((x) => x.title === "On God");
+    const registered = (row: { onBoard?: readonly string[] }) => boardArtists.find((a) => a.slug === "seyi-vibez")!.releases.filter((r) => row.onBoard!.includes(r.title)).map((r) => r.title);
+    expect(Object.fromEntries(onGod.map((x) => [x.with, registered(x)]))).toEqual({ "Tml Vibez and ODUMODUBLVCK": ["On God (Vibez Inc, ODUMODUBLVCK & Tml Vibez)"], Kashy: ["On God (Kashy)"] });
   });
 
   it("a shared song whose year no source gives waits, and is on no page", () => {
     for (const c of all) {
-      const sent = JSON.stringify(careerFeed(c.slug, "2026-12-22")!.data.collaborations?.rows ?? []);
+      const sent = careerFeed(c.slug, "2026-12-22")!.data.collaborations?.rows ?? [];
       for (const x of c.undatedSongs ?? []) {
         expect("year" in x, x.title).toBe(false);
-        expect(sent, `${x.title}, with ${x.with}`).not.toContain(`"with":"${x.with}"`);
+        expect(sent.filter((r) => r.title === x.title && r.with === x.with), `${x.title}, with ${x.with}`).toEqual([]);
       }
     }
-    expect(all.flatMap((c) => (c.undatedSongs ?? []).map((x) => `${c.slug}: ${x.title}, with ${x.with}`))).toEqual(["seyi-vibez: On God, with Kashy"]);
+    // And nowhere else in the feed: one made up, so there is always one to look for.
+    const waiting = { title: "A Song Nobody Dated", with: "Somebody Else", onBoard: [], source: ["A source", "https://example.com/"] } as const;
+    const sent = withRows("seyi-vibez", { undatedSongs: [waiting] }, () => JSON.stringify(careerFeed("seyi-vibez", "2026-12-22")));
+    expect(sent).toContain("Seyi Vibez");
+    for (const words of [waiting.title, waiting.with]) expect(sent).not.toContain(words);
   });
 
   it("every album the board has a row for is listed", () => {
@@ -523,7 +529,14 @@ describe("career records: the feed", () => {
     // The next show, until its day has passed; then the last one played. Dated
     // with the day the rows were read, or the day after a listed show that has
     // passed since: on 17 December the next show was the 18th's, not the 24th's.
-    const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
+    // His shows as the file had them that day: a report that comes in moves the
+    // page, and these sentences stay as they are.
+    const announced: Career["shows"] = [
+      { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+      { date: "2026-12-18", kind: "festival", status: "upcoming", event: "Detty December Fest", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-announced-as-detty-december-fest-2026s-first-headliner/"]] },
+    ];
+    const asRead = { readOn: "2026-12-17", shows: [...announced, ...careers.wizkid.shows.filter((s) => s.date <= "2026-12-13")] };
+    const next = (today: string) => withRows("wizkid", asRead, () => careerFeed("wizkid", today)!.data.faqs.tours[0].a);
     expect(next("2026-12-17")).toBe("As of 17 December 2026, Wizkid's next shows are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
     expect(next("2026-12-19")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
     expect(next("2026-12-22")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");

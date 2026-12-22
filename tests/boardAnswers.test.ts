@@ -16,9 +16,9 @@ import { isLabelPlaque } from "../app/lib/headlineAward";
  * true and complete with nothing around it (22 Dec 2026).
  *
  * Every figure is worked out again here from the certifications themselves, so
- * a new one moves the answers and these tests together. Olamide's two level
- * songs and Seyi Vibez's missing question are the only two examples held by
- * name.
+ * a new one moves the answers and these tests together. What only some artists
+ * show today (two bodies in one country, two songs level) is held on an artist
+ * made up for it as well, never on somebody's count.
  */
 
 const certsOf = (a: BoardArtist) => a.releases.flatMap((r) => r.certs);
@@ -28,6 +28,13 @@ const intlOf = (a: BoardArtist) => certsOf(a).filter((c) => c.c !== homeCodeFor(
 const countriesOf = (certs: readonly { c: string }[]) => new Set(certs.map((c) => c.c)).size;
 const sum = (xs: readonly number[]) => xs.reduce((n, x) => n + x, 0);
 const every = boardArtists.map((a) => [a.name, a] as const);
+/** The answers about somebody made up, from Nigeria, with these certifications. */
+const madeUp = (songs: Readonly<Record<string, BoardArtist["releases"][number]["certs"]>>) => {
+  const olamide = boardArtists.find((a) => a.slug === "olamide")!;
+  const nobody: BoardArtist = { ...olamide, slug: "nobody", name: "Nobody", charts: [], releases: Object.entries(songs).map(([title, certs]) => ({ title, kind: "Lead singles", certs })) };
+  const faqs = artistFaqs(nobody, null);
+  return (q: RegExp) => faqs.find((f) => q.test(f.q))?.a;
+};
 
 describe("the artist pages' answers stand alone", () => {
   it("covers the whole board", () => {
@@ -127,15 +134,36 @@ describe("the certification answers add up", () => {
     expect(counted).not.toContain(a.country);
   });
 
-  it("names both bodies where one country has two, and only there", () => {
-    const inUS = boardArtists.map((a) => ({ a, bodies: new Set(intlOf(a).filter((c) => c.c === "US").map((c) => c.body ?? countryMeta("US").body)) })).filter((x) => x.bodies.size > 0);
+  it("names both bodies where one country has two, the one behind more of them first, and only there", () => {
+    const inUS = boardArtists
+      .map((a) => {
+        const by = (body: string) => intlOf(a).filter((c) => c.c === "US" && (c.body ?? countryMeta("US").body) === body).length;
+        return { a, riaa: by("RIAA"), latin: by("RIAA Latin") };
+      })
+      .filter((x) => x.riaa + x.latin > 0);
     // RIAA Latin's are rows of their own, so there is something to check.
-    expect(inUS.filter((x) => x.bodies.size > 1).length).toBeGreaterThan(0);
-    expect(inUS.filter((x) => x.bodies.size === 1).length).toBeGreaterThan(0);
-    for (const { a, bodies } of inUS) {
+    expect(inUS.filter((x) => x.riaa > 0 && x.latin > 0).length).toBeGreaterThan(0);
+    expect(inUS.filter((x) => x.riaa === 0 || x.latin === 0).length).toBeGreaterThan(0);
+    for (const { a, riaa, latin } of inUS) {
       const named = / in the United States \(([^)]+)\)/.exec(answer(a, /^How many international /)!)?.[1];
-      expect(named, a.name).toBe(bodies.size > 1 ? "RIAA and RIAA Latin" : "RIAA");
+      // Level, the country's own body comes first.
+      const both = latin > riaa ? "RIAA Latin and RIAA" : "RIAA and RIAA Latin";
+      expect(named, a.name).toBe(riaa > 0 && latin > 0 ? both : riaa > 0 ? "RIAA" : "RIAA Latin");
     }
+  });
+
+  it("the order of two bodies follows their certifications, not their names", () => {
+    const us = (riaa: number, latin: number) =>
+      madeUp(
+        Object.fromEntries([
+          ...Array.from({ length: latin }, (_, i) => [`Latin ${i}`, [{ c: "US", level: "Gold" as const, body: "RIAA Latin" }]] as const),
+          ...Array.from({ length: riaa }, (_, i) => [`Song ${i}`, [{ c: "US", level: "Gold" as const }]] as const),
+        ]),
+      )(/^How many international /)!;
+    expect(us(1, 1)).toContain("Nobody has 2 international certifications, counting only those awarded outside Nigeria, both in the United States (RIAA and RIAA Latin).");
+    expect(us(1, 2)).toContain(", all 3 in the United States (RIAA Latin and RIAA).");
+    expect(us(2, 1)).toContain(", all 3 in the United States (RIAA and RIAA Latin).");
+    expect(us(0, 2)).toContain(", both in the United States (RIAA Latin).");
   });
 });
 
@@ -151,17 +179,29 @@ describe("the most certified song", () => {
     expect(new Set(named)).toEqual(new Set(level.map((r) => r.title)));
     expect(said).toContain(` in ${most} countries`);
     if (level.length === 1) {
-      const levels = [...said!.split(": ")[1].split(".")[0].matchAll(/(\d+) (?:Diamond|Platinum|Gold|Silver)/g)].map(([, n]) => Number(n));
+      const levels = [...said!.split(` in ${most} countries: `)[1].split(".")[0].matchAll(/(\d+) (?:Diamond|Platinum|Gold|Silver)/g)].map(([, n]) => Number(n));
       expect(sum(levels)).toBe(level[0].certs.length);
     }
   });
 
-  it("isn't asked of an artist with no song certified in a second country, and names songs that are level", () => {
-    const asked = new Set(boardArtists.filter((a) => answer(a, /most certified song\?$/)).map((a) => a.name));
-    // Read on 22 Dec 2026: Seyi Vibez's 102 are all Nigerian, one a song.
-    expect(asked.has("Seyi Vibez")).toBe(false);
-    expect(asked.size).toBeGreaterThan(10);
-    expect(answer(boardArtists.find((a) => a.slug === "olamide")!, /most certified song\?$/)).toContain("Olamide's most certified songs are “Amapiano” and “Infinity”, each certified in 2 countries.");
+  it("isn't asked where no song is certified in a second country, and names up to three that are level", () => {
+    const asked = boardArtists.filter((a) => answer(a, /most certified song\?$/));
+    expect(asked.length).toBeGreaterThan(10);
+
+    const song = (...certs: BoardArtist["releases"][number]["certs"]) => certs;
+    const said = (songs: Parameters<typeof madeUp>[0]) => madeUp(songs)(/most certified song\?$/);
+    const gold = song({ c: "NG", level: "Gold" }, { c: "UK", level: "Gold" });
+    const silver = song({ c: "NG", level: "Platinum" }, { c: "UK", level: "Silver" });
+    // Seyi Vibez, on 22 Dec 2026: every one Nigerian, one a song.
+    expect(said({ One: song({ c: "NG", level: "Platinum", x: 6 }), Two: song({ c: "NG", level: "Gold" }) })).toBeUndefined();
+    expect(said({ One: silver, Two: song({ c: "NG", level: "Diamond" }) })).toBe("Nobody's most certified song is “One”, certified in 2 countries: 1 Platinum and 1 Silver. It is Silver in the United Kingdom (BPI).");
+    // Olamide, that day: two songs in two countries each.
+    expect(said({ One: silver, Two: gold })).toBe(
+      "Nobody's most certified songs are “Two” and “One”, each certified in 2 countries. “Two” is Gold in Nigeria (TurnTable) and the United Kingdom (BPI); “One” is Platinum in Nigeria (TurnTable) and Silver in the United Kingdom (BPI).",
+    );
+    expect(said({ One: silver, Two: gold, Three: silver })).toContain("Nobody's most certified songs are “Two”, “One” and “Three”, each certified in 2 countries. ");
+    // Past three none stands out.
+    expect(said({ One: silver, Two: gold, Three: silver, Four: gold })).toBeUndefined();
   });
 });
 
@@ -175,7 +215,8 @@ describe("the comparison says so when Nigeria decides it", () => {
     const changes = Math.sign(certsOf(a).length - certsOf(b).length) !== Math.sign(outside(a) - outside(b));
     expect(said.includes(" Outside Nigeria "), `${a.name} and ${b.name}`).toBe(changes);
     if (!changes) return;
-    const [more, less] = outside(a) >= outside(b) ? [a, b] : [b, a];
+    if (outside(a) === outside(b)) return expect(said).toContain(outside(a) === 0 ? " Outside Nigeria neither has any" : ` Outside Nigeria they are level on ${outside(a)} each`);
+    const [more, less] = outside(a) > outside(b) ? [a, b] : [b, a];
     if (outside(less) === 0) expect(said).toContain(` Outside Nigeria ${more.name} has ${outside(more)} and ${less.name} none`);
     else expect(said).toContain(` Outside Nigeria ${more.name} leads ${outside(more)} to ${outside(less)}`);
   });

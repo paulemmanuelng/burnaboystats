@@ -1,13 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { careerCountry, careers, type Career } from "../app/data/careers";
+import { countryMeta, type AfroCert } from "../app/data/afrobeats";
+import { careerCountry, careers, type Career, type CareerShow, type CareerSource } from "../app/data/careers";
 import { careerStreams } from "../app/data/careerStreams";
-import { careerFeed } from "../app/lib/boardFeeds/career";
-import { artistFeed } from "../app/lib/boardFeeds/artist";
-import { boardArtists, longDay } from "../app/lib/boardFeeds/shared";
-import { fullDate } from "../app/lib/boardFeeds/careerFaqs";
-import { ownShows } from "../app/lib/careerRecords";
+import { careerFeed, type CareerBodies } from "../app/lib/boardFeeds/career";
+import { artistFeed, certOut } from "../app/lib/boardFeeds/artist";
+import { boardArtists, longDay, type BoardArtist } from "../app/lib/boardFeeds/shared";
+import { careerFaqs, fullDate } from "../app/lib/boardFeeds/careerFaqs";
+import { awardLabel, awardRank } from "../app/lib/awardName";
+import { CAREER_PARTS, careerDate, ownShows } from "../app/lib/careerRecords";
+import { inSentence } from "../app/lib/certCountry";
 import { mostCertified } from "../app/lib/mostCertified";
-import { owner } from "../app/lib/plural";
+import { cardinalWord, count, owner } from "../app/lib/plural";
+import { withRows } from "./fixtures/careerRows";
 
 /**
  * The questions on every artist's career pages (lib/boardFeeds/careerFaqs). An
@@ -16,7 +20,9 @@ import { owner } from "../app/lib/plural";
  *
  * Each figure is worked out again here from the career file, the board's two
  * ledgers and the streams file, so nothing below holds a stream, and a day is
- * pinned wherever the answer moves with it.
+ * pinned wherever the answer moves with it. Where a rule needs particular rows
+ * (three shows ahead, two albums level), the test brings its own: a show played
+ * or a song certified next month moves the answers and never fails a test.
  */
 
 /** The day the feeds are built on in these tests, and days that change them:
@@ -34,12 +40,23 @@ const answer = (c: Career, q: RegExp, day = TODAY) => faqsOf(c, day).find((f) =>
 const countriesOf = (certs: readonly { c: string }[]) => new Set(certs.map((x) => x.c)).size;
 /** "the most with Wizkid (7) and Olamide (5)" → [["Wizkid", 7], ["Olamide", 5]] */
 const ranked = (words: string) => [...words.matchAll(/(?:, | and |^)([^(),]+?) \((\d+)\)/g)].map(([, who, n]) => [who.trim(), Number(n)] as const);
-const bare = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+/** One title however a list spells it: “soso” and “Soso”, “Wait for U” and “Wait For U”. */
+const bare = (title: string) => title.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+const SOURCE: CareerSource = ["A source", "https://example.com/"];
+/** The answers about somebody made up, from the lists a test gives. */
+const madeUp = (lists: Partial<CareerBodies>, releases: BoardArtist["releases"] = []) => {
+  const none = Object.fromEntries(CAREER_PARTS.map((part) => [part, null])) as CareerBodies;
+  const file: Career = { slug: "nobody", readOn: TODAY, shows: [], biggest: [], awardSources: {}, awards: [], firsts: [] };
+  const faqs = Object.values(careerFaqs({ name: "Nobody", fullName: "Nobody", releases, charts: [] }, file, { ...none, ...lists }, { today: TODAY, board: new Set() })).flat();
+  return (q: RegExp) => faqs.find((f) => q.test(f.q))?.a;
+};
 
 describe("the career pages' answers stand alone", () => {
   it("covers the ten artists with a career file", () => {
     expect(all.length).toBeGreaterThanOrEqual(10);
-    for (const { c, name } of all) expect(faqsOf(c).length, name).toBeGreaterThan(20);
+    // The next file may be a shorter career: one album, no tour, no Grammy.
+    for (const { c, name } of all) expect(faqsOf(c).length, name).toBeGreaterThan(10);
   });
 
   it.each(every)("%s: every answer names the artist, on any day, and never points at the page around it", (_, { c, name }) => {
@@ -67,6 +84,14 @@ describe("the career pages' answers stand alone", () => {
 
 describe("the biggest song is worked out from three measures", () => {
   const FORM = /^(?:It depends on the measure\. )?By (.+)\.$/;
+  /** The songs named as level with it, straight after a figure: "on 9 official
+   *  charts (level with “A” and “B”)" → A and B; no bracket there, nobody. */
+  const levelAfter = (words: string, figure: string) => {
+    const [, rest] = words.split(figure);
+    expect(rest, `${figure}: ${words}`).toBeDefined();
+    const names = /^ \(level with (“[^”]+”(?:(?:, | and )“[^”]+”)*)\)/.exec(rest)?.[1] ?? "";
+    return [...names.matchAll(/“([^”]+)”/g)].map(([, title]) => title);
+  };
 
   it.each(every)("%s: the most countries, the most official charts and the most streams, each with its own song", (_, { c, a, name }) => {
     const said = answer(c, /^What is .+ biggest song\?$/)!;
@@ -82,48 +107,53 @@ describe("the biggest song is worked out from three measures", () => {
     }
     expect(said.startsWith("It depends on the measure. ")).toBe(new Set([...led.values()].map((x) => bare(x.title))).size > 1);
 
-    // Certifications: the song certified in the most countries, the one the
-    // artist's own page names, and never an album.
-    const songs = a.releases.filter((r) => r.kind !== "Albums");
+    // Certifications: the song certified in the most countries, never an album,
+    // and the one the artist's own page names. Songs level with it are named,
+    // never hidden: level on countries or, where no song has a second one, on
+    // the award. With more than three level at the top, none is the biggest.
+    const songs = mostCertified(a.releases.filter((r) => r.kind !== "Albums"), a.releases.length);
     const most = Math.max(...songs.map((r) => countriesOf(r.certs)));
+    const highest = (r: (typeof songs)[number]) => [...r.certs].sort((x, y) => awardRank(y) - awardRank(x))[0];
+    const [best, ...next] = songs.filter((r) => countriesOf(r.certs) === most);
+    const level = next.filter((r) => most > 1 || awardRank(highest(r)) === awardRank(highest(best))).map((r) => r.title);
     const byCerts = led.get("certifications");
     if (byCerts) {
-      const r = songs.find((x) => x.title === byCerts.title)!;
-      expect(countriesOf(r.certs)).toBe(most);
-      expect(r.title).toBe(mostCertified(songs, 1)[0].title);
-      if (most > 1) expect(byCerts.words).toContain(`certified in ${most} countries`);
+      expect(byCerts.title).toBe(best.title);
+      expect(levelAfter(byCerts.words, most > 1 ? `certified in ${most} countries` : `${awardLabel(highest(best))} in ${inSentence(highest(best).c)}`)).toEqual(level);
       const page = artistFeed(a.slug)!.data.faqs.find((f) => /most certified song\?$/.test(f.q))?.a.all;
-      if (page) expect(page).toContain(`“${r.title}”`);
-    }
-
-    // Official charts: the longest list of them.
-    const singles = a.charts.filter((r) => r.kind !== "Albums");
-    const longest = Math.max(...singles.map((r) => r.entries.length));
-    const byCharts = led.get("official charts");
-    if (byCharts) {
-      expect(byCharts.words).toContain(`on ${longest} official chart`);
-      const level = singles.filter((r) => r.entries.length === longest).map((r) => bare(r.title));
-      expect(level).toContain(bare(byCharts.title));
-      // Another song level with it is named, never hidden.
-      expect(byCharts.words.includes("(level with “")).toBe(level.length > 1);
-    } else expect(singles.filter((r) => r.entries.length === longest).length).toBeGreaterThan(1);
+      if (page) expect(page).toContain(`“${best.title}”`);
+    } else expect(level.length).toBeGreaterThan(2);
 
     // Streams: the first song of the Streaming page, on the day the songs were read.
     const first = careerFeed(c.slug, TODAY)!.data.streaming!.groups[0].songs[0];
     const byStreams = led.get("Spotify streams")!;
-    expect(byStreams.title).toBe(first.title);
+    expect(bare(byStreams.title)).toBe(bare(first.title));
     expect(byStreams.words).toContain(`streamed ${first.streams} times (read ${longDay(careerStreams[c.slug]!.updated)})`);
+
+    // Official charts: the longest list of them, and every song as long. Left
+    // out only where more than three are, or where none of those leads by
+    // anything else.
+    const singles = a.charts.filter((r) => r.kind !== "Albums");
+    const longest = Math.max(...singles.map((r) => r.entries.length));
+    const top = singles.filter((r) => r.entries.length === longest).map((r) => bare(r.title));
+    const byCharts = led.get("official charts");
+    if (byCharts) {
+      const others = levelAfter(byCharts.words, `on ${count(longest, "official chart", "official charts")}`);
+      expect([byCharts.title, ...others].map(bare).sort()).toEqual([...top].sort());
+    } else {
+      expect(top.length).toBeGreaterThan(1);
+      if (top.length <= 3) for (const other of [byCerts, byStreams]) if (other) expect(top).not.toContain(bare(other.title));
+    }
   });
 
   it("is an artist's own song where that leads, which the shared-songs list never held", () => {
-    const said = (slug: string) => answer(careers[slug], /biggest song\?$/)!;
-    // Negative control: until 22 Dec 2026 the hub said “She Did It Again” and “Santa”.
-    for (const [slug, name, title] of [["tyla", "Tyla", "Water"], ["ayra-starr", "Ayra Starr", "Rush"]]) {
-      expect(said(slug)).toContain(`${name}'s biggest song is “${title}”`);
-      expect((careers[slug].songs ?? []).map((x) => x.title), slug).not.toContain(title);
-    }
-    // “On God” was two songs' certifications under one row.
-    expect(said("seyi-vibez")).not.toContain("On God");
+    const biggest = (c: Career) => bare(/ biggest song is “([^”]+)”/.exec(answer(c, /biggest song\?$/)!)![1]);
+    const shared = (c: Career) => (c.songs ?? []).flatMap((x) => [x.title, ...(x.onBoard ?? [])]).map(bare);
+    // Until 22 Dec 2026 the answer was the first shared song: “She Did It Again”
+    // for Tyla, whose own “Water” leads by all three.
+    expect(biggest(careers.tyla)).toBe("water");
+    // And she isn't the only one whose biggest song is shared with nobody.
+    expect(all.filter(({ c }) => !shared(c).includes(biggest(c))).length).toBeGreaterThan(1);
   });
 
   it("the day beside a song's streams is the songs' own, on both answers", () => {
@@ -150,26 +180,68 @@ describe("albums, the career's start and the African countries", () => {
     expect(title).toBe(level[0].title);
   });
 
-  it("Asake's two albums are level on countries, so the heavier one is his", () => {
-    const said = answer(careers.asake, /most certified album\?$/)!;
-    expect(said).toContain("Asake's most certified album is “Mr. Money With The Vibe” (2022)");
-    const asake = boardArtists.find((a) => a.slug === "asake")!;
-    const level = asake.releases.filter((r) => r.kind === "Albums").map((r) => countriesOf(r.certs));
-    expect(level.filter((n) => n === Math.max(...level)).length).toBeGreaterThan(1);
+  it("two albums certified in as many countries: the heavier one is named, whichever is newer", () => {
+    // Asake's two were level on 22 Dec 2026, and the answer had been the newer.
+    const album = (title: string, date: string, certs: readonly AfroCert[]) => ({
+      title,
+      kind: "album" as const,
+      date: careerDate(date),
+      source: { name: SOURCE[0], url: SOURCE[1] },
+      peaks: [],
+      certs: certs.map((x) => ({ ...certOut(x, "NG"), country: countryMeta(x.c).name, flag: countryMeta(x.c).flag })),
+    });
+    const lighter = album("Lighter", "2024", [{ c: "UK", level: "Silver" }, { c: "NG", level: "Platinum" }]);
+    const heavier = album("Heavier", "2022", [{ c: "UK", level: "Gold" }, { c: "NG", level: "Platinum" }]);
+    const said = (...rows: ReturnType<typeof album>[]) => madeUp({ albums: { count: rows.length, eps: 0, rows } })(/most certified album\?$/);
+    const words = "Nobody's most certified album is “Heavier” (2022), certified in 2 countries: the United Kingdom (Gold) and Nigeria (Platinum).";
+    expect(said(lighter, heavier)).toBe(words);
+    expect(said(heavier, lighter)).toBe(words);
+    // A third country beats a heavier award.
+    expect(said(heavier, album("Wider", "2020", [{ c: "UK", level: "Silver" }, { c: "NG", level: "Silver" }, { c: "FR", level: "Gold" }]))).toContain(" is “Wider” (2020), certified in 3 countries: ");
   });
 
-  it("a career starts with the oldest first record or signing, dated by its year and never by a number of years", () => {
-    const said = (slug: string) => answer(careers[slug], /career start\?$/);
-    expect(said("wizkid")).toBe("Wizkid has been releasing music since 2001: first record, with the church group Glorious Five.");
-    expect(said("davido")).toMatch(/^Davido has been releasing music since 2011: /);
-    // Not “First solo woman at No. 1”, the newest row of her first year.
-    expect(said("ayra-starr")).toMatch(/^Ayra Starr has been releasing music since January 2021: her debut EP /);
+  const FIRST_RELEASE = /\b(?:first|debut) (?:record|single|song|album|EP|release)\b/i;
+  const SIGNING = /\bsign(?:s|ed) (?:to|with)\b/i;
+
+  it.each(every)("%s: when the career started is the oldest first record or signing of the first year, in its row's own words", (_, { c, a, name }) => {
+    const said = answer(c, /career start\?$/);
+    const rows = careerFeed(c.slug, TODAY)!.data.timeline?.years.at(-1)?.rows ?? [];
+    // Tyla's oldest row is a video taking off. No source for a start, no question.
+    if (c.startUnsourced || rows.length === 0) return expect(said).toBeUndefined();
+    const [, since, when, words] = /^(?:(.+) has been releasing music since|On the Afrobeats Board, .+ timeline starts in) ([^:]+): (.+)\.$/.exec(said!)!;
+    const begun = rows.filter((r) => FIRST_RELEASE.test(r.claim) || SIGNING.test(r.claim));
+    const oldest = (begun.length > 0 ? begun : rows).at(-1)!;
+    expect(when).toBe(fullDate(oldest.date.iso));
+    expect(bare(words)).toBe(bare(oldest.claim));
     // A signing isn't a release, so the sentence doesn't say it is one.
-    expect(said("fireboy-dml")).toMatch(/^On the Afrobeats Board, Fireboy DML's timeline starts in \d{4}: signed to YBNL /);
-    // Tyla's oldest row is a video taking off. No source for her start, no question.
-    expect(careers.tyla.startUnsourced).toBe(true);
-    expect(said("tyla")).toBeUndefined();
-    for (const { c } of all) expect(answer(c, /career start\?$/) ?? "", c.slug).not.toMatch(/\b\d+ years\b/);
+    expect(since).toBe(FIRST_RELEASE.test(oldest.claim) ? name : undefined);
+    expect(said).not.toMatch(/\b\d+ years\b/);
+
+    // A song or an album stands in quotation marks: every one the board has a
+    // row for, and the three first songs it has none for.
+    const titles = [...a.releases, ...a.charts, ...(c.songs ?? []), ...(c.albums ?? [])].map((r) => r.title).filter((x) => x.includes(" ") && x !== name);
+    const outside = words.replace(/“[^”]*”/g, "“”");
+    for (const title of ["Back When", "Mr Money", "Gucci Gang", ...titles]) expect(outside, title).not.toContain(title);
+  });
+
+  it("a career's start is dated by its year, and says a release only of a release", () => {
+    /** One year's rows, newest first as the timeline has them. */
+    const start = (rows: readonly (readonly [string, string])[], releases?: BoardArtist["releases"]) => {
+      const year = Number(rows[0][0].slice(0, 4));
+      const claims = rows.map(([date, claim]) => ({ date: careerDate(date), claim, source: { name: SOURCE[0], url: SOURCE[1] } }));
+      return madeUp({ timeline: { count: rows.length, from: year, years: [{ year, rows: claims }] } }, releases)(/career start\?$/);
+    };
+    expect(start([["2001", "First record, with the church group"]])).toBe("Nobody has been releasing music since 2001: first record, with the church group.");
+    // Not the newest row of the year, nor the oldest where that one is no start.
+    expect(start([["2021-08", "First solo woman at No. 1"], ["2021-02", "Signs to a label"], ["2021-01", "Her debut EP topped a chart"], ["2021", "A video took off"]])).toBe(
+      "Nobody has been releasing music since January 2021: her debut EP topped a chart.",
+    );
+    expect(start([["2018", "Signed to a label"]])).toBe("On the Afrobeats Board, Nobody's timeline starts in 2018: signed to a label.");
+    // A song that opens the row keeps its capital and its quotation marks.
+    expect(start([["2020", "“One Song” becomes a street hit"]])).toBe("On the Afrobeats Board, Nobody's timeline starts in 2020: “One Song” becomes a street hit.");
+    expect(start([["2011", "“One Song”, the debut single"]])).toBe("Nobody has been releasing music since 2011: “One Song”, the debut single.");
+    // A row that is a title and nothing else reads as one.
+    expect(start([["2020-08", "One Song"]], [{ title: "One Song", kind: "Lead singles", certs: [{ c: "NG", level: "Gold" }] }])).toBe("On the Afrobeats Board, Nobody's timeline starts in August 2020: “One Song”.");
   });
 
   it.each(every)("%s: which African countries is asked from five on, and says at least", (_, { c }) => {
@@ -181,7 +253,7 @@ describe("albums, the career's start and the African countries", () => {
 });
 
 describe("the shows: played, called off and still ahead", () => {
-  it.each(every)("%s: how many this year, from three on, and none in January", (_, { c, name }) => {
+  it.each(every)("%s: how many this year, asked from three on", (_, { c, name }) => {
     for (const day of DAYS) {
       const year = day.slice(0, 4);
       const own = ownShows(c).filter((s) => s.date.startsWith(year));
@@ -199,13 +271,26 @@ describe("the shows: played, called off and still ahead", () => {
       const latest = own.map((s) => s.date).sort().at(-1)!;
       expect(said).toContain(` ${latest.length === 10 ? "on" : "in"} ${fullDate(latest)}. Only shows a report says were played are counted.`);
     }
-    expect(answer(c, /done in 2027\?$/, "2027-01-05")).toBeUndefined();
   });
 
-  it("some artists are asked it and some aren't", () => {
-    const asked = all.filter(({ c }) => answer(c, /done in 2026\?$/)).map((x) => x.name);
-    expect(asked).toContain("Wizkid");
-    expect(asked.length).toBeLessThan(all.length);
+  // The rows here and in the next test are made up. They go through the feed,
+  // which sorts the played ones from the rest.
+  it("a new year has its question from the third show played in it, in January too", () => {
+    // 2026 has it today, for Wizkid among others.
+    expect(answer(careers.wizkid, /done in 2026\?$/)).toBeDefined();
+    const festival = (date: string, event: string): CareerShow => ({ date, kind: "festival", event, city: "Lagos", c: "NG", sources: [SOURCE] });
+    const headline = (date: string, venue: string, city: string, c: string): CareerShow => ({ date, kind: "headline", venue, city, c, sources: [SOURCE] });
+    const january = [headline("2027-01-20", "Live Music Hall", "Cologne", "DE"), headline("2027-01-21", "Melkweg", "Amsterdam", "NL"), headline("2027-01-24", "La Cigale", "Paris", "FR")];
+    const before = [festival("2026-12-24", "Flytime Fest"), headline("2026-10-02", "Eko Hotel", "Lagos", "NG")];
+    const said = (played: readonly CareerShow[]) => withRows("ayra-starr", { readOn: "2027-01-25", shows: [...played, ...before] }, () => answer(careers["ayra-starr"], /^How many shows has .+ done in \d{4}\?$/, "2027-01-25"));
+    expect(said([])).toBeUndefined();
+    expect(said(january.slice(0, 2))).toBeUndefined();
+    const words = "Ayra Starr has played at least 3 headline and festival shows in 2027, in 3 countries";
+    const latest = "The latest was at La Cigale in Paris, France, on 24 January 2027. Only shows a report says were played are counted.";
+    expect(said(january)).toBe(`${words}. ${latest}`);
+    // A guest spot is beside the count, and one still ahead or called off is in neither.
+    const others: CareerShow[] = [{ ...headline("2027-01-23", "Zenith", "Paris", "FR"), kind: "guest", event: "Somebody's night" }, { ...headline("2027-01-26", "Zenith", "Paris", "FR"), status: "upcoming" }, { ...headline("2027-01-22", "Zenith", "Paris", "FR"), status: "cancelled" }];
+    expect(said([...january, ...others])).toBe(`${words}, plus 1 guest spot. ${latest}`);
   });
 
   it.each(every)("%s: called off counts every show the board lists, festivals too", (_, { c, name }) => {
@@ -232,7 +317,31 @@ describe("the shows: played, called off and still ahead", () => {
       if (left.length > 0) expect(said).toContain(`, ${owner(name)} next show${left.length === 1 ? " is" : "s are"} `);
       else expect(said).toContain(`, the Afrobeats Board lists no announced ${name} show. The most recent one it lists`);
       for (const s of left.slice(0, 3)) expect(said).toContain(fullDate(s.date));
+      expect(said.split("; ").length, said).toBe(left.length > 2 ? 3 : 1);
     }
+  });
+
+  it("three shows ahead are kept apart by semicolons, and one or two read as they are", () => {
+    const show = (date: string, kind: "festival" | "headline", name: string, city: string, c: string): CareerShow => ({ date, kind, ...(kind === "festival" ? { event: name } : { venue: name }), city, c, sources: [SOURCE] });
+    const played = [show("2026-11-07", "festival", "A Festival", "Lagos", "NG"), show("2026-10-02", "headline", "Eko Hotel", "Lagos", "NG")];
+    const ahead = [
+      show("2026-12-24", "festival", "Flytime Fest", "Lagos", "NG"),
+      show("2027-01-20", "headline", "Live Music Hall", "Cologne", "DE"),
+      show("2027-01-21", "headline", "Melkweg", "Amsterdam", "NL"),
+      show("2027-01-24", "headline", "La Cigale", "Paris", "FR"),
+    ].map((s): CareerShow => ({ ...s, status: "upcoming" }));
+    const next = (n: number, day = TODAY) => withRows("ayra-starr", { readOn: "2026-12-17", shows: [...ahead.slice(0, n), ...played] }, () => answer(careers["ayra-starr"], /next show\?$/, day));
+    expect(next(1)).toBe("As of 17 December 2026, Ayra Starr's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next(2)).toBe("As of 17 December 2026, Ayra Starr's next shows are Flytime Fest in Lagos, Nigeria, on 24 December 2026 and at Live Music Hall in Cologne, Germany, on 20 January 2027.");
+    // Each has two or three commas of its own. The first three are given, however many are listed.
+    const three =
+      "As of 17 December 2026, Ayra Starr's next shows are Flytime Fest in Lagos, Nigeria, on 24 December 2026; at Live Music Hall in Cologne, Germany, on 20 January 2027; and at Melkweg in Amsterdam, the Netherlands, on 21 January 2027.";
+    expect(next(3)).toBe(three);
+    expect(next(4)).toBe(three);
+    // The day after the first of them, with no report of it in yet.
+    expect(next(4, "2026-12-25")).toBe(
+      "As of 25 December 2026, Ayra Starr's next shows are at Live Music Hall in Cologne, Germany, on 20 January 2027; at Melkweg in Amsterdam, the Netherlands, on 21 January 2027; and at La Cigale in Paris, France, on 24 January 2027.",
+    );
   });
 });
 
@@ -255,10 +364,10 @@ describe("“the most” never cuts a tie short", () => {
     const stars = new Map<string, number>();
     for (const r of feed.collaborations?.rows ?? []) for (const star of r.with.split(/, | and /)) stars.set(star, (stars.get(star) ?? 0) + 1);
     const withWhom = answer(c, /worked with most\?$/)!;
-    expect(withWhom).toContain(`The Afrobeats Board lists ${feed.collaborations!.count} songs ${name} shares with `);
+    expect(withWhom).toContain(`The Afrobeats Board lists ${count(feed.collaborations!.count, "song", "songs")} ${name} shares with `);
     const partners = withWhom.split(", the most with ")[1];
     if (partners) fair(ranked(partners), stars, "partners");
-    else expect(withWhom).toMatch(new RegExp(`, and no star is on more than ${Math.max(...stars.values()) === 1 ? "one" : "\\w+"}\\.$`));
+    else expect(withWhom.endsWith(`, and no star is on more than ${cardinalWord(Math.max(...stars.values()))}.`), withWhom).toBe(true);
 
     const wins = new Map((feed.awards?.ceremonies ?? []).map((x) => [x.name, x.won] as const));
     const won = answer(c, /^How many awards has /);
@@ -266,11 +375,11 @@ describe("“the most” never cuts a tie short", () => {
       expect(won).toContain(`As of ${longDay(c.readOn)}, ${name} has won ${feed.awards!.won} award`);
       const from = won.split("The most wins are from ")[1];
       if (from) fair(ranked(from), wins, "ceremonies");
-      else expect(won).toMatch(/The win is from |No ceremony has given .+ more than one: the wins are from /);
+      else expect(won).toContain(feed.awards!.won === 1 ? "The win is from " : `No ceremony has given ${name} more than ${cardinalWord(Math.max(...wins.values()))}: the wins are from `);
     }
 
     const inCountries = answer(c, /^How many countries has /)!;
-    expect(inCountries).toContain(`The Afrobeats Board counts ${feed.places!.shows} shows a report says were played`);
+    expect(inCountries).toContain(`The Afrobeats Board counts ${count(feed.places!.shows, "show", "shows")} a report says ${feed.places!.shows === 1 ? "was" : "were"} played`);
     const counts = new Map(feed.places!.continents.flatMap((x) => x.countries).map((x) => [x.name, x.shows] as const));
     const where = inCountries.split(", the most in ")[1]?.split(";")[0];
     if (where) fair(ranked(where).map(([who, n]) => [who.replace(/^the /, ""), n] as const), counts, "countries");
