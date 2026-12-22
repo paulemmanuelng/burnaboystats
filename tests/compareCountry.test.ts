@@ -150,7 +150,7 @@ describe("the country pages' copy", () => {
     for (const b of countryBoards({ includeNigeria: true, includeFeatures: true })) {
       const c = countryCopy(b);
       if (c.title.length > 60) over.push(`${b.name}: title ${c.title.length}`);
-      if (c.description.length > 160) over.push(`${b.name}: description ${c.description.length}`);
+      if (c.description.length > 155) over.push(`${b.name}: description ${c.description.length}`);
     }
     expect(over).toEqual([]);
   });
@@ -247,27 +247,41 @@ describe("a separately-priced programme is its own line (Paul, 23 Sep 2026)", ()
 // never priced; of Greece, priced at IFPI's June 2013 list because IFPI Greece
 // publishes no level; and of Poland, whose single levels are złoty converted
 // at 2 zł a single. The lines below are the ones the site shipped.
+//
+// Since 22 Dec 2026 a description says who holds the plaques and who leads, and
+// no longer what prices them: that is held where it is still printed
+// (pricingPhrase: the page's lede and the feed), and a description may make no
+// claim about it at all.
 describe("the country copy says what actually prices the plaques", () => {
   const board = (code: string) => priceCountry(code, OPTS);
 
-  it("an unpriced country is listed, not priced", () => {
+  it("an unpriced country says none is priced, and gives no units", () => {
     const co = countryCopy(board("CO")).description;
-    expect(co).toContain("listed, not priced");
-    expect(co).not.toMatch(/priced at [^—]*own thresholds/);
+    expect(co).toMatch(/ publishes no unit level, so none is priced\.$/);
+    expect(co).not.toMatch(/at least|units|leads with/);
     expect(co).not.toContain("no published threshold to price them against");
     expect(pricingPhrase(board("CO"))).toBeNull();
+    // Only an unpriced country says it.
+    for (const b of countryBoards(OPTS)) expect(/none is priced/.test(countryCopy(b).description), b.name).toBe(b.counted === 0);
   });
 
   it("Greece names the IFPI list it is priced at, not IFPI Greece's own thresholds", () => {
-    const gr = countryCopy(board("GR")).description;
+    const gr = pricingPhrase(board("GR"));
     expect(gr).toContain("IFPI's last published level (June 2013)");
     expect(gr).not.toContain("IFPI Greece's own thresholds");
   });
 
   it("Poland names the złoty conversion, from the rate its row carries", () => {
-    const pl = countryCopy(board("PL")).description;
+    const pl = pricingPhrase(board("PL"));
     expect(pl).toContain(`singles at ${CERT_THRESHOLDS.PL.plnPerSingle} zł each`);
     expect(pl).not.toContain("ZPAV's own thresholds");
+  });
+
+  it("no description says whose levels price a country", () => {
+    const claim = /threshold|priced at/;
+    for (const b of countryBoards(OPTS)) expect(countryCopy(b).description, b.name).not.toMatch(claim);
+    // Negative control: Greece's, as the site shipped it before 24 Sep 2026.
+    expect("Every Afrobeats plaque awarded in Greece, priced at IFPI Greece's own thresholds").toMatch(claim);
   });
 
   // Launch day (S2): the country boards moved to FaveIQ, and their search

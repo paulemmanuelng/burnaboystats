@@ -168,6 +168,10 @@ export const countriesOf = (entries: { country: string }[]) =>
       .filter((c) => !NOT_A_COUNTRY.has(c))
   ).size;
 
+/** Whether any of a set of live placements is on a worldwide chart: those are
+ *  counted among the placements and never among the countries. */
+export const onWorldwideChart = (entries: { country: string }[]): boolean => entries.some((e) => NOT_A_COUNTRY.has(e.country));
+
 /** "12 countries" for one platform's placements, counted by countriesOf — the
  *  per-platform chips printed `entries.length`, so a release on a platform's
  *  worldwide chart read one country more than its own country list holds
@@ -176,7 +180,7 @@ export const countriesOf = (entries: { country: string }[]) =>
  *  "0 countries". */
 export const platformCountries = (entries: { country: string }[]): string => {
   const n = countriesOf(entries);
-  if (n === 0 && entries.some((e) => NOT_A_COUNTRY.has(e.country))) return "worldwide";
+  if (n === 0 && onWorldwideChart(entries)) return "worldwide";
   return `${n} ${n === 1 ? "country" : "countries"}`;
 };
 

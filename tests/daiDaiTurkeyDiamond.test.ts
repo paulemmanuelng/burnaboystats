@@ -137,7 +137,8 @@ describe("Turkey and Colombia on /compare", () => {
     expect(board.notCounted).toBe(1); // since 18 Dec 2026: Tyla's "Jump" Platinum, listed but not counted (Turkey publishes no Platinum level; owner's ruling)
     expect(countryCopy(board).description).toBe(
       // Since 18 Dec 2026 one of the three ("Jump" Platinum) has no published level.
-      "Every Afrobeats plaque awarded in Turkey — 2 artists, 3 plaques; 2 priced at Sony Music Türkiye's own Diamond level, at least 300,000 certified units.",
+      // Two of the three are Epic Records' own, so no body is named for them all.
+      "2 of the Board's 20 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
     );
   });
 });

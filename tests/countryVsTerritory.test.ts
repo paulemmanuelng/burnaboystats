@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { chartCountryCount } from "../app/data/charts";
 import { chartedCountryCount } from "../app/lib/analysis";
-import { afrobeatsArtists, chartTerritories, chartGlobalLines } from "../app/data/afrobeats";
+import { afrobeatsArtists, chartEntries, chartTerritories, chartGlobalLines } from "../app/data/afrobeats";
+import { inSentence } from "../app/lib/certCountry";
 import { generateMetadata as chartsMetadata } from "../app/afrobeats/[artist]/charts/page";
 import { GET as statsGET } from "../app/api/v1/stats/route";
 import { GET as chartsGET } from "../app/api/v1/charts/route";
@@ -135,31 +136,44 @@ describe("the board's chart pages", () => {
     }
   });
 
-  it("names Billboard's global charts in the meta description that counts them", async () => {
+  // Until 22 Dec 2026 the description counted territories, so it had to say
+  // which of them were Billboard's global charts. It counts countries now, the
+  // plainer word, and holds to the same rule from the other side: a global
+  // chart is never one of the countries, and where an artist is on one the
+  // entries are not all "in" the countries counted beside them.
+  it("counts countries in the meta description, and puts no global chart's entries in one", async () => {
+    const entriesIn = /\bentr(?:y|ies) in \S/;
     for (const a of boards) {
       const meta = await chartsMetadata({ params: Promise.resolve({ artist: a.slug }) });
       const description = String(meta.description);
-      expect(description, a.slug).toContain(`${chartTerritories(a)} territor`);
+      const countries = chartTerritories(a) - chartGlobalLines(a);
+      const entries = `${chartEntries(a)} ${chartEntries(a) === 1 ? "entry" : "entries"}`;
+      expect(description, a.slug).not.toMatch(/territor/);
       if (chartGlobalLines(a) > 0) {
+        expect(description, a.slug).toContain(`: ${entries}, ${countries} ${countries === 1 ? "country" : "countries"}`);
         expect(
           description,
-          `${a.slug}: ${chartTerritories(a)} territories includes ${chartGlobalLines(a)} Billboard global chart(s), so "read from each country's national chart" is false for those — name them or drop the claim`
-        ).toMatch(/Billboard global chart/);
+          `${a.slug}: some of the ${entries} are on ${chartGlobalLines(a)} Billboard global chart(s), which are in no country`
+        ).not.toMatch(entriesIn);
       } else {
-        // Four artists have never charted on either global line. Their pages
-        // must not invent a disclosure that does not apply to them.
-        expect(description, a.slug).not.toMatch(/Billboard global chart/);
+        // Every entry is in a country: one is named, more are counted.
+        const [first] = a.charts[0].entries;
+        expect(description, a.slug).toContain(`: ${entries} in ${countries === 1 ? inSentence(first.c) : `${countries} countries`}`);
       }
-      // The disclosure is worth ~24 characters and the budget is Google's, not
-      // ours. scripts/check-seo.mjs only sees this after a full build.
-      expect(description.length, `${a.slug}: ${description.length} chars`).toBeLessThanOrEqual(160);
+      // scripts/check-seo.mjs only sees this after a full build, and allows 160.
+      expect(description.length, `${a.slug}: ${description.length} chars`).toBeLessThanOrEqual(155);
     }
+    // Negative controls: Wizkid's figures of the day the words changed, said
+    // the two wrong ways.
+    expect("240 entries across 33 territories").toMatch(/territor/);
+    expect("Wizkid's official chart positions, every song and album: 240 entries in 33 countries and 25 No. 1s.").toMatch(entriesIn);
   });
 
   it("routes every territory sentence on the page through one derivation", () => {
-    // Four strings state this — meta description, Dataset description, the
-    // desktop lede and the mobile screen's — and they were four independent
-    // copies of the same sentence. Any line that puts the territory figure and
+    // Three strings state this — the Dataset description, the desktop lede and
+    // the mobile screen's — and they were independent copies of the same
+    // sentence (the meta description, once the fourth, counts countries since
+    // 22 Dec 2026: the test above). Any line that puts the territory figure and
     // the word "country" or "national" in one template has to build its source
     // clause from the artist's own data.
     const src = readFileSync("app/afrobeats/[artist]/charts/page.tsx", "utf8");

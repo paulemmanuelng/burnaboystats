@@ -15,6 +15,7 @@ import {
   chartTerritories,
 } from "../../data/afrobeats";
 import { BURNA_LAST_CHART_SWEEP } from "../../data/charts";
+import { chartsSnippet } from "../boardSnippets";
 import { byReachOrder } from "../chartOrder";
 import { MOST_CHARTED_SHOWN, mostCharted, regionOf } from "../chartRegions";
 import { monogramFor } from "../monogram";
@@ -36,10 +37,6 @@ import {
   type BoardArtist,
 } from "./shared";
 
-const chartTitle = (a: BoardArtist) => {
-  const n = chartNo1s(a);
-  return n ? `${a.name} Chart History — ${count(n, "No. 1", "No. 1s")} & Chart Peaks` : `${a.name} Chart History & Chart Peaks`;
-};
 const no1Tail = (n: number, one: string, many: string, lead: string) => (n ? `${lead}${count(n, one, many)}` : "");
 const ofThemAtNo1 = (n: number) => (n ? `, ${n} of them at No. 1` : "");
 
@@ -85,8 +82,7 @@ export function chartsFeed(slug: string) {
     const territories = chartTerritories(x);
     const no1s = chartNo1s(x);
     return {
-      title: chartTitle(x),
-      description: `Every ${a.name} official chart peak worldwide — ${count(entries, "entry", "entries")} across ${count(territories, "territory", "territories")}, read from ${chartSourceClause(x, true)}.`,
+      ...chartsSnippet(a, x),
       shareTitle: `${a.name} — Official Chart Peaks`,
       shareDescription: `${count(entries, "entry", "entries")}, ${count(territories, "territory", "territories")}${no1Tail(no1s, "No. 1", "No. 1s", ", ")}.`,
       noindex: false,

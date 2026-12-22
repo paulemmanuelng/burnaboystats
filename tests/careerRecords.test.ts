@@ -311,12 +311,12 @@ describe("career records: the feed", () => {
     expect(careerFeed("nobody")).toBeNull();
   });
 
-  it("every career page's search title fits in 60 characters and its description in 160, for every artist", () => {
+  it("every career page's search title fits in 60 characters and its description in 155, for every artist", () => {
     for (const c of all) {
       for (const [part, s] of Object.entries(careerFeed(c.slug)!.data.seo)) {
         if (!s) continue;
         expect(s.title.length, `${c.slug} ${part}: ${s.title}`).toBeLessThanOrEqual(60);
-        expect(s.description.length, `${c.slug} ${part}: ${s.description}`).toBeLessThanOrEqual(160);
+        expect(s.description.length, `${c.slug} ${part}: ${s.description}`).toBeLessThanOrEqual(155);
       }
     }
   });
@@ -371,14 +371,14 @@ describe("career records: the feed", () => {
     for (const p of feed.parts) expect(feed.seo[p.key], p.key).toBeTruthy();
   });
 
-  // What a search result shows before it cuts: about 60 and 160 characters.
+  // What a search result shows before it cuts: about 60 and 155 characters.
   it("every page has its own search title and description, short enough to be shown whole", () => {
     const seos = Object.values(feed.seo).map((s) => s!);
     expect(new Set(seos.map((s) => s.title)).size).toBe(seos.length);
     expect(new Set(seos.map((s) => s.description)).size).toBe(seos.length);
     for (const s of seos) {
       expect(s.title.length, s.title).toBeLessThanOrEqual(60);
-      expect(s.description.length, s.description).toBeLessThanOrEqual(160);
+      expect(s.description.length, s.description).toBeLessThanOrEqual(155);
       expect(s.title).toContain("Wizkid");
     }
   });
@@ -431,9 +431,25 @@ describe("career records: the feed", () => {
     expect(upcoming("2026-12-17")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-18")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-19")).toEqual(["unconfirmed"]);
-    expect(careerFeed("wizkid", "2026-12-18")!.data.seo.tours!.description).toContain("with the next show");
-    expect(careerFeed("wizkid", "2026-12-19")!.data.seo.tours!.description).toContain("with the next show");
-    expect(careerFeed("wizkid", "2026-12-25")!.data.seo.tours!.description).not.toContain("with the next show");
+  });
+
+  // It said "with the next show" up to the day itself until 22 Dec 2026. A
+  // result outlives the day it was read, so the line speaks only of dates more
+  // than two weeks off, and says how many there are: one, or more than one.
+  it("the tour page's description has dates still to come only while they are more than two weeks off", () => {
+    const seen = new Set<string>();
+    for (const c of all) {
+      for (const today of ["2026-12-01", "2026-12-22", "2027-01-15", "2027-06-24", "2027-06-25", "2027-06-26", "2099-01-01"]) {
+        const { tours, seo } = careerFeed(c.slug, today)!.data;
+        if (!tours) continue;
+        const twoWeeksOn = new Date(Date.parse(today) + 14 * 86_400_000).toISOString().slice(0, 10);
+        const ahead = [...tours.tours, tours.others, tours.guests].flatMap((l) => l?.unplayed ?? []).filter((r) => r.status === "upcoming" && r.date.iso > twoWeeksOn).length;
+        const said = /(a date|the dates) still to come/.exec(seo.tours!.description)?.[1] ?? "none";
+        expect(said, `${c.slug} on ${today}: ${seo.tours!.description}`).toBe(ahead === 0 ? "none" : ahead === 1 ? "a date" : "the dates");
+        seen.add(said);
+      }
+    }
+    expect(seen).toContain("none");
   });
 
   it("a show that wasn't played says the venue it was announced for, wherever its record has one", () => {
