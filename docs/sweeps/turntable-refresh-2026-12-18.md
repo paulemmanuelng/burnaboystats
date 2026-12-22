@@ -46,6 +46,8 @@ Davido, "Nakupenda" (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan):
 
 ## Held for next week
 
+**All of these went in on 23 Dec 2026** (`board-research-2026-12-23.md`), each with its Career Records entry.
+
 These new runs are real and read, but each needs its artist's Career Records entry (a Collaborations or Albums row with a release date and a source) in the same change, so they go in with that work after 23 Dec:
 
 | Artist | Title (credit) | Peak | First issue |

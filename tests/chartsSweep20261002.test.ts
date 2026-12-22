@@ -225,7 +225,8 @@ describe("the Afrobeats board", () => {
     expect(boardPeak("rema", "Calm Down", "IS")).toBe(24);
     expect(boardPeak("rema", "Calm Down", "NO")).toBeUndefined(); // Top 20 rule: held
     expect(boardPeak("asake", "M$NEY", "IE", "Albums")).toBe(58);
-    expect(boardPeak("victony", "SLICK", "SR")).toBe(4);
+    // No. 4 at this sweep; No. 1 on the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md).
+    expect(boardPeak("victony", "SLICK", "SR")).toBe(1);
   });
 });
 
