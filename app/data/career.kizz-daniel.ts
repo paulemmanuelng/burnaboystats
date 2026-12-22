@@ -496,7 +496,7 @@ export const kizzDanielCareer: Career = {
       ],
     },
     {
-      ceremony: "MTN 4Syte Music Video Awards",
+      ceremony: "4Syte TV Music Video Awards",
       results: [
         { year: 2015, category: "Best African Act Video", work: "Woju (Remix)", won: true, from: ["musicinaf22", "musicinaf23"] },
       ],
@@ -520,7 +520,7 @@ export const kizzDanielCareer: Career = {
   ],
   albums: [
     { title: "Uncle K: Lemon Chase", kind: "ep", date: "2025-05-30", onBoard: ["Uncle K: Lemon Chase"], source: ["BellaNaija", "https://www.bellanaija.com/2025/05/kizz-daniel-uncle-k-lemon-chase/"] },
-    { title: "TZA (Thankz Alot)", kind: "ep", date: "2024-03-11", source: ["NotJustOk", "https://notjustok.com/article/cover/best-afrobeats-artists-of-2024/"] },
+    { title: "TZA", kind: "ep", date: "2024-03-11", onBoard: ["TZA - EP"], source: ["NotJustOk", "https://notjustok.com/article/cover/best-afrobeats-artists-of-2024/"] },
     { title: "Maverick", kind: "album", date: "2023-07-28", onBoard: ["Maverick"], source: ["BellaNaija", "https://www.bellanaija.com/2023/07/kizz-daniel-drops-maverick-album/"] },
     { title: "Barnabas", kind: "ep", date: "2021-11-19", onBoard: ["Barnabas"], source: ["BellaNaija", "https://www.bellanaija.com/2021/11/new-ep-kizz-daniel-barnabas/"] },
     { title: "King of Love", kind: "album", date: "2020-06-25", source: ["NotJustOk", "https://notjustok.com/songs/albums/kizz-daniel-king-of-love-album/"] },
@@ -557,6 +557,7 @@ export const kizzDanielCareer: Career = {
     { title: "Ijoba", with: "Naira Marley", year: 2026, onBoard: ["Ijoba"], source: ["Apple Music", "https://music.apple.com/ng/album/ijoba-single/6776701009"] },
     { title: "Owo Oluwa", with: "Young Jonn, Krizbeatz and Wave Choir", year: 2026, onBoard: ["Owo Oluwa"], source: ["Apple Music", "https://music.apple.com/ng/album/owo-oluwa-feat-young-jonn-krizbeatz-wave-choir-single/6807223079"] },
     { title: "Loner", with: "Zinoleesky", year: 2026, onBoard: ["Loner (Zinoleesky ft. Kizz Daniel)"], source: ["Benin Web TV", "https://beninwebtv.bj/en/zinoleesky-brings-together-kizz-daniel-and-adekunle-gold-on-euphoria/"] },
+    { title: "We Must", with: "Thyself", year: 2024, onBoard: ["We Must"], source: ["Apple Music", "https://music.apple.com/gb/album/we-must/1769112629?i=1769112641"] },
   ],
   moments: [
     { date: "2026-12", claim: "December, a festive single", source: ["BellaNaija", "https://www.bellanaija.com/2026/12/5-new-nigerian-music-videos/"] },

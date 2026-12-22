@@ -455,7 +455,6 @@ export const ayraStarrCareer: Career = {
         { year: 2025, category: "Best Female Artist", won: false, from: ["musici8", "afrocr2"] },
         { year: 2025, category: "Best Global African Artist", won: false, from: ["musici8", "afrocr2"] },
         { year: 2025, category: "Best Live Performance", won: false, from: ["musici8", "afrocr2"] },
-        { year: 2025, category: "Best Music Video", work: "Commas", won: false, from: ["musici8", "afrocr2"] },
       ],
     },
     {
@@ -579,7 +578,6 @@ export const ayraStarrCareer: Career = {
     {
       ceremony: "LOS40 Music Awards",
       results: [
-        { year: 2024, category: "Best Urban Song (Latin)", work: "Santa", won: true, from: ["los24"] },
         { year: 2024, category: "Best Urban Collaboration (Latin)", work: "Santa", won: false, from: ["los24"] },
       ],
     },
@@ -795,7 +793,7 @@ export const ayraStarrCareer: Career = {
     { title: "Escaladizzy II", with: "Mavo, Shallipopi and Zlatan", year: 2025, onBoard: ["Escaladizzy II"], spotify: "2h1aaSSMUspQfHKDl5uISY" },
     { title: "Bora Bora", with: "AP Dhillon", year: 2024, onBoard: ["Bora Bora"], spotify: "3lZ6QxJ6LH8HGWov58drvj" },
     { title: "Won Da Mo", with: "Mavins, Rema, Boy Spyce, Crayon, Bayanni, Magixx, Ladipoe and Johnny Drille", year: 2022, onBoard: ["Won Da Mo"], spotify: "0xPz8qjfchKRCAmABJH65Z" },
-    { title: "Beggie Beggie", with: "CKay", year: 2022, onBoard: ["Beggie Beggie", "Beggie Beggie (ft. CKay)"], spotify: "5NVb7Jane3k2s5aw8UnA1A" },
+    { title: "Beggie Beggie", with: "CKay", year: 2021, onBoard: ["Beggie Beggie", "Beggie Beggie (ft. CKay)"], spotify: "5NVb7Jane3k2s5aw8UnA1A" },
     { title: "Goodbye (Warm Up)", with: "Asake", year: 2024, onBoard: ["Goodbye", "Goodbye (Warm Up) (with Asake)"], spotify: "7vAXxDFUHDPxWzSujxb8jB" },
     { title: "treat u right", with: "FOLA", year: 2026, onBoard: ["treat u right"], spotify: "38Mnfr1l5t2kckdzoJuXTl" },
     { title: "Girl Next Door", with: "Tyla", year: 2023, onBoard: ["Girl Next Door"], spotify: "000N4CJL8IjQ0f2I4grgBO" },

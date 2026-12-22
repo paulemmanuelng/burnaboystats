@@ -294,6 +294,9 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     const PARTS = ["tours", "biggest-shows", "places", "festivals", "awards", "firsts", "albums", "collaborations", "streaming", "timeline", "film-tv", "brands-honours"];
     const hub = (slug: string, parts = PARTS) => [[`/afrobeats/${slug}/career`, null], ...parts.map((p) => [`/afrobeats/${slug}/career/${p}`, p])];
     expect(career.map((p) => [p.path, p.part])).toEqual([
+      ...hub("olamide", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("black-sherif", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
+      ...hub("bnxn", PARTS.filter((p) => p !== "biggest-shows")),
       ["/afrobeats/wizkid/career", null],
       ["/afrobeats/wizkid/career/tours", "tours"],
       ["/afrobeats/wizkid/career/biggest-shows", "biggest-shows"],
@@ -312,14 +315,20 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ...hub("tems"),
       ...hub("tyla"),
       ...hub("ayra-starr", PARTS.filter((p) => p !== "biggest-shows")),
-      ...hub("asake", PARTS.filter((p) => p !== "brands-honours")),
+      ...hub("asake"),
       ...hub("omah-lay", PARTS.filter((p) => p !== "biggest-shows")),
-      ...hub("seyi-vibez", PARTS.filter((p) => p !== "biggest-shows" && p !== "film-tv")),
+      ...hub("seyi-vibez", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("victony", PARTS.filter((p) => p !== "biggest-shows")),
       ...hub("fireboy-dml"),
+      ...hub("ckay", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("kizz-daniel", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("ruger", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("oxlade", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("tiwa-savage", PARTS.filter((p) => p !== "streaming")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "fireboy-dml"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "fireboy-dml"]);
+    expect(withCareer).toEqual(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });

@@ -15,11 +15,10 @@ import type { Career } from "./careers";
 export const victonyCareer: Career = {
   slug: "victony",
   readOn: "2026-12-23",
-  born: { date: "2001-01-05", place: "Ojo, Lagos", source: ["Legit.ng", "TO-FILL"] },
+  born: { date: "2001-01-05", place: "Ojo, Lagos", source: ["Legit.ng", "https://www.legit.ng/ask-legit/biographies/1516525-victonys-biography-age-state-origin-songs-accident"] },
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2027-06", kind: "festival", status: "upcoming", event: "Afro Nation Portugal", venue: "Praia da Rocha", city: "Portimão", c: "PT", sources: [["tooXclusive", "https://tooxclusive.com/news/davido-rema-afronation-portugal-2027/"]] },
     { date: "2026-12-28", kind: "headline", status: "upcoming", tour: "The Bonfire Experience 2026", event: "The Bonfire Experience", c: "GH", sources: [["tooXclusive", "https://tooxclusive.com/news/victony-four-city-bonfire-experience-tour/"]] },
     { date: "2026-12-26", kind: "headline", status: "upcoming", tour: "The Bonfire Experience 2026", event: "The Bonfire Experience", venue: "Motherland Grounds, Victoria Island", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/article/concerts-to-attend-in-lagos-for-detty-december-2026/"], ["Highlywelcome", "https://highlywelcome.com/event/the-bonfire-experience-victony-live-in-lagos"]] },
     { date: "2026-12-18", kind: "festival", event: "Detty December Fest, opening concert", venue: "Detty December Village, Ilubirin", city: "Lagos", c: "NG", sources: [["GhanaMMA", "https://www.ghanamma.com/2026/12/19/wizkid-headlines-detty-december-fest-opening-night-in-lagos/"]] },
@@ -231,11 +230,10 @@ export const victonyCareer: Career = {
   ],
   albums: [
     { title: "Starlife", kind: "album", date: "2026-08-21", onBoard: ["STARLIFE"], source: ["BellaNaija", "https://www.bellanaija.com/2026/08/victony-starlife-album-bnxn-blaqbonez-ykb/"] },
-    { title: "Very Stubborn", kind: "album", date: "2025-11-21", onBoard: ["Very Stubborn"], source: ["BellaNaija", "https://www.bellanaija.com/2025/11/victony-very-stubborn-new-ep-release/"] },
-    { title: "Stubborn", kind: "album", date: "2024-06-21", onBoard: ["Stubborn"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-victony-drops-debut-album-stubborn/"] },
-    { title: "Outlaw", kind: "album", date: "2022-05-06", onBoard: ["Outlaw"], source: ["BellaNaija", "https://www.bellanaija.com/2022/05/new-ep-victony-outlaw/"] },
-    { title: "Saturn", kind: "album", date: "2020-08-28", with: "MainlandBlockParty", source: ["NotJustOk", "https://notjustok.com/songs/ep/victony-x-mainlandblockparty-saturn-ep/"] },
-    { title: "The Outlaw King", kind: "album", date: "2017", source: ["OkayAfrica", "https://www.okayafrica.com/amp/victony-nigerian-music-afropop-interview-2656676642"] },
+    { title: "Very Stubborn", kind: "ep", date: "2025-11-21", onBoard: ["Very Stubborn"], source: ["BellaNaija", "https://www.bellanaija.com/2025/11/victony-very-stubborn-new-ep-release/"] },
+    { title: "Stubborn", kind: "album", date: "2024-06-21", onBoard: ["Stubborn (album)"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-victony-drops-debut-album-stubborn/"] },
+    { title: "Outlaw", kind: "ep", date: "2022-05-06", onBoard: ["Outlaw"], source: ["BellaNaija", "https://www.bellanaija.com/2022/05/new-ep-victony-outlaw/"] },
+    { title: "Saturn", kind: "ep", date: "2020-08-28", with: "MainlandBlockParty", source: ["NotJustOk", "https://notjustok.com/songs/ep/victony-x-mainlandblockparty-saturn-ep/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [
@@ -244,7 +242,7 @@ export const victonyCareer: Career = {
     { title: "Soweto", with: "Tempoe", year: 2022, onBoard: ["Soweto"], source: ["NotJustOk", "https://notjustok.com/news/tempoe-bags-third-riaa-plaque-as-soweto-goes-gold-in-the-u-s/"] },
     { title: "Different Size", with: "Burna Boy", year: 2022, onBoard: ["Different Size"], source: ["The NATIVE", "https://thenativemag.com/burna-boy-love-damini-is-here/"] },
     { title: "B&B (Booze & Bumbum)", with: "AV", year: 2022, onBoard: ["B&B (Booze & Bumbum)"], source: ["NotJustOk", "https://notjustok.com/songs/av-victony-booze-bumbum/"] },
-    { title: "Soweto (Remix)", with: "Don Toliver, Rema and Tempoe", year: 2023, source: ["NotJustOk", "https://notjustok.com/songs/victony-soweto-remix-rema-don-toliver/"] },
+    { title: "Soweto (Remix)", with: "Don Toliver, Rema and Tempoe", year: 2023, spotify: "1lZI1Dt20u4EsIwLmwiTII" },
     { title: "Belle Full", with: "Crayon", year: 2023, onBoard: ["Belle Full"], source: ["NotJustOk", "https://notjustok.com/songs/crayon-victony-belle-full/"] },
     { title: "Babylon", with: "Patoranking", year: 2023, onBoard: ["Babylon"], source: ["The NATIVE", "https://thenativemag.com/best-new-music-patoranking-victony-babylon/"] },
     { title: "Jaga Jaga", with: "Babyboy AV", year: 2023, onBoard: ["Jaga Jaga"], source: ["NotJustOk", "https://notjustok.com/songs/victony-av-jaga-jaga/"] },
@@ -252,14 +250,15 @@ export const victonyCareer: Career = {
     { title: "Margaret", with: "Major League DJz", year: 2024, onBoard: ["Margaret"], source: ["NotJustOk", "https://notjustok.com/news/major-league-djz-collab-with-victony-on-new-single-titled-margaret/"] },
     { title: "Stubborn", with: "Asake", year: 2024, onBoard: ["Stubborn"], source: ["NotJustOk", "https://notjustok.com/songs/victony-asake-stubborn/"] },
     { title: "Ludo", with: "Shallipopi", year: 2024, onBoard: ["Ludo"], source: ["NotJustOk", "https://notjustok.com/songs/albums/victony-album-stubborn/"] },
+    { title: "Milli", with: "Ir Sais and SO7ACE", year: 2024, onBoard: ["Mili"], source: ["Spotify", "https://open.spotify.com/track/2GzuO6Yu4viM9XNWZKZmSa"] },
     { title: "Ave Maria", with: "Ajebo Hustlers", year: 2024, onBoard: ["Ave Maria"], source: ["NotJustOk", "https://notjustok.com/songs/ajebo-hustlers-victony-ave-maria/"] },
     { title: "Obianuju", with: "Babyboy AV and CKay", year: 2024, onBoard: ["Obianuju"], source: ["Spotify", "https://open.spotify.com/track/2zFg0GwpMzDaob8vfmOm7y"] },
-    { title: "PITY THIS BOY", with: "Odumodublvck", year: 2025, onBoard: ["Pity This Boy", "PITY THIS BOY"], source: ["NotJustOk", "https://notjustok.com/songs/odumodublvck-pity-this-boy-victony/"] },
-    { title: "Holy Water", with: "Davido and Musa Keys", year: 2025, onBoard: ["Holy Water"], source: ["tooXclusive", "https://tooxclusive.com/songs/davido-ft-victony-musa-keys-holy-water/"] },
+    { title: "PITY THIS BOY", with: "Odumodublvck", year: 2025, onBoard: ["PITY THIS BOY", "Pity This Boy"], source: ["NotJustOk", "https://notjustok.com/songs/odumodublvck-pity-this-boy-victony/"] },
+    { title: "Holy Water", with: "Davido and Musa Keys", year: 2025, onBoard: ["Holy Water", "Holy Water (Davido)"], source: ["tooXclusive", "https://tooxclusive.com/songs/davido-ft-victony-musa-keys-holy-water/"] },
     { title: "Cough Syrup", with: "BNXN", year: 2025, onBoard: ["Cough Syrup"], source: ["Spotify", "https://open.spotify.com/track/1pheB3ku1OKy80SaB8VXqG"] },
     { title: "Glory II", with: "Fridayy", year: 2025, onBoard: ["Glory II"], source: ["NotJustOk", "https://notjustok.com/songs/victony-fridayy-glory-ii/"] },
     { title: "Tanko", with: "Terry G", year: 2025, onBoard: ["Tanko"], source: ["NotJustOk", "https://notjustok.com/songs/victony-terry-g-tanko/"] },
-    { title: "golibe", with: "FOLA", year: 2025, onBoard: ["Golibe", "golibe"], source: ["tooXclusive", "https://tooxclusive.com/videos/music-video-fola-victony-golibe/"] },
+    { title: "golibe", with: "FOLA", year: 2025, onBoard: ["golibe", "Golibe"], source: ["tooXclusive", "https://tooxclusive.com/videos/music-video-fola-victony-golibe/"] },
     { title: "Skido", with: "Olamide", year: 2025, onBoard: ["Skido"], source: ["NotJustOk", "https://notjustok.com/songs/victony-olamide-skido/"] },
     { title: "Sawa", with: "Lojay", year: 2025, onBoard: ["Sawa"], source: ["NotJustOk", "https://notjustok.com/news/lojay-and-victony-set-to-release-new-single/"] },
     { title: "Hello", with: "TML Vibez", year: 2026, onBoard: ["Hello"], source: ["NotJustOk", "https://notjustok.com/songs/tml-vibez-victony-hello/"] },
@@ -285,6 +284,7 @@ export const victonyCareer: Career = {
     { date: "2020-08", claim: "Falz sings on Maria", source: ["Album Talks", "https://albumtalks.com/from-futo-to-fame-victonys-journey-of-passion-perseverance-and-purpose-exclusive-interview/"] },
     { date: "2020-08", claim: "First EP, made with the Lagos party series MainlandBlockParty while still an engineering student", source: ["BellaNaija", "https://www.bellanaija.com/2020/08/mainlandblockparty-victony-space-time/"] },
     { date: "2020-01-21", claim: "A verse on LadiPoe’s Revival Mode", source: ["The NATIVE", "https://thenativemag.com/listen-revival-mode-ladipoes-revival-sunday/"] },
+    { date: "2017", claim: "First project, the mixtape The Outlaw King, comes out on SoundCloud", source: ["OkayAfrica", "https://www.okayafrica.com/amp/victony-nigerian-music-afropop-interview-2656676642"] },
     { date: "2016", claim: "Starts out as a rapper on SoundCloud, with freestyles and covers", source: ["WithinNigeria", "https://www.withinnigeria.com/entertainment/2023/12/12/i-used-to-think-singing-was-for-weak-people-singer-victony/"] },
   ],
   screen: [

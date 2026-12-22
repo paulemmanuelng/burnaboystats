@@ -221,7 +221,6 @@ export const tylaCareer: Career = {
     ecr4: ["East Coast Radio", "https://www.ecr.co.za/news/entertainment/tyla-makes-history-at-the-2026-sama/"],
     musici13: ["Music In Africa", "https://www.musicinafrica.net/node/356757"],
     trtafr: ["TRT Afrika", "https://www.trtafrika.com/article/18269661"],
-    thehea: ["The Headies", "https://theheadies.com/17th-headies-nominees-winners/"],
     capita: ["Capital XTRA", "https://www.capitalxtra.com/news/mobo-awards-2024-winners/"],
     musici14: ["Music In Africa", "https://www.musicinafrica.net/node/305859"],
     musici15: ["Music In Africa", "https://musicinafrica.net/magazine/telecel-ghana-music-awards-2024-all-nominees/"],
@@ -401,7 +400,6 @@ export const tylaCareer: Career = {
         { year: 2025, category: "Best Female Artist", won: true, from: ["musici13", "trtafr", "list"] },
         { year: 2025, category: "Best Global African Artist", won: false, from: ["musici13", "list", "list"] },
         { year: 2025, category: "Best Live Performance", won: false, from: ["musici13", "list", "list"] },
-        { year: 2025, category: "Best Music Video", work: "Jump", won: false, from: ["musici13", "list", "list"] },
         { year: 2025, category: "Song of the Year", work: "Jump", won: false, from: ["musici13", "list", "list"] },
       ],
     },
@@ -425,7 +423,7 @@ export const tylaCareer: Career = {
         { year: 2024, category: "Favorite Viral Song", work: "Water", won: false, from: ["musici10", "list", "list"] },
         { year: 2025, category: "Favorite Global Music Star", won: true, from: ["dailyn2", "list", "list"] },
         { year: 2025, category: "Favorite Music Collaboration", work: "Show Me Love", won: false, from: ["ewn4", "yfm", "list"] },
-        { year: 2026, category: "Favourite Global Music Star", won: false, from: ["list"] },
+        { year: 2026, category: "Favorite Global Music Star", won: false, from: ["list"] },
       ],
     },
     {
@@ -511,15 +509,9 @@ export const tylaCareer: Career = {
       ],
     },
     {
-      ceremony: "Glamour Awards",
-      results: [
-        { year: 2025, category: "Global Woman of the Year", won: true, from: ["list"] },
-      ],
-    },
-    {
       ceremony: "South African Style Awards",
       results: [
-        { year: 2024, category: "Most Stylish Performing Artist", won: true, from: ["list"] },
+        { year: 2024, category: "Most Stylish Performing Artist in Music", won: true, from: ["list"] },
       ],
     },
     {
@@ -532,13 +524,6 @@ export const tylaCareer: Career = {
     {
       ceremony: "Urban Music Awards",
       results: [
-        { year: 2025, category: "Artist of the Year", won: false, from: ["list"] },
-        { year: 2025, category: "Best Album", won: false, from: ["list"] },
-        { year: 2025, category: "Best Female Act", won: false, from: ["list"] },
-        { year: 2025, category: "Best International Collaboration", work: "No.1", won: false, from: ["list"] },
-        { year: 2025, category: "Best Music Video", work: "Push 2 Start", won: false, from: ["list"] },
-        { year: 2025, category: "Best Viral Breakthrough Song", work: "Water", won: false, from: ["list"] },
-        { year: 2025, category: "International Artist of the Year", won: false, from: ["list"] },
         { year: 2026, category: "Best International Act", won: true, from: ["uma26", "uma26n"] },
       ],
     },
@@ -582,7 +567,6 @@ export const tylaCareer: Career = {
       ceremony: "The Headies",
       results: [
         { year: 2026, category: "Best Southern African Artiste", won: false, pending: true, from: ["notjustok2"] },
-        { year: 2025, category: "Best Southern African Artiste of the Year", won: false, from: ["thehea", "list"] },
         { year: 2025, category: "Best Southern African Artiste of the Year", won: false, from: ["list"] },
       ],
     },
@@ -675,6 +659,13 @@ export const tylaCareer: Career = {
         { year: 2026, category: "Best Music Video", work: "Game Time", won: false, from: ["bizcommun"] },
         { year: 2025, category: "Best International Collaboration", work: "One Call", won: false, from: ["hypemagaz"] },
         { year: 2025, category: "Best Collaboration", work: "Overdue", won: false, from: ["hypemagaz", "musicinaf4"] },
+        { year: 2025, category: "Artist of the Year", won: false, from: ["list"] },
+        { year: 2025, category: "Best Album", won: false, from: ["list"] },
+        { year: 2025, category: "Best Female Act", won: false, from: ["list"] },
+        { year: 2025, category: "Best International Collaboration", work: "No.1", won: false, from: ["list"] },
+        { year: 2025, category: "Best Music Video", work: "Push 2 Start (Remix)", won: false, from: ["list"] },
+        { year: 2025, category: "Best Viral Breakthrough Song", work: "Water", won: false, from: ["list"] },
+        { year: 2025, category: "International Artist of the Year", won: false, from: ["list"] },
       ],
     },
     {

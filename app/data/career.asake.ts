@@ -30,7 +30,7 @@ export const asakeCareer: Career = {
     { date: "2026-09-02", kind: "headline", status: "unconfirmed", venue: "James L. Knight Center", city: "Miami", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43236807-asake-at-james-l-knight-center"]] },
     { date: "2026-08-30", kind: "headline", status: "unconfirmed", venue: "State Farm Arena", city: "Atlanta", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43237508-asake-at-state-farm-arena"]] },
     { date: "2026-08-28", kind: "headline", status: "unconfirmed", venue: "Merriweather Post Pavilion", city: "Columbia", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43237224-asake-at-merriweather-post-pavilion"]] },
-    { date: "2026-08-27", kind: "headline", status: "unconfirmed", event: "Boston date", venue: "Tsongas Center at UMass Lowell", city: "Lowell", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/asake-2026-tour-dates-venue-and-special-guest/"], ["Songkick", "https://www.songkick.com/concerts/43295834-asake-at-agganis-arena"]] },
+    { date: "2026-08-27", kind: "headline", status: "unconfirmed", tour: "In God We Trust World Tour", venue: "Tsongas Center at UMass Lowell", city: "Lowell", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/asake-2026-tour-dates-venue-and-special-guest/"], ["Songkick", "https://www.songkick.com/concerts/43295834-asake-at-agganis-arena"]] },
     { date: "2026-08-26", kind: "headline", status: "unconfirmed", venue: "Barclays Center", city: "New York", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43236896-asake-at-barclays-center"]] },
     { date: "2026-08-23", kind: "headline", status: "unconfirmed", venue: "Place Bell", city: "Laval", c: "CA", sources: [["Songkick", "https://www.songkick.com/concerts/43237416-asake-at-place-bell"]] },
     { date: "2026-08-22", kind: "headline", venue: "Scotiabank Arena", city: "Toronto", c: "CA", sources: [["Deeds Magazine", "https://www.deedsmag.com/stories/live-report-a-night-with-asake-in-toronto"], ["Songkick", "https://www.songkick.com/concerts/43237259-asake-at-scotiabank-arena"]] },
@@ -49,7 +49,7 @@ export const asakeCareer: Career = {
     { date: "2025-11-08", kind: "headline", event: "Red Bull Symphonic", venue: "Kings Theatre", city: "New York", c: "US", sources: [["amNewYork", "https://www.amny.com/entertainment/music/red-bull-symphonic-electrifies-brooklyn-asake-maestro-glenn-alexander-ii/"], ["NotJustOk", "https://notjustok.com/news/highlights-as-wizkid-gunna-central-cee-join-asake-at-concert-in-the-us/"], ["New Wave Magazine", "https://www.newwavemagazine.com/single-post/asake-drops-homecoming-documentary-and-new-single-worship-with-visuals"]] },
     { date: "2025-08-31", kind: "festival", event: "Afro Plus Fest", venue: "RFK Campus", city: "Washington", c: "US", sources: [["The Washington Informer", "https://www.washingtoninformer.com/afro-plus-fest-dc/"], ["Songkick", "https://www.songkick.com/festivals/3735468-afro-plus-fest/id/42649309-afro-plus-fest-2025"]] },
     { date: "2025-08-16", kind: "festival", event: "AfroFuture Detroit", venue: "Douglass Site", city: "Detroit", c: "US", sources: [["NotJustOk", "https://notjustok.com/article/is-asakes-constant-hairstyle-change-part-of-his-branding-fans-react/"]] },
-    { date: "2025-07-04", kind: "guest", event: "Asake with Latto, Young Nudy, and 57 others", venue: "Hippodrome de Vincennes", city: "Paris", c: "FR", sources: [["NotJustOk", "https://notjustok.com/article/top-9-afrobeats-festival-performances-of-2025/"], ["Songkick", "https://www.songkick.com/concerts/42343859-lacrim-at-hippodrome-de-vincennes"]] },
+    { date: "2025-07-04", kind: "festival", status: "unconfirmed", event: "Yardland", venue: "Hippodrome de Vincennes", city: "Paris", c: "FR", sources: [["Songkick", "https://www.songkick.com/concerts/42343859-lacrim-at-hippodrome-de-vincennes"]] },
     { date: "2025-06-20", kind: "festival", event: "Hot 97 Summer Jam", venue: "Prudential Center", city: "Newark", c: "US", sources: [["The Knockturnal", "https://theknockturnal.com/hot-97s-summer-jam-2025-ignites-newark-with-an-unforgettable-night-of-hip-hop/amp"], ["NYS Music", "https://nysmusic.com/2025/06/23/summer-jam-2025-hip-hops-legacy-meets-a-new-era-at-the-prudential-center/"], ["Songkick", "https://www.songkick.com/festivals/139391-hot-97-summer-jam/id/42517648-hot-97-summer-jam-2025"]] },
     { date: "2025-06-07", kind: "festival", event: "DLT Malta", c: "MT", sources: [["NotJustOk", "https://notjustok.com/article/top-9-afrobeats-festival-performances-of-2025/"], ["UK Festival Guides", "https://www.ukfestivalguides.com/news/19062025/asake-latto-and-mariah-the-scientist-shine-at-dltmalta-2026/"]] },
     { date: "2025-04-12", kind: "headline", status: "unconfirmed", venue: "Big Night Live", city: "Boston", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/42517913-asake-at-big-night-live"], ["Songkick", "https://www.songkick.com/concerts/42441198-asake-at-agganis-arena"]] },
@@ -330,9 +330,9 @@ export const asakeCareer: Career = {
     {
       ceremony: "MTV Video Music Awards",
       results: [
-        { year: 2023, category: "Best Afrobeats Video", work: "Bandana", won: false, from: ["list"] },
-        { year: 2025, category: "Best Afrobeats Video", work: "Active", won: false, from: ["list"] },
-        { year: 2025, category: "Best Afrobeats Video", work: "Get It Right", won: false, from: ["list"] },
+        { year: 2023, category: "Best Afrobeats", work: "Bandana", won: false, from: ["list"] },
+        { year: 2025, category: "Best Afrobeats", work: "Active", won: false, from: ["list"] },
+        { year: 2025, category: "Best Afrobeats", work: "Get It Right", won: false, from: ["list"] },
       ],
     },
     {
@@ -350,12 +350,6 @@ export const asakeCareer: Career = {
         { year: 2025, category: "Best African Music Performance", work: "MMS", won: false, from: ["grammy2", "list"] },
         { year: 2027, category: "Best African Music Performance", work: "Gratitude", won: false, pending: true, from: ["g27bamp"] },
         { year: 2027, category: "Best African Music Performance", work: "Jogodo", won: false, pending: true, from: ["g27bamp"] },
-      ],
-    },
-    {
-      ceremony: "3Music Ghana Awards",
-      results: [
-        { year: 2024, category: "African Song of the Year", work: "Amapiano", won: false, from: ["list"] },
       ],
     },
     {
@@ -499,6 +493,7 @@ export const asakeCareer: Career = {
       results: [
         { year: 2024, category: "African Act of the Year", won: false, from: ["musicinaf12"] },
         { year: 2024, category: "African Song of the Year", work: "Lonely at the Top", won: false, from: ["musicinaf12"] },
+        { year: 2024, category: "African Song of the Year", work: "Amapiano", won: false, from: ["list"] },
       ],
     },
     {
@@ -565,7 +560,7 @@ export const asakeCareer: Career = {
     { kind: "career", date: "2022-09-22", claim: "First album on the UK albums chart: Mr. Money With The Vibe, at No. 22", source: ["Official Charts Company", "https://www.officialcharts.com/artist/62219/asake/"] },
     { kind: "history", date: "2022-09-20", claim: "First artist with eight songs in Nigeria’s top ten at once, in the first week of Mr. Money With The Vibe", source: ["Pulse Nigeria", "https://www.pulse.ng/story/a-list-of-the-records-set-by-asakes-mr-money-with-the-vibe-2024072522252886865"] },
     { kind: "career", date: "2022-09-01", claim: "First song on the UK singles chart: Terminator, at No. 82", source: ["Official Charts Company", "https://www.officialcharts.com/artist/62219/asake/"] },
-    { kind: "history", date: "2022-09", claim: "Biggest opening day for an African album on Apple Music", source: ["Pulse Nigeria", "https://www.pulse.ng/story/nigerias-asake-makes-apple-music-history-2024072522012997210"] },
+    { kind: "history", date: "2022-09", claim: "Biggest opening day for an African album on Apple Music, until Davido’s “Timeless” in March 2023", source: ["Pulse Nigeria", "https://www.pulse.ng/story/nigerias-asake-makes-apple-music-history-2024072522012997210"] },
     { kind: "history", date: "2022-09", claim: "Highest-charting Nigerian debut album on the Billboard 200", source: ["REVOLT", "https://www.revolt.tv/article/2023-09-11/325866/asake-is-the-first-african-artist-to-headline-a-show-at-barclays-center"] },
     { kind: "career", date: "2022-03-08", claim: "First No. 1 in Nigeria: Omo Ope, with Olamide", source: ["The NATIVE", "https://thenativemag.com/turntable-top-50-asake-omo-ope/"] },
     { kind: "history", date: "2022", claim: "Most No. 1 songs in Nigeria in one calendar year: six in 2022", source: ["TurnTable", "https://www.turntablecharts.com/news/1374"] },

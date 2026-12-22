@@ -15,7 +15,7 @@ import type { Career } from "./careers";
 export const oxladeCareer: Career = {
   slug: "oxlade",
   readOn: "2026-12-23",
-  born: { date: "1997-04-22", place: "Mushin, Lagos", source: ["The Cedar", "TO-FILL"] },
+  born: { date: "1997-04-22", place: "Mushin, Lagos", source: ["The Cedar Cultural Center", "https://www.thecedar.org/events/duke-concept-presents-oxlade-/-oxlade-from-africa-tour-z47gg"] },
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
@@ -227,31 +227,31 @@ export const oxladeCareer: Career = {
     { kind: "career", date: "2022-07-28", claim: "First song on the UK singles chart: Ku Lo Sa, which reached No. 24", source: ["Official Charts Company", "https://www.officialcharts.com/artist/61174/oxlade/"] },
   ],
   albums: [
-    { title: "OFA (Oxlade From Africa) [Deluxe]", kind: "album", date: "2025-04-04", source: ["NotJustOk", "https://notjustok.com/songs/albums/oxlades-ofa-deluxe/"] },
     { title: "OFA (Oxlade From Africa)", kind: "album", date: "2024-09-20", onBoard: ["OFA (Oxlade From Africa)"], source: ["NotJustOk", "https://notjustok.com/songs/albums/oxlade-ofa-oxlade-from-africa-album/"] },
-    { title: "Eclipse", kind: "album", date: "2021-08-20", source: ["NotJustOk", "https://notjustok.com/songs/ep/oxlade-eclipse-ep/"] },
-    { title: "Oxygene", kind: "album", date: "2020-03-27", source: ["NotJustOk", "https://notjustok.com/songs/song-oxlade-releases-oxygen-ep-stream/"] },
+    { title: "Eclipse", kind: "ep", date: "2021-08-20", with: "Troniq Music", source: ["NotJustOk", "https://notjustok.com/songs/ep/oxlade-eclipse-ep/"] },
+    { title: "Oxygene", kind: "ep", date: "2020-03-27", source: ["NotJustOk", "https://notjustok.com/songs/song-oxlade-releases-oxygen-ep-stream/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [
     { title: "Myself", with: "Basketmouth and Show Dem Camp", year: 2020, onBoard: ["Myself"], source: ["NotJustOk", "https://notjustok.com/songs/basketmouth-enlists-oxlade-and-show-dem-camp-for-myself/"] },
-    { title: "KOLO", with: "Ice Prince", year: 2021, onBoard: ["Kolo", "KOLO"], source: ["BellaNaija", "https://www.bellanaija.com/2021/03/ice-prince-oxlade-kolo/"] },
+    { title: "KOLO", with: "Ice Prince", year: 2021, onBoard: ["KOLO", "Kolo"], source: ["BellaNaija", "https://www.bellanaija.com/2021/03/ice-prince-oxlade-kolo/"] },
     { title: "All My Life", with: "M.I Abaga", year: 2021, onBoard: ["All My Life"], source: ["BellaNaija", "https://www.bellanaija.com/2021/06/three-gifts-from-m-i-today-new-music-all-my-life-feat-oxlade-video-dapper-photos-check-them-out/"] },
     { title: "Mine Alone", with: "Show Dem Camp", year: 2022, onBoard: ["Mine Alone"], source: ["BellaNaija", "https://www.bellanaija.com/2022/12/sdc-feat-oxlade-mine-alone/"] },
     { title: "Bad Boy", with: "Mayorkun", year: 2022, onBoard: ["Bad Boy"], source: ["BellaNaija", "https://www.bellanaija.com/2022/11/music-oxlade-mayorkun-bad-boy/"] },
-    { title: "Ku Lo Sa (Remix)", with: "Camila Cabello", year: 2022, source: ["BellaNaija", "https://www.bellanaija.com/2022/12/oxlade-camila-cabello-remix-ku-lo-sa/"] },
+    { title: "Ku Lo Sa (Remix)", with: "Camila Cabello", year: 2022, spotify: "0HihDC6qQ8MChAhjfW3gMU" },
     { title: "Clueless", with: "Michaël Brun", year: 2023, onBoard: ["Clueless"], source: ["BellaNaija", "https://www.bellanaija.com/2023/03/michael-brun-ft-oxlade-clueless/"] },
     { title: "How Many Times", with: "DJ Big N and Ayra Starr", year: 2023, onBoard: ["How Many Times"], source: ["NotJustOk", "https://notjustok.com/lyrics/how-many-times-lyrics-by-dj-big-n-ft-ayra-starr-oxlade/"] },
     { title: "Spell (Remix)", with: "Chike", year: 2023, onBoard: ["Spell (Remix)"], source: ["NotJustOk", "https://notjustok.com/songs/chike-oxlade-spell-remix/"] },
     { title: "OVAMI", with: "Flavour", year: 2023, onBoard: ["OVAMI"], source: ["BellaNaija", "https://www.bellanaija.com/2023/05/oxlade-feat-flavour-ovami/"] },
     { title: "Woman", with: "Joeboy", year: 2023, onBoard: ["Woman"], source: ["NotJustOk", "https://notjustok.com/lyrics/woman-lyrics-by-joeboy-ft-oxlade/"] },
-    { title: "INTOXYCATED", with: "Dave", year: 2023, onBoard: ["Intoxycated", "INTOXYCATED"], source: ["BellaNaija", "https://www.bellanaija.com/2023/07/oxlade-feat-dave-intoxycated/"] },
+    { title: "INTOXYCATED", with: "Dave", year: 2023, onBoard: ["INTOXYCATED", "Intoxycated"], source: ["BellaNaija", "https://www.bellanaija.com/2023/07/oxlade-feat-dave-intoxycated/"] },
     { title: "Mistaken", with: "Libianca and Chlöe", year: 2023, onBoard: ["Mistaken"], source: ["NotJustOk", "https://notjustok.com/lyrics/mistaken-lyrics-by-libianca-ft-oxlade-chloe-bailey/"] },
     { title: "Undress You", with: "KJ Spio and Sarkodie", year: 2024, onBoard: ["Undress You"], source: ["BellaNaija", "https://www.bellanaija.com/2024/01/kj-spio-oxlade-sarkodie-undress-you/"] },
     { title: "IFA", with: "Fally Ipupa", year: 2024, onBoard: ["IFA"], source: ["NotJustOk", "https://notjustok.com/songs/oxlade-fally-ipupa-ifa/"] },
     { title: "OLOLUFE", with: "Sarkodie", year: 2024, onBoard: ["OLOLUFE"], source: ["BellaNaija", "https://www.bellanaija.com/2025/02/oxlade-and-sarkodie-keep-it-smooth-in-ololufe-visuals/"] },
     { title: "Melanin", with: "Balloranking", year: 2026, onBoard: ["Melanin"], source: ["NotJustOk", "https://notjustok.com/lyrics/melanin-lyrics-by-balloranking-ft-oxlade/"] },
     { title: "Pressure", with: "K-Trap", year: 2026, onBoard: ["Pressure"], source: ["Apple Music", "https://itunes.apple.com/lookup?id=968819175&entity=song&limit=200"] },
+    { title: "Ojuju", with: "Troniq Music", year: 2021, onBoard: ["Ojuju"], source: ["Apple Music", "https://music.apple.com/ng/album/ojuju/1588250492?i=1588250934"] },
   ],
   moments: [
     { date: "2026-04", claim: "Past 1 billion Spotify streams, counting every credit", source: ["The Nollywood Reporter", "https://thenollywoodreporter.com/?p=17748"] },

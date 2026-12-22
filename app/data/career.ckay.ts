@@ -300,19 +300,18 @@ export const ckayCareer: Career = {
   ],
   albums: [
     { title: "BANGER BOY", kind: "album", date: "2026-08-07", onBoard: ["BANGER BOY"], source: ["NotJustOk", "https://notjustok.com/news/ckay-confirms-title-and-release-date-on-3rd-studio-album/"] },
-    { title: "CKay the Second", kind: "album", date: "2025-06-13", source: ["NotJustOk", "https://notjustok.com/songs/ep/ckay-the-second-ep/"] },
+    { title: "CKay the Second", kind: "ep", date: "2025-06-13", source: ["NotJustOk", "https://notjustok.com/songs/ep/ckay-the-second-ep/"] },
     { title: "EMOTIONS", kind: "album", date: "2024-10-18", onBoard: ["EMOTIONS"], source: ["NotJustOk", "https://notjustok.com/songs/albums/ckay-album-emotions/"] },
-    { title: "Sad Romance (Deluxe)", kind: "album", date: "2023-06-16", source: ["NotJustOk", "https://notjustok.com/songs/albums/ckay-sad-romance-deluxe/"] },
     { title: "Sad Romance", kind: "album", date: "2022-09-23", onBoard: ["Sad Romance"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-ckay-shares-debut-album-sad-romance/"] },
-    { title: "Boyfriend", kind: "album", date: "2021-02-12", onBoard: ["Boyfriend"], source: ["BellaNaija", "https://www.bellanaija.com/2021/02/ckay-boyfriend-ep/"] },
-    { title: "CKay the First", kind: "album", date: "2019-08-30", onBoard: ["CKay The First"], source: ["NotJustOk", "https://notjustok.com/news/ckays-ep-ckay-the-first-surpasses-1-5-billion-streams/"] },
-    { title: "Who the F*ck Is CKay?", kind: "album", date: "2017-09-07", source: ["BellaNaija", "https://www.bellanaija.com/2017/09/ckay-drops-new-mixtape/"] },
+    { title: "Boyfriend", kind: "ep", date: "2021-02-12", onBoard: ["Boyfriend"], source: ["BellaNaija", "https://www.bellanaija.com/2021/02/ckay-boyfriend-ep/"] },
+    { title: "CKay the First", kind: "ep", date: "2019-08-30", onBoard: ["CKay The First"], source: ["NotJustOk", "https://notjustok.com/news/ckays-ep-ckay-the-first-surpasses-1-5-billion-streams/"] },
+    { title: "Who the F*ck Is CKay?", kind: "ep", date: "2017-09-07", source: ["BellaNaija", "https://www.bellanaija.com/2017/09/ckay-drops-new-mixtape/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [
-    { title: "love nwantiti (North African Remix)", with: "ElGrandeToto", year: 2020, source: ["NotJustOk", "https://notjustok.com/songs/videos/ckay-love-nwantiti-north-african-remix-video/"] },
+    { title: "love nwantiti (North African Remix)", with: "ElGrandeToto", year: 2020, onBoard: ["love nwantiti (Remix) (ft. ElGrande Toto)"], spotify: "1EYeZGTMCjV7uVey5fNWXM" },
     { title: "La La", with: "Davido", year: 2020, onBoard: ["La La"], source: ["BellaNaija", "https://www.bellanaija.com/2021/04/davido-ckay-la-la/"] },
-    { title: "love nwantiti (Remix)", with: "DJ Yo! and AX’EL", year: 2021, onBoard: ["love nwantiti (Remix) (ft. DJ Yo! & AX'EL)", "love nwantiti (Remix) (ft. ElGrande Toto)"], source: ["Kworb", "https://kworb.net/spotify/artist/048LktY5zMnakWq7PTtFrz_songs.html"] },
+    { title: "love nwantiti (Remix)", with: "DJ Yo! and AX’EL", year: 2021, onBoard: ["love nwantiti (Remix) (ft. DJ Yo! & AX'EL)"], spotify: "4gvrJnKCKIPiacNsWVQwEU" },
     { title: "Beggie Beggie", with: "Ayra Starr", year: 2021, onBoard: ["Beggie Beggie"], source: ["BellaNaija", "https://www.bellanaija.com/2021/08/ayra-starr-beggie-beggie/"] },
     { title: "By Your Side", with: "Blxckie", year: 2021, onBoard: ["By Your Side"], source: ["BellaNaija", "https://www.bellanaija.com/2021/12/ckay-emiliana-by-your-side/"] },
     { title: "WATAWI", with: "Davido, Focalistic and Abidoza", year: 2022, onBoard: ["WATAWI"], source: ["Music In Africa", "https://musicinafrica.net/magazine/ckay-features-davido-focalistic-and-abidoza-new-single-watawi/"] },
@@ -323,6 +322,7 @@ export const ckayCareer: Career = {
     { title: "ADDICTED", with: "The Cavemen.", year: 2024, onBoard: ["ADDICTED"], source: ["BellaNaija", "https://www.bellanaija.com/2024/11/ckay-addicted-music-video/"] },
     { title: "BODY (danz)", with: "Mavo", year: 2025, onBoard: ["BODY (danz)"], source: ["NotJustOk", "https://notjustok.com/songs/ckay-mavo-body-danz/"] },
     { title: "AFRICAN GIRLS", with: "Kidd Carder", year: 2026, onBoard: ["AFRICAN GIRLS"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-ckay-shares-african-girls-ft-kidd-carder/"] },
+    { title: "Obianuju", with: "Babyboy AV and Victony", year: 2024, onBoard: ["Obianuju"], source: ["Spotify", "https://open.spotify.com/track/2zFg0GwpMzDaob8vfmOm7y"] },
   ],
   moments: [
     { date: "2026-01-28", claim: "No. 1 of TurnTable’s Annual Detty December Chart", source: ["TurnTable", "https://www.turntablecharts.com/news/2051"] },

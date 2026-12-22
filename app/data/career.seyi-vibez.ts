@@ -22,7 +22,7 @@ export const seyiVibezCareer: Career = {
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
     { date: "2026-12-29", kind: "headline", status: "upcoming", event: "SWAGUU Live in Concert", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
-    { date: "2026-12-19", kind: "festival", status: "upcoming", event: "Apitainment Music Festival", venue: "Abuja Velodrome", city: "Abuja", c: "NG", sources: [["The Guardian Nigeria", "https://guardian.ng/?p=2954676"]] },
+    { date: "2026-12-19", kind: "festival", status: "unconfirmed", event: "Apitainment Music Festival", venue: "Abuja Velodrome", city: "Abuja", c: "NG", sources: [["The Guardian Nigeria", "https://guardian.ng/?p=2954676"]] },
     { date: "2026-12-12", kind: "festival", event: "Goldberg Golden Xmas Concert", venue: "Ibadan Polo Club, Eleyele", city: "Ibadan", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2026/12/goldberg-seyi-vibez-wande-coal/"]] },
     { date: "2026-07-12", kind: "headline", status: "unconfirmed", venue: "Cave", city: "Birmingham", c: "GB", sources: [["Songkick", "https://www.songkick.com/concerts/43306828-seyi-vibez-at-cave"]] },
     { date: "2025-12-20", kind: "festival", event: "Motherland Festival", venue: "Motherland Grounds", city: "Lagos", c: "NG", sources: [["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1689345-omah-lay-seyi-vibez-thrill-fans-motherland-festival-debut-lagos-bigger-december/"]] },
@@ -101,17 +101,10 @@ export const seyiVibezCareer: Career = {
         { year: 2023, category: "Best Street-Hop Artiste", work: "Chance (Na Ham)", won: true, from: ["thehea", "thehea2", "list", "dailyt", "en"] },
         { year: 2023, category: "Next Rated", won: false, from: ["thehea", "thehea2", "list", "icirni", "en"] },
         { year: 2025, category: "Afrobeats Single of the Year", work: "Big Big Things", won: false, from: ["thehea3"] },
-        { year: 2025, category: "Best Afrobeat Pop Single", won: false, from: ["list"] },
         { year: 2025, category: "Best Recording of the Year", work: "Different Pattern", won: false, from: ["thehea3", "notjus3", "pulse2", "list"] },
         { year: 2025, category: "Best Street-Hop Artiste", work: "Different Pattern", won: false, from: ["thehea3", "notjus3", "pulse2", "list"] },
         { year: 2025, category: "Headies’ Viewers’ Choice", work: "Big Big Things", won: false, from: ["thehea3", "list"] },
         { year: 2025, category: "Headies’ Viewers’ Choice", work: "Different Pattern", won: false, from: ["thehea3", "list", "pulse", "en2"] },
-      ],
-    },
-    {
-      ceremony: "AAEA Awards",
-      results: [
-        { year: 2025, category: "Best Male Artist, West Africa", won: true, from: ["notjus", "nigeri", "list"] },
       ],
     },
     {
@@ -145,6 +138,12 @@ export const seyiVibezCareer: Career = {
         { year: 2023, category: "Best Male Artist – Central/West Africa", won: false, from: ["aeausa"] },
         { year: 2023, category: "Best New Artist", won: false, from: ["aeausa"] },
         { year: 2023, category: "Rising Star of the Year", won: false, from: ["aeausa"] },
+      ],
+    },
+    {
+      ceremony: "Africa Arts Entertainment Awards",
+      results: [
+        { year: 2025, category: "Best Male Artist, West Africa", won: true, from: ["notjus", "nigeri", "list"] },
       ],
     },
   ],

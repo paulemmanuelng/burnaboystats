@@ -434,7 +434,7 @@ export const temsCareer: Career = {
         { year: 2021, category: "Best Collaboration", work: "Essence", won: true, from: ["list"] },
         { year: 2021, category: "Best Female Artist", won: true, from: ["list"] },
         { year: 2021, category: "Best Female Artist – Central/West Africa", won: false, from: ["list"] },
-        { year: 2021, category: "Best Video", work: "Essence", won: true, from: ["list"] },
+        { year: 2021, category: "Best Music Video", work: "Essence", won: true, from: ["list"] },
         { year: 2021, category: "Song of the Year", work: "Essence", won: true, from: ["list"] },
         { year: 2022, category: "Best Collaboration", work: "Wait for U", won: false, from: ["list"] },
         { year: 2022, category: "Best Female Artist – Central/West Africa", won: false, from: ["list"] },
@@ -444,14 +444,11 @@ export const temsCareer: Career = {
       ceremony: "All Africa Music Awards",
       results: [
         { year: 2021, category: "Best African Collaboration", work: "Essence", won: true, from: ["legit", "tooxcl", "list"] },
-        { year: 2021, category: "Best Artist, Duo or Group in African R&B/Soul", work: "Essence", won: false, from: ["list"] },
-        { year: 2021, category: "Best Artist, Duo or Group in African R&B/Soul", work: "Damages", won: false, from: ["list"] },
         { year: 2021, category: "Best Artist, Duo or Group in African RnB & Soul", work: "Damages", won: false, from: ["musici3", "list"] },
-        { year: 2021, category: "Best Artist, Duo or Group in African RnB & Soul", won: false, from: ["musici3", "list"] },
+        { year: 2021, category: "Best Artist, Duo or Group in African RnB & Soul", work: "Essence", won: false, from: ["musici3", "list"] },
         { year: 2021, category: "Best Female Artist in Western Africa", won: false, from: ["musici3", "list", "list"] },
         { year: 2021, category: "Breakout Artist of the Year", won: false, from: ["musici3", "list", "list"] },
         { year: 2021, category: "Song of the Year", work: "Essence", won: true, from: ["legit", "musici3", "list", "list"] },
-        { year: 2022, category: "Best Female Artiste in West Africa", won: false, from: ["list"] },
         { year: 2023, category: "Best Female Artist in Western Africa", won: false, from: ["musici5", "list"] },
         { year: 2023, category: "Best Soundtrack in a Movie/Series/Documentary Film", work: "No Woman, No Cry", won: true, from: ["okayaf2", "en16", "musici5", "list"] },
       ],
@@ -505,7 +502,6 @@ export const temsCareer: Career = {
         { year: 2023, category: "Best New R&B Artist", won: false, from: ["etonli3", "en13", "list"] },
         { year: 2023, category: "Hip-Hop Song of the Year", work: "Wait for U", won: true, from: ["afrocr3", "en13", "list"] },
         { year: 2023, category: "R&B Song of the Year", work: "Free Mind", won: false, from: ["etonli3", "en13", "list"] },
-        { year: 2024, category: "Afrobeats Artist of the Year", won: false, from: ["list"] },
         { year: 2024, category: "Best African Music Artist", won: false, from: ["iheart", "en17"] },
         { year: 2025, category: "World Artist of the Year", won: false, from: ["premiu2", "en18", "list"] },
       ],
@@ -701,12 +697,6 @@ export const temsCareer: Career = {
       ],
     },
     {
-      ceremony: "Hollywood Critics Association Creative Arts Awards",
-      results: [
-        { year: 2023, category: "Best Original Song", work: "Lift Me Up", won: false, from: ["list"] },
-      ],
-    },
-    {
       ceremony: "Houston Film Critics Society Awards",
       results: [
         { year: 2023, category: "Best Original Song", work: "Lift Me Up", won: false, from: ["list"] },
@@ -730,12 +720,6 @@ export const temsCareer: Career = {
       results: [
         { year: 2022, category: "The Song of 2022", work: "Wait for U (Future feat. Drake & Tems)", won: false, from: ["nbc"] },
         { year: 2024, category: "The R&B Artist of the Year", won: false, from: ["list"] },
-      ],
-    },
-    {
-      ceremony: "Satellite Awards",
-      results: [
-        { year: 2023, category: "Best Original Song", work: "Lift Me Up", won: false, from: ["list"] },
       ],
     },
     {
@@ -926,10 +910,10 @@ export const temsCareer: Career = {
     { date: "2024-06", title: "Later… with Jools Holland", what: "Love Me JeJe, on BBC Two", source: ["BellaNaija", "https://www.bellanaija.com/2024/06/tems-on-later-with-jools-holland/"] },
     { date: "2024-05-20", title: "The Tonight Show Starring Jimmy Fallon", what: "Born in the Wild and Love Me JeJe", source: ["BellaNaija", "https://www.bellanaija.com/2024/05/tems-jimmy-fallon-tonight-show/"] },
     { date: "2022", title: "Black Panther: Wakanda Forever", what: "She co-wrote the film’s Oscar-nominated song Lift Me Up and sang a Bob Marley cover for its soundtrack", source: ["Wikipedia", "https://en.wikipedia.org/wiki/Tems"] },
+    { date: "2021-12", title: "The Tonight Show Starring Jimmy Fallon", what: "Essence, live with Wizkid", source: ["BellaNaija", "https://www.bellanaija.com/2021/12/wizkid-tems-essence-the-tonight-show-jimmy-fallon/"] },
     { date: "2021-11-04", title: "NPR Tiny Desk (Home) Concert", what: "Found, Damages and more, filmed in Lagos", source: ["NotJustOk", "https://notjustok.com/songs/videos/watch-tems-on-npr-tiny-desk-home-concert/"] },
-    { date: "2021-09", title: "Up Next: Tems", what: "Apple Music’s documentary on her", source: ["NotJustOk", "https://notjustok.com/songs/videos/watch-tems-on-jimmy-kimmel-live/"] },
+    { date: "2021-09", title: "Up Next: Tems", what: "Apple Music’s Up Next documentary", source: ["NotJustOk", "https://notjustok.com/songs/videos/watch-tems-on-jimmy-kimmel-live/"] },
     { date: "2021-07", title: "Genius Open Mic", what: "An acoustic set of Higher", source: ["NotJustOk", "https://notjustok.com/uncategorized/tems-performance-of-higher-on-genius/"] },
-    { date: "2021", title: "The Tonight Show Starring Jimmy Fallon", what: "She first sang Essence there with Wizkid in 2021, came back alone in May 2024 with Born in the Wild and Love Me JeJe", source: ["Afromixx", "https://afromixx.com/tems-makes-third-appearance-on-the-tonight-show-starring-jimmy-fallon/"] },
     { date: "2021", title: "Jimmy Kimmel Live!", what: "She sang Avoid Things, from If Orange Was a Place, on the American late-night show in 2021, weeks after the EP came out", source: ["BellaNaija", "https://www.bellanaija.com/2021/10/tems-on-jimmy-kimmel-live/"] },
     { date: "2020-09-02", title: "From Lagos to New York", what: "A short documentary by Melanin Unscripted", source: ["The NATIVE", "https://thenativemag.com/mu-narratives-presents-tems-lagos-new-york/"] },
     { date: "2020-07-27", title: "Finding Peace in the Noise", what: "A short documentary with YouTube Music", source: ["The NATIVE", "https://thenativemag.com/tems-mini-doc-finding-peace-noise/"] },

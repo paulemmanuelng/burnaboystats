@@ -846,7 +846,6 @@ export const wizkidCareer: Career = {
         { year: 2013, category: "Artiste of the Year", won: false, from: ["list", "wp_The_Headies_2013"] },
         { year: 2013, category: "Best Collabo", work: "Baddest Boy", won: false, from: ["list", "wp_The_Headies_2013"] },
         { year: 2014, category: "Artiste of the Year", won: false, from: ["bn14", "wp_The_Headies_2014"] },
-        { year: 2014, category: "Best Pop Single", work: "Pull Over", won: false, from: ["list", "wp_The_Headies_2014"] },
         { year: 2014, category: "Best Pop Single", work: "Caro", won: false, from: ["list", "wp_The_Headies_2014"] },
         { year: 2014, category: "Best Reggae/Dancehall Single", work: "Bad Girl", won: false, from: ["list", "wp_The_Headies_2014"] },
         { year: 2015, category: "Album of the Year", work: "Ayo", won: true, from: ["hd15w", "tt17"] },
@@ -877,7 +876,7 @@ export const wizkidCareer: Career = {
         { year: 2021, category: "Song of the Year", work: "Joro", won: false, from: ["mia21h", "wp_The_Headies_2020"] },
         { year: 2021, category: "Best Pop Single", work: "Joro", won: false, from: ["mia21h", "wp_The_Headies_2020"] },
         { year: 2021, category: "Best Recording of the Year", work: "Smile", won: false, from: ["hd14n", "wp_The_Headies_2020"] },
-        { year: 2021, category: "Best Collabo", work: "Totori", won: false, from: ["list", "wp_The_Headies_2020"] },
+        { year: 2021, category: "Best Collaboration", work: "Totori", won: false, from: ["list", "wp_The_Headies_2020"] },
         { year: 2022, category: "Album of the Year", work: "Made in Lagos", won: true, from: ["hd22w", "wp_The_Headies_2022"] },
         { year: 2022, category: "Best Afrobeats Album", work: "Made in Lagos", won: true, from: ["njo22w", "wp_The_Headies_2022"] },
         { year: 2022, category: "Song of the Year", work: "Essence", won: true, from: ["njo22w", "bn22"] },
@@ -949,12 +948,11 @@ export const wizkidCareer: Career = {
         { year: 2014, category: "Best Collaboration", work: "Slow Down", won: false, from: ["list", "wp_MTV_Africa_Music_Awards_2014"] },
         { year: 2015, category: "Best Male", won: false, from: ["mama15"] },
         { year: 2015, category: "Song of the Year", work: "Show You the Money", won: false, from: ["mama15"] },
-        { year: 2015, category: "Video of the Year", work: "Crazy", won: false, from: ["mama15"] },
         { year: 2016, category: "Artist of the Year", won: true, from: ["mia16a", "tl16"] },
         { year: 2016, category: "Best Male", won: true, from: ["mia16a", "tl16"] },
         { year: 2016, category: "Best Collaboration", work: "Soweto Baby", won: true, from: ["mia16a", "tl16"] },
         { year: 2016, category: "Song of the Year", work: "Soweto Baby", won: false, from: ["ok16n", "mia16n"] },
-        { year: 2016, category: "Song of the Year", work: "Roll Up", won: false, from: ["ok16n", "mia16n"] },
+        { year: 2016, category: "Song of the Year", work: "Roll Up (Re-Up)", won: false, from: ["ok16n", "mia16n"] },
         { year: 2016, category: "Personality of the Year", won: false, from: ["ok16n", "wp_MTV_Africa_Music_Awards_2016"] },
         { year: 2021, category: "Artist of the Year", won: false, from: ["mama21"] },
       ],
@@ -1045,7 +1043,7 @@ export const wizkidCareer: Career = {
         { year: 2017, category: "Song of the Year", work: "One Dance", won: false, from: ["lat17", "wp_2017_iHeartRadio_Music_Awards"] },
         { year: 2022, category: "Hip-Hop Song of the Year", work: "Essence", won: false, from: ["nbc22", "wp_2022_iHeartRadio_Music_Awards"] },
         { year: 2023, category: "Afrobeats Artist of the Year", won: true, from: ["list", "wp_2023_iHeartRadio_Music_Awards"] },
-        { year: 2024, category: "Afrobeats Artist of the Year", won: false, from: ["list", "wp_2024_iHeartRadio_Music_Awards"] },
+        { year: 2024, category: "Best African Music Artist", won: false, from: ["list", "wp_2024_iHeartRadio_Music_Awards"] },
       ],
     },
     {
@@ -1091,7 +1089,7 @@ export const wizkidCareer: Career = {
         { year: 2019, category: "African Act of the Year", won: false, from: ["musicinaf17"] },
         { year: 2020, category: "African Act of the Year", won: false, from: ["tm20n", "tm20w"] },
         { year: 2020, category: "Afrobeats/Afropop Song of the Year", work: "Tokyo", won: false, from: ["tm20n", "tm20w"] },
-        { year: 2022, category: "African Song of the Year", work: "Essence", won: true, from: ["list", "wp_3Music_Awards_2022"] },
+        { year: 2022, category: "African Song of the Year", work: "Essence (Remix)", won: true, from: ["list", "wp_3Music_Awards_2022"] },
       ],
     },
     {
@@ -1224,7 +1222,7 @@ export const wizkidCareer: Career = {
         { year: 2021, category: "Album of the Year", work: "Made in Lagos", won: false, from: ["mia21f"] },
         { year: 2021, category: "Best Male Artiste in Western Africa", won: false, from: ["mia21f"] },
         { year: 2021, category: "Best Artiste, Duo or Group in African R&B and Soul", work: "Essence", won: false, from: ["mia21f"] },
-        { year: 2022, category: "Best Male Artiste in Western Africa", won: true, from: ["njo23f"] },
+        { year: 2023, category: "Best Male Artiste in Western Africa", work: "Anoti", won: true, from: ["njo23f"] },
         { year: 2026, category: "Best Male Artiste in Western Africa", won: false, from: ["mia26f"] },
         { year: 2026, category: "Best African Dance/Choreography", work: "Kese", won: false, from: ["mia26f"] },
       ],
@@ -1311,7 +1309,6 @@ export const wizkidCareer: Career = {
         { year: 2023, category: "Artist of the Year", won: false, from: ["aea23n"] },
         { year: 2024, category: "Best Male Artist", won: true, from: ["mia24u"] },
         { year: 2024, category: "Artist of the Year", won: false, from: ["mia24u"] },
-        { year: 2024, category: "Best Afro-fusion Artist", won: false, from: ["mia24u"] },
         { year: 2025, category: "Best Male Artist", won: true, from: ["aea25"] },
         { year: 2025, category: "Album of the Year", work: "Morayo", won: true, from: ["aea25"] },
         { year: 2025, category: "Best Music Video", work: "MMS", won: true, from: ["aea25"] },
@@ -1377,7 +1374,6 @@ export const wizkidCareer: Career = {
         { year: 2022, category: "Most Popular Musician (Male)", won: false, from: ["net22n", "net22w"] },
         { year: 2022, category: "Most Searched Musician (Male)", won: false, from: ["net22n", "net22w"] },
         { year: 2022, category: "Most Popular Fandom (Music)", work: "Starboy FC", won: false, from: ["net22n", "net22w"] },
-        { year: 2022, category: "Most Watched Video", won: false, from: ["net22n", "net22w"] },
         { year: 2023, category: "Most Popular Musician (Male)", won: false, from: ["net23n"] },
         { year: 2023, category: "Most Popular Fandom (Music)", work: "Starboy FC", won: false, from: ["net23n"] },
       ],
@@ -1442,15 +1438,6 @@ export const wizkidCareer: Career = {
         { year: 2016, category: "Best Afro Pop Video", work: "Final (Baba Nla)", won: false, from: ["wamva16", "wamva16w"] },
         { year: 2016, category: "Best West African Video", work: "Final (Baba Nla)", won: false, from: ["wamva16", "wamva16w"] },
         { year: 2016, category: "Best African Performance", work: "Mutzig Beer Fest", won: false, from: ["wamva16", "wamva16w"] },
-      ],
-    },
-    {
-      ceremony: "BMI Awards",
-      results: [
-        { year: 2017, category: "Most-Performed Songs of the Year (London)", work: "One Dance", won: true, from: ["bmi17l"] },
-        { year: 2017, category: "Most-Performed R&B/Hip-Hop Songs", work: "One Dance", won: true, from: ["bmi17r"] },
-        { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence", won: true, from: ["bmi22b", "bmi22"] },
-        { year: 2022, category: "Most-Performed Songs of the Year (London)", work: "Essence (Remix)", won: true, from: ["bmi22"] },
       ],
     },
     {
@@ -1638,7 +1625,6 @@ export const wizkidCareer: Career = {
         { year: 2015, category: "Male Artiste of the Year", won: false, from: ["tx15"] },
         { year: 2015, category: "Certified Banger of the Year", work: "Ojuelegba", won: false, from: ["tx15"] },
         { year: 2015, category: "Best Afro-Pop Track", work: "Sisi", won: false, from: ["tx15"] },
-        { year: 2015, category: "Video Wonder of the Year", work: "Crazy", won: false, from: ["wp_tx"] },
         { year: 2016, category: "Artiste of the Year", won: true, from: ["wp_tx"] },
         { year: 2016, category: "Male Artiste of the Year", won: true, from: ["wp_tx"] },
         { year: 2016, category: "Best Street-Hop Track", work: "Nowo E Soke", won: false, from: ["wp_tx"] },
@@ -1672,13 +1658,6 @@ export const wizkidCareer: Career = {
       results: [
         { year: 2021, category: "Biggest African Music Exporter", won: true, from: ["tx21"] },
         { year: 2021, category: "Best African Album/EP", won: true, from: ["tx21"] },
-      ],
-    },
-    {
-      ceremony: "International Reggae and World Music Awards",
-      results: [
-        { year: 2021, category: "Best Afrobeat Entertainer", won: false, from: ["ira21"] },
-        { year: 2024, category: "Best Afrobeats Entertainer", won: true, from: ["ira24"] },
       ],
     },
     {
@@ -1784,6 +1763,8 @@ export const wizkidCareer: Career = {
     {
       ceremony: "International Reggae and World Music Awards (IRAWMA)",
       results: [
+        { year: 2024, category: "Best Afrobeats Entertainer", won: true, from: ["ira24"] },
+        { year: 2021, category: "Best Afrobeat Entertainer", won: false, from: ["ira21"] },
         { year: 2018, category: "Best African Entertainer", won: false, from: ["newvision", "watchdogu"] },
         { year: 2016, category: "Best African Song / Entertainer", work: "Final (Baba Nla)", won: false, from: ["musicinaf7", "musicinaf8"] },
       ],
@@ -1848,6 +1829,20 @@ export const wizkidCareer: Career = {
         { year: 2026, category: "Best Urban Rhythmic Song", work: "Pongo (with Rvssian & Rauw Alejandro)", won: false, from: ["elimparci"] },
       ],
     },
+    {
+      ceremony: "BMI London Awards",
+      results: [
+        { year: 2022, category: "Most-Performed Songs of the Year", work: "Essence", won: true, from: ["bmi22b", "bmi22"] },
+        { year: 2022, category: "Most-Performed Songs of the Year", work: "Essence (Remix)", won: true, from: ["bmi22"] },
+        { year: 2017, category: "Most-Performed Songs of the Year", work: "One Dance", won: true, from: ["bmi17l"] },
+      ],
+    },
+    {
+      ceremony: "BMI R&B/Hip-Hop Awards",
+      results: [
+        { year: 2017, category: "Most-Performed R&B/Hip-Hop Songs", work: "One Dance", won: true, from: ["bmi17r"] },
+      ],
+    },
   ],
 
   // Newest first; each claim is the source's own, in plain words.
@@ -1881,7 +1876,7 @@ export const wizkidCareer: Career = {
     { kind: "history", date: "2022-06-26", claim: "First African song to win one of the BET Awards’ main categories: the “Essence” remix, Best Collaboration", source: ["BusinessDay", "https://businessday.ng/life-arts/article/essence-and-tems-win-big-at-bet-awards-2022/"] },
     { kind: "history", date: "2022-05", claim: "First African artist past 1 billion streams on Apple Music as a lead artist", source: ["BusinessDay", "https://businessday.ng/arts-and-life/article/wizkid-becomes-first-african-to-hit-1-billion-streams-on-apple-music/"] },
     { kind: "history", date: "2022-03", claim: "First African song certified multi-platinum in the US: Essence, with Tems", source: ["NotJustOk", "https://notjustok.com/news/wizkid-sets-another-record-for-african-music-with-essence-featuring-tems/"] },
-    { kind: "history", date: "2022-02", claim: "Longest run for an African album on Billboard’s World Albums chart, breaking a 27-year record: “Made in Lagos”", source: ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-beats-27-year-billboard-chart-record/"] },
+    { kind: "history", date: "2022-02", claim: "Longest run for an African album on Billboard’s World Albums chart, breaking a 27-year record: “Made in Lagos”; since passed by Rema’s “Rave & Roses”", source: ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-beats-27-year-billboard-chart-record/"] },
     { kind: "history", date: "2021-12-01", claim: "First African artist to sell out three shows in a row at The O2", source: ["OkayAfrica", "https://www.okayafrica.com/watch-wizkids-historic-performance-at-londons-o2-arena/109947"] },
     { kind: "history", date: "2021-11-30", claim: "First winner of Apple Music’s Artist of the Year for Africa", source: ["Apple", "https://www.apple.com/newsroom/2021/11/apple-announces-third-annual-apple-music-award-winners/"] },
     { kind: "history", date: "2021-11-21", claim: "Guinness World Record for the most All Africa Music Awards, 8", source: ["Guinness World Records", "https://www.guinnessworldrecords.com/world-records/725877-most-awards-won-at-the-all-africa-music-awards"] },
@@ -2056,7 +2051,7 @@ export const wizkidCareer: Career = {
     { date: "2025-12-11", title: "Wizkid: Long Live Lagos", what: "HBO documentary, in its Music Box series", source: ["BellaNaija", "https://www.bellanaija.com/2025/11/wizkid-long-live-lagos-hbo-release/"] },
     { date: "2024-02-14", title: "Bob Marley: One Love", what: "“One Love”, on the EP of music inspired by the film", source: ["OkayAfrica", "https://okayafrica.com/wizkid-one-love-bob-marley"] },
     { date: "2023-06-02", title: "Spider-Man: Across the Spider-Verse", what: "“Link Up”, on the film’s soundtrack", source: ["BellaNaija", "https://www.bellanaija.com/2023/05/wizkid-spider-man-across-the-spider-verse/"] },
-    { date: "2023", title: "Ted Lasso", what: "“Essence”, in season 3, episode 3", source: ["We Got This Covered", "https://wegotthiscovered.com/tv/ted-lasso-season-3-full-tracklist/"] },
+    { date: "2023", title: "Ted Lasso", what: "“Essence”, in season 3", source: ["We Got This Covered", "https://wegotthiscovered.com/tv/ted-lasso-season-3-full-tracklist/"] },
     { date: "2022-11", title: "The Tonight Show Starring Jimmy Fallon", what: "“Money & Love”, live", source: ["BellaNaija", "https://www.bellanaija.com/2022/11/wizkid-money-love-tonight-show-jimmy-fallon/"] },
     { date: "2022-09-27", title: "Apple Music Live", what: "Concert at the Roundhouse in London, filmed for Apple Music", source: ["Arise News", "https://www.arise.tv/wizkid-to-debut-new-music-at-apple-music-live-london-concert/"] },
     { date: "2021-12", title: "Made in Lagos (Deluxe)", what: "Short film, with Kuukua Eshun", source: ["BellaNaija", "https://www.bellanaija.com/2021/12/wizkid-made-in-lagos-deluxe/"] },

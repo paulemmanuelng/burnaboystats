@@ -19,7 +19,7 @@ export const rugerCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2026-12-22", kind: "headline", status: "upcoming", event: "ICONIQ Fest: BlownBoy", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/article/concerts-to-attend-in-lagos-for-detty-december-2026/"]] },
+    { date: "2026-12-22", kind: "headline", status: "unconfirmed", event: "ICONIQ Fest: BlownBoy", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/article/concerts-to-attend-in-lagos-for-detty-december-2026/"]] },
     { date: "2026-09", kind: "festival", event: "Afro Plus Fest", venue: "Northwest Stadium", city: "Landover", c: "US", sources: [["The FADER", "https://www.thefader.com/2026/09/14/see-photos-from-afroplus-almost-rained-out-chaotic-weekend"], ["The Washington Informer", "https://www.washingtoninformer.com/?p=1254543"]] },
     { date: "2026-09", kind: "festival", status: "unconfirmed", event: "Odwira Festival concert", venue: "Superb Lounge", city: "Akropong", c: "GH", sources: [["Yen", "https://yen.com.gh/entertainment/celebrities/312619-ruger-arrives-ghana-odwira-festival-2026-concert-akropong-receives-royal-style-welcome/"]] },
     { date: "2026-08-01", kind: "guest", event: "Landlord Pakwao Concert (Gwamba)", venue: "Bingu National Stadium", city: "Lilongwe", c: "MW", sources: [["The Nation", "https://mwnation.com/nigerian-ruger-thrills-patrons/"], ["Malawi24", "https://malawi24.com/2026/06/12/gwamba-show-to-create-over-1500-jobs/"]] },
@@ -274,14 +274,13 @@ export const rugerCareer: Career = {
     { kind: "history", date: "2023-01-23", claim: "Biggest week on Nigerian radio: Asiwaju", source: ["TurnTable", "https://www.turntablecharts.com/news/718"] },
   ],
   albums: [
-    { title: "R.U (Raw & Unfiltered), Vol. 1", kind: "ep", date: "2026-08-07", source: ["BellaNaija", "https://www.bellanaija.com/2026/08/ruger-ru-raw-and-unfiltered-vol-1-ep/"] },
+    { title: "R.U (Raw & Unfiltered), Vol. 1", kind: "ep", date: "2026-08-07", onBoard: ["R.U. (Raw & Unfiltered), Vol. 1 - EP"], source: ["BellaNaija", "https://www.bellanaija.com/2026/08/ruger-ru-raw-and-unfiltered-vol-1-ep/"] },
     { title: "BlownBoy RU", kind: "album", date: "2025-03-28", onBoard: ["Blownboy RU"], source: ["NotJustOk", "https://notjustok.com/songs/albums/ruger-blownboy-ru-album/"] },
     { title: "RnB", kind: "ep", date: "2024-04-18", with: "BNXN", onBoard: ["RnB"], source: ["NotJustOk", "https://notjustok.com/songs/ep/ruger-bnxn-rnb-ep/"] },
     { title: "Apple Music London Sessions", kind: "ep", date: "2023-12-13", form: "live", source: ["Apple Music", "https://music.apple.com/pl/album/apple-music-london-sessions/1719361257"] },
     { title: "RU The World", kind: "album", date: "2023-09-01", onBoard: ["RU The World"], source: ["BellaNaija", "https://www.bellanaija.com/2023/09/ruger-drops-debut-album/"] },
-    { title: "The Second Wave (Deluxe)", kind: "ep", date: "2022-06-17", onBoard: ["The Second Wave (Deluxe)"], source: ["Apple Music", "https://music.apple.com/gb/album/the-second-wave-deluxe/1709394538"] },
-    { title: "The Second Wave", kind: "ep", date: "2021-11-26", source: ["BellaNaija", "https://www.bellanaija.com/2021/11/new-ep-ruger-the-second-wave/"] },
-    { title: "Pandemic", kind: "ep", date: "2021-03-12", source: ["BellaNaija", "https://www.bellanaija.com/2021/03/ruger-pandemic-ep/"] },
+    { title: "The Second Wave", kind: "ep", date: "2021-11-26", onBoard: ["The Second Wave (Deluxe)"], source: ["BellaNaija", "https://www.bellanaija.com/2021/11/new-ep-ruger-the-second-wave/"] },
+    { title: "Pandemic", kind: "ep", date: "2021-03-12", onBoard: ["PANDEMIC - EP"], source: ["BellaNaija", "https://www.bellanaija.com/2021/03/ruger-pandemic-ep/"] },
   ],
   // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
   songs: [
@@ -290,7 +289,7 @@ export const rugerCareer: Career = {
     { title: "Till We Die", with: "Sarkodie", year: 2023, onBoard: ["Till We Die"], spotify: "0tdbVxn9Qewgtv2lUgD8aD" },
     { title: "All Of Us", with: "Kukbeatz", year: 2023, onBoard: ["All Of Us"], source: ["BellaNaija", "https://www.bellanaija.com/2023/12/kukbeatz-feat-ruger-all-of-us/"] },
     { title: "Romeo Must Die (RMD)", with: "BNXN", year: 2024, onBoard: ["Romeo Must Die (RMD)"], spotify: "4EoYs4KY7oHQpJPTuxD7mU" },
-    { title: "POE", with: "BNXN", year: 2024, onBoard: ["Poe", "POE"], spotify: "52Krs3LCqtcfeiWUvhxncK" },
+    { title: "POE", with: "BNXN", year: 2024, onBoard: ["POE", "Poe"], spotify: "52Krs3LCqtcfeiWUvhxncK" },
     { title: "Bae Bae", with: "BNXN", year: 2024, onBoard: ["Bae Bae"], spotify: "5s33nLb8BCeeKep2rfG7To" },
     { title: "Calculate Love", with: "BNXN", year: 2024, onBoard: ["Calculate Love"], spotify: "6SQNUYQB4FEMS3UfTDZ5kd" },
     { title: "Ilashe", with: "BNXN", year: 2024, onBoard: ["Ilashe"], spotify: "1kW728xFsRBvunN1yiTsNf" },

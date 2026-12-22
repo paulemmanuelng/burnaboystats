@@ -102,7 +102,12 @@ describe("career streams: ChartMasters' count", () => {
       // from the data itself: the Stats live run moves it every day (and a song Spotify takes down
       // lowers kworb's total, so even "never below" isn't a rule the data can be held to).
       const shown = streamsShown(careerStreams[slug]!, row, "");
-      const streaming = careerFeed(slug)!.data.streaming!;
+      const streaming = careerFeed(slug)!.data.streaming;
+      // No song past 100 million: no Streaming page.
+      if (!streaming) {
+        expect(careerStreams[slug]!.songs, slug).toEqual([]);
+        continue;
+      }
       expect([Number(streaming.total.replace(/,/g, "")), streaming.readOn.iso], slug).toEqual([shown.total, shown.updated]);
     }
   });
