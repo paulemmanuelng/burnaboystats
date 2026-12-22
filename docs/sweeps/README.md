@@ -24,6 +24,8 @@ The owner ruled on 8 Oct 2026 that a sweep reads only the registers due that day
 
 A sweep that skips step 2 because it found nothing leaves the pages saying an older "latest" day than the registers were read on.
 
+An artist's own page, its feed and its answers print the newest day too, but only of a register that artist has a certification in (`registersVerifiedOf`, `app/lib/boardCadence.ts`, since 22 December 2026). So step 2's codes have to be the ones really read: a code too many would date an artist's registers on a day nobody opened them.
+
 ## What the marks mean
 
 - **✓** — seen in the issuing body's own **live** register.
