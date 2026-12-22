@@ -10,9 +10,9 @@ import { mostCertified } from "../app/lib/mostCertified";
 import { owner } from "../app/lib/plural";
 
 /**
- * The questions on every artist's career pages (lib/boardFeeds/careerFaqs).
- * Paul, 22 Dec 2026: an assistant quotes one answer at a time, so each has to
- * be true and complete with nothing around it.
+ * The questions on every artist's career pages (lib/boardFeeds/careerFaqs). An
+ * assistant quotes one answer at a time, so each has to be true and complete
+ * with nothing around it (22 Dec 2026).
  *
  * Each figure is worked out again here from the career file, the board's two
  * ledgers and the streams file, so nothing below holds a stream, and a day is

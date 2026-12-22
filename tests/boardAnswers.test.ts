@@ -12,8 +12,8 @@ import { isLabelPlaque } from "../app/lib/headlineAward";
 
 /**
  * The questions on the board's twenty artist pages (lib/boardFaqs), as FaveIQ's
- * feed sends them. Paul, 22 Dec 2026: an assistant quotes one answer at a time,
- * so each has to be true and complete with nothing around it.
+ * feed sends them. An assistant quotes one answer at a time, so each has to be
+ * true and complete with nothing around it (22 Dec 2026).
  *
  * Every figure is worked out again here from the certifications themselves, so
  * nothing below has to change when an artist gains one.
