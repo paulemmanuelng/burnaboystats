@@ -268,16 +268,16 @@ const contentStamp: Record<string, string> = {
   // said 24 Sep), and the dated readings its entries carry (asOf).
   "/records/firsts": [CERTS_STAMP, SONG_ROLES_READ_ON, ...allFirsts.flatMap((f) => (f.asOf ? [f.asOf] : []))].sort().at(-1)!,
   // A comparison and a country page changed the day their own figures did, or
-  // the day every page of their kind got new words (lib/pageDates). They took
-  // their artists' days until 22 Dec 2026, and the comparisons the newest
-  // register read as well: one Nigerian plaque dated the page of every country
-  // its artist is certified in, and a read that found nothing dated all 190
-  // comparisons. A read still moves the "(latest …)" day their registers line
-  // prints. Their Datasets declare the same day.
+  // the day every page of their kind got new words or markup (lib/pageDates).
+  // They took their artists' days until 22 Dec 2026, and the comparisons the
+  // newest register read as well: one Nigerian plaque dated the page of every
+  // country its artist is certified in, and a read that found nothing dated
+  // all 190 comparisons. A read still moves the "(latest …)" day their
+  // registers line prints. Their Datasets declare the same day.
   ...Object.fromEntries(allPairs().map(([a, b]) => [`/compare/${pairSlug(a, b)}`, comparisonDay(a.slug, b.slug)])),
   ...Object.fromEntries(certCountryCodes().map((code) => [`/compare/in/${countrySlug(code)}`, countryDay(code)])),
-  // The index of those pages prints every market's artists, plaques and
-  // units, so it changed when the newest of them did. With no stamp it fell
+  // The index of those pages prints every market's artists, plaques and units,
+  // so it changed when the newest of those figures did. With no stamp it fell
   // back to the feed alone and said 23 Sep while it printed 25 Sep's totals.
   "/compare/in": countryIndexDay(),
 };

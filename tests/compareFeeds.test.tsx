@@ -27,6 +27,8 @@ import { GET as inRoute } from "../app/api/v1/compare/in/route";
 import { GET as countryRoute } from "../app/api/v1/compare/in/[country]/route";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
+import { comparableArtists } from "../app/lib/certUnits";
+import { comparisonFigures, countryFigures, plaqueFigures } from "../app/lib/pageFigures";
 import { compareView, ENGINE_CACHE_CONTROL, normalise } from "../app/lib/boardFeeds/compare";
 import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { contentHashOf } from "../app/lib/boardFeeds/envelope";
@@ -201,6 +203,8 @@ describe("each country page is sent as a dataset (22 Dec 2026)", () => {
       about: [],
     });
     expect(body.dataAsOf).toBe(seo.dataset.dateModified);
+    // The page had no Dataset before that day, so no earlier day is true of it.
+    expect(seo.dataset.dateModified >= "2026-12-22", `${country}: ${seo.dataset.dateModified}`).toBe(true);
     if (!priced) expect([seo.dataset.name, ...seo.dataset.keywords, ...seo.dataset.variableMeasured].join(" ")).not.toMatch(/unit/i);
   });
 
@@ -217,6 +221,30 @@ describe("each country page is sent as a dataset (22 Dec 2026)", () => {
     expect(index.data.seo.dataset).toBeUndefined();
     // The index carries its own page's day too.
     expect(index.dataAsOf).toBe(dayOf("/compare/in"));
+  });
+});
+
+describe("an award known from an announcement (22 Dec 2026)", () => {
+  it("neither page says so, and neither is dated the day a register lists it; the artist's own list is", async () => {
+    const [a, b] = allPairs()[0];
+    const artist = comparableArtists.find((x) => x.slug === a.slug)!;
+    const awards = artist.releases.flatMap((r) => r.certs as Any[]).filter((c) => !c.source);
+    const codes = [...new Set(awards.map((c) => c.c as string))].slice(0, 3);
+    const site = async () => ({
+      pages: [
+        renderToStaticMarkup(await PairPage({ params: Promise.resolve({ pair: pairSlug(a, b) }) })),
+        ...(await Promise.all(codes.map((c) => CountryPage({ params: Promise.resolve({ country: countrySlug(c) }) })))).map((el) => renderToStaticMarkup(el)),
+      ],
+      figures: JSON.stringify([comparisonFigures(a.slug, b.slug), codes.map(countryFigures)]),
+    });
+    const [was, own] = [await site(), JSON.stringify(plaqueFigures(artist))];
+    for (const c of awards) c.source = "announcement";
+    try {
+      expect(await site()).toEqual(was);
+      expect(JSON.stringify(plaqueFigures(artist))).not.toBe(own);
+    } finally {
+      for (const c of awards) delete c.source;
+    }
   });
 });
 

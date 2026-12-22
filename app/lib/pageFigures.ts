@@ -1,5 +1,5 @@
 import { compareView, type CompareViewOut } from "./boardFeeds/compare";
-import { certCountryCodes, countrySlug } from "./certCountry";
+import { certCountryCodes, countrySlug, priceCountry, type CountryRecord } from "./certCountry";
 import { comparableArtists, type ComparableArtist } from "./certUnits";
 import { allPairs } from "./comparePairs";
 import { comparisonKey } from "./pageDates";
@@ -41,7 +41,21 @@ const byText = <T>(xs: readonly T[], text: (x: T) => string): T[] =>
 
 /** An award as the data holds it, not as the page words it ("3× Platinum"). */
 const tier = (t: Tier) => [t.level, t.x ?? 1, t.plus ?? null, t.platinums ?? null, t.body ?? null, t.source ?? null];
-const titled = (t: Tier & { title: string }) => [t.title, ...tier(t)];
+
+/** An award beside its title on a comparison or a country page. They name the
+ *  issuer where it is a label or a programme of its own, and don't say which
+ *  awards are known from an announcement: the day a register lists one of
+ *  those, neither page changes. */
+const titled = ({ title, ...t }: Tier & { title: string }) => [title, ...tier({ ...t, source: t.source === "label" ? "label" : undefined })];
+
+/** A record a country page lists: its award, its units, and its holders, each
+ *  with whether the credit is a guest's. */
+const record = ({ plaque, holders }: CountryRecord) => ({
+  award: titled(plaque),
+  format: plaque.format,
+  units: plaque.units,
+  holders: byText(holders, (h) => h.artist.name).map((h) => [h.artist.name, h.featured]),
+});
 
 const side = (s: Side) => ({
   units: s.total,
@@ -87,10 +101,16 @@ export function countryFigures(code: string) {
   const { country: board } = compareView({ mode: "country", country: countrySlug(code) });
   if (board?.kind !== "board") throw new Error(`no country page for ${code}`);
   const levels = (l: Levels | null) => l && [l.silver, l.gold, l.platinum, l.diamond];
-  // The page lists ten records, then names the rest that are level with the
-  // tenth. Which of the level ones make the ten is alphabetical, so the level
-  // ones are taken together, by title.
-  const cut = board.moreAtCut?.units ?? null;
+  // The page lists up to ten records, each with its holders, its award and its
+  // issuer, then only names any others level with the tenth. Which of the level
+  // ones make the ten is alphabetical, so all of them are read in full. A new
+  // issuer or guest credit on one it only names dates the page too, though it
+  // prints neither: rare, and safer than missing a listed one's. Where nothing
+  // is priced (Colombia) it lists none, and no award is worth Infinity.
+  const least = Math.min(...board.biggest.map((r) => r.units));
+  const records = priceCountry(code, { includeNigeria: true, includeFeatures: true })
+    .programs.flatMap((p) => p.records)
+    .filter((r) => r.plaque.units !== null && r.plaque.units >= least);
   return {
     units: board.units,
     counted: board.counted,
@@ -115,14 +135,7 @@ export function countryFigures(code: string) {
       })),
     })),
     marks: board.words.thresholdNotes.map((n) => n.mark),
-    biggest: byText(
-      board.biggest.filter((r) => r.units !== cut),
-      (r) => `${r.title}|${r.format}`,
-    ).map((r) => [r.title, r.format, r.level, r.units, byText(r.holders, (h) => h.name).map((h) => [h.name, h.featured])]),
-    levelWithTenth: board.moreAtCut && {
-      units: cut,
-      titles: byText([...board.biggest.filter((r) => r.units === cut).map((r) => r.title), ...board.moreAtCut.titles], (t) => t),
-    },
+    records: byText(records.map(record), (r) => JSON.stringify(r)),
   };
 }
 

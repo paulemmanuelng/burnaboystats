@@ -4,8 +4,9 @@ import { CANONICAL_ORIGIN } from "../lib/seo";
 // The pages that moved to faveiq.com/afrobeats on 12 Dec 2026, at the addresses
 // they had here that day. Each answers one 308 to its FaveIQ page
 // (app/lib/faveiqMove.ts), and a search engine learns that only by asking for
-// the old address again. This site links to none of them any more and its
-// sitemap left them out, so this list is where a search engine finds them.
+// the old address again. Apart from one link on /methodology to /compare, this
+// site links to none of them any more, and its sitemap left them out, so this
+// list is where a search engine finds them.
 // Google's guide to moving a site asks for one:
 // https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 //

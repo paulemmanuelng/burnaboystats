@@ -8,6 +8,7 @@ import { compareStamp, compareView } from "../app/lib/boardFeeds/compare";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { comparableArtists } from "../app/lib/certUnits";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
+import { countryFigures } from "../app/lib/pageFigures";
 import { lastModFor } from "../app/lib/routeStamps";
 
 /**
@@ -176,8 +177,8 @@ describe("the script", () => {
       recipe: "first",
       comparisons: { "a-vs-b": row(DAY, "1 changed"), "a-vs-c": row("2026-12-13", "2"), "b-vs-c": row(DAY, "new") },
       countries: { FR: row("2026-12-15", "4"), US: row("2026-12-16", "5") },
-      // An artist new to the file starts from his own page's day: the row is
-      // there to check that day, not to set it.
+      // An artist new to the file starts from the artist's own page's day: the
+      // row is there to check that day, not to set it.
       artists: { a: row(DAY, "6 changed"), b: row("2026-12-18", "7"), c: row("2026-12-19", "new") },
     });
   });
@@ -220,17 +221,20 @@ describe("the pages carry the later of two days: their figures' and their kind's
     }
   });
 
-  it("every country page the same, and their index the newest of them", () => {
-    const days = certCountryCodes().map((code) => {
+  it("every country page the same", () => {
+    for (const code of certCountryCodes()) {
       const country = countrySlug(code);
       const due = later(file.countries[code]?.on, PAGE_WORDS_ON.countries);
       expect(sitemapDay(`/compare/in/${country}`), country).toBe(later(due, feedDay(`/compare/in/${country}`)));
       expect(compareView({ mode: "country", country }).seo.dataset!.dateModified, country).toBe(due);
       expect(compareStamp({ mode: "country", country }), country).toBe(due);
-      return due;
-    });
-    expect(compareStamp({ mode: "country" })).toBe(later(...days));
-    expect(sitemapDay("/compare/in")).toBe(later(...days, feedDay("/compare/in")));
+    }
+  });
+
+  it("the index of the country pages: the newest of their figures' days, or its own new words", () => {
+    const due = later(...certCountryCodes().map((code) => file.countries[code]?.on), PAGE_WORDS_ON.countryIndex);
+    expect(compareStamp({ mode: "country" })).toBe(due);
+    expect(sitemapDay("/compare/in")).toBe(later(due, feedDay("/compare/in")));
   });
 
   afterEach(() => {
@@ -238,12 +242,17 @@ describe("the pages carry the later of two days: their figures' and their kind's
     vi.resetModules();
   });
 
-  it("new words date every page of their kind, and none of the other", async () => {
+  it.each(Object.keys(PAGE_WORDS_ON))("new words for %s date every page of that kind, and no page of another", async (kind) => {
     vi.resetModules();
-    vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: { ...PAGE_WORDS_ON, comparisons: "2099-01-02" } }));
-    const { comparisonDay, countryDay } = await import("../app/lib/pageDates");
-    expect(new Set(allPairs().map(([a, b]) => comparisonDay(a.slug, b.slug)))).toEqual(new Set(["2099-01-02"]));
-    expect(certCountryCodes().map(countryDay)).toEqual(certCountryCodes().map((c) => later(file.countries[c]?.on, PAGE_WORDS_ON.countries)));
+    const words = { ...PAGE_WORDS_ON, [kind]: "2099-01-02" };
+    vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: words }));
+    const { comparisonDay, countryDay, countryIndexDay } = await import("../app/lib/pageDates");
+    const codes = certCountryCodes();
+    expect(allPairs().map(([a, b]) => comparisonDay(a.slug, b.slug))).toEqual(
+      allPairs().map(([a, b]) => later(file.comparisons[key(a.slug, b.slug)]?.on, words.comparisons)),
+    );
+    expect(codes.map(countryDay)).toEqual(codes.map((c) => later(file.countries[c]?.on, words.countries)));
+    expect(countryIndexDay()).toBe(later(...codes.map((c) => file.countries[c]?.on), words.countryIndex));
   });
 });
 
@@ -305,7 +314,7 @@ describe("the recipe reads every figure the pages print", () => {
     [
       "a record a country page lists",
       countries.flatMap((c) => c.biggest),
-      { read: ["title", "format", "level", "units", "holders"], left: { "cover, letter": "its picture", "label, marker": "the award in words" } },
+      { read: ["title", "format", "level", "units", "marker", "holders"], left: { "cover, letter": "its picture", label: "the award in words" } },
     ],
   ];
 
@@ -318,5 +327,47 @@ describe("the recipe reads every figure the pages print", () => {
       `new in ${name}: if the page prints it and people keep it, add it to ${RECIPE_FILE}, list it here as read and run ${COMMAND} --recipe; ` +
         "if it is a link, a sentence, a count of the whole board or the stats robot's figure, list it here as left out",
     ).toEqual([]);
+  });
+
+  it("every record a country page lists or names, and no other", () => {
+    for (const c of countries)
+      expect(countryFigures(c.code).records.map((r) => r.award[0]).sort(), c.code).toEqual(
+        [...c.biggest.map((r: Any) => r.title), ...(c.moreAtCut?.titles ?? [])].sort(),
+      );
+  });
+
+  it.each([
+    ["issuer", (_: Any, cert: Any) => Object.assign(cert, { body: "Another issuer", source: "label" })],
+    ["guest credit", (release: Any) => Object.assign(release, { isFeature: !release.isFeature })],
+  ] as const)("a new %s on a record a country page lists: the first of them and the last", (_, change) => {
+    // The last is often level with records the page only names, and is read no
+    // less for it. The change is made in the data, looked for on the page, and
+    // has to be in the page's code wherever the page prints it.
+    const printed = (code: string) => JSON.stringify((compareView({ mode: "country", country: countrySlug(code) }).country as Any).biggest);
+    const code = (c: string) => JSON.stringify(countryFigures(c));
+    const missed: string[] = [];
+    let seen = 0;
+    for (const c of countries) {
+      const [page, figures] = [printed(c.code), code(c.code)];
+      for (const row of new Set<Any>([c.biggest[0], c.biggest.at(-1)].filter(Boolean))) {
+        const artist = comparableArtists.find((a) => a.name === row.holders[0].name)!;
+        const release: Any = artist.releases.find((r) => r.title === row.title && r.certs.some((x) => x.c === c.code))!;
+        const cert: Any = release.certs.find((x: Any) => x.c === c.code && x.level === row.level);
+        const was = [{ ...release }, { ...cert }];
+        change(release, cert);
+        try {
+          if (printed(c.code) === page) continue;
+          seen += 1;
+          if (code(c.code) === figures) missed.push(`${c.code}: ${row.title}`);
+        } finally {
+          for (const [now, then] of [[release, was[0]], [cert, was[1]]]) {
+            for (const k of Object.keys(now)) if (!(k in then)) delete now[k];
+            Object.assign(now, then);
+          }
+        }
+      }
+    }
+    expect(missed, "the page prints it and the recipe leaves it out").toEqual([]);
+    expect(seen).toBeGreaterThan(certCountryCodes().length / 2);
   });
 });

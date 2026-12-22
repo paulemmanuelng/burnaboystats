@@ -52,8 +52,8 @@ export function rereadClause(after: readonly string[], apos: "'" | "\u2019" = "'
  *  the hub's sitemap lastmod is never older than the "(latest 14 October
  *  2026)" it prints. Reviewer of question 2, 15 Oct 2026: it still said
  *  7 October beside it. The pair pages print the clause too and took the same
- *  stamp until 22 Dec 2026, when one read that found nothing dated all 190 of
- *  them afresh; a pair's date is the day its own figures changed
- *  (lib/pageDates). */
+ *  stamp until 22 Dec 2026. The read of 12 Dec 2026, which found nothing, had
+ *  dated all 190 of them afresh; a pair's date is now the day its own figures
+ *  changed (lib/pageDates). */
 export const withLatestRead = (dates: readonly string[]): string =>
   [...dates, ...(LATEST_REGISTER_READ ? [LATEST_REGISTER_READ] : [])].sort().at(-1)!;

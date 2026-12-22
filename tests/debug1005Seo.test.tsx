@@ -116,8 +116,6 @@ describe("the /compare routes are dated by the same helper the sitemap uses", ()
     // every pair page got new words (app/lib/pageDates.ts), and no longer the
     // newest of the two artists' days and the register reads.
     expect(date).toBe([pageDates.comparisons["ckay-vs-olamide"].on, PAGE_WORDS_ON.comparisons].sort().at(-1));
-    // Negative control: the newer verifiedOn, as the page declared it.
-    expect(date! > "2026-09-18").toBe(true);
   });
 
   it("the /compare index is dated by the newest plaque list it orders its chips by", () => {

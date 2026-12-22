@@ -12,8 +12,9 @@ export const COMMAND = "npx tsx scripts/build-page-dates.mjs";
 
 const KINDS = ["comparisons", "countries", "artists"];
 const ABOUT =
-  `Written by \`${COMMAND}\`; that file says when to run it. "on" is the day a page's figures last changed ` +
-  `(no earlier than 12 Dec 2026, when the file starts), "figures" a code made from them. ` +
+  `Written by \`${COMMAND}\`; that file says when to run it. "on" is the day a page's figures last changed, "figures" a code made from them. ` +
+  `The file starts on 12 Dec 2026: a comparison or a country page that has not changed since says that day, ` +
+  `and an artist that has not says the day the artist's own page gave then. ` +
   `After a merge conflict take main's copy of this file, then run the script again.`;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,8 +63,8 @@ export const changedPages = (file, now) =>
 /**
  * The file as it should stand. A page whose figures changed takes `day`, a new
  * page too, and every other page keeps the day it has. An artist new to the
- * file starts from his own page's day, not from `day`: it is that day the row
- * is there to check.
+ * file starts from the day on the artist's own page, not from `day`: it is that
+ * day the row is there to check.
  *
  * With `recipe`, for a changed recipe: every code is written again and no page
  * that has a day loses it. Each way refuses the other's case, because each

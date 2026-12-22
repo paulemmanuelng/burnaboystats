@@ -170,8 +170,9 @@ function evidenceFor(path: string): string[] {
   // artist holds one in.
   const code = certCountryCodes().find((c) => `/compare/in/${countrySlug(c)}` === path);
   if (code) dates.push(countryEvidence(code), PAGE_WORDS_ON.countries);
-  // The index of the country boards prints every one of them.
-  if (path === "/compare/in") dates.push(...certCountryCodes().map(countryEvidence), PAGE_WORDS_ON.countries);
+  // The index of the country boards prints every one of them. New words on
+  // their pages are not words on it, so it has a day of its own for those.
+  if (path === "/compare/in") dates.push(...certCountryCodes().map(countryEvidence), PAGE_WORDS_ON.countryIndex);
   if (path === "/updates") dates.push([...updates.map((u) => u.date)].sort().at(-1));
   if (path === "/afrobeats") dates.push([...swept.map((a) => a.verifiedOn)].sort().at(-1));
   const board = LIVE_BOARDS.find((b) => `/afrobeats/${b.slug}/live` === path);
@@ -314,17 +315,21 @@ describe("/compare/in is dated by the boards it indexes", () => {
   // the 25th, when /compare/in/united-kingdom and /canada were already dated 25 Sep.
   // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
   // the stamp that row printed, which still dates FaveIQ's feeds (lastModFor).
+  // Until 22 Dec 2026 the newest board was the newest of the boards' own dates.
+  // Those now move with new words on every board as well, which change nothing
+  // on the index, so it is held to the newest change in any board's figures.
   const said = (p: string) => dayOf((movedTo(p) ? lastModFor(p) : rows.find((r) => pathOf(r.url) === p)?.lastModified) as Date | undefined);
   const newestBoard = () =>
     certCountryCodes()
-      .map((c) => said(`/compare/in/${countrySlug(c)}`))
+      .map(countryEvidence)
       .filter((d): d is string => Boolean(d))
       .sort()
       .at(-1)!;
   const behind = (index: string | undefined, board: string) => index === undefined || index < board;
 
-  it("is never older than its newest country board", () => {
+  it("is never older than the newest change in a country board's figures", () => {
     expect(certCountryCodes().length).toBeGreaterThan(20);
+    expect(certCountryCodes().filter((c) => !countryEvidence(c)), "country boards with no day kept").toEqual([]);
     expect(behind(said("/compare/in"), newestBoard()), `/compare/in says ${said("/compare/in")}`).toBe(false);
   });
 

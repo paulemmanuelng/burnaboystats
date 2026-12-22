@@ -6,7 +6,8 @@ import { PAGE_WORDS_ON } from "../data/pageWordsOn";
  * Dataset's dateModified and the date FaveIQ gives its copy. It is the later of
  * - the day the page's own figures last changed (app/data/boardPageDates.json,
  *   which scripts/build-page-dates.mjs writes from the figures themselves), and
- * - the day every page of its kind last got new words (app/data/pageWordsOn.ts).
+ * - the day every page of its kind last got new words, links or markup
+ *   (app/data/pageWordsOn.ts).
  *
  * Until 22 Dec 2026 a comparison took the newer of the two artists' own days
  * and the newest register read, whichever artist it was for. On 18 Dec that
@@ -45,6 +46,7 @@ export const comparisonDay = (a: string, b: string): string =>
 export const countryDay = (code: string): string => later([file.countries[code]?.on, PAGE_WORDS_ON.countries]);
 
 /** The day /compare/in last changed: it prints every country's totals and
- *  leader, so it changed when the newest of them did. */
+ *  leader, so it changed when the newest of their figures did, or when it got
+ *  new words of its own. New words on the countries' pages don't change it. */
 export const countryIndexDay = (): string =>
-  later([...Object.values(file.countries).map((r) => r.on), PAGE_WORDS_ON.countries]);
+  later([...Object.values(file.countries).map((r) => r.on), PAGE_WORDS_ON.countryIndex]);
