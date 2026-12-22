@@ -161,7 +161,7 @@ export function liveSnippet(name: string, board: Pick<LiveBoard, "releases" | "u
 
   const worldwide = board.releases.some((r) => r.platforms.some((p) => onWorldwideChart(p.entries)));
   const where = andList([...(board.countries > 0 ? [`in ${counted(board.countries, "country", "countries")}`] : []), ...(worldwide ? ["worldwide"] : [])]);
-  const head = `${name} had ${counted(board.placements, "placement", "placements")} on platform charts ${where} on ${day}`;
+  const head = `${name} had ${counted(board.placements, "placement", "placements")} on platform charts${where && ` ${where}`} on ${day}`;
   const led = `${head}, led by “${lead.title}”: best No. ${lead.best}, on ${counted(lead.reach, "chart", "charts")}.`;
   return {
     title: firstThatFits([...(on.length > 0 ? [3, 2, 1].map((n) => `${title} — ${services(n)}`) : []), title], TITLE_MAX),
@@ -185,7 +185,7 @@ export function boardDescription(rows: readonly { name: string; certs: number; c
       ? `${andList(level.map((r) => r.name))} are level on ${certs}`
       : `${first.name} leads with ${certs} in ${counted(first.countries, "country", "countries")}`;
   const next = rows.slice(level.length, 5).map((r) => `${r.name} ${r.certs}`);
-  const end = `${rows.length} artists, one rule, read at source.`;
+  const end = `${counted(rows.length, "artist", "artists")}, one rule, read at source.`;
   return firstThatFits(
     [...next.map((_, i) => `${lead}, then ${andList(next.slice(0, next.length - i))}. ${end}`), `${lead}. ${end}`, end],
     BOARD_DESCRIPTION_MAX,

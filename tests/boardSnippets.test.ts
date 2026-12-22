@@ -155,6 +155,7 @@ describe("the Board", () => {
     expect(boardDescription(rows(["A", 9, 3], ["B", 7, 2], ["C", 5, 2], ["D", 4, 1], ["E", 3, 1], ["F", 1, 1]))).toBe("A leads with 9 certifications in 3 countries, then B 7, C 5, D 4 and E 3. 6 artists, one rule, read at source.");
     expect(boardDescription(rows(["A", 9, 3], ["B", 9, 2], ["C", 5, 2]))).toBe("A and B are level on 9 certifications, then C 5. 3 artists, one rule, read at source.");
     expect(boardDescription(rows(["A", 1, 1], ["B", 1, 1]))).toBe("A and B are level on 1 certification. 2 artists, one rule, read at source.");
+    expect(boardDescription(rows(["A", 2, 1]))).toBe("A leads with 2 certifications in 1 country. 1 artist, one rule, read at source.");
   });
 
   it("fits whoever leads, in any order of the names on it", () => {
@@ -164,7 +165,7 @@ describe("the Board", () => {
       for (const step of [0, 1]) {
         const d = boardDescription(order.map((name, i) => ({ name, certs: 2_600 - i * step, countries: 100 })));
         expect(d.length, d).toBeLessThanOrEqual(155);
-        expect(d, d).toMatch(/20 artists, one rule, read at source\.$/);
+        expect(d).toMatch(new RegExp(`(?:^|\\. )${names.length} artists, one rule, read at source\\.$`));
       }
     }
   });
