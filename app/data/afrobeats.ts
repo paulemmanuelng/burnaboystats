@@ -2277,7 +2277,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two US certifications on this board past 10,000,000 units.`;
     },
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
-    wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",
+    wikipedia: "https://en.wikipedia.org/wiki/Tems",
     image: "https://i.scdn.co/image/ab6761610000e5eb22d7d6f8981c7a27bf68a382",
     verifiedOn: AFROBEATS_VERIFIED_ON_37,
     swept: true,

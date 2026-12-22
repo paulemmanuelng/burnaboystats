@@ -25,6 +25,10 @@ export const AI_CRAWLERS = [
   "Applebot-Extended", // Apple Intelligence
   "Amazonbot",
   "Bingbot", // Bing — powers Copilot & feeds ChatGPT
+  // Two of Meta's five, as its web-crawlers page names them (read 22 Dec 2026):
+  // https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/
+  "meta-webindexer", // the search index Meta AI cites and links to
+  "meta-externalagent", // Meta crawler (training, and indexing for its products)
   // xAI / Grok. Listed for completeness, with a caveat worth keeping: xAI
   // publishes no crawler documentation and no token appears in its own
   // robots.txt, and Grok's retrieval has been reported fetching with ordinary

@@ -1,7 +1,7 @@
 import RevenueCountries from "../../../../components/RevenueCountries";
 import MobileRevenueCountries from "../../../../components/MobileRevenueCountries";
 import AnchorTwins from "../../../../components/AnchorTwins";
-import { nightsLabel, revenueByCountry, summaryLine, usdFull } from "../../../../lib/revenueByCountry";
+import { nightsLabel, revenueByCountry, summaryLine, usdM } from "../../../../lib/revenueByCountry";
 import { REVENUE_STAMP } from "../../../../lib/revenueSource";
 import { pageMetadata, datasetJsonLd } from "../../../../lib/seo";
 import { dataLineFor, revenueP1 } from "../../../../lib/provenanceSpecs";
@@ -47,8 +47,9 @@ const listJsonLd = {
     position: i + 1,
     // The list is ordered by the COUNTRY's total, so the name prints it; the
     // leader's own total rides after it (C6, 3 Oct 2026: Ireland at No. 10
-    // printed Burna Boy's $378,802 above the Philippines' $502,612).
-    name: `${c.name} — ${usdFull(c.total)} reported; led by ${c.leader.artist} (${usdFull(c.leader.total)})`,
+    // printed Burna Boy's $378,802 above the Philippines' $502,612). Both in
+    // the short form, the only one the page prints.
+    name: `${c.name} — ${usdM(c.total)} reported; led by ${c.leader.artist} (${usdM(c.leader.total)})`,
   })),
 };
 
