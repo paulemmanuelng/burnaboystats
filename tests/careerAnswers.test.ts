@@ -118,9 +118,10 @@ describe("the biggest song is worked out from three measures", () => {
   it("is an artist's own song where that leads, which the shared-songs list never held", () => {
     const said = (slug: string) => answer(careers[slug], /biggest song\?$/)!;
     // Negative control: until 22 Dec 2026 the hub said “She Did It Again” and “Santa”.
-    expect(said("tyla")).toContain("Tyla's biggest song is “Water”");
-    expect(said("tyla")).not.toContain("She Did It Again");
-    expect(said("ayra-starr")).toContain("Ayra Starr's biggest song is “Rush”");
+    for (const [slug, name, title] of [["tyla", "Tyla", "Water"], ["ayra-starr", "Ayra Starr", "Rush"]]) {
+      expect(said(slug)).toContain(`${name}'s biggest song is “${title}”`);
+      expect((careers[slug].songs ?? []).map((x) => x.title), slug).not.toContain(title);
+    }
     // “On God” was two songs' certifications under one row.
     expect(said("seyi-vibez")).not.toContain("On God");
   });

@@ -433,16 +433,23 @@ describe("career records: the feed", () => {
     for (const c of feed.places!.continents) expect(c.shows).toBe(c.countries.reduce((s, x) => s + x.shows, 0));
   });
 
+  // Read on the day the file was. The check looked for a show still to come in
+  // today's feed, which has none from the day after the last one listed: it
+  // would have failed from 25 December 2026 on.
   it("every show announced is on a page once, whatever became of it, and only the played ones are counted", () => {
-    const lists = [...feed.tours!.tours, feed.tours!.others!, feed.tours!.guests!, feed.festivals!];
+    const { tours, festivals } = careerFeed("wizkid", careers.wizkid.readOn)!.data;
+    const lists = [...tours!.tours, tours!.others!, tours!.guests!, festivals!];
     const played = careers.wizkid.shows.filter(wasPlayed).length;
     expect(lists.reduce((n, l) => n + l.rows.length, 0)).toBe(played);
     expect(lists.reduce((n, l) => n + (l.unplayed?.length ?? 0), 0)).toBe(careers.wizkid.shows.length - played);
     for (const l of lists) expect(l.shows).toBe(l.rows.length);
     // The guest spots stand apart: not one is in the artist's own figures.
-    expect(feed.tours!.guests!.rows.length + ownShows(careers.wizkid).length).toBe(played);
+    expect(tours!.guests!.rows.length + ownShows(careers.wizkid).length).toBe(played);
+    // Each of the rest says what the file says became of it.
+    const sent = lists.flatMap((l) => l.unplayed ?? []).map((r) => `${r.date.iso} ${r.status}`);
+    expect(sent.sort()).toEqual(careers.wizkid.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.status}`).sort());
     // The check has something to check.
-    expect(new Set(lists.flatMap((l) => l.unplayed ?? []).map((r) => r.status))).toEqual(new Set(["upcoming", "unconfirmed", "cancelled", "postponed", "absent"]));
+    for (const became of ["unconfirmed", "cancelled", "postponed", "absent"]) expect(sent.some((x) => x.endsWith(` ${became}`)), became).toBe(true);
   });
 
   it("a show still to come reads as unconfirmed from the day after it, until its report is in", () => {
