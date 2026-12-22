@@ -148,6 +148,10 @@ export const LIVE_ARTISTS = {
     out: "liveCharts.tyla.ts",
     runOut: "runHistory.tyla.ts",
     covers: true,
+    // Her board has run from 19 to 41 placements since 20 Nov 2026, so the
+    // usual floor of 25 refused five true readings in a row on 20 and 21 Dec.
+    // dropRefusal still catches a half-read page.
+    minPlacements: 10,
   },
   "ayra-starr": {
     slug: "ayra-starr",
