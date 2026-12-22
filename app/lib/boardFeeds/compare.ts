@@ -21,6 +21,7 @@ import { PICKER_FOLD, fold, pickerArtists, pickerReleases, plaqueCount } from ".
 import { canonicalPair, compareWithLinks, featuredPairs, pairCopy, pairSlug } from "../comparePairs";
 import { pairLine } from "../comparePairLine";
 import { rereadClause, withLatestRead } from "../boardCadence";
+import { comparisonDay, countryDay, countryIndexDay } from "../pageDates";
 import { joinListed, listedOnly, marketSummary, summaryWords } from "../compareSummary";
 import { MAX_VALUE, href as compareHref, one, type SP } from "../compareUrl";
 import {
@@ -482,6 +483,20 @@ const BASE = {
 
 const SEGMENT = { compare: "Compare", in: "By country" } as const;
 
+/** A country page as a dataset: one row an artist, with the units their
+ *  certifications there add up to, how many they hold and the highest. Where
+ *  nothing can be priced (Colombia, whose body publishes no level), it promises
+ *  no units. `about` is empty: a comparison's names its two artists, and this
+ *  page is about every artist in it. */
+const countryDataset = (market: CountryBoard, description: string): NonNullable<Seo["dataset"]> => ({
+  name: `${market.counted ? "Certified units" : "Certifications"} in ${market.inSentence}, by Afrobeats artist`,
+  description,
+  keywords: [market.name, ...(market.counted ? ["certified units"] : []), "certifications", "Afrobeats"],
+  variableMeasured: [...(market.counted ? ["Certified units (floor) per artist"] : []), "Certifications per artist", "Highest certification per artist"],
+  dateModified: countryDay(market.code),
+  about: [],
+});
+
 export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
   const mode = readMode(one(sp.mode));
   const record = isRecordMode(mode);
@@ -620,8 +635,18 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
         const i = countryIndexCopy();
         return { title: i.title, description: i.description, shareTitle: i.shareTitle, shareDescription: i.shareDescription, noindex: false };
       }
-      const copy = countryCopy(priceCountry(countryCode));
-      return { title: copy.title, description: copy.description, shareTitle: copy.title, shareDescription: copy.sub, noindex: false };
+      const market = priceCountry(countryCode);
+      const copy = countryCopy(market);
+      return {
+        title: copy.title,
+        description: copy.description,
+        shareTitle: copy.title,
+        shareDescription: copy.sub,
+        noindex: false,
+        // The page's own view only: with featured appearances off the table
+        // shows other figures than the ones described here.
+        ...(includeFeatures ? { dataset: countryDataset(market, copy.description) } : {}),
+      };
     }
     if (pair) {
       const copy = pairCopy(a!, b!);
@@ -638,7 +663,7 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
                 description: copy.description,
                 keywords: [a!.name, b!.name, "certified units", "certifications", "Afrobeats", "head to head"],
                 variableMeasured: ["Certified units (floor) per country", "Highest certification per release per country", "Plaques counted and not counted"],
-                dateModified: withLatestRead([pageStamp(a!), pageStamp(b!)]),
+                dateModified: comparisonDay(a!.slug, b!.slug),
                 about: [a!, b!].map((x) => aboutOf(boardArtistBySlug(x.slug)!)),
               },
             }
@@ -908,10 +933,19 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
 
 export type CompareViewOut = ReturnType<typeof compareView>;
 
-/** The stamp of a compare answer: the newest register read behind it. */
+/** The stamp of a compare answer: the day the page it belongs to last changed
+ *  (lib/pageDates) for a comparison, a country page and their index, whichever
+ *  switches it was asked with. The tool's other answers have no page of their
+ *  own, so theirs is the newest register read behind them. */
 export const compareStamp = (sp: SP): string => {
+  const mode = readMode(one(sp.mode));
+  if (mode === "country") {
+    const code = countryFromSlug(one(sp.country));
+    return code ? countryDay(code) : countryIndexDay();
+  }
   const a = artistBySlug(one(sp.a) ?? "");
   const b = artistBySlug(one(sp.b) ?? "");
+  if (mode === "artists" && a && b && a.slug !== b.slug) return comparisonDay(a.slug, b.slug);
   const sides = [a, b].filter((x): x is ComparableArtist => Boolean(x));
   return withLatestRead(sides.length ? sides.map(pageStamp) : comparableArtists.map(pageStamp));
 };

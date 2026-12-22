@@ -94,6 +94,25 @@ describe("robots closes the whole site to the Chinese crawlers (4 Nov 2026)", ()
   });
 });
 
+// Meta's web-crawlers page, read 22 Dec 2026, spells its crawlers' names in
+// lower case. These two gather for its AI; the other three fetch shared links,
+// pages for adverts and pages a person asks about.
+const META = ["meta-webindexer", "meta-externalagent"];
+
+describe("the AI allowlist names Meta's two AI crawlers (22 Dec 2026)", () => {
+  it("each once, right after Bingbot, in a group of its own, open but for the /compare variants", () => {
+    const at = AI_CRAWLERS.indexOf("Bingbot");
+    expect(AI_CRAWLERS.slice(at + 1, at + 3)).toEqual(META);
+    for (const ua of META) {
+      expect(AI_CRAWLERS.filter((x) => x.toLowerCase() === ua), ua).toEqual([ua]);
+      const groups = rules().filter((g) => list(g.userAgent).includes(ua));
+      expect(groups, ua).toEqual([{ userAgent: ua, allow: "/", disallow: COMPARE_VARIANTS }]);
+      for (const p of PAGES) expect(blockedFor(ua, p), `${ua} ${p}`).toBe(false);
+      expect(blockedFor(ua, "/compare?a=burna-boy"), ua).toBe(true);
+    }
+  });
+});
+
 describe("the AI allowlist names Anthropic's current agents (18 Nov 2026)", () => {
   // Anthropic's bots-and-crawlers page, read 18 Nov 2026, names three agents:
   // ClaudeBot, Claude-User and Claude-SearchBot. "Claude-Web" is not one.
@@ -119,9 +138,11 @@ describe("the AI allowlist names Anthropic's current agents (18 Nov 2026)", () =
   it("Claude-Web is gone, and every other entry is as it was, in the same order", () => {
     expect(groupFor("Claude-Web")).toBeUndefined();
     expect(AI_CRAWLERS).not.toContain("Claude-Web");
+    // Meta's two joined on 22 Dec 2026, held below; the rest is the list of 18 Nov.
+    const rest = AI_CRAWLERS.filter((ua) => !META.includes(ua));
     const others = (xs: readonly string[]) => xs.filter((ua) => !ANTHROPIC.includes(ua) && ua !== "Claude-Web");
-    expect(others(AI_CRAWLERS)).toEqual(others(BEFORE));
-    expect(AI_CRAWLERS).toEqual([...BEFORE.slice(0, 6), "Claude-User", "Claude-SearchBot", ...BEFORE.slice(7)]);
+    expect(others(rest)).toEqual(others(BEFORE));
+    expect(rest).toEqual([...BEFORE.slice(0, 6), "Claude-User", "Claude-SearchBot", ...BEFORE.slice(7)]);
     // And robots.txt carries one group per name on the list, after "*".
     expect(rules().slice(1, 1 + AI_CRAWLERS.length).map((g) => list(g.userAgent))).toEqual(AI_CRAWLERS.map((ua) => [ua]));
   });

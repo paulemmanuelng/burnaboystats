@@ -910,12 +910,19 @@ export const AFROBEATS_LAST_CHART_SWEEP = "2026-10-02";
  *  3 Oct 2026 (#404, ac1e9bf6): CKay's "Trumpet" became a co-lead ("Lead
  *  singles", titled "Trumpet (Olamide & CKay)"), and Olamide's "Trumpet"
  *  sleeve was replaced, on both artists' plaque and chart lists. The sitemap
- *  still said 18 Sep and 6 Sep (debug pass 3 Oct 2026, sw-5). */
+ *  still said 18 Sep and 6 Sep (debug pass 3 Oct 2026, sw-5).
+ *
+ *  Move an artist's day whenever a plaque of theirs is added, moved up, taken
+ *  off or retitled with no register read (a read moves `verifiedOn`).
+ *  tests/boardPageDates.test.ts fails when the plaques changed and neither day
+ *  did, and names the line below to move. */
 export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // 7 Oct 2026: lead/featured filed by Rule C (app/data/songRoles.ts) — every
   // artist with a certified release that changed group (113 in all), so all
   // but Tyla, CKay and Oxlade. No plaque changed.
-  ckay: "2026-10-03",
+  // 18 Dec 2026: Portugal's two "love nwantiti" remix awards took rows of their
+  // own (#600), from registers read before, so CKay's verifiedOn stays put.
+  ckay: "2026-12-18",
   // 5 Oct 2026 (debug pass, board titles and chart notes): titles corrected
   // without a register read — TCSN's owner tags dropped ("Everyday (Fireboy
   // Dml)", "Julie (Olamide)", "Outside (Buju)", "Stubborn (Victony)"), the
@@ -944,11 +951,10 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   davido: "2026-12-18",
   // 7 Oct 2026: "Best" (Tiakola, Rema) FR 30 added from SNEP's week-40 Top
   // Singles — a chart read, not a register read, so verifiedOn stays put. This
-  // dates the two pages that print his chart rows (chartPageStamp). Like every
-  // entry here it also feeds pageStamp, so his /compare pair pages and the
-  // country boards that list his plaques move to 7 Oct too, though those print
-  // plaques only (no chart-only stamp exists yet; the 5 Oct chart-note edits
-  // above work the same way).
+  // dates the two pages that print his chart rows (chartPageStamp). Until
+  // 22 Dec 2026 an entry here dated his /compare pair pages and the country
+  // boards that list his plaques as well, though those print plaques only;
+  // they now go by their own figures (lib/pageDates).
   rema: "2026-12-18",
   wizkid: "2026-12-18",
   "ayra-starr": "2026-12-16",
@@ -986,8 +992,9 @@ export const lastVerifiedOn = (a: { verifiedOn: string }): string =>
  *  that is later. pageStamp reads no chart date, so /afrobeats/seyi-vibez/charts
  *  declared 6 Sep beside 2 Oct's sweep rows (129 entries, up from 115; debug
  *  pass 5 Oct 2026). The sitemap and both pages' Dataset read this one helper.
- *  The pair pages and the hub print plaques only and stay on pageStamp. Not
- *  the "last verified" date the pages print: that is lastVerifiedOn (above). */
+ *  The hub prints plaques only and stays on pageStamp; the pair pages have
+ *  days of their own (lib/pageDates). Not the "last verified" date the pages
+ *  print: that is lastVerifiedOn (above). */
 export const chartPageStamp = (a: { slug: string; verifiedOn: string }): string =>
   [pageStamp(a), AFROBEATS_LAST_CHART_SWEEP].sort().at(-1)!;
 
@@ -2270,7 +2277,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       return `Holds a US ${usLevelOf(this, "Wait For U")} for “Wait For U” — one of only two US certifications on this board past 10,000,000 units.`;
     },
     spotifyId: "687cZJR45JO7jhk1LHIbgq",
-    wikipedia: "https://en.wikipedia.org/wiki/Tems_(singer)",
+    wikipedia: "https://en.wikipedia.org/wiki/Tems",
     image: "https://i.scdn.co/image/ab6761610000e5eb22d7d6f8981c7a27bf68a382",
     verifiedOn: AFROBEATS_VERIFIED_ON_37,
     swept: true,

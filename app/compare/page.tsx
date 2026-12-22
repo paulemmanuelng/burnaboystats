@@ -4,7 +4,7 @@ import styles from "./compare.module.css";
 import BreadcrumbBar from "../components/BreadcrumbBar";
 import { pageMetadata, datasetJsonLd, SEGMENT_LABELS } from "../lib/seo";
 import { siteUrl } from "../site";
-import { countryMeta, artistBySlug as boardArtist, pageStamp } from "../data/afrobeats";
+import { countryMeta, artistBySlug as boardArtist } from "../data/afrobeats";
 import { CERT_THRESHOLDS } from "../data/certThresholds";
 import { numberWord } from "../lib/homeData";
 
@@ -73,7 +73,8 @@ import type { Metadata } from "next";
 import { PICKER_FOLD, fold, pickerArtists, pickerReleases } from "../lib/comparePicker";
 import { compareWithLinks, featuredPairs, pairCopy, pairSlug } from "../lib/comparePairs";
 import { pairLine } from "../lib/comparePairLine";
-import { rereadClause, withLatestRead } from "../lib/boardCadence";
+import { rereadClause } from "../lib/boardCadence";
+import { comparisonDay } from "../lib/pageDates";
 import { joinListed, listedOnly, marketSummary, summaryWords } from "../lib/compareSummary";
 import { carried, href, one, type SP } from "../lib/compareUrl";
 import { fmt, keepParens, plaque, PlaqueWords, program, shortProgram } from "./chips";
@@ -1097,13 +1098,11 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
           const board = boardArtist(x.slug);
           return board ? { name: x.name, sameAs: [board.wikipedia, `https://open.spotify.com/artist/${board.spotifyId}`] } : { name: x.name };
         }),
-        // The newer of the two sides' stamps — a register read, or an edit
-        // made without one (pageStamp) — the day the comparison last changed;
-        // the sitemap stamps the pair with the same helper. verifiedOn alone
-        // left 48 Tems, Olamide and CKay pairs a day or more behind their
-        // sitemap rows (debug pass 5 Oct 2026). And the newest targeted read,
-        // which the registers line prints as "(latest …)" (question 2).
-        dateModified: withLatestRead([pageStamp(a), pageStamp(b)]),
+        // The day the comparison last changed: its own figures, or the words
+        // of every comparison (lib/pageDates). The sitemap dates the page with
+        // the same helper. verifiedOn alone left 48 Tems, Olamide and CKay
+        // pairs a day or more behind their sitemap rows (debug pass 5 Oct 2026).
+        dateModified: comparisonDay(a.slug, b.slug),
       })
     : null;
 

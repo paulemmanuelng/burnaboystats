@@ -23,6 +23,7 @@ import { chipOrder } from "../app/components/RevenueBoard";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { AFROBEATS_EDITED_ON, afrobeatsArtists } from "../app/data/afrobeats";
 import { REVENUE_AS_OF, REVENUE_BODY, REVENUE_FOOTER_NOTE, REVENUE_READ_ON, REVENUE_REPORTS, REVENUE_SOURCE, REVENUE_STAMP } from "../app/lib/revenueSource";
+import { boxOfficeCountriesFeed } from "../app/lib/boardFeeds/boxOffice";
 import { compactGross } from "../app/lib/grossLabel";
 import { numberWord } from "../app/lib/homeData";
 import { RUNS_HEADING, runRankCeiling } from "../app/lib/multiNightRuns";
@@ -644,7 +645,7 @@ describe("C5: a run-only artist's row reads like a single night's, the run said 
 });
 
 // ── C6 ──────────────────────────────────────────────────────────────────────
-describe("C6: the ItemList names print the total it is ordered by", () => {
+describe("C6: the ItemList names print the total it is ordered by, in the page's own form", () => {
   const list = () => {
     const scripts = [...countriesHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     return scripts.find((s) => s["@type"] === "ItemList");
@@ -652,8 +653,20 @@ describe("C6: the ItemList names print the total it is ordered by", () => {
   it("each name opens with its country's total", () => {
     const items = list().itemListElement as { name: string }[];
     board.countries.forEach((c, i) => {
-      expect(items[i].name).toBe(`${c.name} — ${usdFull(c.total)} reported; led by ${c.leader.artist} (${usdFull(c.leader.total)})`);
+      expect(items[i].name).toBe(`${c.name} — ${usdM(c.total)} reported; led by ${c.leader.artist} (${usdM(c.leader.total)})`);
     });
+  });
+  it("every figure in a name is one the page prints, and the feed's names are the page's", () => {
+    const names = (list().itemListElement as { name: string }[]).map((i) => i.name);
+    for (const name of names) {
+      const figures = name.match(/\$[\d.,]+[KM]?/g)!;
+      expect(figures, name).toHaveLength(2);
+      for (const f of figures) for (const tree of [countries.desktop!, countries.phone!]) expect(text(tree).includes(f), `${f} on the page (${name})`).toBe(true);
+    }
+    expect(boxOfficeCountriesFeed().data.seo.itemList.map((i) => i.name)).toEqual(names);
+    // Negative control: the full form the names carried until 22 Dec 2026 is
+    // nowhere on the page, on either layout.
+    for (const c of board.countries) for (const tree of [countries.desktop!, countries.phone!]) expect(text(tree)).not.toContain(usdFull(c.total));
   });
   it("negative control: the shipped names ran out of order", () => {
     // The live JSON-LD's last three, verbatim: 378,802 above 502,612.

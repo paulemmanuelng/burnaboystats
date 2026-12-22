@@ -1,3 +1,4 @@
+import pairOrder from "../data/pairOrder.json";
 import { comparableArtists, compare, type ComparableArtist } from "./certUnits";
 import { pickerArtists, plaqueCount } from "./comparePicker";
 import { HEAD_TO_HEAD } from "./headToHead";
@@ -9,17 +10,29 @@ import { HEAD_TO_HEAD } from "./headToHead";
  * with both sides filled, canonical to itself, with its own title,
  * description and share card built from the live figures.
  *
- * ONE order per pair, so no two URLs carry the same comparison: the artist
- * with more plaques comes first (ties by name), the same order the picker
- * lists them in. The other order redirects here permanently.
+ * ONE order per pair, so no two URLs carry the same comparison, and that order
+ * NEVER CHANGES once the page is out: app/data/pairOrder.json holds every
+ * address. The other order redirects here permanently.
+ *
+ * The first artist was whoever held more plaques, worked out afresh on every
+ * build, so an award could turn a live address round and send its links and its
+ * place in search through a redirect: omah-lay-vs-tyla on 19 Sep 2026,
+ * bnxn-vs-tyla on 3 Oct, tems-vs-tyla on 18 Dec. That rule now only orders a
+ * pair that has no address yet: scripts/build-compare-redirects.mjs adds it to
+ * the file, and from then on the file decides.
  */
 
-const ordered = (x: ComparableArtist, y: ComparableArtist) =>
+const ADDRESSES = new Set<string>(pairOrder);
+
+const morePlaquesFirst = (x: ComparableArtist, y: ComparableArtist) =>
   plaqueCount(y) - plaqueCount(x) || x.name.localeCompare(y.name);
 
-/** Canonical [first, second] for two distinct artists. */
+/** Canonical [first, second] for two distinct artists: the order their address
+ *  is stored in. */
 export function canonicalPair(x: ComparableArtist, y: ComparableArtist): [ComparableArtist, ComparableArtist] {
-  return ordered(x, y) <= 0 ? [x, y] : [y, x];
+  if (ADDRESSES.has(`${x.slug}-vs-${y.slug}`)) return [x, y];
+  if (ADDRESSES.has(`${y.slug}-vs-${x.slug}`)) return [y, x];
+  return morePlaquesFirst(x, y) <= 0 ? [x, y] : [y, x];
 }
 
 export const pairSlug = (x: ComparableArtist, y: ComparableArtist) => {
@@ -27,12 +40,14 @@ export const pairSlug = (x: ComparableArtist, y: ComparableArtist) => {
   return `${p.slug}-vs-${q.slug}`;
 };
 
-/** Every canonical pair, in picker order — the sitemap and the static params. */
+/** Every canonical pair — the sitemap and the static params. The list runs in
+ *  picker order (most plaques first), which awards may change; the two artists
+ *  inside each pair stand as their address does. */
 export function allPairs(): [ComparableArtist, ComparableArtist][] {
   const list = pickerArtists();
   const out: [ComparableArtist, ComparableArtist][] = [];
   for (let i = 0; i < list.length; i++)
-    for (let j = i + 1; j < list.length; j++) out.push([list[i], list[j]]);
+    for (let j = i + 1; j < list.length; j++) out.push(canonicalPair(list[i], list[j]));
   return out;
 }
 

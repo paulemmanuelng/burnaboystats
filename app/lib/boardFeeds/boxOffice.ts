@@ -250,7 +250,8 @@ export function boxOfficeCountriesFeed() {
       about: [],
     },
     itemList: b.countries.map((c) => ({
-      name: `${c.name} — ${usdFull(c.total)} reported; led by ${c.leader.artist} (${usdFull(c.leader.total)})`,
+      // The short form, as the page prints both figures.
+      name: `${c.name} — ${usdM(c.total)} reported; led by ${c.leader.artist} (${usdM(c.leader.total)})`,
     })),
   };
 

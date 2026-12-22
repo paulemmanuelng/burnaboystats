@@ -22,7 +22,9 @@ vi.mock("next/link", () => ({
 import sitemap from "../app/sitemap";
 import { siteUrl } from "../app/site";
 import { afrobeatsArtists, pageStamp, chartPageStamp, AFROBEATS_LAST_CHART_SWEEP, BURNA, certCount } from "../app/data/afrobeats";
-import { CERTS_STAMP, COUNTRIES, TARGETED_REGISTER_READS } from "../app/data/certifications";
+import { CERTS_STAMP, COUNTRIES } from "../app/data/certifications";
+import pageDates from "../app/data/boardPageDates.json";
+import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { CERT_THRESHOLDS } from "../app/data/certThresholds";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { comparableArtists, unitsForCert } from "../app/lib/certUnits";
@@ -104,21 +106,17 @@ describe("a page that prints chart rows is dated no earlier than the chart sweep
 // ── compareB-02 / compareA-10 ────────────────────────────────────────────────
 describe("the /compare routes are dated by the same helper the sitemap uses", () => {
   it("a pair page's Dataset says what its sitemap row says — the 48 Tems, Olamide and CKay pairs included", async () => {
-    // Olamide and CKay: tems-vs-tyla was the case until 7 Oct 2026, when Tyla's
-    // Turkish Diamond moved her verifiedOn to the newest date on either side,
-    // and tems-vs-wizkid until 21 Oct 2026, when RIAA's 11× Platinum moved both
-    // of theirs to the day of the newest targeted read — either way the
-    // negative control below could no longer tell the two rules apart.
+    // Olamide and CKay: both pages had been edited without a register read, so
+    // the pair's Dataset, dated by the newer verifiedOn, was behind its row.
     const pair = allPairs().find(([a, b]) => new Set([a.slug, b.slug]).has("olamide") && new Set([a.slug, b.slug]).has("ckay"))!;
     const slug = pairSlug(pair[0], pair[1]);
     const html = renderToStaticMarkup(await PairPage({ params: Promise.resolve({ pair: slug }) }));
     const date = ldOf(html).find((n) => n["@type"] === "Dataset")?.dateModified;
-    // And the newest targeted register read since question 2 (15 Oct 2026):
-    // the registers line prints it as "(latest …)".
-    expect(date).toBe([pageStamp(pair[0]), pageStamp(pair[1]), ...TARGETED_REGISTER_READS.map((r) => r.on)].sort().at(-1));
     expect(date).toBe(lastmod(`/compare/${slug}`));
-    // Negative control: the newer verifiedOn, as the page declared it.
-    expect(date).not.toBe([pair[0].verifiedOn, pair[1].verifiedOn].sort().at(-1));
+    // Since 22 Dec 2026 the day the pair's own figures last changed, or the day
+    // every pair page got new words (app/lib/pageDates.ts), and no longer the
+    // newest of the two artists' days and the register reads.
+    expect(date).toBe([pageDates.comparisons["ckay-vs-olamide"].on, PAGE_WORDS_ON.comparisons].sort().at(-1));
   });
 
   it("the /compare index is dated by the newest plaque list it orders its chips by", () => {

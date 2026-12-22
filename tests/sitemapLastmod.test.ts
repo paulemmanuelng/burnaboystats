@@ -10,6 +10,8 @@ import { AWARDS_EDITED_ON } from "../app/data/awards";
 import { REJECTED_CLAIMS_EDITED_ON } from "../app/data/rejectedClaims";
 import { CAREER_STREAMS_ANCHOR_READ_ON } from "../app/data/streamingTotals";
 import { LISTENERS_READ_ON } from "../app/data/listeners";
+import pageDates from "../app/data/boardPageDates.json";
+import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { liveChartsUpdated } from "../app/data/liveCharts";
 import { LIVE_BOARDS } from "../app/data/liveBoards";
 import { siteUrl } from "../app/site";
@@ -52,6 +54,13 @@ const pipelineRoutes: { path: string; stamp: string }[] = [
   // writes part of it too; since 14 Oct 2026 its lastmod is the newest of the
   // datasets it charts, the live snapshot's day among them (Job 4, fix 82).
   { path: "/records/visualized", stamp: liveChartsUpdated },
+];
+
+/** Every day the comparisons and the country pages are dated by: the day each
+ *  one's figures last changed, and the day all of a kind got new words. */
+const pageDays: { key: string; date: string }[] = [
+  ...[pageDates.comparisons, pageDates.countries, pageDates.artists].flatMap((rows) => Object.entries(rows).map(([key, row]) => ({ key, date: row.on }))),
+  ...Object.entries(PAGE_WORDS_ON).map(([key, date]) => ({ key: `PAGE_WORDS_ON.${key}`, date })),
 ];
 
 describe("sitemap lastmod", () => {
@@ -126,6 +135,8 @@ describe("sitemap lastmod", () => {
       // read cannot be in the future (tests/listeners.test.ts), and the cap
       // below holds the row to the calendar.
       LISTENERS_READ_ON,
+      // The comparisons' own days (22 Dec 2026), capped at the calendar below.
+      ...pageDays.map((d) => d.date),
     ]
       .sort()
       .at(-1)!;
@@ -164,6 +175,11 @@ describe("sitemap lastmod", () => {
   it("no artist is verified later than today", () => {
     expect(today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(laterThanToday(afrobeatsArtists.map((a) => ({ key: a.slug, date: a.verifiedOn })))).toEqual([]);
+  });
+
+  it("no comparison's or country page's day is later than today", () => {
+    expect(pageDays.length).toBeGreaterThan(200);
+    expect(laterThanToday(pageDays)).toEqual([]);
   });
 
   it("no sitemap row is dated later than today", () => {
