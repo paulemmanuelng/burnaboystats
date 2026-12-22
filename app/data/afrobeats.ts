@@ -951,11 +951,10 @@ export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   davido: "2026-12-18",
   // 7 Oct 2026: "Best" (Tiakola, Rema) FR 30 added from SNEP's week-40 Top
   // Singles — a chart read, not a register read, so verifiedOn stays put. This
-  // dates the two pages that print his chart rows (chartPageStamp). Like every
-  // entry here it also feeds pageStamp, so his /compare pair pages and the
-  // country boards that list his plaques move to 7 Oct too, though those print
-  // plaques only (no chart-only stamp exists yet; the 5 Oct chart-note edits
-  // above work the same way).
+  // dates the two pages that print his chart rows (chartPageStamp). Until
+  // 22 Dec 2026 an entry here dated his /compare pair pages and the country
+  // boards that list his plaques as well, though those print plaques only;
+  // they now go by their own figures (lib/pageDates).
   rema: "2026-12-18",
   wizkid: "2026-12-18",
   "ayra-starr": "2026-12-16",
@@ -993,8 +992,9 @@ export const lastVerifiedOn = (a: { verifiedOn: string }): string =>
  *  that is later. pageStamp reads no chart date, so /afrobeats/seyi-vibez/charts
  *  declared 6 Sep beside 2 Oct's sweep rows (129 entries, up from 115; debug
  *  pass 5 Oct 2026). The sitemap and both pages' Dataset read this one helper.
- *  The pair pages and the hub print plaques only and stay on pageStamp. Not
- *  the "last verified" date the pages print: that is lastVerifiedOn (above). */
+ *  The hub prints plaques only and stays on pageStamp; the pair pages have
+ *  days of their own (lib/pageDates). Not the "last verified" date the pages
+ *  print: that is lastVerifiedOn (above). */
 export const chartPageStamp = (a: { slug: string; verifiedOn: string }): string =>
   [pageStamp(a), AFROBEATS_LAST_CHART_SWEEP].sort().at(-1)!;
 

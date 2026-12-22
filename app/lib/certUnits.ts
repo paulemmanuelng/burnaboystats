@@ -110,7 +110,8 @@ export interface ComparableArtist {
   /** Where this artist's own ledger lives. */
   href: string;
   /** The last day this ledger was verified (ISO) — moves on a partial read
-   *  too. A pair page stamps its Dataset with the newer of the two. */
+   *  too. No pair page is dated by it: that is the day its own figures changed
+   *  (lib/pageDates). */
   verifiedOn: string;
   /** The last day EVERY register behind this ledger was read (ISO): his
    *  last full sweep for Burna Boy (CERTS_LAST_FULL_SWEEP), the board's for
