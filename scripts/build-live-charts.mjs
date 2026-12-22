@@ -83,15 +83,31 @@ const DRY = process.argv.includes("--dry");
 
 const reach = (r) => r.platforms.reduce((n, p) => n + p.entries.length, 0);
 
+// The artists this run could not rebuild. Each keeps the file it already has,
+// the others are still written, and the run ends red with the names.
+//
+// Every one of these cases used to stop the whole process. On 20 Dec 2026 Tyla
+// came back with 24 placements against a floor of 25, and the fourteen artists
+// after her in the list stood still on 19 December's figures for two days
+// while their pages said "refreshed twice a day".
+const refused = [];
+
 /** Per-artist working state, keyed by slug. */
 const work = new Map();
 for (const artist of ARTISTS) {
-  const res = await fetch(artist.source, { headers: UA });
-  if (!res.ok) {
-    console.error(`fetch failed: ${res.status} ${artist.source}`);
-    process.exit(1);
+  try {
+    const res = await fetch(artist.source, { headers: UA });
+    if (!res.ok) throw new Error(String(res.status));
+    work.set(artist.slug, { artist, releases: extractLiveCharts(await res.text()) });
+  } catch (err) {
+    console.error(`fetch failed: ${err.message} ${artist.source}`);
+    refused.push(artist.slug);
   }
-  work.set(artist.slug, { artist, releases: extractLiveCharts(await res.text()) });
+}
+// Nobody's page answered: there is nothing to sweep the country charts for.
+if (work.size === 0) {
+  console.error("REFUSING TO CONTINUE: no artist page could be read.");
+  process.exit(1);
 }
 
 // What the previous run wrote. A sweep we skip this hour carries its data
@@ -513,7 +529,8 @@ for (const w of work.values()) {
       `REFUSING TO WRITE: only ${placements} placements (expected ≥ ${MIN_PLACEMENTS}). ` +
         `The source page has probably changed shape — check the extractor.`
     );
-    process.exit(1);
+    refused.push(artist.slug);
+    continue;
   }
 
   // The absolute floor above is a backstop, not a guard. It sits at 50 against a
@@ -533,12 +550,13 @@ for (const w of work.values()) {
         `Part of the source is probably missing. The previous file is left in place; ` +
         `re-run once the source is healthy, or change the limits in scripts/live-artists.mjs if the fall is real.`
     );
-    process.exit(1);
+    refused.push(artist.slug);
+    continue;
   }
 
   if (DRY) {
     for (const r of releases.slice(0, 8)) console.error(`  ${r.kind.padEnd(5)} ${r.title} — ${reach(r)}`);
-    process.exit(0);
+    continue;
   }
   
   const body = `// GENERATED FILE — do not edit by hand.
@@ -726,4 +744,13 @@ for (const w of work.values()) {
   }
   
   
+}
+
+// Last, once every healthy artist's file is on disk: a refusal is still a
+// failure, and the run must say whose.
+if (refused.length > 0) {
+  console.error(
+    `REFUSED: ${refused.join(", ")}. The last good file stays in place for each; every other artist was rebuilt.`
+  );
+  process.exit(1);
 }
