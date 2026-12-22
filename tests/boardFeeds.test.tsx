@@ -188,14 +188,18 @@ describe("the board feeds: the schema (spec 4.9, §8)", () => {
 });
 
 describe("the board feeds: neutral (spec §1.3, §8)", () => {
+  // Every field is looked at and the list judged once: an expect for each of
+  // them took most of the five seconds a test has.
   it("no body holds a field that singles one artist out", () => {
+    const found: string[] = [];
     for (const { res } of bodies)
       for (const [path, key, value] of walk(res.body.data)) {
-        expect(/^(his|isBurna|gold)$|^his[A-Z]/.test(key), `${res.body.endpoint} ${path}.${key}`).toBe(false);
+        if (/^(his|isBurna|gold)$|^his[A-Z]/.test(key)) found.push(`${res.body.endpoint} ${path}.${key}`);
         // `anchor` as an HTML id ("row-song-calm-down") is a page anchor;
         // as a flag it is the scatter's "this is him" (spec §1.3).
-        if (key === "anchor") expect(typeof value, `${res.body.endpoint} ${path}.anchor`).toBe("string");
+        if (key === "anchor" && typeof value !== "string") found.push(`${res.body.endpoint} ${path}.anchor, a ${typeof value}`);
       }
+    expect(found).toEqual([]);
   });
 
   it("the box office's artist chips are by nights, most first, with no artist moved up", () => {
