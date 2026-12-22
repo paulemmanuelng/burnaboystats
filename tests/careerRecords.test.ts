@@ -72,6 +72,7 @@ const everySource = (c: Career) => [
   ...Object.values(c.awardSources),
   ...Object.values(datedLines(c)).flatMap((rows) => rows.map((r) => r.source)),
   ...(c.songs ?? []).flatMap((s) => (s.source ? [s.source] : [])),
+  ...(c.undatedSongs ?? []).map((s) => s.source),
 ];
 
 describe("career records: the rows", () => {
@@ -232,8 +233,44 @@ describe("career records: the albums and the shared songs, against the board's l
     for (const c of all) {
       const ledger = ledgerOf(c.slug);
       expect((c.albums ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.albums.has(t))).toEqual([]);
-      expect((c.songs ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.songs.has(t))).toEqual([]);
+      expect([...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.songs.has(t))).toEqual([]);
     }
+  });
+
+  // The register files two songs called “On God”: Vibez Inc's, Gold, and
+  // Kashy's, Silver. One row held both until 22 Dec 2026, so the hub called
+  // the pair Seyi Vibez's biggest song.
+  it("one row is one song: a title on the ledger belongs to one row alone, and a shared row names one recording", () => {
+    for (const c of all) {
+      const titles = [...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []);
+      expect(titles.filter((t, i) => titles.indexOf(t) !== i), c.slug).toEqual([]);
+      // The register tells two songs of one name apart by who is credited, in
+      // brackets: "On God (Kashy)", "On God (Vibez Inc, …)". One row may carry
+      // the plain title and one bracket, never two.
+      for (const x of c.songs ?? []) {
+        const credited = (x.onBoard ?? []).filter((t) => t !== x.title && t.startsWith(`${x.title} (`) && !/\b(?:remix|mix|version|live|single|sped|slowed|acoustic|reimagined|re-up)\b/i.test(t));
+        expect(credited.length, `${c.slug}, ${x.title}`).toBeLessThanOrEqual(1);
+      }
+    }
+    const songs = careers["seyi-vibez"];
+    const certs = (row: { onBoard?: readonly string[] }) =>
+      boardArtists
+        .find((a) => a.slug === "seyi-vibez")!
+        .releases.filter((r) => row.onBoard!.includes(r.title))
+        .flatMap((r) => r.certs.map((x) => `${x.c} ${x.level}`));
+    expect(songs.songs!.filter((x) => x.title === "On God").map((x) => [x.with, certs(x)])).toEqual([["Tml Vibez and ODUMODUBLVCK", ["NG Gold"]]]);
+    expect(songs.undatedSongs!.map((x) => [x.title, x.with, certs(x)])).toEqual([["On God", "Kashy", ["NG Silver"]]]);
+  });
+
+  it("a shared song whose year no source gives waits, and is on no page", () => {
+    for (const c of all) {
+      const sent = JSON.stringify(careerFeed(c.slug, "2026-12-22")!.data.collaborations?.rows ?? []);
+      for (const x of c.undatedSongs ?? []) {
+        expect("year" in x, x.title).toBe(false);
+        expect(sent, `${x.title}, with ${x.with}`).not.toContain(`"with":"${x.with}"`);
+      }
+    }
+    expect(all.flatMap((c) => (c.undatedSongs ?? []).map((x) => `${c.slug}: ${x.title}, with ${x.with}`))).toEqual(["seyi-vibez: On God, with Kashy"]);
   });
 
   it("every album the board has a row for is listed", () => {
@@ -260,7 +297,7 @@ describe("career records: the albums and the shared songs, against the board's l
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
     };
     for (const c of all) {
-      const known = new Set([...(c.songs ?? []).flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
+      const known = new Set([...[...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
       expect([...ledgerOf(c.slug).songs].filter((t) => !known.has(t)), c.slug).toEqual([]);
     }
   });
@@ -450,16 +487,16 @@ describe("career records: the feed", () => {
   it("the answers say what the rows add up to", () => {
     const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
-    expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
+    expect(a("How many awards has Wizkid won?")).toContain(`As of 17 December 2026, Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
     expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
-    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. This page counts ${feed.places!.shows} shows`);
+    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. The Afrobeats Board counts ${feed.places!.shows} shows a report says were played`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
-    expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have 2 songs on this page: “One Dance” (2016) and “Come Closer” (2017).");
+    expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have at least 2 songs together: “One Dance” (2016) and “Come Closer” (2017).");
     expect(a("How many times has Wizkid sold out The O2 Arena in London?")).toBe("Reports say Wizkid has sold out The O2 Arena in London 5 times: 26 May 2018, 19 October 2019, 28 November 2021, 29 November 2021 and 1 December 2021.");
     expect(a("Has Wizkid performed at Coachella?")).toBe(
-      "Only as a guest: Wizkid joined Tems’s Coachella set (14 April 2024) and Justin Bieber’s Coachella set (11 April 2026). Wizkid was billed for 14 April 2018 and 21 April 2018, and didn’t appear.",
+      "Only as a guest: Wizkid joined Tems’ Coachella set (14 April 2024) and Justin Bieber’s Coachella set (11 April 2026). Wizkid was billed for 14 April 2018 and 21 April 2018, and didn’t appear.",
     );
     expect(a("Has Wizkid performed at Glastonbury?")).toBe("Yes. Wizkid played Glastonbury Festival in Pilton on 23 June 2023.");
     expect(a("Which films and TV series use Wizkid's songs?")).toBe(
@@ -476,11 +513,17 @@ describe("career records: the feed", () => {
     // An age is whole years, and moves on the birthday.
     const age = (today: string) => careerFeed("wizkid", today)!.data.faqs.hub.find((f) => f.q === "How old is Wizkid?")!.a;
     expect([age("2026-12-17"), age("2027-07-15"), age("2027-07-16")].map((x) => /is (\d+) years old, born on 16 July 1990\.$/.exec(x)?.[1])).toEqual(["36", "36", "37"]);
-    // The next show, until its day has passed; then the last one played.
+    // The next show, until its day has passed; then the last one played. Dated
+    // with the day the rows were read, or the day after a listed show that has
+    // passed since: on 17 December the next show was the 18th's, not the 24th's.
     const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
-    expect(next("2026-12-17")).toBe("Wizkid's next shows on this list are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
-    expect(next("2026-12-19")).toBe("Wizkid's next show on this list is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
-    expect(next("2026-12-25")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+    expect(next("2026-12-17")).toBe("As of 17 December 2026, Wizkid's next shows are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-19")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-22")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    // Two listed shows have passed with no report, so the last one played isn't the last one listed.
+    expect(next("2026-12-25")).toBe(
+      "As of 25 December 2026, the Afrobeats Board lists no announced Wizkid show. The most recent one it lists as played is Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.",
+    );
   });
 
   it("an album still to come has its days among the moments, and goes once it is out", () => {
@@ -502,7 +545,7 @@ describe("career records: the feed", () => {
     for (const star of asked.slice(3)) expect(board.has(star), star).toBe(true);
     const stars = new Set(feed.collaborations!.rows.flatMap((r) => r.with.split(/, | and /)));
     expect([...stars].filter((x) => board.has(x) && songsWith(x).length > 1 && !asked.includes(x))).toEqual([]);
-    for (const star of asked) expect(feed.faqs.collaborations.find((f) => f.q.includes(` and ${star} have`))!.a, star).toContain(` ${songsWith(star).length} songs on this page: `);
+    for (const star of asked) expect(feed.faqs.collaborations.find((f) => f.q.includes(` and ${star} have`))!.a, star).toContain(` have at least ${songsWith(star).length} songs together: `);
   });
 
   it("an album's and a shared song's peaks and plaques are the board's own rows for it", () => {

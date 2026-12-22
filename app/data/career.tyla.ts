@@ -605,6 +605,8 @@ export const tylaCareer: Career = {
     { date: "2023", claim: "Water grew out of an Atlanta demo", source: ["Dazed", "https://www.dazeddigital.com/music/article/62724/1/tyla-water-south-africa-interview-dazed-summer-2024-cover"] },
     { date: "2021", claim: "Her Getting Late video took off", source: ["i-D", "https://i-d.co/article/south-africa-popstar-tyla-getting-late-interview/"] },
   ],
+  // The 2021 row is a video taking off, not her first single or a signing.
+  startUnsourced: true,
   screen: [
     { date: "2026-07-24", title: "Today", what: "She played the US morning show’s Citi concert series in New York on the day A*POP came out", source: ["BroadwayWorld", "https://www.broadwayworld.com/article/Multi-platinum-2x-Grammy-winning-Global-Superstar-Tyla-Makes-Her-Grand-Return-Sophomore-Studio-Album-Apop-20260724"] },
     { date: "2026-06", title: "Toy Story 5", what: "Disney and Pixar’s release for Sub-Saharan Africa has her as the voice of the Inflatable Flamingo", source: ["The Citizen", "https://www.citizen.co.za/lifestyle/entertainment/tyla-joins-toy-story-5-in-exclusive-sub-saharan-african-cameo/"] },
