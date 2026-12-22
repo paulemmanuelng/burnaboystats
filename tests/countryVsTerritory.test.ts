@@ -147,7 +147,7 @@ describe("the board's chart pages", () => {
       const meta = await chartsMetadata({ params: Promise.resolve({ artist: a.slug }) });
       const description = String(meta.description);
       const countries = chartTerritories(a) - chartGlobalLines(a);
-      const entries = `${chartEntries(a)} ${chartEntries(a) === 1 ? "entry" : "entries"}`;
+      const entries = `${chartEntries(a).toLocaleString("en-US")} ${chartEntries(a) === 1 ? "entry" : "entries"}`;
       expect(description, a.slug).not.toMatch(/territor/);
       if (chartGlobalLines(a) > 0) {
         expect(description, a.slug).toContain(`: ${entries}, ${countries} ${countries === 1 ? "country" : "countries"}`);
