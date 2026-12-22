@@ -169,6 +169,8 @@ export const asakeCareer: Career = {
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-2024-all-nominees/"],
     turntable: ["TurnTable", "https://www.turntablecharts.com/magazine/6th/134"],
     pulse4: ["Pulse Nigeria", "https://www.pulse.ng/story/asake-makes-history-as-hes-declared-the-biggest-artist-of-2024-in-nigeria-2025040210135803979"],
+    hollywood: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/music-news/2023-vmas-winners-list-1235588493/"],
+    nme5: ["NME", "https://www.nme.com/news/music/mtv-vmas-2025-here-are-all-the-winners-3890669"],
     citypeopl: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     citypeopl2: ["City People", "https://citypeopleonline.com/winners-emerge-at-2020-city-people-music-awards-full-list/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/net-honours-2023-all-nominees/"],
@@ -209,7 +211,7 @@ export const asakeCareer: Career = {
     notjustok6: ["NotJustOk", "https://notjustok.com/news/tiwa-savage-asake-win-at-turntable-awards-see-full-list/"],
     naacp: ["NAACP", "https://naacp.org/articles/nominees-announced-55th-naacp-image-awards"],
     bet: ["BET", "https://www.bet.com/bet-awards/articles/7nl4ms/bet-awards-2024-see-the-full-winners-list"],
-    hollywood: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/music-news/2024-bet-awards-winners-list-full-1235935923/"],
+    hollywood2: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/music-news/2024-bet-awards-winners-list-full-1235935923/"],
     musicinaf13: ["Music In Africa", "https://musicinafrica.net/magazine/tanzania-music-awards-2024-all-winners/"],
     musicinaf14: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2026-all-the-winners/"],
     citizen: ["The Citizen", "https://www.citizen.co.za/lifestyle/entertainment/watch-sama-2026-nominees-unveiled-but-top-five-categories-remain-secret/"],
@@ -331,15 +333,15 @@ export const asakeCareer: Career = {
     {
       ceremony: "MTV Video Music Awards",
       results: [
-        { year: 2023, category: "Best Afrobeats", work: "Bandana", won: false, from: ["list"] },
-        { year: 2025, category: "Best Afrobeats", work: "Active", won: false, from: ["list"] },
-        { year: 2025, category: "Best Afrobeats", work: "Get It Right", won: false, from: ["list"] },
+        { year: 2023, category: "Best Afrobeats", work: "Bandana", won: false, from: ["hollywood"] },
+        { year: 2025, category: "Best Afrobeats", work: "Active", won: false, from: ["nme5"] },
+        { year: 2025, category: "Best Afrobeats", work: "Get It Right", won: false, from: ["nme5"] },
       ],
     },
     {
       ceremony: "BET Awards",
       results: [
-        { year: 2024, category: "Best International Act", won: false, from: ["bet", "hollywood"] },
+        { year: 2024, category: "Best International Act", won: false, from: ["bet", "hollywood2"] },
         { year: 2023, category: "Best New International Act", won: false, from: ["en7", "getunr"] },
         { year: 2026, category: "Best Group", won: false, from: ["myjoyo", "en8"] },
       ],

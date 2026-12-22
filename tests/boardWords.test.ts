@@ -116,7 +116,8 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
     return [rows.length, rows.filter((r) => r.claim.startsWith("Guinness World Record for ")).length, ...(rows.length === 1 ? [yearOf(rows[0].date.iso)] : [])];
   },
   albums: ({ albums: a }) => [a!.rows.filter((r) => r.kind === "album").length, a!.rows.filter((r) => r.kind === "ep").length, ...a!.rows.map((r) => yearOf(r.date.iso))],
-  collaborations: ({ collaborations: c }) => [c!.rows.length],
+  // JAE5 has a number in the name.
+  collaborations: ({ collaborations: c }) => [c!.rows.length, ...c!.rows.flatMap((r) => r.with.match(/\d+/g) ?? [])],
   // "past 100 million", and the total with its day. A song's own count is not one of them.
   streaming: ({ streaming: s }) => [s!.groups.flatMap((g) => g.songs).length, 100, s!.total, Number(s!.readOn.iso.slice(8)), yearOf(s!.readOn.iso)],
   timeline: ({ timeline: t }) => [t!.years.flatMap((y) => y.rows).length, Math.min(...t!.years.map((y) => y.year))],

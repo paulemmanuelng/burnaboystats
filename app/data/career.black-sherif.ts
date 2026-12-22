@@ -15,6 +15,7 @@ import type { Career } from "./careers";
 export const blackSherifCareer: Career = {
   slug: "black-sherif",
   readOn: "2026-12-23",
+  born: { date: "2002-01-09", place: "Konongo-Zongo, Ghana", source: ["Legit.ng", "https://www.legit.ng/ask-legit/biographies/1516888-black-sherifs-biography-age-real-net-worth-songs"] },
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [

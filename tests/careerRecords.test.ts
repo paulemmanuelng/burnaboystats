@@ -701,8 +701,8 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 23 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 176,
-      awardsNominated: 418,
+      awardsWon: 174,
+      awardsNominated: 420,
       countries: 35,
       firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },

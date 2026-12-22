@@ -178,6 +178,7 @@ export const fireboyDmlCareer: Career = {
     musici5: ["Music In Africa", "https://musicinafrica.net/magazine/headies-2021-all-winners/"],
     dailyt2: ["Daily Trust", "https://dailytrust.com/full-list-fireboy-omah-lay-shine-at-14th-headies/"],
     bellan14: ["The Headies", "https://www.bellanaija.com/2021/02/14th-headies-winners-list/"],
+    bellanaij: ["BellaNaija", "https://www.bellanaija.com/2022/02/tfaa16-red-carpet-looks-and-winner/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2022-all-winners/"],
     notjustok: ["NotJustOk", "https://notjustok.com/news/full-list-of-winners-at-afrimma-awards-2022/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2020-all-winners/"],
@@ -187,7 +188,7 @@ export const fireboyDmlCareer: Career = {
     musicinaf5: ["Music In Africa", "https://musicinafrica.net/magazine/mtn-liberia-music-awards-2022-all-winners/"],
     musicinaf6: ["Music In Africa", "https://musicinafrica.net/magazine/mtn-liberia-music-awards-2021-all-nominees/"],
     musicinaf7: ["Music In Africa", "https://musicinafrica.net/magazine/mtn-liberia-music-awards-2020-all-winners/"],
-    bellanaij: ["BellaNaija", "https://www.bellanaija.com/2020/11/the-future-awards-africa-3/"],
+    bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2020/11/the-future-awards-africa-3/"],
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-2022-kidi-edges-black-sherif-win-top-honour/"],
     musicinaf9: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-2021-all-winners/"],
     myjoyonli: ["MyJoyOnline", "https://www.myjoyonline.com/3music-awards-2021-full-list-of-winners/"],
@@ -359,8 +360,8 @@ export const fireboyDmlCareer: Career = {
     {
       ceremony: "The Future Awards",
       results: [
-        { year: 2020, category: "Prize for Music", won: false, from: ["bellanaij"] },
-        { year: 2022, category: "Prize for Music", won: false, from: ["list"] },
+        { year: 2020, category: "Prize for Music", won: false, from: ["bellanaij2"] },
+        { year: 2022, category: "Prize for Music", won: false, from: ["bellanaij"] },
       ],
     },
     {

@@ -62,7 +62,7 @@ const tours = (name: string, t: Body<"tours">, today: string): Snippet => {
   const own = [...t.tours, ...(t.others ? [t.others] : [])];
   const all = [...own, ...(t.guests ? [t.guests] : [])];
   const upcoming = (lists: typeof all) => lists.flatMap((l) => l.unplayed ?? []).filter((r) => r.status === "upcoming");
-  const years = [...all.flatMap((l) => l.rows), ...upcoming(own)].map((r) => yearOf(r.date.iso));
+  const years = [...all.flatMap((l) => l.rows), ...upcoming(all)].map((r) => yearOf(r.date.iso));
   const [from, to] = [Math.min(...years), Math.max(...years)];
 
   const later = new Date(Date.parse(`${today}T12:00:00Z`) + AHEAD_DAYS * 86_400_000).toISOString().slice(0, 10);
