@@ -49,7 +49,7 @@ import {
   chartPageStamp,
 } from "../../data/afrobeats";
 import { LIVE_CADENCE_ADVERB } from "../../lib/liveChartMeta";
-import { BURNA_REGISTERS_VERIFIED_LONG } from "../../lib/boardCadence";
+import { BURNA_REGISTERS_VERIFIED_LONG, registersVerifiedOf } from "../../lib/boardCadence";
 import { awardLabel, awardRank } from "../../lib/awardName";
 import CertViewSwap from "../../components/CertViewSwap";
 import { CERT_VIEW_PRE_PAINT, CERT_VIEW_PRE_PAINT_CSS, certSwap } from "../../lib/certViewPrepaint";
@@ -119,17 +119,6 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
   // "read in the issuing body's own register" line below qualifies itself with it.
   const offRegister = offRegisterPhrase(a);
   const hold = offRegisterHold(a);
-  // One formatted date for both layouts — the phone's lede carried none until
-  // 17 Sep 2026 while the desktop printed it in the provenance line. The later
-  // of verifiedOn and the last full sweep: verifiedOn is the last read that
-  // CHANGED a plaque, and thirteen pages said "last verified 6 September"
-  // under "re-read at every register on 2 October" (debug pass, 5 Oct 2026).
-  const verifiedLong = new Date(`${lastVerifiedOn(a)}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
   // "Re-read at every register" dates from the last FULL sweep, not from
   // verifiedOn, which a partial read moves (debug pass, 3 Oct 2026).
   const fullSweepLong = new Date(`${AFROBEATS_LAST_FULL_SWEEP}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -144,7 +133,15 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
   // 2 October 2026"). Until 8 Oct 2026 a bare "last verified 7 October" sat
   // on the page with "this board was last re-read at every register on 2
   // October" (design review B-22).
-  const registersVerified = `${a.name}'s registers last verified ${verifiedLong}`;
+  //
+  // One sentence for both layouts — the phone's lede carried no date until
+  // 17 Sep 2026 while the desktop printed it in the provenance line — and for
+  // FaveIQ's feed, so lib/boardCadence holds it. Its first day is the later of
+  // verifiedOn and the last full sweep: verifiedOn is the last read that
+  // CHANGED a plaque, and thirteen pages said "last verified 6 September"
+  // under "re-read at every register on 2 October" (debug pass, 5 Oct 2026).
+  // A later logged read of one of the artist's own registers follows it.
+  const registersVerified = registersVerifiedOf(a);
   const fullSweepSentence = `the last full board sweep re-read every register on ${fullSweepLong}`;
   const rival = opponentOf(a);
   // Which register and which platform a reader is about to open. Both derived:

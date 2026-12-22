@@ -20,6 +20,8 @@ import ChartsPage from "../../app/afrobeats/[artist]/charts/page";
 import LivePage from "../../app/afrobeats/[artist]/live/page";
 import AfrobeatsPage from "../../app/afrobeats/page";
 import ComparePage from "../../app/compare/page";
+import { artistBySlug } from "../../app/data/afrobeats";
+import { registersVerifiedOf } from "../../app/lib/boardCadence";
 import { liveBoardFor } from "../../app/data/liveBoards";
 import { priceCountry } from "../../app/lib/certCountry";
 import { artistBySlug as unitsArtist, DEFAULT_OPTIONS, priceArtist } from "../../app/lib/certUnits";
@@ -46,8 +48,11 @@ const compare = async (sp: Record<string, string>) => renderToStaticMarkup(await
 describe("the board's artist pages", () => {
   it("afrobeatsB-03: Olamide's page says last verified on the day it was last read", async () => {
     const t = text(await artist("olamide"));
-    // Both layouts, naming whose registers the date is (B-22, 8 Oct 2026).
-    expect(t.split("Olamide's registers last verified 2 October 2026.").length - 1).toBe(2);
+    // Both layouts, naming whose registers the date is (B-22, 8 Oct 2026), and
+    // the newest read of a register he is in since then (22 Dec 2026).
+    const line = registersVerifiedOf(artistBySlug("olamide")!).replace(/\s/g, " ");
+    expect(line).toMatch(/^Olamide's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}(?:, then re-read \(latest \d{1,2} [A-Z][a-z]+ \d{4}\))?$/);
+    expect(t.split(`${line}.`).length - 1).toBe(2);
     // Negative control: what both layouts printed under the 2 Oct re-read.
     expect(t).not.toContain("6 September 2026");
   });

@@ -151,13 +151,16 @@ describe("Tyla's headline, on every surface that prints it", () => {
     expect(String(meta.description)).not.toContain("3× Diamond");
   }, 60_000);
 
-  it("FAQ answer and its FAQPage node: “Water” (2× Diamond)", async () => {
-    expect(artistFaqs(tyla)[0].a).toContain("The most decorated is “Water” (2× Diamond).");
+  // Her list also holds a label's 3× Diamond (Turkey), so the answer says whose
+  // certification is the highest: a certifying body's (22 Dec 2026).
+  it("FAQ answer and its FAQPage node: 2× Diamond, for “Water” in Brazil", async () => {
+    const highest = "The highest certification from a certifying body is 2× Diamond, for “Water” in Brazil (Pro-Música Brasil).";
+    expect(artistFaqs(tyla)[0].a).toContain(highest);
     const html = renderToStaticMarkup(await ArtistPage({ params: Promise.resolve({ artist: "tyla" }) }));
     const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
     const faq = nodes.find((n) => n["@type"] === "FAQPage") as { mainEntity: { acceptedAnswer: { text: string } }[] } | undefined;
     expect(faq).toBeTruthy();
-    expect(faq!.mainEntity[0].acceptedAnswer.text).toContain("“Water” (2× Diamond)");
+    expect(faq!.mainEntity[0].acceptedAnswer.text).toContain(highest);
     expect(JSON.stringify(faq)).not.toContain("3× Diamond");
   }, 60_000);
 });

@@ -10,8 +10,9 @@ import { ceremonies } from "../app/data/awards";
 import { bigShowFigures, careerDate, careerPartsOf, CAREER_PARTS, careerTotals, festivalName, ownShows, runWhen, timelineOf, wasPlayed } from "../app/lib/careerRecords";
 import { careerFeed, ceremonyWeight, streamsShown } from "../app/lib/boardFeeds/career";
 import { streamsAnchors } from "../app/data/careerStreamsAnchors";
-import { boardArtists } from "../app/lib/boardFeeds/shared";
+import { boardArtists, longDay } from "../app/lib/boardFeeds/shared";
 import { standDays } from "../app/lib/multiNightRuns";
+import { withRows } from "./fixtures/careerRows";
 
 /**
  * The career records (data/careers.ts) and their feed
@@ -72,7 +73,13 @@ const everySource = (c: Career) => [
   ...Object.values(c.awardSources),
   ...Object.values(datedLines(c)).flatMap((rows) => rows.map((r) => r.source)),
   ...(c.songs ?? []).flatMap((s) => (s.source ? [s.source] : [])),
+  ...(c.undatedSongs ?? []).map((s) => s.source),
 ];
+
+/** The register titles that tell a song from another of its name by who is
+ *  credited, in brackets: "On God (Kashy)", "On God (Vibez Inc, …)". */
+const creditedTitles = (x: { title: string; onBoard?: readonly string[] }) =>
+  (x.onBoard ?? []).filter((t) => t !== x.title && t.startsWith(`${x.title} (`) && !/\b(?:remix|mix|version|live|single|sped|slowed|acoustic|reimagined|re-up)\b/i.test(t));
 
 describe("career records: the rows", () => {
   it("belong to an artist on the board, under the artist's own slug", () => {
@@ -136,7 +143,10 @@ describe("career records: the rows", () => {
       once(c.awards.map((a) => a.ceremony));
       once(timelineOf(c).map((m) => m.claim));
       once((c.albums ?? []).map((a) => a.title));
-      once((c.songs ?? []).map((s) => s.title));
+      // Two songs of one name are two rows only where the register tells each of them apart.
+      const songs = (c.songs ?? []).map((s) => ({ title: s.title, credited: creditedTitles(s)[0] }));
+      once(songs.map((s) => s.credited ?? s.title));
+      expect(songs.filter((s) => !s.credited && songs.filter((x) => x.title === s.title).length > 1), c.slug).toEqual([]);
       once((c.songs ?? []).flatMap((s) => (s.spotify ? [s.spotify] : [])));
       once((c.screen ?? []).map((s) => `${s.title} ${s.date}`));
       once([...(c.deals ?? []), ...(c.honours ?? [])].map((m) => `${m.claim} ${m.date}`));
@@ -232,8 +242,41 @@ describe("career records: the albums and the shared songs, against the board's l
     for (const c of all) {
       const ledger = ledgerOf(c.slug);
       expect((c.albums ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.albums.has(t))).toEqual([]);
-      expect((c.songs ?? []).flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.songs.has(t))).toEqual([]);
+      expect([...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []).filter((t) => !ledger.songs.has(t))).toEqual([]);
     }
+  });
+
+  // The register files two songs called “On God”: Vibez Inc's, Gold, and
+  // Kashy's, Silver. One row held both until 22 Dec 2026, so the hub called
+  // the pair Seyi Vibez's biggest song.
+  it("one row is one song: a title on the ledger belongs to one row alone, and a shared row names one recording", () => {
+    for (const c of all) {
+      const titles = [...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []);
+      expect(titles.filter((t, i) => titles.indexOf(t) !== i), c.slug).toEqual([]);
+      // One row may carry the plain title and one credited title, never two.
+      for (const x of [...(c.songs ?? []), ...(c.undatedSongs ?? [])]) expect(creditedTitles(x).length, `${c.slug}, ${x.title}`).toBeLessThanOrEqual(1);
+    }
+    // The two of them, each with the certification of its own, wherever Kashy's
+    // stands: among the shared songs once its year is found.
+    const { songs = [], undatedSongs = [] } = careers["seyi-vibez"];
+    const onGod = [...songs, ...undatedSongs].filter((x) => x.title === "On God");
+    const registered = (row: { onBoard?: readonly string[] }) => boardArtists.find((a) => a.slug === "seyi-vibez")!.releases.filter((r) => row.onBoard!.includes(r.title)).map((r) => r.title);
+    expect(Object.fromEntries(onGod.map((x) => [x.with, registered(x)]))).toEqual({ "Tml Vibez and ODUMODUBLVCK": ["On God (Vibez Inc, ODUMODUBLVCK & Tml Vibez)"], Kashy: ["On God (Kashy)"] });
+  });
+
+  it("a shared song whose year no source gives waits, and is on no page", () => {
+    for (const c of all) {
+      const sent = careerFeed(c.slug, "2026-12-22")!.data.collaborations?.rows ?? [];
+      for (const x of c.undatedSongs ?? []) {
+        expect("year" in x, x.title).toBe(false);
+        expect(sent.filter((r) => r.title === x.title && r.with === x.with), `${x.title}, with ${x.with}`).toEqual([]);
+      }
+    }
+    // And nowhere else in the feed: one made up, so there is always one to look for.
+    const waiting = { title: "A Song Nobody Dated", with: "Somebody Else", onBoard: [], source: ["A source", "https://example.com/"] } as const;
+    const sent = withRows("seyi-vibez", { undatedSongs: [waiting] }, () => JSON.stringify(careerFeed("seyi-vibez", "2026-12-22")));
+    expect(sent).toContain("Seyi Vibez");
+    for (const words of [waiting.title, waiting.with]) expect(sent).not.toContain(words);
   });
 
   it("every album the board has a row for is listed", () => {
@@ -260,7 +303,7 @@ describe("career records: the albums and the shared songs, against the board's l
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
     };
     for (const c of all) {
-      const known = new Set([...(c.songs ?? []).flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
+      const known = new Set([...[...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
       expect([...ledgerOf(c.slug).songs].filter((t) => !known.has(t)), c.slug).toEqual([]);
     }
   });
@@ -411,16 +454,23 @@ describe("career records: the feed", () => {
     for (const c of feed.places!.continents) expect(c.shows).toBe(c.countries.reduce((s, x) => s + x.shows, 0));
   });
 
+  // Read on the day the file was. The check looked for a show still to come in
+  // today's feed, which has none from the day after the last one listed: it
+  // would have failed from 25 December 2026 on.
   it("every show announced is on a page once, whatever became of it, and only the played ones are counted", () => {
-    const lists = [...feed.tours!.tours, feed.tours!.others!, feed.tours!.guests!, feed.festivals!];
+    const { tours, festivals } = careerFeed("wizkid", careers.wizkid.readOn)!.data;
+    const lists = [...tours!.tours, tours!.others!, tours!.guests!, festivals!];
     const played = careers.wizkid.shows.filter(wasPlayed).length;
     expect(lists.reduce((n, l) => n + l.rows.length, 0)).toBe(played);
     expect(lists.reduce((n, l) => n + (l.unplayed?.length ?? 0), 0)).toBe(careers.wizkid.shows.length - played);
     for (const l of lists) expect(l.shows).toBe(l.rows.length);
     // The guest spots stand apart: not one is in the artist's own figures.
-    expect(feed.tours!.guests!.rows.length + ownShows(careers.wizkid).length).toBe(played);
+    expect(tours!.guests!.rows.length + ownShows(careers.wizkid).length).toBe(played);
+    // Each of the rest says what the file says became of it.
+    const sent = lists.flatMap((l) => l.unplayed ?? []).map((r) => `${r.date.iso} ${r.status}`);
+    expect(sent.sort()).toEqual(careers.wizkid.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.status}`).sort());
     // The check has something to check.
-    expect(new Set(lists.flatMap((l) => l.unplayed ?? []).map((r) => r.status))).toEqual(new Set(["upcoming", "unconfirmed", "cancelled", "postponed", "absent"]));
+    for (const became of ["unconfirmed", "cancelled", "postponed", "absent"]) expect(sent.some((x) => x.endsWith(` ${became}`)), became).toBe(true);
   });
 
   it("a show still to come reads as unconfirmed from the day after it, until its report is in", () => {
@@ -494,16 +544,16 @@ describe("career records: the feed", () => {
   it("the answers say what the rows add up to", () => {
     const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
-    expect(a("How many awards has Wizkid won?")).toContain(`Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
+    expect(a("How many awards has Wizkid won?")).toContain(`As of ${longDay(careers.wizkid.readOn)}, Wizkid has won ${feed.awards!.won} awards and has ${feed.awards!.nominated} more nominations`);
     expect(a("How many Grammys does Wizkid have?")).toBe("Wizkid has 1 Grammy, and 6 more nominations, 1 of them still to be decided at the 2027 Grammys. The win is Best Music Video for “Brown Skin Girl” (2021).");
-    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. This page counts ${feed.places!.shows} shows`);
+    expect(a("How many countries has Wizkid performed in?")).toContain(`at least ${feed.places!.count} countries. The Afrobeats Board counts ${feed.places!.shows} shows a report says were played`);
     expect(a("Which venues has Wizkid sold out?")).toContain("The O2 Arena in London (2018, 2019 and 2021)");
     expect(a("What is Wizkid's biggest show?")).toContain(feed.biggest!.rows[0].figures!.tickets);
     expect(a("What is Wizkid's most streamed song on Spotify?")).toContain(feed.streaming!.groups[0].songs[0].streams);
-    expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have 2 songs on this page: “One Dance” (2016) and “Come Closer” (2017).");
+    expect(a("What songs do Wizkid and Drake have together?")).toBe("Wizkid and Drake have at least 2 songs together: “One Dance” (2016) and “Come Closer” (2017).");
     expect(a("How many times has Wizkid sold out The O2 Arena in London?")).toBe("Reports say Wizkid has sold out The O2 Arena in London 5 times: 26 May 2018, 19 October 2019, 28 November 2021, 29 November 2021 and 1 December 2021.");
     expect(a("Has Wizkid performed at Coachella?")).toBe(
-      "Only as a guest: Wizkid joined Tems’s Coachella set (14 April 2024) and Justin Bieber’s Coachella set (11 April 2026). Wizkid was billed for 14 April 2018 and 21 April 2018, and didn’t appear.",
+      "Only as a guest: Wizkid joined Tems’ Coachella set (14 April 2024) and Justin Bieber’s Coachella set (11 April 2026). Wizkid was billed for 14 April 2018 and 21 April 2018, and didn’t appear.",
     );
     expect(a("Has Wizkid performed at Glastonbury?")).toBe("Yes. Wizkid played Glastonbury Festival in Pilton on 23 June 2023.");
     expect(a("Which films and TV series use Wizkid's songs?")).toBe(
@@ -520,11 +570,24 @@ describe("career records: the feed", () => {
     // An age is whole years, and moves on the birthday.
     const age = (today: string) => careerFeed("wizkid", today)!.data.faqs.hub.find((f) => f.q === "How old is Wizkid?")!.a;
     expect([age("2026-12-17"), age("2027-07-15"), age("2027-07-16")].map((x) => /is (\d+) years old, born on 16 July 1990\.$/.exec(x)?.[1])).toEqual(["36", "36", "37"]);
-    // The next show, until its day has passed; then the last one played.
-    const next = (today: string) => careerFeed("wizkid", today)!.data.faqs.tours[0].a;
-    expect(next("2026-12-17")).toBe("Wizkid's next shows on this list are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
-    expect(next("2026-12-19")).toBe("Wizkid's next show on this list is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
-    expect(next("2026-12-25")).toBe("This list has no Wizkid show still to come. The last one played was Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.");
+    // The next show, until its day has passed; then the last one played. Dated
+    // with the day the rows were read, or the day after a listed show that has
+    // passed since: on 17 December the next show was the 18th's, not the 24th's.
+    // His shows as the file had them that day: a report that comes in moves the
+    // page, and these sentences stay as they are.
+    const announced: Career["shows"] = [
+      { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+      { date: "2026-12-18", kind: "festival", status: "upcoming", event: "Detty December Fest", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-announced-as-detty-december-fest-2026s-first-headliner/"]] },
+    ];
+    const asRead = { readOn: "2026-12-17", shows: [...announced, ...careers.wizkid.shows.filter((s) => s.date <= "2026-12-13")] };
+    const next = (today: string) => withRows("wizkid", asRead, () => careerFeed("wizkid", today)!.data.faqs.tours[0].a);
+    expect(next("2026-12-17")).toBe("As of 17 December 2026, Wizkid's next shows are Detty December Fest in Lagos, Nigeria, on 18 December 2026 and Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-19")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    expect(next("2026-12-22")).toBe("As of 19 December 2026, Wizkid's next show is Flytime Fest in Lagos, Nigeria, on 24 December 2026.");
+    // Two listed shows have passed with no report, so the last one played isn't the last one listed.
+    expect(next("2026-12-25")).toBe(
+      "As of 25 December 2026, the Afrobeats Board lists no announced Wizkid show. The most recent one it lists as played is Live Out Loud Music Festival in Abuja, Nigeria, on 13 December 2026.",
+    );
   });
 
   it("an album still to come has its days among the moments, and goes once it is out", () => {
@@ -546,7 +609,7 @@ describe("career records: the feed", () => {
     for (const star of asked.slice(3)) expect(board.has(star), star).toBe(true);
     const stars = new Set(feed.collaborations!.rows.flatMap((r) => r.with.split(/, | and /)));
     expect([...stars].filter((x) => board.has(x) && songsWith(x).length > 1 && !asked.includes(x))).toEqual([]);
-    for (const star of asked) expect(feed.faqs.collaborations.find((f) => f.q.includes(` and ${star} have`))!.a, star).toContain(` ${songsWith(star).length} songs on this page: `);
+    for (const star of asked) expect(feed.faqs.collaborations.find((f) => f.q.includes(` and ${star} have`))!.a, star).toContain(` have at least ${songsWith(star).length} songs together: `);
   });
 
   it("an album's and a shared song's peaks and plaques are the board's own rows for it", () => {

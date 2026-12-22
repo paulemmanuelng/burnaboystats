@@ -94,7 +94,9 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
     const silver = tems.releases.flatMap((r) => r.certs).filter((c) => c.c === "NG" && c.level === "Silver").length;
     expect(silver).toBe(1);
     expect(a).toContain("so at least that one cannot appear on the live page. It is read from");
-    expect(a).toContain("search Tems's name to see it.");
+    expect(a).toContain("search Tems' name to see it.");
+    // A name that ends in s takes the apostrophe alone (22 Dec 2026).
+    expect(a).not.toContain("Tems's");
     expect(a).not.toContain("They are read");
     expect(a).not.toContain("to see them");
     // More than one keeps the plural (Seyi Vibez).
@@ -126,11 +128,11 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
 
   // The article plaques above Silver are mismatches too, and the most visible:
   // TurnTable's live page shows "Raindance | Dave & Tems | Gold_1" against
-  // Tems's 2× Platinum here. The answer counts them, from the data.
+  // Tems' 2× Platinum here. The answer counts them, from the data.
   it("counts TurnTable's article plaques above Silver too (Tems, Davido, Asake)", () => {
     const tail = (n: string) =>
       `${n} more ${n === "One" ? "comes" : "come"} from TurnTable's own news site, at a tier the register shows lower or not at all.`;
-    expect(faq("tems", /TurnTable/)).toContain(`search Tems's name to see it. ${tail("One")}`);
+    expect(faq("tems", /TurnTable/)).toContain(`search Tems' name to see it. ${tail("One")}`);
     expect(faq("davido", /TurnTable/)).toContain(`which the register does not list. ${tail("Three")}`);
     expect(faq("asake", /TurnTable/)).toContain(`search Asake's name to see them. ${tail("Two")}`);
     // Negative control: Seyi Vibez holds no article plaque, and his answer ends

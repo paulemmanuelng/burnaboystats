@@ -320,7 +320,7 @@ export const omahLayCareer: Career = {
     { date: "2020-05", claim: "Debut EP Get Layd", source: ["NPR", "https://lpm.org/music/2023-02-28/omah-lay-tiny-desk-concert"] },
     { date: "2020", claim: "Bad Influence went viral", source: ["Music In Africa", "https://www.musicinafrica.net/node/232081"] },
     { date: "2020", claim: "Guest on Olamide’s Infinity", source: ["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/here-are-the-top-10-nigerian-artists-of-2020/6b5nyfs"] },
-    { date: "2019", claim: "Went solo with Do Not Disturb", source: ["notJustOK", "https://notjustok.com/article/interviews/meet-omah-lay-the-brazen-bad-boy-of-new-school-afrobeats/"] },
+    { date: "2019", claim: "Went solo with “Do Not Disturb”", source: ["notJustOK", "https://notjustok.com/article/interviews/meet-omah-lay-the-brazen-bad-boy-of-new-school-afrobeats/"] },
   ],
   screen: [
     { date: "2023-06", title: "Spider-Man: Across the Spider-Verse", what: "His song I Can’t Stop with Big Boss Vette joined the deluxe edition of the film’s soundtrack in June 2023", source: ["BellaNaija", "https://www.bellanaija.com/2023/06/ayra-starr-omah-lay-spider-man-across-the-spider-verse-soundtrack/"] },
