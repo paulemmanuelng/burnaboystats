@@ -6,8 +6,9 @@
  *
  * Built like lib/boardSnippets.ts: the fullest wording comes first and the last
  * one always fits, whatever the artist's name and however many rows there are.
- * A count agrees with its noun, and a page with a single row says so in the
- * singular.
+ * A count agrees with its noun, a page with a single row says so in the
+ * singular (one song is never "led by" itself), and a list is named only where
+ * the page has a row in it.
  */
 
 import type { Career } from "../../data/careers";
@@ -27,7 +28,7 @@ const when = (has: unknown, ...wordings: string[]): string[] => (has ? wordings 
 const yearOf = (iso: string): number => Number(iso.slice(0, 4));
 const distinct = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
 
-const hub = (name: string, { awards, places, albums, firsts }: CareerBodies): Snippet => {
+const hub = (name: string, { tours, awards, places, albums, firsts }: CareerBodies): Snippet => {
   const held = [
     ...(awards ? [`${counted(awards.won, "award win", "award wins")} and ${counted(awards.nominated, "more nomination", "more nominations")}`] : []),
     ...(places ? [`${counted(places.shows, "show", "shows")} in ${counted(places.count, "country", "countries")}`] : []),
@@ -35,8 +36,15 @@ const hub = (name: string, { awards, places, albums, firsts }: CareerBodies): Sn
     ...(firsts ? [counted(firsts.count, "first or record", "firsts and records")] : []),
   ];
   const open = `${owner(name)} career on one page: ${held.join(", ")}`;
+  // An artist with shows and no tour is not promised one, here or on the tours page.
+  const parts = [
+    ...(tours ? [tours.count > 0 ? "Tours" : "Shows"] : []),
+    ...when(awards, "Awards"),
+    ...when(albums && albums.count > 0, "Albums"),
+    ...when(firsts, "Firsts"),
+  ];
   return {
-    title: titled(`${name} Career Records — Tours, Awards${albums ? ", Albums" : ""} & Firsts`, `${name} Career Records`),
+    title: titled(...when(parts.length > 0, `${name} Career Records — ${parts.join(", ").replace(/, ([^,]+)$/, " & $1")}`), `${name} Career Records`),
     description: described(`${open}, each checked against a source.`, `${open}, all sourced.`, `${owner(name)} career on one page, all sourced.`),
   };
 };
@@ -78,18 +86,19 @@ const tours = (name: string, t: Body<"tours">, today: string): Snippet => {
   return { title: titled(`${head}, Show by Show`, head), description: described(...when(more, `${open}, with ${more}.`), `${open}.`) };
 };
 
-const biggestShows = (name: string, { top }: Body<"biggest-shows">): Snippet => {
-  const open = `${owner(name)} biggest shows, with the tickets and money taken where reported`;
+const biggestShows = (name: string, { count, top }: Body<"biggest-shows">): Snippet => {
+  const one = count === 1;
+  const open = `${owner(name)} biggest ${one ? "show" : "shows"}, with the tickets and money taken where reported`;
   return {
-    title: titled(`${owner(name)} Biggest Shows — Tickets & Box Office`),
-    description: described(...(top ? [`${open}, led by ${top.tickets} tickets at ${top.venue}, ${top.city} in ${top.year}.`] : []), `${open}.`),
+    title: titled(`${owner(name)} Biggest ${one ? "Show" : "Shows"} — Tickets & Box Office`),
+    description: described(...(top ? [`${open}${one ? ":" : ", led by"} ${top.tickets} tickets at ${top.venue}, ${top.city} in ${top.year}.`] : []), `${open}.`),
   };
 };
 
 const places = (name: string, p: Body<"places">): Snippet => ({
   title: titled(`Where ${name} Has Performed — ${p.count}+ ${p.count === 1 ? "Country" : "Countries"}`),
   description: described(
-    `The countries and cities ${name} has played, with the number of shows in each: ${counted(p.shows, "show", "shows")} in ${counted(p.count, "country", "countries")}, each checked against a report.`,
+    `The countries and cities ${name} has played, with the number of shows in each: ${counted(p.shows, "show", "shows")} in ${counted(p.count, "country", "countries")}, ${p.shows === 1 ? "" : "each "}checked against a report.`,
   ),
 });
 
@@ -148,7 +157,7 @@ const awards = (name: string, { won, nominated, ceremonies }: Body<"awards">): S
       ...when(nominated > 0, `${name} Awards — ${wins}, ${counted(nominated, "More Nomination", "More Nominations")}`, `${name} Awards & Nominations — ${wins}`),
       `${name} Awards — ${wins}`,
     ),
-    description: described(...when(names, all ? `${open}: ${names}${rest}.` : `${open}, ${names} among them${rest}.`), `${open}${rest}, each listed by ceremony and year.`, `${open}${rest}.`),
+    description: described(...when(names, all ? `${open}: ${names}${rest}.` : `${open}, ${names} among them${rest}.`), `${open}${rest}, ${won + nominated === 1 ? "" : "each "}listed by ceremony and year.`, `${open}${rest}.`),
   };
 };
 
@@ -176,7 +185,9 @@ const firsts = (name: string, f: Body<"firsts">): Snippet => {
     };
   }
   const guinness = f.history.filter((x) => x.claim.startsWith("Guinness World Record for ")).length;
-  const open = `The history ${name} made and the career firsts behind it: ${counted(f.count, "first or record", "firsts and records")}`;
+  // Two lists, and each is named only where the page has a row in it.
+  const lists = f.history.length === 0 ? `${owner(name)} career firsts` : `The history ${name} made${f.career.length > 0 ? " and the career firsts behind it" : ""}`;
+  const open = `${lists}: ${counted(f.count, "first or record", "firsts and records")}`;
   const known = guinness > 0 ? `, ${counted(guinness, "Guinness World Record", "Guinness World Records")} among them` : "";
   return { title, description: described(`${open}${known}, each with its date and its source.`, `${open}${known}, each with its source.`, `${open}, each with its date and its source.`) };
 };
@@ -215,25 +226,28 @@ const collaborations = (name: string, c: Body<"collaborations">): Snippet => {
   const stars = distinct(c.rows.map((r) => r.with.split(/, | and /)[0]));
   const head = `${name} Collaborations — Songs With`;
   const more = (n: number) => (stars.length > n ? " & More" : "");
+  const open = `${owner(name)} ${counted(c.count, "song", "biggest songs")} with other stars`;
   return {
     title: titled(`${head} ${stars.slice(0, 2).join(", ")}${more(2)}`, `${head} ${stars[0]}${more(1)}`, `${head} Other Stars`),
     description: described(
-      ...[4, 3, 2, 1].map((n) => `${owner(name)} ${counted(c.count, "biggest song", "biggest songs")} with other stars, ${listed([...stars.slice(0, n), ...(stars.length > n ? ["more"] : [])])}, with every official chart peak and plaque.`),
-      `${owner(name)} ${counted(c.count, "biggest song", "biggest songs")} with other stars, with every official chart peak and plaque.`,
+      ...[4, 3, 2, 1].map((n) => `${open}, ${listed([...stars.slice(0, n), ...(stars.length > n ? ["more"] : [])])}, with every official chart peak and plaque.`),
+      `${open}, with every official chart peak and plaque.`,
     ),
   };
 };
 
+/**
+ * The total moves every day, so the line gives the day it was read. That day is
+ * the total's alone, and the songs' own counts can be from another: the line
+ * names the first song and leaves its count to the page.
+ */
 const streaming = (name: string, s: Body<"streaming">): Snippet => {
-  const songs = counted(s.count, "song", "songs");
   const [lead] = s.groups[0].songs;
-  const open = `${name} has ${songs} past 100 million Spotify streams`;
+  const open = `${name} has ${counted(s.count, "song", "songs")} past 100 million Spotify streams`;
+  const total = `and ${s.total} streams across every credit, read ${s.readOn.short}.`;
   return {
     title: titled(`${name} Spotify Streams — ${counted(s.count, "Song", "Songs")} Past 100 Million`),
-    description: described(
-      `${open}, led by “${lead.title}” with ${lead.streams}, and ${s.total} streams across every credit.`,
-      `${open}, and ${s.total} streams across every credit.`,
-    ),
+    description: described(`${open}, ${s.count === 1 ? "" : "led by "}“${lead.title}”, ${total}`, `${open}, ${total}`),
   };
 };
 
@@ -268,10 +282,12 @@ const filmTv = (name: string, f: Body<"film-tv">): Snippet => {
 
 const brandsHonours = (name: string, { count: all, deals, honours }: Body<"brands-honours">): Snippet => {
   const [d, h] = [deals.length, honours.length];
-  const head = d > 0 ? `${name} Endorsement ${d === 1 ? "Deal" : "Deals"}${h > 0 ? " & Honours" : ""}` : `${name} Honours & Magazine Covers`;
+  // Not every artist with honours has been on a cover.
+  const covers = honours.some((x) => /\bcovers?\b/i.test(x.claim));
+  const head = d > 0 ? `${name} Endorsement ${d === 1 ? "Deal" : "Deals"}${h > 0 ? " & Honours" : ""}` : `${name} Honours${covers ? " & Magazine Covers" : ""}`;
   const end = all === 1 ? "Date & Source" : "Dates & Sources";
   const what = d > 0 ? `The ${d === 1 ? "brand" : "brands"} ${name} has signed with${h > 0 ? " and the honours along the way" : ""}` : `The honours along ${owner(name)} way`;
-  const held = listed([...when(d > 0, counted(d, "deal", "deals")), ...when(h > 0, counted(h, "honour or magazine cover", "honours and magazine covers"))]);
+  const held = listed([...when(d > 0, counted(d, "deal", "deals")), ...when(h > 0, covers ? counted(h, "honour or magazine cover", "honours and magazine covers") : counted(h, "honour", "honours"))]);
   return {
     title: titled(`${head} — With ${end}`, `${head} — ${end}`),
     description: described(`${what}: ${held}, ${all === 1 ? "with its date and its source" : "newest first, each with its source"}.`),

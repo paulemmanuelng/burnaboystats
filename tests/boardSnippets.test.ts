@@ -6,7 +6,7 @@ import { careerSnippets } from "../app/lib/boardFeeds/careerSnippets";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
 import { artistDescription, boardDescription, chartsSnippet, liveSnippet, type Snippet } from "../app/lib/boardSnippets";
 import { certCountryCodes, countryCopy, priceCountry } from "../app/lib/certCountry";
-import { BROKEN, disagreeing, NOT_OURS, NOUGHT, plain } from "./fixtures/searchWords";
+import { BROKEN, disagreeing, LEADS_ITSELF, NOT_OURS, NOUGHT, plain } from "./fixtures/searchWords";
 
 /**
  * The wordings behind every title and description of the Board, run on figures
@@ -29,6 +29,7 @@ function sound({ title, description }: Snippet, name: string) {
     expect(line).not.toContain("“”");
     expect(plain(line)).not.toMatch(BROKEN);
     expect(plain(line)).not.toMatch(NOUGHT);
+    expect(plain(line)).not.toMatch(LEADS_ITSELF);
     expect(plain(line)).not.toMatch(NOT_OURS);
     expect(disagreeing(line), line).toEqual([]);
   }
@@ -47,8 +48,11 @@ describe("the certifications page", () => {
   const line = (certs: AfroCert[], charts?: AfroArtist["charts"]) =>
     forEveryName((a) => ({ title: a.name, description: artistDescription(holding(a, certs, charts)) })).description;
 
-  it("one certification, in one country, and nothing on a chart", () => {
-    expect(line([{ c: "UK", level: "Silver" }])).toBe("Nigerian artist Tems: 1 certification in the United Kingdom, topped by Silver. Read at source.");
+  it("one certification tops nothing: it is named, with nothing on a chart and with one entry", () => {
+    expect(line([{ c: "UK", level: "Silver" }])).toBe("Nigerian artist Tems: 1 certification, Silver in the United Kingdom. Read at source.");
+    expect(line([{ c: "US", level: "Diamond", platinums: 15 }], [{ title: "Song", kind: "Singles", entries: [{ c: "NG", peak: 1 }] }])).toBe(
+      "Nigerian artist Tems: 1 certification, Diamond (15× Platinum) in the United States, plus 1 official chart entry and 1 No. 1. Read at source.",
+    );
   });
 
   it("a country is named once where every plaque is from it, and a No. 1 count of nought is left out", () => {
@@ -82,7 +86,7 @@ describe("the charts page", () => {
 
   it("a global chart is counted as an entry and never as a country", () => {
     const { description } = words([{ title: "Song", kind: "Singles", entries: [{ c: "GLB", peak: 9 }, { c: "UK", peak: 7 }, { c: "NG", peak: 1 }] }]);
-    expect(description).toBe("Tems' official chart positions, every song: 3 entries, 2 countries and 1 No. 1. Best in the UK: No. 7, “Song”.");
+    expect(description).toBe("Tems' official chart positions, every song: 3 entries, 2 countries and 1 No. 1. Best song in the UK: No. 7, “Song”.");
     expect(words([{ title: "Song", kind: "Singles", entries: [{ c: "GLB", peak: 9 }] }]).description).toBe("Tems' official chart positions, every song: 1 entry.");
   });
 
@@ -92,9 +96,17 @@ describe("the charts page", () => {
     const without = words(all, [{ ...all[0], entries: [{ c: "UK", peak: 1 }] }]);
     expect(without).toEqual({
       title: "Tems Chart Positions & History — 1 No. 1",
-      description: "Tems' official chart positions by song: 1 entry in the United Kingdom and 1 No. 1. Best in the UK: No. 1, “Song”.",
+      description: "Tems' official chart positions by song: 1 entry in the United Kingdom and 1 No. 1. Best song in the UK: No. 1, “Song”.",
     });
     expect(words(all, [])).toEqual({ title: "Tems Chart Positions & History", description: "Tems' official chart positions, by song and album." });
+  });
+
+  it("the best song in the UK is called a song: an album on the same page can stand higher", () => {
+    const charts: AfroArtist["charts"] = [
+      { title: "Album", kind: "Albums", entries: [{ c: "UK", peak: 7 }] },
+      { title: "Song", kind: "Singles", entries: [{ c: "UK", peak: 45 }, { c: "US", peak: 71 }] },
+    ];
+    expect(words(charts).description).toBe("Tems' official chart positions, every song and album: 3 entries in 2 countries. Best song in the UK: No. 45, “Song”.");
   });
 
   it("a great many entries, and a best song too long to name", () => {
@@ -116,13 +128,26 @@ describe("the live charts page", () => {
       countries: new Set(countries.filter((c) => c !== "WW")).size,
       platformTotals: platforms.map((platform) => ({ platform, placements: countries.length, numberOnes: 0 })),
     }) as unknown as LiveBoard;
+  /** The same day with one placement more, another release's. */
+  const beside = (b: LiveBoard, title = "Another"): LiveBoard => ({
+    ...b,
+    placements: b.placements + 1,
+    releases: [...b.releases, { title, platforms: [{ platform: "Shazam", entries: [{ country: "NG", position: 90 }] }] } as unknown as Row],
+  });
   const words = (b: LiveBoard) => forEveryName((a) => liveSnippet(a.name, b));
 
   it("one placement, on one service, in one country", () => {
     expect(words(board("Song", ["NG"], ["Shazam"]))).toEqual({
       title: "Tems Live Charts — Shazam",
-      description: "Tems had 1 placement on platform charts in 1 country on 1 December 2026, led by “Song”: best No. 1, on 1 chart. Every position, by service and country.",
+      description: "Tems had 1 placement on platform charts in 1 country on 1 December 2026, with “Song”: best No. 1, on 1 chart. Every position, by service and country.",
     });
+  });
+
+  it("a release leads only where there is another, and a title track's song and album are one name", () => {
+    const two = board("Song", ["NG", "GH"], ["Shazam"]);
+    expect(words(two).description).toBe("Tems had 2 placements on platform charts in 2 countries on 1 December 2026, with “Song”: best No. 1, on 2 charts. Every position, by service and country.");
+    expect(words(beside(two)).description).toBe("Tems had 3 placements on platform charts in 2 countries on 1 December 2026, led by “Song”: best No. 1, on 2 charts. Every position, by service and country.");
+    expect(words(beside(two, "Song")).description).toBe("Tems had 3 placements on platform charts in 2 countries on 1 December 2026, with “Song”: best No. 1, on 3 charts. Every position, by service and country.");
   });
 
   it("a worldwide chart is no country, and a service is named only where there is a placement on it", () => {
@@ -143,7 +168,7 @@ describe("the live charts page", () => {
 
   it("thousands of placements, and a lead title too long to name", () => {
     const everywhere = range(230).map((i) => `C${i}`);
-    expect(words(board("Song", everywhere, range(9).map((i) => `Spotify ${i}`))).description).toMatch(/^Tems had 2,070 placements on platform charts in 230 countries on 1 December 2026, led by “Song”: best No\. 1, on /);
+    expect(words(beside(board("Song", everywhere, range(9).map((i) => `Spotify ${i}`)))).description).toMatch(/^Tems had 2,071 placements on platform charts in 230 countries on 1 December 2026, led by “Song”: best No\. 1, on /);
     expect(words(board(LONG, everywhere, ["Spotify", "Apple Music"])).description).toBe("Tems had 460 placements on platform charts in 230 countries on 1 December 2026.");
   });
 });
@@ -178,6 +203,7 @@ describe("the career pages", () => {
   const moment = (claim: string, iso = "2019-05-01") => ({ date: date(iso), claim, source });
   const show = (iso: string, over: object = {}) => ({ date: date(iso), city: "Lagos", country, tag: null, ...over });
   const ahead = (iso: string, status = "upcoming") => ({ date: date(iso), country, status, source });
+  const list = (rows: object[], unplayed: object[] = []) => ({ shows: rows.length, rows, unplayed });
 
   const none: CareerBodies = {
     tours: null, "biggest-shows": null, places: null, festivals: null, awards: null, firsts: null, albums: null,
@@ -189,23 +215,35 @@ describe("the career pages", () => {
     forEveryName((a) => careerSnippets(a.name, { ...none, [part]: body } as CareerBodies, { albums: albums.map((x) => ({ kind: "album", source: ["Source", source.url], ...x })) as never }, TODAY)[part]!);
   const hub = (bodies: object) => forEveryName((a) => careerSnippets(a.name, { ...none, ...bodies } as CareerBodies, {}, TODAY).hub!);
 
-  it("the hub: one of everything, a great many, and only some of the parts", () => {
-    const held = (n: number, won: number, albums: number) => ({
-      awards: { won, nominated: won, ceremonies: [{ name: "Local Awards", won }] },
-      places: { shows: n, count: n },
-      albums: { count: albums, eps: 0, rows: [] },
-      firsts: { count: n, history: [moment("Claim")], career: [] },
-    });
+  /** So many tours, and a show on none of them. */
+  const toured = (count: number) => ({ count, tours: range(count).map(() => list([show("2024-01-01")])), others: list([show("2024-01-02")]), guests: null });
+  const held = (n: number, won: number, albums: number) => ({
+    tours: toured(n),
+    awards: { won, nominated: won, ceremonies: [{ name: "Local Awards", won }] },
+    places: { shows: n, count: n },
+    albums: { count: albums, eps: 0, rows: [] },
+    firsts: { count: n, history: [moment("Claim")], career: [] },
+  });
+
+  it("the hub: one of everything, and a great many", () => {
     expect(hub(held(1, 1, 1))).toEqual({
       title: "Tems Career Records — Tours, Awards, Albums & Firsts",
       description: "Tems' career on one page: 1 award win and 1 more nomination, 1 show in 1 country, 1 album, 1 first or record, each checked against a source.",
     });
     expect(hub(held(1_161, 1_170, 16)).description).toMatch(/, all sourced\.$/);
-    expect(hub({ ...held(3, 4, 5), albums: null }).title).toBe("Tems Career Records — Tours, Awards & Firsts");
+  });
+
+  it("the hub's title names the parts the artist has, and tours only where there was one", () => {
+    const title = (bodies: object) => hub({ ...held(3, 4, 5), ...bodies }).title;
+    expect(title({})).toBe("Tems Career Records — Tours, Awards, Albums & Firsts");
+    expect(title({ tours: toured(0) })).toBe("Tems Career Records — Shows, Awards, Albums & Firsts");
+    expect(title({ albums: null })).toBe("Tems Career Records — Tours, Awards & Firsts");
+    expect(title({ albums: { count: 0, eps: 2, rows: [] } })).toBe("Tems Career Records — Tours, Awards & Firsts");
+    expect(title({ tours: null, awards: null })).toBe("Tems Career Records — Albums & Firsts");
+    expect(title({ tours: null, awards: null, albums: null })).toBe("Tems Career Records — Firsts");
   });
 
   it("tours: none is not promised, the years run to the last date, and only a date two weeks off is still to come", () => {
-    const list = (rows: object[], unplayed: object[] = []) => ({ shows: rows.length, rows, unplayed });
     expect(words("tours", { count: 0, tours: [], others: list([show("2024-01-01")]), guests: null })).toEqual({
       title: "Tems Concert Dates — 2024, Show by Show",
       description: "Tems' concerts, date by date: 1 headline show.",
@@ -224,14 +262,23 @@ describe("the career pages", () => {
   });
 
   it("biggest shows and places", () => {
-    expect(words("biggest-shows", { top: null }).description).toBe("Tems' biggest shows, with the tickets and money taken where reported.");
-    words("biggest-shows", { top: { tickets: "150,814", venue: "Tottenham Hotspur Stadium", city: "London", year: 2027, shows: 3 } });
-    words("biggest-shows", { top: { tickets: "150,814", venue: LONG, city: "London", year: 2027, shows: 3 } });
+    const top = { tickets: "150,814", venue: "Tottenham Hotspur Stadium", city: "London", year: 2027, shows: 3 };
+    expect(words("biggest-shows", { count: 2, top: null }).description).toBe("Tems' biggest shows, with the tickets and money taken where reported.");
+    expect(words("biggest-shows", { count: 2, top })).toEqual({
+      title: "Tems' Biggest Shows — Tickets & Box Office",
+      description: "Tems' biggest shows, with the tickets and money taken where reported, led by 150,814 tickets at Tottenham Hotspur Stadium, London in 2027.",
+    });
+    // One row leads nothing.
+    expect(words("biggest-shows", { count: 1, top })).toEqual({
+      title: "Tems' Biggest Show — Tickets & Box Office",
+      description: "Tems' biggest show, with the tickets and money taken where reported: 150,814 tickets at Tottenham Hotspur Stadium, London in 2027.",
+    });
+    words("biggest-shows", { count: 2, top: { ...top, venue: LONG } });
     expect(words("places", { count: 1, shows: 1 })).toEqual({
       title: "Where Tems Has Performed — 1+ Country",
-      description: "The countries and cities Tems has played, with the number of shows in each: 1 show in 1 country, each checked against a report.",
+      description: "The countries and cities Tems has played, with the number of shows in each: 1 show in 1 country, checked against a report.",
     });
-    words("places", { count: 134, shows: 1_161 });
+    expect(words("places", { count: 134, shows: 1_161 }).description).toMatch(/: 1,161 shows in 134 countries, each checked against a report\.$/);
   });
 
   it("festivals: one, two and many, the best known first, and the headlined ones only where there are any", () => {
@@ -260,6 +307,7 @@ describe("the career pages", () => {
       description: "Tems has been nominated for 1 award across 1 ceremony and has yet to win one: every nomination, by ceremony and year.",
     });
     expect(won(1, 0, ["The Headies", 1])).toEqual({ title: "Tems Awards — 1 Win in Total", description: "Tems has won 1 award in total: 1 Headies award, across 1 ceremony." });
+    expect(won(1, 0, ["Local Awards", 1]).description).toBe("Tems has won 1 award in total, across 1 ceremony, listed by ceremony and year.");
     expect(won(2, 1, ["Grammy Awards", 1], ["Local Awards", 1])).toEqual({
       title: "Tems Awards — 2 Wins in Total, 1 More Nomination",
       description: "Tems has won 2 awards in total, 1 Grammy among them, with 1 more nomination, across 2 ceremonies.",
@@ -276,11 +324,25 @@ describe("the career pages", () => {
     });
     expect(one("First arena of 2019").description).toBe("Tems' first or record so far: “First arena of 2019”, with its date and its source.");
     expect(one(`${LONG} ${LONG}`).description).toBe("Tems' first or record so far, from 2019, with its date and its source.");
-    expect(words("firsts", { count: 2, history: [moment("First African act to do this"), moment("Guinness World Record for most of it")], career: [] })).toEqual({
+  });
+
+  it("firsts: the history and the career firsts are each named only where the page has a row in the list", () => {
+    const history = [moment("First African act to do this"), moment("Guinness World Record for most of it")];
+    const career = [moment("First sold-out arena"), moment("First album in the chart")];
+    const of = (history: object[], career: object[]) => words("firsts", { count: history.length + career.length, history, career });
+    expect(of(history, [])).toEqual({
       title: "Tems Firsts and Records — First African",
-      description: "The history Tems made and the career firsts behind it: 2 firsts and records, 1 Guinness World Record among them, each with its date and its source.",
+      description: "The history Tems made: 2 firsts and records, 1 Guinness World Record among them, each with its date and its source.",
     });
-    words("firsts", { count: 1_145, history: range(1_145).map(() => moment("Guinness World Record for most of it")), career: [] });
+    expect(of(history, career.slice(1)).description).toBe(
+      "The history Tems made and the career firsts behind it: 3 firsts and records, 1 Guinness World Record among them, each with its date and its source.",
+    );
+    expect(of([], career)).toEqual({
+      title: "Tems Firsts and Records — With Dates & Sources",
+      description: "Tems' career firsts: 2 firsts and records, each with its date and its source.",
+    });
+    of(range(1_145).map(() => history[1]), []);
+    of(range(1_145).map(() => history[1]), career);
   });
 
   it("albums: one, EPs alone, a compilation beside the studio ones, and peaks and plaques only where a release has them", () => {
@@ -305,14 +367,29 @@ describe("the career pages", () => {
     );
   });
 
-  it("collaborations and streaming", () => {
+  it("collaborations: one song, and names too long to give", () => {
     expect(words("collaborations", { count: 1, rows: [{ with: "Drake and Kyla" }] })).toEqual({
       title: "Tems Collaborations — Songs With Drake",
-      description: "Tems' 1 biggest song with other stars, Drake, with every official chart peak and plaque.",
+      description: "Tems' 1 song with other stars, Drake, with every official chart peak and plaque.",
     });
-    words("collaborations", { count: 185, rows: range(6).map((i) => ({ with: `${LONG} ${i}` })) });
-    expect(words("streaming", { count: 1, total: "123,456,789", groups: [{ songs: [{ title: "Song", streams: "101,000,000" }] }] }).title).toBe("Tems Spotify Streams — 1 Song Past 100 Million");
-    words("streaming", { count: 145, total: "123,456,789,012", groups: [{ songs: [{ title: LONG, streams: "14,625,684,920" }] }] });
+    // One name each: "and" and a comma would end it.
+    const star = LONG.replaceAll(" and ", " ");
+    expect(words("collaborations", { count: 185, rows: range(6).map((i) => ({ with: `${star} ${i}` })) })).toEqual({
+      title: "Tems Collaborations — Songs With Other Stars",
+      description: "Tems' 185 biggest songs with other stars, with every official chart peak and plaque.",
+    });
+  });
+
+  it("streaming: one song leads nothing, and the total comes with the day it was read", () => {
+    const streamed = (count: number, title: string, total: string) =>
+      words("streaming", { count, total, readOn: { iso: "2026-12-17", short: "17 Dec 2026" }, groups: [{ songs: [{ title, streams: "101,000,000" }] }] });
+    expect(streamed(1, "Song", "123,456,789")).toEqual({
+      title: "Tems Spotify Streams — 1 Song Past 100 Million",
+      description: "Tems has 1 song past 100 million Spotify streams, “Song”, and 123,456,789 streams across every credit, read 17 Dec 2026.",
+    });
+    // The first song's own count is read on a day of its own, so it isn't given.
+    expect(streamed(5, "Song", "4,321,000,000").description).toBe("Tems has 5 songs past 100 million Spotify streams, led by “Song”, and 4,321,000,000 streams across every credit, read 17 Dec 2026.");
+    expect(streamed(145, LONG, "123,456,789,012").description).toBe("Tems has 145 songs past 100 million Spotify streams, and 123,456,789,012 streams across every credit, read 17 Dec 2026.");
   });
 
   it("the timeline, film and TV: one row, one year, and a title too long to name", () => {
@@ -329,16 +406,21 @@ describe("the career pages", () => {
     film(...range(400).map((i): [string, string] => [`${LONG} ${i}`, "2020"]));
   });
 
-  it("deals and honours: either alone, and one of each", () => {
-    const held = (d: number, h: number) => words("brands-honours", { count: d + h, deals: range(d).map(() => moment("Deal")), honours: range(h).map(() => moment("Honour")) });
-    expect(held(1, 0)).toEqual({ title: "Tems Endorsement Deal — With Date & Source", description: "The brand Tems has signed with: 1 deal, with its date and its source." });
-    expect(held(0, 1)).toEqual({ title: "Tems Honours & Magazine Covers — With Date & Source", description: "The honours along Tems' way: 1 honour or magazine cover, with its date and its source." });
-    expect(held(1, 1)).toEqual({
+  it("deals and honours: either alone, one of each, and magazine covers only where there is one", () => {
+    const COVER = "Cover of a magazine";
+    const given = (d: number, h: number, last = "Honour") =>
+      words("brands-honours", { count: d + h, deals: range(d).map(() => moment("Deal")), honours: range(h).map((i) => moment(i === h - 1 ? last : "Honour")) });
+    expect(given(1, 0)).toEqual({ title: "Tems Endorsement Deal — With Date & Source", description: "The brand Tems has signed with: 1 deal, with its date and its source." });
+    expect(given(0, 1)).toEqual({ title: "Tems Honours — With Date & Source", description: "The honours along Tems' way: 1 honour, with its date and its source." });
+    expect(given(0, 1, COVER)).toEqual({ title: "Tems Honours & Magazine Covers — With Date & Source", description: "The honours along Tems' way: 1 honour or magazine cover, with its date and its source." });
+    expect(given(1, 1, COVER)).toEqual({
       title: "Tems Endorsement Deal & Honours — With Dates & Sources",
       description: "The brand Tems has signed with and the honours along the way: 1 deal and 1 honour or magazine cover, newest first, each with its source.",
     });
-    held(116, 140);
-    held(0, 140);
+    expect(given(4, 7).description).toBe("The brands Tems has signed with and the honours along the way: 4 deals and 7 honours, newest first, each with its source.");
+    expect(given(4, 7, COVER).description).toContain(": 4 deals and 7 honours and magazine covers, ");
+    given(116, 140, COVER);
+    given(0, 140, COVER);
   });
 
   it("a part the artist has no rows for has no words", () => {

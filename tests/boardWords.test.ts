@@ -8,7 +8,7 @@ import { liveFeed } from "../app/lib/boardFeeds/live";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { CAREER_PARTS, type CareerPart } from "../app/lib/careerRecords";
-import { BROKEN, disagreeing, NOT_OURS, NOUGHT, numbersIn, plain } from "./fixtures/searchWords";
+import { BROKEN, disagreeing, LEADS_ITSELF, NOT_OURS, NOUGHT, numbersIn, plain } from "./fixtures/searchWords";
 
 /**
  * The title and the description of every page of the Board, for every artist
@@ -117,8 +117,8 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
   },
   albums: ({ albums: a }) => [a!.rows.filter((r) => r.kind === "album").length, a!.rows.filter((r) => r.kind === "ep").length, ...a!.rows.map((r) => yearOf(r.date.iso))],
   collaborations: ({ collaborations: c }) => [c!.rows.length],
-  // "past 100 million"
-  streaming: ({ streaming: s }) => [s!.groups.flatMap((g) => g.songs).length, 100, s!.groups[0].songs[0].streams, s!.total],
+  // "past 100 million", and the total with its day. A song's own count is not one of them.
+  streaming: ({ streaming: s }) => [s!.groups.flatMap((g) => g.songs).length, 100, s!.total, Number(s!.readOn.iso.slice(8)), yearOf(s!.readOn.iso)],
   timeline: ({ timeline: t }) => [t!.years.flatMap((y) => y.rows).length, Math.min(...t!.years.map((y) => y.year))],
   "film-tv": ({ filmTv: f }) => [new Set(f!.rows.map((r) => r.title)).size, yearOf(f!.rows[0].date.iso), yearOf(f!.rows.at(-1)!.date.iso)],
   "brands-honours": ({ brandsHonours: b }) => [b!.deals.length, b!.honours.length],
@@ -220,11 +220,15 @@ describe("every page of the Board, as a search result shows it", () => {
       for (const line of [p.title, p.description]) {
         expect(disagreeing(line), at(p)).toEqual([]);
         expect(plain(line), at(p)).not.toMatch(NOUGHT);
+        expect(plain(line), at(p)).not.toMatch(LEADS_ITSELF);
       }
     }
     // The rule catches what it is for, and lets the odd forms through.
     expect(["1 Wins in Total", "2 More Nomination", "3 festival show in 1 countries", "17 No. 1", "1 No. 1s", "1 EPs"].flatMap(disagreeing)).toHaveLength(7);
-    expect(["1 Win in Total", "4 BET Awards", "1 Headies award", "17 Headies", "best No. 1, on 1 chart", "1 No. 1", "45 firsts and records", "Hot 100: No. 7"].flatMap(disagreeing)).toEqual([]);
+    expect(["1 Win in Total", "4 BET Awards", "1 Headies award", "17 Headies", "best No. 1, on 1 chart", "1 No. 1", "45 firsts and records", "Hot 100: No. 7", "7 honours"].flatMap(disagreeing)).toEqual([]);
+    const shipped = "Seyi Vibez has 1 song past 100 million Spotify streams, led by “Gwagwalada” with 111,316,060, and 2,336,489,948 streams across every credit.";
+    expect(plain(shipped)).toMatch(LEADS_ITSELF);
+    expect(plain("Tyla has 9 songs past 100 million Spotify streams, led by “Water”")).not.toMatch(LEADS_ITSELF);
   });
 
   it("no word the site doesn't use, and nothing said of an award it can't say", () => {
@@ -258,15 +262,22 @@ describe("a title promises what its page has", () => {
       }
 
       // Its best place: the lower of its best on the Hot 100 and in the UK, the Hot 100 when level.
-      const best = (c: string) => Math.min(...d.releases.filter((r) => r.kind === "Singles").flatMap((r) => r.entries).filter((e) => e.c === c && (twin === "all" || !e.billboard)).map((e) => e.peak));
+      // In the UK it is called a song: the page gives its albums' places there too, and one can be higher.
+      const songs = d.releases.filter((r) => r.kind === "Singles");
+      const best = (c: string) => Math.min(...songs.flatMap((r) => r.entries).filter((e) => e.c === c && (twin === "all" || !e.billboard)).map((e) => e.peak));
       const [us, uk] = [best("US"), best("UK")];
-      const said = /Best (on the Billboard Hot 100|in the UK): No\. (\d+), “(.+)”\.$/.exec(description);
-      if (Math.min(us, uk) === Infinity) expect(said, slug).toBeNull();
-      if (said) {
-        expect(said[1], slug).toBe(us <= uk ? "on the Billboard Hot 100" : "in the UK");
-        expect(Number(said[2]), slug).toBe(Math.min(us, uk));
-        const song = d.releases.find((r) => r.kind === "Singles" && r.title === said[3])!;
-        expect(song.entries.some((e) => e.c === (us <= uk ? "US" : "UK") && e.peak === Math.min(us, uk)), `${slug}: ${said[3]}`).toBe(true);
+      const [chart, where, peak] = us <= uk ? ["US", "on the Billboard Hot 100", us] : ["UK", "song in the UK", uk];
+      const at = songs.filter((r) => r.entries.some((e) => e.c === chart && e.peak === peak)).map((r) => r.title);
+      const said = /Best (on the Billboard Hot 100|song in the UK): No\. (\d+), “(.+)”\.$/.exec(description);
+      // A line worded any other way is caught, not passed over.
+      expect(said !== null, `${slug}: ${description}`).toBe(description.includes(" Best "));
+      if (peak === Infinity) expect(said, slug).toBeNull();
+      else if (said) {
+        expect([said[1], Number(said[2])], slug).toEqual([where, peak]);
+        expect(at, slug).toContain(said[3]);
+      } else {
+        // Left out only where it can't fit.
+        expect(Math.max(...at.map((title) => `${description} Best ${where}: No. ${peak}, “${title}”.`.length)), slug).toBeGreaterThan(155);
       }
     }
   });
@@ -298,6 +309,70 @@ describe("a title promises what its page has", () => {
       // A placement on a worldwide chart is in none of the countries counted.
       const worldwide = d.releases.some((r) => r.platforms.some((p) => p.entries.some((e) => e.country === "WW")));
       expect(d.seo.description.includes(" and worldwide on "), slug).toBe(worldwide && d.totals.countries > 0);
+    }
+  });
+
+  it("what a line says leads a list has others behind it, and what tops the certifications too", () => {
+    for (const slug of live) {
+      const d = liveFeed(slug)!.data;
+      const names = new Set(d.releases.filter((r) => r.platforms.some((p) => p.entries.length > 0)).map((r) => r.title));
+      if (/, led by “/.test(d.seo.description)) expect(names.size, slug).toBeGreaterThan(1);
+      if (/, with “/.test(d.seo.description)) expect(names.size, slug).toBe(1);
+    }
+    for (const d of careers) {
+      const { "biggest-shows": shows, streaming } = d.seo;
+      if (/, led by /.test(shows?.description ?? "")) expect(d.biggest!.rows.length, d.artist.slug).toBeGreaterThan(1);
+      if (/, led by /.test(streaming?.description ?? "")) expect(d.streaming!.groups.flatMap((g) => g.songs).length, d.artist.slug).toBeGreaterThan(1);
+    }
+    for (const slug of artists) {
+      const { seo, share } = artistFeed(slug)!.data;
+      if (/, topped by /.test(seo.all.description)) expect(share.total, slug).toBeGreaterThan(1);
+    }
+  });
+
+  it("the career pages: nothing is named that the page has no row of", () => {
+    for (const d of careers) {
+      const slug = d.artist.slug;
+      const { hub, firsts, collaborations, "brands-honours": brands } = d.seo;
+
+      // The hub's title: the parts the artist has, and "Shows" for one who has played and never toured.
+      const parts = [
+        ...(d.tours ? [d.tours.count > 0 ? "Tours" : "Shows"] : []),
+        ...(d.awards ? ["Awards"] : []),
+        ...(d.albums && d.albums.count > 0 ? ["Albums"] : []),
+        ...(d.firsts ? ["Firsts"] : []),
+      ];
+      const named = / — (.+)$/.exec(hub!.title)?.[1].split(/, | & /);
+      if (named) expect(named, slug).toEqual(parts);
+
+      if (firsts && d.firsts!.count > 1) {
+        expect(/\bhistory\b/.test(firsts.description), firsts.description).toBe(d.firsts!.history.length > 0);
+        expect(/\bcareer firsts\b/.test(firsts.description), firsts.description).toBe(d.firsts!.career.length > 0);
+      }
+      if (collaborations) {
+        const { rows } = d.collaborations!;
+        if (/chart peak/.test(collaborations.description)) expect(rows.some((r) => r.peaks.length > 0), slug).toBe(true);
+        if (/plaque/.test(collaborations.description)) expect(rows.some((r) => r.certs.length > 0), slug).toBe(true);
+      }
+      if (brands) {
+        const { deals, honours } = d.brandsHonours!;
+        const covers = honours.some((h) => /\bcover\b/i.test(h.claim));
+        for (const line of [brands.title, brands.description]) {
+          expect(/\bdeals?\b/i.test(line), line).toBe(deals.length > 0);
+          expect(/\bhonours?\b/i.test(line), line).toBe(honours.length > 0);
+        }
+        expect(/\bmagazine cover/.test(brands.description), brands.description).toBe(covers);
+        if (/Magazine Covers/.test(brands.title)) expect(covers, brands.title).toBe(true);
+      }
+    }
+  });
+
+  it("the streaming pages: the total has the day it was read, and no song's own count stands beside it", () => {
+    for (const d of careers.filter((x) => x.streaming)) {
+      const { total, readOn, groups } = d.streaming!;
+      const { description } = d.seo.streaming!;
+      expect(description, d.artist.slug).toContain(`${total} streams across every credit, read ${readOn.short}.`);
+      for (const s of groups.flatMap((g) => g.songs)) expect(numbersIn(description), `${d.artist.slug}: ${s.title}`).not.toContain(s.streams);
     }
   });
 

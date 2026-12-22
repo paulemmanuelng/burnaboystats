@@ -46,6 +46,7 @@ const NOUNS: readonly (readonly [one: string, many: string])[] = [
   ["title", "titles"],
   ["deal", "deals"],
   ["honour or magazine cover", "honours and magazine covers"],
+  ["honour", "honours"],
 ];
 
 /** A word between a count and its noun: "43 other headline shows", and never
@@ -66,6 +67,9 @@ export function disagreeing(text: string): string[] {
 
 /** A count of nought, which a line leaves out. */
 export const NOUGHT = /(?<![\d,.])0 /;
+
+/** One thing led or topped by itself: it takes others to lead. For a `plain` line. */
+export const LEADS_ITSELF = /(?<![\d,.])1 (?:certification|placement|show|song)\b.*\b(?:led|topped) by\b/;
 
 /** A gap where a figure or a name should be, or the marks one leaves behind.
  *  For a `plain` line: a title it quotes is as its service prints it. */
