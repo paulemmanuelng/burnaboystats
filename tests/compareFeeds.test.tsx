@@ -31,6 +31,7 @@ import { compareView, ENGINE_CACHE_CONTROL, normalise } from "../app/lib/boardFe
 import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { contentHashOf } from "../app/lib/boardFeeds/envelope";
 import { LIVE_CACHE_CONTROL } from "../app/lib/api";
+import { lastModFor } from "../app/lib/routeStamps";
 
 /**
  * The compare engine API (FaveIQ feed spec §5) and its three static feeds
@@ -171,6 +172,51 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     expect(body.data.seo.title).toBe(meta.title);
     expect(body.data.seo.description).toBe(meta.description);
     expectWordsOnPage(body.data, text(await CountryPage({ params: Promise.resolve({ country }) })), country);
+  });
+});
+
+describe("each country page is sent as a dataset (22 Dec 2026)", () => {
+  const params = (country: string) => ({ params: Promise.resolve({ country }) });
+  /** The day the sitemap gives a page. */
+  const dayOf = (path: string) => lastModFor(path)!.toISOString().slice(0, 10);
+  const datasetOf = async (query: string) => (await read(viewRoute(req(`/api/v1/compare/view?${query}`)))).body.data.seo.dataset;
+
+  it.each(COUNTRIES)("/compare/in/%s says what the page shows, and the day it last changed", async (country) => {
+    const { body } = await read(await countryRoute(req(`/api/v1/compare/in/${country}`), params(country)));
+    const { seo, country: board } = body.data;
+    const page = text(await CountryPage(params(country)));
+    // Whether anything there has a price, and the country's name in a sentence,
+    // as the page itself prints them.
+    const priced = !page.includes("publishes no unit threshold, so these certifications are listed here and never summed");
+    const [, where] = page.match(/Every certification the [a-z-]+ artists hold in (.+?)(?:, priced at|\. )/)!;
+    expect(where.replace(/^the /, "")).toBe(board.name);
+    expect(seo.dataset).toEqual({
+      name: `${priced ? "Certified units" : "Certifications"} in ${where}, by Afrobeats artist`,
+      description: (await countryMeta(params(country))).description,
+      keywords: priced ? [board.name, "certified units", "certifications", "Afrobeats"] : [board.name, "certifications", "Afrobeats"],
+      variableMeasured: priced
+        ? ["Certified units (floor) per artist", "Certifications per artist", "Highest certification per artist"]
+        : ["Certifications per artist", "Highest certification per artist"],
+      dateModified: dayOf(`/compare/in/${country}`),
+      about: [],
+    });
+    expect(body.dataAsOf).toBe(seo.dataset.dateModified);
+    if (!priced) expect([seo.dataset.name, ...seo.dataset.keywords, ...seo.dataset.variableMeasured].join(" ")).not.toMatch(/unit/i);
+  });
+
+  it("Colombia, where nothing is priced, promises no units; the United Kingdom does", async () => {
+    expect((await datasetOf("mode=country&country=colombia")).name).toBe("Certifications in Colombia, by Afrobeats artist");
+    expect((await datasetOf("mode=country&country=united-kingdom")).name).toBe("Certified units in the United Kingdom, by Afrobeats artist");
+  });
+
+  it("no other country view is one: the index, and a table without featured appearances", async () => {
+    // Finland's one award is a feature, so without features its table is empty.
+    for (const query of ["mode=country", "mode=country&feat=0", "mode=country&country=nigeria&feat=0", "mode=country&country=finland&feat=0"])
+      expect(await datasetOf(query), query).toBeUndefined();
+    const index = (await read(inRoute())).body;
+    expect(index.data.seo.dataset).toBeUndefined();
+    // The index carries its own page's day too.
+    expect(index.dataAsOf).toBe(dayOf("/compare/in"));
   });
 });
 

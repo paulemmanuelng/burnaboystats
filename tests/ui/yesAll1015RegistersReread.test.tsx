@@ -203,7 +203,14 @@ describe("Q2: the hub's Provenance tile and both footers say the same", () => {
   });
 });
 
-describe("Q2: the routes that print the newest read are never dated before it", () => {
+/**
+ * Until 22 Dec 2026 every pair page took the newest read's day too, because its
+ * registers line prints it. One read for one artist then dated all 190 of them,
+ * figures changed or not, so a search engine could learn nothing from the date.
+ * A pair is now dated by its own figures (app/lib/pageDates.ts), and the hub,
+ * whose cadence line is about the reads, still by the newest one.
+ */
+describe("Q2: a register read dates the hub, and no comparison whose figures it left alone", () => {
   const rows = sitemap();
   const lastmod = (path: string) => {
     // Moved to FaveIQ on launch day (S2): no sitemap row here, so the date is
@@ -212,12 +219,25 @@ describe("Q2: the routes that print the newest read are never dated before it", 
     return r?.lastModified ? new Date(r.lastModified).toISOString().slice(0, 10) : undefined;
   };
 
-  it("the /afrobeats hub and every pair page, by the stamp their sitemap rows printed", () => {
-    const behind = ["/afrobeats", ...allPairs().map(([a, b]) => `/compare/${pairSlug(a, b)}`)]
-      .map((path) => ({ path, said: lastmod(path) }))
-      .filter((r) => !r.said || r.said < LATEST_REGISTER_READ!)
-      .map((r) => `${r.path}: ${r.said}`);
-    expect(behind).toEqual([]);
+  it("the /afrobeats hub is never dated before the newest read it prints", () => {
+    const said = lastmod("/afrobeats");
+    expect(said !== undefined && said >= LATEST_REGISTER_READ!, `/afrobeats: ${said}`).toBe(true);
+  });
+
+  it("a later read moves the hub's day, and no pair page's", async () => {
+    const pairs = allPairs();
+    const paths = pairs.map(([a, b]) => `/compare/${pairSlug(a, b)}`);
+    const before = paths.map((path) => lastModFor(path)!.toISOString().slice(0, 10));
+    vi.resetModules();
+    const { TARGETED_REGISTER_READS: reads } = await import("../../app/data/certifications");
+    const on = "2099-01-02";
+    (reads as { on: string; codes: readonly string[] }[]).push({ ...reads.at(-1)!, on });
+    const { lastModFor: after } = await import("../../app/lib/routeStamps");
+    const { withLatestRead } = await import("../../app/lib/boardCadence");
+    expect(after("/afrobeats")!.toISOString().slice(0, 10)).toBe(on);
+    expect(paths.map((path) => after(path)!.toISOString().slice(0, 10))).toEqual(before);
+    // Negative control: the rule until 22 Dec 2026 gives every pair that day.
+    expect(new Set(pairs.map(([a, b]) => withLatestRead([pageStamp(a), pageStamp(b)])))).toEqual(new Set([on]));
   });
 
   it("a pair's Dataset declares the same day as its sitemap row", async () => {
@@ -225,16 +245,10 @@ describe("Q2: the routes that print the newest read are never dated before it", 
       const d = await pair(sp);
       const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map((x) => JSON.parse(x.textContent!) as Record<string, unknown>);
       const date = ld.find((n) => n["@type"] === "Dataset")?.dateModified as string;
-      expect(date >= LATEST_REGISTER_READ!, `${sp.a} vs ${sp.b}: ${date}`).toBe(true);
+      expect(date, `${sp.a} vs ${sp.b}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       const [a, b] = allPairs().find(([x, y]) => new Set([x.slug, y.slug]).has(sp.a) && new Set([x.slug, y.slug]).has(sp.b))!;
       expect(date).toBe(lastmod(`/compare/${pairSlug(a, b)}`));
     }
-  });
-
-  it("negative control: main's rule, the newer side's pageStamp, dates a board pair before the read it prints", () => {
-    // Victony, not Tiwa Savage: her board moved to 18 Dec 2026 (TurnTable refresh).
-    const [a, b] = allPairs().find(([x, y]) => new Set([x.slug, y.slug]).has("black-sherif") && new Set([x.slug, y.slug]).has("victony"))!;
-    expect([pageStamp(a), pageStamp(b)].sort().at(-1)! < LATEST_REGISTER_READ!).toBe(true);
   });
 });
 

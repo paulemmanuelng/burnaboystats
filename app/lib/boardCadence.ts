@@ -47,11 +47,13 @@ export function rereadClause(after: readonly string[], apos: "'" | "\u2019" = "'
   return `, then re-read on each register${apos}s publishing day (${nb(`latest ${longDay(LATEST_REGISTER_READ)}`)})`;
 }
 
-/** The stamp of a route that prints rereadClause: the newest of its own
- *  `dates` and LATEST_REGISTER_READ. The pair pages and the /afrobeats hub
- *  print "(latest 14 October 2026)", so their sitemap lastmod and the pairs'
- *  Dataset dateModified may not say an older day (the floor in
- *  tests/sitemapLastmod.test.ts). Reviewer of question 2, 15 Oct 2026: they
- *  still said 7 October beside it. */
+/** The stamp of the /afrobeats hub, which prints rereadClause, and of the
+ *  board's feeds: the newest of their own `dates` and LATEST_REGISTER_READ, so
+ *  the hub's sitemap lastmod is never older than the "(latest 14 October
+ *  2026)" it prints. Reviewer of question 2, 15 Oct 2026: it still said
+ *  7 October beside it. The pair pages print the clause too and took the same
+ *  stamp until 22 Dec 2026, when one read that found nothing dated all 190 of
+ *  them afresh; a pair's date is the day its own figures changed
+ *  (lib/pageDates). */
 export const withLatestRead = (dates: readonly string[]): string =>
   [...dates, ...(LATEST_REGISTER_READ ? [LATEST_REGISTER_READ] : [])].sort().at(-1)!;

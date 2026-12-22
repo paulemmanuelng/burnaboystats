@@ -910,12 +910,19 @@ export const AFROBEATS_LAST_CHART_SWEEP = "2026-10-02";
  *  3 Oct 2026 (#404, ac1e9bf6): CKay's "Trumpet" became a co-lead ("Lead
  *  singles", titled "Trumpet (Olamide & CKay)"), and Olamide's "Trumpet"
  *  sleeve was replaced, on both artists' plaque and chart lists. The sitemap
- *  still said 18 Sep and 6 Sep (debug pass 3 Oct 2026, sw-5). */
+ *  still said 18 Sep and 6 Sep (debug pass 3 Oct 2026, sw-5).
+ *
+ *  Move an artist's day whenever a plaque of theirs is added, moved up, taken
+ *  off or retitled with no register read (a read moves `verifiedOn`).
+ *  tests/boardPageDates.test.ts fails when the plaques changed and neither day
+ *  did, and names the line below to move. */
 export const AFROBEATS_EDITED_ON: Readonly<Record<string, string>> = {
   // 7 Oct 2026: lead/featured filed by Rule C (app/data/songRoles.ts) — every
   // artist with a certified release that changed group (113 in all), so all
   // but Tyla, CKay and Oxlade. No plaque changed.
-  ckay: "2026-10-03",
+  // 18 Dec 2026: Portugal's two "love nwantiti" remix awards took rows of their
+  // own (#600), from registers read before, so CKay's verifiedOn stays put.
+  ckay: "2026-12-18",
   // 5 Oct 2026 (debug pass, board titles and chart notes): titles corrected
   // without a register read — TCSN's owner tags dropped ("Everyday (Fireboy
   // Dml)", "Julie (Olamide)", "Outside (Buju)", "Stubborn (Victony)"), the

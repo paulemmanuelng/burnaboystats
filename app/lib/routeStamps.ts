@@ -1,5 +1,5 @@
 import { allPairs, pairSlug } from "./comparePairs";
-import { certCountryCodes, countrySlug, priceCountry } from "./certCountry";
+import { certCountryCodes, countrySlug } from "./certCountry";
 import { updates } from "../data/updates";
 import { songs } from "../data/songs";
 import { afrobeatsArtists, pageStamp, chartPageStamp } from "../data/afrobeats";
@@ -19,6 +19,7 @@ import { monthlyListenersSeries } from "../data/trends";
 import { ANALYSIS_STAMP } from "./analysisStamp";
 import { lastUpdated } from "./api";
 import { withLatestRead } from "./boardCadence";
+import { comparisonDay, countryDay, countryIndexDay } from "./pageDates";
 
 /*
  * Each route's evidence-backed date: the sitemap's <lastmod> (app/sitemap.ts)
@@ -79,16 +80,6 @@ const feedDate = (path: string | undefined): string | undefined =>
 
 /** Board artists with a published sweep — the only ones that get pages. */
 const sweptArtists = afrobeatsArtists.filter((a) => a.swept);
-
-// A country board changes when any artist certified THERE is re-read — not
-// when the roster is, so a sweep of an artist with no Canadian plaque does not
-// restamp Canada.
-const countryBoardStamps: Record<string, string> = Object.fromEntries(
-  certCountryCodes().map((code) => [
-    `/compare/in/${countrySlug(code)}`,
-    priceCountry(code).lines.map((l) => pageStamp(l.artist)).sort().at(-1)!,
-  ]),
-);
 
 /**
  * Dates read from the data a route actually renders, for routes the feed
@@ -276,18 +267,19 @@ const contentStamp: Record<string, string> = {
   // (SONG_ROLES_READ_ON — rewritten on 7 Oct 2026 by #441 while the route
   // said 24 Sep), and the dated readings its entries carry (asOf).
   "/records/firsts": [CERTS_STAMP, SONG_ROLES_READ_ON, ...allFirsts.flatMap((f) => (f.asOf ? [f.asOf] : []))].sort().at(-1)!,
-  // A pair page changes when either side's registers are re-read, or either
-  // side's page is edited without a read (pageStamp), or a targeted read moves
-  // the "(latest …)" day its registers line prints (withLatestRead; question
-  // 2, 15 Oct 2026). The pair's Dataset declares the same day.
-  ...Object.fromEntries(
-    allPairs().map(([a, b]) => [`/compare/${pairSlug(a, b)}`, withLatestRead([pageStamp(a), pageStamp(b)])]),
-  ),
-  ...countryBoardStamps,
-  // The index of those boards prints every market's artists, plaques and
+  // A comparison and a country page changed the day their own figures did, or
+  // the day every page of their kind got new words (lib/pageDates). They took
+  // their artists' days until 22 Dec 2026, and the comparisons the newest
+  // register read as well: one Nigerian plaque dated the page of every country
+  // its artist is certified in, and a read that found nothing dated all 190
+  // comparisons. A read still moves the "(latest …)" day their registers line
+  // prints. Their Datasets declare the same day.
+  ...Object.fromEntries(allPairs().map(([a, b]) => [`/compare/${pairSlug(a, b)}`, comparisonDay(a.slug, b.slug)])),
+  ...Object.fromEntries(certCountryCodes().map((code) => [`/compare/in/${countrySlug(code)}`, countryDay(code)])),
+  // The index of those pages prints every market's artists, plaques and
   // units, so it changed when the newest of them did. With no stamp it fell
   // back to the feed alone and said 23 Sep while it printed 25 Sep's totals.
-  "/compare/in": Object.values(countryBoardStamps).sort().at(-1)!,
+  "/compare/in": countryIndexDay(),
 };
 
 /**

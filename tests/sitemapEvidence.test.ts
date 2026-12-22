@@ -13,6 +13,8 @@ import { FESTIVALS_VERIFIED_ON, TOURS_EDITED_ON } from "../app/data/tours";
 import { CERTS_EDITED_ON, CERTS_VERIFIED_ON, TARGETED_REGISTER_READS } from "../app/data/certifications";
 import { BURNA_LAST_CHART_SWEEP, CHARTS_EDITED_ON } from "../app/data/charts";
 import { SONG_ROLES_READ_ON } from "../app/data/songRoles";
+import pageDates from "../app/data/boardPageDates.json";
+import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { AWARDS_EDITED_ON } from "../app/data/awards";
 import { REJECTED_CLAIMS_EDITED_ON } from "../app/data/rejectedClaims";
 import { CAREER_STREAMS_ANCHOR_READ_ON } from "../app/data/streamingTotals";
@@ -20,7 +22,6 @@ import { songs } from "../app/data/songs";
 import { allFirsts } from "../app/data/firsts";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
-import { comparableArtists } from "../app/lib/certUnits";
 import { siteUrl } from "../app/site";
 import { movedTo } from "../app/lib/faveiqMove";
 import { lastModFor } from "../app/lib/routeStamps";
@@ -67,13 +68,12 @@ const swept = afrobeatsArtists.filter((a) => a.swept);
 const artistEvidence = (a: { slug: string; verifiedOn: string }): string =>
   [a.verifiedOn, AFROBEATS_EDITED_ON[a.slug] ?? ""].sort().at(-1)!;
 
-/** Newest sweep (or edit) among the artists holding a plaque in this country. */
-const countryEvidence = (code: string): string | undefined =>
-  comparableArtists
-    .filter((a) => a.releases.some((r) => r.certs.some((x) => x.c === code)))
-    .map(artistEvidence)
-    .sort()
-    .at(-1);
+/** The day a page's own figures last changed, read from the file that keeps
+ *  it and not through lib/pageDates, which the sitemap calls. The file is held
+ *  to the site's figures by tests/boardPageDates.test.ts. */
+type Kept = Record<string, { on: string } | undefined>;
+const pairEvidence = (a: string, b: string): string | undefined => (pageDates.comparisons as Kept)[[a, b].sort().join("-vs-")]?.on;
+const countryEvidence = (code: string): string | undefined => (pageDates.countries as Kept)[code]?.on;
 
 /** Every date a route is entitled to claim, derived independently. */
 function evidenceFor(path: string): string[] {
@@ -91,12 +91,16 @@ function evidenceFor(path: string): string[] {
     dates.push(REVENUE_EDITED_ON);
   // The records hub prints the board's top nights and its "as of".
   if (path === "/records") dates.push(REVENUE_READ_ON);
+  // A comparison is dated by its own figures, or by the day every comparison
+  // got new words. Until 22 Dec 2026 it could claim either artist's day and the
+  // newest register read, which its registers line prints: a read that found
+  // nothing dated all 190 again.
   const pair = allPairs().find(([a, b]) => `/compare/${pairSlug(a, b)}` === path);
-  if (pair) dates.push([artistEvidence(pair[0]), artistEvidence(pair[1])].sort().at(-1)!);
-  // A pair's registers line and the hub's cadence line print the newest
-  // targeted register read, "(latest …)" (question 2, 15 Oct 2026) — read
-  // here from the log itself, not through lib/boardCadence.
-  if (pair || path === "/afrobeats") dates.push(TARGETED_REGISTER_READS.map((r) => r.on).sort().at(-1));
+  if (pair) dates.push(pairEvidence(pair[0].slug, pair[1].slug), PAGE_WORDS_ON.comparisons);
+  // The hub's cadence line prints the newest targeted register read,
+  // "(latest …)" (question 2, 15 Oct 2026) — read here from the log itself,
+  // not through lib/boardCadence.
+  if (path === "/afrobeats") dates.push(TARGETED_REGISTER_READS.map((r) => r.on).sort().at(-1));
   // The tours page and the map print the tour data and the box-office board's
   // nights; /certifications prints the registers' read date (D-04, 4 Oct 2026).
   if (path === "/records/tours" || path === "/records/tours/map") dates.push(TOURS_EDITED_ON, REVENUE_READ_ON);
@@ -161,12 +165,13 @@ function evidenceFor(path: string): string[] {
   if (path === "/compare") dates.push(CERTS_VERIFIED_ON, CERTS_EDITED_ON, ...swept.map(artistEvidence));
   // /analysis computes its findings from his plaques (seo-12, 5 Oct 2026).
   if (path === "/analysis") dates.push(CERTS_VERIFIED_ON, CERTS_EDITED_ON);
-  // A country board is dated by the artists certified THERE — derived from the
-  // plaques themselves here, not from the board builder the sitemap calls.
+  // A country board is dated by its own figures too, and until 22 Dec 2026 by
+  // the artists certified there: one Nigerian plaque dated every country its
+  // artist holds one in.
   const code = certCountryCodes().find((c) => `/compare/in/${countrySlug(c)}` === path);
-  if (code) dates.push(countryEvidence(code));
+  if (code) dates.push(countryEvidence(code), PAGE_WORDS_ON.countries);
   // The index of the country boards prints every one of them.
-  if (path === "/compare/in") dates.push(...certCountryCodes().map(countryEvidence));
+  if (path === "/compare/in") dates.push(...certCountryCodes().map(countryEvidence), PAGE_WORDS_ON.countries);
   if (path === "/updates") dates.push([...updates.map((u) => u.date)].sort().at(-1));
   if (path === "/afrobeats") dates.push([...swept.map((a) => a.verifiedOn)].sort().at(-1));
   const board = LIVE_BOARDS.find((b) => `/afrobeats/${b.slug}/live` === path);
@@ -213,6 +218,23 @@ describe("sitemap lastmod is evidence-backed", () => {
       .filter((r) => r.said > r.best)
       .map((r) => `${r.path}: says ${r.said}, its newest evidence is ${r.best}`);
     expect(overstated).toEqual([]);
+  });
+
+  it("nor does the day FaveIQ is given for a comparison or a country page that moved there", () => {
+    // Launch day (S2) took 171 comparisons, every country board and their index
+    // out of this sitemap, and with them out of the check above. FaveIQ's own
+    // sitemap still prints the stamp they had here (lastModFor).
+    const moved = [
+      ...allPairs().map(([a, b]) => `/compare/${pairSlug(a, b)}`),
+      ...certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
+      "/compare/in",
+    ].filter((path) => movedTo(path));
+    expect(moved.length).toBeGreaterThan(171);
+    const wrong = moved
+      .map((path) => ({ path, said: dayOf(lastModFor(path)), best: evidenceFor(path).sort().at(-1) }))
+      .filter((r) => r.said !== r.best)
+      .map((r) => `${r.path}: says ${r.said}, its newest evidence is ${r.best}`);
+    expect(wrong).toEqual([]);
   });
 
   it("leaves the pages nobody has logged a change to undated", () => {

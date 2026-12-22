@@ -37,8 +37,9 @@ export type FeedBody<D> = {
 };
 
 /** The envelope around one feed's data. `dataAsOf` is the newest date among
- *  the inputs the body reads (spec §2); `generatedAt` the moment it was built,
- *  which for a prerendered feed is the deploy. */
+ *  the inputs the body reads (spec §2), or, for a comparison and a country
+ *  page, the day that page last changed (lib/pageDates); `generatedAt` the
+ *  moment it was built, which for a prerendered feed is the deploy. */
 export function feedBody<D>(endpoint: string, dataAsOf: string, data: D, generatedAt = new Date().toISOString()): FeedBody<D> {
   return {
     schema: FEED_SCHEMA,

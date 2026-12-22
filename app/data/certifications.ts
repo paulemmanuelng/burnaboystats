@@ -1586,7 +1586,9 @@ export interface TargetedRead {
  *  read of Burna Boy's registers, and every read logged here covers his. The
  *  pair pages and the /afrobeats hub print the newest day beside the full
  *  sweep's (lib/boardCadence LATEST_REGISTER_READ; Paul, 15 Oct 2026,
- *  question 2), and those routes' stamps take it (withLatestRead).
+ *  question 2), and the hub's stamp takes it (withLatestRead). A pair page's
+ *  date is the day its own figures changed, whatever was read since
+ *  (lib/pageDates, 22 Dec 2026).
  *  Add the day's entry with every targeted sweep, a sweep that finds nothing
  *  included, in the same edit as any plaque it changes, and record what each
  *  register showed in docs/sweeps/targeted-sweep-<day>.md (docs/sweeps/README.md,
