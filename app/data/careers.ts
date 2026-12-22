@@ -37,13 +37,22 @@ import { CONTINENT_OF, performedCountries, type Continent } from "./performedCou
 import { flagFor } from "../lib/flagFor";
 import { asakeCareer } from "./career.asake";
 import { ayraStarrCareer } from "./career.ayra-starr";
+import { blackSherifCareer } from "./career.black-sherif";
+import { bnxnCareer } from "./career.bnxn";
+import { ckayCareer } from "./career.ckay";
 import { davidoCareer } from "./career.davido";
 import { fireboyDmlCareer } from "./career.fireboy-dml";
+import { kizzDanielCareer } from "./career.kizz-daniel";
+import { olamideCareer } from "./career.olamide";
 import { omahLayCareer } from "./career.omah-lay";
+import { oxladeCareer } from "./career.oxlade";
 import { remaCareer } from "./career.rema";
+import { rugerCareer } from "./career.ruger";
 import { seyiVibezCareer } from "./career.seyi-vibez";
 import { temsCareer } from "./career.tems";
+import { tiwaSavageCareer } from "./career.tiwa-savage";
 import { tylaCareer } from "./career.tyla";
+import { victonyCareer } from "./career.victony";
 import { wizkidCareer } from "./career.wizkid";
 
 /** A source: its name as a reader knows it, and its address. */
@@ -184,7 +193,7 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer, [omahLayCareer.slug]: omahLayCareer, [fireboyDmlCareer.slug]: fireboyDmlCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer, [omahLayCareer.slug]: omahLayCareer, [fireboyDmlCareer.slug]: fireboyDmlCareer, [blackSherifCareer.slug]: blackSherifCareer, [bnxnCareer.slug]: bnxnCareer, [ckayCareer.slug]: ckayCareer, [kizzDanielCareer.slug]: kizzDanielCareer, [olamideCareer.slug]: olamideCareer, [oxladeCareer.slug]: oxladeCareer, [rugerCareer.slug]: rugerCareer, [tiwaSavageCareer.slug]: tiwaSavageCareer, [victonyCareer.slug]: victonyCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 

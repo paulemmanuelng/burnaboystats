@@ -1,0 +1,378 @@
+/**
+ * CKay’s career records: the shows, the award results, the firsts, the
+ * albums and shared songs, the films, the deals and the honours that the
+ * Career Records pages list (lib/boardFeeds/career.ts). Every row names its
+ * source; careers.ts holds the rules a row has to meet.
+ *
+ * How they were gathered (22 and 23 Dec 2026): the press and the bodies'
+ * own pages from the artist's first year on, each row's page opened and read
+ * against the row, then read again by a second reader. A show counts as
+ * played only where a report says it happened. A nomination whose result no
+ * page gives is listed as a nomination.
+ */
+import type { Career } from "./careers";
+
+export const ckayCareer: Career = {
+  slug: "ckay",
+  readOn: "2026-12-23",
+  born: { date: "1995-07-16", place: "Kaduna", source: ["tooXclusive", "https://tooxclusive.com/content/love-nwantiti-from-tik-tok-to-global-stardom/"] },
+
+  // Newest first. A date is as exact as its source: a day, a month or a year.
+  shows: [
+    { date: "2027-09-26", kind: "headline", status: "upcoming", tour: "Banger Boy Tour", venue: "Maassilo", city: "Rotterdam", c: "NL", sources: [["Hole44", "https://hole-berlin.de/event/2027-09-24-ckay/"]] },
+    { date: "2027-09-24", kind: "headline", status: "upcoming", tour: "Banger Boy Tour", venue: "Hole44", city: "Berlin", c: "DE", sources: [["Hole44", "https://hole-berlin.de/event/2027-09-24-ckay/"], ["Berlin.de", "https://www.berlin.de/en/tickets/hip-hop/ckay-banger-boy/2026-11-08-ckay-banger-boy-cabf1d87-6f96-4dbc-95a5-4ef65b65b391/"]] },
+    { date: "2027-09-22", kind: "headline", status: "upcoming", tour: "Banger Boy Tour", venue: "Große Freiheit 36", city: "Hamburg", c: "DE", sources: [["Hole44", "https://hole-berlin.de/event/2027-09-24-ckay/"]] },
+    { date: "2027-09-21", kind: "headline", status: "upcoming", tour: "Banger Boy Tour", venue: "Stadthalle Köln-Mülheim", city: "Cologne", c: "DE", sources: [["Hole44", "https://hole-berlin.de/event/2027-09-24-ckay/"], ["koeln.de", "https://www.koeln.de/?p=184019"]] },
+    { date: "2027-09-19", kind: "headline", status: "upcoming", tour: "Banger Boy Tour", venue: "Zoom Kantine", city: "Frankfurt", c: "DE", sources: [["Hole44", "https://hole-berlin.de/event/2027-09-24-ckay/"]] },
+    { date: "2026-12-17", kind: "guest", event: "Davido’s ORIADÉ: The Residency, Legend Night", venue: "Wole Soyinka Centre for Culture and Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Peoples Gazette", "https://gazettengr.com/davido-wraps-up-three-night-lagos-oriade-the-residency-concert/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/20/wizkid-and-davidos-december-2026-concert-highlights-the-songs-guest-artistes-and-moments-fans-are-discussing/"]] },
+    { date: "2025-06-20", kind: "festival", event: "Festival Gnaoua et Musiques du Monde", venue: "Moulay El Hassan stage", city: "Essaouira", c: "MA", sources: [["Le360", "https://fr.le360.ma/culture/ckay-a-essaouira-ou-quand-lafrobeat-rencontre-lame-gnaoua_KZ4VOP7D3JE6DD3NDIGFLDRXFI/"], ["Festival Gnaoua et Musiques du Monde", "https://www.festival-gnaoua.net/en/artist/ckay/"]] },
+    { date: "2024-12-23", kind: "guest", event: "Flytime Fest (Olamide)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["The Guardian Nigeria", "https://guardian.ng/life/phyno-tiwa-savage-olamide-others-thrill-fans-at-flytime-music-festival-2024/"]] },
+    { date: "2024-08-03", kind: "headline", venue: "Atlas Beach Club", city: "Canggu, Bali", c: "ID", sources: [["NotJustOk", "https://notjustok.com/news/ckay-sets-new-milestone-for-nigerian-artists-with-concert-in-bali/"], ["Atlas Beach Fest", "https://www.atlasbeachfest.com/news/canggu-events-in-august-2024"]] },
+    { date: "2024-07-27", kind: "festival", event: "Afroland Festival", city: "Fulda", c: "DE", headlined: true, sources: [["NotJustOk", "https://notjustok.com/news/ckay-ignites-germanys-afroland-festival-despite-rain/"], ["Afromixx", "https://afromixx.com/afroland-festival-2024-brings-afrobeats-to-germany/"]] },
+    { date: "2024-02-14", kind: "headline", event: "Valentine’s Day show", city: "London", c: "GB", sources: [["NotJustOk", "https://notjustok.com/news/ckay-delivers-memorable-valentines-day-performance-at-intimate-show-in-central-london/"]] },
+    { date: "2023-12", kind: "festival", status: "unconfirmed", event: "Hey Neighbour Festival", venue: "Legends Adventure Farm", city: "Pretoria", c: "ZA", sources: [["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/rema-and-ckay-to-perform-at-hey-neighbor-music-festival/n2gymv0"]] },
+    { date: "2023-07-23", kind: "festival", event: "Lollapalooza Paris", venue: "Hippodrome de Longchamp", city: "Paris", c: "FR", sources: [["Brut", "https://www.brut.media/fr/videos/en-backstage-avec-ckay-au-festival-lollapalooza"], ["OkayAfrica", "https://okayafrica.com/amp/ckay-surpasses-a-billion-spotify-streams-2664314323"]] },
+    { date: "2023-07-14", kind: "festival", event: "Dour Festival", venue: "Last Arena", city: "Dour", c: "BE", sources: [["RTBF", "https://www.rtbf.be/article/ckay-a-teste-du-chocolat-belge-en-direct-de-dour-11227983"]] },
+    { date: "2023-07-01", kind: "festival", status: "cancelled", event: "Festival International de Jazz de Montréal", venue: "MTELUS", city: "Montreal", c: "CA", sources: [["PAN M 360", "https://panm360.com/agenda/fijm-ckay-moonshine/"]] },
+    { date: "2023-07", kind: "festival", event: "HipHop Open", city: "Stuttgart", c: "DE", sources: [["OkayAfrica", "https://okayafrica.com/amp/ckay-surpasses-a-billion-spotify-streams-2664314323"]] },
+    { date: "2023-07", kind: "festival", status: "unconfirmed", event: "Luzern Live", city: "Lucerne", c: "CH", sources: [["Festivalinfo", "https://www.festivalinfo.nl/festival/33165/Luzern-Live/2023/"]] },
+    { date: "2023-05-27", kind: "festival", event: "Afro Nation Miami", venue: "loanDepot park", city: "Miami", c: "US", sources: [["Audible Treats", "https://audibletreats.com/afro-nation_pr6/"], ["OkayAfrica", "https://okayafrica.com/amp/ckay-surpasses-a-billion-spotify-streams-2664314323"]] },
+    { date: "2023-04", kind: "festival", status: "unconfirmed", event: "Vic Falls Carnival", venue: "Elephant Hills Resort", city: "Victoria Falls", c: "ZW", sources: [["spikedmedia.co.zw", "https://spikedmedia.co.zw/?p=37672"], ["thenewshawks.com", "https://thenewshawks.com/victoria-falls-carnival-spills-into-zambia"]] },
+    { date: "2023-02-26", kind: "festival", event: "Vh1 Supersonic", venue: "Mahalaxmi Lawns", city: "Pune", c: "IN", sources: [["Rolling Stone India", "https://rollingstoneindia.com/?p=120490"], ["Lokmat Times", "https://www.lokmattimes.com/entertainment/vh1-supersonic-nigerian-singing-sensation-ckay-feels-he-is-indian/"]] },
+    { date: "2023-02-24", kind: "festival", event: "Vh1 Supersonic Mainstage", venue: "Bhartiya City", city: "Bengaluru", c: "IN", sources: [["Music Unplugged", "https://www.musicunplugged.in/news/music_news_info/2156/404"], ["Lokmat Times", "https://www.lokmattimes.com/entertainment/vh1-supersonic-nigerian-singing-sensation-ckay-feels-he-is-indian/"]] },
+    { date: "2023-02-04", kind: "guest", event: "CHAN 2022 final, closing ceremony", venue: "Nelson Mandela Stadium", city: "Algiers", c: "DZ", sources: [["NotJustOk", "https://notjustok.com/news/ckay-shares-pictures-of-his-multi-million-naira-car-and-house/"]] },
+    { date: "2023", kind: "headline", tour: "Boyfriend Tour", c: "NG", sources: [["The NATIVE", "https://thenativemag.com/odumodublvck-greatest-school-touring-nigeria/"], ["OkayAfrica", "https://okayafrica.com/amp/ckay-surpasses-a-billion-spotify-streams-2664314323"], ["The Nollywood Reporter", "https://thenollywoodreporter.com/?p=12910"]] },
+    { date: "2022-12-29", kind: "festival", event: "Afro Nation Ghana", venue: "Marine Drive, Black Star Square", city: "Accra", c: "GH", sources: [["Clash", "https://www.clashmusic.com/live/inside-afro-nation-ghana-2022-africas-biggest-music-festival/"], ["OkayAfrica", "https://www.okayafrica.com/ckay-the-mission-is-to-take-african-music-to-the-world/183292"]] },
+    { date: "2022-12-20", kind: "festival", status: "unconfirmed", event: "Blankets & Wine: Kenyan Summer II", venue: "Kasarani", city: "Nairobi", c: "KE", sources: [["Blankets & Wine", "https://blanketsandwine.com/event/kenyan-summer-ii"], ["Music In Africa", "https://musicinafrica.net/magazine/ckay-headline-blankets-and-wine-nairobi/"]] },
+    { date: "2022-12-15", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/ckay-brags-announcing-lagos-show/"]] },
+    { date: "2022-11-20", kind: "headline", tour: "Sad Romance Tour", venue: "KOKO", city: "London", c: "GB", sources: [["Culture Custodian", "https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/"]] },
+    { date: "2022-11-19", kind: "headline", tour: "Sad Romance Tour", venue: "Le Bataclan", city: "Paris", c: "FR", sources: [["Culture Custodian", "https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/"]] },
+    { date: "2022-11-16", kind: "headline", tour: "Sad Romance Tour", venue: "Botanique", city: "Brussels", c: "BE", sources: [["Culture Custodian", "https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/"]] },
+    { date: "2022-11-15", kind: "headline", tour: "Sad Romance Tour", venue: "Club Volta", city: "Cologne", c: "DE", sources: [["Culture Custodian", "https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/"]] },
+    { date: "2022-11-14", kind: "headline", tour: "Sad Romance Tour", venue: "Paradiso Tolhuistuin", city: "Amsterdam", c: "NL", sources: [["Culture Custodian", "https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/"]] },
+    { date: "2022-11-10", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Pumpehuset", city: "Copenhagen", c: "DK", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-11-09", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Fållan", city: "Stockholm", c: "SE", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-28", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Warehouse Live", city: "Houston", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-26", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Deep Ellum Art Company", city: "Dallas", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-24", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "The Crocodile", city: "Seattle", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-22", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Hollywood Theatre", city: "Vancouver", c: "CA", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-20", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "The Opera House", city: "Toronto", c: "CA", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-18", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Studio TD", city: "Montreal", c: "CA", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-15", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Sonia", city: "Cambridge, Massachusetts", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-14", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Fete Music Hall", city: "Providence", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-12", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Irving Plaza", city: "New York", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-11", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "Howard Theatre", city: "Washington", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-08", kind: "festival", event: "ONE Musicfest", venue: "Central Park", city: "Atlanta", c: "US", sources: [["Legit.ng", "https://www.legit.ng/ask-legit/biographies/1517940-ckays-biography-age-real-parents-religion-music/"], ["NotJustOk", "https://notjustok.com/news/tems-ckay-to-perform-at-the-one-music-festival-2022/"]] },
+    { date: "2022-10-07", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "The Promontory", city: "Chicago", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-04", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "The Roxy", city: "West Hollywood", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-10-01", kind: "headline", status: "unconfirmed", tour: "Sad Romance Tour", venue: "The New Parish", city: "Oakland", c: "US", sources: [["Music In Africa", "https://musicinafrica.net/magazine/ckay-heading-north-america-and-europe-debut-album-sad-romance/"]] },
+    { date: "2022-08-06", kind: "festival", status: "unconfirmed", event: "MEO Sudoeste", venue: "Palco MEO", city: "Zambujeira do Mar", c: "PT", sources: [["RFM", "https://rfm.pt/content/10689/a-rfm-ja-esta-no-meo-sudoeste-2022"]] },
+    { date: "2022-07-01", kind: "festival", event: "Afro Nation Portugal", venue: "Praia da Rocha", city: "Portimão", c: "PT", sources: [["NotJustOk", "https://notjustok.com/events/ckay-delivers-thrilling-performance-at-2022-afro-nation-watch/"], ["NotJustOk", "https://notjustok.com/events/davido-p-square-rema-others-shine-at-afro-nation-2022/"]] },
+    { date: "2022-06-25", kind: "festival", status: "unconfirmed", event: "Solidays", venue: "Hippodrome de Longchamp", city: "Paris", c: "FR", sources: [["L'Officiel des spectacles", "https://www.offi.fr/artiste/ckay-262064.html"]] },
+    { date: "2022-06-11", kind: "festival", event: "Afroworld", venue: "Coca-Cola Arena", city: "Dubai", c: "AE", sources: [["Unorthodox Reviews", "https://unorthodoxreviews.com/davido-afroworld-festival-in-dubai"], ["Gulf News", "https://gulfnews.com/entertainment/music/afropop-musicians-davido-ckay-and-lojay-to-rock-dubai-1.88096802"]] },
+    { date: "2022-06-04", kind: "festival", event: "Roots Picnic", venue: "The Mann at Fairmount Park", city: "Philadelphia", c: "US", sources: [["Live For Live Music", "https://liveforlivemusic.com/news/roots-picnic-6-4-5-2022"]] },
+    { date: "2022-06", kind: "festival", event: "Oh My! Festival", city: "Rotterdam", c: "NL", sources: [["BellaNaija", "https://www.bellanaija.com/2022/06/afrobeats-stars-take-centre-stage-at-oh-my-festival-in-rotterdam/"]] },
+    { date: "2022-05-25", kind: "festival", event: "YouTube Africa Day Concert", city: "Lagos", c: "NG", sources: [["Technext", "https://technext24.com/2022/05/27/sights-youtube-2022-africa-day-concert/"], ["NotJustOk", "https://notjustok.com/news/youtube-artists-for-africa-day-concert-2022/"], ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1471408-davido-ckay-yemi-alade-thrilling-performance-youtube-africa-day-concert-video-trends"]] },
+    { date: "2022-04-15", kind: "guest", event: "Coachella", venue: "Empire Polo Club", city: "Indio", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/ckay-shuts-it-down-with-performance-at-the-coachella-festival-2022-watch/"], ["TIME", "https://time.com/collection/next-generation-leaders/6174943/ckay-2"]] },
+    { date: "2022-04-05", kind: "headline", venue: "S.O.B.’s (Sounds of Brazil)", city: "New York", c: "US", soldOut: true, sources: [["NotJustOk", "https://notjustok.com/news/highlights-from-ckays-sold-out-concert-in-new-york/"], ["TIME", "https://time.com/collection/next-generation-leaders/6174943/ckay-2"]] },
+    { date: "2022-04", kind: "headline", city: "Los Angeles", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/madonna-makes-guest-appearance-at-ckays-concert-in-los-angeles-watch/"], ["TIME", "https://time.com/collection/next-generation-leaders/6174943/ckay-2"]] },
+    { date: "2022-03-24", kind: "festival", event: "Afro Nation Puerto Rico", venue: "Balneario de Carolina", city: "Carolina", c: "PR", sources: [["NotJustOk", "https://notjustok.com/events/ckay-performance-at-2022-afro-nation-fest/"]] },
+    { date: "2022-03-05", kind: "guest", event: "Davido at The O2", venue: "The O2 Arena", city: "London", c: "GB", sources: [["NotJustOk", "https://notjustok.com/news/ckay-rocks-the-stage-at-davidos-02-arena-concert/"], ["BellaNaija", "https://www.bellanaija.com/2022/03/trust-us-youll-love-these-highlights-from-davidos-show-at-the-02-arena-london/"]] },
+    { date: "2021-12-29", kind: "festival", event: "The Throne Rave", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/events/mayorkun-rema-ckay-thrill-crowd-at-the-throne-rave/"], ["BellaNaija", "https://www.bellanaija.com/2021/12/the-throne-concert-lineup/"]] },
+    { date: "2021-12-23", kind: "festival", event: "Rhythm Unplugged (Flytime Music Festival)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/events/blaqbonez-rema-thrill-at-2021-rhythm-unplugged/"]] },
+    { date: "2021-12-19", kind: "guest", event: "Livespot X Festival (Wizkid)", venue: "Livespot Entertainment Centre", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-talks-about-essence-before-performance/"], ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1448462-us-rapper-wale-toyin-abraham-hubby-olamide-simi-others-show-up-wizkids-concert-lagos/"]] },
+    { date: "2021-12-01", kind: "guest", event: "Wizkid’s Made in Lagos Tour", venue: "The O2 Arena", city: "London", c: "GB", sources: [["NotJustOk", "https://notjustok.com/news/burna-boy-koffee-ckay-join-wizkid-at-3-day-02-arena-concert/"], ["NotJustOk", "https://notjustok.com/article/nigerian-musicians-at-the-02-arena-2021-wizkid/"]] },
+    { date: "2021-12", kind: "guest", event: "NATIV5", city: "Lagos", c: "NG", sources: [["The NATIVE", "https://thenativemag.com/unforgettable-moments-from-nativ5/"]] },
+    { date: "2021-10-16", kind: "festival", status: "unconfirmed", event: "Guinness Bright House Party", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2021/10/guinness-house-party/"]] },
+    { date: "2021-09-25", kind: "guest", event: "Global Citizen Live (guest of Davido)", venue: "New Afrika Shrine", city: "Lagos", c: "NG", sources: [["Global Citizen", "https://www.globalcitizen.org/en/content/best-moments-global-citizen-live-in-lagos/"]] },
+    { date: "2021-05-16", kind: "festival", event: "Max Live Concert", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2021/05/max-live-concert/"]] },
+    { date: "2018-10-14", kind: "festival", status: "unconfirmed", event: "DJ Xclusive’s All-White Party", venue: "Landmark Event Centre", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2018/10/dj-xclusive-all-white-party/"]] },
+    { date: "2018-06", kind: "festival", status: "unconfirmed", event: "Control the Economy Tour", c: "NG", sources: [["Pulse Nigeria", "https://www.pulse.ng/story/chocolate-city-record-label-announces-nationwide-tour-tagged-control-the-economy-2024073122331409487"], ["BellaNaija", "https://www.bellanaija.com/2018/05/control-economy-chocolate-city-tour/"]] },
+  ],
+  biggest: [
+  ],
+  awardSources: {
+    bellanaij: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
+    notjustok: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
+    okayafric: ["OkayAfrica", "https://www.okayafrica.com/here-are-all-the-winners-at-the-afrima-awards/269408"],
+    notjustok2: ["NotJustOk", "https://notjustok.com/news/the-full-list-of-winners-at-the-afrima-awards-2023/"],
+    bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2023/02/smvp-2023-all-the-winners/"],
+    desiblitz: ["DESIblitz", "https://www.desiblitz.com/content/the-urban-music-awards-2023-nominees"],
+    iheartmed: ["iHeartMedia", "https://www.iheartmedia.com/press/iheartmedia-and-fox-entertainment-announce-nominees-2023-iheartradio-music-awards"],
+    myjoyonli: ["MyJoyOnline", "https://www.myjoyonline.com/tems-wizkid-win-at-iheart-radio-awards"],
+    theheadie: ["The Headies", "https://theheadies.com/check-out-the-full-16th-headies-nominees-list/"],
+    musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/trace-awards-all-winners/"],
+    musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/samas-2023-all-winners/"],
+    officialc: ["Official Charts Company", "https://www.officialcharts.com/chart-news/brit-awards-2022-nominations-in-full-adele-dave-ed-sheeran-and-little-simz-lead-with-four-each__34736"],
+    nme: ["NME", "https://www.nme.com/news/music/brit-awards-2022-winners-list-3156868"],
+    bellanaij3: ["BellaNaija", "https://www.bellanaija.com/2022/02/tfaa16-red-carpet-looks-and-winner/"],
+    musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/global-music-awards-africa-2022-all-nominees/"],
+    musicinaf4: ["Music In Africa", "https://musicinafrica.net/magazine/vodafone-ghana-music-awards-2022-all-nominees/"],
+    musicinaf5: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2022-all-winners/"],
+    theheadie2: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
+    theheadie3: ["The Headies", "https://theheadies.com/the-three-new-categories-added-to-the-15th-headies/"],
+    thisdayli: ["THISDAY", "https://www.thisdaylive.com/2022/10/03/tempoe-wins-big-at-the-bmi-londons-awards/"],
+    bellanaij4: ["BellaNaija", "https://www.bellanaija.com/2022/10/tems-wizkid-ckay-bmi-london-awards/"],
+    musicinaf6: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-uk-2022-all-winners/"],
+    musicinaf7: ["Music In Africa", "https://musicinafrica.net/fr/magazine/hipipo-music-awards-2022-voici-la-liste-complete-des-nomines/"],
+    ozap: ["Puremédias", "https://www.ozap.com/actu/orelsan-aya-nakamura-david-guetta-la-liste-complete-des-nommes-pour-les-nrj-music-awards-2022/622307"],
+    bellanaij5: ["BellaNaija", "https://www.bellanaija.com/2022/10/burna-boy-rema-nrj-awards-2022/"],
+    notjustok3: ["NotJustOk", "https://notjustok.com/news/full-list-of-winners-at-afrimma-awards-2022/"],
+    primeja: ["Prime 9ja", "https://www.prime9ja.com.ng/2022/09/afrimma-2022-nominees-unveiled.html"],
+    nbcnewyor: ["NBC New York", "https://www.nbcnewyork.com/entertainment/entertainment-news/american-music-awards-2022-see-the-complete-list-of-winners/3965935/"],
+    okayafric2: ["OkayAfrica", "https://www.okayafrica.com/wizkid-wins-the-inaugural-afrobeats-award-at-the-amas/206395"],
+    etonline: ["Entertainment Tonight", "https://www.etonline.com/2022-bet-soul-train-awards-the-complete-winners-list-194847"],
+    notjustok4: ["NotJustOk", "https://notjustok.com/news/tems-ckay-fireboy-nominated-for-2022-soul-train-awards-see-full-list/"],
+    aeausa: ["African Entertainment Awards USA", "https://aeausa.net/press-release/8th-annual-african-entertainment-awards-usa-aeausa-2022-nomination-list/"],
+    musicinaf8: ["Music In Africa", "https://musicinafrica.net/fr/magazine/muzikol-music-awards-2021-qui-sont-les-artistes-nomines/"],
+    musicinaf9: ["Music In Africa", "https://musicinafrica.net/magazine/afrimas-2021-all-winners/"],
+    myjoyonli2: ["MyJoyOnline", "https://www.myjoyonline.com/gyakie-kidi-diana-hamilton-black-sherif-others-nominated-for-afrima-2021/"],
+    notjustok5: ["NotJustOk", "https://notjustok.com/news/see-the-full-list-of-winners-mobo-awards-2021/"],
+    citypeopl: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
+    citypeopl2: ["City People", "https://citypeopleonline.com/cpma2018-city-people-music-awards-nominees-list-out/"],
+  },
+  awards: [
+    {
+      ceremony: "The Headies",
+      results: [
+        { year: 2026, category: "Best Collaboration", work: "Body (Danz)", won: false, pending: true, from: ["bellanaij", "notjustok"] },
+        { year: 2023, category: "Best R&B Single", work: "Mmadu", won: false, from: ["theheadie"] },
+        { year: 2022, category: "Best Collaboration", work: "Beggie Beggie", won: false, from: ["theheadie2"] },
+        { year: 2022, category: "Best R&B Single", work: "Beggie Beggie", won: false, from: ["theheadie2"] },
+        { year: 2022, category: "Digital Artiste of the Year", won: false, from: ["theheadie3"] },
+      ],
+    },
+    {
+      ceremony: "All Africa Music Awards",
+      results: [
+        { year: 2023, category: "Artist of the Year", work: "Emiliana", won: false, from: ["okayafric", "notjustok2"] },
+        { year: 2023, category: "Best Artist, Duo or Group in African Pop", work: "Emiliana", won: false, from: ["okayafric", "notjustok2"] },
+        { year: 2023, category: "Producer of the Year", work: "Emiliana", won: false, from: ["okayafric", "notjustok2"] },
+        { year: 2021, category: "Most Promising African Artiste", work: "Felony", won: false, from: ["musicinaf9", "myjoyonli2"] },
+      ],
+    },
+    {
+      ceremony: "Soundcity MVP Awards",
+      results: [
+        { year: 2023, category: "Digital Artist of the Year", won: false, from: ["bellanaij2"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2023, category: "Best Viral Breakthrough Song", work: "Emiliana", won: false, from: ["desiblitz"] },
+      ],
+    },
+    {
+      ceremony: "iHeartRadio Music Awards",
+      results: [
+        { year: 2023, category: "Afrobeats Artist of the Year", won: false, from: ["iheartmed", "myjoyonli"] },
+      ],
+    },
+    {
+      ceremony: "Trace Awards",
+      results: [
+        { year: 2023, category: "Best Collaboration", work: "Trumpet", won: false, from: ["musicinaf"] },
+      ],
+    },
+    {
+      ceremony: "South African Music Awards",
+      results: [
+        { year: 2023, category: "Rest of Africa Award", work: "Sad Romance", won: false, from: ["musicinaf2"] },
+        { year: 2022, category: "Rest of Africa Award", work: "Boyfriend", won: false, from: ["musicinaf5"] },
+      ],
+    },
+    {
+      ceremony: "BRIT Awards",
+      results: [
+        { year: 2022, category: "International Song of the Year", work: "Love Nwantiti (Ah Ah Ah)", won: false, from: ["officialc", "nme"] },
+      ],
+    },
+    {
+      ceremony: "The Future Awards",
+      results: [
+        { year: 2022, category: "Prize for Music", won: false, from: ["bellanaij3"] },
+      ],
+    },
+    {
+      ceremony: "Global Music Awards Africa",
+      results: [
+        { year: 2022, category: "Afrobeat Artist of the Year", won: false, from: ["musicinaf3"] },
+        { year: 2022, category: "Afrobeat Song of the Year", won: false, from: ["musicinaf3"] },
+        { year: 2022, category: "Popular Song of the Year", won: false, from: ["musicinaf3"] },
+        { year: 2022, category: "Songwriter of the Year", won: false, from: ["musicinaf3"] },
+      ],
+    },
+    {
+      ceremony: "Ghana Music Awards",
+      results: [
+        { year: 2022, category: "Best African Artiste", won: false, from: ["musicinaf4"] },
+      ],
+    },
+    {
+      ceremony: "BMI London Awards",
+      results: [
+        { year: 2022, category: "Most Performed Songs", work: "Love Nwantiti (Remix)", won: true, from: ["thisdayli", "bellanaij4"] },
+      ],
+    },
+    {
+      ceremony: "Ghana Music Awards UK",
+      results: [
+        { year: 2022, category: "African Artist of the Year", won: false, from: ["musicinaf6"] },
+      ],
+    },
+    {
+      ceremony: "Uganda HiPipo Music Awards",
+      results: [
+        { year: 2022, category: "Africa’s Number One", won: false, from: ["musicinaf7"] },
+      ],
+    },
+    {
+      ceremony: "NRJ Music Awards",
+      results: [
+        { year: 2022, category: "Social Hit", work: "Emiliana", won: false, from: ["ozap", "bellanaij5"] },
+      ],
+    },
+    {
+      ceremony: "African Muzik Magazine Awards",
+      results: [
+        { year: 2022, category: "Crossing Boundaries with Music Award", won: false, from: ["notjustok3", "primeja"] },
+      ],
+    },
+    {
+      ceremony: "American Music Awards",
+      results: [
+        { year: 2022, category: "Favorite Afrobeats Artist", won: false, from: ["nbcnewyor", "okayafric2"] },
+      ],
+    },
+    {
+      ceremony: "Soul Train Music Awards",
+      results: [
+        { year: 2022, category: "Best New Artist", won: false, from: ["etonline", "notjustok4"] },
+      ],
+    },
+    {
+      ceremony: "African Entertainment Awards USA",
+      results: [
+        { year: 2022, category: "Artist of the Year", won: false, from: ["aeausa"] },
+        { year: 2022, category: "Best Collaboration", work: "WATAWI", won: false, from: ["aeausa"] },
+        { year: 2022, category: "Song of the Year", work: "Emiliana", won: false, from: ["aeausa"] },
+      ],
+    },
+    {
+      ceremony: "Muzikol Music Awards",
+      results: [
+        { year: 2021, category: "Best African Song", work: "Love Nwantiti", won: false, from: ["musicinaf8"] },
+        { year: 2021, category: "Biggest African Music Exporter", won: false, from: ["musicinaf8"] },
+      ],
+    },
+    {
+      ceremony: "MOBO Awards",
+      results: [
+        { year: 2021, category: "Best African Music Act", won: false, from: ["notjustok5"] },
+      ],
+    },
+    {
+      ceremony: "City People Music Awards",
+      results: [
+        { year: 2020, category: "Best Collaboration of the Year", work: "Love Nwantiti", won: false, from: ["citypeopl"] },
+        { year: 2018, category: "Best New Act of the Year", won: false, from: ["citypeopl2"] },
+      ],
+    },
+  ],
+  firsts: [
+    { kind: "history", date: "2025-12-10", claim: "First Nigerian artist with a solo song past a billion Spotify streams", source: ["MyJoyOnline", "https://www.myjoyonline.com/ckays-love-nwantiti-becomes-first-solo-nigerian-song-to-join-spotify-1-billion-club/"] },
+    { kind: "career", date: "2025-11-12", claim: "First No. 1 in Nigeria", source: ["TurnTable", "https://www.turntablecharts.com/news/1975"] },
+    { kind: "history", date: "2024-03-27", claim: "The most certified Nigerian song in the United States", source: ["Pulse Nigeria", "https://www.pulse.ng/story/ckays-love-nwantiti-is-now-8-times-platinum-in-the-united-states-2024072702095529901"] },
+    { kind: "history", date: "2022-03-29", claim: "First No. 1 of the Billboard U.S. Afrobeats Songs chart", source: ["Yahoo", "https://www.yahoo.com/entertainment/articles/11-trailblazing-achievements-african-artists-212608330.html"] },
+    { kind: "career", date: "2022-01-29", claim: "No. 1 on the UK’s Official Afrobeats Chart", source: ["Official Charts Company", "https://www.officialcharts.com/songs/ckay-emiliana/"] },
+    { kind: "career", date: "2022-01-25", claim: "First top five on Nigeria’s TurnTable chart", source: ["The NATIVE", "https://thenativemag.com/turntable-top-50-ckay-emiliana/"] },
+    { kind: "career", date: "2022-01-22", claim: "First No. 1 on American radio", source: ["Billboard", "https://radiox.cms.socastsrm.com/2022/01/20/ckay-claims-first-u-s-radio-no-1-with-love-nwantiti-on-rhythmic-airplay/"] },
+    { kind: "history", date: "2021-12-30", claim: "Spotify’s most-streamed African song of 2021", source: ["TurnTable", "https://www.turntablecharts.com/news/390"] },
+    { kind: "career", date: "2021-12-03", claim: "American television debut", source: ["NotJustOk", "https://notjustok.com/news/ckay-on-the-tonight-show-with-jimmy-fallon-video/"] },
+    { kind: "career", date: "2021-11", claim: "First BRIT Certified plaque", source: ["BellaNaija", "https://www.bellanaija.com/2021/11/ckay-brit-silver-plaque/"] },
+    { kind: "history", date: "2021-10-22", claim: "First African artist with 30 million monthly listeners on Spotify", source: ["NotJustOk", "https://notjustok.com/news/ckay-hits-30-million-listeners-on-spotify/"] },
+    { kind: "history", date: "2021-10-07", claim: "First African artist with 20 million monthly listeners on Spotify", source: ["NotJustOk", "https://notjustok.com/news/ckay-breaks-african-record-on-spotify/"] },
+    { kind: "career", date: "2021-10", claim: "First No. 1 on YouTube’s global songs chart", source: ["YouTube", "https://blog.youtube/creator-and-artist-stories/ckay-music-is-more-heart-than-science/"] },
+    { kind: "career", date: "2021-09-30", claim: "No. 1 on the UK’s Official Independent Singles Chart", source: ["Official Charts Company", "https://www.officialcharts.com/songs/ckay-love-nwantiti-ah-ah-ah/"] },
+    { kind: "career", date: "2021-09-27", claim: "First entry on the Billboard Hot 100", source: ["NotJustOk", "https://notjustok.com/news/ckay-become-spotify-afrobeats-act-with-most-listeners/"] },
+    { kind: "career", date: "2021-09-11", claim: "Most Shazamed song in the world", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-features/ckay-love-nwantinti-tik-tok-1231221/"] },
+  ],
+  albums: [
+    { title: "BANGER BOY", kind: "album", date: "2026-08-07", onBoard: ["BANGER BOY"], source: ["NotJustOk", "https://notjustok.com/news/ckay-confirms-title-and-release-date-on-3rd-studio-album/"] },
+    { title: "CKay the Second", kind: "album", date: "2025-06-13", source: ["NotJustOk", "https://notjustok.com/songs/ep/ckay-the-second-ep/"] },
+    { title: "EMOTIONS", kind: "album", date: "2024-10-18", onBoard: ["EMOTIONS"], source: ["NotJustOk", "https://notjustok.com/songs/albums/ckay-album-emotions/"] },
+    { title: "Sad Romance (Deluxe)", kind: "album", date: "2023-06-16", source: ["NotJustOk", "https://notjustok.com/songs/albums/ckay-sad-romance-deluxe/"] },
+    { title: "Sad Romance", kind: "album", date: "2022-09-23", onBoard: ["Sad Romance"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-ckay-shares-debut-album-sad-romance/"] },
+    { title: "Boyfriend", kind: "album", date: "2021-02-12", onBoard: ["Boyfriend"], source: ["BellaNaija", "https://www.bellanaija.com/2021/02/ckay-boyfriend-ep/"] },
+    { title: "CKay the First", kind: "album", date: "2019-08-30", onBoard: ["CKay The First"], source: ["NotJustOk", "https://notjustok.com/news/ckays-ep-ckay-the-first-surpasses-1-5-billion-streams/"] },
+    { title: "Who the F*ck Is CKay?", kind: "album", date: "2017-09-07", source: ["BellaNaija", "https://www.bellanaija.com/2017/09/ckay-drops-new-mixtape/"] },
+  ],
+  // By the rule in careers.ts: a plaque, a chart entry or 100 million Spotify streams.
+  songs: [
+    { title: "love nwantiti (North African Remix)", with: "ElGrandeToto", year: 2020, source: ["NotJustOk", "https://notjustok.com/songs/videos/ckay-love-nwantiti-north-african-remix-video/"] },
+    { title: "La La", with: "Davido", year: 2020, onBoard: ["La La"], source: ["BellaNaija", "https://www.bellanaija.com/2021/04/davido-ckay-la-la/"] },
+    { title: "love nwantiti (Remix)", with: "DJ Yo! and AX’EL", year: 2021, onBoard: ["love nwantiti (Remix) (ft. DJ Yo! & AX'EL)", "love nwantiti (Remix) (ft. ElGrande Toto)"], source: ["Kworb", "https://kworb.net/spotify/artist/048LktY5zMnakWq7PTtFrz_songs.html"] },
+    { title: "Beggie Beggie", with: "Ayra Starr", year: 2021, onBoard: ["Beggie Beggie"], source: ["BellaNaija", "https://www.bellanaija.com/2021/08/ayra-starr-beggie-beggie/"] },
+    { title: "By Your Side", with: "Blxckie", year: 2021, onBoard: ["By Your Side"], source: ["BellaNaija", "https://www.bellanaija.com/2021/12/ckay-emiliana-by-your-side/"] },
+    { title: "WATAWI", with: "Davido, Focalistic and Abidoza", year: 2022, onBoard: ["WATAWI"], source: ["Music In Africa", "https://musicinafrica.net/magazine/ckay-features-davido-focalistic-and-abidoza-new-single-watawi/"] },
+    { title: "Trumpet", with: "Olamide", year: 2023, onBoard: ["Trumpet (Olamide & CKay)"], source: ["NotJustOk", "https://notjustok.com/songs/olamide-ckay-trumpet/"] },
+    { title: "HALLELUJAH", with: "Blaqbonez", year: 2023, onBoard: ["HALLELUJAH"], source: ["BellaNaija", "https://www.bellanaija.com/2023/05/ckay-feat-blaqbonez-hallelujah/"] },
+    { title: "Wetin Be Love", with: "Joeboy", year: 2023, onBoard: ["Wetin Be Love"], source: ["BellaNaija", "https://www.bellanaija.com/2023/08/joeboy-wetin-be-love-ft-ckay/"] },
+    { title: "WAHALA", with: "Olamide", year: 2024, onBoard: ["Wahala"], source: ["NotJustOk", "https://notjustok.com/songs/ckay-olamide-wahala/"] },
+    { title: "ADDICTED", with: "The Cavemen.", year: 2024, onBoard: ["ADDICTED"], source: ["BellaNaija", "https://www.bellanaija.com/2024/11/ckay-addicted-music-video/"] },
+    { title: "BODY (danz)", with: "Mavo", year: 2025, onBoard: ["BODY (danz)"], source: ["NotJustOk", "https://notjustok.com/songs/ckay-mavo-body-danz/"] },
+    { title: "AFRICAN GIRLS", with: "Kidd Carder", year: 2026, onBoard: ["AFRICAN GIRLS"], source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-ckay-shares-african-girls-ft-kidd-carder/"] },
+  ],
+  moments: [
+    { date: "2026-01-28", claim: "No. 1 of TurnTable’s Annual Detty December Chart", source: ["TurnTable", "https://www.turntablecharts.com/news/2051"] },
+    { date: "2025-06-13", claim: "CKay the Second comes out through a partnership with AWAL", source: ["NotJustOk", "https://notjustok.com/songs/ep/ckay-the-second-ep/"] },
+    { date: "2025-04-18", claim: "Leaves Warner Music South Africa", source: ["NotJustOk", "https://notjustok.com/news/ckay-parts-ways-with-warner-music-south-africa/"] },
+    { date: "2024-10", claim: "It’s True, with Nora Fatehi, partly in Hindi", source: ["Rolling Stone India", "https://rollingstoneindia.com/ckay-nora-fatehi-new-song-its-true/amp"] },
+    { date: "2024-08", claim: "Launches Boyfrnd Music, a management and publishing company, with childhood friend Joseph Salubi", source: ["NotJustOk", "https://notjustok.com/news/ckay-and-joseph-salubi-launch-boyfriend-music-ltd-a-fresh-approach-to-music-publishing-management/"] },
+    { date: "2022-03", claim: "A case study in the IFPI’s Global Music Report 2022", source: ["IFPI", "https://www.ifpi.org/wp-content/uploads/2022/04/Artist_Case_Study-Ckay.pdf"] },
+    { date: "2021-09", claim: "A TikTok challenge carries love nwantiti round the world, two years after it came out", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-features/ckay-love-nwantinti-tik-tok-1231221/"] },
+    { date: "2021-08", claim: "Kiss Me Like You Miss Me in a new version with Payal Dev", source: ["The Tribune", "https://www.tribuneindia.com/news/entertainment/payal-dev-collaborates-with-international-artiste-ckay-for-a-romantic-track-300573/amp"] },
+    { date: "2020-11-27", claim: "Global deal with Warner Music South Africa", source: ["NotJustOk", "https://notjustok.com/news/afrobeat-rising-star-ckay-pens-global-deal-with-warner-music/"] },
+    { date: "2020-02-14", claim: "love nwantiti (Remix), with Joeboy and Kuami Eugene", source: ["NotJustOk", "https://notjustok.com/songs/videos/video-ckay-ft-joeboy-kuami-eugene-love-nwantiti-remix/"] },
+    { date: "2018-03", claim: "Container, the first hit as an artist", source: ["NotJustOk", "https://notjustok.com/article/interviews/ckay-honest-pop-music-avant-gardism-interview/"] },
+    { date: "2017-12-01", claim: "Produces M.I Abaga’s Your Father, with Dice Ailes", source: ["BellaNaija", "https://www.bellanaija.com/2017/12/new-music-m-i-your-father/"] },
+    { date: "2017-09", claim: "A podcast question, Who the f*ck is CKay?, trends, and becomes the title of the first EP", source: ["BellaNaija", "https://www.bellanaija.com/2017/09/ckay-drops-new-mixtape/"] },
+    { date: "2016-11-01", claim: "First official single, Nkechi Turn Up", source: ["BellaNaija", "https://www.bellanaija.com/2016/11/new-music-ckay-nkechi-turn-up/"] },
+    { date: "2016-08-29", claim: "Unveiled as a Chocolate City artist at a surprise party in Lagos", source: ["BellaNaija", "https://www.bellanaija.com/2016/09/chocolate-city-music-signs-multi-talented-artiste-producer-and-songwriter-ckay/"] },
+    { date: "2016", claim: "First heard as a singer, on The Box, with Pryse, from M.I Abaga’s Illegal Music 3", source: ["tooXclusive", "https://tooxclusive.com/songs/cbn-presents-ckay-pele-justin-bieber-cover/"] },
+    { date: "2015", claim: "First released work, as a producer: Third Mainland Bridge, by M.I Abaga and Moti Cakes", source: ["NotJustOk", "https://notjustok.com/news/ckay-to-perform-new-single-at-the-tonight-show/"] },
+    { date: "2015", claim: "Signs to M.I Abaga’s Loopy Music, which then joins Chocolate City", source: ["NotJustOk", "https://notjustok.com/news/ckay-to-perform-new-single-at-the-tonight-show/"] },
+    { date: "2014", claim: "Moves from Kaduna to Lagos, and joins Chocolate City early in 2015 as a production intern", source: ["BellaNaija", "https://www.bellanaija.com/2017/06/ckay-exclusive-interview-bn-music/"] },
+  ],
+  screen: [
+    { date: "2022-11-04", title: "Black Panther: Wakanda Forever", what: "soundtrack", source: ["MyJoyOnline", "https://www.myjoyonline.com/black-panther-wakanda-forever-tracklist-features-burna-boy-fireboy-tems-ckay-others/"] },
+    { date: "2022-07-23", title: "Vevo Ctrl", what: "live session", source: ["BellaNaija", "https://www.bellanaija.com/2022/07/ckay-emiliana-vevo-ctrl/"] },
+    { date: "2022-05-20", title: "Fine Tuned with Audiomack", what: "live session", source: ["BellaNaija", "https://www.bellanaija.com/2022/05/ckay-fine-tuned-with-audiomack/"] },
+    { date: "2021-12-03", title: "The Tonight Show Starring Jimmy Fallon", what: "performance", source: ["NotJustOk", "https://notjustok.com/news/ckay-on-the-tonight-show-with-jimmy-fallon-video/"] },
+    { date: "2021-12", title: "The Ones Who Keep Walking", what: "documentary", source: ["BellaNaija", "https://www.bellanaija.com/2021/12/jjw-keep-walking-campaign/"] },
+    { date: "2021-11-01", title: "Behind the Music: Love Nwantiti", what: "Chocolate City’s documentary on the song", source: ["NotJustOk", "https://notjustok.com/news/chocolate-city-video-documentary-for-ckay-love-nwantiti/"] },
+    { date: "2020-06-05", title: "Alien", what: "short film", source: ["BellaNaija", "https://www.bellanaija.com/2020/06/ckay-short-film-alien/"] },
+    { date: "2020-03-21", title: "The Ndani TGIF Show", what: "interview", source: ["BellaNaija", "https://www.bellanaija.com/2020/03/ndani-tgif-show-7/"] },
+  ],
+  deals: [
+    { date: "2023-09-21", brand: "Ralph Lauren Fragrances (Polo Oud)", claim: "Ralph Lauren Fragrances unveiled him in Lagos on 21 September 2023 as the face of Polo Oud", source: ["BellaNaija", "https://www.bellanaija.com/2023/09/ralph-lauren-polo-oud-unveil-ckay/"] },
+  ],
+  honours: [
+    { date: "2025-12-10", claim: "Spotify Billions Club", source: ["Pulse Nigeria", "https://www.pulse.ng/story/ckay-love-nwantiti-spotify-billion-2025121016385606904"] },
+    { date: "2025-09-23", claim: "Spotify’s top five Afrobeats artists in Latin America", source: ["tooXclusive", "https://tooxclusive.com/news/spotify-top-5-afrobeats-latin-america/"] },
+    { date: "2024-04-10", claim: "Cover of Deeds", source: ["NotJustOk", "https://notjustok.com/news/ckay-chats-with-deeds-magazine-about-his-next-album/"] },
+    { date: "2023-02", claim: "100 Most Influential Young Africans of 2022, Avance Media", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
+    { date: "2022-10-10", claim: "Cover of Moziak", source: ["BellaNaija", "https://www.bellanaija.com/2022/10/ckay-moziak-magazine/"] },
+    { date: "2022-08", claim: "Boomplay’s Golden Club", source: ["Cool FM", "https://www.coolfm.ng/news/editorial/ckay-hits-100-million-streams-on-boomplay"] },
+    { date: "2022-05-11", claim: "TIME Next Generation Leader", source: ["TIME", "https://time.com/6175735/next-generation-leaders-2022"] },
+    { date: "2022-01-12", claim: "Wonderland’s Ones to Watch for 2022", source: ["Wonderland", "https://www.wonderlandmagazine.com/2022/01/12/one-to-watch-ckay/"] },
+    { date: "2021-12-30", claim: "TurnTable’s Global Nigerian Song of the Year", source: ["TurnTable", "https://www.turntablecharts.com/news/390"] },
+    { date: "2021-12-30", claim: "TurnTable’s Global Nigerian Artiste of the Year", source: ["TurnTable", "https://www.turntablecharts.com/news/390"] },
+    { date: "2021-12-13", claim: "TikTok’s Emerging Artists of 2021", source: ["NotJustOk", "https://notjustok.com/news/ckay-and-amaarae-make-tiktok-emerging-artists-list/"] },
+    { date: "2021-12-07", claim: "Cover of Equate magazine", source: ["NotJustOk", "https://notjustok.com/news/ckay-on-rise-of-afrobeats-in-equate-magazine/"] },
+    { date: "2021-12-05", claim: "Cover of Guardian Life", source: ["NotJustOk", "https://notjustok.com/news/ckay-covers-guardian-life-magazine/"] },
+    { date: "2021-11-03", claim: "Billboard Chartbreaker", source: ["BellaNaija", "https://www.bellanaija.com/2021/11/ckay-is-billboards-november-chartbreaker-thanks-to-his-2019-song-love-nwantiti/"] },
+    { date: "2021-10-21", claim: "#YouTubeBlack Voices Music Class of 2022", source: ["YouTube", "https://blog.youtube/news-and-events/meet-youtubeblack-voices-music-class-2022/"] },
+  ],
+};
