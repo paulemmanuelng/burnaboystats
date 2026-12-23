@@ -12,7 +12,8 @@ import { FILE, RECIPE_FILE, artistDays, changedPages, format, named, rebuild, sa
 const HELP = `npx tsx scripts/build-page-dates.mjs
     Run it after a figure changed: an award added, moved up, taken off or
     confirmed by a register, a title corrected, a body's levels changed, an
-    artist or a country added. Each page whose figures changed takes today's
+    artist or a country added, or a chart row or an award win added, which a
+    comparison's answers count. Each page whose figures changed takes today's
     date (London's); every other page keeps the date it has. Commit
     ${FILE} with the change.
 

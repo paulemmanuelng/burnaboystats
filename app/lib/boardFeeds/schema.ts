@@ -760,7 +760,8 @@ const compareData = obj({
     includeNigeria: bool,
   }),
   canonical: str,
-  seo,
+  // A comparison whose words count charts has a second title without Billboard's.
+  seo: obj({ ...seoProps, withoutBillboard: obj({ title: str, description: str }) }, ["dataset", "withoutBillboard"]),
   crumbs: obj({ trail: arr(obj({ name: str, path: str })), back: obj({ label: str, path: str }) }),
   modes: arr(obj({ key: oneOfValues("songs", "albums", "artists", "country"), long: str, short: str, current: bool, href: str })),
   picker: nullable(
@@ -837,7 +838,10 @@ const compareData = obj({
   featured: arr(obj({ slug: str, a: str, b: str, label: str, href: str })),
   country: { anyOf: [{ type: "null" }, countryIndex, countryBoard] },
   share: nullable(obj({ title: str, sub: str, totals: arr(int), scope: str })),
-});
+  // The questions a comparison's own address answers; none in any other state.
+  faqs: arr(obj({ q: str, a: bb(str) })),
+  faqLinks: arr(obj({ label: str, href: str })),
+}, ["faqLinks"]);
 
 // ── S1c: /methodology's facts ───────────────────────────────────────────────
 

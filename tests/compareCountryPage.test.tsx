@@ -18,7 +18,10 @@ vi.mock("next/link", () => ({
 }));
 
 import ComparePage from "../app/compare/page";
-import { certCountryCodes, countrySlug, priceCountry } from "../app/lib/certCountry";
+import styles from "../app/compare/compare.module.css";
+import { certCountryCodes, countryLead, countrySlug, priceCountry } from "../app/lib/certCountry";
+import { comparableArtists } from "../app/lib/certUnits";
+import { numberWord } from "../app/lib/homeData";
 
 /**
  * /compare in country mode, rendered off the query string the way the server
@@ -38,7 +41,7 @@ describe("a country board", () => {
     const board = priceCountry("CA");
     const h = await html({ mode: "country", country: "canada" });
     const t = text(h);
-    expect(t).toContain("Certified units in Canada");
+    expect(t).toContain("Afrobeats certifications in Canada");
     expect(t).toContain(fmt(board.units));
     for (const line of board.lines) {
       expect(t, line.artist.name).toContain(line.artist.name);
@@ -50,7 +53,7 @@ describe("a country board", () => {
 
   it("names the country the way it reads in a sentence — 'in the United States', not 'in United States'", async () => {
     const t = text(await html({ mode: "country", country: "united-states" }));
-    expect(t).toContain("Certified units in the United States");
+    expect(t).toContain("Afrobeats certifications in the United States");
     expect(t).not.toMatch(/\bin United States\b/);
     expect(t).not.toMatch(/\bin Netherlands\b/);
   });
@@ -175,17 +178,27 @@ describe("country mode renders one page, not two", () => {
       { mode: "country", country: "canada", a: "burna-boy", b: "wizkid" },
       { mode: "country", country: "canada", a: "burna-boy", b: "burna-boy" },
     ]) {
-      const t = text(await html(sp));
+      const h = await html(sp);
+      const t = text(h);
       const where = JSON.stringify(sp);
-      expect(t, where).toContain("Certified units in Canada");
+      expect(t, where).toContain("Afrobeats certifications in Canada");
       expect(t, where).not.toContain("leads by at least");
       expect(t, where).not.toContain("on both sides");
       expect(t, where).not.toContain("The country-by-country table appears");
       // one headline figure on the page: the country's. Counted above "How
       // this is counted", the page's last block, whose paragraph says what
       // "at least" means (J2-8) — prose, not a figure — and below any
-      // comparison that might stack under the board.
-      expect(t.slice(0, t.lastIndexOf("How this is counted")).match(/at least/g)?.length ?? 0, where).toBeLessThan(3);
+      // comparison that might stack under the board. The intro is out of the
+      // count: since 23 Dec 2026 it says who leads and who is next, with the
+      // figures the table gives them.
+      const page = document.createElement("div");
+      page.innerHTML = h;
+      const intros = page.querySelectorAll(`.${styles.lede}`);
+      expect(intros.length, where).toBe(1);
+      expect(intros[0].textContent, where).toContain(countryLead(priceCountry("CA"), numberWord(comparableArtists.length).toLowerCase())!);
+      intros[0].remove();
+      const rest = text(page.innerHTML);
+      expect(rest.slice(0, rest.lastIndexOf("How this is counted")).match(/at least/g)?.length ?? 0, where).toBe(1);
       // and the mode's own control is still there
       expect(t, where).toContain("every cert held");
     }
