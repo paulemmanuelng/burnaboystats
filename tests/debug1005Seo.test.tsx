@@ -70,10 +70,11 @@ describe("a page that prints chart rows is dated no earlier than the chart sweep
     for (const a of swept) expect(chartPageStamp(a), a.slug).toBe([pageStamp(a), AFROBEATS_LAST_CHART_SWEEP].sort().at(-1));
   });
 
-  it("the sitemap dates both pages by it, and the artist's page by new words too, for every artist whose pages print chart rows", () => {
+  it("the sitemap dates both pages by it, and each by its own new words too, for every artist whose pages print chart rows", () => {
     for (const a of swept.filter((x) => x.charts.length > 0)) {
-      expect(lastmod(`/afrobeats/${a.slug}/charts`), a.slug).toBe(chartPageStamp(a));
-      // The artist's page also answers questions: new words date it too (22 Dec 2026).
+      // Both pages also answer questions: new words date them too, the artist's
+      // since 22 Dec 2026 and the charts page since 23 Dec.
+      expect(lastmod(`/afrobeats/${a.slug}/charts`), a.slug).toBe([chartPageStamp(a), PAGE_WORDS_ON.charts].sort().at(-1));
       expect(lastmod(`/afrobeats/${a.slug}`), a.slug).toBe([chartPageStamp(a), PAGE_WORDS_ON.artists].sort().at(-1));
       expect(chartPageStamp(a) >= AFROBEATS_LAST_CHART_SWEEP, a.slug).toBe(true);
     }

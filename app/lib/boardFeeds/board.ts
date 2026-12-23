@@ -31,6 +31,7 @@ import { certCountryCodes, countrySlug } from "../certCountry";
 import { careerFor } from "../../data/careers";
 import { careerPartsOf, type CareerPart } from "../careerRecords";
 import { careerDay } from "../pageDates";
+import { boardPageFaqs } from "./pageFaqs";
 import {
   abs,
   artistHref,
@@ -319,6 +320,7 @@ export function boardFeed() {
       },
       provenanceTile: provenanceTileSentence(),
       liveNote: LIVE_CADENCE_NOTE,
+      faqs: boardPageFaqs(rows),
       seo: {
         title: BOARD_TITLE,
         description: boardDescription(rows.all),

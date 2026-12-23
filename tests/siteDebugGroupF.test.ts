@@ -9,6 +9,7 @@ import sitemap from "../app/sitemap";
 import { siteUrl } from "../app/site";
 import { liveChartsBuiltAt, liveCharts } from "../app/data/liveCharts";
 import { LIVE_BOARDS } from "../app/data/liveBoards";
+import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { cleanQuery } from "../app/lib/searchQuery";
 import { searchDocs } from "../app/lib/searchIndex";
 import { signEmail, verifyEmail } from "../app/lib/subscribeToken";
@@ -106,7 +107,10 @@ describe("F-12: no date is stamped ahead of the thing it dates", () => {
       const feedDay = updates
         .filter((u) => u.href === path || u.href.startsWith(`${path}/`))
         .map((u) => Date.parse(`${u.date}T00:00:00Z`));
-      expect(said, path).toBe(Math.max(Date.parse(builtAt), ...feedDay));
+      // A board artist's live page also answers questions, so the day every one
+      // of them got new words may win too (23 Dec 2026); /live-charts asks none.
+      const wordsDay = path === "/live-charts" ? [] : [Date.parse(`${PAGE_WORDS_ON.live}T00:00:00Z`)];
+      expect(said, path).toBe(Math.max(Date.parse(builtAt), ...feedDay, ...wordsDay));
     }
   });
 
