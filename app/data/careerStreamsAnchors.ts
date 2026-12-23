@@ -4,7 +4,9 @@ import rows from "./careerStreamsAnchors.json";
  * ChartMasters' Spotify total for each artist with Career Records, read in
  * Paul's ChartMasters account (18 Dec 2026: "fix all with chartmaster stream
  * count"). ChartMasters counts every song an artist is credited on; kworb's
- * page lists fewer. Song for song the two agree, and ChartMasters' figures
+ * page lists fewer, though it can list a song twice under two track ids
+ * (MOLIY's Sad Girlz Luv Money remix, 23 Dec 2026), and then its total is the
+ * higher one. Song for song the two agree, and ChartMasters' figures
  * "through" a day match kworb's page stamped the next day (Rema, 18 Dec:
  * eleven songs equal to the stream).
  *
