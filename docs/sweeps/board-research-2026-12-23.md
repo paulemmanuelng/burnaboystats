@@ -90,6 +90,7 @@ Read on 22 and 23 December 2026: every ceremony, show, first and honour of his c
 - `app/data/awards.ts`: the nominations, wins and corrections, each ceremony's sources over its rows. `noResult` marks a nomination whose result was never published; it is in no strike rate.
 - `app/data/tours.ts`: the nights of his tours, the festivals he headlined, his own concerts and his other festivals and guest spots, each over its report. A night counts as played only where a report says so; announced nights nobody reported are not listed.
 - `app/data/firsts.ts` and the honours in `awards.ts`: the claim in the source's own words, or the list it stood on.
+- `app/data/certifications.ts`: "Dai Dai", 2× Platinum in South Africa, from the 2× PLATINUM column of Sony Music's own World Cup plaque, by the owner's ruling of 23 December 2026. South Africa's register was last searched under his name on 2 October 2026 and does not list it, so the row counts as read off the register. "Ke Star (Remix)", on another plaque, stays out until its issuer is known.
 
 | Release | Chart | Peak | When | Read at |
 | --- | --- | --- | --- | --- |
