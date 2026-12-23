@@ -15,7 +15,7 @@
  */
 
 import {
-  AFROBEATS_LAST_FULL_SWEEP,
+  registersReadOn,
   certCount,
   certProvenance,
   chartEntries,
@@ -64,7 +64,7 @@ import { compareWithLinks } from "../comparePairs";
 import { FAQ_PEER, outsideNigeria } from "../headToHead";
 import { showsHrefFor } from "../showsBoard";
 import { LIVE_CADENCE_ADVERB } from "../liveChartMeta";
-import { registersVerifiedOf, withLatestRead } from "../boardCadence";
+import { bothRead, registersVerifiedOf, withLatestRead } from "../boardCadence";
 import { BURNA_BOY_ID } from "../seo";
 import { careerFor } from "../../data/careers";
 import { careerTotals } from "../careerRecords";
@@ -304,7 +304,9 @@ export function artistFeed(slug: string) {
   const career = records ? careerTotals(records) : null;
   const hasCharts = a.charts.length > 0;
   const rival = a.swept ? opponentByBoard(a) : null;
-  const fullSweep: Dated = dated(AFROBEATS_LAST_FULL_SWEEP);
+  // The day all of this artist's registers were read: the board's full sweep, or
+  // the day the artist joined where that is later (23 Dec 2026).
+  const fullSweep: Dated = dated(registersReadOn(a.slug));
   // Not the head-to-head's rival: Burna Boy is in Wizkid's FAQ alone (Paul,
   // 12 Dec 2026), so the question asks about the artist's FAQ peer.
   const peer = a.swept ? faqPeerByBoard(a) : null;
@@ -402,7 +404,7 @@ export function artistFeed(slug: string) {
         ? {
             self: { total: certCount(a), countries: countryCount(a), no1s: twin(a, chartNo1s) },
             opponent: { artist: artistRef(rival), total: certCount(rival), countries: countryCount(rival), no1s: twin(rival, chartNo1s) },
-            note: `Both are read at source; the last full board sweep re-read every register on ${fullSweep.long}.`,
+            note: bothRead(a, rival),
           }
         : null,
       compareWith: compareWithLinks(a.slug).map((c) => ({ slug: c.slug, name: c.name, href: faveiqPath(c.href) })),

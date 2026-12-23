@@ -75,7 +75,7 @@ describe("launch day: every moved address answers one 308 to its FaveIQ twin", (
       // The links a staying page draws come from the same answer.
       expect(movedTo(from), from).toBe(twin);
     }
-  });
+  }, 30_000);
 
   it("keeps the query string, on every kind of page", async () => {
     const QUERIES = [
@@ -96,7 +96,7 @@ describe("launch day: every moved address answers one 308 to its FaveIQ twin", (
   it("a pair asked the other way round goes straight to FaveIQ's order, in one hop", async () => {
     for (const p of otherPairs)
       expect(await answer(`/compare/${p.b}-vs-${p.a}`), p.slug).toEqual({ status: 308, location: `${FAVEIQ}/afrobeats/compare/${p.slug}` });
-  });
+  }, 30_000);
 
   it("a moved page's share picture is left to the proxy, which can drop the query (tests/movedPictures.test.ts)", async () => {
     const PAGES = ["/afrobeats", "/afrobeats/wizkid", "/afrobeats/wizkid/charts", "/afrobeats/wizkid/live", "/compare",

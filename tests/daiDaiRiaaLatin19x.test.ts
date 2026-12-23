@@ -128,6 +128,8 @@ describe("Dai Dai's 19× Platino on /compare", () => {
     expect(latin.lines.map((l) => [l.artist.slug, l.units])).toEqual([
       ["burna-boy", UNITS],
       ["ayra-starr", 16 * PLATINO],
+      // Como un bebé (5×) and Arcoíris, 23 Dec 2026.
+      ["mr-eazi", 6 * PLATINO],
       ["rema", 2 * PLATINO],
     ]);
   });

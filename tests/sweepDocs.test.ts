@@ -47,7 +47,6 @@ const DOCUMENTED_ENTRY_DIVERGENCES: Record<string, { doc: number; data: number; 
   "ayra-starr": { doc: 111, data: 113, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   ckay: { doc: 70, data: 76, why: "6 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   davido: { doc: 146, data: 151, why: "5 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
-  oxlade: { doc: 32, data: 34, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "seyi-vibez": { doc: 129, data: 130, why: "1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   tems: { doc: 138, data: 140, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   tyla: { doc: 187, data: 188, why: "1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },

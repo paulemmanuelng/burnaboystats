@@ -11,13 +11,13 @@ holding nothing is a **proven zero**; a register that could not be read is a
 
 Moliy Ama Montgomery, Ghana. Bodies print "MOLIY" and "Moliy"; the credit is searched in both spellings. Ghana has no body that certifies records, so there is no home register to read: Nigeria is a foreign market here, like every other country.
 
-## Total: **9 certifications**
+## Total: **10 certifications**
 
-**Country split:** US + CA + NZ + UK + FR + GR = 2 + 1 + 2 + 1 + 2 + 1 = **9** ✓
+**Country split:** US + CA + NZ + UK + FR + GR = 2 + 1 + 2 + 2 + 2 + 1 = **10** ✓
 
-**Tier split:** Platinum + Gold = 5 + 4 = **9** ✓
+**Tier split:** Platinum + Gold = 6 + 4 = **10** ✓
 
-2 releases carry them, all singles.
+3 releases carry them, all singles.
 
 ## Nigeria — nothing in what TCSN publishes
 
@@ -36,9 +36,12 @@ TCSN's archived capture of 21 February 2026 (2,477 rows, the full register) and 
 | 🇳🇿 NZ | RMNZ | `Shake It To The Max (Fly) (Remix)` — `MOLIY, Silent Addy, Skillibeng And Shenseea` | Platinum | 29 October 2026 | the singles table: Gold on 29 August 2025, then `Plat x1` |
 | 🇺🇸 US | RIAA | `SHAKE IT TO THE MAX (FLY) (REMIX)` — `MOLIY, SHENSEEA, SKILLIBENG, SILENT ADDY` | Gold | 23 February 2026 | RIAA's search on "moliy": two awards, this one and SAD GIRLZ LUV MONEY |
 | 🇬🇷 GR | IFPI Greece | `Shake It To The Max (FLY) - Remix` — `MOLIY, Skillibeng, Shenseea` | Gold | no date printed | the badge `G` on IFPI Greece's own weekly list of international digital singles, week 30 of 2025, in the Internet Archive's copy: the body overwrites the page each week and prints a badge only while a song charts |
+| 🇬🇧 UK | BPI | `SHAKE IT TO THE MAX (FLY)` — `MOLIY & SILENT ADDY` | Platinum | 29 May 2026 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it. The card names the original, without the remix's guests, as the UK and Irish charts do, so the plaque is filed under the original |
 
 ## What was read, and what still waits
 
-**Read, and holding nothing more:** RIAA (standard and Latin), Music Canada, RMNZ (singles and albums), SNEP, Promusicae, IFPI Danmark and TCSN.
+**Read, and holding nothing more:** RIAA (standard and Latin), Music Canada, RMNZ (singles and albums), SNEP, Promusicae, IFPI Danmark and TCSN; and the BPI, by the owner on 23 December 2026: its search shows two cards under this name, both above.
 
-**Gaps, never to be read as zeros:** the BPI, RiSA, FIMI, ARIA's lists after 2021 and AFP's cards are read by hand only (each bars bots, or a ruling keeps agents away), Ultratop and BVMI refuse a script, and Music Canada was searched for this name. By hand first: Shake It To The Max (FLY) in the BPI's register, in AFP's card lists (Portugal) and at TOSAC; SAD GIRLZ LUV MONEY at AFP.
+**Australia:** ARIA's lists, every year from 1990 and every month to November 2026, in the owner's own copies (73 files), read on 23 December 2026 for this name and its songs, and hold nothing.
+
+**Gaps, never to be read as zeros:** RiSA, FIMI and AFP's cards are read by hand only (each bars bots, or a ruling keeps agents away), Ultratop and BVMI refuse a script, and Music Canada was searched for this name. By hand first: both songs in AFP's lists and cards (Portugal), and Shake It To The Max at RiSA.

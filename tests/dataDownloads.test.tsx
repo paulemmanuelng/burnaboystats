@@ -530,7 +530,9 @@ describe("register_url links only a register that can show the plaque", () => {
     // rows ("Fem", "Raindance", "With You") do.
     // Since 21 Dec 2026, Wizkid's "One Dance" in Finland, IFPI Finland's own
     // certificate: the body's archive ends with 2015, so its row links nothing.
-    const announced = new Set(["Wizkid|One Dance|FI", "Tyla|Tyla|FR", "Ayra Starr|No Love|FR", "Tems|Raindance|NG", "Davido|With You|NG", "Omah Lay|With You|NG", "Davido|Fem|NG", "Davido|B4 B4|NG", "Davido|Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)|NG", "BNXN|Back Outside|NG", "BNXN|The Game Needs Us - EP|NG", "Ayra Starr|treat u right|NG", "Asake|Work of Art|NG", "Asake|Mr. Money With The Vibe|NG"]);
+    // Since 23 Dec 2026, eight more from TurnTable's own articles: five of 2024 the
+    // register never listed, and three of ODUMODUBLVCK's.
+    const announced = new Set(["BNXN|RnB|NG", "Seyi Vibez|Vibez Incorporation Mixtape, Vol. 1|NG", "Victony|Outlaw|NG", "Kizz Daniel|TZA - EP|NG", "Ruger|RnB|NG", "ODUMODUBLVCK|THE MACHINE IS COMING|NG", "ODUMODUBLVCK|INDUSTRY MACHINE (album)|NG", "ODUMODUBLVCK|MOTION SICKNESS|NG", "Wizkid|One Dance|FI", "Tyla|Tyla|FR", "Ayra Starr|No Love|FR", "Tems|Raindance|NG", "Davido|With You|NG", "Omah Lay|With You|NG", "Davido|Fem|NG", "Davido|B4 B4|NG", "Davido|Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)|NG", "BNXN|Back Outside|NG", "BNXN|The Game Needs Us - EP|NG", "Ayra Starr|treat u right|NG", "Asake|Work of Art|NG", "Asake|Mr. Money With The Vibe|NG"]);
     // Turkey has no register: its body is the label that issues its plaques,
     // so the "other issuer" test below cannot see that Dai Dai's Diamond is a
     // label plaque — its `source` says so, and it links nothing (7 Oct 2026).
@@ -582,6 +584,9 @@ describe("source says what each plaque was read from (PR #400 review)", () => {
         // TurnTable's own articles, counted as TCSN's announcement (Paul's
         // ruling, 14 Nov 2026): nine records, "With You" on two boards; and
         // Davido's "Nakupenda" 2× Platinum since 18 Dec 2026 (article of 23 Nov).
+        // Eight more since 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md and
+        // odumodublvck-certifications-v1.md).
+        ...["BNXN|RnB", "Seyi Vibez|Vibez Incorporation Mixtape, Vol. 1", "Victony|Outlaw", "Kizz Daniel|TZA - EP", "Ruger|RnB", "ODUMODUBLVCK|THE MACHINE IS COMING", "ODUMODUBLVCK|INDUSTRY MACHINE (album)", "ODUMODUBLVCK|MOTION SICKNESS"].map((k) => `${k}|NG|announcement`),
         ...["Tems|Raindance", "Davido|With You", "Omah Lay|With You", "Davido|Fem", "Davido|B4 B4", "Davido|Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)", "BNXN|Back Outside", "BNXN|The Game Needs Us - EP", "Ayra Starr|treat u right", "Asake|Work of Art", "Asake|Mr. Money With The Vibe"].map((x) => `${x}|NG|announcement`),
         ...["Tyla", "Water", "Push 2 Start", "Truth or Dare", "Jump", "Art", "No.1", "Safer", "Water (Remix) (ft. Travis Scott)", "Chanel", "Is It", "She Did It Again", "That Girl", "Is It Love"].map(
           (t) => `Tyla|${t}|ZA|label`,
@@ -640,10 +645,11 @@ describe("awards: the description and the values agree", () => {
   it("/api/v1/awards says what ITS rows do, and points to the file that splits them", async () => {
     const res = await json(awardsJson());
     // The JSON carries `won` alone — no result field to separate a loss from a
-    // pending one — so it must say it does not, and not that nothing can.
+    // pending one, or from one whose result was never published (23 Dec 2026) — so
+    // it must say it does not, and not that nothing can.
     expect(res.data.nominations.every((n: any) => !("result" in n))).toBe(true);
     expect(res.description).not.toContain("the dataset does not distinguish them");
-    expect(res.description).toContain("this endpoint does not separate the two");
+    expect(res.description).toContain("this endpoint does not separate them");
     expect(res.description).toContain(downloadBySlug("awards").path);
   });
 });

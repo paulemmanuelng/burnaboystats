@@ -207,25 +207,28 @@ describe("a separately-priced programme is its own line (Paul, 23 Sep 2026)", ()
     // lines; 43 RECORDS since 4 Oct 2026, because Essence (Wizkid, Tems),
     // Ginger (Wizkid, Burna Boy), Mood (Wizkid, BNXN) and Bandana (Fireboy DML,
     // Asake) are each one RIAA plaque on two lines. 48 lines and 44 records
-    // since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA, 5 Nov 2026).
-    expect(riaa.lines.reduce((n, l) => n + l.plaques, 0)).toBe(48);
-    expect(riaa.plaques).toBe(44);
+    // since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA, 5 Nov 2026). 51
+    // lines and 46 records since 23 Dec 2026: "SAD GIRLZ LUV MONEY" (Amaarae and
+    // MOLIY, one plaque) and MOLIY's "Shake It To The Max (FLY) (Remix)".
+    expect(riaa.lines.reduce((n, l) => n + l.plaques, 0)).toBe(51);
+    expect(riaa.plaques).toBe(46);
     expect(
       riaa.records.filter((r) => r.holders.length > 1).map((r) => r.plaque.title).sort(),
-    ).toEqual(["Bandana", "Essence", "Ginger", "Mood"]);
-    expect(latin.plaques).toBe(3);
-    // 1,140,000 (Dai Dai 19×) + 960,000 (Santa 16×) + 120,000 (Bubalu 2×).
-    expect(latin.units).toBe(2_220_000);
+    ).toEqual(["Bandana", "Essence", "Ginger", "Mood", "SAD GIRLZ LUV MONEY"]);
+    expect(latin.plaques).toBe(5);
+    // 1,140,000 (Dai Dai 19×) + 960,000 (Santa 16×) + 120,000 (Bubalu 2×), and
+    // since 23 Dec 2026 300,000 (Como un bebé 5×) + 60,000 (Arcoíris), Mr Eazi's.
+    expect(latin.units).toBe(2_580_000);
     expect(latin.single?.platinum).toBe(60_000);
     expect(riaa.single?.platinum).toBe(1_000_000);
     // The country's own figures are the programmes' sum, and its artist count
     // counts a person once however many programmes certified them.
     expect(us.units).toBe(riaa.units + latin.units);
     expect(us.plaques).toBe(riaa.plaques + latin.plaques);
-    expect(us.artists).toBe(15);
+    expect(us.artists).toBe(18); // 15 until 23 Dec 2026: + Amaarae, MOLIY and Mr Eazi
     // 18 since 11 Nov 2026: Ayra Starr now has a line on both programmes;
-    // she was already counted once among the 15 artists.
-    expect(riaa.lines.length + latin.lines.length).toBe(18);
+    // she was already counted once among the 15 artists. 21 since 23 Dec 2026.
+    expect(riaa.lines.length + latin.lines.length).toBe(21);
     for (const code of certCountryCodes().filter((c) => c !== "US")) {
       expect(priceCountry(code, OPTS).programs.length, code).toBe(1);
     }

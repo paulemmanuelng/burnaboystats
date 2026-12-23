@@ -144,6 +144,7 @@ export function outsideNigeria(a: { country: string; releases: readonly { certs:
 }
 
 export interface Opponent {
+  slug: string;
   name: string;
   href: string;
   total: number;
@@ -174,6 +175,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
 
   if (slug === "burna-boy") {
     return {
+      slug: "burna-boy",
       name: "Burna Boy",
       href: "/certifications",
       total: totalAwards(),
@@ -190,6 +192,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
   if (!o || !o.swept) return null;
 
   return {
+    slug: o.slug,
     name: o.name,
     href: `/afrobeats/${o.slug}`,
     total: certCount(o),

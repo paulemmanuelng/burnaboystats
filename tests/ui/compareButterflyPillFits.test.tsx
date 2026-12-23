@@ -175,7 +175,7 @@ describe("the phone model: every run fits its half-column at 320 and 375", () =>
     expect(all.some((p) => p.runs.join(" ") === "4× Platinum + Gold")).toBe(true); // MX, Wizkid
     expect(all.some((p) => p.tail === "‡ Sony Music Africa")).toBe(true); // ZA, Burna Boy
     expect(all.some((p) => p.tailWords.join(" ") === "† Epic Records")).toBe(true); // TR, Tyla
-    expect(all.some((p) => p.count === "102 certs")).toBe(true); // NG, Seyi Vibez
+    expect(all.some((p) => p.count === "103 certs")).toBe(true); // NG, Seyi Vibez (102 until 23 Dec 2026)
   });
 });
 

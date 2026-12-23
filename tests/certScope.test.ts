@@ -496,7 +496,9 @@ describe("every view, pinned per artist", () => {
     "black-sherif": { all: [25, 1], homeOff: [25, 1], featOff: [22, 1], bothOff: [22, 1] },
     // 14 Nov 2026: + "Back Outside" (a lead single) and the EP "The Game Needs Us",
     // both Nigerian (TurnTable's own article, Paul's ruling), so the home-off views hold.
-    bnxn: { all: [67, 6], homeOff: [10, 5], featOff: [56, 6], bothOff: [6, 5] },
+    // 23 Dec 2026: + "RnB" NG Silver (with Ruger, a lead) and "Bling" NG Gold (Blaqbonez's
+    // song, a feature; the register misprints the credit), both at home.
+    bnxn: { all: [69, 6], homeOff: [10, 5], featOff: [57, 6], bothOff: [6, 5] },
     "tiwa-savage": { all: [12, 2], homeOff: [1, 1], featOff: [10, 1], bothOff: [0, 0] },
   };
   const VIEWS = { all: ALL_VIEW, homeOff: INTL, featOff: LEAD, bothOff: BOTH } as const;

@@ -1,6 +1,6 @@
 # The Board research: chart rows, 23 Dec 2026
 
-**Read:** the national charts' own pages, issue by issue, and the national chart sites of the Hung Medien group, for every artist on the Board but Burna Boy, on 22 December 2026. A row is here only where the page was opened and showed the song, the artist and the peak.
+**Read:** the national charts' own pages, issue by issue, and the national chart sites of the Hung Medien group, for every artist on the Board, on 22 December 2026 (Burna Boy's own section is at the end). A row is here only where the page was opened and showed the song, the artist and the peak.
 
 **Rules:** those of every sweep before it: one entry per country per release, on the country's principal national singles or albums chart; a peak is changed only where the chart shows a better one.
 
@@ -57,7 +57,7 @@ TurnTable's rows that `turntable-refresh-2026-12-18.md` held until each had its 
 | Asake | Playtime | Official Nigeria Top 100 | 87 |
 | Seyi Vibez | Ndu Ka Aku | Official Nigeria Top 100 | 58 |
 
-Burna Boy's two ("Bigger" and "Twice as Tall") still wait for his next sweep.
+Burna Boy's two ("Bigger" and "Twice as Tall") are in his own section below.
 
 ## Totals this moves
 
@@ -76,3 +76,30 @@ Burna Boy's two ("Bigger" and "Twice as Tall") still wait for his next sweep.
 | Tyla | 187 → 188 | 52 | 3 |
 | Victony | 56 | 7 | 1 → 2 |
 | Wizkid | 240 → 242 | 33 | 25 → 26 |
+
+## Burna Boy's own pages
+
+Read on 22 and 23 December 2026: every ceremony, show, first and honour of his career that the site did not have, each from the body's own page or a report that names him.
+
+- `app/data/charts.ts`: 384 chart entries become ['| First African artist to sell out State Farm Arena, Atlanta | https://www.qed.ng/burna-boy-beats-wizkid-davido-as-first-african-artiste-to-sell-out-state-farm-arena-in-atlanta/ | Burna Boy becomes the first African artiste to sell out the State Farm Arena |', "| First Nigerian artist to sell out Dublin's 3Arena | https://www.bellanaija.com/2022/03/burna-boy-concert-3arena/ | becoming the first Nigerian artist to sell out the 13,000-capacity arena |", '| First Nigerian artist to sell out the Accor Arena in Paris twice | https://guardian.ng/saturday-magazine/burna-boy-becomes-first-nigerian-artiste-to-sell-out-accor-arena-twice/ | the first Nigerian artiste to sell out the 20,300-capacity stadium in Paris, twice |', '| First Nigerian artist to sell out the Apollo Theater in Harlem | https://www.okayafrica.com/burna-boy-african-giant-tour-concert-show-nyc-apollo-theatre/ | he is the first Nigerian artist to have accomplished this feat |', '| Most Grammy nominations by a Nigerian artist | https://www.bellanaija.com/2026/11/african-artists-nominated-69th-grammy-awards-2027/ | extends his record as Nigeria’s most-nominated artist in Grammy history with 14 career nods |', "| First Nigerian artist with Grammy nominations for five studio albums in a row | https://www.tvcnews.tv/burna-boy-sets-record-as-first-nigerian-with-five-grammy-album-nominations/ | This marks Burna Boy's fifth consecutive album nomination |", '| First artist to reach 100 million streams on Boomplay | https://www.pulse.ng/story/burnaboy-becomes-the-first-artiste-to-hit-100-million-streams-on-boomplay-2024081810465126719 | He became the first artiste to hit 100 million streams on streaming platform |', "| First No. 1 of Nigeria's TurnTable Top 50 | https://www.bellanaija.com/2020/11/wizkid-burna-ginger-turntable/ | made history as the first number 1 song on the maiden edition of TurnTable |"], and *Twice as Tall* in Nigeria moves from 17 to 16. Territories (71) and No. 1s (46) stay.
+- `app/data/awards.ts`: the nominations, wins and corrections, each ceremony's sources over its rows. `noResult` marks a nomination whose result was never published; it is in no strike rate.
+- `app/data/tours.ts`: the nights of his tours, the festivals he headlined, his own concerts and his other festivals and guest spots, each over its report. A night counts as played only where a report says so; announced nights nobody reported are not listed.
+- `app/data/firsts.ts` and the honours in `awards.ts`: the claim in the source's own words, or the list it stood on.
+
+| Release | Chart | Peak | When | Read at |
+| --- | --- | --- | --- | --- |
+| Be Honest | Greece, IFPI Greece Digital Singles Chart (International) | 75 | best week 35/2019 | [IFPI Greece, Digital Singles Chart (International), week 35/2019 (saved copy)](https://web.archive.org/web/20190911172515/https://www.ifpi.gr/digital_ien.html) |
+| Own It | Greece, IFPI Greece Digital Singles Chart (International) | 43 | best week 48/2019 | [IFPI Greece, Digital Singles Chart (International), week 6/2020 (saved copy)](https://web.archive.org/web/20200217175926/https://www.ifpi.gr/digital_ien.html) |
+| Donne-moi l'accord (Dadju ft. Burna Boy) | France, SNEP Top Singles (Top 200) | 131 | 2019 week 47 (Semaine du 22 novembre 2019) | [SNEP, Top Singles, week 47 of 2019](https://snepmusique.com/les-tops/le-top-de-la-semaine/top-albums/?semaine=47&annee=2019&categorie=Top%20Singles); [lescharts.com, Burna Boy](https://lescharts.com/artiste/burna-boy-313111) |
+| Own It | Portugal, AFP Top 200 Singles | 80 | chart of 29 Nov 2019 | [portuguesecharts.com, singles chart of 29 Nov 2019](https://portuguesecharts.com/singles/2019-11-29); [portuguesecharts.com, song page](https://portuguesecharts.com/song/stormzy-feat-ed-sheeran-burna-boy/own-it-1921912) |
+| Loved by You | Portugal, AFP Top 200 Singles | 107 | chart of 26 Mar 2021 | [portuguesecharts.com, singles chart of 26 Mar 2021](https://portuguesecharts.com/singles/2021-03-26); [portuguesecharts.com, song page](https://portuguesecharts.com/song/justin-bieber-feat-burna-boy/loved-by-you-2167095) |
+| For My Hand | Lebanon, The Official Lebanese Top 20 | 20 | dated 12 October 2022 on the page | [The Official Lebanese Top 20, page of Burna Boy](http://www.olt20.com/Artists/Lebanese_Top_20/Burna_Boy) |
+| Sittin' on Top of the World | Netherlands, Dutch Single Top 100 | 98 | 2023-07-01 | [Dutch Single Top 100](https://dutchcharts.nl/search.asp?cat=s&search=Burna+Boy) |
+| Cheat on Me | Netherlands, Dutch Single Top 100 | 46 | 2023-09-02 | [Dutch Single Top 100](https://dutchcharts.nl/search.asp?cat=s&search=Burna+Boy) |
+| Just Like Me | Greece, IFPI Greece Digital Singles Chart (International) | 53 | week 3/2024 | [IFPI Greece, Digital Singles Chart (International), week 3/2024 (saved copy)](https://web.archive.org/web/20240124102349/https://www.ifpi.gr/digital_ien.html) |
+| Just Like Me | Portugal, AFP Top 200 Singles | 171 | chart of 19 Jan 2024 | [portuguesecharts.com, singles chart of 19 Jan 2024](https://portuguesecharts.com/singles/2024-01-19); [portuguesecharts.com, song page](https://portuguesecharts.com/song/21-savage-burna-boy-metro-boomin/just-like-me-2421317) |
+| Just Like Me | Canada, Billboard Canadian Hot 100 | 49 | week of 27 January 2024 | [Billboard Canada, Canadian Hot 100, week of 27 Jan 2024](https://ca.billboard.com/charts/billboard-canadian-hot-100/2024-01-27) |
+| TaTaTa | Portugal, AFP Top 200 Singles | 160 | chart of 30 May 2025 | [portuguesecharts.com, singles chart of 30 May 2025](https://portuguesecharts.com/singles/2025-05-30); [portuguesecharts.com, song page](https://portuguesecharts.com/song/burna-boy-feat-travis-scott/tatata-2538566) |
+| Hello | France, SNEP Top Singles | 62 | 2026-12-18 | [SNEP Top Singles](https://snepmusique.com/les-tops/le-top-de-la-semaine/top-albums/?semaine=51&annee=2026&categorie=Top%20Singles) |
+| Bigger | Nigeria, TurnTable Official Nigeria Top 100 | 23 | issue of 26 November 2026 | `turntable-refresh-2026-12-18.md` |
+| Twice as Tall | Nigeria, TurnTable Official Top 100 Albums | 16 (was 17) | issue of 3 December 2026 | `turntable-refresh-2026-12-18.md` |

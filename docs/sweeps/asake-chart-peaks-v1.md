@@ -259,7 +259,7 @@ Four rows here also appear in files already written, and **all four reproduce to
 
 ### Context
 
-Under this identical standard, **Burna Boy has 384 chart entries and 46 No. 1 placements across 71 chart territories** ([burnaboystats.com](https://burnaboystats.com)).
+Under this identical standard, **Burna Boy has 398 chart entries and 46 No. 1 placements across 71 chart territories** ([burnaboystats.com](https://burnaboystats.com)).
 
 Asake's **139 entries across 13 chart territories** (board figures after the 2 Oct 2026 charts sweep) is **36% of Burna Boy's entry count** and **just over half his No. 1 tally** — but only **18% of his chart-territory reach**, and that last number is the honest one. The two lines are not the same shape at all. Burna Boy's 384 is spread across 71 territories at an average of five entries each; Asake's 139 is **96 entries in one country** plus a 43-entry tail.
 

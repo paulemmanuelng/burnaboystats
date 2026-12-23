@@ -25,6 +25,7 @@ import { CAPACITIES_SENTENCE, tourDateNote, tourDateNoteNoCapacities } from "../
 import FestivalsPage from "../app/records/tours/festivals/page";
 import { festivals, otherShows, concerts, FESTIVALS_VERIFIED_ON } from "../app/data/tours";
 import { SHIPPED_RLI_FESTIVAL_NOTE } from "./fixtures/shippedOctoberShows";
+import shows13Dec from "./fixtures/shows-2026-12-13.json";
 
 /**
  * The live debug pass of 15 Oct 2026 (part 2), tours lane (/records/tours and
@@ -153,10 +154,21 @@ describe("festivals-01: the festivals footer's 'as of' month moves with the fest
     // same day: its note names Gunna, not Skepta, beside Karan Aujla at the
     // top of the Sunday, as the festival's own page bills it; the stamp was
     // already that day.
+    // Re-pinned 23 Dec 2026: the Board's research
+    // (docs/sweeps/board-research-2026-12-23.md) added the festivals, guest
+    // spots and concerts it found, and gave eleven rows their day; the stamp moved.
     expect({ fingerprint: print({ festivals, otherShows, concerts }), stamp: FESTIVALS_VERIFIED_ON }).toEqual({
-      fingerprint: "165032618fc25b62",
-      stamp: "2026-12-13",
+      fingerprint: "a670f6d8713dbb4d",
+      stamp: "2026-12-23",
     });
+  });
+
+  /** The three lists as they stood on 13 Dec 2026, before the research: what every older control below reads. */
+  const was13 = shows13Dec as unknown as { festivals: typeof festivals; otherShows: typeof otherShows; concerts: typeof concerts };
+
+  it("and every earlier edit alone moved them: the older controls, on the lists of 13 Dec 2026", () => {
+    const { festivals, otherShows, concerts } = was13;
+    expect(print({ festivals, otherShows, concerts })).toBe("165032618fc25b62");
     // Negative control for the Sunday edit: with the note as #569 shipped it,
     // the lists print the first 13 Dec fingerprint, so that edit alone moved them.
     const asShipped1213 = festivals.map((f) => (f.name === "Rolling Loud India" ? { ...f, note: SHIPPED_RLI_FESTIVAL_NOTE } : f));
@@ -188,10 +200,11 @@ describe("festivals-01: the festivals footer's 'as of' month moves with the fest
   });
 
   /** The festivals headlined as they stood before 13 Dec 2026, when Rolling Loud India joined. */
-  const festivalsBefore13Dec = () => festivals.filter((f) => f.name !== "Rolling Loud India");
+  const festivalsBefore13Dec = () => was13.festivals.filter((f) => f.name !== "Rolling Loud India");
 
   /** The three lists as they stood from 6 to 14 Oct, before the owner's 15 Oct rulings. */
   const asOf14 = () => {
+    const { otherShows, concerts } = was13;
     const NSJ = otherShows.find((f) => f.name === "North Sea Jazz Festival")!;
     const before32 = festivalsBefore13Dec().filter((f) => !f.tour);
     return {

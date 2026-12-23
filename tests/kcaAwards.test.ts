@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ceremonies, pendingResults, totalNominations, totalWins, ceremonyCount, pendingNominations, decidedNominations } from "../app/data/awards";
+import { ceremonies, pendingResults, totalNominations, totalWins, ceremonyCount, pendingNominations, decidedNominations, noResultNominations } from "../app/data/awards";
 import { updates } from "../app/data/updates";
 
 // The show was held on 14 Nov 2026; its pending row closed on 18 Nov 2026 with the result
@@ -57,7 +57,8 @@ describe("Nickelodeon Kids' Choice Awards 2026", () => {
     // (the strike rate's denominator) is what it would be without it.
     expect(kca.noms.some((n) => isPending(KCA, n))).toBe(false);
     expect(pendingNominations).toBe(pendingElsewhere);
-    expect(decidedNominations - (nomsElsewhere - pendingElsewhere)).toBe(1);
+    // A row with no published result (`noResult`) is in no strike rate.
+    expect(decidedNominations - (nomsElsewhere - pendingElsewhere - noResultNominations)).toBe(1);
   });
 
   /** The texts this site prints about the nomination that use the lead's name for the category. */

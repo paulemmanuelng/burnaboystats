@@ -31,7 +31,7 @@ export interface RejectedClaim {
  *  /methodology's lastmod said 7 Oct (review of data/leads-1010). Move it with
  *  every edit to the lists; tests/leads1010Stamps.test.tsx holds it to the
  *  newest dated note in this file. */
-export const REJECTED_CLAIMS_EDITED_ON = "2026-10-10";
+export const REJECTED_CLAIMS_EDITED_ON = "2026-12-23";
 
 /** Bodies named in circulating tallies that no primary source ties to him. */
 import { artistBySlug, priceRelease } from "../lib/certUnits";
@@ -114,30 +114,16 @@ export const unsourcedBodies: RejectedClaim[] = [
   { claim: "That Grape Juice Awards", reason: "No primary source names him at all." },
   { claim: "Africa Golden Awards", reason: "No primary source names him at all." },
   { claim: "Odudu PH City Awards", reason: "No primary source names him — four claimed wins, none traceable." },
-  {
-    claim: "Nigeria Music Video Awards (win)",
-    reason: "Nominations only. The claimed win rests on a low-confidence source, so it is not counted.",
-  },
   { claim: "NMPA Songwriter Awards", reason: "No evidence of any kind." },
-  {
-    claim: "TooXclusive Awards",
-    reason: "A real ceremony, but no verifiable win — the ceremony existing is not the same as the win existing.",
-  },
   {
     claim: "The Nation Newspaper Awards",
     reason: "Editorial praise, not a competitive award. Recognition is not a trophy.",
-  },
-  {
-    claim: "“Ghana Music Awards USA”",
-    reason:
-      "No ceremony by that name appears to exist. The real diaspora show is the Ghana Entertainment Awards USA, which is listed here under its own name.",
   },
 ];
 
 /** Counts that circulate higher than the site's, where the site's is sourced. */
 export const disputedCounts: RejectedClaim[] = [
   { claim: "AFRIMMA — 10 wins", reason: "Eight. The 2019 and 2020 winners lists match this site exactly." },
-  { claim: "Metro FM Music Awards — 4 wins", reason: "Three, all from 2016." },
   { claim: "BMI Awards — 2 wins", reason: "One, for “Last Last” in 2023." },
   { claim: "Galaxy Music Awards — 5 wins", reason: "One. No breakdown of the other four exists anywhere." },
   {
@@ -163,6 +149,41 @@ export const disputedCounts: RejectedClaim[] = [
 
 /** Checks that changed the site's own figures — the list cuts both ways. */
 export const correctionsMade: RejectedClaim[] = [
+  // 23 Dec 2026, from the research of every ceremony of his career
+  // (docs/sweeps/board-research-2026-12-23.md). The first four stood in the two
+  // lists above as claims this site refused.
+  {
+    claim: "Metro FM Music Awards — 4 wins",
+    reason:
+      "Right, and refused here until 23 December 2026. Beside the three of 2016 he shares 2015's Best Collaboration, for AKA's “All Eyes on Me”. Music In Africa and The Citizen's Roodepoort Record both print that night's winners.",
+  },
+  {
+    claim: "Nigeria Music Video Awards — a win nobody could source",
+    reason:
+      "Found: Best Afro Beat Video, 2013, for “Run My Race”. tooXclusive and Information Nigeria both printed the winners that week.",
+  },
+  {
+    claim: "tooXclusive Awards — no win on record",
+    reason: "Found: four in 2018, for Artiste, Male Artiste, Album and Song of the Year, on tooXclusive's own list of the winners.",
+  },
+  {
+    claim: "Ghana Music Awards USA — thought not to exist",
+    reason:
+      "It does, and it is not the Ghana Entertainment Awards USA. Music In Africa's list of its 2020 winners gives him Best African Act.",
+  },
+  {
+    claim: "NEA 2015 Best Pop Artist and AFRIMMA 2022 Artist of the Year — logged as wins",
+    reason:
+      "Not his. Davido won the first and Asake the second, on the full lists of the winners. Both count as nominations since 23 December 2026.",
+  },
+  {
+    claim: "NET Honours 2023 and IRAWMA 2023 Best Crossover Song — logged as losses",
+    reason: "Both were wins: TheNET's own list of its winners, and The Gleaner's report of 12 May 2023.",
+  },
+  {
+    claim: "BET Hip Hop Awards — seven nominations under 2024",
+    reason: "They belong to the show recorded on 3 October 2023. The year is corrected, and the count doesn't move.",
+  },
   {
     claim: "“Ginger” — Swiss Platinum",
     reason:

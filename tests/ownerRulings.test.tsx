@@ -310,7 +310,8 @@ describe("Talibans II carries one credit, Byron Messia's lead", () => {
 
   it("on the award and in the album's tracklist too", () => {
     const works = ceremonies.flatMap((c) => c.noms.map((n) => n.work ?? "")).filter((w) => w.startsWith("Talibans II"));
-    expect(works).toEqual([`Talibans II (${CREDIT})`]);
+    // Three rows since 23 Dec 2026, one credit.
+    expect([...new Set(works)]).toEqual([`Talibans II (${CREDIT})`]);
     const tracks = albums.flatMap((a) => a.tracks).filter((t) => t.startsWith("Talibans II"));
     expect(tracks).toEqual([`Talibans II (${CREDIT})`]);
   });

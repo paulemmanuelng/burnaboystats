@@ -910,6 +910,22 @@ export const AFROBEATS_VERIFIED_ON_42 = "2026-12-23";
  *  this says "re-read at every register" (debug pass, 3 Oct 2026). */
 export const AFROBEATS_LAST_FULL_SWEEP = "2026-10-02";
 
+/** The artists who joined after that sweep, and the day every register was read
+ *  for them. The sweep's date is true of everyone else only, so each line that
+ *  says when the registers were read asks `registersReadOn` or names these apart
+ *  (lib/boardCadence's boardRereadClause). The next full sweep reads them too,
+ *  and empties this. */
+export const AFROBEATS_JOINED_SINCE_SWEEP: Readonly<Record<string, string>> = {
+  "mr-eazi": "2026-12-23",
+  moliy: "2026-12-23",
+  amaarae: "2026-12-23",
+  odumodublvck: "2026-12-23",
+  "adekunle-gold": "2026-12-23",
+};
+
+/** The last day every register was read for this artist. */
+export const registersReadOn = (slug: string): string => AFROBEATS_JOINED_SINCE_SWEEP[slug] ?? AFROBEATS_LAST_FULL_SWEEP;
+
 /** The last chart sweep across the whole board: docs/sweeps/charts-sweep-2026-10-02.md
  *  (twelve lanes, every lead double-verified, applied in #397). The charts
  *  pages date their re-read from this, not from `verifiedOn`, which moves on
@@ -3105,7 +3121,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     // "the most home-market record here" crowned a limitation as a superlative —
     // a ranking on a metric nobody measures. Paul called the tone out; the fact
     // states itself, and "so far" leaves the door open rather than closing it.
-    hook: "102 certifications and 130 chart entries, every one of them Nigerian — a record built at home, so far.",
+    hook: "103 certifications and 130 chart entries, every one of them Nigerian — a record built at home, so far.",
     spotifyId: "4zmZ8lVLzGc84S4v2B1rLx",
     wikipedia: "https://en.wikipedia.org/wiki/Seyi_Vibez",
     image: "https://i.scdn.co/image/ab6761610000e5eb9902f473df31601d5938e0bd",
@@ -3979,7 +3995,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Oluwatosin Oluwole Ajibade",
     country: "Nigeria",
     flag: "🇳🇬",
-    hook: "“Como un bebé”, with J Balvin and Bad Bunny, is Latin Platinum in the US and Platinum in Spain — and “Decline” and “Bad Vibe” both reached the UK Top 20.",
+    hook: "“Bad Vibe” is 2× Platinum and “Decline” Platinum in the UK, both Top 20 hits there — and “Como un bebé”, with J Balvin and Bad Bunny, is Platinum in Spain.",
     spotifyId: "4TAoP0f9OuWZUesao43xUW",
     wikipedia: "https://en.wikipedia.org/wiki/Mr_Eazi",
     image: "https://i.scdn.co/image/ab6761610000e5ebdf0d3391542c42d34a722293",
@@ -3987,7 +4003,12 @@ export const afrobeatsArtists: AfroArtist[] = [
     swept: true,
     chartPublished: { entries: 37, territories: 11, no1s: 0 },
     releases: [
+      { title: "Bad Vibe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/95d6f165281f1f666e46408dc84abc56/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum", x: 2 }] },
+      { title: "Decline", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/f44eff19f4d05b6fd62b29f78c0ef737/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum" }] },
       { title: "Can't Lose", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6cde1ede770a163ffc35c4a8e08b6221/500x500-000000-80-0-0.jpg", certs: [{ c: "DK", level: "Gold" }] },
+      { title: "Skin Tight", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/698e8ebd2b3b96bc6d304c16626b866d/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Silver" }] },
+      { title: "Leg Over", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/f322d28dfee307e7c7734dc29d777c18/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Silver" }] },
+      { title: "Dance for Me", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a7f0be52f4b5f050d4f1395387eb2d2c/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Silver" }] },
       { title: "Como un bebé", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/ef1cb84fc7b70a390d80af20768cf065/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", x: 5, body: "RIAA Latin" }, { c: "ES", level: "Platinum" }] },
       { title: "Let Me Live", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/5c195929282b1b1cf17840cd174b5f7e/500x500-000000-80-0-0.jpg", certs: [{ c: "AU", level: "Gold" }, { c: "NZ", level: "Gold" }] },
       { title: "Arcoíris", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/38b80954bf64148690fc6047582e98c1/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum", body: "RIAA Latin" }] },
@@ -4033,7 +4054,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     fullName: "Moliy Ama Montgomery",
     country: "Ghana",
     flag: "🇬🇭",
-    hook: "“Shake It To The Max (FLY)” reached the UK Top 20 and the US Hot 100, and is Platinum in France and New Zealand.",
+    hook: "“Shake It To The Max (FLY)” reached the UK Top 20 and the US Hot 100, and is Platinum in the UK, France and New Zealand.",
     spotifyId: "2hVWBpjLW4Q7fboYz2pVYK",
     wikipedia: "https://en.wikipedia.org/wiki/Moliy",
     image: "https://i.scdn.co/image/ab6761610000e5eb93583a9563f1c44bf895192d",
@@ -4043,14 +4064,15 @@ export const afrobeatsArtists: AfroArtist[] = [
     releases: [
       { title: "SAD GIRLZ LUV MONEY", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "UK", level: "Gold" }, { c: "FR", level: "Gold" }] },
       { title: "Shake It To The Max (FLY) (Remix)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "GR", level: "Gold" }] },
+      { title: "Shake It To The Max (FLY)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/6f5c4d512b5115fb101e13e688fc7fd8/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum" }] },
     ],
     charts: [
-      { title: "Shake It To The Max (FLY) (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg", entries: [{ c: "SR", peak: 2 }, { c: "GR", peak: 4 }, { c: "AE", peak: 6 }, { c: "AT", peak: 10 }, { c: "BG", peak: 10 }, { c: "DE", peak: 10 }, { c: "CH", peak: 11 }, { c: "UK", peak: 12 }, { c: "NL", peak: 16 }, { c: "NZ", peak: 20 }, { c: "FR", peak: 22 }, { c: "CA", peak: 24 }, { c: "LT", peak: 25 }, { c: "SK", peak: 25 }, { c: "HU", peak: 27 }, { c: "IE", peak: 28 }, { c: "NG", peak: 43 }, { c: "AU", peak: 43 }, { c: "US", peak: 44 }, { c: "BE", peak: 46, note: "Wallonia #46 · no Flanders entry" }, { c: "CZ", peak: 54 }, { c: "NO", peak: 67 }, { c: "SE", peak: 68 }, { c: "PT", peak: 112 }] },
+      { title: "Shake It To The Max (FLY) (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg", entries: [{ c: "SR", peak: 2 }, { c: "GR", peak: 4 }, { c: "AE", peak: 6 }, { c: "AT", peak: 10 }, { c: "BG", peak: 10 }, { c: "DE", peak: 10 }, { c: "CH", peak: 11 }, { c: "NL", peak: 16 }, { c: "NZ", peak: 20 }, { c: "FR", peak: 22 }, { c: "CA", peak: 24 }, { c: "LT", peak: 25 }, { c: "SK", peak: 25 }, { c: "HU", peak: 27 }, { c: "NG", peak: 43 }, { c: "AU", peak: 43 }, { c: "US", peak: 44 }, { c: "BE", peak: 46, note: "Wallonia #46 · no Flanders entry" }, { c: "CZ", peak: 54 }, { c: "NO", peak: 67 }, { c: "SE", peak: 68 }, { c: "PT", peak: 112 }] },
       { title: "SAD GIRLZ LUV MONEY", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", entries: [{ c: "LT", peak: 3 }, { c: "GR", peak: 4 }, { c: "PT", peak: 13 }, { c: "CH", peak: 18 }, { c: "IE", peak: 28 }, { c: "UK", peak: 29 }, { c: "NZ", peak: 29 }, { c: "SK", peak: 30 }, { c: "NG", peak: 49 }, { c: "AT", peak: 49 }, { c: "NL", peak: 55 }, { c: "DE", peak: 64 }, { c: "CZ", peak: 74 }, { c: "US", peak: 80 }] },
       { title: "Comfort", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 11, note: "Peak still open — still on the Top 100 when read 23 Dec 2026, 10 weeks in (8 Oct to 10 Dec 2026), after reaching No. 11 on 29 Oct." }] },
+      { title: "Shake It To The Max (FLY)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6f5c4d512b5115fb101e13e688fc7fd8/500x500-000000-80-0-0.jpg", entries: [{ c: "UK", peak: 12 }, { c: "IE", peak: 28 }, { c: "NG", peak: 72 }] },
       { title: "Body Go", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/b6f4a2f8139b305bf9f5d0ab6ffcd01b/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 31 }] },
       { title: "Off My Mind", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/bae47bb759ec2ee817229fd41b0cdbf9/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 57 }] },
-      { title: "Shake It To The Max (FLY)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6f5c4d512b5115fb101e13e688fc7fd8/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 72 }] },
     ],
   },
   {

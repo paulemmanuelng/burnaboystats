@@ -83,12 +83,12 @@ describe("a board that holds nothing: features off, where every certification is
 
   it("is Finland's alone, and no board with a certification on it uses the words", () => {
     expect(boards(false).filter((b) => b.plaques === 0).map((b) => b.code)).toEqual(["FI"]);
-    for (const b of [...boards(true), ...boards(false)]) expect(emptyBoardWords(b, "twenty") === null, b.code).toBe(b.plaques > 0);
+    for (const b of [...boards(true), ...boards(false)]) expect(emptyBoardWords(b, "twenty-five") === null, b.code).toBe(b.plaques > 0);
   });
 
   it("says so on the page, and nothing that is false of IFPI Finland", async () => {
     const page = text(await ComparePage({ searchParams: Promise.resolve({ mode: "country", country: "finland", feat: "0" }) }));
-    expect(page).toContain("Every certification the twenty artists hold in Finland is a featured appearance. Featured appearances are off here, so there is nothing to rank.");
+    expect(page).toContain("Every certification the twenty-five artists hold in Finland is a featured appearance. Featured appearances are off here, so there is nothing to rank.");
     expect(page).toContain("no lead credits certified here");
     expect(page).toContain("No lead credit is certified in Finland. Every other market is one tap away.");
     // What the page printed before the words existed. Its body publishes its
@@ -111,7 +111,7 @@ describe("a board that holds nothing: features off, where every certification is
   it("with features on, the page counts it and names him", async () => {
     const page = text(await CountryPage({ params: Promise.resolve({ country: "finland" }) }));
     expect(page).toContain("120,000");
-    expect(page).toContain("Wizkid is the only one of the 20 certified in Finland. Every other market is one tap away.");
+    expect(page).toContain("Wizkid is the only one of the 25 certified in Finland. Every other market is one tap away.");
     expect(page).not.toContain("nothing to rank");
   });
 

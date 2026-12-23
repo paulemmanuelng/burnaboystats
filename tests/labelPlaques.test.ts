@@ -210,9 +210,17 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     tems: ["Raindance · NG 2× Platinum"],
     davido: ["With You · NG 5× Platinum", "Fem · NG Platinum", "B4 B4 · NG Silver", "Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan) · NG 2× Platinum"],
     "omah-lay": ["With You · NG 5× Platinum"],
-    bnxn: ["The Game Needs Us - EP · NG Silver", "Back Outside · NG Platinum"],
+    // "RnB", with Ruger, since 23 Dec 2026, with the four rows at the end: articles
+    // of 2024 for records the register never listed. ODUMODUBLVCK's three joined
+    // with him the same day.
+    bnxn: ["RnB · NG Silver", "The Game Needs Us - EP · NG Silver", "Back Outside · NG Platinum"],
     "ayra-starr": ["treat u right · NG Gold"],
     asake: ["Mr. Money With The Vibe · NG 9× Platinum", "Work of Art · NG 9× Platinum"],
+    "seyi-vibez": ["Vibez Incorporation Mixtape, Vol. 1 · NG Platinum"],
+    victony: ["Outlaw · NG Platinum"],
+    "kizz-daniel": ["TZA - EP · NG Platinum"],
+    ruger: ["RnB · NG Silver"],
+    odumodublvck: ["THE MACHINE IS COMING · NG 2× Platinum", "INDUSTRY MACHINE (album) · NG Platinum", "MOTION SICKNESS · NG Platinum"],
   };
 
   // A fourth since 21 Dec 2026: IFPI Finland's own certificate for Wizkid's
@@ -230,12 +238,12 @@ describe("body announcements the register omits are exactly the ruled ones", () 
     const ng = afrobeatsArtists.flatMap((a) =>
       a.releases.flatMap((r) => r.certs.filter((c) => c.source === "announcement" && c.c === "NG").map((c) => ({ a: a.slug, r: r.title, c }))),
     );
-    expect(ng).toHaveLength(11);
+    expect(ng).toHaveLength(19); // 11 until 23 Dec 2026
     for (const { a, r, c } of ng) {
       expect(c.announced?.via, `${a} · ${r}`).toBe("its own news site");
-      expect(c.announced?.on, `${a} · ${r}`).toMatch(/^2026-(0[6-9]|1[01])-\d{2}$/);
+      expect(c.announced?.on, `${a} · ${r}`).toMatch(/^(2024-0[5-7]|2026-(0[6-9]|1[01]))-\d{2}$/);
       expect(c.body, `${a} · ${r}`).toBeUndefined();
-      expect(certProvenance(c), `${a} · ${r}`).toMatch(/^announced on its own news site, \d{1,2} \w{3} 2026$/);
+      expect(certProvenance(c), `${a} · ${r}`).toMatch(/^announced on its own news site, \d{1,2} \w{3} 202[46]$/);
     }
     // The cautious reading: the later article's Platinum, not the earlier 2×.
     const fem = artistBySlug("davido")!.releases.find((r) => r.title === "Fem")!.certs;
@@ -447,7 +455,9 @@ describe("the hub tile and the methodology card name what stands without a regis
     // when TurnTable's article of 23 Nov lifted Davido's "Nakupenda" to 2× Platinum.
     // 30 until 21 Dec 2026, when IFPI Finland's own certificate added Wizkid's
     // "One Dance" 2× Platinum.
-    expect(swept).toBe(31); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
+    // 31 until 23 Dec 2026: + 8 from TurnTable's own articles (five of 2024, and
+    // three of ODUMODUBLVCK's).
+    expect(swept).toBe(39); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -492,6 +502,7 @@ describe("the hub tile and the methodology card name what stands without a regis
     const tcsn = (who: string, what: string, on: string) =>
       `${who} ${what} in Nigeria, announced by TurnTable (TCSN) on its own news site, ${on}, and not in its database`;
     expect(boardAnnouncements).toEqual([
+      tcsn("BNXN's", "“RnB” Silver", "25 May 2024"),
       tcsn("BNXN's", "“The Game Needs Us - EP” Silver", "14 Jun 2026"),
       tcsn("BNXN's", "“Back Outside” Platinum", "14 Jun 2026"),
       // 21 Dec 2026: the body's certificate, so it reads "on", not "announced by".
@@ -509,6 +520,13 @@ describe("the hub tile and the methodology card name what stands without a regis
       tcsn("Asake's", "“Mr. Money With The Vibe” 9× Platinum", "8 Sep 2026"),
       tcsn("Asake's", "“Work of Art” 9× Platinum", "17 Jun 2026"),
       tcsn("Omah Lay's", "“With You” 5× Platinum", "23 Aug 2026"),
+      tcsn("Seyi Vibez's", "“Vibez Incorporation Mixtape, Vol. 1” Platinum", "21 Jul 2024"),
+      tcsn("Victony's", "“Outlaw” Platinum", "30 Jun 2024"),
+      tcsn("Kizz Daniel's", "“TZA - EP” Platinum", "25 May 2024"),
+      tcsn("Ruger's", "“RnB” Silver", "25 May 2024"),
+      tcsn("ODUMODUBLVCK's", "“THE MACHINE IS COMING” 2× Platinum", "15 Aug 2026"),
+      tcsn("ODUMODUBLVCK's", "“INDUSTRY MACHINE (album)” Platinum", "15 Aug 2026"),
+      tcsn("ODUMODUBLVCK's", "“MOTION SICKNESS” Platinum", "23 Nov 2026"),
     ]);
     for (const x of [...burnaLabelPlaques, ...burnaAnnouncements, ...boardLabelPlaques, ...boardAnnouncements]) expect(rule).toContain(x);
     // Paul's ruling of 14 Nov 2026 admits TurnTable's article where the register

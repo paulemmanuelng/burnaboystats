@@ -51,6 +51,8 @@ Shared plaques stand at the same tier on every board they are on: one award, cou
 
 ## What was read, and what still waits
 
-**Read, and holding nothing more:** RIAA (standard and Latin), Music Canada, RMNZ (singles and albums), SNEP, Promusicae and IFPI Danmark.
+**Read, and holding nothing more:** RIAA (standard and Latin), Music Canada, RMNZ (singles and albums), SNEP, Promusicae and IFPI Danmark; and the BPI, by the owner on 23 December 2026: its search shows one card under this name, *SAD GIRLZ LUV MONEY*.
 
-**Gaps, never to be read as zeros:** the BPI, RiSA, FIMI, ARIA's lists after 2021 and AFP's cards are read by hand only (each bars bots, or a ruling keeps agents away), Ultratop and BVMI refuse a script, and Music Canada was searched for this name. By hand first: every title under this name in the BPI's register, and SAD GIRLZ LUV MONEY at AFP.
+**Australia:** ARIA's lists, every year from 1990 and every month to November 2026, in the owner's own copies (73 files), read on 23 December 2026 for this name and its songs, and hold nothing.
+
+**Gaps, never to be read as zeros:** RiSA, FIMI and AFP's cards are read by hand only (each bars bots, or a ruling keeps agents away), Ultratop and BVMI refuse a script, and Music Canada was searched for this name. By hand first: SAD GIRLZ LUV MONEY in AFP's lists (Portugal).

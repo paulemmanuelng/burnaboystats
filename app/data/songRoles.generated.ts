@@ -917,13 +917,19 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
   },
   "mr-eazi": {
     "Como un bebé": {"role":"featured","rule":"neither","spotifyTitle":"COMO UN BEBÉ"},
+    "Bad Vibe": {"role":"lead","rule":"own-release","ownRelease":"Bad Vibe","spotifyTitle":"Bad Vibe"},
+    "Decline": {"role":"lead","rule":"own-release","ownRelease":"Decline","spotifyTitle":"Decline"},
     "Let Me Live": {"role":"featured","rule":"neither","spotifyTitle":"Let Me Live"},
     "Arcoíris": {"role":"featured","rule":"neither","spotifyTitle":"Arcoíris"},
     "Can't Lose": {"role":"lead","rule":"own-release","ownRelease":"Can't Lose","billing":"Gilli & Mr Eazi"},
+    "Skin Tight": {"role":"lead","rule":"own-release","ownRelease":"Skin Tight","spotifyTitle":"Skin Tight","billedFirst":true},
+    "Leg Over": {"role":"lead","rule":"own-release","ownRelease":"Life is Eazi, Vol. 1 - Accra To Lagos","spotifyTitle":"Leg Over","billedFirst":true},
+    "Dance for Me": {"role":"lead","rule":"billing","billing":"Eugy & Mr Eazi"},
   },
   "moliy": {
     "SAD GIRLZ LUV MONEY": {"role":"lead","rule":"own-release","ownRelease":"SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)","spotifyTitle":"SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)"},
     "Shake It To The Max (FLY) (Remix)": {"role":"lead","rule":"own-release","ownRelease":"SHAKE IT TO THE MAX (FLY) (REMIX)","spotifyTitle":"SHAKE IT TO THE MAX (FLY) - REMIX","billedFirst":true},
+    "Shake It To The Max (FLY)": {"role":"lead","rule":"own-release","ownRelease":"Shake It To The Max (Done With Ya Ex)","spotifyTitle":"Shake It To The Max (FLY)","billedFirst":true},
   },
   "amaarae": {
     "SAD GIRLZ LUV MONEY": {"role":"lead","rule":"own-release","ownRelease":"SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)","spotifyTitle":"SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)","billedFirst":true},

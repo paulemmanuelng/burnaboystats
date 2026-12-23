@@ -131,7 +131,7 @@ describe("the Nigeria block sends TurnTable's article plaques to their articles,
   it("the Certifications rule above it, on both layouts, dates every one of them", () => {
     const rule = "the certifying body's own published announcement or certificate stands where its database omits the row or holds only a lower tier: ";
     expect(flat(d.body.textContent).split(rule)).toHaveLength(3);
-    const dated = flat(d.body.textContent).match(/announced by TurnTable \(TCSN\) on its own news site, \d{1,2} \w{3,4} 2026/g) ?? [];
+    const dated = flat(d.body.textContent).match(/announced by TurnTable \(TCSN\) on its own news site, \d{1,2} \w{3,4} 202[46]/g) ?? [];
     expect(dated).toHaveLength(articlePlaques.length * 2);
   });
 

@@ -140,7 +140,7 @@ const PLACE: Record<string, Place> = {
   //   go up past the end of Seyi's label on hairlines that fan apart: Olamide's
   //   to the foot of a right-aligned label, Tiwa Savage's to a one-line label
   //   beyond it, as hers was before.
-  olamide: { anchor: "start", dx: 12, dy: -10 },
+  olamide: { anchor: "start", dx: 12, dy: -14 },
   "kizz-daniel": { anchor: "start", dx: 12, dy: -10 },
   "black-sherif": { anchor: "start", dx: 12, dy: -2 },
   ruger: { anchor: "start", dx: 20, dy: -5 },

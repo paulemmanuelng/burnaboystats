@@ -406,7 +406,7 @@ Every one of the eight matches this file exactly. The audit's premise is the par
 
 ### Context
 
-Under this **identical** standard, Burna Boy holds **384 chart entries and 46 No. 1 placements across 69 chart countries** ([burnaboystats.com](https://burnaboystats.com)). Tems has **138 entries, 7 No. 1 placements, 43 chart countries** (board figures after the 2 Oct 2026 charts sweep) — 36% of his entry count, 62% of his country reach, and 15% of his No. 1s.
+Under this **identical** standard, Burna Boy holds **398 chart entries and 46 No. 1 placements across 69 chart countries** ([burnaboystats.com](https://burnaboystats.com)). Tems has **138 entries, 7 No. 1 placements, 43 chart countries** (board figures after the 2 Oct 2026 charts sweep) — 36% of his entry count, 62% of his country reach, and 15% of his No. 1s.
 
 The honest reading is that these are two different shapes of chart career, not two points on one scale.
 

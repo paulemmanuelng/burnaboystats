@@ -11,13 +11,13 @@ holding nothing is a **proven zero**; a register that could not be read is a
 
 Oluwatosin Oluwole Ajibade, Nigeria. Bodies print "Mr Eazi", "MR EAZI", "Mr. Eazi" and "MR. EAZI", so every search was on the bare string "eazi". Namesakes rejected: G-Eazy, Eazie Ryder, Eazzy, and Shallipopi's title "Eazy".
 
-## Total: **6 certifications**
+## Total: **11 certifications**
 
-**Country split:** DK + US + ES + AU + NZ = 1 + 2 + 1 + 1 + 1 = **6** ✓
+**Country split:** UK + DK + US + ES + AU + NZ = 5 + 1 + 2 + 1 + 1 + 1 = **11** ✓
 
-**Tier split:** Platinum + Gold = 3 + 3 = **6** ✓
+**Tier split:** Platinum + Gold + Silver = 5 + 3 + 3 = **11** ✓
 
-4 releases carry them, all singles.
+9 releases carry them, all singles.
 
 ## Nigeria — nothing in what TCSN publishes
 
@@ -27,7 +27,12 @@ TCSN's archived capture of 21 February 2026 (2,477 rows, the full register) and 
 
 | Country | Body | Title and credit as printed | Tier | Date | How it was read, 23 December 2026 |
 |---|---|---|---|---|---|
+| 🇬🇧 UK | BPI | `BAD VIBE` — `M O/LOTTO BOYZZ/MR EAZI` | 2× Platinum | 29 August 2025 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it |
+| 🇬🇧 UK | BPI | `DECLINE` — `RAYE FT MR EAZI` | Platinum | 3 January 2020 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it |
 | 🇩🇰 DK | IFPI Danmark | `Can´t Lose` — `Gilli & Mr Eazi` | Gold | 19 August 2026 | `Guld`, Track, in the register's default order and in artist order |
+| 🇬🇧 UK | BPI | `SKIN TIGHT` — `MR EAZI` | Silver | 15 July 2022 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it |
+| 🇬🇧 UK | BPI | `LEG OVER` — `MR EAZI` | Silver | 18 December 2020 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it |
+| 🇬🇧 UK | BPI | `DANCE FOR ME` — `EUGY & MR EAZI` | Silver | 30 October 2026 | the owner's own reading of the BPI's award search on 23 December 2026; the BPI bars every bot, so no agent asked for it |
 | 🇺🇸 US | RIAA (Latin programme) | `COMO UN BEBÉ (FEAT. MR EAZI)` — `J BALVIN, BAD BUNNY` | 5× Platinum | 8 February 2021 | award 101300, badge `LA`: 5X PLATINO of RIAA's Premios de Oro y Platino |
 | 🇪🇸 ES | Promusicae | `COMO UN BEBÉ` — `J BALVIN / BAD BUNNY / MR EAZI` | Platinum | week 10 of 2024 | the awards index: Oro in week 1 of 2024, Platino in week 10 |
 | 🇦🇺 AU | ARIA | `LET ME LIVE` — `RUDIMENTAL & MAJOR LAZER` | Gold | 22 August 2019 | the owner's own copy of ARIA's accreditation lists; ARIA keeps them in a folder that bars bots, so no agent asked for it |
@@ -36,7 +41,7 @@ TCSN's archived capture of 21 February 2026 (2,477 rows, the full register) and 
 
 ## What changed since September
 
-The September sweep counted five. *Let Me Live* is also Gold in Australia: ARIA's lists of 2019, in the owner's own copies, carry it on 22 August 2019. The other five were read again on 23 December 2026 at the same registers, at the same tiers.
+The September sweep counted five. *Let Me Live* is also Gold in Australia: ARIA's lists of 2019, in the owner's own copies, carry it on 22 August 2019. The other five were read again on 23 December 2026 at the same registers, at the same tiers. The BPI, which bars every bot, was read by the owner the same day: five awards, *Bad Vibe*, *Decline*, *Skin Tight*, *Leg Over* and *Dance for Me*, every card its search shows under this name.
 
 # The September 2026 evidence, kept as it was read
 

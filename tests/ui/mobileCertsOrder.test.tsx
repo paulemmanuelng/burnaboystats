@@ -67,7 +67,8 @@ describe("the phone's most-certified list ranks like the desktop", () => {
     const a = afrobeatsArtists.find((x) => x.slug === "seyi-vibez")!;
     const { container } = render(<MobileCerts {...propsFor(a)} />);
     const titles = renderedTitles(container);
-    expect(titles.slice(0, 3)).toEqual(["Cana", "Gwagwalada", "Instagram"]);
+    // Albums first, then songs: Seyi Vibez has had a certified album since 23 Dec 2026.
+    expect(titles.slice(0, 4)).toEqual(["Vibez Incorporation Mixtape, Vol. 1", "Cana", "Gwagwalada", "Instagram"]);
     expect(titles).not.toContain("Bullion Van"); // the negative control: today's live list had it at 09
   });
 

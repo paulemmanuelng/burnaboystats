@@ -59,6 +59,12 @@ const EXPECTED: Record<string, string> = {
   victony: "Is Victony more certified than CKay?",
   ruger: "Is Ruger more certified than Oxlade?",
   oxlade: "Is Oxlade more certified than Ruger?",
+  // The five who joined on 23 Dec 2026.
+  "mr-eazi": "Is Mr Eazi more certified than Tiwa Savage?",
+  moliy: "Is MOLIY more certified than Amaarae?",
+  amaarae: "Is Amaarae more certified than MOLIY?",
+  odumodublvck: "Is ODUMODUBLVCK more certified than Adekunle Gold?",
+  "adekunle-gold": "Is Adekunle Gold more certified than ODUMODUBLVCK?",
 };
 const peerName = (q: string) => q.match(/ more certified than (.+)\?$/)![1];
 const slugByName = Object.fromEntries(boardArtists.map((a) => [a.name, a.slug]));
@@ -72,13 +78,13 @@ describe("the board's artist FAQs ask about a peer, and about Burna Boy on Wizki
     expect(comparisonOf(slug).map((f) => f.q)).toEqual([EXPECTED[slug]]);
   });
 
-  it("the pairs are mutual but for two: Davido keeps Ayra Starr and Black Sherif asks about Tyla", () => {
+  it("the pairs are mutual but for three: Davido keeps Ayra Starr, Black Sherif asks about Tyla and Mr Eazi about Tiwa Savage", () => {
     const nameOf = Object.fromEntries(boardArtists.map((a) => [a.slug, a.name]));
     const oneWay = Object.entries(EXPECTED)
       .filter(([slug, q]) => peerName(EXPECTED[slugByName[peerName(q)]]) !== nameOf[slug])
       .map(([slug]) => slug)
       .sort();
-    expect(oneWay).toEqual(["black-sherif", "davido"]);
+    expect(oneWay).toEqual(["black-sherif", "davido", "mr-eazi"]);
   });
 
   it("names Burna Boy in no FAQ, question or answer, either twin, outside Wizkid's page and his own", () => {
@@ -96,7 +102,9 @@ describe("the board's artist FAQs ask about a peer, and about Burna Boy on Wizki
     for (const text of [cmp.a.all, cmp.a.withoutBillboard]) {
       expect(text).toContain(`${own.total} certification`);
       expect(text).toContain(String(theirs.total));
-      expect(text).toContain(String(theirs.countries));
+      // Equal counts of countries tell the two apart in nothing, and go unsaid: MOLIY
+      // and Amaarae, six each (23 Dec 2026).
+      if (own.countries !== theirs.countries) expect(text).toContain(String(theirs.countries));
     }
   });
 

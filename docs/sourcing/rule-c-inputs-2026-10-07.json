@@ -4500,6 +4500,16 @@
     "spotifyTitle": "COMO UN BEBÉ",
     "firstListed": false
    },
+   "Bad Vibe": {
+    "spotifyId": "70eehEqNug7oAhozjhG21t",
+    "spotifyTitle": "Bad Vibe",
+    "firstListed": false
+   },
+   "Decline": {
+    "spotifyId": "4qCc2AVDeJYIpAHi9AX1N0",
+    "spotifyTitle": "Decline",
+    "firstListed": false
+   },
    "Let Me Live": {
     "spotifyId": "4Kqtd1P1RSGlLx2mjGIdf1",
     "spotifyTitle": "Let Me Live",
@@ -4513,6 +4523,20 @@
    "Can't Lose": {
     "billing": "Gilli & Mr Eazi",
     "note": "billing \"Gilli & Mr Eazi\" (TCSN register row)"
+   },
+   "Skin Tight": {
+    "spotifyId": "43C8ga8Z7MkOc1TmEzXcJ3",
+    "spotifyTitle": "Skin Tight",
+    "firstListed": true
+   },
+   "Leg Over": {
+    "spotifyId": "51psaXOJAkOUdRQrp2Wjsa",
+    "spotifyTitle": "Leg Over",
+    "firstListed": true
+   },
+   "Dance for Me": {
+    "billing": "Eugy & Mr Eazi",
+    "note": "billing \"Eugy & Mr Eazi\" (TCSN register row)"
    }
   },
   "moliy": {
@@ -4524,6 +4548,11 @@
    "Shake It To The Max (FLY) (Remix)": {
     "spotifyId": "0QCIpQV3twfqo9kh0t8Zza",
     "spotifyTitle": "SHAKE IT TO THE MAX (FLY) - REMIX",
+    "firstListed": true
+   },
+   "Shake It To The Max (FLY)": {
+    "spotifyId": "1ErzFR9pq5D8XtEU4TcRKd",
+    "spotifyTitle": "Shake It To The Max (FLY)",
     "firstListed": true
    }
   },

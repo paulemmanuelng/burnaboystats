@@ -330,7 +330,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
 
   return {
     hub: [
-      ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born on ${fullDate(c.born.date)} in ${c.born.place}.`),
+      ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born ${c.born.date.length === 10 ? "on" : "in"} ${fullDate(c.born.date)} in ${c.born.place}.`),
       ...ask(`How old is ${name}?`, c.born?.date.length === 10 && `${name} is ${ageOn(c.born.date, today)} years old, born on ${fullDate(c.born.date)}.`),
       ...ask(
         `How many awards, albums and shows does ${name} have?`,

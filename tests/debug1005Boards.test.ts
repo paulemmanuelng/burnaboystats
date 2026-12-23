@@ -109,14 +109,15 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
   it("a Silver from TurnTable's own article is not sent to the capture (BNXN, Davido)", () => {
     const silvers = (slug: string) =>
       artistBySlug(slug)!.releases.flatMap((r) => r.certs).filter((c) => c.c === "NG" && c.level === "Silver");
-    for (const [slug, name, archived] of [["bnxn", "BNXN", 18], ["davido", "Davido", 20]] as const) {
+    // BNXN's "RnB", with Ruger, is the second since 23 Dec 2026.
+    for (const [slug, name, archived, articles] of [["bnxn", "BNXN", 18, 2], ["davido", "Davido", 20, 1]] as const) {
       const all = silvers(slug);
-      expect(all.filter((c) => c.source === "announcement"), slug).toHaveLength(1);
-      expect(all.length - 1, slug).toBe(archived);
+      expect(all.filter((c) => c.source === "announcement"), slug).toHaveLength(articles);
+      expect(all.length - articles, slug).toBe(archived);
       const a = faq(slug, /TurnTable/);
       expect(a).toContain(`${all.length} Silver certifications among`);
       expect(a).toContain(
-        `${archived} are read from the same register's own archived captures rather than inferred — open the February 2026 capture and search ${name}'s name to see them — and 1 comes from TurnTable's own news article, which the register does not list.`,
+        `${archived} are read from the same register's own archived captures rather than inferred — open the February 2026 capture and search ${name}'s name to see them — and ${articles === 1 ? "1 comes from TurnTable's own news article" : `${articles} come from TurnTable's own news articles`}, which the register does not list.`,
       );
       // Negative control: the sentence as it stood, which sent the article's
       // Silver to a capture that does not hold it.
@@ -135,10 +136,12 @@ describe("afrobeatsB-10 / B-11: the FAQ answers read as sentences", () => {
     expect(faq("tems", /TurnTable/)).toContain(`search Tems' name to see it. ${tail("One")}`);
     expect(faq("davido", /TurnTable/)).toContain(`which the register does not list. ${tail("Three")}`);
     expect(faq("asake", /TurnTable/)).toContain(`search Asake's name to see them. ${tail("Two")}`);
-    // Negative control: Seyi Vibez holds no article plaque, and his answer ends
+    // Seyi Vibez's first came on 23 Dec 2026 ("Vibez Incorporation Mixtape, Vol. 1").
+    expect(faq("seyi-vibez", /TurnTable/)).toContain(`search Seyi Vibez's name to see them. ${tail("One")}`);
+    // Negative control: Olamide holds no article plaque, and his answer ends
     // where it always did.
-    expect(faq("seyi-vibez", /TurnTable/)).toMatch(/search Seyi Vibez's name to see them\.$/);
-    expect(faq("seyi-vibez", /TurnTable/)).not.toContain("own news site");
+    expect(faq("olamide", /TurnTable/)).toMatch(/search Olamide's name to see them\.$/);
+    expect(faq("olamide", /TurnTable/)).not.toContain("own news site");
   });
 });
 
@@ -214,7 +217,9 @@ describe("compareIn-01: Tyla & Wizkid's 'Dynamite' is one Nigerian record", () =
     expect(dynamite.map((r) => r.holders.map((h) => h.artist.slug).sort())).toEqual([["tyla", "wizkid"]]);
     // 70,500,000 / 672 until 14 Nov 2026, when TurnTable's own articles (Paul's
     // ruling) added six Nigerian records and lifted three: +1,387,500 units.
-    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 72_037_500, plaques: 678, shared: 71 });
+    expect({ units: ng.units, plaques: ng.plaques, shared: ng.shared }).toEqual({ units: 75_850_000, plaques: 725, shared: 90 });
+    // (72,037,500 / 678 / 71 until 23 Dec 2026: the five who joined, five records
+    // of 2024 from TurnTable's own articles and a misprinted credit.)
     // Negative control: the figures the live board printed.
     expect(ng.plaques).not.toBe(673);
     expect(ng.units).not.toBe(70_550_000);
@@ -278,8 +283,11 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
     // moves 233,333.
     const snepGold = unitsForCert({ c: "FR", level: "Gold" }, "single").units!;
     const snepDiamond = unitsForCert({ c: "FR", level: "Diamond" }, "single").units!;
-    expect(priceCountry("FR").units).toBe(11_183_333 + snepGold + (snepDiamond - snepGold));
-    expect(priceCountry("FR").units).toBe(11_516_666);
+    // 11,816,666 since 23 Dec 2026: MOLIY's "Shake It To The Max" Platine and "SAD
+    // GIRLZ LUV MONEY" Or (Amaarae and MOLIY, one record).
+    const snepPlatinum = unitsForCert({ c: "FR", level: "Platinum" }, "single").units!;
+    expect(Math.abs(priceCountry("FR").units - (11_183_333 + snepGold + (snepDiamond - snepGold) + snepPlatinum + snepGold))).toBeLessThanOrEqual(1);
+    expect(priceCountry("FR").units).toBe(11_816_666);
   });
 });
 
@@ -441,7 +449,9 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // its own product, own rows on Paul's ruling of that day, none shared.
     // 1,276 since 21 Dec 2026: "One Dance" in Finland (Wizkid, IFPI Finland's own
     // certificate), a record no other artist holds.
-    expect(records).toBe(1_276); // 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    // 1,344 since 23 Dec 2026: the five who joined (62 records no other board held)
+    // and six Nigerian ones on five boards that were here.
+    expect(records).toBe(1_344); // 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
     expect(records).not.toBe(1_275);
     expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);

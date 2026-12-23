@@ -175,6 +175,8 @@ describe("Copy 2 (B-10), finished: no count, label or line calls a certification
     /\bpresented (?:him )?(?:the No\. 1|a) plaque\b/gi,
     /\ba special plaque\b/gi,
     /\bBRIT Billion plaque\b/gi,
+    // O2 Academy Brixton's to him, 2018: a hall's plaque for a full house.
+    /\bsell-out plaque\b/gi,
     // Dai Dai's first screen is design job 8 (Claude Design draws it, and the
     // owner approves it); its lede's wording goes with that screen.
     /\bevery chart, plaque and stream behind it\b/gi,

@@ -345,9 +345,12 @@ describe("the career pages", () => {
     of(range(1_145).map(() => history[1]), career);
   });
 
-  it("albums: one, EPs alone, a compilation beside the studio ones, and peaks and plaques only where a release has them", () => {
+  it("albums: one, EPs alone, a compilation beside the studio ones, and tracklists only where a release has one", () => {
+    // Chart peaks and plaques were promised here until 23 Dec 2026, when the
+    // section became the covers and their songs (the owner's request of 22 Dec):
+    // the peaks and plaques have pages of their own.
     const bare = { peaks: [], certs: [] };
-    const full = { peaks: [{}], certs: [{}] };
+    const full = { peaks: [{}], certs: [{}], tracklist: { songs: [{ title: "Song" }] } };
     expect(words("albums", { count: 1, eps: 0, rows: [bare] }, [{ title: "One", date: "2021" }])).toEqual({
       title: "Tems Albums in Order — 1 Album, Release Dates",
       description: "Tems' discography in order: the album “One” (2021), with release dates.",
@@ -355,15 +358,15 @@ describe("the career pages", () => {
     expect(words("albums", { count: 0, eps: 2, rows: [bare] })).toEqual({ title: "Tems EPs in Order, Release Dates", description: "Tems' discography in order: 2 EPs, with release dates." });
     expect(words("albums", { count: 2, eps: 1, rows: [full] }, [{ title: "One", date: "2021" }, { title: "Two", date: "2024" }])).toEqual({
       title: "Tems Albums in Order — 2 Albums & 1 EP, Release Dates",
-      description: "Tems' discography in order: 2 albums, from “One” (2021) to “Two” (2024), and 1 EP, with release dates, chart peaks and plaques.",
+      description: "Tems' discography in order: 2 albums, from “One” (2021) to “Two” (2024), and 1 EP, with release dates and tracklists.",
     });
     // A compilation is one of the albums counted and never the first or the last named.
     const mixed = [{ title: "Hits", date: "2019", form: "compilation" }, { title: "One", date: "2021" }, { title: "Two", date: "2024" }];
-    expect(words("albums", { count: 3, eps: 0, rows: [{ ...bare, peaks: [{}] }] }, mixed).description).toBe(
-      "Tems' discography in order: 3 albums, the studio ones from “One” (2021) to “Two” (2024), with release dates and chart peaks.",
+    expect(words("albums", { count: 3, eps: 0, rows: [{ ...full, tracklist: undefined }] }, mixed).description).toBe(
+      "Tems' discography in order: 3 albums, the studio ones from “One” (2021) to “Two” (2024), with release dates.",
     );
     expect(words("albums", { count: 12, eps: 10, rows: [full] }, [{ title: LONG, date: "2021" }, { title: LONG, date: "2024" }]).description).toBe(
-      "Tems' discography in order: 12 albums and 10 EPs, with release dates, chart peaks and plaques.",
+      "Tems' discography in order: 12 albums and 10 EPs, with release dates and tracklists.",
     );
   });
 

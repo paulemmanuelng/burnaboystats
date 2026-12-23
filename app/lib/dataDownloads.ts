@@ -420,7 +420,8 @@ export const chartCounts = {
 export const AWARD_HEADER = ["ceremony", "year", "category", "work", "result"] as const;
 
 /** won / pending / nominated — the awards pages' own words. "nominated" is a
- *  DECIDED nomination he did not win (the pages print "Nominated" beside it);
+ *  nomination he did not win, or one whose result was never published (awards.ts's
+ *  `noResult`; the pages print "Nominated" beside both);
  *  "pending" is one whose result is not yet known. `won: false` alone cannot
  *  tell the two apart; pendingResults can, by the same test awards.ts uses for
  *  `pendingNominations`. */
@@ -563,7 +564,7 @@ export const DATA_DOWNLOADS: DataDownload[] = [
     rows: awardRows,
     count: totalNominations,
     countOf: "nominations",
-    what: "Burna Boy's competitive nominations — ceremony, year, category, work, and the result: won, nominated (decided, not won) or pending (no result yet).",
+    what: "Burna Boy's competitive nominations — ceremony, year, category, work, and the result: won, nominated (not won, or its result was never published) or pending (no result yet).",
   },
   {
     slug: "tours",

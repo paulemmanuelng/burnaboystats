@@ -66,9 +66,9 @@ describe("the generated roles are current", () => {
     // "That Girl" and "Is It Love" (Sony Music Africa's own post of 8 Dec 2026).
     // 735 -> 737 on 18 Dec 2026: CKay's two "love nwantiti" remixes, each certified
     // in Portugal as its own product (own rows on Paul's ruling of that day).
-    // 737 -> 804 on 23 Dec 2026: the 66 certified singles of the five who joined that
+    // 737 -> 810 on 23 Dec 2026: the 72 certified singles of the five who joined that
     // day (Mr Eazi, MOLIY, Amaarae, ODUMODUBLVCK and Adekunle Gold), and BNXN's "Bling".
-    expect(rows.length).toBe(119 + 804);
+    expect(rows.length).toBe(119 + 810);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 

@@ -108,6 +108,57 @@ export const ROW_PLACE: Record<string, { country: string; city: string | null }>
   "Festival Center Brievengat, Willemstad": { country: "Curaçao", city: "Willemstad" },
   "Independence Stadium, Namibia": { country: "Namibia", city: "Windhoek" },
   "Vigie Playing Field, Castries, Saint Lucia": { country: "Saint Lucia", city: "Castries" },
+  // From the research of 22 and 23 Dec 2026.
+  "Eko Atlantic, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Railyards District, Sacramento, USA": { country: "United States", city: "Sacramento" },
+  "Commodore Barry Park, New York, USA": { country: "United States", city: "New York" },
+  "El-Wak Sports Stadium, Accra": { country: "Ghana", city: "Accra" },
+  "Malmö, Sweden": { country: "Sweden", city: "Malmö" },
+  "Lagos": { country: "Nigeria", city: "Lagos" },
+  "Polo Club, Port Harcourt": { country: "Nigeria", city: "Port Harcourt" },
+  "Aztech Arcum, Port Harcourt": { country: "Nigeria", city: "Port Harcourt" },
+  "New Afrika Shrine, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Benin City": { country: "Nigeria", city: "Benin City" },
+  "Lagos Polo Club, Lagos": { country: "Nigeria", city: "Lagos" },
+  "GET Arena, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Abuja International Conference Centre, Abuja": { country: "Nigeria", city: "Abuja" },
+  "Oriental Hotel, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Federal Palace Hotel, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Eko Convention Centre, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Landmark Event Centre, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Elegushi Beach, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Durban International Convention Centre, Durban": { country: "South Africa", city: "Durban" },
+  "Eko Hotel & Suites, Lagos": { country: "Nigeria", city: "Lagos" },
+  "XO Lounge, Abuja": { country: "Nigeria", city: "Abuja" },
+  "Samuel Ogbemudia Stadium, Benin City": { country: "Nigeria", city: "Benin City" },
+  "Gbagada Open Field, Lagos": { country: "Nigeria", city: "Lagos" },
+  "IBB Square, Makurdi": { country: "Nigeria", city: "Makurdi" },
+  "Municipal Gardens, Calabar": { country: "Nigeria", city: "Calabar" },
+  "Eagle Club, Surulere, Lagos": { country: "Nigeria", city: "Lagos" },
+  "The Building, Abuja": { country: "Nigeria", city: "Abuja" },
+  "Abuja": { country: "Nigeria", city: "Abuja" },
+  "The Boss Lounge, Port Harcourt": { country: "Nigeria", city: "Port Harcourt" },
+  "Harrow Park, Abuja": { country: "Nigeria", city: "Abuja" },
+  "Nigeria": { country: "Nigeria", city: null },
+  "Balmoral Convention Centre, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Eko Atlantic City, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Transcorp Hilton, Abuja": { country: "Nigeria", city: "Abuja" },
+  "The O2 Arena, London": { country: "United Kingdom", city: "London" },
+  "Golden Gate Park, San Francisco, USA": { country: "United States", city: "San Francisco" },
+  "Parc del Fòrum, Barcelona, Spain": { country: "Spain", city: "Barcelona" },
+  "Slottsskogen, Gothenburg, Sweden": { country: "Sweden", city: "Gothenburg" },
+  "Biddinghuizen, Netherlands": { country: "Netherlands", city: "Biddinghuizen" },
+  "Benjamin Franklin Parkway, Philadelphia, USA": { country: "United States", city: "Philadelphia" },
+  "KOKO, London": { country: "United Kingdom", city: "London" },
+  "Dorothea Dix Park, Raleigh, USA": { country: "United States", city: "Raleigh" },
+  "Tafawa Balewa Square, Lagos": { country: "Nigeria", city: "Lagos" },
+  "Paris La Défense Arena, Paris": { country: "France", city: "Paris" },
+  "Place de l'Amazone, Cotonou, Benin": { country: "Benin", city: "Cotonou" },
+  "Eventim Apollo, London": { country: "United Kingdom", city: "London" },
+  "PlayStation Theater, Times Square, New York": { country: "United States", city: "New York" },
+  "The Curtain, London": { country: "United Kingdom", city: "London" },
+  "EUI Event Centre, Port Harcourt": { country: "Nigeria", city: "Port Harcourt" },
+  "Pryzm, Kingston upon Thames": { country: "United Kingdom", city: "Kingston upon Thames" },
 };
 
 /**
@@ -215,8 +266,8 @@ const allRows = [...festivals, ...otherShows, ...concerts].map((f) => {
 
 /**
  * The tour date a festival or one-off row repeats, if any (rule 2): same
- * country and year, and the same day, or the same city and venue. Today there
- * is none. Until 5 Oct 2026 there was one: the concerts row "Burna Boy: The
+ * country and year, and the same day, or, where the row has no day, the same
+ * city and venue. Today that is SummerJam 2025 (the owner's ruling). Until 5 Oct 2026 there was one: the concerts row "Burna Boy: The
  * Live Experience", Lagos, which is the Space Drift date of 27 Dec 2021 — the
  * row was removed from `concerts`, so the other pages no longer count it twice.
  */
@@ -224,6 +275,10 @@ function repeatsTourDate(f: (typeof allRows)[number]): DatedShow | undefined {
   return datedShows.find((s) => {
     if (s.country !== f.country || s.year !== f.year) return false;
     if (f.date && s.iso === f.date) return true;
+    // A row with its own day repeats only that day: another night in the same
+    // hall is another show (Wizkid's O2 night of 1 Dec 2021, against his own of
+    // 27 Aug 2021).
+    if (f.date) return false;
     if (!f.city || s.city.split(",")[0] !== f.city.split(",")[0]) return false;
     const title = (f.name.split(":").pop() ?? "").trim().toLowerCase();
     return s.venue.toLowerCase().includes(title) || f.location.toLowerCase().includes(s.venue.split(" (")[0].toLowerCase());

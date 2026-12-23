@@ -244,7 +244,7 @@ This **closes the "Nigeria is structurally unverifiable beyond the current week"
 
 ### Context
 
-Under this identical standard, **Burna Boy has 384 chart entries and 46 No. 1 placements across 71 chart territories** ([burnaboystats.com](https://burnaboystats.com)).
+Under this identical standard, **Burna Boy has 398 chart entries and 46 No. 1 placements across 71 chart territories** ([burnaboystats.com](https://burnaboystats.com)).
 
 The comparison is not close, and it is not really a comparison of size — it is a comparison of shape. Seyi Vibez's **129 entries** (board figure after the 2 Oct 2026 charts sweep) is **34% of Burna Boy's count**, which for an artist whose first chart week was January 2021 is a remarkable rate. But those 129 entries sit in **1 chart territory against Burna Boy's 71**, and his **13 No. 1s against 46** are all in that one country. Burna Boy's ledger is 71 territories deep and comparatively shallow in each; Seyi Vibez's is one territory deep and, within it, denser than anyone else's in this sweep series.
 

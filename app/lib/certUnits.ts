@@ -66,7 +66,7 @@ import {
   CERTS_LAST_FULL_SWEEP,
   type Tier,
 } from "../data/certifications";
-import { afrobeatsArtists, BURNA, AFROBEATS_LAST_FULL_SWEEP, countryMeta } from "../data/afrobeats";
+import { afrobeatsArtists, BURNA, registersReadOn, countryMeta } from "../data/afrobeats";
 import { albums as albumArt } from "../data/albums";
 import { songs } from "../data/songs";
 import { coverFor } from "./covers";
@@ -194,7 +194,7 @@ export const comparableArtists: ComparableArtist[] = [
     image: a.image,
     href: `/afrobeats/${a.slug}`,
     verifiedOn: a.verifiedOn,
-    registersReadOn: AFROBEATS_LAST_FULL_SWEEP,
+    registersReadOn: registersReadOn(a.slug),
     releases: a.releases.map((r) => ({
       title: r.title,
       format: (r.kind === "Albums" ? "album" : "single") as CertFormat,

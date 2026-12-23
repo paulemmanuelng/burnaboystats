@@ -30,7 +30,7 @@ const grammyNoms = ceremonies.find((c) => c.name === "Grammy Awards")?.noms.leng
 const faqs: { q: string; a: string }[] = [
   {
     q: "How many awards has Burna Boy won?",
-    a: `Burna Boy has won ${totalWins} competitive awards from ${totalNominations} nominations across ${ceremonyCount} award bodies, plus ${honourCount} major honours and special recognitions. His wins include a 2021 Grammy, ${winsBy("BET Awards")} BET Awards, ${winsBy("MOBO Awards")} MOBO Awards, ${winsBy("The Headies")} Headies and ${winsBy("All Africa Music Awards (AFRIMA)")} AFRIMA awards.`,
+    a: `Burna Boy has won ${totalWins} competitive awards from ${totalNominations} nominations across ${ceremonyCount} award bodies, plus ${honourCount} honours and special recognitions. His wins include a 2021 Grammy, ${winsBy("BET Awards")} BET Awards, ${winsBy("MOBO Awards")} MOBO Awards, ${winsBy("The Headies")} Headies and ${winsBy("All Africa Music Awards (AFRIMA)")} AFRIMA awards.`,
   },
   {
     q: "How many Grammys does Burna Boy have?",

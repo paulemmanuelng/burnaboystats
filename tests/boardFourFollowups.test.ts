@@ -63,7 +63,7 @@ describe("the ✓ᴴ mark has one definition", () => {
   });
 });
 
-describe("Oxlade's Netherlands and Portugal rows (dropped 25 Sep 2026)", () => {
+describe("Oxlade's Netherlands and Portugal rows (dropped 25 Sep 2026, back 23 Dec 2026)", () => {
   const a = artistBySlug("oxlade")!;
   const doc = read("docs/sweeps/oxlade-chart-peaks-v1.md");
   const FLAG: Record<string, string> = { GB: "UK" };
@@ -72,12 +72,13 @@ describe("Oxlade's Netherlands and Portugal rows (dropped 25 Sep 2026)", () => {
     return FLAG[cc] ?? cc;
   };
 
-  it("are off the board: no NL or PT entry on any Oxlade release", () => {
-    const codes = a.charts.flatMap((r) => r.entries.map((e) => e.c));
-    expect(codes).not.toContain("NL");
-    expect(codes).not.toContain("PT");
-    expect(chartEntries(a)).toBe(32);
-    expect(chartTerritories(a)).toBe(9);
+  // Off from 25 Sep to 23 Dec 2026: the re-read found each peak, and neither its
+  // chart nor its week. The board's research read both.
+  it("are back, on Ku Lo Sa alone: NL 13 and PT 60", () => {
+    const abroad = a.charts.flatMap((r) => r.entries.filter((e) => e.c === "NL" || e.c === "PT").map((e) => `${r.title} ${e.c} ${e.peak}`));
+    expect(abroad.sort()).toEqual(["Ku Lo Sa - A COLORS SHOW NL 13", "Ku Lo Sa - A COLORS SHOW PT 60"]);
+    expect(chartEntries(a)).toBe(34);
+    expect(chartTerritories(a)).toBe(11);
   });
 
   it("the sweep document's 'Outside Nigeria' table lists exactly the board's non-Nigerian entries", () => {
@@ -94,10 +95,12 @@ describe("Oxlade's Netherlands and Portugal rows (dropped 25 Sep 2026)", () => {
     expect(rows).toEqual(data);
   });
 
-  it("the document records why, and the rows wait on the hand check", () => {
+  it("the document records why they went, and what brought them back", () => {
     expect(doc).toContain("### Dropped on 25 Sep 2026: the Netherlands #13 and Portugal #60");
     expect(doc).toContain('"NL \\| Peak: 13 / Wochen: 45"');
     expect(doc).toContain("**no chart name and no week**");
-    expect(doc).toMatch(/## Total: 31 singles \+ 1 album = 32 chart entries/);
+    expect(doc).toMatch(/## Total: 33 singles \+ 1 album = 34 chart entries/);
+    expect(doc).toContain("**Both went back on 23 December 2026**");
+    expect(read("docs/sweeps/board-research-2026-12-23.md")).toMatch(/\| Oxlade \| Ku Lo Sa[^|]* \| NL \| 13 \| Dutch Single Top 100/);
   });
 });

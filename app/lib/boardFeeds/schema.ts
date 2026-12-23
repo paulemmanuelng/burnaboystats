@@ -205,7 +205,8 @@ const boardData = obj({
   field: arr(obj({ slug: str, name: str, countries: int, plaques: int })),
   lists: arr(obj({ title: str, sub: str, max: int, rows: arr(obj({ slug: str, name: str, href: str, value: int, rank })) })),
   rails: obj({ chartEntries: bb(arr(chip)), live: arr(chip) }),
-  cadence: obj({ fullSweep: dated, reread: str, rereadCurly: str }),
+  // swept: how many of the board's artists fullSweep is true of (23 Dec 2026).
+  cadence: obj({ fullSweep: dated, swept: int, reread: str, rereadCurly: str }, ["swept"]),
   provenanceTile: str,
   liveNote: str,
   seo: obj(

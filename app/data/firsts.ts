@@ -145,6 +145,10 @@ export const draftFirstGroups: DraftGroup[] = [
       { year: "2022", title: "First African artist to sell out the Ziggo Dome", text: "The Netherlands' biggest entertainment venue (17,000 capacity), on the Space Drift World Tour — Ziggo presented him a plaque marking the milestone.", proof: "/records/tours/map?country=nl" },
       { year: "2021", title: "First African artist to headline the Hollywood Bowl", text: "His debut at the legendary Los Angeles amphitheatre.", proof: { url: "https://news.pollstar.com/2021/11/03/bringing-burna-boy-to-the-bowl-duke-concept-builds-the-u-s-into-a-viable-touring-market-for-top-african-talent/", quote: "Burna Boy’s Oct. 8 headline show at the Hollywood Bowl is being hailed as the first by an African artist.", readOn: "2026-11-04" } },
       { year: "2019", title: "First Afrobeats artist to sell out the SSE Arena, Wembley", text: "A sold-out London arena show that earned him a special plaque — an early breakthrough for the genre.", proof: { night: "The SSE Arena, Wembley" } },
+      { year: "2022", title: "First African artist to sell out State Farm Arena, Atlanta", text: "On 31 July 2022, and he sold it out again on 9 March 2024.", proof: { url: "https://www.qed.ng/burna-boy-beats-wizkid-davido-as-first-african-artiste-to-sell-out-state-farm-arena-in-atlanta/", quote: "Burna Boy becomes the first African artiste to sell out the State Farm Arena", readOn: "2026-12-22" } },
+      { year: "2022", title: "First Nigerian artist to sell out Dublin's 3Arena", text: "On 17 March 2022, on the Space Drift World Tour. The arena holds 13,000.", proof: { url: "https://www.bellanaija.com/2022/03/burna-boy-concert-3arena/", quote: "becoming the first Nigerian artist to sell out the 13,000-capacity arena", readOn: "2026-12-22" } },
+      { year: "2022", title: "First Nigerian artist to sell out the Accor Arena in Paris twice", text: "In November 2021 and again in March 2022, both on the Space Drift World Tour.", proof: { url: "https://guardian.ng/saturday-magazine/burna-boy-becomes-first-nigerian-artiste-to-sell-out-accor-arena-twice/", quote: "the first Nigerian artiste to sell out the 20,300-capacity stadium in Paris, twice", readOn: "2026-12-22" } },
+      { year: "2019", title: "First Nigerian artist to sell out the Apollo Theater in Harlem", text: "New York, 5 April 2019.", proof: { url: "https://www.okayafrica.com/burna-boy-african-giant-tour-concert-show-nyc-apollo-theatre/", quote: "he is the first Nigerian artist to have accomplished this feat", readOn: "2026-12-22" } },
     ],
   },
   {
@@ -173,6 +177,8 @@ export const draftFirstGroups: DraftGroup[] = [
       // is not the claim being made. It is a standing record now, like the row
       // above it, with both figures read from the log so neither can go stale.
       { year: "2026", title: "Most certifications by an African artist in a single year", text: `${certsInYear(2026)} international song and album certifications in 2026${bestPriorCertYear ? ` — past his own previous best of ${bestPriorCertYear[1]} in ${bestPriorCertYear[0]}` : ""}, led by the “Dai Dai” World Cup run.`, proof: "/certifications" },
+      { year: "2025", title: "First Nigerian artist with Grammy nominations for five studio albums in a row", text: "African Giant, Twice as Tall, Love, Damini, I Told Them… and No Sign of Weakness.", proof: { url: "https://www.tvcnews.tv/burna-boy-sets-record-as-first-nigerian-with-five-grammy-album-nominations/", quote: "This marks Burna Boy's fifth consecutive album nomination", readOn: "2026-12-22" } },
+      { year: "2026", title: "Most Grammy nominations by a Nigerian artist", text: "Fourteen, counting the nomination of November 2026 for “Dai Dai” with Shakira.", proof: { url: "https://www.bellanaija.com/2026/11/african-artists-nominated-69th-grammy-awards-2027/", quote: "extends his record as Nigeria’s most-nominated artist in Grammy history with 14 career nods", readOn: "2026-12-22" } },
     ],
   },
   {
@@ -285,6 +291,8 @@ export const draftFirstGroups: DraftGroup[] = [
       // "Wizkid is next with 39, Asake with 29", undated, from the 16 Sep 2026
       // reading, until 21 Oct 2026. docs/sourcing/BOARD-READINGS-2026-11-04.md.
       { year: "2026", title: "First African artist with 50 songs past 50 million Spotify streams", text: "“4 Kampé II” was the fiftieth, on the 16 September 2026 reading. On kworb's 3 November 2026 pages, Wizkid is next with 40, Asake with 32.", asOf: "2026-11-03", proof: { url: "https://kworb.net/spotify/artist/3wcj11K77LjEY1PkEazffa_songs.html", quote: "* Miss You Bad 50,276,935", readOn: "2026-11-04" } },
+      { year: "2021", title: "First artist to reach 100 million streams on Boomplay", text: "The African streaming service, in April 2021.", proof: { url: "https://www.pulse.ng/story/burnaboy-becomes-the-first-artiste-to-hit-100-million-streams-on-boomplay-2024081810465126719", quote: "He became the first artiste to hit 100 million streams on streaming platform", readOn: "2026-12-22" } },
+      { year: "2020", title: "First No. 1 of Nigeria's TurnTable Top 50", text: "“Ginger”, with Wizkid, led the first edition of the chart, published on 9 November 2020.", proof: { url: "https://www.bellanaija.com/2020/11/wizkid-burna-ginger-turntable/", quote: "made history as the first number 1 song on the maiden edition of TurnTable", readOn: "2026-12-22" } },
     ],
   },
   {

@@ -69,8 +69,9 @@ async function surfaces(slug: string) {
 }
 
 describe("no '0 No. 1' clause for a board artist without a No. 1", () => {
-  it("Oxlade and Tiwa Savage are the artists this is about", () => {
-    expect(zeroes.map((a) => a.slug).sort()).toEqual(["oxlade", "tiwa-savage"]);
+  // Two until 23 Dec 2026, when three of the five who joined came without one.
+  it("Oxlade, Tiwa Savage, Amaarae, MOLIY and Mr Eazi are the artists this is about", () => {
+    expect(zeroes.map((a) => a.slug).sort()).toEqual(["amaarae", "moliy", "mr-eazi", "oxlade", "tiwa-savage"]);
   });
 
   it.each(zeroes.map((a) => [a.slug, a.name]))("%s: no zero in any title, description or intro", async (slug, name) => {

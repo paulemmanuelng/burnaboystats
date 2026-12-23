@@ -175,8 +175,9 @@ describe("every country with a row carries its documented line", () => {
 
   // Nine until 4 Oct 2026: Ireland's 3Arena night (17 Mar 2022) became a
   // Space Drift tour date, so Ireland's card has a documented line now.
-  it("only the eight known from the map's own event lines have none", () => {
-    expect(tourMapCountries.filter((c) => !c.documented)).toHaveLength(8);
+  // Eight until 23 Dec 2026: Benin's WeLovEya set joined the lists.
+  it("only the seven known from the map's own event lines have none", () => {
+    expect(tourMapCountries.filter((c) => !c.documented)).toHaveLength(7);
     expect(tourMapCountries.find((c) => c.name === "Ireland")!.documented).toBe("1 tour date · 1 city · 2022");
   });
 

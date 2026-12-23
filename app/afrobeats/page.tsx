@@ -27,7 +27,7 @@ import {
   AFROBEATS_LAST_FULL_SWEEP,
 } from "../data/afrobeats";
 import { provenanceTileSentence } from "../lib/offRegister";
-import { BURNA_REGISTERS_VERIFIED_LONG, nb, rereadClause } from "../lib/boardCadence";
+import { BURNA_REGISTERS_VERIFIED_LONG, boardRereadClause, nb, sweptCount } from "../lib/boardCadence";
 import { totalAwards, countryCount as burnaCountries } from "../data/certifications";
 import { chartEntryCount as burnaChartEntries } from "../data/charts";
 import { livePlacementCount as burnaLivePlacements } from "../data/liveCharts";
@@ -186,7 +186,7 @@ export default function AfrobeatsPage() {
         chartRail={chartPeakRail}
         liveRail={liveRail}
         fullSweep={fullSweepLong}
-        reread={rereadClause([AFROBEATS_LAST_FULL_SWEEP], "\u2019")}
+        reread={boardRereadClause("\u2019")}
         burnaVerified={BURNA_REGISTERS_VERIFIED_LONG}
         liveNote={liveCadenceNote}
         lists={lists}
@@ -222,7 +222,7 @@ export default function AfrobeatsPage() {
                 sweep — last on 2 October 2026" the day after the 14 Oct
                 Tuesday sweep had re-read eight registers. */}
             The board&apos;s registers were read in full on {fullSweepLong}
-            {rereadClause([AFROBEATS_LAST_FULL_SWEEP])}. Burna Boy&apos;s registers were last verified {nb(BURNA_REGISTERS_VERIFIED_LONG)}.
+            {boardRereadClause()}. Burna Boy&apos;s registers were last verified {nb(BURNA_REGISTERS_VERIFIED_LONG)}.
           </p>
           <Link href="/compare" className={`btn btnPrimary ${styles.compareBtn}`}>
             Compare any two <span aria-hidden="true">↗</span>
@@ -328,9 +328,9 @@ export default function AfrobeatsPage() {
                   of register names read as nineteen registers or nineteen
                   sweeps, and was neither (debug pass, 5 Oct 2026). */}
               <span className={styles.ruleBody}>
-                All {boardNames.length} artists&apos; registers — RIAA, BPI, SNEP, TurnTable and their
+                All {sweptCount(boardNames.length)} artists&apos; registers — RIAA, BPI, SNEP, TurnTable and their
                 equivalents — read in full on {fullSweepLong}
-                {rereadClause([AFROBEATS_LAST_FULL_SWEEP])}.{" "}
+                {boardRereadClause()}.{" "}
                 {provenanceTileSentence()}
               </span>
               <span className={styles.ruleLink}>Where the figures come from →</span>
@@ -410,7 +410,7 @@ export default function AfrobeatsPage() {
           Counted under the rules on the{" "}
           <Link href="/methodology#principles">methodology page</Link>. Every register read in full on{" "}
           {fullSweepLong}
-          {rereadClause([AFROBEATS_LAST_FULL_SWEEP])}.
+          {boardRereadClause()}.
         </Provenance>
       </section>
 

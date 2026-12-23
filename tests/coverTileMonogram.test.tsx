@@ -165,11 +165,13 @@ describe("no row draws an empty square", () => {
   });
 
   it("the boards the finding named do draw monograms (not checking nothing)", async () => {
-    const ckay = await ArtistChartsPage({ params: Promise.resolve({ artist: "ckay" }) });
-    expect(check(ckay, CHART_SLOTS)).toBeGreaterThan(0);
-    const wizkid = await ArtistPage({ params: Promise.resolve({ artist: "wizkid" }) });
+    // CKay's and Wizkid's until 23 Dec 2026, when their last rows without a
+    // sleeve got one. BNXN's "Italy" has none anywhere.
+    const charts = await ArtistChartsPage({ params: Promise.resolve({ artist: "bnxn" }) });
+    expect(check(charts, CHART_SLOTS)).toBeGreaterThan(0);
+    const certs = await ArtistPage({ params: Promise.resolve({ artist: "bnxn" }) });
     const host = document.createElement("div");
-    host.innerHTML = renderToStaticMarkup(wizkid);
+    host.innerHTML = renderToStaticMarkup(certs);
     const letters = [...host.querySelectorAll(`.${ledger.cover}[data-letter]`)];
     expect(letters.length).toBeGreaterThan(0);
   });
