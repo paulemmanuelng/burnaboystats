@@ -14,6 +14,7 @@ import {
 import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { SPOTIFY_TOP_ARTISTS_DAILY, statBoxes } from "../app/data/africasBiggest";
+import { OFF_BOARD_AWARD_WINS } from "../app/data/awardShowWins";
 import { FIRST_WEEK_READING, YOUTUBE_AUDIENCE_READING } from "../app/data/africasBiggestReadings";
 import { hot100Artists } from "../app/data/hot100Weeks";
 import { roleOf, roster500, snapshot500, streams500, THRESHOLD_500M } from "../app/data/african500m";
@@ -45,13 +46,13 @@ describe("Africa's Biggest feed: the envelope", () => {
 });
 
 describe("Africa's Biggest feed: the leaderboards", () => {
-  it("holds twenty-three in six groups, in the page's order", () => {
+  it("holds twenty-seven in seven groups, in the page's order", () => {
     expect(d.groups.map((g) => g.id)).toEqual(AB_GROUPS.map((g) => g.id));
-    expect(d.groups.map((g) => g.name)).toEqual(["Billboard", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales"]);
-    expect(boards.length).toBe(23);
-    expect(d.figures.leaderboards).toBe(23);
-    expect(new Set(boards.map((b) => b.id)).size).toBe(23);
-    expect(d.groups.map((g) => g.boards.length)).toEqual([6, 10, 4, 1, 1, 1]);
+    expect(d.groups.map((g) => g.name)).toEqual(["Billboard", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales", "Awards"]);
+    expect(boards.length).toBe(27);
+    expect(d.figures.leaderboards).toBe(27);
+    expect(new Set(boards.map((b) => b.id)).size).toBe(27);
+    expect(d.groups.map((g) => g.boards.length)).toEqual([6, 10, 4, 1, 1, 1, 4]);
   });
 
   it("leaves out the world's leaderboards and the one that counts Nigerian artists only", () => {
@@ -231,6 +232,37 @@ describe("Africa's Biggest feed: the three added 23 Dec 2026, from rows the feed
     const top10s = d.measures.find((m) => m.board === "most-hot-100-top-10s")!;
     expect([top10s.leader, top10s.figure]).toEqual(["Wizkid and Tems", "2"]);
     expect(d.measures.find((m) => m.board === "most-streamed-own-song")?.leader).toBe("Rema");
+  });
+});
+
+describe("Africa's Biggest feed: the award leaderboards, every show's winners read 23 Dec 2026", () => {
+  const AWARDS = ["most-vma-wins", "most-ama-wins", "most-ema-wins", "most-afrima-wins"] as const;
+  const line = (id: string) => board(id).rows.map((r) => `${r.rank}${r.tie ? "=" : ""} ${r.name} ${r.value}`).join(" · ");
+
+  it("count every win at the show, the first three places through ties", () => {
+    expect(line("most-vma-wins")).toBe("1 Tyla 2 · 2= Rema 1 · 2= Wizkid 1");
+    expect(line("most-ama-wins")).toBe("1 Tyla 3 · 2= Tems 2 · 2= Wizkid 2");
+    expect(line("most-ema-wins")).toBe("1= Diamond Platnumz 3 · 1= Tyla 3 · 3= Ahmed Soultan 2 · 3= Burna Boy 2 · 3= D’banj 2 · 3= Davido 2 · 3= Wizkid 2");
+    expect(line("most-afrima-wins")).toBe("1 Davido 12 · 2 Diamond Platnumz 10 · 3 Wizkid 9");
+  });
+
+  it("take the Board's artists' wins from their Career pages, and link only them", () => {
+    const onBoard = new Set(["Burna Boy", ...afrobeatsArtists.map((a) => a.name)]);
+    for (const id of AWARDS) {
+      for (const r of board(id).rows) expect(r.board !== null, `${id} ${r.name}`).toBe(onBoard.has(r.name));
+      expect(board(id).source.startsWith("Career Records"), id).toBe(true);
+      expect(board(id).date).toEqual({ label: "Read", iso: "2026-12-23", long: "23 Dec 2026" });
+    }
+    for (const w of OFF_BOARD_AWARD_WINS) {
+      expect(onBoard.has(w.name), w.name).toBe(false);
+      expect(w.source[1], `${w.name} ${w.year} ${w.category}`).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("put Davido and Tyla in the answer, each for the show they lead alone", () => {
+    expect(d.answer.text).toContain("Davido has won the most All Africa Music Awards");
+    expect(d.answer.text).toContain("Tyla has won the most MTV Video Music Awards");
+    expect(d.measures.find((m) => m.board === "most-ema-wins")?.leader).toBe("Diamond Platnumz and Tyla");
   });
 });
 
