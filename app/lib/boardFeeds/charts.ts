@@ -28,6 +28,8 @@ import {
   chartStamp,
   chartsHref,
   dated,
+  bodyOfPeak,
+  chipBody,
   isBillboardRow,
   lastModifiedOf,
   liveBoardOf,
@@ -122,12 +124,12 @@ export function chartsFeed(slug: string) {
             c: e.c,
             country: m.name,
             flag: m.flag,
-            body: m.body,
+            body: bodyOfPeak(a, e),
             peak: e.peak,
             ...(e.note ? { note: e.note } : {}),
             ...(e.weeksAtPeak !== undefined ? { weeksAtPeak: e.weeksAtPeak } : {}),
             ...(e.weeks !== undefined ? { weeks: e.weeks } : {}),
-            billboard: isBillboardRow(a, e.c),
+            billboard: isBillboardRow(a, e),
           };
         }),
       })),
@@ -137,7 +139,7 @@ export function chartsFeed(slug: string) {
       countries: Object.fromEntries(
         codes.map((code) => {
           const m = peakMeta(a, code);
-          return [code, { code, name: m.name, flag: m.flag, body: m.body, region: regionOf(code) }];
+          return [code, { code, name: m.name, flag: m.flag, body: chipBody(a, code), region: regionOf(code) }];
         }),
       ),
       stats: twin(a, statsOf),

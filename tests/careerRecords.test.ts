@@ -763,7 +763,7 @@ describe("career records: the feed", () => {
 
   it("Wizkid's figures, typed as they were read on 23 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 176,
+      awardsWon: 175,
       awardsNominated: 421,
       countries: 37,
       firsts: 61,
@@ -775,22 +775,22 @@ describe("career records: the feed", () => {
       ["biggest-shows", 12],
       ["places", 37],
       ["festivals", 73],
-      ["awards", 605],
+      ["awards", 604],
       ["firsts", 61],
       ["albums", 6],
       ["collaborations", 86],
       ["timeline", 116],
       ["film-tv", 29],
-      ["brands-honours", 70],
+      ["brands-honours", 78],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
       return [t.from, t.to, t.shows, t.countries, t.unplayed?.length ?? 0];
     };
-    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 22, 3, 8]);
+    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 22, 3, 6]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([81, 95, 407]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([81, 95, 405]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {

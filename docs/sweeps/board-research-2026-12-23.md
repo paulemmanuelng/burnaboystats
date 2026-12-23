@@ -4,6 +4,8 @@
 
 **Rules:** those of every sweep before it: one entry per country per release, on the country's principal national singles or albums chart; a peak is changed only where the chart shows a better one.
 
+**Counted by the owner's rulings of 23 December 2026:** the record bodies' own streaming lists of Colombia (APDIF) and Peru (UNIMPRO), from before Billboard had a chart there, each row naming its list; the places the Norwegian chart's own site gives below the Top 20 it printed until April 2025; and a song whose chart line is cut short before the artist's name, where the song's own credit carries it.
+
 ## New entries abroad
 
 | Artist | Title | Country | Peak | Chart and week | Page |
@@ -25,6 +27,9 @@
 | Tems | Move | PT | 113 | AFP Top 200 Singles, chart of 5 Aug 2022 | <https://portuguesecharts.com/song/beyonce-feat-grace-jones-and-tems/move-2292841> |
 | Tyla | Show Me Love | GR | 8 | IFPI Greece Digital Singles Chart (International), best week 19/2025 | <https://web.archive.org/web/20250703124748/https://www.ifpi.gr/digital_ien.html> |
 | Wizkid | Checklist | GR | 77 | IFPI Greece Digital Singles Chart (International), best week 43/2018 | <https://web.archive.org/web/20181105181711/https://www.ifpi.gr/digital_ien.html> |
+| CKay | love nwantiti (ah ah ah) | CO | 19 | APDIF Colombia's Stream Rankings, week 43 of 2021, 22 to 28 October, https://web.archive.org/web/20211105161915/https://www.apdifcolombia.com/index.php/stream-rankings/280-2021semana-43, read 22 Dec 2026; counted by the owner's ruling of 23 Dec 2026. |  |
+| CKay | love nwantiti (ah ah ah) | PE | 13 | UNIMPRO's Total Streams Peru, week 45 of 2021 (best place 13), https://web.archive.org/web/20211127142913/http://www.unimpro.org/sitio/wp-content/uploads/2021/11/BMAT-Total-Streams-PE-TOP-3000-Week-45.pdf, read 22 Dec 2026; counted by the owner's ruling of 23 Dec 2026. |  |
+| Rema | Calm Down | NO | 27 | Topplista, the official Norwegian chart's own site (topplista.no, search on the title): best place 27, 10 weeks, 2023; read again 23 Dec 2026. Left out until then as below the Top 20 of the time; counted by the owner's ruling of 23 Dec 2026. |  |
 
 ## Peaks raised
 
@@ -65,12 +70,12 @@ Burna Boy's two ("Bigger" and "Twice as Tall") are in his own section below.
 |---|---|---|---|
 | Asake | 139 → 142 | 13 | 24 |
 | Ayra Starr | 111 → 113 | 31 | 10 → 11 |
-| CKay | 70 → 76 | 27 → 31 | 6 → 7 |
+| CKay | 70 → 78 | 27 → 33 | 6 → 7 |
 | Davido | 146 → 151 | 13 | 17 |
 | Fireboy DML | 85 → 86 | 15 → 16 | 2 |
 | Omah Lay | 100 → 102 | 18 | 9 |
 | Oxlade | 32 → 34 | 9 → 11 | 0 |
-| Rema | 162 → 168 | 55 | 17 → 19 |
+| Rema | 162 → 169 | 55 → 56 | 17 → 19 |
 | Seyi Vibez | 129 → 130 | 1 | 14 |
 | Tems | 138 → 140 | 45 | 7 |
 | Tyla | 187 → 188 | 52 | 3 |
@@ -81,7 +86,7 @@ Burna Boy's two ("Bigger" and "Twice as Tall") are in his own section below.
 
 Read on 22 and 23 December 2026: every ceremony, show, first and honour of his career that the site did not have, each from the body's own page or a report that names him.
 
-- `app/data/charts.ts`: 384 chart entries become 398, and *Twice as Tall* in Nigeria moves from 17 to 16. Territories (71) and No. 1s (46) stay.
+- `app/data/charts.ts`: 384 chart entries become 399, and *Twice as Tall* in Nigeria moves from 17 to 16. Territories (71) and No. 1s (46) stay.
 - `app/data/awards.ts`: the nominations, wins and corrections, each ceremony's sources over its rows. `noResult` marks a nomination whose result was never published; it is in no strike rate.
 - `app/data/tours.ts`: the nights of his tours, the festivals he headlined, his own concerts and his other festivals and guest spots, each over its report. A night counts as played only where a report says so; announced nights nobody reported are not listed.
 - `app/data/firsts.ts` and the honours in `awards.ts`: the claim in the source's own words, or the list it stood on.
@@ -101,5 +106,6 @@ Read on 22 and 23 December 2026: every ceremony, show, first and honour of his c
 | Just Like Me | Canada, Billboard Canadian Hot 100 | 49 | week of 27 January 2024 | [Billboard Canada, Canadian Hot 100, week of 27 Jan 2024](https://ca.billboard.com/charts/billboard-canadian-hot-100/2024-01-27) |
 | TaTaTa | Portugal, AFP Top 200 Singles | 160 | chart of 30 May 2025 | [portuguesecharts.com, singles chart of 30 May 2025](https://portuguesecharts.com/singles/2025-05-30); [portuguesecharts.com, song page](https://portuguesecharts.com/song/burna-boy-feat-travis-scott/tatata-2538566) |
 | Hello | France, SNEP Top Singles | 62 | 2026-12-18 | [SNEP Top Singles](https://snepmusique.com/les-tops/le-top-de-la-semaine/top-albums/?semaine=51&annee=2026&categorie=Top%20Singles) |
+| Own It | Norway, Topplista (the official chart's own site) | 26 | 2019, 1 week; left out until now as below the Top 20 printed then, counted by the owner's ruling of 23 December 2026 | [topplista.no](https://topplista.no/topplista) (search on the artist) |
 | Bigger | Nigeria, TurnTable Official Nigeria Top 100 | 23 | issue of 26 November 2026 | `turntable-refresh-2026-12-18.md` |
 | Twice as Tall | Nigeria, TurnTable Official Top 100 Albums | 16 (was 17) | issue of 3 December 2026 | `turntable-refresh-2026-12-18.md` |

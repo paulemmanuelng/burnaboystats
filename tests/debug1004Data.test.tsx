@@ -721,10 +721,11 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     // Platino) on Paul's ruling — no read, the same award, so CERTS_EDITED_ON
     // moved (to the read's own day) and the fingerprint with it.
     expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({
-      fingerprint: "09cc17aab168ad57",
-      // The board's research read his registers on 22 Dec 2026 and found nothing new:
-      // the stamp moved with the read, and the fingerprint did not.
-      stamp: "2026-12-22",
+      // The board's research read his registers on 22 Dec 2026 and found nothing new. On
+      // 23 Dec the owner ruled that Sony Music's plaque counts for "Dai Dai" in South
+      // Africa: no read, a label's plaque added, so CERTS_EDITED_ON and the fingerprint moved.
+      fingerprint: "e2bc76b586ee2856",
+      stamp: "2026-12-23",
     });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,

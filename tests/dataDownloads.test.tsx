@@ -571,6 +571,8 @@ describe("source says what each plaque was read from (PR #400 review)", () => {
         "Burna Boy|All Eyes on Me|ZA|label",
         // Turkey, label-issued (owner's ruling, 7 Oct 2026).
         "Burna Boy|Dai Dai|TR|label",
+        // South Africa, the same Sony Music plaque as Colombia's (owner's ruling, 23 Dec 2026).
+        "Burna Boy|Dai Dai|ZA|label",
         "Tyla|Water|TR|label",
         // Jump's Platinum, the same Epic Records plaque, since 18 Dec 2026 (owner's ruling).
         "Tyla|Jump|TR|label",

@@ -203,12 +203,13 @@ describe("chart data integrity", () => {
     // +37 (UK/IE feature rows, LT/CZ/SK/DE/CH/SE/DK/NO back-catalogue, Suriname,
     // album peaks in CH/DK/NO, Dai Dai in MK and SI) and -4 (Kilometre UK, Loved
     // by You UK, My Oasis BE, We Pray AU). No No. 1 added or removed.
-    // 23 Dec 2026: 384 → 398 — the Board's research
+    // 23 Dec 2026: 384 → 399 — the Board's research
     // (docs/sweeps/board-research-2026-12-23.md): eleven old peaks on charts read
-    // issue by issue (GR 4, PT 4, NL 2, CA 1), LB 1, and the first weeks of
+    // issue by issue (GR 4, PT 4, NL 2, CA 1), LB 1, "Own It" NO 26 (the owner's
+    // ruling: the chart's own site gives the place), and the first weeks of
     // "Bigger" (NG), "Hello" (FR) and "Donne-moi l'accord" (FR, 2019). One peak
     // moved (Twice as Tall NG 17 → 16); no No. 1 was added.
-    expect(chartEntryCount).toBe(398); // 2 Sep 2026: -2, the unsupported Dominican and Salvadoran No. 1s removed (RETRACTIONS #7, #8)
+    expect(chartEntryCount).toBe(399); // 2 Sep 2026: -2, the unsupported Dominican and Salvadoran No. 1s removed (RETRACTIONS #7, #8)
     expect(numberOnes).toBe(46); // 2 Sep 2026: Poland took this to 49, then the Dominican and Salvadoran No. 1s came out (#7, #8); 17 Sep: Jerusalema ZA out (#10)
     expect(chartCountryCount).toBe(71); // -2: the Dominican Republic and El Salvador each left with their only entry; +2 on 2 Oct 2026: North Macedonia and Slovenia
   });

@@ -40,10 +40,10 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
   });
 
   it("moves entries only: France was already his and No. 30 is not a No. 1", () => {
-    // 161 at the French read; 162 since the Nigerian entry of 18 Dec 2026; 168 with the rows of the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md).
-    expect(rema.chartPublished).toEqual({ entries: 168, territories: 55, no1s: 19 });
-    expect(chartEntries(rema)).toBe(168);
-    expect(chartTerritories(rema)).toBe(55);
+    // 161 at the French read; 162 since the Nigerian entry of 18 Dec 2026; 169 with the rows of the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md).
+    expect(rema.chartPublished).toEqual({ entries: 169, territories: 56, no1s: 19 });
+    expect(chartEntries(rema)).toBe(169);
+    expect(chartTerritories(rema)).toBe(56);
     expect(chartNo1s(rema)).toBe(19);
     const withoutBest = rema.charts.filter((r) => r !== best);
     expect(new Set(withoutBest.flatMap((r) => r.entries.map((e) => e.c))).has("FR")).toBe(true);

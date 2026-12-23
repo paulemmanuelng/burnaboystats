@@ -105,7 +105,8 @@ describe("the slot meta never opens a line with its separator", () => {
       { mode: "songs", a: "burna-boy", b: "wizkid", sa: "Dai Dai", sb: "One Dance" },
       // 19 since 7 Oct 2026: Dai Dai's Turkey Diamond (the live read had 18).
       // 20 since 18 Nov 2026: its New Zealand Gold (RMNZ's register, 2026-10-22).
-      ["Burna Boy · lead single · Shakira & Burna Boy · 20 certs", "Wizkid · featured · 18 certs"],
+      // 21 since 23 Dec 2026: its South African 2× Platinum (Sony Music's own plaque).
+      ["Burna Boy · lead single · Shakira & Burna Boy · 21 certs", "Wizkid · featured · 18 certs"],
     ],
     [
       "a song with a Nigerian plaque (a long segment wraps inside)",

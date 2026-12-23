@@ -169,15 +169,16 @@ const PLACE: Record<string, Place> = {
   // 23 Dec 2026: five join. ODUMODUBLVCK (43 plaques, one country) stands on
   // Seyi Vibez's line between Seyi's dot and Black Sherif's, with Olamide's
   // label to the right: the free band is above Olamide's, so a hairline leads up
-  // to it. Adekunle Gold hangs below the same column on a hairline; MOLIY and
-  // Amaarae share a country count two plaques apart, one line each, above and
-  // below; Mr Eazi drops to the axis side. Measured like the rest: every label
-  // box at every plot width from 1,038 to 1,158.
+  // to it. Adekunle Gold hangs below the same column on a hairline. MOLIY and
+  // Amaarae share a country count three plaques apart: MOLIY keeps the two lines
+  // beside its dot, and Amaarae's stand to the left, on a hairline, in the gap
+  // before Mr Eazi's column; Mr Eazi's one line drops below on a hairline. Measured
+  // like the rest: every label box at every plot width from 1,038 to 1,158.
   odumodublvck: { anchor: "start", dx: 12, dy: -65, leader: [2, -8, 9, -53] },
   "adekunle-gold": { anchor: "start", dx: 14, dy: 42, leader: [3, 8, 11, 34] },
-  moliy: { anchor: "start", dx: 9, dy: -11, inline: true },
-  amaarae: { anchor: "start", dx: 15, dy: 16, inline: true },
-  "mr-eazi": { anchor: "start", dx: 14, dy: 29, inline: true, leader: [4, 7, 11, 21] },
+  moliy: { anchor: "start", dx: 9, dy: -4 },
+  amaarae: { anchor: "end", dx: -36, dy: 12, leader: [-8, 1, -33, 4] },
+  "mr-eazi": { anchor: "start", dx: 15, dy: 31, inline: true, leader: [4, 7, 12, 23] },
 };
 
 const FALLBACK: Place = { anchor: "start", dx: 14, dy: -6 };

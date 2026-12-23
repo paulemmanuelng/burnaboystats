@@ -937,7 +937,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Urban Music Awards",
     "path": "/records/awards#body=Urban%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 5 nominations.",
+    "description": "0 wins from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -3309,7 +3309,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 March",
     "path": "/on-this-day/18-march",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 18 March, 2022.",
+    "description": "2 Burna Boy milestones dated 18 March, 2021–2022.",
     "keywords": [
       "march 18",
       "geneva arena",
@@ -3686,6 +3686,16 @@ export const generatedDocs: SearchDoc[] = [
       "march 21",
       "accor arena",
       "paris"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 21 May",
+    "path": "/on-this-day/21-may",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 21 May, 2026.",
+    "keywords": [
+      "may 21"
     ],
     "generated": true
   },
@@ -4236,6 +4246,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 28 October, 2022.",
     "keywords": [
       "october 28"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 29 April",
+    "path": "/on-this-day/29-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 29 April, 2024.",
+    "keywords": [
+      "april 29"
     ],
     "generated": true
   },
@@ -5322,7 +5342,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Dai Dai",
     "path": "/records/charts#song=Dai%20Dai",
     "section": "Release",
-    "description": "Shakira & Burna Boy — 20 certifications · 70 chart entries.",
+    "description": "Shakira & Burna Boy — 21 certifications · 70 chart entries.",
     "keywords": [
       "shakira",
       "burna",
@@ -5998,7 +6018,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Own It",
     "path": "/records/charts#song=Own%20It",
     "section": "Release",
-    "description": "Stormzy ft. Ed Sheeran & Burna Boy — 6 certifications · 15 chart entries.",
+    "description": "Stormzy ft. Ed Sheeran & Burna Boy — 6 certifications · 16 chart entries.",
     "keywords": [
       "stormzy",
       "sheeran",

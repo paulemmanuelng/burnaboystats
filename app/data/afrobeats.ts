@@ -283,6 +283,11 @@ export interface AfroPeak {
    *  that needed it: Ultratop runs SEPARATE Flanders and Wallonia lists, so one
    *  "BE" row stands for two charts and has to say which peak came from which. */
   note?: string;
+  /** The list this one peak was read from, on the rare row where that isn't the
+   *  chart its country has below: the record body's own streaming list, in
+   *  Colombia and Peru, from before Billboard had a chart there (owner's ruling,
+   *  23 Dec 2026). Every surface that names a row's chart asks `peakBody`. */
+  body?: string;
   /** Weeks at the peak position — same field and same rule as charts.ts
    *  ChartEntry, so the board and his own record describe longevity the same
    *  way. Optional, and absent unless the chart body publishes it. */
@@ -2127,7 +2132,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     swept: true,
     // 160 → 161 on 7 Oct 2026: "Best" (Tiakola, Rema) FR 30, SNEP week 40.
     // France was already his, and it is not a No. 1, so only entries moves.
-    chartPublished: { entries: 168, territories: 55, no1s: 19 },
+    chartPublished: { entries: 169, territories: 56, no1s: 19 },
     releases: [
       { title: "Rave & Roses", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "CA", level: "Platinum" }, { c: "CH", level: "Platinum" }, { c: "FR", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "UK", level: "Silver" }] },
       { title: "Rave & Roses Ultra", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "BR", level: "Platinum", x: 2 }, { c: "US", level: "Gold" }] },
@@ -2237,7 +2242,8 @@ export const afrobeatsArtists: AfroArtist[] = [
       // its first LIVE issue (07–13 Mar 2023, published 20 Mar 2023); the No. 12 is a
       // backfilled pre-launch issue and does not count. IS 24: the solo "Rema"
       // printing (6 Jan 2024), better than the "Rema, Selena Gomez" row's 31.
-      { title: "Calm Down", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ee/f1/dc/eef1dc82-f516-fd0f-581c-3f952a0e2243/22UMGIM92113.rgb.jpg/300x300bb.jpg", entries: [{ c: "BE", peak: 1 }, { c: "CA", peak: 1 }, { c: "CH", peak: 1 }, { c: "IN", peak: 1 }, { c: "LU", peak: 1 }, { c: "NL", peak: 1 }, { c: "PT", peak: 1 }, { c: "GLBX", peak: 1 }, { c: "FR", peak: 2 }, { c: "KZ", peak: 2 }, { c: "LB", peak: 2 }, { c: "MD", peak: 2 }, { c: "NG", peak: 2 }, { c: "BG", peak: 2 }, { c: "AE", peak: 3 }, { c: "UK", peak: 3 }, { c: "US", peak: 3 }, { c: "ZA", peak: 3 }, { c: "GLB", peak: 3 }, { c: "GR", peak: 4 }, { c: "IE", peak: 5 }, { c: "HU", peak: 6 }, { c: "NI", peak: 6 }, { c: "AT", peak: 7 }, { c: "NZ", peak: 7 }, { c: "BY", peak: 8 }, { c: "MY", peak: 8 }, { c: "PA", peak: 9 }, { c: "PY", peak: 9 }, { c: "SK", peak: 10 }, { c: "AU", peak: 11 }, { c: "RO", peak: 11 }, { c: "SG", peak: 11 }, { c: "PL", peak: 14 }, { c: "DE", peak: 15 }, { c: "UY", peak: 15 }, { c: "RU", peak: 16 }, { c: "MX", peak: 16 }, { c: "LV", peak: 18 }, { c: "EE", peak: 19 }, { c: "ES", peak: 23 }, { c: "HR", peak: 23 }, { c: "LT", peak: 23 }, { c: "PE", peak: 23 }, { c: "DK", peak: 25 }, { c: "IT", peak: 26 }, { c: "IS", peak: 24 }, { c: "IL", peak: 35 }, { c: "CZ", peak: 36 }, { c: "SE", peak: 48 }, { c: "AR", peak: 62 }, { c: "VE", peak: 65 }] },
+      // NO 27: Topplista, the official Norwegian chart's own site (topplista.no, search on the title): best place 27, 10 weeks, 2023; read again 23 Dec 2026. Left out until then as below the Top 20 of the time; counted by the owner's ruling of 23 Dec 2026.
+      { title: "Calm Down", kind: "Singles", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ee/f1/dc/eef1dc82-f516-fd0f-581c-3f952a0e2243/22UMGIM92113.rgb.jpg/300x300bb.jpg", entries: [{ c: "BE", peak: 1 }, { c: "CA", peak: 1 }, { c: "CH", peak: 1 }, { c: "IN", peak: 1 }, { c: "LU", peak: 1 }, { c: "NL", peak: 1 }, { c: "PT", peak: 1 }, { c: "GLBX", peak: 1 }, { c: "FR", peak: 2 }, { c: "KZ", peak: 2 }, { c: "LB", peak: 2 }, { c: "MD", peak: 2 }, { c: "NG", peak: 2 }, { c: "BG", peak: 2 }, { c: "AE", peak: 3 }, { c: "UK", peak: 3 }, { c: "US", peak: 3 }, { c: "ZA", peak: 3 }, { c: "GLB", peak: 3 }, { c: "GR", peak: 4 }, { c: "IE", peak: 5 }, { c: "HU", peak: 6 }, { c: "NI", peak: 6 }, { c: "AT", peak: 7 }, { c: "NZ", peak: 7 }, { c: "BY", peak: 8 }, { c: "MY", peak: 8 }, { c: "PA", peak: 9 }, { c: "PY", peak: 9 }, { c: "SK", peak: 10 }, { c: "AU", peak: 11 }, { c: "RO", peak: 11 }, { c: "SG", peak: 11 }, { c: "PL", peak: 14 }, { c: "DE", peak: 15 }, { c: "UY", peak: 15 }, { c: "RU", peak: 16 }, { c: "MX", peak: 16 }, { c: "LV", peak: 18 }, { c: "EE", peak: 19 }, { c: "ES", peak: 23 }, { c: "HR", peak: 23 }, { c: "LT", peak: 23 }, { c: "PE", peak: 23 }, { c: "DK", peak: 25 }, { c: "IT", peak: 26 }, { c: "IS", peak: 24 }, { c: "NO", peak: 27, note: "The printed chart was a Top 20 in 2023; the chart's own site gives 27 as the song's best place." }, { c: "IL", peak: 35 }, { c: "CZ", peak: 36 }, { c: "SE", peak: 48 }, { c: "AR", peak: 62 }, { c: "VE", peak: 65 }] },
       { title: "Secondhand", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/123eb0268dfea84370a28c4a2114dc28/500x500-000000-80-0-0.jpg", entries: [{ c: "GR", peak: 18 }, { c: "NG", peak: 26 }, { c: "US", peak: 29 }, { c: "CA", peak: 32 }, { c: "CH", peak: 33 }, { c: "GLB", peak: 39 }, { c: "PT", peak: 40 }, { c: "UK", peak: 51 }, { c: "IE", peak: 65 }, { c: "AT", peak: 68 }, { c: "DE", peak: 80 }, { c: "SK", peak: 80 }, { c: "GLBX", peak: 94 }] },
       { title: "Bubalu", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/56f2de197c8f55917c66611779ff876c/500x500-000000-80-0-0.jpg", entries: [{ c: "CO", peak: 7 }, { c: "PE", peak: 14 }, { c: "EC", peak: 21 }, { c: "ES", peak: 23 }, { c: "PA", peak: 41 }, { c: "AR", peak: 61 }] },
       { title: "Baby", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/3208072ca7af2913cacf001dbb11bbec/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }, { c: "UK", peak: 53 }, { c: "CA", peak: 98 }, { c: "GLBX", peak: 148 }, { c: "GLB", peak: 192 }, { c: "FR", peak: 196 }] },
@@ -3603,7 +3609,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5ebff101c2e561cfcff3f6195aa",
     verifiedOn: AFROBEATS_VERIFIED_ON_8,
     swept: true,
-    chartPublished: { entries: 76, territories: 31, no1s: 7 },
+    chartPublished: { entries: 78, territories: 33, no1s: 7 },
     releases: [
       { title: "love nwantiti (ah ah ah)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ed3944c139089af1359c26d78843d435/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Diamond" }, { c: "US", level: "Platinum", x: 8 }, { c: "PT", level: "Platinum", x: 6 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "CA", level: "Platinum", x: 4 }, { c: "PL", level: "Platinum", x: 4 }, { c: "NL", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum", x: 2 }, { c: "AT", level: "Platinum" }, { c: "DE", level: "Platinum" }, { c: "DK", level: "Platinum" }, { c: "ES", level: "Platinum" }, { c: "IT", level: "Platinum" }, { c: "AU", level: "Gold" }, { c: "NG", level: "Gold" }] },
       { title: "love nwantiti (Remix) (ft. DJ Yo! & AX'EL)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/bf7cd5c61c2c7062c7b9019b86e2beca/500x500-000000-80-0-0.jpg", certs: [{ c: "PT", level: "Platinum" }] }, // PT: AFP's April 2026 monthly card (Audiogest post, 11 May 2026; read 18 Sep 2026) prints "Love Nwantiti / CKay feat. DJ Yo! & AX'EL / Warner Music" at 1ª Platina, the remix's own product, not an upgrade of the row above. Own row on Paul's ruling of 18 Dec 2026: a remix a body certifies on its own counts on its own.
@@ -3623,7 +3629,9 @@ export const afrobeatsArtists: AfroArtist[] = [
       // SG 5: RIAS Top Charts, Top Streaming Chart, week 41/2021 (8 to 14 October 2021), again in the list saved 10 November, https://web.archive.org/web/20211019101218/https://www.rias.org.sg/wp-admin/admin-ajax.php?action=wp_ajax_ninja_tables_public_action&table_id=1830&target_action=get-all-data&default_sorting=manual_sort, read 22 Dec 2026.
       // IN 1: IMI International Top 20 Singles, week 39/2021, week ending 4 October 2021, https://web.archive.org/web/20211004124619/https://imicharts.com/, read 22 Dec 2026.
       // LB 12: The Official Lebanese Top 20, dated 1 November 2021, http://www.olt20.com/Artists/Lebanese_Top_20/Ckay, read 22 Dec 2026.
-      { title: "love nwantiti (ah ah ah)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ed3944c139089af1359c26d78843d435/500x500-000000-80-0-0.jpg", entries: [{ c: "CH", peak: 1 }, { c: "FR", peak: 1 }, { c: "NL", peak: 1 }, { c: "NO", peak: 1 }, { c: "PT", peak: 1 }, { c: "IN", peak: 1 }, { c: "GLBX", peak: 2 }, { c: "NZ", peak: 2 }, { c: "UK", peak: 3 }, { c: "AT", peak: 4 }, { c: "SE", peak: 4 }, { c: "GR", peak: 4 }, { c: "SG", peak: 5 }, { c: "DE", peak: 6 }, { c: "DK", peak: 6 }, { c: "SK", peak: 6 }, { c: "AU", peak: 8 }, { c: "BE", peak: 8, note: "Flanders #8 · Wallonia #10" }, { c: "CZ", peak: 9 }, { c: "IS", peak: 11 }, { c: "LT", peak: 12 }, { c: "LB", peak: 12 }, { c: "NG", peak: 14 }, { c: "IT", peak: 20 }, { c: "ES", peak: 46 }, { c: "US", peak: 26 }, { c: "CA", peak: 5 }, { c: "GLB", peak: 2 }, { c: "IE", peak: 5 }, { c: "HU", peak: 6 }] }, // IE: Official Irish Singles Chart, peak 5 (15 Oct 2021, Peak field 5 through its last week, 4 Feb 2022) — read at officialcharts.com 17 Sep 2026. HU: MAHASZ Single Top 40, peak 6 (2021/39), read at slagerlistak.hu 17 Sep 2026.
+      // CO 19: APDIF Colombia's Stream Rankings, week 43 of 2021, 22 to 28 October, https://web.archive.org/web/20211105161915/https://www.apdifcolombia.com/index.php/stream-rankings/280-2021semana-43, read 22 Dec 2026; counted by the owner's ruling of 23 Dec 2026.
+      // PE 13: UNIMPRO's Total Streams Peru, week 45 of 2021 (best place 13), https://web.archive.org/web/20211127142913/http://www.unimpro.org/sitio/wp-content/uploads/2021/11/BMAT-Total-Streams-PE-TOP-3000-Week-45.pdf, read 22 Dec 2026; counted by the owner's ruling of 23 Dec 2026.
+      { title: "love nwantiti (ah ah ah)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ed3944c139089af1359c26d78843d435/500x500-000000-80-0-0.jpg", entries: [{ c: "CH", peak: 1 }, { c: "FR", peak: 1 }, { c: "NL", peak: 1 }, { c: "NO", peak: 1 }, { c: "PT", peak: 1 }, { c: "IN", peak: 1 }, { c: "GLBX", peak: 2 }, { c: "NZ", peak: 2 }, { c: "UK", peak: 3 }, { c: "AT", peak: 4 }, { c: "SE", peak: 4 }, { c: "GR", peak: 4 }, { c: "SG", peak: 5 }, { c: "DE", peak: 6 }, { c: "DK", peak: 6 }, { c: "SK", peak: 6 }, { c: "AU", peak: 8 }, { c: "BE", peak: 8, note: "Flanders #8 · Wallonia #10" }, { c: "CZ", peak: 9 }, { c: "IS", peak: 11 }, { c: "LT", peak: 12 }, { c: "LB", peak: 12 }, { c: "PE", peak: 13, note: "The record industry's own list, week 45 of 2021, from before Billboard had a chart for Peru.", body: "UNIMPRO Total Streams Peru" }, { c: "NG", peak: 14 }, { c: "CO", peak: 19, note: "The record industry's own list, 22 to 28 October 2021, from before Billboard had a chart for Colombia.", body: "APDIF Colombia Stream Rankings" }, { c: "IT", peak: 20 }, { c: "ES", peak: 46 }, { c: "US", peak: 26 }, { c: "CA", peak: 5 }, { c: "GLB", peak: 2 }, { c: "IE", peak: 5 }, { c: "HU", peak: 6 }] }, // IE: Official Irish Singles Chart, peak 5 (15 Oct 2021, Peak field 5 through its last week, 4 Feb 2022) — read at officialcharts.com 17 Sep 2026. HU: MAHASZ Single Top 40, peak 6 (2021/39), read at slagerlistak.hu 17 Sep 2026.
       { title: "BODY (danz)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/9459473384eb531223194f0960de6ee8/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 1 }] },
       // NL 21: Dutch Single Top 100, 21 weeks, https://swisscharts.com/song/CKay/Emiliana-2243780, read 23 Dec 2026.
       // PT 137: AFP Top 200 Singles, chart of 21 Jan 2022, https://portuguesecharts.com/song/ckay/emiliana-2243780, read 22 Dec 2026.
@@ -4001,7 +4009,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5ebdf0d3391542c42d34a722293",
     verifiedOn: AFROBEATS_VERIFIED_ON_42,
     swept: true,
-    chartPublished: { entries: 37, territories: 11, no1s: 0 },
+    chartPublished: { entries: 40, territories: 11, no1s: 0 },
     releases: [
       { title: "Bad Vibe", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/95d6f165281f1f666e46408dc84abc56/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum", x: 2 }] },
       { title: "Decline", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/f44eff19f4d05b6fd62b29f78c0ef737/500x500-000000-80-0-0.jpg", certs: [{ c: "UK", level: "Platinum" }] },
@@ -4017,7 +4025,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Comfort", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 11, note: "Peak still open — still on the Top 100 when read 23 Dec 2026, 10 weeks in (8 Oct to 10 Dec 2026), after reaching No. 11 on 29 Oct." }] },
       { title: "Can't Lose", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6cde1ede770a163ffc35c4a8e08b6221/500x500-000000-80-0-0.jpg", entries: [{ c: "DK", peak: 14 }] },
       { title: "Decline", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/f44eff19f4d05b6fd62b29f78c0ef737/500x500-000000-80-0-0.jpg", entries: [{ c: "UK", peak: 15 }, { c: "IE", peak: 28 }] },
-      { title: "Let Me Live", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5c195929282b1b1cf17840cd174b5f7e/500x500-000000-80-0-0.jpg", entries: [{ c: "BE", peak: 16 }, { c: "NL", peak: 73 }, { c: "CH", peak: 99 }, { c: "FR", peak: 173 }] },
+      { title: "Let Me Live", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5c195929282b1b1cf17840cd174b5f7e/500x500-000000-80-0-0.jpg", entries: [{ c: "BE", peak: 16 }, { c: "UK", peak: 42, note: "The chart's own line is cut short before Mr Eazi's name; the song's credit carries it." }, { c: "IE", peak: 43, note: "The chart's own line is cut short before Mr Eazi's name; the song's credit carries it." }, { c: "NL", peak: 73 }, { c: "CH", peak: 99 }, { c: "FR", peak: 173 }] },
       { title: "That Way", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/381e3e079944057218251499a5aed9cc/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 16 }] },
       { title: "Bad Vibe", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/95d6f165281f1f666e46408dc84abc56/500x500-000000-80-0-0.jpg", entries: [{ c: "UK", peak: 18 }, { c: "IE", peak: 31 }] },
       { title: "Panadol", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/86b8a8dc40756cb506fb4e1acc5883c7/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 20 }] },
@@ -4027,6 +4035,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Arcoíris", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/38b80954bf64148690fc6047582e98c1/500x500-000000-80-0-0.jpg", entries: [{ c: "ES", peak: 23 }] },
       { title: "Legalize", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/2643ddd3975b29e7d21a43f0db4d9b3f/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 28 }] },
       { title: "Patek", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6bc3f94073668d685b1cb885cdff764c/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 28 }] },
+      { title: "Bad", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/f434966583a05d3c071c98f1ca9b93ef/500x500-000000-80-0-0.jpg", entries: [{ c: "UK", peak: 29, note: "The chart's own line is cut short before Mr Eazi's name; the song's credit carries it." }] },
       { title: "Chop Time, No Friend", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/834022a9a074ffd8fa9ff5a336a6ba09/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 30 }] },
       { title: "Casanova", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5038222e82bb83574deb598dc74e32aa/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 36 }] },
       { title: "Make E No Tey", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/9a095f66a65126722f405b2f91b6b1d4/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 36 }] },
@@ -4060,7 +4069,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb93583a9563f1c44bf895192d",
     verifiedOn: AFROBEATS_VERIFIED_ON_42,
     swept: true,
-    chartPublished: { entries: 44, territories: 25, no1s: 0 },
+    chartPublished: { entries: 45, territories: 26, no1s: 0 },
     releases: [
       { title: "SAD GIRLZ LUV MONEY", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "UK", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "PL", level: "Gold" }] },
       { title: "Shake It To The Max (FLY) (Remix)", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "GR", level: "Gold" }] },
@@ -4068,7 +4077,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     ],
     charts: [
       { title: "Shake It To The Max (FLY) (Remix)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg", entries: [{ c: "SR", peak: 2 }, { c: "GR", peak: 4 }, { c: "AE", peak: 6 }, { c: "AT", peak: 10 }, { c: "BG", peak: 10 }, { c: "DE", peak: 10 }, { c: "CH", peak: 11 }, { c: "NL", peak: 16 }, { c: "NZ", peak: 20 }, { c: "FR", peak: 22 }, { c: "CA", peak: 24 }, { c: "LT", peak: 25 }, { c: "SK", peak: 25 }, { c: "HU", peak: 27 }, { c: "NG", peak: 43 }, { c: "AU", peak: 43 }, { c: "US", peak: 44 }, { c: "BE", peak: 46, note: "Wallonia #46 · no Flanders entry" }, { c: "CZ", peak: 54 }, { c: "NO", peak: 67 }, { c: "SE", peak: 68 }, { c: "PT", peak: 112 }] },
-      { title: "SAD GIRLZ LUV MONEY", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", entries: [{ c: "LT", peak: 3 }, { c: "GR", peak: 4 }, { c: "IN", peak: 7 }, { c: "PT", peak: 13 }, { c: "CH", peak: 18 }, { c: "IE", peak: 28 }, { c: "UK", peak: 29 }, { c: "NZ", peak: 29 }, { c: "SK", peak: 30 }, { c: "NG", peak: 49 }, { c: "AT", peak: 49 }, { c: "NL", peak: 55 }, { c: "DE", peak: 64 }, { c: "CZ", peak: 74 }, { c: "US", peak: 80 }] },
+      { title: "SAD GIRLZ LUV MONEY", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", entries: [{ c: "LT", peak: 3 }, { c: "GR", peak: 4 }, { c: "IN", peak: 7 }, { c: "PT", peak: 13 }, { c: "CH", peak: 18 }, { c: "IE", peak: 28 }, { c: "UK", peak: 29 }, { c: "NZ", peak: 29 }, { c: "SK", peak: 30 }, { c: "NG", peak: 49 }, { c: "AT", peak: 49 }, { c: "PE", peak: 51, note: "The record industry's own list, week 2 of 2022, from before Billboard had a chart for Peru.", body: "UNIMPRO Total Streams Peru" }, { c: "NL", peak: 55 }, { c: "DE", peak: 64 }, { c: "CZ", peak: 74 }, { c: "US", peak: 80 }] },
       { title: "Shake It To The Max (FLY)", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/6f5c4d512b5115fb101e13e688fc7fd8/500x500-000000-80-0-0.jpg", entries: [{ c: "IN", peak: 4 }, { c: "UK", peak: 12 }, { c: "IE", peak: 28 }, { c: "NG", peak: 72 }] },
       { title: "Comfort", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 11, note: "Peak still open — still on the Top 100 when read 23 Dec 2026, 10 weeks in (8 Oct to 10 Dec 2026), after reaching No. 11 on 29 Oct." }] },
       { title: "Body Go", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/b6f4a2f8139b305bf9f5d0ab6ffcd01b/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 31 }] },
@@ -4087,14 +4096,14 @@ export const afrobeatsArtists: AfroArtist[] = [
     image: "https://i.scdn.co/image/ab6761610000e5eb82d2f8ad2b13647357e18582",
     verifiedOn: AFROBEATS_VERIFIED_ON_42,
     swept: true,
-    chartPublished: { entries: 20, territories: 16, no1s: 0 },
+    chartPublished: { entries: 21, territories: 17, no1s: 0 },
     releases: [
       { title: "SAD GIRLZ LUV MONEY", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", certs: [{ c: "US", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "UK", level: "Gold" }, { c: "FR", level: "Gold" }, { c: "PL", level: "Gold" }] },
       { title: "Bling", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/63f256a1ff7b04288344dfc834070211/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
       { title: "KUBOLOR", kind: "Featured appearances", cover: "https://cdn-images.dzcdn.net/images/cover/9cf0066719970c1fc97a61dd4fc8aaac/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Gold" }] },
     ],
     charts: [
-      { title: "SAD GIRLZ LUV MONEY", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", entries: [{ c: "LT", peak: 3 }, { c: "GR", peak: 4 }, { c: "IN", peak: 7 }, { c: "PT", peak: 13 }, { c: "CH", peak: 18 }, { c: "IE", peak: 28 }, { c: "UK", peak: 29 }, { c: "NZ", peak: 29 }, { c: "SK", peak: 30 }, { c: "NG", peak: 49 }, { c: "AT", peak: 49 }, { c: "NL", peak: 55 }, { c: "DE", peak: 64 }, { c: "CZ", peak: 74 }, { c: "US", peak: 80 }] },
+      { title: "SAD GIRLZ LUV MONEY", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg", entries: [{ c: "LT", peak: 3 }, { c: "GR", peak: 4 }, { c: "IN", peak: 7 }, { c: "PT", peak: 13 }, { c: "CH", peak: 18 }, { c: "IE", peak: 28 }, { c: "UK", peak: 29 }, { c: "NZ", peak: 29 }, { c: "SK", peak: 30 }, { c: "NG", peak: 49 }, { c: "AT", peak: 49 }, { c: "PE", peak: 51, note: "The record industry's own list, week 2 of 2022, from before Billboard had a chart for Peru.", body: "UNIMPRO Total Streams Peru" }, { c: "NL", peak: 55 }, { c: "DE", peak: 64 }, { c: "CZ", peak: 74 }, { c: "US", peak: 80 }] },
       { title: "Bling", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/63f256a1ff7b04288344dfc834070211/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 3 }] },
       { title: "KUBOLOR", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/9cf0066719970c1fc97a61dd4fc8aaac/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 15 }] },
       { title: "The Rush", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/0335cd286bdfd0c51f4bc6fc47f4eb4d/500x500-000000-80-0-0.jpg", entries: [{ c: "SR", peak: 23 }] },
@@ -4448,6 +4457,10 @@ export const chartCountryMeta = (
     body: CHART_BODY_OVERRIDES[code] ?? base.body,
   };
 };
+
+/** The chart one row was read from: the list the row names itself, else its
+ *  country's chart. */
+export const peakBody = (e: { c: string; body?: string }): string => e.body ?? chartCountryMeta(e.c).body;
 
 // ── Derived ────────────────────────────────────────────────────────────────
 /** "five countries": the countries a release is certified Diamond in, counted

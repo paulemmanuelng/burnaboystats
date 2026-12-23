@@ -293,9 +293,10 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     );
     expect(body(d, 5)).toContain(`The song was certified in its own right — ${plaqueSentence("en")}.`);
     // Portugal's 3× (AFP's week-44 TOP, "3PL", read 4 Nov 2026) leads the
-    // multiples; Canada and Spain share the 2×.
+    // multiples; Canada and Spain share the 2×, and South Africa since 23 Dec 2026.
     expect(plaqueX("PT")).toBe(3);
-    expect(plaqueSentence("en")).toContain(`Diamond (${plaqueX("US")}× Platinum, Latin) in the US, ${plaqueX("PT")}× Platinum in Portugal, ${plaqueX("CA")}× Platinum in Canada and Spain`);
+    expect(plaqueSentence("en")).toContain(`Diamond (${plaqueX("US")}× Platinum, Latin) in the US, ${plaqueX("PT")}× Platinum in Portugal, ${plaqueX("CA")}× Platinum in Canada, Spain and South Africa`);
+    expect(plaqueX("ZA")).toBe(plaqueX("CA"));
     // Anchored to RIAA's database (award 454813, "19X PLATINO", 6 Oct 2026); a
     // Diamond with that count since 16 Dec 2026, so it follows the Diamonds.
     expect(plaqueX("US")).toBe(19);
@@ -332,7 +333,7 @@ describe("daidai-en-5: the story's sentences read the figures they state", () =>
     expect(body(d, 5)).toContain(`La canción ganó sus propias certificaciones: ${plaqueSentence("es")}.`);
     // The RIAA Latin Diamante's count prints as a figure (6 Oct 2026; it read
     // "séxtuple platino" at 6×, and "19× platino (latino)" until 16 Dec).
-    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, diamante \(19× platino, latino\) en Estados Unidos, triple platino en Portugal, doble platino en Canadá y España, .*, y oro en .*, el Reino Unido, Dinamarca y Nueva Zelanda$/);
+    expect(plaqueSentence("es")).toMatch(/^diamante en Francia y Turquía, diamante \(19× platino, latino\) en Estados Unidos, triple platino en Portugal, doble platino en Canadá, España y Sudáfrica, .*, y oro en .*, el Reino Unido, Dinamarca y Nueva Zelanda$/);
     expect(plaqueSentence("es")).not.toContain("séxtuple platino");
   });
 

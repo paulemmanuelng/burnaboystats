@@ -33,7 +33,7 @@ import { homeCodeFor } from "../certScope";
 import { certOut, segmentsOf, type Seo } from "./artist";
 import { careerFaqs } from "./careerFaqs";
 import { careerSnippets } from "./careerSnippets";
-import { artistRef, boardArtistBySlug, boardArtists, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
+import { artistRef, boardArtistBySlug, boardArtists, bodyOfPeak, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
 
 /** A date for sorting: what it leaves out reads as zero, so a month or a year
  *  sorts before every day inside it. */
@@ -262,7 +262,7 @@ function ledgersOf(a: BoardArtist, onBoard: CareerOnBoard | undefined, albums: b
     peaks: a.charts
       .filter(named)
       .flatMap((r) => r.entries)
-      .map((e) => ({ c: e.c, country: peakMeta(a, e.c).name, flag: peakMeta(a, e.c).flag, body: peakMeta(a, e.c).body, peak: e.peak, ...(e.note ? { note: e.note } : {}), billboard: isBillboardRow(a, e.c) }))
+      .map((e) => ({ c: e.c, country: peakMeta(a, e.c).name, flag: peakMeta(a, e.c).flag, body: bodyOfPeak(a, e), peak: e.peak, ...(e.note ? { note: e.note } : {}), billboard: isBillboardRow(a, e) }))
       .sort((x, y) => x.peak - y.peak),
     certs: a.releases
       .filter(named)

@@ -300,6 +300,13 @@ export const oxladeCareer: Career = {
     { date: "2021-12", brand: "Campari (Passion Project, with MTV Base)", claim: "Campari and MTV Base featured Oxlade in their first Passion Project in Nigeria, with T-Classic and Goodgirl LA", source: ["BellaNaija", "https://www.bellanaija.com/2021/12/campari-mtv-base/"] },
   ],
   honours: [
+    { date: "2026-05-21", claim: "France’s export award, 10 times Diamond: “Ku Lo Sa”, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
+    { date: "2026-05-21", claim: "France’s export award, Diamond: “Intoxycated”, with Dave, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
+    { date: "2025-05-22", claim: "France’s export award, twice Platinum: “Oxlade From Africa”, for sales outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2025/05/Liste-Certifications-Export-2024.pdf"] },
+    { date: "2024-04-29", claim: "France’s export award, Platinum: “Ku Lo Sa”, with Camila Cabello, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2024/04/Liste-Certifications-Export-2023.pdf"] },
+    { date: "2024-04-29", claim: "France’s export award, Gold: “Want You”, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2024/04/Liste-Certifications-Export-2023.pdf"] },
+    { date: "2024-04-29", claim: "France’s export award, Gold: “Away”, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2024/04/Liste-Certifications-Export-2023.pdf"] },
+    { date: "2024-04-29", claim: "France’s export award, Gold: “Ojuju”, with Troniq Music, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2024/04/Liste-Certifications-Export-2023.pdf"] },
     { date: "2024-04-09", claim: "No. 88 of Spotify’s Greatest R&B Songs of the Streaming Era: Ku Lo Sa", source: ["Spotify", "https://newsroom.spotify.com/2024-04-09/greatest-rnb-songs-classics-streaming-era/"] },
     { date: "2022-12-29", claim: "The Native’s Best Afropop Songs of 2022: Ku Lo Sa", source: ["The NATIVE", "https://thenativemag.com/best-songs-of-2022-afropop-staff/"] },
     { date: "2022-12-28", claim: "No. 2 of the 40 Best Afropop Songs of 2022: Ku Lo Sa, Rolling Stone", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-lists/best-afropop-songs-of-2022-1234650065/"] },

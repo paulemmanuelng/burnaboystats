@@ -66,16 +66,18 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
   it("one new plaque, one new country: Turkey is new, Colombia an upgrade", () => {
     expect(new Set(daiDai.certs.map((c) => c.c)).size).toBe(daiDai.certs.length);
     // + 1 more on 18 Nov 2026: "Dai Dai" New Zealand Gold (RMNZ, 2026-10-22),
-    // a later plaque in a twentieth country.
-    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1);
+    // a later plaque in a twentieth country; + 1 on 23 Dec 2026: its South African 2×
+    // Platinum, on the same Sony Music plaque as Colombia's, in a twenty-first.
+    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1 + 1);
     // + 1 more on 13 Nov 2026: "Sekkle Down" UK Silver (BPI), another song's
     // plaque; + 1 on 18 Nov 2026: the New Zealand Gold above; + 1 on 21 Nov
     // 2026: "Last Last" Portugal Platinum (Audiogest's card), another song's;
     // − 1 the same day: "Last Last" South Africa Platinum taken off (no source);
     // + 2 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
     // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
-    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1);
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's;
+    // + 1 on 23 Dec 2026: the South African plaque above.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1 + 1);
   });
 
   it("the routes that print his plaques are stamped with the day", () => {
@@ -174,6 +176,7 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     expect(burnaLabelPlaques).toEqual([
       "“Dai Dai”'s Platinum in Colombia, issued by Sony Music",
       "“Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye",
+      "“Dai Dai”'s 2× Platinum in South Africa, issued by Sony Music",
       "“All Eyes on Me”'s 19× Platinum in South Africa, issued by Sony Music Africa",
     ]);
     expect(certificationRule()).toContain(

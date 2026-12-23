@@ -72,7 +72,6 @@ export const omahLayCareer: Career = {
     { date: "2023-10-25", kind: "headline", status: "unconfirmed", venue: "Ancienne Belgique (AB)", city: "Brussels", c: "BE", sources: [["Songkick", "https://www.songkick.com/concerts/41448448-omah-lay-at-ancienne-belgique"]] },
     { date: "2023-10-22", kind: "headline", status: "unconfirmed", venue: "Vanha Ylioppilastalo", city: "Helsinki", c: "FI", sources: [["Songkick", "https://www.songkick.com/concerts/41492997-omah-lay-at-vanha-ylioppilastalo"]] },
     { date: "2023-10-18", kind: "headline", status: "unconfirmed", venue: "Amager Bio", city: "Copenhagen", c: "DK", sources: [["Songkick", "https://www.songkick.com/concerts/41277948-omah-lay-at-amager-bio"]] },
-    { date: "2023-10-09", kind: "guest", status: "unconfirmed", event: "Omah Lay with Burna Boy and Don Jazzy", venue: "Sierra Ballroom, Hilton Los Angeles - Universal City", city: "Universal City", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/41851643-don-jazzy-at-sierra-ballroom-hilton-los-angeles-universal-city"]] },
     { date: "2023-09-02", kind: "headline", event: "Capital Block Party", venue: "Harrow Park", city: "Abuja", c: "NG", sources: [["NotJustOk", "https://notjustok.com/events/omah-lay-block-party-and-jameson-irish-whiskey-nigeria-paint-abuja-purple-at-the-capital-block-party/"]] },
     { date: "2023-08-09", kind: "guest", status: "unconfirmed", event: "Omah Lay with DJ Tunez, Rozi Plain, and 1 other", venue: "Blå", city: "Oslo", c: "NO", sources: [["Songkick", "https://www.songkick.com/concerts/41182525-rozi-plain-at-bla"]] },
     { date: "2023-07-01", kind: "festival", status: "cancelled", event: "Yardland festival", venue: "Parc de Choisy", city: "Paris", c: "FR", sources: [["Afrocritik", "https://afrocritik.com/ayra-starr-oxlade-omah-lay-set-to-perform-at-2023-yardland-festival/"], ["Songkick", "https://www.songkick.com/festivals/3547524-yardland/id/41090936-yardland-festival-2023"]] },
@@ -148,10 +147,8 @@ export const omahLayCareer: Career = {
     { date: "2021-08-30", kind: "headline", venue: "EartH", city: "London", c: "GB", sources: [["Wonderland", "https://www.wonderlandmagazine.com/2024/02/26/omah-lay-photo-diary/"], ["Songkick", "https://www.songkick.com/concerts/39929058-omah-lay-at-earth"]] },
     { date: "2021-08-28", kind: "festival", event: "YAM Carnival", venue: "Clapham Common", city: "London", c: "GB", sources: [["NotJustOk", "https://notjustok.com/news/omah-lay-perform-understand-in-yam-carnival/"], ["Songkick", "https://www.songkick.com/festivals/3313210-yam-carnival/id/39792907-yam-carnival-2021"]] },
     { date: "2021-08-07", kind: "festival", status: "postponed", event: "Pizza and Wine Festival, Kitenge Edition", venue: "Ngong Racecourse", city: "Nairobi", c: "KE", sources: [["The Star (Kenya)", "https://www.the-star.co.ke/news/2021-08-04-omah-lay-show-in-kenya-put-off"]] },
-    { date: "2021-04-23", kind: "guest", status: "unconfirmed", event: "Omah Lay with REMA, Tems, and 3 others", venue: "House of Blues - Las Vegas", city: "Las Vegas", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/39773065-dj-kelblizz-at-house-of-blues-las-vegas"]] },
     { date: "2021-03-09", kind: "headline", status: "unconfirmed", city: "Lagos", c: "NG", sources: [["Songkick", "https://www.songkick.com/concerts/39776837-omah-lay-at-unknown-venue"]] },
     { date: "2020-12-12", kind: "festival", event: "The Big Brunch", city: "Kampala", c: "UG", sources: [["Music In Africa", "https://musicinafrica.net/magazine/nigerias-omah-lay-tems-released-following-arrest-uganda/"], ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-tems-hit-makes-obamas-2020-list-top-songs/"], ["BellaNaija", "https://www.bellanaija.com/2020/12/omah-lay-tems-home/"]] },
-    { date: "2020-09-01", kind: "guest", status: "unconfirmed", event: "Omah Lay with REMA, Fireboy Dml, and 1 other", city: "Lagos", c: "NG", sources: [["Songkick", "https://www.songkick.com/concerts/39649749-fireboy-dml-at-unknown-venue"]] },
   ],
   biggest: [
   ],
@@ -582,10 +579,13 @@ export const omahLayCareer: Career = {
     { date: "2022-02", brand: "boohooMAN", claim: "The fashion retailer launched a 30-look edit with him called Sunset Valley, shot in Lagos and drawing on his", source: ["boohooMAN", "https://man2man.boohooman.com/story/boohooman-x-omah-lay"] },
   ],
   honours: [
+    { date: "2026-05-21", claim: "France’s export award, Gold: “Bad”, with Ninho, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
+    { date: "2026-05-21", claim: "France’s export award, Gold: “Namek”, with Jul, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
     { date: "2025-12-27", claim: "No. 6 of the Best Afropop Songs of 2025: With You, Rolling Stone", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-lists/best-afropop-songs-of-2025-1235487623/"] },
     { date: "2024-04", claim: "Cover of Glass magazine", source: ["NotJustOk", "https://notjustok.com/news/omah-lay-graces-the-cover-of-glass-magazine-2024-edition/"] },
     { date: "2023-02", claim: "100 Most Influential Young Africans of 2022, Africa Youth Awards and Avance Media", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
     { date: "2021-10-21", claim: "YouTube Black Voices Class of 2022", source: ["NotJustOk", "https://notjustok.com/news/omah-lay-and-telz-into-youtube-music-black-voices-2022/"] },
+    { date: "2021-03-18", claim: "Recording Certification of Nigeria’s video award, Platinum: “Lo Lo”", source: ["Recording Certification of Nigeria", "https://web.archive.org/web/20211214213228/https://www.rcnigeria.org/certification/"] },
     { date: "2021-02-24", claim: "100 Most Influential Young Nigerians of 2020, Avance Media", source: ["Avance Media", "https://avancemedia.org/2020-100-most-influential-young-nigerians-announced-by-avance-media/"] },
   ],
 };

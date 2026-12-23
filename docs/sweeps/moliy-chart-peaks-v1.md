@@ -13,18 +13,18 @@ country has another national chart; year-end and mid-week charts.
 
 Moliy Ama Montgomery, Ghana. Bodies print "MOLIY" and "Moliy"; the credit is searched in both spellings. Ghana has no body that certifies records, so there is no home register to read: Nigeria is a foreign market here, like every other country.
 
-## Total: 44 singles + 0 albums = 44 chart entries
+## Total: 45 singles + 0 albums = 45 chart entries
 
-**No No. 1.** **25 territories**.
+**No No. 1.** **26 territories**.
 
-Distribution: 🇳🇬 6 + 🇬🇷 2 + 🇦🇹 2 + 🇩🇪 2 + 🇨🇭 2 + 🇳🇱 2 + 🇳🇿 2 + 🇱🇹 2 + 🇸🇰 2 + 🇺🇸 2 + 🇨🇿 2 + 🇵🇹 2 + 🇮🇳 2 + 🇮🇪 2 + 🇬🇧 2 + 🇸🇷 1 + 🇦🇪 1 + 🇧🇬 1 + 🇫🇷 1 + 🇨🇦 1 + 🇭🇺 1 + 🇦🇺 1 + 🇧🇪 1 + 🇳🇴 1 + 🇸🇪 1 = **44** ✓. No country appears twice for the same title.
+Distribution: 🇳🇬 6 + 🇬🇷 2 + 🇦🇹 2 + 🇩🇪 2 + 🇨🇭 2 + 🇳🇱 2 + 🇳🇿 2 + 🇱🇹 2 + 🇸🇰 2 + 🇺🇸 2 + 🇨🇿 2 + 🇵🇹 2 + 🇮🇳 2 + 🇮🇪 2 + 🇬🇧 2 + 🇸🇷 1 + 🇦🇪 1 + 🇧🇬 1 + 🇫🇷 1 + 🇨🇦 1 + 🇭🇺 1 + 🇦🇺 1 + 🇧🇪 1 + 🇳🇴 1 + 🇸🇪 1 + 🇵🇪 1 = **45** ✓. No country appears twice for the same title.
 
 Swept **23 December 2026**.
 
 | release | chart peaks by country | |
 |---|---|---|
 | Shake It To The Max (FLY) (Remix) | 🇸🇷 #2 · 🇬🇷 #4 · 🇦🇪 #6 · 🇦🇹 #10 · 🇧🇬 #10 · 🇩🇪 #10 · 🇨🇭 #11 · 🇳🇱 #16 · 🇳🇿 #20 · 🇫🇷 #22 · 🇨🇦 #24 · 🇱🇹 #25 · 🇸🇰 #25 · 🇭🇺 #27 · 🇳🇬 #43 · 🇦🇺 #43 · 🇺🇸 #44 · 🇧🇪 #46 · 🇨🇿 #54 · 🇳🇴 #67 · 🇸🇪 #68 · 🇵🇹 #112 | **22** |
-| SAD GIRLZ LUV MONEY | 🇱🇹 #3 · 🇬🇷 #4 · 🇮🇳 #7 · 🇵🇹 #13 · 🇨🇭 #18 · 🇮🇪 #28 · 🇬🇧 #29 · 🇳🇿 #29 · 🇸🇰 #30 · 🇳🇬 #49 · 🇦🇹 #49 · 🇳🇱 #55 · 🇩🇪 #64 · 🇨🇿 #74 · 🇺🇸 #80 | **15** |
+| SAD GIRLZ LUV MONEY | 🇱🇹 #3 · 🇬🇷 #4 · 🇮🇳 #7 · 🇵🇹 #13 · 🇨🇭 #18 · 🇮🇪 #28 · 🇬🇧 #29 · 🇳🇿 #29 · 🇸🇰 #30 · 🇳🇬 #49 · 🇦🇹 #49 · 🇵🇪 #51 · 🇳🇱 #55 · 🇩🇪 #64 · 🇨🇿 #74 · 🇺🇸 #80 | **16** |
 | Shake It To The Max (FLY) | 🇮🇳 #4 · 🇬🇧 #12 · 🇮🇪 #28 · 🇳🇬 #72 | **4** |
 | Comfort | 🇳🇬 #11 | **1** |
 | Body Go | 🇳🇬 #31 | **1** |
@@ -83,6 +83,7 @@ issue.
 | 🇳🇿 NZ | SAD GIRLZ LUV MONEY | **29** | Aotearoa Music Charts' own artist and archive pages |  |
 | 🇸🇰 SK | SAD GIRLZ LUV MONEY | **30** | ČNS IFPI, Singles Digital Slovakia |  |
 | 🇦🇹 AT | SAD GIRLZ LUV MONEY | **49** | Ö3 Austria Top 40, from Hung Medien's database (the sister sites' peaks on swisscharts.com) |  |
+| 🇵🇪 PE | SAD GIRLZ LUV MONEY | **51** | UNIMPRO's Total Streams Peru, the record industry's own weekly list (the Internet Archive's copy), from before Billboard had a chart for Peru; counted by the owner's ruling of 23 December 2026 | week 2 of 2022; 11 weeks, best place 51 |
 | 🇳🇱 NL | SAD GIRLZ LUV MONEY | **55** | Dutch Single Top 100, from Hung Medien's database (the sister sites' peaks on swisscharts.com); the better of the two Dutch charts is shown |  |
 | 🇩🇪 DE | SAD GIRLZ LUV MONEY | **64** | Offizielle Deutsche Charts, from Hung Medien's database (the sister sites' peaks on swisscharts.com) |  |
 | 🇨🇿 CZ | SAD GIRLZ LUV MONEY | **74** | ČNS IFPI, Singles Digital Czech Republic |  |

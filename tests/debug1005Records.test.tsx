@@ -284,7 +284,7 @@ describe("records-20: issuing bodies are counted from who issued the plaques", (
     expect([...all].some((b) => /Pro M[uú]sica Colombia/i.test(b))).toBe(false);
   });
 
-  it("the lead-credit views drop the body only a feature brought in", () => {
+  it("the lead-credit views drop the bodies only a feature brought in", () => {
     // 26 -> 27 on 7 Oct 2026: Sony Music Türkiye (Dai Dai's Turkish Diamond).
     expect(issuingBodyCount(view("all", "all"))).toBe(27);
     // - 3 until 7 Oct 2026, when Rule C made one of the records that brought
@@ -293,13 +293,15 @@ describe("records-20: issuing bodies are counted from who issued the plaques", (
     // ("All Eyes on Me"). Three since 21 Nov 2026: "Last Last"'s South African
     // Platinum, his only lead plaque from RiSA, came off on the owner's word
     // until he finds a source, so RiSA now comes in on features alone
-    // ("Location", "Ginger", "Baddest").
+    // ("Location", "Ginger", "Baddest"). The South African plaque of 23 Dec 2026 is
+    // Sony Music's own, a body the lead views count already ("Dai Dai" in Colombia).
     expect(issuingBodyCount(view("all", "lead"))).toBe(issuingBodyCount(view("all", "all")) - 3);
     const lead = new Set(view("all", "lead").flatMap((r) => r.certs.map(issuerOf)));
     expect([...new Set(allItems.flatMap((r) => r.certs.map(issuerOf)))].filter((b) => !lead.has(b)).sort()).toEqual(["IFPI Norway", "RiSA", "Sony Music Africa"]);
-    // Negative control: the register-map count printed one more on both lead views.
-    expect(shipped(view("all", "lead"))).toBe(issuingBodyCount(view("all", "lead")) + 1);
-    expect(shipped(view("intl", "lead"))).toBe(issuingBodyCount(view("intl", "lead")) + 1);
+    // Negative control: the register-map count printed one more on both lead views, and two
+    // more since 23 Dec 2026, for it takes the label's South African plaque for RiSA's.
+    expect(shipped(view("all", "lead"))).toBe(issuingBodyCount(view("all", "lead")) + 2);
+    expect(shipped(view("intl", "lead"))).toBe(issuingBodyCount(view("intl", "lead")) + 2);
   });
 });
 

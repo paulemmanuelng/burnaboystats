@@ -439,15 +439,22 @@ describe("the Billboard switch (spec §7)", () => {
     "PH", "TH", "ID", "TW", "MX", "EC",
   ];
 
+  // Three rows of 23 Dec 2026 come from the country's own official list of 2021, before
+  // Billboard had one there (owner's ruling): each names that list, and the switch leaves them.
+  const OWN_LIST = ["ckay CO", "ckay PE", "moliy PE", "amaarae PE"];
+
   it("flags exactly the rows read from a Billboard chart", () => {
+    const own = new Set<string>();
     for (const slug of slugs) {
       for (const r of data(`/api/v1/board/${slug}/charts`).releases as Any[])
         for (const e of r.entries) {
           expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(isBillboardBody(e.body));
-          if (slug !== "burna-boy") expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(BILLBOARD_22.includes(e.c));
+          if (!e.billboard && BILLBOARD_22.includes(e.c) && slug !== "burna-boy") own.add(`${slug} ${e.c}`);
+          else if (slug !== "burna-boy") expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(BILLBOARD_22.includes(e.c));
           else if (e.billboard) expect(BILLBOARD_22, `burna-boy ${r.title} ${e.c}`).toContain(e.c);
         }
     }
+    expect([...own].sort()).toEqual([...OWN_LIST].sort());
   });
 
   it("negative control: Burna Boy's Ecuador row was read from IFPI Latin America, and stays up", () => {

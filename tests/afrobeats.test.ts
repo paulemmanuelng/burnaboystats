@@ -605,9 +605,10 @@ describe("records that appear on two boards", () => {
         "Tales By Moonlight", "WAR MACHINE", "WOTOWOTO SEASONING", "Wrong Person",
         // …Wizkid and Rema's "Feel Alright", No. 1 for both since December…
         "Feel Alright",
-        // …and five more titles that are different records, in `known` above ("Wahala"
-        // stood here already).
-        "Balance", "Gold", "HALLELUJAH", "Ogaranya", "Sinner",
+        // …and six more titles that are different records: five in `known` above ("Wahala"
+        // stood here already), and "Bad", Omah Lay's (FR 9) against Steel Banglez's of 2018
+        // with Mr Eazi on it (UK 29), which no country holds twice.
+        "Bad", "Balance", "Gold", "HALLELUJAH", "Ogaranya", "Sinner",
       ].sort(),
     );
   });

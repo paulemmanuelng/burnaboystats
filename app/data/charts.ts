@@ -44,7 +44,7 @@
  *  and GLBX (weeks 18 to 25), through the issue of 14 November, off the
  *  owner's screenshots of Billboard's own chart-history pages, not a sweep.
  *  22 Dec 2026: the board's research (docs/sweeps/board-research-2026-12-23.md):
- *  fourteen new entries and one better peak, from the bodies' own weekly charts. */
+ *  fifteen new entries and one better peak, from the bodies' own weekly charts. */
 export const BURNA_LAST_CHART_SWEEP = "2026-12-22";
 
 /** The day this file's rows last changed WITHOUT a chart read. 7 Oct 2026:
@@ -679,11 +679,12 @@ export const featureCharts: ChartRelease[] = [
     // Read 2 Oct 2026, each row billing Burna Boy in the credit or the title:
     // AGATA 2019-W48 (25, new; 13 weeks); ČNS IFPI CZ Singles Digitál 48/2019
     // (66, 1 week) and SK 48/2019 (48; 8 weeks); GfK 29.11.2019 (75, 1 week).
-    // VG-lista's No.26 (2019-48) is NOT added: VG-lista was a Top 20 then.
+    // VG-lista's No.26 (2019-48) was left out until 23 Dec 2026: VG-lista was a Top 20 then.
     { c: "LT", peak: 25 }, { c: "SK", peak: 48 }, { c: "CZ", peak: 66 }, { c: "DE", peak: 75 },
     // Read 22 Dec 2026: IFPI Greece's Digital Singles Chart (International), week 48 of 2019 (43);
-    // Portugal's Top 200 Singles, 29 Nov 2019 (80, new; 16 weeks).
-    { c: "GR", peak: 43 }, { c: "PT", peak: 80 },
+    // Portugal's Top 200 Singles, 29 Nov 2019 (80, new; 16 weeks). Norway, topplista.no: best place
+    // 26, 1 week, 2019, read again 23 Dec 2026 and counted by the owner's ruling of that day.
+    { c: "GR", peak: 43 }, { c: "PT", peak: 80 }, { c: "NO", peak: 26, note: "The printed chart was a Top 20 in 2019; the chart's own site gives 26 as the song's best place." },
   ] },
   { title: "Jerusalema (Remix)", credit: "Master KG ft. Burna Boy & Nomcebo Zikode", year: 2020, entries: [
     { c: "BE", peak: 1 }, { c: "CH", peak: 1 }, { c: "HU", peak: 1 }, { c: "NL", peak: 1 },

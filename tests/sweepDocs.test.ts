@@ -37,7 +37,7 @@ const DOCUMENTED_ENTRY_DIVERGENCES: Record<string, { doc: number; data: number; 
   // added Nigerian rows after these documents were written.
   olamide: { doc: 106, data: 114, why: "eight Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
   bnxn: { doc: 104, data: 111, why: "seven Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
-  rema: { doc: 161, data: 168, why: "“Best” NG No. 80 from the TurnTable refresh of 18 Dec 2026; and 6 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  rema: { doc: 161, data: 169, why: "“Best” NG No. 80 from the TurnTable refresh of 18 Dec 2026; and 7 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "omah-lay": { doc: 98, data: 102, why: "two Nigerian rows from the TurnTable refresh of 18 Dec 2026; and 2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "fireboy-dml": { doc: 81, data: 86, why: "four Nigerian rows from the TurnTable refresh of 18 Dec 2026; and 1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "kizz-daniel": { doc: 55, data: 56, why: "one Nigerian row from the TurnTable refresh of 18 Dec 2026" },
@@ -45,7 +45,7 @@ const DOCUMENTED_ENTRY_DIVERGENCES: Record<string, { doc: number; data: number; 
   "tiwa-savage": { doc: 34, data: 35, why: "one Nigerian row from the TurnTable refresh of 18 Dec 2026" },
   asake: { doc: 139, data: 142, why: "3 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "ayra-starr": { doc: 111, data: 113, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
-  ckay: { doc: 70, data: 76, why: "6 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  ckay: { doc: 70, data: 78, why: "8 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   davido: { doc: 146, data: 151, why: "5 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "seyi-vibez": { doc: 129, data: 130, why: "1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   tems: { doc: 138, data: 140, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },

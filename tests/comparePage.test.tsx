@@ -105,7 +105,8 @@ describe("the one-side hint follows the featured switch", () => {
     // 181: + Last Last PT Platinum, AFP's 25,000 (Audiogest's card of October's Platinum awards), read 21 Nov 2026
     // 180: − Last Last ZA Platinum, RiSA's 40,000, taken off 21 Nov 2026 on the owner's word (no source)
     // 182: + On the Low PT Gold and For My Hand PT Platinum, AFP's 12,000 and 25,000 (Audiogest's emailed reply to a fan, Paul's ruling), 23 Nov 2026
-    expect(on).toContain("183 counted"); // + Bank On It NZ Gold, RMNZ's 15,000 (register, 2026-12-03), read 9 Dec 2026
+    // 183: + Bank On It NZ Gold, RMNZ's 15,000 (register, 2026-12-03), read 9 Dec 2026
+    expect(on).toContain("184 counted"); // + Dai Dai ZA 2× Platinum, 2 × RiSA's 40,000 (Sony Music's plaque, owner's ruling), 23 Dec 2026
     expect(on).not.toContain("180 counted");
   });
 });

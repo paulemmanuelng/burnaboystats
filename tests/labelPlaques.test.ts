@@ -463,6 +463,8 @@ describe("the hub tile and the methodology card name what stands without a regis
     expect(burnaLabelPlaques).toEqual([
       "“Dai Dai”'s Platinum in Colombia, issued by Sony Music",
       "“Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye",
+      // The same Sony Music plaque's South African line (owner's ruling, 23 Dec 2026).
+      "“Dai Dai”'s 2× Platinum in South Africa, issued by Sony Music",
       "“All Eyes on Me”'s 19× Platinum in South Africa, issued by Sony Music Africa",
     ]);
     // 5–15 Oct 2026 this held Dai Dai's Danish Gold, read on IFPI Danmark's
@@ -691,7 +693,7 @@ describe("Burna Boy's 'All Eyes on Me' 19× is Sony Music Africa's label plaque"
     expect(countryChipTitle(COUNTRIES.CO.name, COUNTRIES.CO.body, allItems.flatMap((r) => r.certs.filter((c) => c.c === "CO")))).toBe(
       "Colombia — Pro Música Colombia",
     );
-    expect(countryChipTitle(COUNTRIES.ZA.name, COUNTRIES.ZA.body, inCountry("ZA"))).toBe("South Africa — RiSA (1 not a register row)");
+    expect(countryChipTitle(COUNTRIES.ZA.name, COUNTRIES.ZA.body, inCountry("ZA"))).toBe("South Africa — RiSA (2 not register rows)");
     // Register rows and programmes stay plain.
     expect(issuerProvenance({ c: "US", level: "Platinum", body: "RIAA Latin" })).toBeUndefined();
     expect(issuerProvenance({ c: "UK", level: "Gold" })).toBeUndefined();

@@ -87,7 +87,7 @@ import {
   lastModifiedOf,
   liveBoardOf,
   liveHref,
-  peakMeta,
+  bodyOfPeak,
   sameAsOf,
   twin,
   type ArtistRef,
@@ -394,7 +394,7 @@ export function artistFeed(slug: string) {
       notes: {
         charts: hasCharts
           ? twin(a, (x) => {
-              const b = topBody(x.charts.flatMap((r) => r.entries), (c) => peakMeta(a, c).body);
+              const b = topBody(x.charts.flatMap((r) => r.entries), (_, e) => bodyOfPeak(x, e));
               return andMore(b.top, b.total) ?? null;
             })
           : null,

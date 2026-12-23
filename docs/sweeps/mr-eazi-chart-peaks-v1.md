@@ -13,11 +13,11 @@ country has another national chart; year-end and mid-week charts.
 
 Oluwatosin Oluwole Ajibade, Nigeria. Bodies print "Mr Eazi", "MR EAZI", "Mr. Eazi" and "MR. EAZI", so every search was on the bare string "eazi". Namesakes rejected: G-Eazy, Eazie Ryder, Eazzy, and Shallipopi's title "Eazy".
 
-## Total: 35 singles + 2 albums = 37 chart entries
+## Total: 38 singles + 2 albums = 40 chart entries
 
 **No No. 1.** **11 territories**.
 
-Distribution: 🇳🇬 20 + 🇬🇧 3 + 🇧🇪 3 + 🇮🇪 2 + 🇫🇷 2 + 🇪🇸 2 + 🇩🇰 1 + 🇳🇱 1 + 🇨🇭 1 + 🇮🇹 1 + 🇸🇪 1 = **37** ✓. No country appears twice for the same title.
+Distribution: 🇳🇬 20 + 🇬🇧 5 + 🇮🇪 3 + 🇧🇪 3 + 🇫🇷 2 + 🇪🇸 2 + 🇩🇰 1 + 🇳🇱 1 + 🇨🇭 1 + 🇮🇹 1 + 🇸🇪 1 = **40** ✓. No country appears twice for the same title.
 
 First swept **24 September 2026** and re-read by a second reader the day after; brought up to date **23 December 2026**.
 
@@ -26,7 +26,7 @@ First swept **24 September 2026** and re-read by a second reader the day after; 
 | Comfort | 🇳🇬 #11 | **1** |
 | Can't Lose | 🇩🇰 #14 | **1** |
 | Decline | 🇬🇧 #15 · 🇮🇪 #28 | **2** |
-| Let Me Live | 🇧🇪 #16 · 🇳🇱 #73 · 🇨🇭 #99 · 🇫🇷 #173 | **4** |
+| Let Me Live | 🇧🇪 #16 · 🇬🇧 #42 · 🇮🇪 #43 · 🇳🇱 #73 · 🇨🇭 #99 · 🇫🇷 #173 | **6** |
 | That Way | 🇳🇬 #16 | **1** |
 | Bad Vibe | 🇬🇧 #18 · 🇮🇪 #31 | **2** |
 | Panadol | 🇳🇬 #20 | **1** |
@@ -36,6 +36,7 @@ First swept **24 September 2026** and re-read by a second reader the day after; 
 | Arcoíris | 🇪🇸 #23 | **1** |
 | Legalize | 🇳🇬 #28 | **1** |
 | Patek | 🇳🇬 #28 | **1** |
+| Bad | 🇬🇧 #29 | **1** |
 | Chop Time, No Friend | 🇳🇬 #30 | **1** |
 | Casanova | 🇳🇬 #36 | **1** |
 | Make E No Tey | 🇳🇬 #36 | **1** |
@@ -96,6 +97,8 @@ issue.
 | 🇬🇧 UK | Decline | **15** | Official Singles Chart (Official Charts Company) |  |
 | 🇮🇪 IE | Decline | **28** | Irish Singles Chart (Official Charts Company, IRMA) |  |
 | 🇧🇪 BE | Let Me Live | **16** | Ultratop, from Hung Medien's database; the better of Flanders and Wallonia is shown |  |
+| 🇬🇧 UK | Let Me Live | **42** | Official Singles Chart (Official Charts Company) | 27 July 2018; 11 weeks; the chart's line is cut short before this artist's name, and the song's own credit carries it: counted by the owner's ruling of 23 December 2026 |
+| 🇮🇪 IE | Let Me Live | **43** | Irish Singles Chart (Official Charts Company, IRMA) | summer 2018; the chart's line is cut short before this artist's name, and the song's own credit carries it: counted by the owner's ruling of 23 December 2026 |
 | 🇳🇱 NL | Let Me Live | **73** | Dutch Single Top 100, from Hung Medien's database (the sister sites' peaks on swisscharts.com); the better of the two Dutch charts is shown |  |
 | 🇨🇭 CH | Let Me Live | **99** | Schweizer Hitparade (swisscharts.com) |  |
 | 🇫🇷 FR | Let Me Live | **173** | SNEP's Top Singles, the weekly pages |  |
@@ -103,6 +106,7 @@ issue.
 | 🇮🇪 IE | Bad Vibe | **31** | Irish Singles Chart (Official Charts Company, IRMA) |  |
 | 🇧🇪 BE | Money | **22** | Ultratop, from Hung Medien's database; the better of Flanders and Wallonia is shown |  |
 | 🇪🇸 ES | Arcoíris | **23** | Promusicae's Top 100 Canciones |  |
+| 🇬🇧 UK | Bad | **29** | Official Singles Chart (Official Charts Company) | 16 weeks from 7 December 2017; Steel Banglez's record; the chart's line is cut short before this artist's name, and the song's own credit carries it: counted by the owner's ruling of 23 December 2026 |
 | 🇪🇸 ES | Como un bebé | **55** | Promusicae's Top 100 Canciones |  |
 | 🇮🇹 IT | Combo | **57** | FIMI's Top Singoli |  |
 | 🇸🇪 SE | Blow My Mind | **75** | Sverigetopplistan |  |
@@ -112,7 +116,7 @@ issue.
 
 ## What changed since September
 
-Three singles are new: *Comfort* and *Banike (Don Julio)* in Nigeria, both still on the chart, and *Combo* (Ghali with Mr Eazi), No. 57 in Italy in week 9 of 2020. Every other peak stands.
+Three singles are new: *Comfort* and *Banike (Don Julio)* in Nigeria, both still on the chart, and *Combo* (Ghali with Mr Eazi), No. 57 in Italy in week 9 of 2020. The three rows that September held for a ruling count now: *Let Me Live* in the UK (42) and Ireland (43), and *Bad* in the UK (29). Every other peak stands.
 
 # The September 2026 evidence, kept as it was read
 
@@ -301,7 +305,9 @@ Aotearoa Music Charts and Ultratop):
   another national chart (Croatia 44, Romania 54, Slovakia 72, Ultratop airplay 7,
   all *Let Me Live*).
 
-## Held for a ruling — not in the entry
+## Held for a ruling in September, counted since 23 December 2026
+
+The owner ruled on 23 December 2026 that all three count: each song's own credit names Mr Eazi. They are in the totals above.
 
 | release | country · chart | peak | weeks at peak / weeks | what the body prints | why held |
 |---|---|---|---|---|---|

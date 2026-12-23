@@ -1157,7 +1157,8 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Urban Music Awards",
     noms: [
-      { year: 2020, category: "Artist of the Year (Africa)", won: true },
+      // 2020's "Artist of the Year (Africa)" stood here as a win until 23 Dec 2026: no page of the body
+      // or of the press was found for it (owner's ruling of that day: off until one is).
       // 2022: Mdundo, https://mdundo.com/news/37802. Read 22 Dec 2026.
       { year: 2022, category: "Artist of the Year (Africa)", noResult: true, won: false },
       // 2023: DESIblitz (nominees),
@@ -1931,6 +1932,33 @@ export const honours: Honour[] = [
     // https://www.pulse.ng/story/barack-obama-songs-of-the-year-2025121908283728391
     // BellaNaija; Pulse Nigeria. Read 22 Dec 2026.
     note: "“TaTaTa”, with Travis Scott, was on the list.",
+  },
+  {
+    title: "Three video awards: On The Low Platinum, Gbona and Anybody Gold",
+    org: "Recording Certification of Nigeria",
+    year: 2021,
+    date: "2021-03-18",
+    // https://web.archive.org/web/20211214213228/https://www.rcnigeria.org/certification/
+    // The body's own list; its site is gone. Read 22 Dec 2026.
+    note: "Announced on 18 March 2021, for views of the music videos in Nigeria, in the body's only round of awards. Not counted with the certifications.",
+  },
+  {
+    title: "France's export award, twice Diamond: Jerusalema (Remix)",
+    org: "Centre national de la musique",
+    year: 2024,
+    date: "2024-04-29",
+    // https://cnm.fr/wp-content/uploads/2024/04/Liste-Certifications-Export-2023.pdf
+    // CNM, the 2023 list. Read 22 Dec 2026.
+    note: "Awarded on 29 April 2024 for 125.7 million equivalent streams outside France, with Master KG and Nomcebo Zikode. Not counted with the certifications.",
+  },
+  {
+    title: "France's export award, Platinum: Donne-moi l'accord",
+    org: "Centre national de la musique",
+    year: 2026,
+    date: "2026-05-21",
+    // https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf
+    // CNM, the 2025 list. Read 22 Dec 2026.
+    note: "Awarded on 21 May 2026 for 33.2 million equivalent streams outside France, on Dadju's song. Not counted with the certifications.",
   },
 ];
 

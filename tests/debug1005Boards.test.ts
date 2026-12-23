@@ -450,8 +450,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // 1,276 since 21 Dec 2026: "One Dance" in Finland (Wizkid, IFPI Finland's own
     // certificate), a record no other artist holds.
     // 1,345 since 23 Dec 2026: 47 more records in Nigeria and 22 abroad, from the five
-    // who joined and five boards that were here.
-    expect(records).toBe(1_345); // 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    // who joined and five boards that were here. 1,346 the same day: "Dai Dai" in South
+    // Africa (Burna Boy, Sony Music's own plaque), a record no other artist holds.
+    expect(records).not.toBe(1_345);
+    expect(records).toBe(1_346); // 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
     expect(records).not.toBe(1_275);
     expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);
