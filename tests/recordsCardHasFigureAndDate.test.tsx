@@ -59,7 +59,8 @@ const SHELVES: [string, string[]][] = [
 /** Each card's figure and its unit's two forms, recounted from the data. */
 const EXPECTED: Record<string, [number, string, string]> = {
   "/records/charts": [allChartItems.reduce((n, r) => n + r.entries.length, 0), "chart entry", "chart entries"],
-  "/records/africas-biggest": [africaBoards.filter((b) => b.leads).length, "board he leads", "boards he leads"],
+  // Africa's Biggest's card links the board at its home on FaveIQ since 23 Dec 2026 (app/lib/faveiqMove.ts).
+  "https://faveiq.com/africas-biggest": [africaBoards.filter((b) => b.leads).length, "board he leads", "boards he leads"],
   "/records/by-the-numbers": [byTheNumbers.length, "quotable figure", "quotable figures"],
   "/records/visualized": [JUMP.length, "chart", "charts"],
   "/records/awards": [allNoms.filter((n) => n.won).length, "win", "wins"],
@@ -79,7 +80,8 @@ const EXPECTED: Record<string, [number, string, string]> = {
 /** The routes allowed to print no date: the sitemap has no evidence for them.
  *  A new dateless route fails until it is named here, with its reason.
  *  /on-this-day: no feed entry names it and no data file stamps it (C-2). */
-const DATELESS = ["/on-this-day"];
+// Africa's Biggest moved to FaveIQ (23 Dec 2026): this site's sitemap no longer dates it, so its card prints no day.
+const DATELESS = ["/on-this-day", "https://faveiq.com/africas-biggest"];
 
 const sitemapDay = new Map(
   sitemap().map((r) => [
@@ -157,7 +159,7 @@ describe.each(LAYOUTS)("recordsCardHasFigureAndDate · $name", (L) => {
   });
 
   it("Africa's Biggest's line is the derived board count (fix 94)", () => {
-    const ab = cards[hrefs.indexOf("/records/africas-biggest")];
+    const ab = cards[hrefs.indexOf("https://faveiq.com/africas-biggest")];
     expect(text(ab.querySelector(`.${L.desc}`))).toBe(`${statBoxes.length} leaderboards`);
   });
 

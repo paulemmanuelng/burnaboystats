@@ -4,6 +4,7 @@ import { updates } from "../app/data/updates";
 import { readFileSync } from "node:fs";
 import { selectDigest, digestWindow, digestSubject, leadClause, splitDigest, splitClause, digestPreheader, weekRange, weekRangeShort, DIGEST_CAP, CATEGORY_RANK } from "../app/lib/digest";
 import { renderDigestHtml, renderDigestText, UNSUBSCRIBE_PLACEHOLDER } from "../app/lib/digestEmail";
+import { movedTo } from "../app/lib/faveiqMove";
 
 // The Saturday digest is sent by a script nobody watches. These are the rules
 // it sends under, proven on fixtures AND on the live feed — the second because
@@ -93,8 +94,10 @@ describe("the email itself", () => {
   });
   it("links every entry to the live site with an absolute URL, in both bodies", () => {
     for (const x of items) {
-      expect(html).toContain(`href="https://burnaboystats.com${x.href}"`);
-      expect(text).toContain(`https://burnaboystats.com${x.href}`);
+      // A page that moved to FaveIQ is linked at its new home, straight (app/lib/faveiqMove.ts).
+      const url = movedTo(x.href!) ?? `https://burnaboystats.com${x.href}`;
+      expect(html).toContain(`href="${url}"`);
+      expect(text).toContain(url);
     }
     expect(html).not.toMatch(/href="\//);
   });

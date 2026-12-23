@@ -6,7 +6,7 @@
 import { totalAwards, countryCount, certsInYear, bestIntlYearBefore } from "./certifications";
 import { BURNA_YT_AUDIENCE_WORDS, BURNA_YT_AUDIENCE_SET_ON_LONG, BURNA_HOT_100_ENTRIES_WORD, streamsRecord2025 } from "./africasBiggest";
 import { revenueShows } from "./tourRevenue";
-import { siteHref } from "../lib/faveiqMove";
+import { siteHref, type FaveiqAddress } from "../lib/faveiqMove";
 
 /**
  * The outside page that states a first, for its "Proof ↗" (Paul, 4 Nov 2026:
@@ -29,14 +29,15 @@ export interface FirstSource {
  * The outside source that states it, where one was found on a host we may
  * read (FirstSource, above). Otherwise where the site prints the figure: a
  * page path; or the live moment whose page holds it (lib/liveMomentLinks); or
- * a tour night, by its venue in tours.ts, whose On This Day day holds it.
+ * a tour night, by its venue in tours.ts, whose On This Day day holds it;
+ * or, where that page moved to FaveIQ (lib/faveiqMove.ts), its new address.
  * lib/firstProof resolves the last two, so no day is ever typed. An in-site
  * proof was set only where the target was opened on both layouts and found to
  * print the figure (14 Oct 2026): no such page, no field, no link. The firsts
  * whose source sits on billboard.com or TouringData's X keep theirs until
  * Paul rules, as do the two counts only this site derives.
  */
-export type FirstProof = `/${string}` | { moment: string } | { night: string } | FirstSource;
+export type FirstProof = `/${string}` | FaveiqAddress | { moment: string } | { night: string } | FirstSource;
 
 export interface First {
   year: string;

@@ -312,7 +312,8 @@ describe("the FAQ and the outro", () => {
     expect(text(outro.querySelector("p"))).not.toMatch(/\d/);
     expect([...outro.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([
       "/records/charts?song=Dai%20Dai",
-      "/records/africas-biggest",
+      // Africa's Biggest, at its home on FaveIQ since 23 Dec 2026 (app/lib/faveiqMove.ts).
+      "https://faveiq.com/africas-biggest",
       "/music",
     ]);
     // Links, not a second primary button: the hero has the page's one.

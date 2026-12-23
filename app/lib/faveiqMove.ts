@@ -45,6 +45,9 @@
 
 export const FAVEIQ_ORIGIN = "https://faveiq.com";
 
+/** An address on FaveIQ, as the move gives it. */
+export type FaveiqAddress = `${typeof FAVEIQ_ORIGIN}/${string}`;
+
 /** FaveIQ's full box-office list, which the reshaped /records/tours/revenue links to. */
 export const FAVEIQ_BOX_OFFICE = `${FAVEIQ_ORIGIN}/afrobeats/box-office`;
 
@@ -55,12 +58,13 @@ export const pairStays = (pair: string) => pair.startsWith(`${BURNA}-vs-`) || pa
 
 /** The FaveIQ address a burnaboystats path moved to, query and fragment
  *  kept, or null where the page stays. */
-export function movedTo(href: string): string | null {
+export function movedTo(href: string): FaveiqAddress | null {
   if (!href.startsWith("/") || href.startsWith("//")) return null;
   const cut = href.search(/[?#]/);
   const path = cut < 0 ? href : href.slice(0, cut);
   const rest = cut < 0 ? "" : href.slice(cut);
-  const to = (p: string) => `${FAVEIQ_ORIGIN}${p}${rest}`;
+  // Every path below starts with its /, so each address is FaveIQ's origin and a path.
+  const to = (p: string) => `${FAVEIQ_ORIGIN}${p}${rest}` as FaveiqAddress;
   if (path === "/afrobeats" || path.startsWith("/afrobeats/")) return to(path);
   if (path === "/compare") return to("/afrobeats/compare");
   if (path.startsWith("/compare/")) {
@@ -99,4 +103,4 @@ export function movedPicture(path: string): string | null {
 
 /** A link's href on a page that stays here: the FaveIQ address where it
  *  points into the moved section, otherwise as given. */
-export const siteHref = (href: string): string => movedTo(href) ?? href;
+export const siteHref = <T extends string>(href: T): T | FaveiqAddress => movedTo(href) ?? href;

@@ -89,7 +89,8 @@ describe("the live card is the board's figure", () => {
     expect(card.source).toBe("Spotify · kworb");
     expect(SOURCE_500M).toContain("kworb.net songs page");
     expect(SOURCE_500M).toContain("Spotify's own play count");
-    expect(card.href).toBe("/records/africas-biggest");
+    // The board lives on FaveIQ since 23 Dec 2026: the card links it there (app/lib/faveiqMove.ts).
+    expect(card.href).toBe("https://faveiq.com/africas-biggest");
     expect(card.chip).toBe(`${THRESHOLD_500M / 1e6}M songs`);
     // One renderer for every card, its gold fixed: no per-card colour exists.
     expect(Object.keys(card).sort()).toEqual(["asOf", "chip", "detail", "href", "id", "kicker", "label", "source", "value", "watermark"]);
@@ -112,7 +113,7 @@ describe("the frozen boards", () => {
       id: "500m",
       source: "Spotify · kworb",
       watermark: "500M",
-      href: "/records/africas-biggest",
+      href: "https://faveiq.com/africas-biggest",
       detail:
         "Every Spotify song he is credited on with 500 million plays or more, lead or featured, as the 500M board counts them: " +
         "featured on “Location (feat. Burna Boy)” 740M · “Last Last” 615M · “Dai Dai” 502M. " +

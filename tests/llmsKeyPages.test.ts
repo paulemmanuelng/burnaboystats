@@ -37,7 +37,6 @@ const KEY_PAGES = [
   "/dai-dai",
   "/records/by-the-numbers",
   "/records",
-  "/records/africas-biggest",
   "/methodology",
   "/analysis",
   // The two box-office boards (sw-6, debug pass 3 Oct 2026: neither was listed).
@@ -63,6 +62,11 @@ describe("llms.txt key pages", () => {
       (p) => !section.includes(`(https://burnaboystats.com${p})`)
     );
     expect(missing, `llms.txt Key pages no longer links: ${missing.join(", ")}`).toEqual([]);
+  });
+  it("links Africa's Biggest at its home on FaveIQ, never its old address here (23 Dec 2026)", async () => {
+    const section = await keyPagesSection();
+    expect(section).toContain("(https://faveiq.com/africas-biggest)");
+    expect(section).not.toContain("(https://burnaboystats.com/records/africas-biggest)");
   });
 
   it("derives the FAQ and album counts rather than typing them", async () => {

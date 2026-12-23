@@ -349,7 +349,8 @@ describe("records-04/05/18: the Africa's Biggest boards", () => {
 
   it("crossSite-03: the monthly-listeners board prints the rank the by-the-numbers tile links it for", () => {
     const tile = byTheNumbers.find((s) => s.label === "Global rank by Spotify listeners")!;
-    expect(tile.href).toBe("/records/africas-biggest");
+    // The board lives on FaveIQ since 23 Dec 2026; the tile links it there, straight (app/lib/faveiqMove.ts).
+    expect(tile.href).toBe("https://faveiq.com/africas-biggest");
     expect(box("monthly-listeners-peak").source).toContain(`No. ${spotifyGlobalRank} among all artists worldwide`);
   });
 });
