@@ -23,7 +23,7 @@ The owner ruled on 8 Oct 2026 that a sweep reads only the registers due that day
 4. applies any plaque it confirmed in the same edit;
 5. if it applied one, runs `npx tsx scripts/build-page-dates.mjs` and commits `app/data/boardPageDates.json` with it. The script finds the comparisons, country pages and artist pages whose figures changed, dates them today, and names the line to move for each artist page (`AFROBEATS_EDITED_ON`, or `CERTS_EDITED_ON` for Burna Boy). `tests/boardPageDates.test.ts` fails until that is done. A sweep that found nothing changes no figures, so it moves none of those dates.
 
-Step 5 is for more than plaques. Since 23 December 2026 a comparison's answers also count both artists' No. 1s, chart entries and award wins, so a chart row added to `app/data/afrobeats.ts`, or an award win added to `app/data/careers.ts`, needs the same run.
+Step 5 is for more than plaques. Since 23 December 2026 a comparison's answers also count both artists' No. 1s, chart entries and award wins, so a chart row added to `app/data/afrobeats.ts`, or an award win added to an artist's `app/data/career.<artist>.ts`, needs the same run.
 
 A sweep that skips step 2 because it found nothing leaves the pages saying an older "latest" day than the registers were read on.
 
