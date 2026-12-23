@@ -97,6 +97,6 @@ describe("'at least' stays with its number on every pair page", () => {
 
 it("the level line glues it too (Seyi Vibez vs Black Sherif, Nigeria separated)", async () => {
   const { lead } = lines(await page({ a: "seyi-vibez", b: "black-sherif", ng: "0" }));
-  expect(lead.replace(/\s+/g, " ")).toBe("Level — both at least 0 certified units.");
+  expect(lead.replace(/\s+/g, " ")).toBe("Level — both at least 0 certified units outside Nigeria.");
   expect(leadGlued(lead), JSON.stringify(lead)).toBe(true);
 });

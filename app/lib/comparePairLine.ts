@@ -1,8 +1,14 @@
 /**
  * A pair page's one line under the h1 (design review 8 Oct 2026, J2-3 and
  * fix 45): who holds more certifications, by how much, and whose are worth
- * more units. "Burna Boy holds twice the certifications (179 vs 88); Wizkid's
- * are worth more units."
+ * more units. "Outside Nigeria, Burna Boy holds twice the certifications (179
+ * vs 88); Wizkid's are worth more units."
+ *
+ * It says what its count leaves out (23 Dec 2026). Every pair page counts
+ * Nigeria on its own line, so "Rema holds 5.7× the certifications (51 vs 9)"
+ * read as a count of all he holds, which is 89 to 82. "Outside Nigeria" opens
+ * the sentence while Nigeria is separate, and "as lead artist" follows the
+ * certifications while guest appearances are off. With both counted, neither.
  *
  * The counts are every certification each side HOLDS under the page's own
  * switches — priced plus not comparable (pricedPlaques + excludedPlaques), so
@@ -34,6 +40,9 @@ export type PairLineInput = {
   /** The two certified-unit totals. */
   totalA: number;
   totalB: number;
+  /** The page's two switches: whether Nigeria's certifications, and guest appearances, are in the counts. */
+  includeNigeria: boolean;
+  includeFeatures: boolean;
 };
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -49,10 +58,12 @@ function ratioWords(more: number, fewer: number): string {
   return `${Math.floor(tenths / 10)}.${tenths % 10}`;
 }
 
-export function pairLine({ nameA, nameB, plaquesA, plaquesB, totalA, totalB }: PairLineInput): string {
+export function pairLine({ nameA, nameB, plaquesA, plaquesB, totalA, totalB, includeNigeria, includeFeatures }: PairLineInput): string {
+  const where = includeNigeria ? "" : "Outside Nigeria, ";
+  const as = includeFeatures ? "" : " as lead artist";
   const unitsLeader = totalA > totalB ? nameA : totalB > totalA ? nameB : null;
   if (plaquesA === plaquesB) {
-    return `Both hold ${fmt(plaquesA)} ${certs(plaquesA)}; ${unitsLeader ? `${possessive(unitsLeader)} are worth more units` : "their units are level"}.`;
+    return `${where ? `${where}both` : "Both"} hold ${fmt(plaquesA)} ${certs(plaquesA)}${as}; ${unitsLeader ? `${possessive(unitsLeader)} are worth more units` : "their units are level"}.`;
   }
   const aHolds = plaquesA > plaquesB;
   const [holder, other] = aHolds ? [nameA, nameB] : [nameB, nameA];
@@ -64,5 +75,5 @@ export function pairLine({ nameA, nameB, plaquesA, plaquesB, totalA, totalB }: P
         ? "twice the certifications"
         : "more certifications";
   const units = unitsLeader === holder ? ", and they are worth more units" : unitsLeader === other ? `; ${possessive(other)} are worth more units` : "; their units are level";
-  return `${holder} holds ${how} (${fmt(more)} vs ${fmt(fewer)})${units}.`;
+  return `${where}${holder} holds ${how}${as} (${fmt(more)} vs ${fmt(fewer)})${units}.`;
 }

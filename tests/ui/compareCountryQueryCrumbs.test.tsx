@@ -32,7 +32,7 @@ import { siteUrl } from "../../app/site";
  * "Home / Certifications / Compare / By country / Canada". Its "Featured
  * appearances" switch goes to /compare?mode=country&country=canada&feat=0 —
  * the same board, which canonicals back to /compare/in/canada — and there the
- * h1 still said "Certified units in Canada" while the breadcrumb had shrunk to
+ * h1 still named Canada while the breadcrumb had shrunk to
  * "Home / Certifications / Compare". The features-off index
  * (/compare?mode=country&feat=0, where "Change country" goes) lost
  * "By country" the same way. Read live in headless Chrome at 1440x900 and
@@ -102,7 +102,7 @@ describe("a country board reached by its query keeps the pretty route's trail", 
     const href = featSwitch(pretty);
     expect(href).toBe("/compare?mode=country&country=canada&feat=0");
     const off = await land(href!);
-    expect(h1Of(off)).toBe("Certified units in Canada");
+    expect(h1Of(off)).toBe("Afrobeats certifications in Canada");
     expect(labels(off)).toEqual(["Home", "Certifications", "Compare", "By country", "Canada"]);
     expect(barOf(off)).toEqual(barOf(pretty));
     expect(ldOf(off)).toEqual(ldOf(pretty));

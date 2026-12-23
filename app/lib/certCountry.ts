@@ -63,6 +63,7 @@ import type { ExactUnits } from "../data/certThresholds";
 import { SHARED_RECORDS } from "../data/sharedRecords";
 import { isBilledFirst } from "../data/songRoles";
 import { siteHref } from "./faveiqMove";
+import { owner } from "./plural";
 import { andList, BOARD_DESCRIPTION_MAX, counted, firstThatFits, TITLE_MAX } from "./searchSnippets";
 
 /** One release's highest plaque in this country, priced. */
@@ -751,6 +752,53 @@ export function marketLeader(board: CountryBoard): MarketLeader {
   return tied.length > 1
     ? { kind: "level", artists: tied.map((l) => l.artist), units: top.units }
     : { kind: "one", artist: top.artist, units: top.units };
+}
+
+/**
+ * The first sentence of a country's page: who leads there and by how much, and
+ * who is next (23 Dec 2026). The page opened on how its figures are worked out
+ * and left who leads to the table below.
+ *
+ * It reads the country's OWN body's table, as marketLeader and countryCopy do,
+ * so on the United States it names RIAA's own list: RIAA Latin's units are never
+ * added to it (engine rule 5). `roster` is the number of artists in words, from
+ * the caller. Null where the board holds nothing (emptyBoardWords speaks there).
+ *
+ * The certifications beside an artist's units are the ones those units come
+ * from: a plaque with no published level is in the table, not in this count.
+ * Artists on the same units share a place, first or second, with the units said
+ * once. Where nothing has a price (Colombia) nobody leads, so it says who is
+ * certified and for how many. With features off the table holds lead credits
+ * alone, and the sentence says so, in the description's words.
+ */
+export function countryLead(board: CountryBoard, roster: string): string | null {
+  const own = board.programs[0];
+  if (!own) return null;
+  const n = (x: number) => x.toLocaleString("en-US");
+  const certs = (x: number) => counted(x, "certification", "certifications");
+  const named = (xs: readonly CountryArtistLine[]) => andList(xs.map((l) => l.artist.name));
+  const where = `in ${board.inSentence}`;
+  const list = board.programs.length > 1 ? ` on ${owner(bodyOwner(board.body))} own list` : "";
+  const alone = board.artists === 1 ? `${own.lines[0].artist.name} is the only one of the ${roster} certified ${where}` : null;
+  const lead = marketLeader(board);
+
+  const sentence = () => {
+    if (lead.kind === "none") {
+      const held = own.lines.map((l) => l.plaques);
+      if (alone) return `${alone}, with ${certs(held[0])}.`;
+      if (held.every((x) => x === held[0])) return `${named(own.lines)} are certified ${where}, with ${certs(held[0])} each.`;
+      return `${andList(own.lines.map((l, i) => `${l.artist.name} (${i === 0 ? certs(l.plaques) : n(l.plaques)})`))} are certified ${where}.`;
+    }
+    const top = own.lines[0];
+    const figure = `at least ${n(top.units)} certified units from ${certs(top.counted)}`;
+    if (alone) return `${alone}, with ${figure}.`;
+    if (lead.kind === "level") return `${andList(lead.artists.map((a) => a.name))} are level at the top ${where}${list}, with at least ${n(lead.units)} certified units each.`;
+    const below = own.lines.slice(1).filter((l) => l.units > 0);
+    const next = below.filter((l) => l.units === below[0].units);
+    const second = next.length === 0 ? "" : `; ${named(next)} ${next.length === 1 ? "is" : "are"} next, with at least ${n(next[0].units)}${next.length === 1 ? "" : " each"}`;
+    return `${top.artist.name} leads ${where}${list}, with ${figure}${second}.`;
+  };
+  return board.options.includeFeatures ? sentence() : `On lead credits, ${sentence()}`;
 }
 
 /** The three countries the index names a leader for, as its sentence says them. */

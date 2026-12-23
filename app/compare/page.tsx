@@ -92,7 +92,7 @@ import { CountryBoardView } from "./CountryBoardView";
 import { CompareBackBar } from "./CompareBackBar";
 import { HeadSync } from "./HeadSync";
 import { KeepFocus } from "./KeepFocus";
-import { certCountryCodes, countryBoards, countryCopy, countryFromSlug, countryIndexCopy, countrySlug, emptyBoardWords, priceCountry, pricingPhrase, sameRecord } from "../lib/certCountry";
+import { certCountryCodes, countryBoards, countryCopy, countryFromSlug, countryIndexCopy, countryLead, countrySlug, emptyBoardWords, priceCountry, pricingPhrase, sameRecord } from "../lib/certCountry";
 import { artAt, artSrcSet } from "../lib/artAt";
 import {
   artistBySlug,
@@ -779,7 +779,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
   const countryCode = countryMode ? countryFromSlug(one(sp.country) ?? "") : null;
   const countryBoard = countryCode ? priceCountry(countryCode, { includeNigeria: true, includeFeatures: one(sp.feat) !== "0" }) : null;
   /** Features off, in a market certified on features alone (Finland). */
-  const emptyBoard = countryBoard ? emptyBoardWords(countryBoard, numberWord(comparableArtists.length).toLowerCase()) : null;
+  const roster = numberWord(comparableArtists.length).toLowerCase();
+  const emptyBoard = countryBoard ? emptyBoardWords(countryBoard, roster) : null;
   const a = artistBySlug(one(sp.a) ?? "") ?? null;
   const b = artistBySlug(one(sp.b) ?? "") ?? null;
   const showAll = one(sp.all) === "1";
@@ -1025,6 +1026,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
   // Africa) are inside the separated total (debug pass, 3 Oct 2026).
   // "countries checked": the coverage, labelled, so it does not read as the
   // pair's own spread beside a one-row table (Paul, 6 Oct 2026, compareA-02).
+  // The totals leave Nigeria out unless the reader brings it in; the verdict says which.
+  const outside = ngOn ? "" : " outside Nigeria";
   const scope = ngOn ? `${coveredBodies.length} countries checked · Nigeria included` : `${coveredBodies.filter((c) => c !== "NG").length} countries checked · outside Nigeria`;
   const trailing = (n: string) => (n.endsWith("s") ? `${n}'` : `${n}'s`);
   // The page's generic lede: what a certification is worth and what this page
@@ -1124,7 +1127,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             moves up to be its kicker. /compare itself is unchanged. */}
         <p className={styles.kicker}>{pairTitle ? "Certified units, compared" : "Certifications › Compare"}</p>
         <h1 className={styles.h1}>
-          {pairTitle ?? (countryBoard ? `Certified units in ${countryBoard.inSentence}` : countryMode ? "Certified units by country" : "Certified units, compared")}
+          {pairTitle ?? (countryBoard ? `Afrobeats certifications in ${countryBoard.inSentence}` : countryMode ? "Certified units by country" : "Certified units, compared")}
         </h1>
         {/* A pair view's one derived line in the lede's place (J2-3, fix 45):
             every certification each side holds under the switches on screen
@@ -1138,6 +1141,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
               plaquesB: c.b.pricedPlaques + c.b.excludedPlaques,
               totalA: c.a.total,
               totalB: c.b.total,
+              includeNigeria: ngOn,
+              includeFeatures,
             })}
           </p>
         )}
@@ -1157,7 +1162,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
           ) : countryBoard ? (
             countryBoard.counted ? (
               <>
-                Every certification the {numberWord(comparableArtists.length).toLowerCase()} artists hold in {countryBoard.inSentence}, priced at{" "}
+                {countryLead(countryBoard, roster)} Every certification the {roster} artists hold in {countryBoard.inSentence}, priced at{" "}
                 {pricingPhrase(countryBoard, "own published threshold")} and ranked. Each figure is a floor — a certification
                 says <em>at least</em>, never what a record sold.
               </>
@@ -1166,9 +1171,9 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
               // published threshold" quoted back at it, which is what the
               // one-size lede was doing on Colombia.
               <>
-                Every certification the {numberWord(comparableArtists.length).toLowerCase()} artists hold in {countryBoard.inSentence}. {countryBoard.body} publishes
-                no unit threshold, so these certifications are listed here and never summed — each is real, the
-                scale is not published.
+                {countryLead(countryBoard, roster)} Every certification the {roster} artists hold in {countryBoard.inSentence}.{" "}
+                {countryBoard.body} publishes no unit threshold, so these certifications are listed here and never summed — each
+                is real, the scale is not published.
               </>
             )
           ) : countryMode ? (
@@ -1180,7 +1185,7 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             // the fix wrote "plaques".
             <>
               Who leads where — the {countryBoards({ includeNigeria: true, includeFeatures }).length} countries where the
-              board&apos;s {numberWord(comparableArtists.length).toLowerCase()} artists hold a certification, the artist on top in
+              board&apos;s {roster} artists hold a certification, the artist on top in
               each, and the certified units its priced certifications add up to.
             </>
           ) : (
@@ -1359,11 +1364,11 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                   {/* The zero case says nothing more here: the note under the
                       Nigeria strip names both artists and the action, and the
                       page said it twice (debug pass, 5 Oct 2026). */}
-                  <strong>Level</strong> — both {"at\u00a0least\u00a0"}{fmt(totalA)} certified units.
+                  <strong>Level</strong> — both {"at\u00a0least\u00a0"}{fmt(totalA)} certified units{outside}.
                 </p>
               ) : ready ? (
                 <p className={styles.diff}>
-                  <strong>{leadA ? nameA : nameB}</strong> leads by {"at\u00a0least\u00a0"}{fmt(diff)} certified units
+                  <strong>{leadA ? nameA : nameB}</strong> leads by {"at\u00a0least\u00a0"}{fmt(diff)} certified units{outside}
                   {ratio && ratio >= 1.05
                     ? `\u00a0— a floor ${ratioWords(ratio)}× the size of ${trailing(leadA ? nameB : nameA)}`
                     : ""}.

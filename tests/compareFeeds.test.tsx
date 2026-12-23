@@ -155,6 +155,10 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     // A Burna Boy pair canonicals to its burnaboystats page; every other to
     // its FaveIQ twin.
     expect(view.canonical).toBe(pair.includes("burna-boy") ? `https://burnaboystats.com/compare/${pair}` : `/afrobeats/compare/${pair}`);
+    // The line under the name and the verdict say so when Nigeria is out of
+    // their counts, and only then (23 Dec 2026).
+    expect(view.words.pairLine.startsWith("Outside Nigeria, "), view.words.pairLine).toBe(!view.state.includeNigeria);
+    expect(view.words.leadLine.rest.includes(" certified units outside Nigeria"), view.words.leadLine.rest).toBe(!view.state.includeNigeria);
     expectWordsOnPage(view, text(await PairPage({ params: Promise.resolve({ pair }) })), pair);
   });
 
