@@ -247,8 +247,8 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
   const songsStreamed = streaming?.groups.flatMap((g) => g.songs) ?? [];
   const songsRead = songsReadOn(c);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
-  // A compilation or a live album is listed and counted, but the first and
-  // the latest album are studio albums: the ones a reader means.
+  // A compilation, a live album or a mixtape is listed and counted, but the first
+  // and the latest album are studio albums: the ones a reader means.
   const formOf = (title: string) => c.albums?.find((x) => x.title === title)?.form;
   const studioAlbums = onlyAlbums.filter((r) => !formOf(r.title));
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
@@ -263,7 +263,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
   const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
   const albumDated = (r: { title: string; date: { iso: string } }) => {
     const form = formOf(r.title);
-    return form ? `${quoted(r.title)} (${r.date.iso.slice(0, 4)}, ${form === "live" ? "a live album" : "a compilation"})` : dated(r);
+    return form ? `${quoted(r.title)} (${r.date.iso.slice(0, 4)}, ${form === "live" ? "a live album" : `a ${form}`})` : dated(r);
   };
   // The songs on screen, for a row that opens with the song's name: those in a
   // series or on a film's soundtrack, and those on the music released with it.

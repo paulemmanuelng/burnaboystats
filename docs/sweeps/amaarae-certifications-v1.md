@@ -11,11 +11,11 @@ holding nothing is a **proven zero**; a register that could not be read is a
 
 Ama Serwah Genfi, Ghana. Every body prints "Amaarae" or "AMAARAE". Ghana has no body that certifies records, so there is no home register to read: Nigeria is a foreign market here, like every other country.
 
-## Total: **7 certifications**
+## Total: **8 certifications**
 
-**Country split:** US + CA + NZ + UK + FR + NG = 1 + 1 + 1 + 1 + 1 + 2 = **7** ✓
+**Country split:** US + CA + NZ + UK + FR + PL + NG = 1 + 1 + 1 + 1 + 1 + 1 + 2 = **8** ✓
 
-**Tier split:** Platinum + Gold = 3 + 4 = **7** ✓
+**Tier split:** Platinum + Gold = 3 + 5 = **8** ✓
 
 3 releases carry them, all singles.
 
@@ -48,6 +48,7 @@ Shared plaques stand at the same tier on every board they are on: one award, cou
 | 🇳🇿 NZ | RMNZ | `Sad Girlz Luv Money` — `Amaarae And Kali Uchis feat. Moliy` | Platinum | 15 August 2025 | the singles table: Gold on 1 September 2022, then `Plat x1` |
 | 🇬🇧 UK | BPI | `SAD GIRLZ LUV MONEY` — `AMAARAE FT MOLIY` | Gold | 20 November 2026 | the owner's own reading of the BPI's card (targeted-sweep-2026-11-21.md); the BPI bars every bot, so no agent asked for it |
 | 🇫🇷 FR | SNEP | `SAD GIRLZ LUV MONEY` — `AMAARAE FEAT. MOLIY` | Gold | 4 December 2025 | the search on either name: one card, `Or` |
+| 🇵🇱 PL | ZPAV | `SAD GIRLZ LUV MONEY` — `Amaarae` | Gold | 5 July 2023 | the official list of awards on olis.pl, searched by performer and by title: one card, gold; the credit names Amaarae alone, so a search on MOLIY finds nothing |
 
 ## What was read, and what still waits
 

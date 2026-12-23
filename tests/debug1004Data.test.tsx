@@ -439,7 +439,7 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // Re-pinned 23 Dec 2026: the Board's research
     // (docs/sweeps/board-research-2026-12-23.md) added six tour nights and the
     // festivals, guest spots and concerts it found; the stamp moved.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "1e1ae198493b3e8b", stamp: "2026-12-23" });
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "ce9932db07085fe0", stamp: "2026-12-23" });
   });
 
   it("and every earlier edit alone moved it: the older controls, on the data of 13 Dec 2026", () => {

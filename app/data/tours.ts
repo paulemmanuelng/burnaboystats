@@ -532,7 +532,7 @@ export const festivals: Festival[] = [
   { year: "2023", date: "2023-06-28", name: "Afro Nation", location: "Portimão, Portugal", note: "Headlined the opening night (28 June), with Wizkid and Asake the following night and 50 Cent and Davido closing the festival." },
   { year: "2023", date: "2023-05-27", name: "Afro Nation", location: "Miami, US", note: "Closed day one of the festival's Miami debut (27 May 2023), with Wizkid headlining day two." },
   { year: "2023", date: "2023-08-19", name: "Afro Nation", location: "Detroit, US", note: "Closed day one (19 August 2023) with an hour-long set, alongside fellow headliner Davido, who closed day two." },
-  { year: "2025", date: "2025-07-10", name: "Afro Nation", location: "Portimão, Portugal", note: "A main-stage headliner of the world's biggest Afrobeats festival (5th edition, 10 July 2025), topping the bill alongside Davido and Mary J. Blige." },
+  { year: "2025", date: "2025-07-11", name: "Afro Nation", location: "Portimão, Portugal", note: "A main-stage headliner of the world's biggest Afrobeats festival (5th edition, 11 July 2025), topping the bill alongside Davido and Mary J. Blige." },
   { year: "2026", date: "2026-07-03", name: "Afro Nation", location: "Portimão, Portugal", note: "Headliner of the main “Lit Stage,” topping the opening night (3 July) alongside Tyla — with Asake and Wizkid headlining the nights after." },
   // Written as a future commitment ("Headlining…", no date) and left that way
   // for five weeks after the set happened — the only entry on this list a
@@ -650,6 +650,12 @@ export const otherShows: Festival[] = [
   // and no source calls him the headliner of a multi-stage festival (owner,
   // 15 Oct 2026, #31; live debug festivals-02).
   { year: "2026", date: "2026-07-11", name: "North Sea Jazz Festival", location: "Rotterdam, Netherlands", note: "A marquee name on the Saturday (11 July) bill of the festival's landmark 50th edition at Rotterdam Ahoy, alongside headliners including John Legend & The Roots, Diana Krall, Charlie Puth and Thundercat." },
+  // https://www.bellanaija.com/2013/11/bn-exclusive-my-most-embarrasing-moment-is-falling-off-stage-fun-facts-about-channel-o-africa-music-video-awards-nominee-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2010", name: "Calabar Carnival", location: "Calabar", note: "The first stage he played, by his own account (December 2010)." },
+  // https://notjustok.com/article/afrobeats-the-business/peedi-picasso-aristokrat-afrobeats-the-business/
+  // Read 22 and 23 Dec 2026.
+  { year: "2011", name: "A night with Davido", location: "Play Nightclub, Port Harcourt", note: "He and Davido shared the bill in 2011, and recorded Trumpet the same day." },
   // https://www.bellanaija.com/2012/09/partying-with-music-stars-photos-from-the-hennessy-artistry-club-tour-in-lagos-join-dammy-krane-flowssick-today-at-aura-lounge/
   // Read 22 and 23 Dec 2026.
   { year: "2012", name: "Hennessy Artistry Club Tour", location: "Lagos", note: "A guest on the club tour in 2012, with Rayce, Dammy Krane and LOS." },
@@ -663,15 +669,26 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2012/10/femi-kuti-asa-2face-idibia-tiwa-savage-wizkid-a-host-of-stars-perform-at-felabration-2012-photos-videos-of-highlight-moments/
   // Read 22 and 23 Dec 2026.
   { year: "2012", name: "Felabration", location: "New Afrika Shrine, Lagos", note: "A set at the yearly festival in Fela Kuti's memory (October 2012)." },
+  // https://www.bellanaija.com/2013/11/bn-exclusive-my-most-embarrasing-moment-is-falling-off-stage-fun-facts-about-channel-o-africa-music-video-awards-nominee-burna-boy/
+  // https://www.bellanaija.com/2012/10/bn-red-carpet-fab-the-2012-headies-hip-hop-world-awards/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-10-20", name: "The Headies", location: "Eko Hotel & Suites, Lagos", note: "A set at the awards (20 October 2012). He fell off the stage, which he later called his most embarrassing moment." },
   // https://www.bellanaija.com/2012/12/dj-sose-burna-boy-entertain-the-ladies-as-they-step-out-in-style-for-the-snapp-launch-party-in-benin-photos/
   // Read 22 and 23 Dec 2026.
   { year: "2012", date: "2012-11-30", name: "SNAPP launch party", location: "Benin City", note: "Played the party at the Indigo and Lincx clubs (30 November 2012)." },
-  // https://www.bellanaija.com/2013/01/m-i-burna-boy-babatunde-rock-the-stage-with-nneka-at-the-loudnproud-live-special-destination-9ja-nneka-friends-tour-in-lagos-photos-scoop-from-the-tour/
+  // https://www.bellanaija.com/2013/01/bn-red-carpet-fab-2012-music-meets-runway/
+  // https://www.bellanaija.com/2012/12/2012-music-meets-runway-nkili-meets-burna-boy/
   // Read 22 and 23 Dec 2026.
-  { year: "2012", name: "LoudNProud Live: Nneka and Friends", location: "Lagos", note: "Joined Nneka with M.I on the tour's Lagos stop (December 2012)." },
+  { year: "2012", date: "2012-12-24", name: "Music Meets Runway", location: "Eko Hotel & Suites, Lagos", note: "Played for the label Nkili at the fashion and music show (24 December 2012)." },
+  // https://ynaija.com/mi-abaga-burna-boy-go-on-stage-at-the-nneka-lagos-tour-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-12-31", name: "LoudNProud Live: Nneka and Friends", location: "Ayo Bankole Art Centre, Lagos", note: "Joined Nneka with M.I on the last stop of the tour (31 December 2012)." },
   // https://www.bellanaija.com/2013/01/champagne-fashion-music-horses-photos-of-eku-edewor-burna-boy-temi-dollface-olisa-adibua-more-at-the-lagos-polo-clubs-annual-presidents-cup-tournament/
   // Read 22 and 23 Dec 2026.
   { year: "2013", name: "Lagos Polo Club President's Cup", location: "Lagos Polo Club, Lagos", note: "Played the evening, with BlackMagic (January 2013)." },
+  // https://www.bellanaija.com/2013/02/its-iyanya-photos-of-m-i-burna-boy-wande-coal-vector-more-at-the-kukere-masters-abuja-iyanya-vs-desire-album-launch/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-02-24", name: "Iyanya vs Desire album launch", location: "Abuja International Conference Centre, Abuja", note: "A guest set at Iyanya's album launch (24 February 2013)." },
   // https://www.bellanaija.com/2013/04/bn-music-presents-i-spent-a-day-in-l-marshalls-entourage-the-experience/
   // Read 22 and 23 Dec 2026.
   { year: "2013", date: "2013-04-03", name: "Industry Nite", location: "GET Arena, Lagos", note: "A guest set (3 April 2013)." },
@@ -681,6 +698,9 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2013/08/bn-exclusive-p-square-funke-akindele-lynxxx-ini-edo-naeto-c-omawumi-more-superstars-at-the-glo-slide-bounce-event-in-lagos-all-the-must-see-photos-scoop/
   // Read 22 and 23 Dec 2026.
   { year: "2013", date: "2013-08-10", name: "Glo Slide and Bounce", location: "Oriental Hotel, Lagos", note: "A set at the phone network's concert (10 August 2013)." },
+  // https://www.bellanaija.com/2013/09/celebs-battle-on-the-basketball-court-view-shots-of-mi-tiwa-savage-dbanj-burna-boy-more-at-the-dstv-basketball-throwdown-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-09-14", name: "DStv Basketball Throwdown", location: "University of Lagos, Lagos", note: "A set in the sports hall (14 September 2013), with Olamide also on the bill." },
   // https://www.bellanaija.com/2013/10/party-of-the-year-photos-of-dbanj-toolz-naeto-c-omowunmi-akinnifesi-may-d-tonto-dikeh-beverly-osu-more-at-the-2013-hennessy-artistry-finale-in-lagos/
   // Read 22 and 23 Dec 2026.
   { year: "2013", date: "2013-10-19", name: "Hennessy Artistry finale", location: "Federal Palace Hotel, Lagos", note: "On a bill with 2Face Idibia and Naeto C (19 October 2013)." },
@@ -690,6 +710,9 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2013/11/guinness-presents-colourfulworldofmore-concert-in-lagos-photos-of-dbanj-chidinma-p-square-wizkid-flavour-burna-boy-more/
   // Read 22 and 23 Dec 2026.
   { year: "2013", date: "2013-11-03", name: "Guinness Colourful World of More", location: "Eko Convention Centre, Lagos", note: "On a bill with D'banj, P-Square, Wizkid and Davido (3 November 2013)." },
+  // https://mg.co.za/friday/2013-12-02-africa-s-musical-greats-gather-for-channel-o-awards/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-11-30", name: "Channel O Africa Music Video Awards", location: "Walter Sisulu Square, Soweto, South Africa", note: "Performed at the ceremony (30 November 2013)." },
   // https://www.bellanaija.com/2013/12/ik-osakioduwa-osas-ighodaro-burna-boy-mai-atafo-davido-dj-sose-more-stars-come-out-for-the-fayrouz-loriginal-event-in-lagos/
   // Read 22 and 23 Dec 2026.
   { year: "2013", date: "2013-12-18", name: "Fayrouz Party for the Originals", location: "Oriental Hotel, Lagos", note: "Opened the show (18 December 2013)." },
@@ -719,9 +742,16 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2015/04/pepsi-co-sponsored-gidi-culture-festival-excites-lagosians-at-easter/
   // Read 22 and 23 Dec 2026.
   { year: "2015", date: "2015-04-04", name: "Gidi Culture Festival", location: "Eko Atlantic, Lagos", note: "On a bill with M.I, Falz and Waje (4 April 2015)." },
+  // https://www.bellanaija.com/2015/05/photos-feel-the-fun-from-attheclubwithremy-party-with-mi-jesse-jagz-aka-burna-boy-reminisce-more/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-04-25", name: "Rémy Martin party", location: "Oceanview Marquee, Lagos", note: "On a bill with M.I, AKA and Ice Prince (25 April 2015)." },
   // https://www.bellanaija.com/2015/06/smirnoff-lights-up-industry-nite-in-grand-style-with-dj-spinall/
   // Read 22 and 23 Dec 2026.
   { year: "2015", name: "Industry Nite with DJ Spinall", location: "Lagos", note: "A guest at DJ Spinall's night (June 2015)." },
+  // https://www.sowetan.co.za/entertainment/2015-07-19-the-winners-at-the-2015-mamas/
+  // https://www.standardmedia.co.ke/entertainment/news/article/2000169729/full-list-of-mtv-mama-award-winners
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-07-18", name: "MTV Africa Music Awards", location: "Durban International Convention Centre, Durban", note: "Performed at the ceremony (18 July 2015)." },
   // https://www.nbplc.com/benin-on-fire-as-mi-cynthia-morgan-wande-coal-burna-boy-others-grab-headlines-at-star-music-trek/
   // Read 22 and 23 Dec 2026.
   { year: "2015", date: "2015-08-15", name: "Star Music Trek", location: "Samuel Ogbemudia Stadium, Benin City", note: "A stop of the beer brand's tour of Nigeria (15 August 2015)." },
@@ -731,6 +761,9 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2015/12/etisalat-ambassador-olamide-caps-2015-with-electrifying-concert-olic2/
   // Read 22 and 23 Dec 2026.
   { year: "2015", date: "2015-12-27", name: "Olamide Live in Concert 2", location: "Eko Convention Centre, Lagos", note: "A guest at Olamide's concert (27 December 2015)." },
+  // https://www.bellanaija.com/2016/02/light-colour-and-so-much-fun-as-lagos-meets-thespecialone-guinness-africa-special/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-02-20", name: "Guinness Africa Special launch", location: "GET Arena, Lagos", note: "A set at the launch party (20 February 2016)." },
   // https://www.bellanaija.com/2016/05/burna-boy-pays-tribute-to-his-famous-grandfather-benson-idonije-at-the-lagos-international-jazz-festival/
   // Read 22 and 23 Dec 2026.
   { year: "2016", date: "2016-04-30", name: "Lagos International Jazz Festival", location: "Lagos", note: "A few songs for his grandfather, Benson Idonije (30 April 2016)." },
@@ -747,10 +780,16 @@ export const otherShows: Festival[] = [
   // https://www.bellanaija.com/2016/11/2baba-dbanj-tiwa-savage-falz-simi-olamide-others-thrill-fans-at-the-star-music-threk-2016-grand-finale-in-lagos/
   // Read 22 and 23 Dec 2026.
   { year: "2016", date: "2016-11-26", name: "Star Music The Trek finale", location: "Eagle Club, Surulere, Lagos", note: "On a bill with 2Baba, Tiwa Savage and D'banj (26 November 2016)." },
+  // https://www.bellanaija.com/2017/07/wizkid-free-launch-party-sftos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-07-10", name: "Wizkid's free album party", location: "Shoreditch, London", note: "Joined Wizkid on stage, with Skepta (10 July 2017)." },
   // https://thenativemag.com/surprise-performances-made-nativeland-talked-concert-2017/
   // https://thenativemag.com/skeptas-homecoming-return-for-the-people/
   // Read 22 and 23 Dec 2026.
   { year: "2017", name: "NATIVELAND", location: "Lagos", note: "A surprise set at The NATIVE magazine's second festival (December 2017)." },
+  // https://www.mmegi.bw/lifestyle/thumbs-up-to-diamond-city-concerts-gig/news
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-12-02", name: "Diamond City Concert", location: "National Stadium, Gaborone, Botswana", note: "On a bill topped by Wizkid (2 December 2017)." },
   // https://www.bellanaija.com/2018/08/jameson-connects-abuja/
   // Read 22 and 23 Dec 2026.
   { year: "2018", name: "Jameson Connects", location: "The Building, Abuja", note: "A set in August 2018." },
@@ -790,6 +829,10 @@ export const otherShows: Festival[] = [
   // https://notjustok.com/article/burna-boys-most-valuable-endorsement-deals/
   // Read 22 and 23 Dec 2026.
   { year: "2019", date: "2019-06-30", name: "Big Brother Naija launch show", location: "Lagos", note: "Performed at the opening of its fourth season, with Teni (30 June 2019)." },
+  // https://www.musicinafrica.net/node/47364
+  // https://numero.com/culture/musique/solange-ibeyi-janelle-monae-decouvrez-la-programmation-du-festival-afropunk/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", name: "Afropunk Paris", location: "La Seine Musicale, Paris", note: "A set at the festival (July 2019)." },
   // https://www.bellanaija.com/2019/10/access-bank-design-fashion-week/
   // Read 22 and 23 Dec 2026.
   { year: "2019", date: "2019-10-05", name: "Design Fashion Africa finale", location: "Eko Hotel & Suites, Lagos", note: "A set, with Tiwa Savage (5 October 2019)." },
@@ -921,19 +964,28 @@ export const concerts: Festival[] = [
   // https://www.bellanaija.com/2012/08/who-is-burna-boy/
   // Read 22 and 23 Dec 2026.
   { year: "2012", name: "Industry Nite with Burna Boy", location: "Lagos", note: "Headlined a night of Lagos's Industry Nite series in 2012." },
+  // https://notjustok.com/article/afrobeats-the-business/peedi-picasso-aristokrat-afrobeats-the-business/
+  // https://www.bellanaija.com/2012/08/who-is-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", name: "Burna Live", location: "Port Harcourt", note: "His own concert in his home town (April 2012), put on by his label, Aristokrat." },
   // https://www.bellanaija.com/?p=842561
   // Read 22 and 23 Dec 2026.
-  { year: "2016", date: "2016-10-01", name: "Burna Boy: Homecoming", location: "Eventim Apollo, London", note: "His return to the UK stage (1 October 2016), at the Hammersmith Apollo." },
-  // https://www.okayafrica.com/burna-boy-nyc-concert
+  { year: "2016", date: "2016-10-01", name: "Burna Boy: Homecoming", location: "Eventim Apollo, London", note: "His first headline show in the UK (1 October 2016), at the Hammersmith Apollo." },
+  // https://www.bellanaija.com/2017/05/burna-boy-kicks-off-his-outside-us-tour-in-new-york-with-swizz-beats-jidenna-see-photos/
+  // https://www.okayafrica.com/this-is-what-burna-boys-first-ever-nyc-concert-looked-like/301318
   // Read 22 and 23 Dec 2026.
-  { year: "2017", name: "Burna Boy in New York", location: "PlayStation Theater, Times Square, New York", note: "His first concert in New York City (May 2017)." },
+  { year: "2017", date: "2017-05-06", name: "Burna Boy in New York", location: "PlayStation Theater, Times Square, New York", note: "His first concert in New York City (6 May 2017), opening his first American tour, Outside, with Swizz Beatz and Jidenna as guests." },
+  // https://www.bellanaija.com/2017/06/watch-moni-talks-interview-burna-boy-d-c-concert-recap/
+  // https://www.bellanaija.com/2017/05/burna-boy-us-tour-not-suspended/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-05-19", name: "Outside, US tour", location: "Howard Theatre, Washington, D.C., USA", note: "A night of his first American tour (19 May 2017)." },
   // https://notjustok.com/news/wizkid-tiwa-mr-eazi-show-up-for-burna-boys-album-release-party-in-london-photos/
   // Read 22 and 23 Dec 2026.
   { year: "2018", date: "2018-01-25", name: "Outside release party", location: "The Curtain, London", note: "The party for his album Outside (25 January 2018), where J Hus and Mabel joined him on stage." },
   // https://www.bellanaija.com/2018/12/burna-boy-concert-burna-live/
   // https://notjustok.com/news/burnalive-burna-boy-gave-a-show-worth-the-hype-more/
   // Read 22 and 23 Dec 2026.
-  { year: "2018", date: "2018-12-26", name: "Burna Live", location: "Eko Convention Centre, Lagos", note: "His first headline concert in Nigeria (26 December 2018)." },
+  { year: "2018", date: "2018-12-26", name: "Burna Live", location: "Eko Convention Centre, Lagos", note: "His own concert in Lagos (26 December 2018)." },
   // https://notjustok.com/songs/videos/watch-burna-boys-epic-dramatic-stage-entrance/
   // https://notjustok.com/news/watch-the-moment-wizkid-joined-burna-boy-on-stage-to-perform-joro/
   // Read 22 and 23 Dec 2026.

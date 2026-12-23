@@ -158,7 +158,7 @@ describe("festivals-01: the festivals footer's 'as of' month moves with the fest
     // (docs/sweeps/board-research-2026-12-23.md) added the festivals, guest
     // spots and concerts it found, and gave eleven rows their day; the stamp moved.
     expect({ fingerprint: print({ festivals, otherShows, concerts }), stamp: FESTIVALS_VERIFIED_ON }).toEqual({
-      fingerprint: "a670f6d8713dbb4d",
+      fingerprint: "903a7176ed884df2",
       stamp: "2026-12-23",
     });
   });

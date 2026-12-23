@@ -11,11 +11,11 @@ holding nothing is a **proven zero**; a register that could not be read is a
 
 Moliy Ama Montgomery, Ghana. Bodies print "MOLIY" and "Moliy"; the credit is searched in both spellings. Ghana has no body that certifies records, so there is no home register to read: Nigeria is a foreign market here, like every other country.
 
-## Total: **10 certifications**
+## Total: **11 certifications**
 
-**Country split:** US + CA + NZ + UK + FR + GR = 2 + 1 + 2 + 2 + 2 + 1 = **10** ✓
+**Country split:** US + CA + NZ + UK + FR + PL + GR = 2 + 1 + 2 + 2 + 2 + 1 + 1 = **11** ✓
 
-**Tier split:** Platinum + Gold = 6 + 4 = **10** ✓
+**Tier split:** Platinum + Gold = 6 + 5 = **11** ✓
 
 3 releases carry them, all singles.
 
@@ -32,6 +32,7 @@ TCSN's archived capture of 21 February 2026 (2,477 rows, the full register) and 
 | 🇳🇿 NZ | RMNZ | `Sad Girlz Luv Money` — `Amaarae And Kali Uchis feat. Moliy` | Platinum | 15 August 2025 | the singles table: Gold on 1 September 2022, then `Plat x1` |
 | 🇬🇧 UK | BPI | `SAD GIRLZ LUV MONEY` — `AMAARAE FT MOLIY` | Gold | 20 November 2026 | the owner's own reading of the BPI's card (targeted-sweep-2026-11-21.md); the BPI bars every bot, so no agent asked for it |
 | 🇫🇷 FR | SNEP | `SAD GIRLZ LUV MONEY` — `AMAARAE FEAT. MOLIY` | Gold | 4 December 2025 | the search on either name: one card, `Or` |
+| 🇵🇱 PL | ZPAV | `SAD GIRLZ LUV MONEY` — `Amaarae` | Gold | 5 July 2023 | the official list of awards on olis.pl, searched by performer and by title: one card, gold; the credit names Amaarae alone, so a search on MOLIY finds nothing |
 | 🇫🇷 FR | SNEP | `SHAKE IT TO THE MAX (FLY)` — `MOLIY, SILENT ADDY, SKILLIBENG, SHENSEEA` | Platinum | 6 November 2025 | the search on "moliy" and on the title: one card, `Platine`. The credit is the remix's, so the plaque is filed under the remix |
 | 🇳🇿 NZ | RMNZ | `Shake It To The Max (Fly) (Remix)` — `MOLIY, Silent Addy, Skillibeng And Shenseea` | Platinum | 29 October 2026 | the singles table: Gold on 29 August 2025, then `Plat x1` |
 | 🇺🇸 US | RIAA | `SHAKE IT TO THE MAX (FLY) (REMIX)` — `MOLIY, SHENSEEA, SKILLIBENG, SILENT ADDY` | Gold | 23 February 2026 | RIAA's search on "moliy": two awards, this one and SAD GIRLZ LUV MONEY |

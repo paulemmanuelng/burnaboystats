@@ -670,10 +670,10 @@ export const ceremonies: Ceremony[] = [
     name: "Soundcity MVP Awards Festival",
     noms: [
       { year: 2019, category: "Listener's Choice", work: "Ye", won: true },
-      { year: 2019, category: "Song of the Year", won: true },
+      { year: 2019, category: "Song of the Year", work: "Ye", won: true },
       { year: 2019, category: "Best Male MVP", won: true },
       { year: 2019, category: "African Artiste of the Year", won: true },
-      { year: 2019, category: "Viewer's Choice", won: false },
+      { year: 2019, category: "Viewer's Choice", work: "Ye", won: false },
       // 2019: NotJustOk,
       // https://notjustok.com/news/burna-boy-wins-big-at-the-2018-soundcity-mvp-awards-complete-winners-list/;
       // https://soundcity.tv/soundcity-mvp-awards-festival-2019-complete-winners-list/. Read 22 Dec
@@ -683,7 +683,7 @@ export const ceremonies: Ceremony[] = [
       { year: 2020, category: "Song of the Year", work: "Killin' Dem", won: true },
       { year: 2020, category: "African Artiste of the Year", won: true },
       { year: 2020, category: "Best Male MVP", won: true },
-      { year: 2020, category: "Best Collaboration", won: false },
+      { year: 2020, category: "Best Collaboration", work: "Killin' Dem", won: false },
       { year: 2020, category: "Listeners' Choice", work: "Killin' Dem", won: false },
       { year: 2020, category: "Viewers' Choice", work: "On the Low", won: false },
       // 2020: BellaNaija, https://www.bellanaija.com/2020/01/soundcity-mvp-2020-winners/;
@@ -695,8 +695,8 @@ export const ceremonies: Ceremony[] = [
       { year: 2023, category: "Song of the Year", work: "Last Last", won: false },
       { year: 2023, category: "Best Male MVP", won: false },
       { year: 2023, category: "Digital Artiste of the Year", won: false },
-      { year: 2023, category: "Listener's Choice", won: false },
-      { year: 2023, category: "Viewer's Choice", won: false },
+      { year: 2023, category: "Listener's Choice", work: "Last Last", won: false },
+      { year: 2023, category: "Viewer's Choice", work: "Last Last", won: false },
       { year: 2023, category: "Best Collaboration", work: "Second Sermon (Remix) (Black Sherif ft. Burna Boy)", won: false },
       { year: 2023, category: "Best Collaboration", work: "Sungba (Remix) (Asake ft. Burna Boy)", won: false },
     ],
@@ -1059,7 +1059,8 @@ export const ceremonies: Ceremony[] = [
       { year: 2023, category: "Song of the Year", work: "Last Last", won: false },
       { year: 2023, category: "Best Collaboration", work: "Second Sermon (Remix) (Black Sherif ft. Burna Boy)", won: false },
       { year: 2025, category: "Album of the Year", work: "I Told Them…", won: false },
-      { year: 2025, category: "Song of the Year", work: "Active (with Travis Scott)", won: false },
+      // “Active” is Asake's, with Travis Scott: the list names Burna Boy with “Higher” (below).
+      // It stood here as his until 23 Dec 2026.
       { year: 2025, category: "Best Collaboration", work: "Tshwala Bam (Remix)", won: false },
       { year: 2025, category: "Best Live Performance", won: false },
       { year: 2025, category: "Best Male Artist", won: false },
@@ -1527,6 +1528,14 @@ export const ceremonies: Ceremony[] = [
     ],
   },
   {
+    name: "TurnTable Music Awards",
+    noms: [
+      // 2025: TurnTable Charts (the awards' own list of winners),
+      // https://turntablecharts.com/news/2250. Read 22 Dec 2026.
+      { year: 2025, category: "Outstanding Achievement in Music in Film", work: "F1 The Album", won: true },
+    ],
+  },
+  {
     name: "Urban Music Awards South Africa",
     noms: [
       // 2025: HYPE Magazine,
@@ -1660,9 +1669,42 @@ export const honours: Honour[] = [
     note: "One of 15 people in Forbes Africa's Icons, its 15th-anniversary list (October–November 2026 issue), alongside Aliko Dangote, Ngozi Okonjo-Iweala, Angélique Kidjo and Trevor Noah.",
   },
   {
+    title: "Cover of MyStreetz",
+    org: "MyStreetz",
+    year: 2013,
+    // https://www.bellanaija.com/2013/01/burna-boy-goes-gangsta-for-the-new-issue-of-mystreetz-magazine-check-out-the-cover/
+    // BellaNaija. Read 22 Dec 2026.
+    note: "On the magazine's cover in January 2013.",
+  },
+  {
+    title: "Cover of Accoladez",
+    org: "Accoladez",
+    year: 2013,
+    // https://www.bellanaija.com/2013/02/the-next-generation-burna-boy-yemi-alade-cover-the-new-issue-of-accoladez-magazine/
+    // BellaNaija. Read 22 Dec 2026.
+    note: "Shared the cover of the February 2013 issue, on the next generation, with Yemi Alade.",
+  },
+  {
+    title: "Reverse cover of Complete Fashion",
+    org: "Complete Fashion",
+    year: 2014,
+    // https://www.bellanaija.com/2014/01/lami-phillips-burna-boy-cover-complete-fashion-magazines-february-2014-valentines-issue/
+    // BellaNaija. Read 22 Dec 2026.
+    note: "On the reverse cover of the magazine's Valentine issue of February 2014.",
+  },
+  {
+    title: "Cover of Guardian Life",
+    org: "Guardian Life",
+    year: 2016,
+    // https://www.bellanaija.com/2016/12/go-beneath-the-surface-with-burna-boy-as-he-covers-guardian-life-magazines-latest-issue/
+    // BellaNaija. Read 22 Dec 2026.
+    note: "On the cover of the Nigerian Guardian's magazine in December 2016.",
+  },
+  {
     title: "Cover of The NATIVE's first issue",
     org: "The NATIVE",
     year: 2017,
+    // https://www.bellanaija.com/2017/07/burna-reborn-dancehall-act-is-the-first-ever-native-cover-star/
     // https://thenativemag.com/burna-boy-naira-marley-national-identity/
     // https://thenativemag.com/surprise-performances-made-nativeland-talked-concert-2017/
     // thenativemag.com. Read 22 Dec 2026.
@@ -1782,6 +1824,14 @@ export const honours: Honour[] = [
     // https://notjustok.com/news/burna-boy-tems-and-pheelz-makes-obamas-2022-summer-playlist/
     // NotJustOk. Read 22 Dec 2026.
     note: "“Last Last” was on the playlist of July 2022.",
+  },
+  {
+    title: "40 Best Afropop Songs of 2022: Last Last (No. 1)",
+    org: "Rolling Stone",
+    year: 2022,
+    // https://www.rollingstone.com/music/music-lists/best-afropop-songs-of-2022-1234650065/
+    // Rolling Stone. Read 22 Dec 2026.
+    note: "“Last Last” led the list of December 2022; “Sungba (Remix)”, with Asake, was No. 3.",
   },
   {
     title: "100 Most Influential Africans of 2022",
@@ -2035,6 +2085,7 @@ export const AWARD_BODY_TIERS: readonly { tier: string; bodies: readonly string[
       "Tanzania Music Awards",
       "That Grape Juice End of Year Awards",
       "The Beatz Awards",
+      "TurnTable Music Awards",
       "Urban Music Awards South Africa",
       "Xtreem Awards (Kenya)",
       "tooXclusive Awards",

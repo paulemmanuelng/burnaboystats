@@ -106,7 +106,7 @@ describe("the eight drawn cases match research/countries.md", () => {
   });
 
   it("the screen-reader lines read as the response writes them", () => {
-    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 62 festival and one-off appearances, 6 cities, 2012 to 2024.");
+    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 71 festival and one-off appearances, 6 cities, 2010 to 2024.");
     expect(get("Benin").say).toBe("Benin, Africa: 1 festival or one-off appearance, 1 city, 2025.");
   });
 
@@ -216,17 +216,17 @@ describe("the headline figures", () => {
   // show, one city (Navi Mumbai) and one country (India) more.
   // 23 Dec 2026: the Board's research added his older Nigerian shows, guest
   // spots and festival sets; every figure here is card_counts.py's own.
-  it("250 documented shows, 115 cities, 2012–2026, London Stadium 58,973", () => {
+  it("265 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
       countries: 58,
       regions: 7,
       continents: 6,
       tourDates: 105,
-      appearances: 145,
-      documentedShows: 250,
+      appearances: 160,
+      documentedShows: 265,
       milestones: 8,
-      cities: 115,
-      years: "2012–2026",
+      cities: 117,
+      years: "2010–2026",
       itinerariesFrom: 2018,
       biggestNight: { venue: "London Stadium", city: "London", when: "29 Jun 2024", tickets: "58,973" },
       dots: 8,
@@ -247,7 +247,7 @@ describe("the headline figures", () => {
 
   it("the United States card counts the World Cup Final at MetLife and files the Fillmore under Silver Spring", () => {
     const us = get("United States");
-    expect(us.documented).toBe("51 tour dates · 13 festival and one-off appearances · 3 live milestones · 34 cities · 2017–2026");
+    expect(us.documented).toBe("51 tour dates · 14 festival and one-off appearances · 3 live milestones · 34 cities · 2017–2026");
     // Negative control: the card as it read on 5 Oct 2026.
     expect(us.documented).not.toBe("50 tour dates · 7 festival and one-off appearances · 2 live milestones · 30 cities · 2018–2025");
     expect(MOMENT_PLACE["FIFA World Cup Final halftime show"]).toEqual({ country: "United States", city: "East Rutherford", repeats: false });

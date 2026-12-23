@@ -13,17 +13,17 @@ country has another national chart; year-end and mid-week charts.
 
 Ama Serwah Genfi, Ghana. Every body prints "Amaarae" or "AMAARAE". Ghana has no body that certifies records, so there is no home register to read: Nigeria is a foreign market here, like every other country.
 
-## Total: 19 singles + 0 albums = 19 chart entries
+## Total: 20 singles + 0 albums = 20 chart entries
 
-**No No. 1.** **15 territories**.
+**No No. 1.** **16 territories**.
 
-Distribution: 🇳🇬 5 + 🇱🇹 1 + 🇬🇷 1 + 🇵🇹 1 + 🇨🇭 1 + 🇮🇪 1 + 🇬🇧 1 + 🇳🇿 1 + 🇸🇰 1 + 🇦🇹 1 + 🇳🇱 1 + 🇩🇪 1 + 🇨🇿 1 + 🇺🇸 1 + 🇸🇷 1 = **19** ✓. No country appears twice for the same title.
+Distribution: 🇳🇬 5 + 🇱🇹 1 + 🇬🇷 1 + 🇮🇳 1 + 🇵🇹 1 + 🇨🇭 1 + 🇮🇪 1 + 🇬🇧 1 + 🇳🇿 1 + 🇸🇰 1 + 🇦🇹 1 + 🇳🇱 1 + 🇩🇪 1 + 🇨🇿 1 + 🇺🇸 1 + 🇸🇷 1 = **20** ✓. No country appears twice for the same title.
 
 Swept **23 December 2026**.
 
 | release | chart peaks by country | |
 |---|---|---|
-| SAD GIRLZ LUV MONEY | 🇱🇹 #3 · 🇬🇷 #4 · 🇵🇹 #13 · 🇨🇭 #18 · 🇮🇪 #28 · 🇬🇧 #29 · 🇳🇿 #29 · 🇸🇰 #30 · 🇳🇬 #49 · 🇦🇹 #49 · 🇳🇱 #55 · 🇩🇪 #64 · 🇨🇿 #74 · 🇺🇸 #80 | **14** |
+| SAD GIRLZ LUV MONEY | 🇱🇹 #3 · 🇬🇷 #4 · 🇮🇳 #7 · 🇵🇹 #13 · 🇨🇭 #18 · 🇮🇪 #28 · 🇬🇧 #29 · 🇳🇿 #29 · 🇸🇰 #30 · 🇳🇬 #49 · 🇦🇹 #49 · 🇳🇱 #55 · 🇩🇪 #64 · 🇨🇿 #74 · 🇺🇸 #80 | **15** |
 | Bling | 🇳🇬 #3 | **1** |
 | KUBOLOR | 🇳🇬 #15 | **1** |
 | The Rush | 🇸🇷 #23 | **1** |
@@ -53,6 +53,7 @@ issue.
 |---|---|---|---|---|
 | 🇱🇹 LT | SAD GIRLZ LUV MONEY | **3** | AGATA's Top 100 (archived copies; the body's own old pages answer 404) |  |
 | 🇬🇷 GR | SAD GIRLZ LUV MONEY | **4** | IFPI Greece, international digital singles (the Internet Archive's copies of the weekly list, which the body overwrites) |  |
+| 🇮🇳 IN | SAD GIRLZ LUV MONEY | **7** | IMI International Top 20 Singles (the Internet Archive's copies of imicharts.com, which the body overwrites): week 48 of 2021 for SAD GIRLZ LUV MONEY, week 23 of 2025 for Shake It To The Max |  |
 | 🇵🇹 PT | SAD GIRLZ LUV MONEY | **13** | AFP, from Hung Medien's database |  |
 | 🇨🇭 CH | SAD GIRLZ LUV MONEY | **18** | Schweizer Hitparade (swisscharts.com) | the chart of 21 November 2021 |
 | 🇮🇪 IE | SAD GIRLZ LUV MONEY | **28** | Irish Singles Chart (Official Charts Company, IRMA) |  |
@@ -60,7 +61,7 @@ issue.
 | 🇳🇿 NZ | SAD GIRLZ LUV MONEY | **29** | Aotearoa Music Charts' own artist and archive pages |  |
 | 🇸🇰 SK | SAD GIRLZ LUV MONEY | **30** | ČNS IFPI, Singles Digital Slovakia |  |
 | 🇦🇹 AT | SAD GIRLZ LUV MONEY | **49** | Ö3 Austria Top 40, from Hung Medien's database (the sister sites' peaks on swisscharts.com) |  |
-| 🇳🇱 NL | SAD GIRLZ LUV MONEY | **55** | Single Top 100 (dutchcharts.nl); the better of the two Dutch charts is shown |  |
+| 🇳🇱 NL | SAD GIRLZ LUV MONEY | **55** | Dutch Single Top 100, from Hung Medien's database (the sister sites' peaks on swisscharts.com); the better of the two Dutch charts is shown |  |
 | 🇩🇪 DE | SAD GIRLZ LUV MONEY | **64** | Offizielle Deutsche Charts, from Hung Medien's database (the sister sites' peaks on swisscharts.com) |  |
 | 🇨🇿 CZ | SAD GIRLZ LUV MONEY | **74** | ČNS IFPI, Singles Digital Czech Republic |  |
 | 🇺🇸 US | SAD GIRLZ LUV MONEY | **80** | Billboard Hot 100, as kept in app/data/hot100Weeks.ts | the chart dated 20 November 2021; 3 weeks |

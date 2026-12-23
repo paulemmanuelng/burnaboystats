@@ -96,7 +96,7 @@ issue.
 | 🇬🇧 UK | Decline | **15** | Official Singles Chart (Official Charts Company) |  |
 | 🇮🇪 IE | Decline | **28** | Irish Singles Chart (Official Charts Company, IRMA) |  |
 | 🇧🇪 BE | Let Me Live | **16** | Ultratop, from Hung Medien's database; the better of Flanders and Wallonia is shown |  |
-| 🇳🇱 NL | Let Me Live | **73** | Single Top 100 (dutchcharts.nl); the better of the two Dutch charts is shown |  |
+| 🇳🇱 NL | Let Me Live | **73** | Dutch Single Top 100, from Hung Medien's database (the sister sites' peaks on swisscharts.com); the better of the two Dutch charts is shown |  |
 | 🇨🇭 CH | Let Me Live | **99** | Schweizer Hitparade (swisscharts.com) |  |
 | 🇫🇷 FR | Let Me Live | **173** | SNEP's Top Singles, the weekly pages |  |
 | 🇬🇧 UK | Bad Vibe | **18** | Official Singles Chart (Official Charts Company) |  |

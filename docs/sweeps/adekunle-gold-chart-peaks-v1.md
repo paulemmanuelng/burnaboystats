@@ -41,9 +41,9 @@ Swept **23 December 2026**.
 | Money In A Wheelbarrow | 🇳🇬 #13 | **1** |
 | Bobo | 🇳🇬 #14 | **1** |
 | 5 Star | 🇳🇬 #20 | **1** |
+| One Woman | 🇳🇬 #22 | **1** |
 | Wrong Person | 🇳🇬 #28 | **1** |
 | Who Go Pay | 🇳🇬 #28 | **1** |
-| One Woman | 🇳🇬 #29 | **1** |
 | Wahala | 🇳🇬 #31 | **1** |
 | Believe | 🇳🇬 #33 | **1** |
 | Omo Eko | 🇳🇬 #37 | **1** |
@@ -94,9 +94,9 @@ issue.
 | Money In A Wheelbarrow | singles | **13** | still charting: still on the Top 100 when read 23 Dec 2026, 3 weeks in (26 Nov to 10 Dec 2026), after reaching No. 13 on 3 Dec. | — | read on TurnTable's page, 23 December 2026 |
 | Bobo | singles | **14** | 18 September 2025 | 11 September 2025 | Adekunle Gold, Lojay & Shoday |
 | 5 Star | singles | **20** | 21 July 2022 | 21 July 2022 | Adekunle Gold |
+| One Woman | singles | **22** | 10 February 2022 | 10 February 2022 | Adekunle Gold ft. Ty Dolla $ign |
 | Wrong Person | singles | **28** | 3 August 2023 | 3 August 2023 | Adekunle Gold & ODUMODUBLVCK |
 | Who Go Pay | singles | **28** | 27 June 2024 | 13 June 2024 | Falz ft. Adekunle Gold |
-| One Woman | singles | **29** | 17 February 2022 | 17 February 2022 | Adekunle Gold ft. Ty Dolla $ign |
 | Wahala | singles | **31** | 22 August 2024 | 1 August 2024 | Bien, Adekunle Gold & ShineTTW |
 | Believe | singles | **33** | 9 October 2025 | 9 October 2025 | Adekunle Gold |
 | Omo Eko | singles | **37** | 1 June 2023 | 1 June 2023 | Adekunle Gold |

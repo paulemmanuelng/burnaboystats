@@ -895,7 +895,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Trace Awards",
     "path": "/records/awards#body=Trace%20Awards",
     "section": "Awards",
-    "description": "1 win from 12 nominations.",
+    "description": "1 win from 11 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "TurnTable Music Awards",
+    "path": "/records/awards#body=TurnTable%20Music%20Awards",
+    "section": "Awards",
+    "description": "1 win from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -2665,7 +2679,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 10 July",
     "path": "/on-this-day/10-july",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 10 July, 2025.",
+    "description": "1 Burna Boy milestone dated 10 July, 2017.",
     "keywords": [
       "july 10"
     ],
@@ -2749,7 +2763,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 11 July",
     "path": "/on-this-day/11-july",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 11 July, 2024–2026.",
+    "description": "4 Burna Boy milestones dated 11 July, 2024–2026.",
     "keywords": [
       "july 11"
     ],
@@ -2982,6 +2996,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 14 November, 2015.",
     "keywords": [
       "november 14"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 14 September",
+    "path": "/on-this-day/14-september",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 14 September, 2013.",
+    "keywords": [
+      "september 14"
     ],
     "generated": true
   },
@@ -3265,7 +3289,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 July",
     "path": "/on-this-day/18-july",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 18 July, 2024.",
+    "description": "2 Burna Boy milestones dated 18 July, 2015–2024.",
     "keywords": [
       "july 18"
     ],
@@ -3383,7 +3407,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 19 May",
     "path": "/on-this-day/19-may",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 19 May, 2022.",
+    "description": "2 Burna Boy milestones dated 19 May, 2017–2022.",
     "keywords": [
       "may 19"
     ],
@@ -3428,6 +3452,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 2 August, 2025.",
     "keywords": [
       "august 2"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 2 December",
+    "path": "/on-this-day/2-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 2 December, 2017.",
+    "keywords": [
+      "december 2"
     ],
     "generated": true
   },
@@ -3506,6 +3540,16 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 20 February",
+    "path": "/on-this-day/20-february",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 February, 2016.",
+    "keywords": [
+      "february 20"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 20 January",
     "path": "/on-this-day/20-january",
     "section": "On this day",
@@ -3555,7 +3599,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 20 October",
     "path": "/on-this-day/20-october",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 20 October, 2013–2025.",
+    "description": "4 Burna Boy milestones dated 20 October, 2012–2025.",
     "keywords": [
       "october 20",
       "brisbane entertainment centre",
@@ -3804,10 +3848,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 24 December",
+    "path": "/on-this-day/24-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 24 December, 2012.",
+    "keywords": [
+      "december 24"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 24 February",
     "path": "/on-this-day/24-february",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 24 February, 2024.",
+    "description": "2 Burna Boy milestones dated 24 February, 2013–2024.",
     "keywords": [
       "february 24",
       "scotiabank arena",
@@ -3862,6 +3916,16 @@ export const generatedDocs: SearchDoc[] = [
       "amsterdam",
       "thekla",
       "bristol"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 25 April",
+    "path": "/on-this-day/25-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 25 April, 2015.",
+    "keywords": [
+      "april 25"
     ],
     "generated": true
   },
@@ -4429,7 +4493,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 30 November",
     "path": "/on-this-day/30-november",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 30 November, 2012–2022.",
+    "description": "3 Burna Boy milestones dated 30 November, 2012–2022.",
     "keywords": [
       "november 30",
       "hallenstadion",
@@ -4451,7 +4515,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 31 December",
     "path": "/on-this-day/31-december",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 31 December, 2017–2024.",
+    "description": "3 Burna Boy milestones dated 31 December, 2012–2024.",
     "keywords": [
       "december 31"
     ],
@@ -4647,7 +4711,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 6 May",
     "path": "/on-this-day/6-may",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 6 May, 2021.",
+    "description": "2 Burna Boy milestones dated 6 May, 2017–2021.",
     "keywords": [
       "may 6"
     ],
