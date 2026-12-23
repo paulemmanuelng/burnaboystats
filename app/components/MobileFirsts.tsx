@@ -5,6 +5,7 @@ import MobileSections, { type Section } from "./MobileSections";
 import DockIndex from "./DockIndex";
 import MobileMenuButton from "./MobileMenuButton";
 import BackLink from "./BackLink";
+import type { ReactNode } from "react";
 
 /**
  * Mobile screen 15 — Firsts & records.
@@ -19,17 +20,30 @@ import BackLink from "./BackLink";
  * No stat strip: the design runs the hero straight into the categories, because
  * the count is already in the lede and the back bar. No bottom bar either —
  * the handoff's action-bar table calls this screen "No bar. Full list."
+ *
+ * /records/film-tv-brands (23 Dec 2026) is the same screen with its own words
+ * and, after the list, its questions (`children`). Left out, every word is
+ * screen 15's.
  */
 export default function MobileFirsts({
   total,
   lede,
   sections,
   sourceNote,
+  backLabel = "Firsts",
+  kicker = "Record-breaking",
+  title = ["Firsts &", "records"],
+  children,
 }: {
   total: number;
   lede: string;
   sections: Section[];
   sourceNote: string;
+  backLabel?: string;
+  kicker?: string;
+  /** The heading's plain words, then its last ones in gold. */
+  title?: readonly [string, string];
+  children?: ReactNode;
 }) {
   return (
     <div className={styles.screen}>
@@ -39,18 +53,18 @@ export default function MobileFirsts({
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </BackLink>
-        <span className={styles.backLabel}>Firsts</span>
+        <span className={styles.backLabel}>{backLabel}</span>
         <span className={styles.badge}>{total}</span>
         <MobileMenuButton />
       </div>
 
       <div className={styles.hero}>
-        <div className={styles.kicker}>Record-breaking</div>
+        <div className={styles.kicker}>{kicker}</div>
         {/* The page's <h1>. Both layouts sit in the DOM at once, so the document
             carries two — one per layout, and only ever one is visible. The SEO
             gate checks that pairing rather than a bare count. */}
         <h1 className={styles.title}>
-          Firsts &amp; <span className={styles.gold}>records</span>
+          {title[0]} <span className={styles.gold}>{title[1]}</span>
         </h1>
         <p className={styles.lede}>{lede}</p>
       </div>
@@ -63,6 +77,8 @@ export default function MobileFirsts({
       />
 
       <MobileSections sections={sections} variant="plain" />
+
+      {children}
 
       <MobileProvenance size="p3" className={styles.footSlot}>
         {sourceNote}

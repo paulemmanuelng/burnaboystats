@@ -44,5 +44,6 @@ export const recordBooks: RecordBook[] = [
   // app/lib/faveiqMove.ts): every African artist's box office, not his, so its
   // card left this shelf; the reshaped box office links to FaveIQ's lists.
   { href: "/records/tours/festivals", title: "Festivals", desc: "Afro Nation and every big-stage festival billing", shelf: "On the road" },
+  { href: "/records/film-tv-brands", title: "Film, TV & Brands", desc: "Films, shows, award nights, games and campaigns", shelf: "Off stage" },
   { href: "/records/cars", title: "Car Collection", desc: "Every confirmed vehicle in the garage", shelf: "Off stage" },
 ];

@@ -312,6 +312,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   map: "Where He's Performed",
   listeners: "Where the World Listens",
   cars: "Car Collection",
+  "film-tv-brands": "Film, TV & Brands",
   firsts: "Firsts & Records",
   "africas-biggest": "Africa's Biggest",
   updates: "Latest Updates",

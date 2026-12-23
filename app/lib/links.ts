@@ -109,6 +109,7 @@ export const footerColumns: { label: string; links: { href: string; label: strin
       { href: "/records/firsts", label: "Firsts" },
       { href: "/records/africas-biggest", label: "Africa's Biggest" },
       { href: siteHref("/afrobeats"), label: "The Afrobeats Board" },
+      { href: "/records/film-tv-brands", label: "Film, TV & brands" },
       { href: "/records/cars", label: "Car collection" },
     ],
   },
@@ -176,6 +177,7 @@ export const exploreFor: Record<string, string[]> = {
   "/dai-dai/es": ["live-charts", "charts", "share"],
   "/records/tours": ["records", "afrobeats", "certifications"],
   "/records/firsts": ["dai-dai", "charts", "certifications"],
+  "/records/film-tv-brands": ["dai-dai", "tours", "records"],
   "/records/africas-biggest": ["afrobeats", "certifications", "charts"],
   "/analysis/spotify-unmerge": ["analysis", "by-the-numbers", "methodology"],
   // The two pages about the site itself (design response item 57, 30 Sep

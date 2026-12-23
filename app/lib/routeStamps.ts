@@ -14,6 +14,7 @@ import { AWARDS_EDITED_ON } from "../data/awards";
 import { REJECTED_CLAIMS_EDITED_ON } from "../data/rejectedClaims";
 import { CAREER_STREAMS_ANCHOR_READ_ON } from "../data/streamingTotals";
 import { SONG_ROLES_READ_ON } from "../data/songRoles";
+import { FILM_TV_BRANDS_READ_ON } from "../data/filmTvBrands";
 import { allFirsts } from "../data/firsts";
 import { monthlyListenersSeries } from "../data/trends";
 import { ANALYSIS_STAMP } from "./analysisStamp";
@@ -272,6 +273,8 @@ const contentStamp: Record<string, string> = {
   // (SONG_ROLES_READ_ON — rewritten on 7 Oct 2026 by #441 while the route
   // said 24 Sep), and the dated readings its entries carry (asOf).
   "/records/firsts": [CERTS_STAMP, SONG_ROLES_READ_ON, ...allFirsts.flatMap((f) => (f.asOf ? [f.asOf] : []))].sort().at(-1)!,
+  // Every row of the page was read on one day (data/filmTvBrands.ts).
+  "/records/film-tv-brands": FILM_TV_BRANDS_READ_ON,
   // A comparison and a country page changed the day their own figures did, or
   // the day every page of their kind got new words or markup (lib/pageDates).
   // They took their artists' days until 22 Dec 2026, and the comparisons the
