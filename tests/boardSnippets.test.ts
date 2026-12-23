@@ -384,8 +384,8 @@ describe("the career pages", () => {
   });
 
   it("streaming: one song leads nothing, and the total comes with the day it was read", () => {
-    const streamed = (count: number, title: string, total: string) =>
-      words("streaming", { count, total, readOn: { iso: "2026-12-17", short: "17 Dec 2026" }, groups: [{ songs: [{ title, streams: "101,000,000" }] }] });
+    const streamed = (count: number, title: string, total: string, source = "ChartMasters") =>
+      words("streaming", { count, total, readOn: { iso: "2026-12-17", short: "17 Dec 2026" }, source: { name: source }, groups: [{ songs: [{ title, streams: "101,000,000" }] }] });
     expect(streamed(1, "Song", "123,456,789")).toEqual({
       title: "Tems Spotify Streams — 1 Song Past 100 Million",
       description: "Tems has 1 song past 100 million Spotify streams, “Song”, and 123,456,789 streams across every credit, read 17 Dec 2026.",
@@ -393,6 +393,8 @@ describe("the career pages", () => {
     // The first song's own count is read on a day of its own, so it isn't given.
     expect(streamed(5, "Song", "4,321,000,000").description).toBe("Tems has 5 songs past 100 million Spotify streams, led by “Song”, and 4,321,000,000 streams across every credit, read 17 Dec 2026.");
     expect(streamed(145, LONG, "123,456,789,012").description).toBe("Tems has 145 songs past 100 million Spotify streams, and 123,456,789,012 streams across every credit, read 17 Dec 2026.");
+    // kworb lists fewer songs than an artist is credited on.
+    expect(streamed(5, "Song", "4,321,000,000", "Kworb").description).toBe("Tems has 5 songs past 100 million Spotify streams, led by “Song”, and at least 4,321,000,000 streams in all, read 17 Dec 2026.");
   });
 
   it("the timeline, film and TV: one row, one year, and a title too long to name", () => {

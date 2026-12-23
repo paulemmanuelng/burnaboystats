@@ -467,7 +467,8 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
       ),
       ...ask(
         `How many Spotify streams does ${name} have?`,
-        streaming && `${name} has ${streaming.total} Spotify streams across every song ${name} is credited on, as read on ${fullDate(streaming.readOn.iso)}. ${count(streaming.count, "song is", "songs are")} past 100 million.`,
+        // kworb lists fewer songs than an artist is credited on, so its total is a floor.
+        streaming && `${name} has ${streaming.source.name === "Kworb" ? `at least ${streaming.total} Spotify streams, counting the songs Kworb lists for ${name}` : `${streaming.total} Spotify streams across every song ${name} is credited on`}, as read on ${fullDate(streaming.readOn.iso)}. ${count(streaming.count, "song is", "songs are")} past 100 million.`,
       ),
     ],
     timeline: [

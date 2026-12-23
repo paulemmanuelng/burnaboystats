@@ -375,9 +375,10 @@ describe("a title promises what its page has", () => {
 
   it("the streaming pages: the total has the day it was read, and no song's own count stands beside it", () => {
     for (const d of careers.filter((x) => x.streaming)) {
-      const { total, readOn, groups } = d.streaming!;
+      const { total, readOn, source, groups } = d.streaming!;
       const { description } = d.seo.streaming!;
-      expect(description, d.artist.slug).toContain(`${total} streams across every credit, read ${readOn.short}.`);
+      // kworb's total leaves some songs out, so it is said as a floor (Paul, 23 Dec 2026: "just use kworb for now").
+      expect(description, d.artist.slug).toContain(source.name === "Kworb" ? `at least ${total} streams in all, read ${readOn.short}.` : `${total} streams across every credit, read ${readOn.short}.`);
       for (const s of groups.flatMap((g) => g.songs)) expect(numbersIn(description), `${d.artist.slug}: ${s.title}`).not.toContain(s.streams);
     }
   });

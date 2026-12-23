@@ -238,12 +238,13 @@ const collaborations = (name: string, c: Body<"collaborations">): Snippet => {
 /**
  * The total moves every day, so the line gives the day it was read. That day is
  * the total's alone, and the songs' own counts can be from another: the line
- * names the first song and leaves its count to the page.
+ * names the first song and leaves its count to the page. Kworb's total leaves
+ * some of the artist's songs out, so it is a floor.
  */
 const streaming = (name: string, s: Body<"streaming">): Snippet => {
   const [lead] = s.groups[0].songs;
   const open = `${name} has ${counted(s.count, "song", "songs")} past 100 million Spotify streams`;
-  const total = `and ${s.total} streams across every credit, read ${s.readOn.short}.`;
+  const total = `and ${s.source.name === "Kworb" ? `at least ${s.total} streams in all` : `${s.total} streams across every credit`}, read ${s.readOn.short}.`;
   return {
     title: titled(`${name} Spotify Streams — ${counted(s.count, "Song", "Songs")} Past 100 Million`),
     description: described(`${open}, ${s.count === 1 ? "" : "led by "}“${lead.title}”, ${total}`, `${open}, ${total}`),

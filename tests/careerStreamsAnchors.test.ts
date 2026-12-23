@@ -10,6 +10,13 @@ import { pairedTotal, totalsByDay } from "../scripts/stats-lib.mjs";
 const rema = { spotify: "46pWGuE3dSwY3bMMXGBvVS", updated: "2026-12-17", total: 7_036_608_567 };
 const remaRow = { spotify: rema.spotify, total: 7_123_646_346, through: "2026-12-16", kworb: 7_036_608_567 };
 
+// Paul, 23 Dec 2026, on the 14 whose ChartMasters pages weren't read yet: "just use kworb for now".
+// A reading goes into careerStreamsAnchors.json, and its artist comes off this list.
+const ON_KWORB_FOR_NOW = [
+  "adekunle-gold", "amaarae", "black-sherif", "bnxn", "ckay", "kizz-daniel", "moliy",
+  "mr-eazi", "odumodublvck", "olamide", "oxlade", "ruger", "tiwa-savage", "victony",
+];
+
 describe("career streams: ChartMasters' count", () => {
   it("shows ChartMasters' total on the paired day, with ChartMasters as the source", () => {
     expect(streamsShown(rema, remaRow, "Rema")).toEqual({
@@ -92,8 +99,22 @@ describe("career streams: ChartMasters' count", () => {
     });
   });
 
-  it("has a ChartMasters reading for every artist with Career Records, read on that artist's own page", () => {
-    expect(Object.keys(streamsAnchors).sort()).toEqual(Object.keys(careerStreams).sort());
+  it("shows kworb's total for the artists ChartMasters wasn't read for, and says whose it is", () => {
+    for (const slug of ON_KWORB_FOR_NOW) {
+      const read = careerStreams[slug]!;
+      const feed = careerFeed(slug)!.data;
+      // No song past 100 million: no Streaming page.
+      expect(feed.streaming === null, slug).toBe(read.songs.length === 0);
+      if (!feed.streaming) continue;
+      const { total, readOn, source } = feed.streaming;
+      expect([total, readOn.iso, source.name], slug).toEqual([read.total.toLocaleString("en-US"), read.updated, "Kworb"]);
+      const said = feed.faqs.streaming.find((x) => x.q.startsWith("How many Spotify streams"))!.a;
+      expect(said, slug).toContain(` has at least ${total} Spotify streams, counting the songs Kworb lists for `);
+    }
+  });
+
+  it("has a ChartMasters reading for every other artist with Career Records, read on that artist's own page", () => {
+    expect([...Object.keys(streamsAnchors), ...ON_KWORB_FOR_NOW].sort()).toEqual(Object.keys(careerStreams).sort());
     for (const [slug, row] of Object.entries(streamsAnchors)) {
       expect(row!.spotify, slug).toBe(careerStreams[slug]!.spotify);
       expect(row!.through, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);

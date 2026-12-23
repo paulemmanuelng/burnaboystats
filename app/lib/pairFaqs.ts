@@ -46,7 +46,9 @@ export type PairSide = {
   chartEntries: number;
   /** Null while the artist has no awards page: no wins on it is not no wins. */
   awardWins: number | null;
-  streams: { total: number; readOn: string } | null;
+  /** `by`: whose count it is. ChartMasters' has every song an artist is credited
+   *  on, kworb's has fewer (data/careerStreamsAnchors.ts): they are never set side by side. */
+  streams: { total: number; readOn: string; by: "ChartMasters" | "Kworb" } | null;
   /** The day every one of their registers was last read. */
   registersReadOn: string;
   /** The day their chart rows were read, for an artist who joined the board after its last chart sweep. */
@@ -75,7 +77,7 @@ export function pairSideOf(x: ComparableArtist, board: BoardArtist = boardArtist
     no1s: row.no1s,
     chartEntries: row.chartEntries,
     awardWins: awarded && careerTotals(awarded).awardsWon,
-    streams: streams && { total: streams.total, readOn: streams.updated },
+    streams: streams && { total: streams.total, readOn: streams.updated, by: streamsAnchors[x.slug] ? "ChartMasters" : "Kworb" },
     registersReadOn: x.registersReadOn,
     chartsReadOn: chartsJoinedOn(x),
   };
@@ -131,7 +133,8 @@ const days = (x: string, y: string) => {
 const some = (n: number) => (n === 0 ? "none" : fmt(n));
 
 /** The six, less any that neither artist has something in, and any that the
- *  Board holds for only one of them. */
+ *  Board holds for only one of them: streams count as held for both only where
+ *  both are by the same count. */
 export function measuresOf(a: PairSide, b: PairSide): PairMeasure[] {
   const plain = (id: PairMeasure["id"], x: number, y: number, one: string, many: string): PairMeasure => {
     const [more, fewer] = [Math.max(x, y), Math.min(x, y)];
@@ -154,7 +157,7 @@ export function measuresOf(a: PairSide, b: PairSide): PairMeasure[] {
     plain("no1s", a.no1s, b.no1s, "No. 1", "No. 1s"),
     plain("entries", a.chartEntries, b.chartEntries, "chart entry", "chart entries"),
     ...(a.awardWins !== null && b.awardWins !== null ? [plain("awards", a.awardWins, b.awardWins, "award", "awards")] : []),
-    ...(a.streams && b.streams ? [streams(a.streams, b.streams)] : []),
+    ...(a.streams && b.streams && a.streams.by === b.streams.by ? [streams(a.streams, b.streams)] : []),
   ].filter((m) => m.a > 0 || m.b > 0);
 }
 

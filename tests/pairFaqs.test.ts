@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AFROBEATS_LAST_CHART_SWEEP } from "../app/data/afrobeats";
+import { streamsAnchors } from "../app/data/careerStreamsAnchors";
 import { boardArtists, longDay, withoutBillboard } from "../app/lib/boardFeeds/shared";
 import { artistFeed } from "../app/lib/boardFeeds/artist";
 import { boardIndex } from "../app/lib/boardFeeds/board";
@@ -50,8 +51,8 @@ const bigger = (a: PairSide, b: PairSide, totals = APART) => biggerAnswer(a, b, 
 const copy = (a: PairSide, b: PairSide) => biggerCopy(a, b, measuresOf(a, b));
 
 // 21 December 2026's figures, the example the wording was agreed on.
-const REMA = made("Rema", { outside: { total: 51, units: 14_970_451 }, nigeria: { certs: 38, units: 4_325_000 }, no1s: 17, chartEntries: 162, awardWins: 32, streams: { total: 7_133_690_083, readOn: "2026-12-20" } });
-const ASAKE = made("Asake", { outside: { total: 9, units: 1_675_000 }, nigeria: { certs: 73, units: 13_725_000 }, no1s: 24, chartEntries: 139, awardWins: 10, streams: { total: 4_887_000_000, readOn: "2026-12-20" } });
+const REMA = made("Rema", { outside: { total: 51, units: 14_970_451 }, nigeria: { certs: 38, units: 4_325_000 }, no1s: 17, chartEntries: 162, awardWins: 32, streams: { total: 7_133_690_083, readOn: "2026-12-20", by: "ChartMasters" } });
+const ASAKE = made("Asake", { outside: { total: 9, units: 1_675_000 }, nigeria: { certs: 73, units: 13_725_000 }, no1s: 24, chartEntries: 139, awardWins: 10, streams: { total: 4_887_000_000, readOn: "2026-12-20", by: "ChartMasters" } });
 
 describe("the agreed wording", () => {
   const read = `Registers read 2 October 2026${rereadClause(["2026-10-02"]).replace(/\u00a0/g, " ")}; ${CHARTS_READ}`;
@@ -107,7 +108,7 @@ describe("who leads: ahead by two measures, the level ones counted against", () 
 
 describe("the odd cases", () => {
   it("no leader: what each leads on, and what is level", () => {
-    const a = made("Davido", { outside: { total: 31, units: 5_125_000 }, nigeria: { certs: 61, units: 6_675_000 }, no1s: 17, chartEntries: 146, awardWins: 48, streams: { total: 4_429_000_000, readOn: "2026-12-17" } });
+    const a = made("Davido", { outside: { total: 31, units: 5_125_000 }, nigeria: { certs: 61, units: 6_675_000 }, no1s: 17, chartEntries: 146, awardWins: 48, streams: { total: 4_429_000_000, readOn: "2026-12-17", by: "ChartMasters" } });
     expect(bigger(a, { ...REMA, no1s: 17 })).toBe(
       "It depends on what you count. Of the 6 measures FaveIQ's Afrobeats Board holds for both, Rema leads on 3: certified units outside Nigeria (at least 14,970,451 to 5,125,000), " +
         "official chart entries (162 to 146) and Spotify streams (7.13 billion to 4.42 billion, read 17 and 20 December 2026). Davido leads on 2: certifications (92 to 89) and award wins (48 to 32). " +
@@ -157,7 +158,7 @@ describe("the odd cases", () => {
   });
 
   it("award wins and streams only where the Board holds them for both", () => {
-    const streams = { total: 2e9, readOn: "2026-12-17" };
+    const streams = { total: 2e9, readOn: "2026-12-17", by: "ChartMasters" as const };
     for (const only of [{ awardWins: 3 }, { streams }]) {
       const said = bigger(made("Rema", { ...only, chartEntries: 9 }), made("BNXN"));
       expect(said).not.toMatch(/award wins|Spotify/);
@@ -165,6 +166,13 @@ describe("the odd cases", () => {
     }
     // An awards page with no win on it is no win, and says so.
     expect(bigger(made("Rema", { awardWins: 3 }), made("Asake", { awardWins: 0 }))).toContain("award wins (3 to none)");
+  });
+
+  // ChartMasters counts every song an artist is credited on, kworb fewer, so one says nothing beside the other.
+  it("streams only by the same count", () => {
+    const by = (name: string, count: "ChartMasters" | "Kworb") => made(name, { chartEntries: 9, streams: { total: 2e9, readOn: "2026-12-20", by: count } });
+    expect(bigger(by("Rema", "ChartMasters"), by("MOLIY", "Kworb"))).not.toContain("Spotify");
+    for (const count of ["ChartMasters", "Kworb"] as const) expect(bigger(by("Rema", count), by("MOLIY", count))).toContain("Spotify streams (2.00 billion each");
   });
 
   it("two measures and one leader: each of the 2, not all 2", () => {
@@ -190,7 +198,7 @@ describe("the odd cases", () => {
 
   it("streams: rounded down, in full where they would round to the same words, and every day named", () => {
     const said = (x: number, y: number, on = ["2026-12-20", "2026-12-20"]) =>
-      bigger(made("A", { streams: { total: x, readOn: on[0] } }), made("B", { streams: { total: y, readOn: on[1] } })).match(/Spotify streams \((.+?)\)/)![1];
+      bigger(made("A", { streams: { total: x, readOn: on[0], by: "ChartMasters" } }), made("B", { streams: { total: y, readOn: on[1], by: "ChartMasters" } })).match(/Spotify streams \((.+?)\)/)![1];
     expect(said(4_889_999_999, 980_999_999)).toBe("4.88 billion to 980 million, read 20 December 2026");
     expect(said(4_461_000_000, 4_469_000_000)).toBe("4,469,000,000 to 4,461,000,000, read 20 December 2026");
     expect(said(2e9, 2e9)).toBe("2.00 billion each, read 20 December 2026");
@@ -256,7 +264,7 @@ describe("titles and descriptions fit, whoever joins", () => {
     // 0: the first leads, 1: the second does, 2: level.
     const [x, y] = [0, 1].map((side) => result.map((r, i) => (r === 2 || r === side ? big[i] : big[i] - 1)));
     const of = (name: string, f: number[]) =>
-      made(name, { certs: f[0], outside: { total: 9, units: f[1] }, no1s: f[2], chartEntries: f[3], ...(f.length > 4 ? { awardWins: f[4], streams: { total: f[5], readOn: "2026-12-20" } } : {}) });
+      made(name, { certs: f[0], outside: { total: 9, units: f[1] }, no1s: f[2], chartEntries: f[3], ...(f.length > 4 ? { awardWins: f[4], streams: { total: f[5], readOn: "2026-12-20", by: "ChartMasters" } } : {}) });
     return [of(X, x), of(Y, y)];
   };
 
@@ -343,6 +351,9 @@ describe("every comparison but Burna Boy's asks and answers", () => {
       for (const l of given) expect(who.split(`${l} (`), `${slug}: ${l}`).toHaveLength(2);
       const bothHaveAwards = [a, b].every((x) => PATHS.has(`/afrobeats/${x.slug}/career/awards`));
       expect(figuresIn(who, "award wins") !== undefined, `${slug}: award wins`).toBe(bothHaveAwards);
+      const bothHaveStreams = [a, b].every((x) => PATHS.has(`/afrobeats/${x.slug}/career/streaming`));
+      const sameCount = Boolean(streamsAnchors[a.slug]) === Boolean(streamsAnchors[b.slug]);
+      expect(figuresIn(who, "Spotify streams") !== undefined, `${slug}: Spotify streams`).toBe(bothHaveStreams && sameCount);
     }
   });
 

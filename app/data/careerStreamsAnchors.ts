@@ -20,6 +20,11 @@ import rows from "./careerStreamsAnchors.json";
  * stamped the day after a row's `through`, it pins that page's total to the
  * artist's careerStreams.json row (paired), so the pairing outlasts the 14
  * page dates it keeps.
+ * An artist without a row shows kworb's own total, and the words say whose it
+ * is: the 14 whose ChartMasters pages weren't read when their career pages
+ * were made (Paul, 23 Dec 2026: "just use kworb for now"). A comparison never
+ * sets one count beside the other (lib/pairFaqs.ts). The 14 are listed in
+ * tests/careerStreamsAnchors.test.ts, and each leaves the list with its reading.
  * The record of each reading and pairing: ~/burnaboy-work/career-next/
  * streams-offset-2026-12-18/README.md. A new reading replaces the row.
  */
