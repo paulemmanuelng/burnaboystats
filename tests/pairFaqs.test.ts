@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { AFROBEATS_LAST_CHART_SWEEP } from "../app/data/afrobeats";
 import { boardArtists, longDay, withoutBillboard } from "../app/lib/boardFeeds/shared";
 import { artistFeed } from "../app/lib/boardFeeds/artist";
 import { boardIndex } from "../app/lib/boardFeeds/board";
+import { chartsFeed } from "../app/lib/boardFeeds/charts";
 import { rereadClause } from "../app/lib/boardCadence";
 import { comparableArtists } from "../app/lib/certUnits";
 import { allPairs, canonicalPair, pairSlug } from "../app/lib/comparePairs";
@@ -37,11 +39,12 @@ const made = (name: string, { outside, nigeria, ...rest }: Made = {}): PairSide 
     awardWins: null,
     streams: null,
     registersReadOn: "2026-10-02",
-    chartsReadOn: "2026-10-02",
     ...rest,
   };
 };
 const APART = { includeNigeria: false, a: 0, b: 0 };
+/** How every answer ends: the day of the board's last chart sweep. */
+const CHARTS_READ = `chart peaks last re-read in the board's chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}.`;
 /** The answer without the days its figures were read, which every one ends on. */
 const bigger = (a: PairSide, b: PairSide, totals = APART) => biggerAnswer(a, b, totals).replace(/ Registers read .+$/, "");
 const copy = (a: PairSide, b: PairSide) => biggerCopy(a, b, measuresOf(a, b));
@@ -51,7 +54,7 @@ const REMA = made("Rema", { outside: { total: 51, units: 14_970_451 }, nigeria: 
 const ASAKE = made("Asake", { outside: { total: 9, units: 1_675_000 }, nigeria: { certs: 73, units: 13_725_000 }, no1s: 24, chartEntries: 139, awardWins: 10, streams: { total: 4_887_000_000, readOn: "2026-12-20" } });
 
 describe("the agreed wording", () => {
-  const read = `Registers read 2 October 2026${rereadClause(["2026-10-02"]).replace(/\u00a0/g, " ")}; chart peaks last re-read in full 2 October 2026.`;
+  const read = `Registers read 2 October 2026${rereadClause(["2026-10-02"]).replace(/\u00a0/g, " ")}; ${CHARTS_READ}`;
 
   it("who is bigger", () => {
     expect(biggerAnswer(REMA, ASAKE, APART)).toBe(
@@ -197,11 +200,11 @@ describe("the odd cases", () => {
     expect(said(2e9, 1e9, ["2027-12-20", "2026-12-20"])).toBe("2.00 billion to 1.00 billion, read 20 December 2026 and 20 December 2027");
   });
 
-  it("the older of two chart sweeps, and both artists' days where their registers were read on different ones", () => {
-    const later = made("Tyla", { registersReadOn: "2026-11-02", chartsReadOn: "2026-11-11" });
+  it("both artists' days where their registers were read on different ones", () => {
+    const later = made("Tyla", { registersReadOn: "2026-11-02" });
     const said = biggerAnswer(made("Rema"), later, APART);
     expect(said).toContain("Registers read 2 October 2026 (Rema) and 2 November 2026 (Tyla)");
-    expect(said).toMatch(/; chart peaks last re-read in full 2 October 2026\.$/);
+    expect(said.endsWith(`; ${CHARTS_READ}`)).toBe(true);
     // On one line on the page; inside an answer the date breaks where it likes.
     expect(said).not.toContain("\u00a0");
   });
@@ -408,11 +411,11 @@ describe("the answers agree with the artists' own pages", () => {
     expect(seen).toBeGreaterThan(10);
   });
 
-  it("the days: the older of the two chart sweeps, and the artists' own register reads", () => {
+  it("the days: the chart sweep both artists' charts pages name, and the artists' own register reads", () => {
+    const sweepOf = new Map(comparableArtists.map((a) => [a.slug, chartsFeed(a.slug)!.data.sourceNote.all.match(/ Last re-read (in the board's chart sweep of .+)$/)?.[1]]));
     for (const { a, b, slug, words } of ASKS) {
-      const [x, y] = sidesOf(a, b);
       const who = words.faqs[0].a.all;
-      expect(who.endsWith(`; chart peaks last re-read in full ${longDay([x.chartsReadOn, y.chartsReadOn].sort()[0])}.`), slug).toBe(true);
+      for (const x of [a, b]) expect(who.endsWith(`; chart peaks last re-read ${sweepOf.get(x.slug)}`), slug).toBe(true);
       expect(who, slug).toContain(`Registers read ${longDay(a.registersReadOn)}`);
     }
   });

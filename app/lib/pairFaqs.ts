@@ -2,7 +2,6 @@ import { AFROBEATS_LAST_CHART_SWEEP } from "../data/afrobeats";
 import { careerFor } from "../data/careers";
 import { careerStreams } from "../data/careerStreams";
 import { streamsAnchors } from "../data/careerStreamsAnchors";
-import { BURNA_LAST_CHART_SWEEP } from "../data/charts";
 import { clearMeasureLeader } from "./biggestArtist";
 import { rereadClause } from "./boardCadence";
 import { heldWords, homeWords, outsideNigeriaWords } from "./boardFaqs";
@@ -48,9 +47,8 @@ export type PairSide = {
   /** Null while the artist has no awards page: no wins on it is not no wins. */
   awardWins: number | null;
   streams: { total: number; readOn: string } | null;
-  /** The days their registers and their chart peaks were last read in full. */
+  /** The day every one of their registers was last read. */
   registersReadOn: string;
-  chartsReadOn: string;
 };
 
 /** The career of an artist who has an awards page. */
@@ -77,7 +75,6 @@ export function pairSideOf(x: ComparableArtist, board: BoardArtist = boardArtist
     awardWins: awarded && careerTotals(awarded).awardsWon,
     streams: streams && { total: streams.total, readOn: streams.updated },
     registersReadOn: x.registersReadOn,
-    chartsReadOn: isBurna(x) ? BURNA_LAST_CHART_SWEEP : AFROBEATS_LAST_CHART_SWEEP,
   };
 }
 
@@ -256,14 +253,16 @@ function nigeriaSentence(a: PairSide, b: PairSide, totals: { includeNigeria: boo
 }
 
 /** "Registers read 2 October 2026, then re-read on each register's publishing
- *  day (latest 16 December 2026); chart peaks last re-read in full 2 October
- *  2026.": the days the figures were read, as the comparison's own line gives
- *  them. An edit moves neither. */
+ *  day (latest 16 December 2026); chart peaks last re-read in the board's chart
+ *  sweep of 2 October 2026.": the days the figures were read, as the
+ *  comparison's own line and the artists' charts pages give them. An edit moves
+ *  neither. Not "re-read in full": that sweep left the charts no script may
+ *  open for a check by hand (docs/sweeps/charts-sweep-2026-10-02.md). */
 function readSentence(a: PairSide, b: PairSide): string {
   const registers = a.registersReadOn === b.registersReadOn ? longDay(a.registersReadOn) : `${longDay(a.registersReadOn)} (${a.name}) and ${longDay(b.registersReadOn)} (${b.name})`;
   // The page holds "(latest 16 December 2026)" on one line; inside an answer it breaks where it likes.
   const again = rereadClause([a.registersReadOn, b.registersReadOn]).replace(/\u00a0/g, " ");
-  return ` Registers read ${registers}${again}; chart peaks last re-read in full ${longDay([a.chartsReadOn, b.chartsReadOn].sort()[0])}.`;
+  return ` Registers read ${registers}${again}; chart peaks last re-read in the board's chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}.`;
 }
 
 export function biggerAnswer(a: PairSide, b: PairSide, totals: { includeNigeria: boolean; a: number; b: number }): string {
