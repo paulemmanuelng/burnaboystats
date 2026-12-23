@@ -5,6 +5,8 @@ import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { careerCountry, careerFor, careers, type Career } from "../app/data/careers";
 import { careerStreams } from "../app/data/careerStreams";
 import { careerTracklists } from "../app/data/careerTracklists";
+import { careerCovers } from "../app/data/careerCovers";
+import { albums as siteAlbums } from "../app/data/albums";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
@@ -278,8 +280,21 @@ describe("career records: the cover and the songs of each album and EP", () => {
     expect(made.tracklist!.songs[5]).toEqual({ title: "Smile", with: "H.E.R." });
     expect(made.tracklist!.source).toEqual({ name: "Apple Music", url: "https://music.apple.com/gb/album/1531532301" });
     // A release without them goes out plain, never with an empty list.
-    const plain = careerFeed("olamide")!.data.albums!.rows.find((r) => r.title === "2 Kings")!;
+    const plain = careerFeed("mr-eazi")!.data.albums!.rows.find((r) => r.title === "About to Blow")!;
     expect("cover" in plain || "tracklist" in plain).toBe(false);
+  });
+
+  it("a release Apple Music doesn't list keeps a store's cover where one has it, and no songs", () => {
+    // Paul, 23 Dec 2026: "look for the cover for L.I.F.E album and other covers that doesnt have cover art".
+    const covered = Object.entries(careerCovers).flatMap(([slug, own]) => Object.keys(own!).map((title) => `${slug}: ${title}`));
+    expect(covered).toEqual(["burna-boy: L.I.F.E: Leaving an Impact for Eternity", "olamide: 2 Kings"]);
+    expect(covered.filter((x) => !UNLISTED.includes(x))).toEqual([]);
+    const life = careerFeed("burna-boy")!.data.albums!.rows.find((r) => r.title === "L.I.F.E: Leaving an Impact for Eternity")!;
+    expect(life.cover).toBe(siteAlbums.find((a) => a.title === "L.I.F.E")!.cover);
+    expect("tracklist" in life).toBe(false);
+    const kings = careerFeed("olamide")!.data.albums!.rows.find((r) => r.title === "2 Kings")!;
+    expect(kings.cover).toMatch(/^https:\/\/cdn-images\.dzcdn\.net\/images\/cover\/[0-9a-f]{32}\/500x500-000000-80-0-0\.jpg$/);
+    expect("tracklist" in kings).toBe(false);
   });
 });
 
