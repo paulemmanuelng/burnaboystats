@@ -289,7 +289,7 @@ const placementsOf = (r: Pick<LiveRow, "platforms">): Placement[] =>
 /** "on Apple Music in Uganda", "on Shazam worldwide". Two charts share what they
  *  can: "on Apple Music in Benin and Kenya", "on Apple Music and Spotify in
  *  Nigeria". */
-function chartsOf(at: readonly Placement[]): string {
+function chartsOf(at: Placement[]): string {
   const place = (p: Placement) => (onWorldwideChart([p]) ? "worldwide" : `in ${liveCountryInSentence(p.name)}`);
   if (at.length === 2 && place(at[0]) === place(at[1])) return `on ${listed(at.map((p) => p.service))} ${place(at[0])}`;
   if (at.length === 2 && at[0].service === at[1].service && !onWorldwideChart(at))
