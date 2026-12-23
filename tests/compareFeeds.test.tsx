@@ -25,7 +25,7 @@ import { GET as viewRoute } from "../app/api/v1/compare/view/route";
 import { GET as pairRoute } from "../app/api/v1/compare/[pair]/route";
 import { GET as inRoute } from "../app/api/v1/compare/in/route";
 import { GET as countryRoute } from "../app/api/v1/compare/in/[country]/route";
-import { allPairs, pairSlug } from "../app/lib/comparePairs";
+import { allPairs, pairCopy, pairSlug, parsePair } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { comparableArtists } from "../app/lib/certUnits";
 import { comparisonFigures, countryFigures, plaqueFigures } from "../app/lib/pageFigures";
@@ -88,6 +88,40 @@ function expectWordsOnPage(view: Any, page: string, label: string) {
     if (c.moreAtCut) expect(page, `${label} more at cut`).toContain(`+ ${c.moreAtCut.count} more at ${c.moreAtCut.units.toLocaleString("en-US")} units: ${c.moreAtCut.titles.join(", ")}.`);
     for (const n of c.words.notes) expect(page, `${label} note ${n.key}`).toContain(n.text);
     for (const p of c.programs) for (const l of p.lines) expect(page, `${label} ${l.artist.name}`).toContain(l.artist.name);
+  }
+}
+
+/** What only a comparison's own address sends (23 Dec 2026): its two questions,
+ *  their links and a second title. No other state asks anything. */
+const questionsOf = (view: Any) => [view.faqs, view.faqLinks, view.seo.withoutBillboard];
+const NONE = [[], undefined, undefined];
+
+/** A comparison's answers give the units its own table does, and Nigeria's as
+ *  the page counts them: apart, or in both totals. Burna Boy's asks nothing. */
+function expectAnswersMatchTable(view: Any, pair: string) {
+  const [a, b] = parsePair(pair)!;
+  const copy = pairCopy(a, b);
+  // The share card, its words and the Dataset still speak of certified units alone.
+  expect([view.seo.shareTitle, view.seo.shareDescription, view.seo.dataset.description, view.share.title], pair).toEqual([copy.title, copy.sub, copy.description, copy.title]);
+  if ([a.slug, b.slug].includes("burna-boy")) {
+    expect(questionsOf(view), pair).toEqual(NONE);
+    expect(view.seo.title, pair).toBe(copy.title);
+    return;
+  }
+  expect(view.faqs.map((f: Any) => f.q), pair).toEqual([`Who is bigger, ${a.name} or ${b.name}?`, `Who has more certifications, ${a.name} or ${b.name}?`]);
+  expect(view.seo.title.startsWith(`${a.name} vs ${b.name}: Who Is Bigger?`), view.seo.title).toBe(true);
+  expect(view.seo.withoutBillboard.title.startsWith(`${a.name} vs ${b.name}: Who Is Bigger?`), pair).toBe(true);
+  const [x, y] = [view.sides.a, view.sides.b];
+  const figures = (p: number, q: number) => [Math.max(p, q), Math.min(p, q)].map((n) => (n === 0 ? "none" : n.toLocaleString("en-US")));
+  const said = (p: number, q: number) => `${(p > q ? a : b).name} leads: at least ${figures(p, q).join(" certified units to ")}.`;
+  for (const who of Object.values(view.faqs[0].a) as string[]) {
+    if (view.state.includeNigeria) {
+      expect(who, pair).toContain(said(x.total, y.total));
+      expect(who, pair).not.toContain("counted on its own line");
+    } else {
+      expect(who, pair).toContain(`certified units outside Nigeria (at least ${figures(x.total, y.total).join(" to ")})`);
+      expect(who, pair).toContain(`In Nigeria, counted on its own line, ${said(x.nigeria.units, y.nigeria.units)}`);
+    }
   }
 }
 
@@ -159,6 +193,7 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     // their counts, and only then (23 Dec 2026).
     expect(view.words.pairLine.startsWith("Outside Nigeria, "), view.words.pairLine).toBe(!view.state.includeNigeria);
     expect(view.words.leadLine.rest.includes(" certified units outside Nigeria"), view.words.leadLine.rest).toBe(!view.state.includeNigeria);
+    expectAnswersMatchTable(view, pair);
     expectWordsOnPage(view, text(await PairPage({ params: Promise.resolve({ pair }) })), pair);
   });
 
@@ -167,6 +202,7 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     expect(schemaErrors(FEED_SCHEMAS.compare, body)).toEqual([]);
     expect(body.data.seo.title).toBe(inMeta.title);
     expect(body.data.country.entries.length).toBe(30); // Central America since 17 Dec 2026, Finland since 21 Dec
+    expect(questionsOf(body.data)).toEqual(NONE);
     expectWordsOnPage(body.data, text(await InPage()), "/compare/in");
   });
 
@@ -177,6 +213,7 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     const meta = await countryMeta({ params: Promise.resolve({ country }) });
     expect(body.data.seo.title).toBe(meta.title);
     expect(body.data.seo.description).toBe(meta.description);
+    expect(questionsOf(body.data), country).toEqual(NONE);
     expectWordsOnPage(body.data, text(await CountryPage({ params: Promise.resolve({ country }) })), country);
   });
 });
@@ -288,7 +325,16 @@ describe("the engine API equals the tool, state by state (spec 5.4)", () => {
     if (meta.title !== "Compare Certified Units — Burna Boy vs Wizkid & More") expect(body.data.seo.title, qs).toBe(meta.title);
     else expect(body.data.seo.title).toBe("Compare Certified Units — Afrobeats Artists Head to Head");
     expect(body.data.seo.description, qs).toBe(meta.description);
+    expect(questionsOf(body.data), qs).toEqual(NONE);
     expectWordsOnPage(body.data, text(await ComparePage({ searchParams: Promise.resolve(sp) })), qs || "arrival");
+  });
+
+  it("a comparison with a switch thrown shows other figures than its answers give: it asks nothing and keeps the tool's title", async () => {
+    for (const also of ["", "&feat=0", "&ng=1", "&ng=0", "&all=1"]) {
+      const { body } = await read(viewRoute(req(`/api/v1/compare/view?a=rema&b=asake${also}`)));
+      expect(questionsOf(body.data), also).toEqual(NONE);
+      expect(body.data.seo.title, also).toBe("Rema vs Asake: Certified Units Compared");
+    }
   });
 
   it("the view is the static feed's for the same state", () => {

@@ -4,10 +4,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMMAND, FILE, RECIPE_FILE, artistDays, changedPages, format, rebuild, savedFile, siteNow, toDo, today } from "../scripts/page-dates-lib.mjs";
 import { afrobeatsArtists, chartPageStamp } from "../app/data/afrobeats";
 import { careerFor } from "../app/data/careers";
+import { careerStreams } from "../app/data/careerStreams";
 import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
 import { updates } from "../app/data/updates";
 import { boardIndex } from "../app/lib/boardFeeds/board";
 import { compareStamp, compareView } from "../app/lib/boardFeeds/compare";
+import { boardArtistBySlug } from "../app/lib/boardFeeds/shared";
 import { CAREER_PARTS } from "../app/lib/careerRecords";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { comparableArtists } from "../app/lib/certUnits";
@@ -101,6 +103,55 @@ describe("an award dates the pages that print it, and no others", () => {
     expect(changed.comparisons).toEqual(comparableArtists.filter((a) => a.slug !== slug).map((a) => key(a.slug, slug)).sort());
     // And the site is as it was.
     expect(await siteNow()).toEqual(now);
+  });
+});
+
+describe("a chart row or an award win dates the comparisons whose answers count it, and nothing else (23 Dec 2026)", () => {
+  const charts = (slug: string) => boardArtistBySlug(slug)!.charts as Any[];
+  const wins = (slug: string) => careerFor(slug)!.awards[0].results as Any[];
+  const hasAwards = (slug: string) => (careerFor(slug)?.awards ?? []).some((a) => a.results.length > 0);
+  /** The artist's comparisons, less Burna Boy's, which ask nothing. */
+  const asked = (slug: string, kept: (other: string) => boolean = () => true) =>
+    comparableArtists.flatMap((a) => (![slug, "burna-boy"].includes(a.slug) && kept(a.slug) ? [key(a.slug, slug)] : [])).sort();
+  /** Adds to a list, and says how to take it out again. */
+  const add = (list: Any[], item: Any) => {
+    list.push(item);
+    return () => void list.pop();
+  };
+  const row = (peak: number) => ({ title: "A song only this test knows", kind: "Singles", cover: null, entries: [{ c: "NG", peak }] });
+
+  it.each<[string, () => () => void, string[]]>([
+    ["a chart row", () => add(charts("oxlade"), row(40)), asked("oxlade")],
+    [
+      "a row that goes to No. 1, with no row more",
+      () => {
+        const entry = charts("oxlade").flatMap((r) => r.entries).find((e) => e.peak !== 1);
+        const was = entry.peak;
+        entry.peak = 1;
+        return () => void (entry.peak = was);
+      },
+      asked("oxlade"),
+    ],
+    ["an award win: only beside an artist who has award rows too", () => add(wins("asake"), { ...wins("asake")[0], won: true }), asked("asake", hasAwards)],
+    ["a nomination, which no answer counts", () => add(wins("asake"), { ...wins("asake")[0], won: false }), []],
+    ["a chart row of Burna Boy's, whose comparisons ask nothing", () => add(charts("burna-boy"), row(40)), []],
+    [
+      "every artist's streams, which the stats robot reads four times a day",
+      () => {
+        const all = Object.values(careerStreams) as Any[];
+        const was = all.map((s) => ({ ...s }));
+        for (const s of all) Object.assign(s, { total: s.total * 3, updated: "2099-01-02" });
+        return () => all.forEach((s, i) => Object.assign(s, was[i]));
+      },
+      [],
+    ],
+  ])("%s", async (_, change, due) => {
+    const undo = change();
+    try {
+      expect(changedPages(settled, await siteNow())).toEqual({ comparisons: due, countries: [], artists: [] });
+    } finally {
+      undo();
+    }
   });
 });
 
@@ -292,7 +343,8 @@ describe("the pages carry the later of two days: their figures' and their kind's
  * recipe leaves out would change with no new date.
  */
 describe("the recipe reads every figure the pages print", () => {
-  const pairs: Any[] = allPairs().map(([a, b]) => compareView({ a: a.slug, b: b.slug }));
+  // At its own address, where it asks and answers.
+  const pairs: Any[] = allPairs().map(([a, b]) => compareView({ a: a.slug, b: b.slug }, { path: `/compare/${pairSlug(a, b)}`, pairTitle: `${a.name} vs ${b.name}` }));
   const countries: Any[] = certCountryCodes().map((code) => compareView({ mode: "country", country: countrySlug(code) }).country);
   const lines = pairs.flatMap((v) => v.rows.flatMap((r: Any) => [r.a, r.b].filter(Boolean)));
   const programs = countries.flatMap((c) => c.programs);
@@ -305,7 +357,8 @@ describe("the recipe reads every figure the pages print", () => {
         read: ["state", "sides", "rows", "collapsed"],
         left: {
           "lead, summary, words, notes, share, seo, nigeria, features": "sums and sentences made from the figures read",
-          "canonical, crumbs, modes, picker, showAllHref, showFewerHref, more, featured": "links and switches",
+          faqs: "sentences made from the figures read, and from two things that date nothing: streams, which move every day, and the day of a read",
+          "canonical, crumbs, modes, picker, showAllHref, showFewerHref, more, featured, faqLinks": "links and switches",
           method: "how it is counted, for the whole board",
           country: "a country page's part",
         },

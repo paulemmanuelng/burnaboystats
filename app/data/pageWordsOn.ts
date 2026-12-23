@@ -9,20 +9,20 @@
  * page of that kind says, links to or marks up, to the day it goes live. Leave
  * it alone for a new title or description: nobody reads those on the page.
  *
- * - comparisons, 12 Dec 2026: they went live on FaveIQ, and the links on Burna
- *   Boy's 19, which stay here, turned to it.
- * - countries, 22 Dec 2026: every country's page gained a Dataset in its
- *   structured data, which Google's sitemap guide counts as an update.
+ * - comparisons, 23 Dec 2026: each says what its totals leave out and links to
+ *   more pages, and all but Burna Boy's say who is bigger and who has more
+ *   certifications.
+ * - countries, 23 Dec 2026: each opens with who leads there.
  * - countryIndex, 12 Dec 2026: the list of those pages (/compare/in) went live
- *   on FaveIQ. It has no Dataset, so the day above isn't its day.
+ *   on FaveIQ, and has said the same since.
  * - artists and the career rows, 22 Dec 2026: the questions on every one of
  *   these pages were answered afresh, and some are new. "career" is the hub,
  *   the rest its parts. A part with no row has not had new words on every
  *   artist's page: only three artists' firsts ask anything, for one.
  */
 export const PAGE_WORDS_ON = {
-  comparisons: "2026-12-12",
-  countries: "2026-12-22",
+  comparisons: "2026-12-23",
+  countries: "2026-12-23",
   countryIndex: "2026-12-12",
   artists: "2026-12-22",
   career: "2026-12-22",

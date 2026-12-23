@@ -20,6 +20,7 @@ import { numberWord } from "../homeData";
 import { PICKER_FOLD, fold, pickerArtists, pickerReleases, plaqueCount } from "../comparePicker";
 import { canonicalPair, compareWithLinks, featuredPairs, moreWithLinks, pairCopy, pairSlug } from "../comparePairs";
 import { pairLine } from "../comparePairLine";
+import { pairWords, type PairWords } from "../pairFaqs";
 import { rereadClause, withLatestRead } from "../boardCadence";
 import { comparisonDay, countryDay, countryIndexDay } from "../pageDates";
 import { joinListed, listedOnly, marketSummary, summaryWords } from "../compareSummary";
@@ -630,7 +631,12 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
         : to(pairPath)
       : to("/compare");
 
-  const seo: Seo = (() => {
+  // The two questions a comparison answers, and the title and description that
+  // promise the first. Its own address only: with a switch thrown, the table
+  // shows other figures than the ones they give.
+  const asked = served.pairTitle && pairView ? pairWords(a!, b!) : null;
+
+  const seo: Seo & Partial<Pick<PairWords, "withoutBillboard">> = (() => {
     if (countryMode) {
       if (!countryCode) {
         const i = countryIndexCopy();
@@ -652,8 +658,9 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
     if (pair) {
       const copy = pairCopy(a!, b!);
       return {
-        title: copy.title,
-        description: copy.description,
+        title: (asked ?? copy).title,
+        description: (asked ?? copy).description,
+        ...(asked ? { withoutBillboard: asked.withoutBillboard } : {}),
         shareTitle: copy.title,
         shareDescription: copy.sub,
         noindex: false,
@@ -930,6 +937,8 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
       : [],
     country: countryMode ? (countryCode ? countryBoardOut(countryCode, includeFeatures) : countryIndexOut(includeFeatures)) : null,
     share: pair ? (({ title, sub, totals, scope: s }) => ({ title, sub, totals: [totals[0], totals[1]], scope: s }))(pairCopy(a!, b!)) : null,
+    faqs: asked?.faqs ?? [],
+    ...(asked ? { faqLinks: asked.faqLinks } : {}),
   };
 }
 

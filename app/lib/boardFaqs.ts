@@ -59,6 +59,31 @@ export interface Faq {
  *  answer reads. */
 export type FaqRival = Pick<Opponent, "name" | "total" | "countries" | "outside">;
 
+/** "Rema leads 51 to 9", "Rema has 51 and Seyi Vibez none", "they are level on
+ *  9 each": how many certifications two artists hold somewhere. */
+export function heldWords(a: { name: string; total: number }, b: { name: string; total: number }): string {
+  const [more, less] = a.total >= b.total ? [a, b] : [b, a];
+  if (more.total === less.total) return more.total === 0 ? "neither has any" : `they are level on ${more.total} each`;
+  return less.total === 0 ? `${more.name} has ${more.total} and ${less.name} none` : `${more.name} leads ${more.total} to ${less.total}`;
+}
+
+/** " (14 of Tyla's 79 are home certifications, from South Africa)", after a
+ *  count of certifications outside Nigeria: an award from an artist's own
+ *  country is never international, so it is counted out of the same number the
+ *  sentence gives. Empty when neither artist has one there. */
+export function homeWords(sides: readonly Pick<FaqRival, "name" | "outside">[]): string {
+  const home = sides.flatMap(({ name, outside }) =>
+    outside.home ? [`${outside.home.total} of ${owner(name)} ${outside.total} ${outside.home.total === 1 ? "is a home certification" : "are home certifications"}, from ${outside.home.country}`] : [],
+  );
+  return home.length > 0 ? ` (${home.join("; ")})` : "";
+}
+
+/** "Outside Nigeria Rema leads 51 to 9", with what is home inside it. */
+export function outsideNigeriaWords(a: Pick<FaqRival, "name" | "outside">, b: Pick<FaqRival, "name" | "outside">): string {
+  const [more, less] = a.outside.total >= b.outside.total ? [a, b] : [b, a];
+  return `Outside Nigeria ${heldWords({ name: more.name, total: more.outside.total }, { name: less.name, total: less.outside.total })}${homeWords([more, less])}`;
+}
+
 /** "5 Diamond, 44 Platinum, 27 Gold and 13 Silver": every certification by its
  *  level, a level with none left out, so the numbers add up to the list's. */
 const levelsOf = (certs: readonly AfroCert[]): string =>
@@ -226,27 +251,10 @@ function mostCertifiedSong(a: AfroArtist): string | undefined {
  * Tems more than Rema outside Nigeria, the scope /compare opens on, so the two
  * pages looked like they disagreed. Empty when both scopes have the same
  * leader.
- *
- * An artist from another country has home certifications outside Nigeria too,
- * and those are never international, so the brackets count them out of the same
- * number the sentence gives: "14 of Tyla's 79 are home certifications, from
- * South Africa".
  */
 export function outsideNigeriaSplit(a: Pick<FaqRival, "name" | "total" | "outside">, b: Pick<FaqRival, "name" | "total" | "outside">): string {
   if (Math.sign(a.total - b.total) === Math.sign(a.outside.total - b.outside.total)) return "";
-  const [more, less] = a.outside.total >= b.outside.total ? [a, b] : [b, a];
-  const said =
-    more.outside.total === less.outside.total
-      ? more.outside.total === 0
-        ? "neither has any"
-        : `they are level on ${more.outside.total} each`
-      : less.outside.total === 0
-        ? `${more.name} has ${more.outside.total} and ${less.name} none`
-        : `${more.name} leads ${more.outside.total} to ${less.outside.total}`;
-  const home = [more, less].flatMap(({ name, outside }) =>
-    outside.home ? [`${outside.home.total} of ${owner(name)} ${outside.total} ${outside.home.total === 1 ? "is a home certification" : "are home certifications"}, from ${outside.home.country}`] : [],
-  );
-  return ` Outside Nigeria ${said}${home.length > 0 ? ` (${home.join("; ")})` : ""}.`;
+  return ` ${outsideNigeriaWords(a, b)}.`;
 }
 
 /**
