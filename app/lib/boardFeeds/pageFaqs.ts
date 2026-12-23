@@ -19,8 +19,10 @@
  */
 
 import { AFROBEATS_LAST_FULL_SWEEP } from "../../data/afrobeats";
+import { careerFor } from "../../data/careers";
 import { serviceOf, type LiveBoard } from "../../data/liveBoards";
 import { BOARD_FULL_SWEEP_LONG, chartsRead, rereadClause } from "../boardCadence";
+import { careerTotals } from "../careerRecords";
 import type { Faq } from "../boardFaqs";
 import { rankRows, type HubRow, type HubSortKey } from "../hubTable";
 import { liveTitleRows, onWorldwideChart, reachOf } from "../liveChartMeta";
@@ -66,6 +68,27 @@ function standings(rows: readonly HubRow[], key: HubSortKey): { leaders: HubRow[
   };
 }
 
+/** Who leads, and who comes next, as standings does, on a figure the Board's
+ *  table doesn't hold. */
+function standingsOn(rows: readonly HubRow[], value: (r: HubRow) => number): { leaders: HubRow[]; next: string } {
+  const ranked = rows.filter((r) => value(r) > 0).sort((a, b) => value(b) - value(a));
+  const leaders = ranked.filter((r) => value(r) === value(ranked[0]));
+  const after = ranked.slice(leaders.length);
+  const upTo = throughTies(after, NEXT, value);
+  const next = upTo.length <= NEXT + 2 ? upTo : upTo.filter((r) => value(r) > value(upTo.at(-1)!));
+  return {
+    leaders,
+    next: next.length > 0 ? ` Next ${plural(next.length, "is", "are")} ${listed(next.map((r) => `${r.name} (${figure(value(r))})`))}.` : "",
+  };
+}
+
+/** The awards an artist has won, as their Career page lists them (Paul, 23 Dec
+ *  2026: "add one more question here, should be about award, total"). */
+const awardWins = (r: HubRow): number => {
+  const career = careerFor(r.slug);
+  return career ? careerTotals(career).awardsWon : 0;
+};
+
 /** "Registers read 2 October 2026, then re-read on each register's publishing
  *  day (latest 16 December 2026)." The Board's own line as a sentence, so its
  *  brackets may break where the text does. */
@@ -85,6 +108,7 @@ export function boardPageFaqs(rows: BB<HubRow[]>): TwinFaq[] {
   const countries = standings(rows.all, "countries");
   const mostCertified = certs.leaders;
   const widest = countries.leaders;
+  const awards = standingsOn(rows.all, awardWins);
 
   const no1s = (list: readonly HubRow[]): string => {
     const { leaders, next } = standings(list, "no1s");
@@ -114,6 +138,17 @@ export function boardPageFaqs(rows: BB<HubRow[]>): TwinFaq[] {
       ),
     },
     { q: "Which Afrobeats artist has the most No. 1s?", a: { all: no1s(rows.all), withoutBillboard: no1s(rows.withoutBillboard) } },
+    ...(awards.leaders.length > 0
+      ? [
+          {
+            q: "Which Afrobeats artist has won the most awards?",
+            a: both(
+              `${names(awards.leaders)}, with ${counted(awardWins(awards.leaders[0]), "award win", "award wins")}${each(awards.leaders)}, ${field} the Afrobeats Board.${awards.next} ` +
+                `Every award an artist has won counts once, as their Career page lists it; nominations are left out.`,
+            ),
+          },
+        ]
+      : []),
   ];
 }
 

@@ -18,7 +18,9 @@ import { feedBody } from "../app/lib/boardFeeds/envelope";
 import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { onWorldwideChart } from "../app/lib/liveChartMeta";
 import { catalogueTitle } from "../app/lib/liveChartTitles";
-import { owner } from "../app/lib/plural";
+import { careerFor } from "../app/data/careers";
+import { careerTotals } from "../app/lib/careerRecords";
+import { listed, owner } from "../app/lib/plural";
 import { countryInSentence } from "../app/lib/revenueByCountry";
 
 /**
@@ -84,7 +86,7 @@ const said: { page: string; q: string; a: string; own: string }[] = [
 
 describe("the answers stand alone", () => {
   it("covers the Board, every charts page and every live page", () => {
-    expect(board.faqs).toHaveLength(3);
+    expect(board.faqs).toHaveLength(4);
     expect(charted.length).toBeGreaterThan(15);
     expect(live.length).toBeGreaterThan(15);
     for (const [name, a] of charted) expect(chartsOf.get(a.slug)!.faqs.length, name).toBeGreaterThan(0);
@@ -112,8 +114,21 @@ describe("the answers stand alone", () => {
     for (const [name, a] of live) for (const f of liveOf.get(a.slug)!.faqs) expect(`${f.q} ${f.a}`.split(name).length, f.q).toBeGreaterThan(2);
   });
 
+  it("the awards answer leads with the most award wins on the artists' Career pages, as those pages count them", () => {
+    const wins = boardArtists
+      .map((a) => ({ name: a.name, n: careerFor(a.slug) ? careerTotals(careerFor(a.slug)!).awardsWon : 0 }))
+      .filter((a) => a.n > 0)
+      .sort((x, y) => y.n - x.n);
+    const top = wins.filter((w) => w.n === wins[0].n);
+    const answer = boardAnswer(/won the most awards\?$/);
+    expect(answer.withoutBillboard).toBe(answer.all);
+    expect(answer.all.startsWith(`${listed(top.map((w) => w.name))}, with ${wins[0].n.toLocaleString("en-US")} award wins`)).toBe(true);
+    expect(answer.all).toContain(`${wins[top.length].name} (${wins[top.length].n.toLocaleString("en-US")})`);
+    expect(answer.all).toMatch(/nominations are left out\.$/);
+  });
+
   it("FaveIQ is named once on the Board, in its first answer, and on no charts or live page", () => {
-    for (const v of both) expect(board.faqs.map((f) => (f.a[v].match(/FaveIQ/g) ?? []).length)).toEqual([1, 0, 0]);
+    for (const v of both) expect(board.faqs.map((f) => (f.a[v].match(/FaveIQ/g) ?? []).length)).toEqual([1, 0, 0, 0]);
     expect(said.filter((f) => !f.page.startsWith("the Board")).filter((f) => /FaveIQ/.test(`${f.q} ${f.a}`))).toEqual([]);
   });
 
