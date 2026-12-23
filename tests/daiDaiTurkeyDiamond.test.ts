@@ -207,7 +207,9 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     // + 8 on 23 Dec 2026, TurnTable's own articles: five of 2024 the register never
     // listed (RnB on two boards), and three of ODUMODUBLVCK's.
     const ADDED_23_DEC_ANNOUNCED = 8;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE + ADDED_23_DEC_ANNOUNCED);
+    // + 1 the same day: "Dai Dai" 🇿🇦 2× Platinum, Sony Music's own plaque (owner's ruling).
+    const ADDED_23_DEC_LABEL = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE + ADDED_23_DEC_ANNOUNCED + ADDED_23_DEC_LABEL);
   });
 });
 

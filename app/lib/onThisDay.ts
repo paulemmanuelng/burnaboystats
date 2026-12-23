@@ -256,6 +256,7 @@ function certificationEvents(): OnThisDayEvent[] {
 export const SHORT_BODY: Record<string, string> = {
   "International Reggae & World Music Awards (IRAWMA)": "IRAWMA",
   "African Entertainment Awards USA": "AEAUSA",
+  "Recording Certification of Nigeria": "RCN",
 };
 
 function awardEvents(): OnThisDayEvent[] {

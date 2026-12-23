@@ -547,6 +547,7 @@ export const mrEaziCareer: Career = {
     { title: "Skin Tight", with: "Efya", year: 2015, onBoard: ["Skin Tight"], spotify: "43C8ga8Z7MkOc1TmEzXcJ3" },
     { title: "Dance for Me", with: "Eugy", year: 2016, onBoard: ["Dance for Me"], spotify: "1XgfWBcj0E8cKSo8Hj2F4P" },
     { title: "Werser", with: "ChopLife SoundSystem", year: 2023, onBoard: ["Werser"], spotify: "0lwtH7XuptGvmpej4zvoUo" },
+    { title: "Bad", with: "Steel Banglez, Yungen, MoStack and Not3s", year: 2017, onBoard: ["Bad"], source: ["The FADER", "https://www.thefader.com/2017/11/24/steel-banglez-mostack-mr-eazi-yungen-not3s-bad-video"] },
   ],
   moments: [
     { date: "2026-12-11", claim: "“Sugar Daddy” comes out", source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-mr-eazi-releases-new-single-ahead-of-detty-december/"] },

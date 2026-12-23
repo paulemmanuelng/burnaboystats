@@ -665,8 +665,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 1,345 since 23 Dec 2026: 47 more records in Nigeria (678 -> 725, above) and 22
     // abroad, all the five new artists': seven in the UK, four in the United States,
     // three in New Zealand, two in France, and one each in Canada, Denmark, Greece,
-    // Spain, Australia and Poland.
-    expect(hub).toBe(1_276 + 47 + 22);
+    // Spain, Australia and Poland; and one of Burna Boy's, "Dai Dai" in South Africa.
+    expect(hub).toBe(1_276 + 47 + 22 + 1);
+    expect(hub).not.toBe(1_345);
     expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);

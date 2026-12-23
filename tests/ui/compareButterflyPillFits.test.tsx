@@ -194,7 +194,9 @@ describe("the desktop model: each side's pill and figure share line 1 at 901, 10
         for (const p of await pills(slug)) {
           // The pill wraps between its runs; its widest line is the widest run
           // (the dot rides on the first), the desktop tail one nowrap run.
-          const lines = [...p.runs.map((r, i) => r.length * MONO + (i === 0 ? dot : 0)), p.tail ? p.tail.length * MONO + 10 : 0];
+          // Up to 940px the issuer is in its short form, as on a phone.
+          const tail = winning(CSS, ".bfPill .progShort", "display", at(w)) === "inline" ? p.tailWords.join(" ") : p.tail;
+          const lines = [...p.runs.map((r, i) => r.length * MONO + (i === 0 ? dot : 0)), tail ? tail.length * MONO + 10 : 0];
           const pill = Math.max(...lines) + chrome;
           const need = pill + (p.figure ? 8 + fig(p.figure, 13.5) : 0);
           if (need > line) wrong.push(`${p.where}: ${Math.round(need)} > ${Math.round(line)}`);

@@ -729,12 +729,13 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,
-    // marked as the body's own chart (and the US plaque as it was stored then).
+    // marked as the body's own chart (and the US plaque as it was stored then, and
+    // without the South African one of 23 Dec).
     const before = allItems.map((r) =>
       r.title === "Dai Dai"
         ? {
             ...r,
-            certs: r.certs.map((c) =>
+            certs: r.certs.filter((c) => c.c !== "ZA").map((c) =>
               c.c === "DK"
                 ? { c: c.c, level: c.level, source: "announcement" as const, announced: { via: "Hitlisten, its official chart, in week 38 of 2026" } }
                 : c.c === "US"

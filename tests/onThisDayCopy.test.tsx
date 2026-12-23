@@ -111,7 +111,7 @@ describe("a detail that repeats its source prints once", () => {
       const publisher = sharePublisher(d.lead);
       const c = dayPostCard(d);
       if (!publisher) continue;
-      // By its full name, or by the short one two bodies go by in a headline (23 Dec 2026).
+      // By its full name, or by the short one three bodies go by in a headline (23 Dec 2026).
       if (c.source === null && (names(c.headline, publisher) || names(c.headline, SHORT_BODY[publisher] ?? publisher))) dropped.push(d.slug);
       else if (c.source !== publisher.toUpperCase()) wrong.push(`${d.slug}: ${c.source} for ${publisher}`);
     }

@@ -57,7 +57,7 @@ const titlesIn = (words: string) => [...words.matchAll(/“([^”]+)”/g)].map(
 /** The artist without Billboard's rows, counted here and not by the feeds. */
 const off = (a: BoardArtist): BoardArtist => ({
   ...a,
-  charts: a.charts.map((r) => ({ ...r, entries: r.entries.filter((e) => !/\bBillboard\b/.test(peakMeta(a, e.c).body)) })).filter((r) => r.entries.length > 0),
+  charts: a.charts.map((r) => ({ ...r, entries: r.entries.filter((e) => !/\bBillboard\b/.test(e.body ?? peakMeta(a, e.c).body)) })).filter((r) => r.entries.length > 0),
 });
 const rowsOf = (a: BoardArtist): Row[] => a.charts.flatMap((r) => r.entries.map((e) => ({ title: r.title, kind: r.kind, c: e.c, peak: e.peak })));
 const versions = (a: BoardArtist) => [

@@ -1934,7 +1934,7 @@ export const honours: Honour[] = [
     note: "“TaTaTa”, with Travis Scott, was on the list.",
   },
   {
-    title: "Three video awards: On The Low Platinum, Gbona and Anybody Gold",
+    title: "RCN video awards: On The Low Platinum, Gbona and Anybody Gold",
     org: "Recording Certification of Nigeria",
     year: 2021,
     date: "2021-03-18",
