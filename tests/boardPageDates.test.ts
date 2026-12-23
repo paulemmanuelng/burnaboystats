@@ -2,11 +2,16 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMMAND, FILE, RECIPE_FILE, artistDays, changedPages, format, rebuild, savedFile, siteNow, toDo, today } from "../scripts/page-dates-lib.mjs";
-import { afrobeatsArtists, chartPageStamp } from "../app/data/afrobeats";
+import { afrobeatsArtists, chartPageStamp, pageStamp } from "../app/data/afrobeats";
 import { careerFor } from "../app/data/careers";
 import { PAGE_WORDS_ON } from "../app/data/pageWordsOn";
+import { CERTS_STAMP, TARGETED_REGISTER_READS } from "../app/data/certifications";
+import { liveChartsUpdated } from "../app/data/liveCharts";
+import { LIVE_BOARDS } from "../app/data/liveBoards";
 import { updates } from "../app/data/updates";
-import { boardIndex } from "../app/lib/boardFeeds/board";
+import { boardFeed, boardIndex } from "../app/lib/boardFeeds/board";
+import { chartsFeed } from "../app/lib/boardFeeds/charts";
+import { liveFeed } from "../app/lib/boardFeeds/live";
 import { compareStamp, compareView } from "../app/lib/boardFeeds/compare";
 import { CAREER_PARTS } from "../app/lib/careerRecords";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
@@ -39,6 +44,7 @@ const settled: Any = rebuild({ recipe: now.recipe, comparisons: {}, countries: {
 const later = (...days: (string | undefined)[]) => days.filter(Boolean).sort().at(-1)!;
 const swept = afrobeatsArtists.filter((a) => a.swept);
 const index = boardIndex().data;
+const indexDay = (path: string) => index.pages.find((p) => p.path === path)?.lastModified;
 /** The row for a Career Records page: the hub's, or a part's if it has one. */
 const careerWords = (words: Any, part: string | null): string | undefined => words[part ? `career/${part}` : "career"];
 const key = (a: string, b: string) => [a, b].sort().join("-vs-");
@@ -245,15 +251,51 @@ describe("the pages carry the later of two days: their figures' and their kind's
     expect(sitemapDay("/compare/in")).toBe(later(due, feedDay("/compare/in")));
   });
 
-  it("an artist's page: its chart rows' day, or its new words; the charts page has no questions and keeps the first", () => {
+  it("an artist's page and their charts page: their chart rows' day, or their own new words", () => {
     expect(swept.length).toBeGreaterThan(15);
     for (const a of swept) {
       const [page, charts] = [`/afrobeats/${a.slug}`, `/afrobeats/${a.slug}/charts`];
       const due = later(chartPageStamp(a), PAGE_WORDS_ON.artists, feedDay(page));
       expect(sitemapDay(page), page).toBe(due);
-      expect(index.pages.find((p) => p.path === page)?.lastModified, page).toBe(due);
-      if (a.charts.length > 0) expect(sitemapDay(charts), charts).toBe(later(chartPageStamp(a), feedDay(charts)));
+      expect(indexDay(page), page).toBe(due);
+      if (a.charts.length === 0) continue;
+      const chartsDue = later(chartPageStamp(a), PAGE_WORDS_ON.charts, feedDay(charts));
+      expect(sitemapDay(charts), charts).toBe(chartsDue);
+      expect(indexDay(charts), charts).toBe(chartsDue);
+      expect(chartsFeed(a.slug)!.data.lastModified, charts).toBe(chartsDue);
     }
+  });
+
+  it("a live page: its snapshot's day, or its new words", () => {
+    expect(LIVE_BOARDS.length).toBeGreaterThan(15);
+    for (const b of LIVE_BOARDS) {
+      const path = `/afrobeats/${b.slug}/live`;
+      const due = later(b.updated, PAGE_WORDS_ON.live, feedDay(path));
+      expect(sitemapDay(path), path).toBe(due);
+      expect(indexDay(path), path).toBe(due);
+      expect(liveFeed(b.slug)!.data.lastModified, path).toBe(later(b.updated, PAGE_WORDS_ON.live));
+      // The figures' day is the snapshot's, whatever the page says.
+      expect(liveFeed(b.slug)!.dataAsOf, path).toBe(b.updated);
+    }
+  });
+
+  it("the Board: the newest of its artists' and register reads' days, or its new words", () => {
+    const due = later(...swept.map(pageStamp), CERTS_STAMP, ...TARGETED_REGISTER_READS.map((r) => r.on), PAGE_WORDS_ON.board, feedDay("/afrobeats"));
+    expect(sitemapDay("/afrobeats")).toBe(due);
+    expect(indexDay("/afrobeats")).toBe(due);
+    expect(boardFeed().data.lastModified).toBe(due);
+  });
+
+  it("Burna Boy's three pages: this site's own page's day, or FaveIQ's new words, which move nothing here", () => {
+    for (const [path, ownPage, words] of [
+      ["/afrobeats/burna-boy", "/certifications", PAGE_WORDS_ON.artists],
+      ["/afrobeats/burna-boy/charts", "/records/charts", PAGE_WORDS_ON.charts],
+      ["/afrobeats/burna-boy/live", "/live-charts", PAGE_WORDS_ON.live],
+    ])
+      expect(indexDay(path), path).toBe(later(sitemapDay(ownPage), words));
+    expect(chartsFeed("burna-boy")!.data.lastModified).toBe(indexDay("/afrobeats/burna-boy/charts"));
+    expect(liveFeed("burna-boy")!.data.lastModified).toBe(later(liveChartsUpdated, PAGE_WORDS_ON.live));
+    // tests/sitemapEvidence.test.ts holds the three pages here to their own days.
   });
 
   it("every Career Records page: the day the career was read, or its new words", () => {
@@ -273,7 +315,7 @@ describe("the pages carry the later of two days: their figures' and their kind's
     vi.resetModules();
     const words = { ...PAGE_WORDS_ON, [kind]: "2099-01-02" };
     vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: words }));
-    const { artistDay, careerDay, comparisonDay, countryDay, countryIndexDay } = await import("../app/lib/pageDates");
+    const { artistDay, boardDay, careerDay, chartsDay, comparisonDay, countryDay, countryIndexDay, liveDay } = await import("../app/lib/pageDates");
     const codes = certCountryCodes();
     expect(allPairs().map(([a, b]) => comparisonDay(a.slug, b.slug))).toEqual(
       allPairs().map(([a, b]) => later(file.comparisons[key(a.slug, b.slug)]?.on, words.comparisons)),
@@ -281,8 +323,51 @@ describe("the pages carry the later of two days: their figures' and their kind's
     expect(codes.map(countryDay)).toEqual(codes.map((c) => later(file.countries[c]?.on, words.countries)));
     expect(countryIndexDay()).toBe(later(...codes.map((c) => file.countries[c]?.on), words.countryIndex));
     expect(swept.map(artistDay)).toEqual(swept.map((a) => later(chartPageStamp(a), words.artists)));
+    expect(swept.map(chartsDay)).toEqual(swept.map((a) => later(chartPageStamp(a), words.charts)));
+    // A snapshot's day or its minute, before the words' day, on it and after it.
+    for (const built of ["2026-11-30", "2026-11-30T23:12Z", words.live, `${words.live}T06:00Z`, "2100-01-01"]) expect(liveDay(built), built).toBe(later(built, words.live));
+    for (const figures of ["2026-11-30", words.board, "2100-01-01"]) expect(boardDay(figures), figures).toBe(later(figures, words.board));
     const parts = [null, ...CAREER_PARTS];
     expect(parts.map((part) => careerDay("2026-12-17", part))).toEqual(parts.map((part) => later("2026-12-17", careerWords(words, part))));
+  });
+
+  it("every page and feed asks for its own kind's day: here each kind's words are newer than any figure", async () => {
+    // The tests above read today's figures, and those are soon as new as the
+    // words: a live snapshot's always are. A page that forgot its words would
+    // then give the right day by luck.
+    vi.resetModules();
+    const words: Any = Object.fromEntries(Object.keys(PAGE_WORDS_ON).map((kind, i) => [kind, `2099-01-${10 + i}`]));
+    vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: words }));
+    const board = await import("../app/lib/boardFeeds/board");
+    const { artistFeed } = await import("../app/lib/boardFeeds/artist");
+    const { chartsFeed } = await import("../app/lib/boardFeeds/charts");
+    const { liveFeed } = await import("../app/lib/boardFeeds/live");
+    const { lastModFor } = await import("../app/lib/routeStamps");
+
+    const rowOf: Record<string, string> = {
+      board: "board",
+      artist: "artists",
+      "artist-charts": "charts",
+      "artist-live": "live",
+      pair: "comparisons",
+      country: "countries",
+      "country-index": "countryIndex",
+    };
+    const { pages, careerPages } = board.boardIndex().data;
+    for (const [kind, row] of Object.entries(rowOf))
+      expect([...new Set(pages.filter((p) => p.kind === kind).map((p) => p.lastModified))], kind).toEqual([words[row]]);
+    // A kind of page with no row takes nobody else's.
+    for (const p of pages.filter((x) => !rowOf[x.kind])) expect(p.lastModified < "2099", p.path).toBe(true);
+    for (const p of careerPages) expect(p.lastModified, p.path).toBe(later(careerFor(p.slug)!.readOn, careerWords(words, p.part)));
+
+    expect(board.boardFeed().data.lastModified).toBe(words.board);
+    for (const slug of ["burna-boy", "rema"]) {
+      expect(artistFeed(slug)!.data.lastModified, slug).toBe(words.artists);
+      expect(chartsFeed(slug)!.data.lastModified, slug).toBe(words.charts);
+      expect(liveFeed(slug)!.data.lastModified, slug).toBe(words.live);
+    }
+    // Burna Boy's own pages on this site ask nothing, so FaveIQ's words never date them.
+    for (const path of ["/certifications", "/records/charts", "/live-charts"]) expect(lastModFor(path)!.getUTCFullYear(), path).toBeLessThan(2099);
   });
 });
 

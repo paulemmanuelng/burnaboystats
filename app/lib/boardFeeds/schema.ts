@@ -209,6 +209,7 @@ const boardData = obj({
   cadence: obj({ fullSweep: dated, swept: int, reread: str, rereadCurly: str }, ["swept"]),
   provenanceTile: str,
   liveNote: str,
+  faqs: arr(obj({ q: str, a: bb(str) })),
   seo: obj(
     {
       ...seoProps,
@@ -306,6 +307,7 @@ const chartsData = obj({
   ledes: bb(obj({ phone: str, desktop: str })),
   sourceNote: bb(str),
   liveHref: nullable(str),
+  faqs: arr(obj({ q: str, a: bb(str) })),
   seo: bb(seo),
   share: bb(obj({ bestPeaks: arr(obj({ c: str, flag: str, name: str, peak: int })) })),
   lastModified: day,
@@ -345,6 +347,7 @@ const liveData = obj({
   cadence: obj({ adverb: str, phrase: str, label: str }),
   lead: nullable(obj({ title: str, charts: int, best: int })),
   dataLine,
+  faqs: arr(obj({ q: str, a: str })),
   seo,
   lastModified: day,
 });

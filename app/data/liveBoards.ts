@@ -58,13 +58,14 @@ export interface LiveBoard {
  *  weekly albums chart: a chart line of its own on the live page's "By
  *  platform" grid, but the same service as "Spotify". */
 const SERVICE_OF: Record<string, string> = { "Spotify Albums": "Spotify" };
+export const serviceOf = (platform: string): string => SERVICE_OF[platform] ?? platform;
 
 /** Distinct services among a board's platform lines. The artist page's live
  *  card printed `platformTotals.length` — "7 platforms" for Rema beside a
  *  sentence naming six services, CKay's 4 from three (debug pass, 5 Oct
  *  2026). */
 export const serviceCount = (platforms: { platform: string }[]): number =>
-  new Set(platforms.map((p) => SERVICE_OF[p.platform] ?? p.platform)).size;
+  new Set(platforms.map((p) => serviceOf(p.platform))).size;
 
 /** Totals derived from the rows, so they can never disagree with what renders. */
 function board(slug: string, releases: LiveRelease[], updated: string, builtAt: string): LiveBoard {
