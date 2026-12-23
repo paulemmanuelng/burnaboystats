@@ -949,6 +949,50 @@ const methodologyData = obj({
   lastModified: day,
 });
 
+// ── 4.10 Africa's Biggest ───────────────────────────────────────────────────
+
+const abDate = obj({ label: oneOfValues("Read", "Chart dated", "As of"), iso: str, long: str });
+const abRow = obj({
+  rank: int,
+  tie: bool,
+  name: str,
+  country: str,
+  flag: str,
+  board: nullable(str),
+  line: nullable(str),
+  value: nullable(str),
+  figure: nullable(str),
+  unit: nullable(oneOfValues("weeks", "days")),
+  amount: nullable(num),
+});
+const abBoard = obj({
+  id: str,
+  group: oneOfValues("billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "sales"),
+  title: str,
+  counts: str,
+  kind: oneOfValues("amount", "place", "years"),
+  note: nullable(str),
+  source: str,
+  date: nullable(abDate),
+  words: str,
+  rows: arr(abRow),
+  years: nullable(arr(obj({ year: str, soFar: bool, figures: bool, rows: arr(abRow) }))),
+});
+const africasBiggestData = obj({
+  seo: obj({ title: str, description: str }),
+  eyebrow: str,
+  title: str,
+  lead: str,
+  figures: obj({ leaderboards: int, artists: int, lastRead: abDate }),
+  answer: obj({ question: str, text: str }),
+  measures: arr(obj({ board: str, measure: str, leader: str, figure: str, next: nullable(str) })),
+  groups: arr(obj({ id: str, name: str, boards: arr(abBoard) })),
+  questions: arr(obj({ q: str, a: str })),
+  howCounted: arr(str),
+  strip: obj({ heading: str, line: str, button: str }),
+  share: obj({ line: str }),
+});
+
 // ── The document ────────────────────────────────────────────────────────────
 
 /** Each endpoint's body schema, by the name its pattern below points at. */
@@ -963,6 +1007,7 @@ export const FEED_SCHEMAS: Readonly<Record<string, Schema>> = {
   "box-office-countries": envelope(boxOfficeCountriesData),
   compare: envelope(compareData),
   methodology: envelope(methodologyData),
+  "africas-biggest": envelope(africasBiggestData),
   "not-found": obj({ error: { const: "not-found" }, endpoint: str }),
 };
 
@@ -981,6 +1026,7 @@ export const FEED_ENDPOINTS: readonly { path: string; schema: keyof typeof FEED_
   { path: "/api/v1/compare/in", schema: "compare" },
   { path: "/api/v1/compare/in/{country}", schema: "compare" },
   { path: "/api/v1/methodology", schema: "methodology" },
+  { path: "/api/v1/africas-biggest", schema: "africas-biggest" },
 ];
 
 export function feedSchemaDocument() {

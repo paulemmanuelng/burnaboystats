@@ -1,0 +1,786 @@
+/**
+ * Africa's Biggest (feed spec 4.10): the leaderboards of
+ * /records/africas-biggest for every African artist alike, as FaveIQ's page
+ * of the same name shows them. No artist is pinned first, marked or named in
+ * a heading: whoever leads a leaderboard leads it by a figure alone, and the
+ * answer gives one line to each artist who leads a measure on their own, in
+ * alphabetical order, never a score.
+ *
+ * Built from the same data as /records/africas-biggest (statBoxes), less its
+ * two world leaderboards and its Nigeria-only "most streams in one day",
+ * plus three of its own: the most streamed artists counting every song, the
+ * same on their own songs, and each artist's most streamed song. Four
+ * leaderboards rest here on readings anyone can check
+ * (data/africasBiggestReadings.ts, data/africasBiggest.ts' daily artists
+ * chart): the biggest first weeks, the highest song on Spotify's global
+ * chart, the highest place on its daily artists chart and YouTube's monthly
+ * audience. Every figure is the data's; every word with a figure in it is
+ * written from the data here.
+ */
+
+import { afrobeatsArtists } from "../../data/afrobeats";
+import {
+  SPOTIFY_LEAD_STREAMS_READ_ON,
+  SPOTIFY_TOP_ARTISTS_DAILY,
+  spotifyLeadStreams,
+  statBoxes,
+  type LeaderboardBox,
+  type RankEntry,
+} from "../../data/africasBiggest";
+import { roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
+import {
+  FIRST_WEEK_READING,
+  ONE_DANCE_2016_DAYS_AT_NO1,
+  SPOTIFY_ARCHIVE_START,
+  SPOTIFY_SONG_PEAKS_READ_ON,
+  YOUTUBE_AUDIENCE_READING,
+} from "../../data/africasBiggestReadings";
+import type { ProvDate } from "../provenance";
+
+// ── Shapes ──────────────────────────────────────────────────────────────────
+
+export type AbKind = "amount" | "place" | "years";
+
+export interface AbDate {
+  label: "Read" | "Chart dated" | "As of";
+  /** "2026-11-04", or "2026-08" for a month. */
+  iso: string;
+  /** "4 Nov 2026", or "August 2026" for a month: a date always names its month. */
+  long: string;
+}
+
+export interface AbRow {
+  /** Competition rank on this leaderboard: a run of ties takes its first place. */
+  rank: number;
+  /** Shares its rank with another row: printed "=2" on every tied row. */
+  tie: boolean;
+  name: string;
+  /** The country a screen reader hears after the name ("Wizkid, Nigeria"). */
+  country: string;
+  flag: string;
+  /** The artist's page on the Board, or null: the row is then no link. */
+  board: string | null;
+  /** The song, album or detail under the name. */
+  line: string | null;
+  /** As printed: "No. 1", "162 weeks", "12.0B"; null for a year read in order only. */
+  value: string | null;
+  /** The value less its unit: "162", "12.0B", "No. 1". */
+  figure: string | null;
+  /** "weeks" or "days", else null. */
+  unit: string | null;
+  /** The number a bar is measured by, null for a chart place. */
+  amount: number | null;
+}
+
+export interface AbYear {
+  year: string;
+  /** The year is still running ("So far"). */
+  soFar: boolean;
+  /** False when only the order of the year is known, not its figures. */
+  figures: boolean;
+  rows: AbRow[];
+}
+
+export interface AbBoard {
+  /** Its address on the page. */
+  id: string;
+  group: AbGroupId;
+  title: string;
+  counts: string;
+  kind: AbKind;
+  note: string | null;
+  source: string;
+  date: AbDate | null;
+  /** The words after a leader's figure, for the page's three faces:
+   *  "Tems · 162 weeks on the Billboard Hot 100". */
+  words: string;
+  /** Empty for a year-by-year leaderboard. */
+  rows: AbRow[];
+  years: AbYear[] | null;
+}
+
+export const AB_GROUPS = [
+  { id: "billboard", name: "Billboard" },
+  { id: "spotify-streams", name: "Spotify streams" },
+  { id: "spotify-charts", name: "Spotify charts" },
+  { id: "youtube", name: "YouTube" },
+  { id: "apple-music", name: "Apple Music" },
+  { id: "sales", name: "Sales" },
+] as const;
+export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
+
+// ── Small helpers ───────────────────────────────────────────────────────────
+
+const FLAG = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+/** "🇳🇬" → "Nigeria". */
+export function countryOfFlag(flag: string): string {
+  const code = [...flag].map((c) => String.fromCharCode((c.codePointAt(0) ?? 0) - 0x1f1e6 + 65)).join("");
+  return regionNames.of(code) ?? code;
+}
+
+/** Straight quotes and apostrophes set curly, as the page sets every word. */
+export function curly(s: string): string {
+  return s
+    .replace(/(^|[\s(\[—–-])"/g, "$1“")
+    .replace(/"/g, "”")
+    .replace(/'/g, "’");
+}
+
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-11-04" → "4 Nov 2026"; "2026-08" → "August 2026". */
+export function longDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return d ? `${d} ${MONTHS_SHORT[m - 1]} ${y}` : `${MONTHS_LONG[m - 1]} ${y}`;
+}
+
+/** "2017-01-01" → "1 January 2017", for a date inside a sentence. */
+const proseDate = (iso: string): string => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
+};
+
+const dateOf = (d: ProvDate | undefined): AbDate | null => {
+  if (!d) return null;
+  if ("day" in d && d.day) return { label: d.label as AbDate["label"], iso: d.day, long: longDate(d.day) };
+  if ("month" in d && d.month) return { label: d.label as AbDate["label"], iso: d.month, long: longDate(d.month) };
+  return null;
+};
+const readOn = (day: string): AbDate => ({ label: "Read", iso: day, long: longDate(day) });
+
+/** "12.0B" → 12e9, "60.13M" → 60.13e6, "162 weeks" → 162; a chart place → null. */
+export function amountOf(value: string): number | null {
+  if (/^No\. /.test(value)) return null;
+  const m = value.replace(/,/g, "").match(/^(\d+(?:\.\d+)?)\s*([KMB])?/);
+  if (!m) return null;
+  const scale = { K: 1e3, M: 1e6, B: 1e9 }[m[2] as "K" | "M" | "B"] ?? 1;
+  return Number(m[1]) * scale;
+}
+
+/** A value split into its figure and unit: "162 weeks" → ["162", "weeks"]. */
+function splitValue(value: string): [string, string | null] {
+  const m = value.match(/^(\d[\d.,]*[KMB]?) (weeks|days)$/);
+  return m ? [m[1], m[2]] : [value, null];
+}
+
+/** "1.986B" → "1.986 billion", "55.98M" → "55.98 million", "162" → "162". */
+export function spelled(figure: string): string {
+  return figure.replace(/^([\d.]+)B$/, "$1 billion").replace(/^([\d.]+)M$/, "$1 million").replace(/^([\d.]+)K$/, "$1 thousand");
+}
+
+/** "A", "A and B", "A, B and C": the measures table's lists. */
+const andList = (xs: readonly string[]): string =>
+  xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
+const WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const countWord = (n: number): string => WORDS[n] ?? String(n);
+
+/** "Tems’" and "Wizkid’s". */
+const possessive = (name: string): string => (name.endsWith("s") ? `${name}’` : `${name}’s`);
+
+const say = (v: string): string => v.replace(/^#(\d+)$/, "No. $1");
+
+/** The Board's artists by name, Burna Boy included. */
+const BOARD_SLUGS: ReadonlyMap<string, string> = new Map([
+  ["Burna Boy", "burna-boy"],
+  ...afrobeatsArtists.map((a) => [a.name, a.slug] as [string, string]),
+]);
+const boardOf = (name: string): string | null => BOARD_SLUGS.get(name) ?? null;
+
+/** Each artist's flag: one flag on a single-artist entry anywhere in the
+ *  data, the 500M roster's, and two the entries print only beside others. */
+const HOME: Readonly<Record<string, string>> = (() => {
+  const home: Record<string, string> = { Seether: "🇿🇦", "Hugh Masekela": "🇿🇦" };
+  for (const a of roster500.artists) home[a.name] ??= a.flag;
+  for (const box of statBoxes) {
+    const entries = [...(box.entries ?? []), ...(box.rows ?? []).flatMap((r) => r.entries)];
+    for (const e of entries) {
+      const flags = [...`${e.flag ?? ""}${e.sub ?? ""}`.matchAll(FLAG)].map((q) => q[0]);
+      if (flags.length === 1 && !e.name.includes(" & ")) home[e.name] = flags[0];
+    }
+  }
+  return home;
+})();
+const flagOf = (name: string): string => {
+  const f = HOME[name];
+  if (!f) throw new Error(`Africa's Biggest: no flag for ${name}`);
+  return f;
+};
+
+/** A row's detail line, less the flag and the country the flag already says. */
+const NATION = /^(Nigeria|South Africa|Ghana|Cameroon|Norway|Brazil|Colombia|United States|South Korea)( · tied)?$/;
+function detailLine(sub: string): string | null {
+  const t = sub.replace(FLAG, "").replace(/\s+/g, " ").replace(/ · tied$/, "").trim();
+  if (!t || NATION.test(t)) return null;
+  return spelledSong(curly(t.replace(/^(Nigeria|South Africa|Ghana|Cameroon) · /, "").replace(/#(?=\d)/g, "No. ")));
+}
+
+/** One spelling for each song, whichever chart's listing a line comes from
+ *  (Spotify's own titles in the 500M board's song lists stay as listed). */
+const SPELLING: readonly (readonly [string, string])[] = [
+  ["“Wait for U” (Future & Drake)", "“Wait for U” (with Future & Drake)"],
+  ["“Wait For U”", "“Wait for U”"],
+  ["“Love Nwantiti”", "“love nwantiti (ah ah ah)”"],
+];
+const spelledSong = (line: string): string => SPELLING.reduce((t, [a, b]) => t.split(a).join(b), line);
+
+/** Two artists who share one entry, each with their own song where the
+ *  entry names them; any other "A & B" splits with no line. */
+const SPLIT: Readonly<Record<string, readonly (readonly [string, string | null])[]>> = {
+  "Wizkid & Tems": [["Wizkid", "“One Dance”"], ["Tems", "“Raindance”"]],
+  "Rema & Tyla": [["Rema", "“Calm Down” (Remix)"], ["Tyla", "“Water” and “Chanel”"]],
+  "Tyla & Davido": [["Tyla", "TYLA"], ["Davido", "5ive"]],
+};
+
+interface RawRow {
+  name: string;
+  line: string | null;
+  value: string;
+  flag?: string;
+}
+
+/** Ranks and ties from the values: rows with the same figure share a place. */
+function ranked(rows: readonly RawRow[]): AbRow[] {
+  return rows.map((r) => {
+    const [figure, unit] = splitValue(r.value);
+    const first = rows.findIndex((q) => splitValue(q.value)[0] === figure);
+    const flag = r.flag ?? flagOf(r.name);
+    return {
+      rank: first + 1,
+      tie: rows.filter((q) => splitValue(q.value)[0] === figure).length > 1,
+      name: r.name,
+      country: countryOfFlag(flag),
+      flag,
+      board: boardOf(r.name),
+      line: r.line,
+      value: r.value,
+      figure,
+      unit,
+      amount: amountOf(r.value),
+    };
+  });
+}
+
+function rowsOfEntries(entries: readonly RankEntry[]): RawRow[] {
+  const out: RawRow[] = [];
+  for (const e of entries) {
+    const value = say(e.value ?? "");
+    const split = SPLIT[e.name] ?? (e.name.includes(" & ") ? e.name.split(" & ").map((n) => [n, null] as const) : null);
+    if (split) for (const [name, line] of split) out.push({ name, line, value });
+    else out.push({ name: e.name, line: detailLine(e.sub ?? ""), value });
+  }
+  return out;
+}
+
+const kindOf = (rows: readonly AbRow[]): AbKind => (rows.every((r) => r.value?.startsWith("No. ")) ? "place" : "amount");
+
+// ── The leaderboards ────────────────────────────────────────────────────────
+
+interface Spec {
+  group: AbGroupId;
+  title: string;
+  counts: string;
+  words: string;
+  note?: string;
+}
+
+/** Titles and "what is counted" in the page's own words, in the page's order. */
+const SPECS: Readonly<Record<string, Spec>> = {
+  "billboard-global-200-peak": {
+    group: "billboard",
+    title: "Highest on the Billboard Global 200",
+    counts: "The best place a song by or with the artist has reached",
+    words: "on the Billboard Global 200",
+    note: "“Dai Dai” reached No. 1 in July 2026, the first song by an African artist to do so.",
+  },
+  "billboard-hot-100-peak": {
+    group: "billboard",
+    title: "Highest on the Billboard Hot 100",
+    counts: "The best place a song by or with the artist has reached",
+    words: "on the Billboard Hot 100",
+    note: "Hugh Masekela was first, in 1968.",
+  },
+  "most-hot-100-entries": {
+    group: "billboard",
+    title: "Most songs on the Billboard Hot 100",
+    counts: "Every song that entered the chart, lead or featured",
+    words: "songs on the Billboard Hot 100",
+  },
+  "most-hot-100-weeks": {
+    group: "billboard",
+    title: "Most weeks on the Billboard Hot 100",
+    counts: "The weeks of every song, added up",
+    words: "weeks on the Billboard Hot 100",
+  },
+  "most-streamed-every-song": {
+    group: "spotify-streams",
+    title: "Most streamed artists",
+    counts: "Every song the artist is on, lead and featured",
+    words: "streams on Spotify",
+    note: "A song counts for every artist it credits.",
+  },
+  "most-streamed-own-songs": {
+    group: "spotify-streams",
+    title: "Most streamed artists, own songs",
+    counts: "Only the songs where the artist leads",
+    words: "streams on Spotify as a lead artist",
+    note: "Features on other artists’ songs are left out.",
+  },
+  "most-streamed-song": {
+    group: "spotify-streams",
+    title: "Most streamed song",
+    counts: "The artist’s biggest song on Spotify, lead or featured",
+    words: "streams on one song on Spotify",
+    note: "One row for each artist: the biggest song they are on.",
+  },
+  "most-streamed-african-artist": {
+    group: "spotify-streams",
+    title: "Most streamed, year by year",
+    counts: "Spotify streams in the year, all songs",
+    words: "Spotify streams in the year",
+  },
+  "monthly-listeners-peak": {
+    group: "spotify-streams",
+    title: "Most monthly listeners at their peak",
+    counts: "The highest number of listeners in a month the artist has had",
+    words: "monthly listeners on Spotify at the peak",
+    note: "A peak, not today’s number: listeners rise and fall with each release.",
+  },
+  "biggest-spotify-debut": {
+    group: "spotify-streams",
+    title: "Biggest first week for an album",
+    counts: "Streams of the album’s songs in its first week",
+    words: "first-week streams for an album",
+    note: "No source we could check publishes the order below these two.",
+  },
+  "most-200m-stream-songs": {
+    group: "spotify-streams",
+    title: "Most songs past 200 million streams",
+    counts: "Every song the artist is credited on",
+    words: "songs past 200 million streams",
+  },
+  "most-500m-stream-songs": {
+    group: "spotify-streams",
+    title: "Most songs past 500 million streams",
+    counts: "Every song the artist is credited on",
+    words: "songs past 500 million streams",
+    note: "Versions of a song count apart, as Spotify lists them.",
+  },
+  "most-followed-spotify": {
+    group: "spotify-streams",
+    title: "Most followers",
+    counts: "Followers on Spotify",
+    words: "followers on Spotify",
+  },
+  "highest-spotify-global-peak": {
+    group: "spotify-charts",
+    title: "Highest song on Spotify’s global daily chart",
+    counts: "The best place a song by or with the artist has reached since January 2017",
+    words: "on Spotify’s global daily chart",
+    note: `Counted from ${proseDate(SPOTIFY_ARCHIVE_START)}, where Spotify’s own chart archive starts. Before it, in 2016, “One Dance” had ${ONE_DANCE_2016_DAYS_AT_NO1} days at No. 1.`,
+  },
+  "spotify-global-album-peak": {
+    group: "spotify-charts",
+    title: "Highest album on Spotify’s global weekly chart",
+    counts: "The best place one of the artist’s own albums has reached",
+    words: "on Spotify’s global weekly albums chart",
+  },
+  "spotify-top-artists-peak": {
+    group: "spotify-charts",
+    title: "Highest on Spotify’s global daily artists chart",
+    counts: "The best place the artist has reached since the chart began in October 2021",
+    words: "on Spotify’s global daily artists chart",
+  },
+  "spotify-top-artists-days": {
+    group: "spotify-charts",
+    title: "Most days on Spotify’s global daily artists chart",
+    counts: "Days on the chart since October 2021",
+    words: "days on Spotify’s global daily artists chart",
+    note: "A total, not one unbroken run.",
+  },
+  "youtube-music-audience": {
+    group: "youtube",
+    title: "Biggest monthly audience on YouTube",
+    counts: "The monthly audience YouTube Music shows on each artist’s page",
+    words: "monthly audience on YouTube",
+    note: "Today’s figure, not a peak: the audience rises and falls with each release.",
+  },
+  "apple-music-global-no1": {
+    group: "apple-music",
+    title: "No. 1 on Apple Music’s global chart",
+    counts: "The songs by or with an African artist that led it",
+    words: "on Apple Music’s global chart",
+  },
+  "best-selling-african-artist-eas": {
+    group: "sales",
+    title: "Best-selling African artists",
+    counts: "Albums, downloads and streams turned into one figure by ChartMasters",
+    words: "sales",
+    note: "ChartMasters turns albums, downloads and streams into one figure.",
+  },
+};
+
+/** How many rows a leaderboard of the page's own shows. */
+const SHOWN = { list: 5, songs: 10 } as const;
+
+const box = (id: string): LeaderboardBox => {
+  const b = statBoxes.find((x) => x.id === id);
+  if (!b) throw new Error(`Africa's Biggest: no leaderboard ${id}`);
+  return b;
+};
+const sourceOf = (b: LeaderboardBox): string => b.sources.map((s) => s.name).join(", ");
+
+function fromBox(id: string): AbBoard {
+  const b = box(id);
+  const spec = SPECS[id];
+  const base = { id, group: spec.group, title: spec.title, counts: spec.counts, words: spec.words, source: sourceOf(b), date: dateOf(b.sources[0].date) };
+  if (b.layout === "year") {
+    const years: AbYear[] = (b.rows ?? []).map((y) => {
+      const figures = y.entries.every((e) => Boolean(e.value));
+      const rows = figures
+        ? ranked(y.entries.map((e) => ({ name: e.name, line: null, value: e.value as string })))
+        : y.entries.map((e, i): AbRow => {
+            const flag = flagOf(e.name);
+            return { rank: i + 1, tie: false, name: e.name, country: countryOfFlag(flag), flag, board: boardOf(e.name), line: null, value: null, figure: null, unit: null, amount: null };
+          });
+      return { year: y.label ?? "", soFar: Boolean(y.inProgress), figures, rows };
+    });
+    const running = years.filter((y) => y.soFar).map((y) => y.year);
+    const orderOnly = years.filter((y) => !y.figures).map((y) => y.year).sort();
+    const note = [
+      running.length ? `${andList(running)} is still running.` : "",
+      orderOnly.length ? `For ${andList(orderOnly)} we have the order, not the figures.` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return { ...base, kind: "years", note: note || null, rows: [], years };
+  }
+  const rows = ranked(rowsOfEntries(b.entries ?? []));
+  return { ...base, kind: kindOf(rows), note: spec.note ?? null, rows, years: null };
+}
+
+/** The most streamed artists, from ChartMasters' lead and featured streams. */
+function streamsBoard(id: "most-streamed-every-song" | "most-streamed-own-songs"): AbBoard {
+  const spec = SPECS[id];
+  const figures = spotifyLeadStreams
+    .map((r) => ({ name: r.name, n: id === "most-streamed-every-song" ? r.lead + r.feat : r.lead }))
+    .sort((a, b) => b.n - a.n);
+  const rows = ranked(figures.map((r) => ({ name: r.name, line: null, value: `${(r.n / 1e9).toFixed(1)}B` })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: "ChartMasters", date: readOn(SPOTIFY_LEAD_STREAMS_READ_ON), rows, years: null };
+}
+
+/** Lines for the songs that need more than their title: who leads a song an
+ *  artist is featured on, and who else is on it. A song not listed here
+ *  prints its title as Spotify lists it. */
+const SONG_LINES: Readonly<Record<string, string>> = {
+  "1zi7xx7UVEFkmKfv06H8x0": "featured on “One Dance” (Drake, with Kyla)",
+  "1s7oOCT8vauUh01PbJD6ps": "“Calm Down” (with Selena Gomez)",
+  "59nOXPmaKlBfGMDeOVGrIK": "“Wait for U” (with Future & Drake)",
+  "3XyCSaEvFQeflTqlF8FAjL": "featured on “Waka Waka (This Time for Africa)” (Shakira)",
+  "6a9Z1jUms915w4O7N1PxjY": "“Santa” (with Rvssian & Rauw Alejandro)",
+  "6KFWubocLBhrLs31RpEdR9": "featured on “Location” (Dave)",
+};
+
+/** Each artist's biggest song on Spotify, from kworb's pages the 500M board reads. */
+function songsBoard(): AbBoard {
+  const id = "most-streamed-song";
+  const spec = SPECS[id];
+  const best = roster500.artists
+    .map((a) => {
+      const page = snapshot500.pages[a.spotifyId];
+      const song = page?.songs.reduce((x, y) => (y.streams > x.streams ? y : x));
+      return song ? { a, song, updated: page.updated } : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .sort((x, y) => y.song.streams - x.song.streams)
+    .slice(0, SHOWN.songs);
+  const line = (x: (typeof best)[number]) =>
+    SONG_LINES[x.song.id] ?? `${x.a.roles?.[x.song.title] === "featured" ? "featured on " : ""}“${songTitle500(x.song.title)}”`;
+  const rows = ranked(best.map((x) => ({ name: x.a.name, flag: x.a.flag, line: line(x), value: streams500(x.song.streams) })));
+  const day = best.reduce((d, x) => (x.updated > d ? x.updated : d), "");
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: "kworb", date: readOn(day), rows, years: null };
+}
+
+/** The biggest first weeks, as HypeTribe reports them. */
+function firstWeekBoard(): AbBoard {
+  const id = "biggest-spotify-debut";
+  const spec = SPECS[id];
+  const rows = ranked(FIRST_WEEK_READING.rows.map((r) => ({ name: r.name, line: r.album, value: `${+(r.streams / 1e6).toFixed(2)}M` })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: FIRST_WEEK_READING.source, date: readOn(FIRST_WEEK_READING.readOn), rows, years: null };
+}
+
+/** The highest song on Spotify's global daily chart: the rows of the data,
+ *  each checked on Spotify Charts and kworb's totals of it. */
+function songPeakBoard(): AbBoard {
+  const b = fromBox("highest-spotify-global-peak");
+  return { ...b, source: "Spotify Charts, kworb", date: readOn(SPOTIFY_SONG_PEAKS_READ_ON) };
+}
+
+/** The best place on Spotify's daily artists chart, for every African artist
+ *  the reading of the chart found. */
+function artistsPeakBoard(): AbBoard {
+  const id = "spotify-top-artists-peak";
+  const spec = SPECS[id];
+  const d = SPOTIFY_TOP_ARTISTS_DAILY;
+  const all = [{ name: "Burna Boy", flag: "🇳🇬", peak: d.peak }, ...d.field.map((f) => ({ name: f.name, flag: f.flag, peak: f.peak }))].sort(
+    (x, y) => x.peak - y.peak,
+  );
+  const rows = ranked(all.slice(0, SHOWN.list).map((r) => ({ name: r.name, flag: r.flag, line: null, value: `No. ${r.peak}` })));
+  return {
+    id,
+    ...spec,
+    kind: "place",
+    note: spec.note ?? null,
+    source: "Spotify Charts",
+    date: { label: "Chart dated", iso: d.chartDate, long: longDate(d.chartDate) },
+    rows,
+    years: null,
+  };
+}
+
+/** Today's monthly audience on YouTube Music. */
+function audienceBoard(): AbBoard {
+  const id = "youtube-music-audience";
+  const spec = SPECS[id];
+  const top = [...YOUTUBE_AUDIENCE_READING.rows].sort((a, b) => b.audience - a.audience).slice(0, SHOWN.list);
+  const short = (n: number) => (n >= 1e9 ? `${+(n / 1e9).toFixed(2)}B` : `${+(n / 1e6).toFixed(2)}M`);
+  const rows = ranked(top.map((r) => ({ name: r.name, flag: r.flag, line: null, value: short(r.audience) })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
+}
+
+/** All twenty, in the page's order. An empty leaderboard is left out. */
+export function africasBiggestBoards(): AbBoard[] {
+  const boards: AbBoard[] = [
+    fromBox("billboard-global-200-peak"),
+    fromBox("billboard-hot-100-peak"),
+    fromBox("most-hot-100-entries"),
+    fromBox("most-hot-100-weeks"),
+    streamsBoard("most-streamed-every-song"),
+    streamsBoard("most-streamed-own-songs"),
+    songsBoard(),
+    fromBox("most-streamed-african-artist"),
+    fromBox("monthly-listeners-peak"),
+    firstWeekBoard(),
+    fromBox("most-200m-stream-songs"),
+    fromBox("most-500m-stream-songs"),
+    fromBox("most-followed-spotify"),
+    songPeakBoard(),
+    fromBox("spotify-global-album-peak"),
+    artistsPeakBoard(),
+    fromBox("spotify-top-artists-days"),
+    audienceBoard(),
+    fromBox("apple-music-global-no1"),
+    fromBox("best-selling-african-artist-eas"),
+  ];
+  return boards.filter((b) => b.rows.length > 0 || (b.years ?? []).some((y) => y.rows.length > 0));
+}
+
+// ── The answer and its measures ─────────────────────────────────────────────
+
+/** The measures under the answer, in the page's order, whoever leads them:
+ *  the table's words and the answer's phrase for a sole leader. */
+const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
+  { id: "billboard-global-200-peak", measure: "Highest on the Billboard Global 200", phrase: "has gone highest on the Billboard Global 200" },
+  { id: "billboard-hot-100-peak", measure: "Highest on the Billboard Hot 100", phrase: "has gone highest on the Billboard Hot 100" },
+  { id: "most-hot-100-entries", measure: "Most songs on the Billboard Hot 100", phrase: "has the most songs on the Billboard Hot 100" },
+  { id: "most-hot-100-weeks", measure: "Most weeks on the Billboard Hot 100", phrase: "has the most weeks on the Hot 100" },
+  { id: "most-streamed-every-song", measure: "Most Spotify streams, every song", phrase: "has the most Spotify streams" },
+  { id: "most-streamed-own-songs", measure: "Most Spotify streams, own songs", phrase: "has the most Spotify streams as a lead artist" },
+  { id: "most-streamed-song", measure: "Most streamed song on Spotify", phrase: "is on the most streamed song on Spotify" },
+  { id: "most-streamed-african-artist", measure: "Most Spotify streams in {year}", phrase: "had the most Spotify streams in {year}" },
+  { id: "monthly-listeners-peak", measure: "Most monthly listeners at their peak", phrase: "has had the most monthly listeners on Spotify" },
+  { id: "biggest-spotify-debut", measure: "Biggest first week for an album", phrase: "has the biggest first week for an album" },
+  { id: "most-500m-stream-songs", measure: "Most songs past 500 million streams", phrase: "has the most songs past 500 million streams" },
+  { id: "most-followed-spotify", measure: "Most followers on Spotify", phrase: "has the most followers on Spotify" },
+  { id: "youtube-music-audience", measure: "Biggest monthly audience on YouTube", phrase: "has the biggest monthly audience on YouTube" },
+  { id: "best-selling-african-artist-eas", measure: "Best-selling", phrase: "has sold the most, by ChartMasters’ count" },
+];
+
+export interface AbMeasure {
+  /** The leaderboard it links to. */
+  board: string;
+  measure: string;
+  leader: string;
+  figure: string;
+  next: string | null;
+}
+
+/** The rows a measure reads: a year-by-year leaderboard's last full year. */
+function measureRows(b: AbBoard): { rows: AbRow[]; year: string | null } {
+  if (b.kind !== "years") return { rows: b.rows, year: null };
+  const y = (b.years ?? []).find((x) => x.figures && !x.soFar);
+  return { rows: y?.rows ?? [], year: y?.year ?? null };
+}
+
+function measuresOf(boards: readonly AbBoard[]) {
+  const out: (AbMeasure & { phrase: string; sole: string | null })[] = [];
+  for (const m of MEASURES) {
+    const b = boards.find((x) => x.id === m.id);
+    if (!b) continue;
+    const { rows, year } = measureRows(b);
+    if (!rows.length) continue;
+    const firsts = rows.filter((r) => r.rank === 1);
+    const nextRank = rows.find((r) => r.rank > 1)?.rank;
+    const nexts = rows.filter((r) => r.rank === nextRank);
+    const names = (rs: AbRow[]) => (rs.length > 3 ? `${countWord(rs.length)} artists` : andList(rs.map((r) => r.name)));
+    const fill = (s: string) => s.replace("{year}", year ?? "");
+    out.push({
+      board: b.id,
+      measure: fill(m.measure),
+      leader: names(firsts),
+      figure: firsts[0].figure ?? "",
+      next: nexts.length ? `${names(nexts)}, ${nexts[0].figure}` : null,
+      phrase: fill(m.phrase),
+      sole: firsts.length === 1 ? firsts[0].name : null,
+    });
+  }
+  return out;
+}
+
+/** "It depends on what you count. Asake has …, Burna Boy has …, and Wizkid
+ *  has …." One line for each artist who leads a measure alone (the first
+ *  such measure in the table's order), the artists in alphabetical order. */
+function answerOf(ms: ReturnType<typeof measuresOf>): string {
+  const lines = new Map<string, string>();
+  for (const m of ms) if (m.sole && !lines.has(m.sole)) lines.set(m.sole, `${m.sole} ${m.phrase}`);
+  const parts = [...lines.entries()].sort(([a], [b]) => a.localeCompare(b, "en")).map(([, l]) => l);
+  const joined = parts.length <= 2 ? parts.join(" and ") : `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+  return `It depends on what you count. ${joined}.`;
+}
+
+// ── Questions ───────────────────────────────────────────────────────────────
+
+/** The year each Hot 100 No. 1 reached the top, by its line on the leaderboard. */
+const HOT100_NO1_YEAR: Readonly<Record<string, number>> = {
+  "“Grazing In The Grass”": 1968,
+  "“One Dance” (with Drake & Kyla)": 2016,
+  "“Wait for U” (with Future & Drake)": 2022,
+};
+
+function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a: string }[] {
+  const of = (id: string) => boards.find((b) => b.id === id);
+  const lead = (id: string) => of(id)?.rows.filter((r) => r.rank === 1) ?? [];
+  const out: { q: string; a: string }[] = [{ q: "Who is the biggest artist in Africa?", a: answer }];
+
+  const no1 = of("billboard-hot-100-peak")?.rows.filter((r) => r.figure === "No. 1") ?? [];
+  if (no1.length) {
+    const each = no1.map((r) => {
+      const y = r.line ? HOT100_NO1_YEAR[r.line] : undefined;
+      return `${r.name} on ${r.line ?? "a song"}${y ? ` in ${y}` : ""}`;
+    });
+    out.push({
+      q: "Which African artists have reached No. 1 on the Billboard Hot 100?",
+      a: `${no1.length === 1 ? "One" : countWord(no1.length)}: ${andList(each)}.`,
+    });
+  }
+
+  const weeks = of("most-hot-100-weeks")?.rows ?? [];
+  if (weeks.length) {
+    const [w1] = weeks;
+    const songs = w1.line?.match(/^(\d+) songs?/)?.[1];
+    const w2 = weeks.find((r) => r.rank > 1);
+    out.push({
+      q: "Which African artist has the most weeks on the Billboard Hot 100?",
+      a: `${andList(weeks.filter((r) => r.rank === 1).map((r) => r.name))}, with ${w1.value}${songs ? ` over ${countWord(Number(songs)).toLowerCase()} songs` : ""}.${w2 ? ` ${w2.name} is next with ${w2.figure}.` : ""}`,
+    });
+  }
+
+  const g200 = lead("billboard-global-200-peak");
+  if (g200.length)
+    out.push({
+      q: "What is the highest-charting African song on the Billboard Global 200?",
+      a: g200.map((r) => `${r.line ?? "A song"}, by ${r.name}, at ${r.figure}.`).join(" "),
+    });
+
+  const every = lead("most-streamed-every-song");
+  const own = lead("most-streamed-own-songs");
+  if (every.length && own.length) {
+    const e = every[0];
+    const o = own[0];
+    out.push({
+      q: "Who is the most streamed African artist on Spotify?",
+      a:
+        e.name === o.name
+          ? `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on, and ${spelled(o.figure ?? "")} on the artist’s own songs alone.`
+          : `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on. On the artist’s own songs alone it is ${o.name}, with ${spelled(o.figure ?? "")}.`,
+    });
+  }
+
+  const songs = of("most-streamed-song")?.rows ?? [];
+  if (songs.length) {
+    const [s1] = songs;
+    const ledBy = songs.find((r) => !r.line?.startsWith("featured on "));
+    const first = s1.line?.startsWith("featured on ")
+      ? `${s1.name} is ${s1.line}: ${spelled(s1.figure ?? "")} streams on Spotify.`
+      : `${possessive(s1.name)} ${s1.line}: ${spelled(s1.figure ?? "")} streams on Spotify.`;
+    const led = ledBy && ledBy !== s1 ? ` The most streamed song led by an African artist is ${possessive(ledBy.name)} ${ledBy.line}: ${spelled(ledBy.figure ?? "")}.` : "";
+    out.push({ q: "What is the most streamed song by an African artist?", a: `${first}${led}` });
+  }
+
+  const debut = lead("biggest-spotify-debut");
+  if (debut.length)
+    out.push({
+      q: "Which African album had the biggest first week on Spotify?",
+      a: `${possessive(debut[0].name)} ${debut[0].line}, with ${spelled(debut[0].figure ?? "")} streams.`,
+    });
+
+  const sales = of("best-selling-african-artist-eas")?.rows ?? [];
+  if (sales.length) {
+    const [a1] = sales;
+    const a2 = sales.find((r) => r.rank > 1);
+    out.push({
+      q: "Who is the best-selling African artist of all time?",
+      a: `${a1.name}, by ChartMasters’ count of equivalent album sales${a2 ? `: ${a1.figure} to ${possessive(a2.name)} ${a2.figure}` : ""}.`,
+    });
+  }
+
+  out.push({
+    q: "Who counts as an African artist here?",
+    a: "An artist who is a national of an African country, whichever kind of music they make and wherever they live.",
+  });
+  return out;
+}
+
+const HOW_COUNTED = [
+  "“African” goes by nationality. That is why Akon, an American artist, isn’t here.",
+  "A song counts for every artist it credits, lead or featured, unless a leaderboard says otherwise.",
+  "Artists with the same figure share a place.",
+  "Every figure is read at its source, and the date is under it.",
+] as const;
+
+// ── The feed ────────────────────────────────────────────────────────────────
+
+export function africasBiggestFeed() {
+  const boards = africasBiggestBoards();
+  const measures = measuresOf(boards);
+  const answer = answerOf(measures);
+  const names = new Set(boards.flatMap((b) => [...b.rows, ...(b.years ?? []).flatMap((y) => y.rows)]).map((r) => r.name));
+  const reads = boards.map((b) => b.date).filter((d): d is AbDate => d?.label === "Read" && d.iso.length === 10);
+  const lastRead = reads.reduce((a, d) => (d.iso > a.iso ? d : a));
+  const n = boards.length;
+  return {
+    dataAsOf: lastRead.iso,
+    data: {
+      seo: {
+        title: "Africa’s Biggest Artists — Billboard, Spotify & YouTube",
+        description: `Who leads Africa on Billboard, Spotify, YouTube and Apple Music: ${n} leaderboards, each with what it counts, where it was read and when.`,
+      },
+      eyebrow: "All of Africa",
+      title: "Africa’s Biggest",
+      lead: "Who leads Africa on Billboard, Spotify, YouTube and Apple Music. Every leaderboard says what it counts, where it was read and when.",
+      figures: { leaderboards: n, artists: names.size, lastRead },
+      answer: { question: "Who is the biggest artist in Africa?", text: answer },
+      measures: measures.map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
+      groups: AB_GROUPS.map((g) => ({ id: g.id, name: g.name, boards: boards.filter((b) => b.group === g.id) })).filter((g) => g.boards.length > 0),
+      questions: questionsOf(boards, answer),
+      howCounted: [...HOW_COUNTED],
+      strip: { heading: "Beyond Afrobeats", line: `${n} leaderboards for the whole of Africa.`, button: "Africa’s biggest" },
+      share: { line: `${n} leaderboards: Billboard, Spotify, YouTube, Apple Music` },
+    },
+  };
+}
+
+export type AfricasBiggestData = ReturnType<typeof africasBiggestFeed>["data"];
