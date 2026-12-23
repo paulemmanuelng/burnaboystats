@@ -144,7 +144,8 @@ const careerPages = (): CareerPage[] =>
   boardArtists.flatMap((a) => {
     const c = careerFor(a.slug);
     if (!c) return [];
-    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: false, lastModified: careerDay(c.readOn, part) });
+    // Burna Boy's are noindex: this site's own pages keep the search ranking (Paul, 23 Dec; career.ts).
+    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: a.slug === BURNA_SLUG, lastModified: careerDay(c.readOn, part) });
     return [page(null), ...careerPartsOf(c).map(page)];
   });
 

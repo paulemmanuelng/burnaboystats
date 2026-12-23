@@ -33,7 +33,7 @@ import { homeCodeFor } from "../certScope";
 import { certOut, segmentsOf, type Seo } from "./artist";
 import { careerFaqs } from "./careerFaqs";
 import { careerSnippets } from "./careerSnippets";
-import { artistRef, boardArtistBySlug, boardArtists, bodyOfPeak, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
+import { artistRef, boardArtistBySlug, boardArtists, bodyOfPeak, BURNA_SLUG, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
 
 /** A date for sorting: what it leaves out reads as zero, so a month or a year
  *  sorts before every day inside it. */
@@ -432,8 +432,11 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
   };
 
   const words = careerSnippets(a.name, parts, c, today);
+  // Burna Boy's Career Records: this site's own pages keep their search
+  // ranking (Paul, 23 Dec), so the board's copies are noindex, and the board
+  // leaves them out of its sitemap and llms.txt (board.ts, careerPages).
   const seo = Object.fromEntries(
-    Object.entries(words).map(([part, w]) => [part, w && { ...w, shareTitle: w.title, shareDescription: w.description, noindex: false }]),
+    Object.entries(words).map(([part, w]) => [part, w && { ...w, shareTitle: w.title, shareDescription: w.description, noindex: a.slug === BURNA_SLUG }]),
   ) as Record<"hub" | CareerPart, Seo | null>;
 
   return {

@@ -239,8 +239,12 @@ const ledgerOf = (slug: string) => {
 };
 
 describe("career records: the cover and the songs of each album and EP", () => {
-  /** Not on Apple Music, and no page opened so far gives its songs in order. */
-  const UNLISTED: readonly string[] = ["olamide: 2 Kings", "mr-eazi: About to Blow"];
+  /** Not on Apple Music, and no page opened so far gives its songs in order (Burna Boy's L.I.F.E is
+   *  there only as its deluxe edition, not the standard one his row is). */
+  const UNLISTED: readonly string[] = [
+    "olamide: 2 Kings", "mr-eazi: About to Blow",
+    "burna-boy: L.I.F.E: Leaving an Impact for Eternity", "burna-boy: Burn Identity", "burna-boy: Burn Notice",
+  ];
   const listed = Object.entries(careerTracklists).flatMap(([slug, own]) => Object.entries(own!).map(([title, x]) => ({ slug, title, ...x! })));
 
   it("every release has both, but the ones Apple Music doesn't list", () => {
@@ -337,6 +341,7 @@ describe("career records: the albums and the shared songs, against the board's l
       tems: ["African Love Story", "Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     tyla: ["Art", "Bliss", "Breathe Me", "Chanel", "Double Blind", "Is It", "Is It Love", "Mr. Nonchalant", "Push 2 Start", "Safer", "That Girl", "Truth or Dare", "Water"],
     "ayra-starr": ["All the Love", "Amina", "Away", "Birds Sing of Money", "Bloody Samaritan", "Commas", "Control", "Dangerous", "Fashion Killer", "Hot Body", "Jazzy's Song", "Lagos Love Story", "Midnight in New York", "Misunderstood", "Rhythm & Blues", "Rush", "Sability", "Tornado", "Treasure", "Where Do We Go"],
+    "burna-boy": ["20 10 20", "23", "28 Grams", "Alone", "Anybody", "Bank On It", "Big 7", "Bigger", "Born Winner", "Bundle by Bundle", "Buy You Life", "City Boys", "Collateral Damage", "Come Gimme", "Common Person", "Dem Dey", "Dey Play", "Dirty Secrets", "Gbona", "Higher", "How Bad Could It Be", "If I'm Lying", "It's Plenty", "Jagele", "Kabiyesi", "Kilometre", "Last Last", "Love", "No Fit Vex", "No Panic", "No Sign of Weakness", "Normal", "On Form", "On the Low", "Onyeka (Baby)", "Science", "Sekkle Down", "Sittin' on Top of the World", "Sweet Love", "Tested, Approved & Trusted", "Update", "Vanilla", "Virgil", "Way Too Big", "Whiskey", "Wonderful", "Ye"],
     "fireboy-dml": ["Afro Highlife", "Airplane Mode", "All Of Us (Ashawo)", "All of Us (Ashawo)", "BY FIRE!", "call me", "Change", "change your life", "Coming Back For You", "Count On Me", "Dopamine", "Everyday", "Hell And Back", "hell and back", "Hustler", "iseoluwa", "Iseoluwa", "Like I Do", "Nobody", "Obaa Sima", "Ogaranya", "Oh My", "ONE MAN REGIMENT", "One Of A Kind", "Outside", "Ozumba Mbadiwe (Remix)", "Playboy", "Playboy (single)", "Pressure", "She Knows", "Sofri", "Someone", "Timoti", "Vibration", "Yawa", "YAWA"],
     "omah-lay": ["AMEN", "ARTIFICIAL HAPPINESS", "Bad Influence", "Bend You", "bend you", "Blessings", "Can't Relate", "CANADA BREEZE", "come closer", "Come Closer", "Confession", "Damn", "Do Not Disturb", "DON'T LOVE ME", "Free My Mind", "Godly", "Hello Brother", "Holy Ghost", "How To Luv", "how to luv", "i", "I", "I AM", "I'm A Mess", "i'm a mess", "It's Yours", "it's yours", "JAH JAH KNOWS", "Joanna", "joanna", "JULIA", "Lo Lo", "MARY GO ROUND", "Moving", "My Bebe", "Never Forget", "never forget", "Peaches (Masterkraft Remix)", "reason", "Reason", "recognize", "Recognize", "Safe Haven", "safe haven", "soso", "Take It On (Sprite Limelight)", "Temptations", "temptations", "understand", "Understand", "Waist", "WATER SPIRIT", "Woman", "Ye Ye Ye", "You"],
     davido: ["10 Kilo", "Activate (Stonebwoy & Davido)", "Activate (Stonebwoy ft. Davido)", "Alaska", "All (Rexxie ft. Davido)", "Already Falling", "Anything", "Assurance", "Away", "Baddest Boy", "Be There Still", "Bum Bum (PaBrymo ft. Davido)", "CFMF", "Constantly", "Dodo", "Don't Know", "E Pain Me", "Easy On Me (Logos Olori & Davido)", "Fall", "Feel", "FEM", "Fem", "Five By Alhanislam", "For the Road", "Godfather", "Guide", "Heaven", "If", "Jowo", "Julie", "Lately", "LCND", "Magician (Morravey & Davido)", "Maserati (Remix) (Olakira ft. Davido)", "Nuttin Dey", "On the Road", "Over Dem", "Precision", "Risky / Risk", "Something Fishy", "Sunlight", "Very Special", "Yebo Lapho", "Zanzibar"],
@@ -494,10 +499,11 @@ describe("career records: the feed", () => {
     expect(feed.figures.firsts).toBe(feed.firsts!.count);
   });
 
-  it("no card for an artist without career records", async () => {
-    // Burna Boy's are on this site's own pages, never in the feed.
-    const burna = (await (await artistRoute(req("/api/v1/board/burna-boy"), params("burna-boy"))).json()) as { data: { careerCard: unknown } };
-    expect(burna.data.careerCard).toBeNull();
+  it("a card for Burna Boy's career records too, now that the feed carries them", async () => {
+    // Paul, 23 Dec 2026: his Career page on the board like every other artist's; this site's own
+    // pages keep the search ranking (the board's copies are noindex, below).
+    const burna = (await (await artistRoute(req("/api/v1/board/burna-boy"), params("burna-boy"))).json()) as { data: { careerCard: { href: string } | null } };
+    expect(burna.data.careerCard?.href).toBe("/afrobeats/burna-boy/career");
   });
 
   it("every show of the artist's own that was played is on Places performed, and on Tours or Festivals", () => {
@@ -805,10 +811,11 @@ describe("career records: the feed", () => {
     expect(careerPartsOf(never)).toEqual([]);
   });
 
-  it("the route answers an artist without career records with the JSON 404", async () => {
-    const res = await careerRoute(req("/api/v1/board/burna-boy/career"), params("burna-boy"));
+  it("the route answers an address without career records with the JSON 404", async () => {
+    // Every artist on the board has career records since 23 Dec 2026 (Burna Boy's joined last).
+    const res = await careerRoute(req("/api/v1/board/nobody/career"), params("nobody"));
     expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/burna-boy/career" });
+    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/nobody/career" });
   });
 
   // 18 Dec 2026: three files spell it "BRIT Awards", the table "Brit Awards"; the BRITs fell below
