@@ -12,6 +12,7 @@ import { numberOnes } from "../../data/charts";
 import { stats } from "../../data/byTheNumbers";
 import { lastUpdated } from "../../lib/api";
 import { provDateText, type ProvDate } from "../../lib/provenance";
+import { siteHref } from "../../lib/faveiqMove";
 
 // This page prints "Updated {day}" and "Last updated {asOf}" over figures it
 // imports from elsewhere (the first read "verified {asOf}" until 14 Oct 2026). Both used to come from `new Date()`, which is the
@@ -49,7 +50,7 @@ const PROOF: Record<string, string> = {
   "/records/awards": "Awards",
   "/records/charts": "Official charts",
   "/records/tours": "Tours & live",
-  "/records/africas-biggest": "Africa's biggest",
+  [siteHref("/records/africas-biggest")]: "Africa's biggest",
   "/records/firsts": "Firsts & records",
   "/music": "Discography",
   "/records/tours/map": "Where he's performed",
@@ -194,7 +195,7 @@ export default function ByTheNumbersPage() {
         {/* ── Onward ─────────────────────────────────────────── */}
         <section className={`${styles.wrap} ${styles.pills}`}>
           <Link href="/records" className="btn btnSecondary">← Career records</Link>
-          <Link href="/records/africas-biggest" className="btn btnPrimary">
+          <Link href={siteHref("/records/africas-biggest")} className="btn btnPrimary">
             Africa&apos;s biggest ↗
           </Link>
           <Link href="/records/charts" className="btn btnSecondary">Official charts ↗</Link>

@@ -15,7 +15,6 @@ export const SUGGESTED_PATHS = [
   "/records/cars",
   "/records/charts",
   "/certifications",
-  "/records/africas-biggest",
 ] as const;
 
 /** A search doc as a result row prints it. */

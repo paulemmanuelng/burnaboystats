@@ -14,6 +14,7 @@ import { revenueShows } from "../data/tourRevenue";
 import { carCount } from "../data/cars";
 import { screenCount } from "../data/filmTvBrands";
 import { plural } from "./plural";
+import { siteHref } from "./faveiqMove";
 
 /**
  * The /records hub's shelves (Job 4, fixes 80, 81, 82 and 94): the record
@@ -32,7 +33,7 @@ type Figure = { n: number; one: string; many: string };
 
 const FIGURES: Record<string, Figure> = {
   "/records/charts": { n: chartEntryCount, one: "chart entry", many: "chart entries" },
-  "/records/africas-biggest": { n: boardsHeLeads, one: "board he leads", many: "boards he leads" },
+  [siteHref("/records/africas-biggest")]: { n: boardsHeLeads, one: "board he leads", many: "boards he leads" },
   "/records/by-the-numbers": { n: byTheNumbers.length, one: "quotable figure", many: "quotable figures" },
   "/records/visualized": { n: visualizedCharts.length, one: "chart", many: "charts" },
   "/records/awards": { n: totalWins, one: "win", many: "wins" },

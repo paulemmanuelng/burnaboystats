@@ -26,6 +26,7 @@ import { BLANK_PIXEL } from "../lib/blankPixel";
 import { LIVE_CADENCE } from "../lib/liveChartMeta";
 import { roleTag } from "../data/songRoles";
 import KickerRole from "../components/KickerRole";
+import { siteHref } from "../lib/faveiqMove";
 
 // Every country the song charted in, for the takeover grid — flag, name and
 // peak, the name in this edition's language. A flag grid needs no map shape, so
@@ -543,7 +544,7 @@ export default function DaiDaiPage() {
           <p className={styles.outroLead}>Every figure on this page names the chart or body that published it.</p>
           <div className={styles.outroLinks}>
             <Link href="/records/charts?song=Dai%20Dai" className={styles.outroLink}>Every chart position <span aria-hidden="true">↗</span></Link>
-            <Link href="/records/africas-biggest" className={styles.outroLink}>Africa&apos;s biggest <span aria-hidden="true">↗</span></Link>
+            <Link href={siteHref("/records/africas-biggest")} className={styles.outroLink}>Africa&apos;s biggest <span aria-hidden="true">↗</span></Link>
             <Link href="/music" className={styles.outroLink}>Burna Boy discography <span aria-hidden="true">↗</span></Link>
           </div>
         </section>

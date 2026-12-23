@@ -37,7 +37,7 @@ export const sectionLinks: Record<string, SectionLink> = {
   timeline: { href: "/timeline", title: "Career Timeline", desc: `${numberWord(careerYears)} years, era by era` },
   afrobeats: { href: siteHref("/afrobeats"), title: "The Afrobeats Board", desc: "The genre's biggest, counted by one rule" },
   "dai-dai": { href: "/dai-dai", title: "The Dai Dai Story", desc: "The World Cup song that conquered 2026" },
-  "africas-biggest": { href: "/records/africas-biggest", title: "Africa's Biggest", desc: "Most-streamed African artists" },
+  "africas-biggest": { href: siteHref("/records/africas-biggest"), title: "Africa's Biggest", desc: "Most-streamed African artists" },
   share: { href: "/share", title: "Stat Cards", desc: "Download a card & share the numbers" },
   "live-charts": {
     href: "/live-charts",

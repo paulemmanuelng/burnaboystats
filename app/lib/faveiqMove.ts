@@ -16,7 +16,9 @@
  * - /compare/<a>-vs-<b>, unless Burna Boy is one of the two → FaveIQ's twin.
  *   The reverse order goes straight to the pair's canonical order there
  *   (pairSlug, which FaveIQ's pages use too), never through a second hop;
- * - /records/tours/revenue/countries → https://faveiq.com/afrobeats/box-office/countries.
+ * - /records/tours/revenue/countries → https://faveiq.com/afrobeats/box-office/countries;
+ * - /records/africas-biggest → https://faveiq.com/africas-biggest (23 Dec 2026): every African
+ *   artist alike there, read from this site's /api/v1/africas-biggest.
  *
  * A moved page's share picture goes to the card FaveIQ draws for the same
  * page, with the query dropped (`movedPicture`; proxy.ts answers it):
@@ -67,6 +69,7 @@ export function movedTo(href: string): string | null {
   }
   const countries = "/records/tours/revenue/countries";
   if (path === countries || path.startsWith(`${countries}/`)) return to(`/afrobeats/box-office${path.slice("/records/tours/revenue".length)}`);
+  if (path === "/records/africas-biggest") return to("/africas-biggest");
   if (path === "/faveiq") return to("/");
   if (path.startsWith("/faveiq/")) return to(path.slice("/faveiq".length));
   return null;
@@ -90,7 +93,7 @@ const PICTURE = /^(.*)\/opengraph-image(?:\/[^/]+)?$/;
 export function movedPicture(path: string): string | null {
   const page = PICTURE.exec(path)?.[1];
   const twin = page ? movedTo(page) : null;
-  if (!twin?.startsWith(`${FAVEIQ_ORIGIN}/afrobeats`)) return null;
+  if (!twin?.startsWith(`${FAVEIQ_ORIGIN}/afrobeats`) && twin !== `${FAVEIQ_ORIGIN}/africas-biggest`) return null;
   return `${FAVEIQ_ORIGIN}/api/og${twin.slice(FAVEIQ_ORIGIN.length)}/og.png`;
 }
 
