@@ -26,6 +26,7 @@ import { careerCountry, careerFor, type Career, type CareerDate, type CareerMome
 import { countryMeta } from "../../data/afrobeats";
 import { careerStreams } from "../../data/careerStreams";
 import { careerTracklists } from "../../data/careerTracklists";
+import { careerCovers } from "../../data/careerCovers";
 import { streamsAnchors, type StreamsAnchor } from "../../data/careerStreamsAnchors";
 import { badgeWeight } from "../certs";
 import { CONTINENT_ORDER } from "../revenueByCountry";
@@ -272,18 +273,21 @@ function ledgersOf(a: BoardArtist, onBoard: CareerOnBoard | undefined, albums: b
   };
 }
 
-/** Each album and EP with its cover and its songs, where Apple Music lists it. */
+/** Each album and EP with its cover and its songs, where Apple Music lists it, or with a cover alone where only
+ *  another edition or another store has one (data/careerCovers.ts). */
 function albumsOf(a: BoardArtist, c: Career) {
   if (!c.albums?.length) return null;
   const rows = [...c.albums].sort(newestFirst).map((al) => {
     const listed = careerTracklists[c.slug]?.[al.title];
+    const cover = listed?.cover ?? careerCovers[c.slug]?.[al.title];
     return {
       title: al.title,
       kind: al.kind,
       ...(al.with ? { with: al.with } : {}),
       date: careerDate(al.date),
       source: sourceOut(al.source),
-      ...(listed ? { cover: listed.cover, tracklist: { songs: listed.songs, source: { name: "Apple Music", url: `https://music.apple.com/gb/album/${listed.apple}` } } } : {}),
+      ...(cover ? { cover } : {}),
+      ...(listed ? { tracklist: { songs: listed.songs, source: { name: "Apple Music", url: `https://music.apple.com/gb/album/${listed.apple}` } } } : {}),
       ...ledgersOf(a, al.onBoard, true),
     };
   });
