@@ -9,6 +9,9 @@ import { renderToStaticMarkup } from "react-dom/server";
  * tests/compareNoPrefetch.test.tsx renders them). Every href and form action
  * is read off the markup.
  *
+ * /records/africas-biggest is no longer one of them: it moved to FaveIQ on 23 Dec
+ * 2026, its page kept behind the 308.
+ *
  * /methodology is left out on purpose: the brief leaves it as it is, so its
  * one link to /compare still reaches FaveIQ through the move's single 308.
  */
@@ -44,7 +47,6 @@ import PressPage from "../app/press/page";
 import UpdatesPage from "../app/updates/page";
 import RecordsPage from "../app/records/page";
 import ToursPage from "../app/records/tours/page";
-import AfricasBiggestPage from "../app/records/africas-biggest/page";
 import RevenuePage from "../app/records/tours/revenue/page";
 import PairPage from "../app/compare/[pair]/page";
 import Nav from "../app/components/Nav";
@@ -72,7 +74,6 @@ const PAGES: Page[] = [
   { path: "/updates", render: () => UpdatesPage() },
   { path: "/records", render: () => RecordsPage() },
   { path: "/records/tours", render: () => ToursPage() },
-  { path: "/records/africas-biggest", render: () => AfricasBiggestPage() },
   { path: "/records/tours/revenue", render: () => RevenuePage() },
   { path: "/compare/burna-boy-vs-wizkid", render: () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-wizkid" }) }) },
   { path: "/compare/burna-boy-vs-tems", render: () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-tems" }) }) },

@@ -35,6 +35,7 @@ import { revenueShows } from "../data/tourRevenue";
 import { revenueRowBody } from "./revenueSource";
 import { noRowLabelClause } from "./offRegister";
 import { tours } from "../data/tours";
+import { siteHref } from "./faveiqMove";
 
 // The record tour and the record night, read off the data the tour pages use —
 // "$30.46M", "$6.15M" and "58,973" were typed here four times over.
@@ -151,7 +152,7 @@ export function fiveHundredCard(ranked: readonly Standing500[], listFrom: number
     // reading is ahead of kworb's: its source line names both.
     source: "Spotify · kworb",
     watermark: short,
-    href: "/records/africas-biggest",
+    href: siteHref("/records/africas-biggest"),
     detail:
       `Every Spotify song he is credited on with ${line} plays or more, lead or featured, as the 500M board counts them: ` +
       `${(him?.songs ?? []).map(songLine500).join(" · ")}.${readings} ${behind}`,
@@ -218,7 +219,7 @@ export function spotifyDaysCard(rows: readonly TopArtistsDaysRow[]): StatCard {
     // The board reads the chart's own data on Spotify Charts (charts.spotify.com).
     source: "Spotify Charts",
     watermark: "DAYS",
-    href: "/records/africas-biggest",
+    href: siteHref("/records/africas-biggest"),
     detail:
       `${days(him.days)} on Spotify's Global Daily Top Artists chart, counted across every daily chart since Spotify's archive of it began on ${longDate(TA.archiveStart)}, ` +
       `as of the chart dated ${longDate(TA.chartDate)} — a total, not one unbroken run.${onChart}${best}${beside}`,
@@ -298,7 +299,7 @@ export function getStatCards(): StatCard[] {
       // figure, so a reader sent to "Spotify" alone could not find this one.
       source: "Spotify · kworb",
       watermark: "PLAY",
-      href: "/records/africas-biggest",
+      href: siteHref("/records/africas-biggest"),
       // Said "Read from Spotify's own artist page rather than a tracker" until
       // 27 Sep 2026 — the opposite of where a peak comes from. Worded now as
       // /records/africas-biggest words it.
@@ -357,7 +358,7 @@ export function getStatCards(): StatCard[] {
       id: "followers",
       source: "Spotify",
       watermark: "FOLLOW",
-      href: "/records/africas-biggest",
+      href: siteHref("/records/africas-biggest"),
       detail: `Followers, not monthly listeners — the count of people who chose to keep his releases in their feed. The most of any African artist, read from each artist's own Spotify page on ${new Date(`${SPOTIFY_FOLLOWERS_READ_ON}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`,
       value: spotifyFollowersDisplay,
       label: "Spotify followers — most of any African artist",

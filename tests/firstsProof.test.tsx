@@ -23,6 +23,7 @@ import { liveMoments } from "../app/data/liveMoments";
 import { tours } from "../app/data/tours";
 import { onThisDayDays } from "../app/lib/onThisDay";
 import { proofHref } from "../app/lib/firstProof";
+import { FAVEIQ_ORIGIN, movedTo } from "../app/lib/faveiqMove";
 import desk from "../app/records/firsts/firsts.module.css";
 import phone from "../app/components/mobileSections.module.css";
 import { trees, text } from "./fixtures/phoneTrees";
@@ -59,7 +60,10 @@ const withProof = allFirsts.filter((f) => f.proof);
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
 const isSource = (p: FirstProof | undefined): p is FirstSource => typeof p === "object" && "url" in p;
 const sourced = allFirsts.filter((f) => isSource(f.proof));
-const inSite = withProof.filter((f) => !isSource(f.proof));
+/** The firsts whose proof was the site's own page and moved with it to FaveIQ (app/lib/faveiqMove.ts):
+ *  Africa's Biggest's boards, 23 Dec 2026. They link the page's new home, straight, an outside page like any other. */
+const moved = withProof.filter((f) => typeof f.proof === "string" && f.proof.startsWith(`${FAVEIQ_ORIGIN}/`));
+const inSite = withProof.filter((f) => !isSource(f.proof) && !moved.includes(f));
 const DOC = readFileSync("docs/sourcing/FIRSTS-PROOF-2026-11-04.md", "utf8");
 
 /** Hosts the house rules bar from our reads (billboard.com, X and the other
@@ -109,6 +113,11 @@ describe("every in-site proof is the site's own page", () => {
     }
   });
 
+  it("a proof whose page moved to FaveIQ links the address its old path moves to (23 Dec 2026)", () => {
+    expect(moved.length).toBeGreaterThan(0);
+    for (const f of moved) expect(proofHref(f), f.title).toBe(movedTo("/records/africas-biggest"));
+  });
+
   it("no proof is a /compare? query (BOT-FLOOD RULE)", () => {
     for (const f of withProof) expect(proofHref(f)!, f.title).not.toMatch(/^\/compare(\/[^?#]*)?\?/);
   });
@@ -135,6 +144,8 @@ describe("every outside proof is a source read before it was linked (4 Nov 2026)
     for (const f of sourced) expect(proofHref(f), f.title).toBe((f.proof as FirstSource).url);
     for (const f of sourced) expect(isOutsideHref(proofHref(f)!), f.title).toBe(true);
     for (const f of inSite) expect(isOutsideHref(proofHref(f)!), f.title).toBe(false);
+    // A page that moved to FaveIQ opens as any outside page does.
+    for (const f of moved) expect(isOutsideHref(proofHref(f)!), f.title).toBe(true);
   });
 
   it("each is an https page on a host we may read, with the words read and the day", () => {
@@ -190,7 +201,7 @@ describe("both layouts print 'Proof ↗' exactly on the rows that have one", () 
         if (isOutsideHref(link.getAttribute("href")!)) outside++;
       }
     }
-    expect(outside).toBe(sourced.length);
+    expect(outside).toBe(sourced.length + moved.length);
   };
 
   it("desktop", () => {

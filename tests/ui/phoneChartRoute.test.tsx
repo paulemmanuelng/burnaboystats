@@ -36,8 +36,10 @@ function routeProblem(block: Element): string | null {
   const a = rows[0];
   if (block.lastElementChild !== a) return `${title}: the route row is not the block's last child`;
   const href = a.getAttribute("href") ?? "";
-  if (!href.startsWith("/") || /[?#]/.test(href)) return `${title}: ${href} is not a bare internal route`;
-  if (!routeExists(href)) return `${title}: ${href} has no page under app/`;
+  // A board that moved to FaveIQ (app/lib/faveiqMove.ts) is routed to at its new home, straight.
+  const moved = /^https:\/\/faveiq\.com\/[a-z0-9/-]+$/.test(href);
+  if (!moved && (!href.startsWith("/") || /[?#]/.test(href))) return `${title}: ${href} is not a bare internal route`;
+  if (!moved && !routeExists(href)) return `${title}: ${href} has no page under app/`;
   if (!/→$/.test(text(a))) return `${title}: "${text(a)}" does not end in →`;
   return null;
 }

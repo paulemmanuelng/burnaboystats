@@ -60,6 +60,9 @@ const FAVEIQ_REDIRECTS = [
     destination: `${FAVEIQ}/afrobeats/box-office/countries/:path`,
     permanent: true,
   },
+  // Africa's Biggest, every African artist alike, moved on 23 Dec 2026. Its
+  // share picture is proxy.ts's, as every moved page's.
+  { source: "/records/africas-biggest", destination: `${FAVEIQ}/africas-biggest`, permanent: true },
   // Never a page here: Grok, asked about Davido's certifications on 13 Dec
   // 2026, credited FaveIQ's figures to "burnaboystats.com/faveiq" and linked
   // it, a 404. Paul: "Fix that should be faveiq.com". The bare address goes to

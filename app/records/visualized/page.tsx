@@ -56,6 +56,7 @@ import { LIVE_CADENCE } from "../../lib/liveChartMeta";
 import { shortStamp } from "../../lib/dates";
 import { bodyOwner } from "../../lib/certCountry";
 import { countryInSentence } from "../../lib/revenueByCountry";
+import { siteHref } from "../../lib/faveiqMove";
 
 export const metadata = pageMetadata({
   title: "Burna Boy, Visualized — Career Stats in Charts",
@@ -485,7 +486,7 @@ export default function VisualizedPage() {
             ariaLabel: listenerAria,
             zeroBased: true,
             area: false,
-            route: { label: "Africa's biggest", href: "/records/africas-biggest" },
+            route: { label: "Africa's biggest", href: siteHref("/records/africas-biggest") },
           },
         ]}
         bars={[
@@ -531,7 +532,7 @@ export default function VisualizedPage() {
             title: "Most-streamed African artist, 2025",
             note: `Gold is ${africanStreams[0].name} — ${africanStreams[0].displayValue}${streamRecordStands ? ", the biggest streaming year by an African artist" : ", the most of any African artist that year"}.`,
             items: toBars(africanStreams, 5),
-            route: { label: "Africa's biggest", href: "/records/africas-biggest" },
+            route: { label: "Africa's biggest", href: siteHref("/records/africas-biggest") },
           },
         ]}
         donuts={[
@@ -605,7 +606,7 @@ export default function VisualizedPage() {
             {formatListeners(listenerFirst.value)} to {formatListeners(listenerLast.value)}. He is
             the first African artist past both marked milestones.
           </p>
-          <Link href="/records/africas-biggest" className={`btn btnSecondary ${styles.cta}`}>
+          <Link href={siteHref("/records/africas-biggest")} className={`btn btnSecondary ${styles.cta}`}>
             Africa&apos;s biggest ↗
           </Link>
         </section>
@@ -843,7 +844,7 @@ export default function VisualizedPage() {
             {streamRecordStands ? ", the biggest streaming year ever by an African act" : ""}, ahead of{" "}
             {africanStreams.slice(1).map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.
           </p>
-          <Link href="/records/africas-biggest" className={`btn btnSecondary ${styles.cta}`}>
+          <Link href={siteHref("/records/africas-biggest")} className={`btn btnSecondary ${styles.cta}`}>
             Africa&apos;s biggest ↗
           </Link>
         </section>
@@ -891,7 +892,7 @@ export default function VisualizedPage() {
         <section className={`${styles.wrap} ${styles.pills}`}>
           <Link href="/records" className="btn btnSecondary">← Career records</Link>
           <Link href="/records/by-the-numbers" className="btn btnPrimary">By the numbers ↗</Link>
-          <Link href="/records/africas-biggest" className="btn btnSecondary">
+          <Link href={siteHref("/records/africas-biggest")} className="btn btnSecondary">
             Africa&apos;s biggest ↗
           </Link>
         </section>

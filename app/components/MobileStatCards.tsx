@@ -44,7 +44,8 @@ export default function MobileStatCards({
    *  they were about to post publicly. */
   verified: string;
   /** The canonical origin. The shared link is the chosen stat's own page —
-   *  origin + card.href — never /share itself and never a ?stat= query, which
+   *  origin + card.href (or card.href itself, where that page moved to FaveIQ) —
+   *  never /share itself and never a ?stat= query, which
    *  would bring back Search Console's alternate-page duplicates (C-14, Paul,
    *  24 Sep 2026). */
   origin: string;
@@ -76,7 +77,8 @@ export default function MobileStatCards({
   const file = statCardFile(id, ratio);
   const size = CARD_SIZES[ratio];
   const shareText = `Burna Boy — ${card.value} ${card.label}. ${card.source}.`;
-  const shareUrl = `${origin}${card.href}`;
+  // A card whose page moved to FaveIQ (app/lib/faveiqMove.ts) carries that page's own address: shared as it is.
+  const shareUrl = /^https:\/\//.test(card.href) ? card.href : `${origin}${card.href}`;
   // On a phone the primary action opens the share sheet (Save Image, or post
   // straight to an app), so the button should not promise a download.
   const shareable = useSyncExternalStore(subscribeNever, canShareFiles, () => false);

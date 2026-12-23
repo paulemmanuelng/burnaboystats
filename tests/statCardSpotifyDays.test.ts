@@ -95,7 +95,8 @@ describe("the live card is the board's figure", () => {
   it("cites what the board cites, and is gold like every share card", () => {
     expect(card.source).toBe("Spotify Charts");
     expect(box.source).toContain("Spotify Charts (charts.spotify.com)");
-    expect(card.href).toBe("/records/africas-biggest");
+    // The board lives on FaveIQ since 23 Dec 2026: the card links it there (app/lib/faveiqMove.ts).
+    expect(card.href).toBe("https://faveiq.com/africas-biggest");
     expect(Object.keys(card).sort()).toEqual(["asOf", "chip", "detail", "href", "id", "kicker", "label", "source", "value", "watermark"]);
   });
 
@@ -126,7 +127,7 @@ describe("the reading of 4 Nov 2026, and re-reads it has not seen", () => {
       id: "spotify-days",
       source: "Spotify Charts",
       watermark: "DAYS",
-      href: "/records/africas-biggest",
+      href: "https://faveiq.com/africas-biggest",
       detail:
         "429 days on Spotify's Global Daily Top Artists chart, counted across every daily chart since Spotify's archive of it began on 21 October 2021, " +
         "as of the chart dated 2 November 2026 — a total, not one unbroken run. " +

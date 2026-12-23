@@ -80,7 +80,8 @@ describe("typing before the index has loaded", () => {
     render(<SearchPalette suggested={suggested} />);
     cmdK();
     expect(screen.getByText("Popular pages")).toBeInTheDocument();
-    expect(screen.getAllByRole("option").map((o) => o.textContent)).toHaveLength(4);
+    // Three popular pages since Africa's Biggest moved to FaveIQ (23 Dec 2026).
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toHaveLength(3);
   });
 
   it("\"gbo\" shows no \"No pages match\" while pending, then Gbona when the index lands", async () => {

@@ -104,7 +104,7 @@ how most published figures about this artist go wrong.
 - [By the numbers](${CANONICAL_ORIGIN}/records/by-the-numbers): the headline career figures on one page, each linked to the page that documents it.
 - [Career records](${CANONICAL_ORIGIN}/records): tours, awards and firsts.
 - [Highest-grossing shows](${CANONICAL_ORIGIN}/records/tours/revenue): his verified single-show box-office grosses — ${revenueShows.filter((s) => s.artist === "Burna Boy").length} shows ranked by gross, with his share of every verified African show — and ${revenueStands.filter((s) => s.artist === "Burna Boy").length} multi-night runs reported as one figure, listed apart.
-- [Africa's biggest](${CANONICAL_ORIGIN}/records/africas-biggest): leaderboards placing him among African artists.
+- [Africa's Biggest](https://faveiq.com/africas-biggest): the leaderboards of every African artist alike, on FaveIQ since 23 Dec 2026, read from this site's /api/v1/africas-biggest.
 - [Methodology](${CANONICAL_ORIGIN}/methodology): sourcing rules, and what is deliberately excluded.
 - [Analysis](${CANONICAL_ORIGIN}/analysis): findings drawn from the dataset, each one test-guarded.
 

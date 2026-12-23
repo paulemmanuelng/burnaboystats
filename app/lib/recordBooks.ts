@@ -2,6 +2,7 @@ import { careerYears } from "../data/timeline";
 import { numberWord } from "./homeData";
 import { statBoxes } from "../data/africasBiggest";
 import { count } from "./plural";
+import { siteHref } from "./faveiqMove";
 
 /**
  * The record books — every page the Career Records hub lists, in its order.
@@ -28,7 +29,7 @@ export interface RecordBook {
 export const recordBooks: RecordBook[] = [
   { href: "/records/charts", title: "Official Charts", desc: "Peak positions on every major chart worldwide", shelf: "Charts & streaming" },
   // The line is the board count, derived (fix 94); the card's figure is the boards he leads.
-  { href: "/records/africas-biggest", title: "Africa's Biggest", desc: count(statBoxes.length, "leaderboard", "leaderboards"), shelf: "Charts & streaming" },
+  { href: siteHref("/records/africas-biggest"), title: "Africa's Biggest", desc: count(statBoxes.length, "leaderboard", "leaderboards"), shelf: "Charts & streaming" },
   { href: "/records/by-the-numbers", title: "By the Numbers", desc: "His whole career in one scannable stat sheet", shelf: "Charts & streaming" },
   { href: "/records/visualized", title: "Visualized", desc: "The charts — grosses, certifications & awards at a glance", shelf: "Charts & streaming" },
   { href: "/records/awards", title: "Awards", desc: "Every win & nomination to date", shelf: "Awards & firsts" },

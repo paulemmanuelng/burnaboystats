@@ -45,7 +45,6 @@ export const searchStats: Record<string, string> = {
   // His shows alone since launch day (S2): the full board moved to FaveIQ.
   "/records/tours/revenue": `${revenueShows.filter((s) => s.artist === "Burna Boy").length} shows`,
   "/records/tours/festivals": String(festivals.length + concerts.length + otherShows.length),
-  "/records/africas-biggest": `${statBoxes.length} boards`,
   "/records/film-tv-brands": `${screenCount} entries`,
   "/records/cars": totalValueReported,
   "/analysis": `${findings.length} findings`,

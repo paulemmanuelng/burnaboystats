@@ -61,7 +61,7 @@ const deepData: NavRow[] = [
   { label: "Awards", href: "/records/awards", meta: `${totalWins} wins` },
   { label: "Tours & live", href: "/records/tours", meta: `${tours.length} tours` },
   { label: "Firsts", href: "/records/firsts", meta: String(firstsCount) },
-  { label: "Africa's biggest", href: "/records/africas-biggest", meta: String(africaBoards.length) },
+  { label: "Africa's biggest", href: siteHref("/records/africas-biggest"), meta: String(africaBoards.length) },
   { label: "By the numbers", href: "/records/by-the-numbers", meta: String(byTheNumbers.length) },
   { label: "Film, TV & brands", href: "/records/film-tv-brands", meta: String(screenCount) },
   { label: "Cars", href: "/records/cars", meta: `${carCount} cars` },

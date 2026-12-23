@@ -6,6 +6,7 @@
 import { totalAwards, countryCount, certsInYear, bestIntlYearBefore } from "./certifications";
 import { BURNA_YT_AUDIENCE_WORDS, BURNA_YT_AUDIENCE_SET_ON_LONG, BURNA_HOT_100_ENTRIES_WORD, streamsRecord2025 } from "./africasBiggest";
 import { revenueShows } from "./tourRevenue";
+import { siteHref, type FaveiqAddress } from "../lib/faveiqMove";
 
 /**
  * The outside page that states a first, for its "Proof ↗" (Paul, 4 Nov 2026:
@@ -28,14 +29,15 @@ export interface FirstSource {
  * The outside source that states it, where one was found on a host we may
  * read (FirstSource, above). Otherwise where the site prints the figure: a
  * page path; or the live moment whose page holds it (lib/liveMomentLinks); or
- * a tour night, by its venue in tours.ts, whose On This Day day holds it.
+ * a tour night, by its venue in tours.ts, whose On This Day day holds it;
+ * or, where that page moved to FaveIQ (lib/faveiqMove.ts), its new address.
  * lib/firstProof resolves the last two, so no day is ever typed. An in-site
  * proof was set only where the target was opened on both layouts and found to
  * print the figure (14 Oct 2026): no such page, no field, no link. The firsts
  * whose source sits on billboard.com or TouringData's X keep theirs until
  * Paul rules, as do the two counts only this site derives.
  */
-export type FirstProof = `/${string}` | { moment: string } | { night: string } | FirstSource;
+export type FirstProof = `/${string}` | FaveiqAddress | { moment: string } | { night: string } | FirstSource;
 
 export interface First {
   year: string;
@@ -186,14 +188,14 @@ export const draftFirstGroups: DraftGroup[] = [
     label: "Charts & streaming",
     opensWith: "First African artist to reach No. 1 on the Billboard Global 200",
     items: [
-      { year: "2026", title: "First African artist to reach No. 1 on the Billboard Global 200", text: "“Dai Dai” (with Shakira) topped Billboard's flagship worldwide chart in July 2026 — no African artist had ever led the US-inclusive Global 200 before.", proof: "/records/africas-biggest" },
+      { year: "2026", title: "First African artist to reach No. 1 on the Billboard Global 200", text: "“Dai Dai” (with Shakira) topped Billboard's flagship worldwide chart in July 2026 — no African artist had ever led the US-inclusive Global 200 before.", proof: siteHref("/records/africas-biggest") },
       // ChartMasters' own post, 14 Oct 2026 ("the first Afrobeats artist to pass
       // 2 billion streams across all credits in 2026"), with the board's own
       // row (2,003,483,056 through 12 Oct, ChartMasters' public page, read
       // 14 Oct: docs/sourcing/chartmasters/reads/2026-10-14.json; the kworb
       // ledger it replaced had 2,003,033,441). The previous best year by
       // any African artist is the board's 2025 row, his own (streamsRecord2025).
-      { year: "2026", title: "First African artist to pass 2 billion Spotify streams in a calendar year", text: `Burna Boy passed two billion Spotify streams in 2026 by 14 October, across lead and featured credits, as ChartMasters confirmed that day. The biggest year by any African artist before it was his own ${streamsRecord2025?.year ?? "2025"}, at ${(streamsRecord2025?.value ?? "").replace(/B$/, " billion")}.`, asOf: "2026-10-14", proof: "/records/africas-biggest" },
+      { year: "2026", title: "First African artist to pass 2 billion Spotify streams in a calendar year", text: `Burna Boy passed two billion Spotify streams in 2026 by 14 October, across lead and featured credits, as ChartMasters confirmed that day. The biggest year by any African artist before it was his own ${streamsRecord2025?.year ?? "2025"}, at ${(streamsRecord2025?.value ?? "").replace(/B$/, " billion")}.`, asOf: "2026-10-14", proof: siteHref("/records/africas-biggest") },
       { year: "2026", title: "First African artist to top Spotify's Global Music Video Chart", text: "“Dai Dai” (with Shakira) debuted at No. 1 on Spotify's newly launched Global Music Video Chart in July 2026 — the first African artist ever to top it.", proof: "/dai-dai" },
       { year: "2026", title: "First African artist with four albums past 500 million Spotify streams", text: "“Outside” crossed the mark in August 2026, joining “Love, Damini” (1.71 billion), “African Giant” (1.35 billion) and “I Told Them…” (868 million), as read on 22 August 2026. Among Nigerian acts the next-highest tally is three.", proof: { url: "https://kworb.net/spotify/artist/3wcj11K77LjEY1PkEazffa_albums.html", quote: "Love, Damini 1,762,815,518 · African Giant 1,425,213,509 · I Told Them... 900,025,302 · Outside 513,742,850", readOn: "2026-11-04" } },
       { year: "2026", title: "First African artist with a song over 6 million Spotify streams in a day", text: "“Dai Dai” drew a single-day high of 6.72 million Spotify streams — the first time any African artist's song has crossed 6 million daily streams.", proof: { url: "https://kworb.net/spotify/track/0kosUz0jePvjiz4ctmR6wL.html", quote: "Peak · Global · 1 (6,723,310)", readOn: "2026-11-04" } },
@@ -212,11 +214,11 @@ export const draftFirstGroups: DraftGroup[] = [
       // names it. It said "now 929 million" on "YouTube Music" until 5 Oct
       // 2026 (records-09); the old title's stat card is aliased in
       // lib/statCards.ts.
-      { year: "2026", title: "First African artist to surpass 700 million monthly audience on YouTube", text: `Burna Boy's monthly audience on YouTube passed 700 million in July 2026 and peaked at ${BURNA_YT_AUDIENCE_WORDS} on ${BURNA_YT_AUDIENCE_SET_ON_LONG} — a first for any African artist, and the sixth-biggest audience ever recorded worldwide, above Lady Gaga (862M) and Michael Jackson (741M).`, proof: "/records/africas-biggest" },
+      { year: "2026", title: "First African artist to surpass 700 million monthly audience on YouTube", text: `Burna Boy's monthly audience on YouTube passed 700 million in July 2026 and peaked at ${BURNA_YT_AUDIENCE_WORDS} on ${BURNA_YT_AUDIENCE_SET_ON_LONG} — a first for any African artist, and the sixth-biggest audience ever recorded worldwide, above Lady Gaga (862M) and Michael Jackson (741M).`, proof: siteHref("/records/africas-biggest") },
       { year: "2026", title: "Longest run by an African song on Apple Music's Global Top 100", text: `“Last Last” spent at least ${APPLE_TOP_100.days} consecutive days on the Apple Music Global Top 100, peaking at No. 12 — no other African song has spent even 120 days on the chart. A completed run, not a running one: ${APPLE_TOP_100.days} is the last count taken, on ${dayMonthYear(APPLE_TOP_100.countedOn)}, and the song was off the chart when it was read again on ${dayMonthYear(APPLE_TOP_100.absentOn)}.` },
       { year: "2026", title: "First entry on Billboard's Adult Contemporary chart", text: "“Dai Dai” with Shakira debuted at No. 14 on the Adult Contemporary chart dated 29 August 2026 — a radio format that had never played him before. It is Shakira's second entry on the chart, after “Hips Don't Lie” reached No. 24 in 2007." },
       { year: "2026", title: "First African artist to chart the Billboard Hot 100 six years running", text: "An unbroken run from 2021 through 2026." },
-      { year: "2026", title: "Most Billboard Hot 100 entries by an African artist", text: `${BURNA_HOT_100_ENTRIES_WORD} career entries — the record for any African artist, extended by “Dai Dai”.`, proof: "/records/africas-biggest" },
+      { year: "2026", title: "Most Billboard Hot 100 entries by an African artist", text: `${BURNA_HOT_100_ENTRIES_WORD} career entries — the record for any African artist, extended by “Dai Dai”.`, proof: siteHref("/records/africas-biggest") },
       // The BPI/BRITs BRIT Billion list carries one Burna Boy entry, "Date
       // Awarded: 15/07/2024" (brits.co.uk/brit-billion, Wayback 18 Jul 2024) —
       // the KOKO Camden show for five years of African Giant, where the special

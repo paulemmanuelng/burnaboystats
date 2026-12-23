@@ -9,7 +9,7 @@ import { SUGGESTED_PATHS, suggestedSearchDocs } from "../app/lib/searchSuggested
  * SearchPalette sits in the nav on every page, and it imported
  * lib/searchIndex statically: 183 KB of JS, 19 KB brotli, in the first-load
  * bundle of all 48 routes, for a box most visits never open. It now loads the
- * index on demand, and its four "Popular pages" come from the server
+ * index on demand, and its three "Popular pages" (four until Africa's Biggest moved to FaveIQ, 23 Dec 2026) come from the server
  * (lib/searchSuggested.ts, through layout.tsx and Nav).
  *
  * One value import of either module puts the whole index back in every
@@ -51,10 +51,10 @@ describe("the palette loads the search index on demand", () => {
 });
 
 describe("the palette's suggestions, built on the server", () => {
-  it("returns the four suggested pages, in order, with only the printed fields", () => {
+  it("returns the three suggested pages, in order, with only the printed fields", () => {
     const docs = suggestedSearchDocs();
     expect(docs.map((d) => d.path)).toEqual([...SUGGESTED_PATHS]);
-    expect(docs).toHaveLength(4);
+    expect(docs).toHaveLength(3);
     for (const d of docs) {
       const full = searchIndex.find((x) => x.path === d.path)!;
       expect(d).toEqual({ title: full.title, path: full.path, section: full.section, description: full.description });

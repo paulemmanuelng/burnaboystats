@@ -64,6 +64,7 @@ const conquestNo1 = conquestCountries.filter((c) => c.peak === 1).length;
 // Las semanas se leen de los datos, igual que en la edición inglesa — una cifra
 // escrita a mano en dos idiomas se desincroniza el doble de rápido.
 import { cardinalWord, millonesEs, millonesCortoEs } from "../../lib/plural";
+import { siteHref } from "../../lib/faveiqMove";
 
 const weeksGLB = weeksAtPeak("Dai Dai", "GLB");
 const weeksGLBX = weeksAtPeak("Dai Dai", "GLBX");
@@ -597,7 +598,7 @@ export default function DaiDaiPageES() {
           <p className={styles.outroLead}>Cada cifra de esta página nombra la lista o el organismo que la publicó.</p>
           <div className={styles.outroLinks}>
             <Link href="/records/charts?song=Dai%20Dai" className={styles.outroLink}>Todas las posiciones <span aria-hidden="true">↗</span></Link>
-            <Link href="/records/africas-biggest" className={styles.outroLink}>Lo más grande de África <span aria-hidden="true">↗</span></Link>
+            <Link href={siteHref("/records/africas-biggest")} className={styles.outroLink}>Lo más grande de África <span aria-hidden="true">↗</span></Link>
             <Link href="/music" className={styles.outroLink}>Discografía de Burna Boy <span aria-hidden="true">↗</span></Link>
           </div>
         </section>

@@ -22,6 +22,7 @@ import {
 import { countryInSentence } from "./revenueByCountry";
 import { daiDaiChartEntryCount, chartEntryCount } from "../data/charts";
 import { totalAwards } from "../data/certifications";
+import { siteHref } from "./faveiqMove";
 
 const listJoin = (xs: string[]) =>
   xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : (xs[0] ?? "");
@@ -231,7 +232,7 @@ export const findings: Finding[] = [
     ],
     links: [
       { href: "/records/tours/map", label: "Where he's performed" },
-      { href: "/records/africas-biggest", label: "How he ranks in Africa" },
+      { href: siteHref("/records/africas-biggest"), label: "How he ranks in Africa" },
     ],
     chartLabel: "Reach against dominance",
     bars: toBars([

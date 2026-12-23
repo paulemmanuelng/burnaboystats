@@ -267,7 +267,8 @@ export const searchIndex: SearchDoc[] = [
   // are generated docs — see buildSearchDocs.ts; this file imports no
   // datasets. The compare tool, the other pairs, the country boards, the
   // Afrobeats Board and box office by country moved to FaveIQ on launch day
-  // (S2, app/lib/faveiqMove.ts), and their docs left with them.
+  // (S2, app/lib/faveiqMove.ts), and Africa's Biggest on 23 Dec 2026; their
+  // docs left with them.
   {
     title: "Career Records",
     path: "/records",
@@ -348,13 +349,6 @@ export const searchIndex: SearchDoc[] = [
     section: "Records",
     description: "Historic firsts — the milestones no African artist reached before.",
     keywords: ["firsts", "first african artist", "history", "milestone", "record breaking"],
-  },
-  {
-    title: "Africa's Biggest",
-    path: "/records/africas-biggest",
-    section: "Records",
-    description: "Africa's biggest artists by Billboard and Spotify — Burna Boy in context.",
-    keywords: ["africas biggest", "wizkid", "tems", "rema", "tyla", "asake", "davido", "afrobeats", "most streamed african artist", "highest charting african album", "spotify album chart", "spotify top artists chart", "days on spotify chart", "500 million streams", "500m songs", "compare"],
   },
   {
     title: "By the Numbers",

@@ -38,6 +38,7 @@ import { TOURS_EDITED_ON } from "./tours";
 import { WORLD_CUP_OPENING_ON } from "./liveMoments";
 import { REVENUE_READ_ON } from "../lib/revenueSource";
 import type { ProvDate } from "../lib/provenance";
+import { siteHref } from "../lib/faveiqMove";
 
 // The two worldwide charts sit in the same table as the national ones, so the
 // national count is the total minus whatever peaked at No. 1 on a global chart.
@@ -103,14 +104,14 @@ export const stats: {
   { num: "$30.46M", label: "Highest-grossing African tour", sub: "the I Told Them… Tour — a world record for an African act", href: "/records/tours", big: true, freshness: "hand", date: { label: "Read", day: REVENUE_READ_ON } },
   { num: "$6.15M", label: "Biggest concert by an African artist", sub: "London Stadium, June 2024 — 58,973 fans", href: "/records/tours", freshness: "hand", date: { label: "Read", day: REVENUE_READ_ON } },
   { num: `${BURNA_HOT_100_ENTRIES}`, label: "Billboard Hot 100 entries", sub: "the most by any African artist, and on the chart six years running", href: "/records/firsts", freshness: "hand", date: { label: "Read", day: BURNA_HOT_100_ENTRIES_READ_ON } },
-  { num: BURNA_PEAK_LISTENERS, label: "Spotify monthly listeners, at peak", sub: "the first African artist ever to reach 60 million", href: "/records/africas-biggest", big: true, freshness: "fixed", date: { label: "Set", day: BURNA_PEAK_LISTENERS_SET_ON } },
+  { num: BURNA_PEAK_LISTENERS, label: "Spotify monthly listeners, at peak", sub: "the first African artist ever to reach 60 million", href: siteHref("/records/africas-biggest"), big: true, freshness: "fixed", date: { label: "Set", day: BURNA_PEAK_LISTENERS_SET_ON } },
   { num: spotifyTotalStreams, label: "Spotify streams, all-time", sub: "every song, lead and featured credits combined", href: "/music", freshness: "daily", date: { label: "Read", day: SPOTIFY_STREAMS_PUBLISHED_ON } },
   { num: youtubeTotalViews, label: "YouTube views, all-time", sub: "every video on his YouTube channel", href: "/records/firsts", freshness: "hand", date: { label: "Read", day: youtubeTotalViewsAsOf } },
   // One constant with the YouTube audience board on data/africasBiggest.ts, and
   // one name: that board and its source ("YouTube for Artists") say YouTube,
   // and this tile and the first said "YouTube Music" until 5 Oct 2026 (records-09).
-  { num: BURNA_YT_AUDIENCE, label: "YouTube monthly audience, at peak", sub: `first African artist ever past 900 million — set ${BURNA_YT_AUDIENCE_SET_ON_LONG}`, href: "/records/africas-biggest", freshness: "fixed", date: { label: "Set", day: BURNA_YT_AUDIENCE_SET_ON } },
-  { num: `No. ${spotifyGlobalRank}`, label: "Global rank by Spotify listeners", sub: "where he sits among every artist worldwide", href: "/records/africas-biggest", freshness: "daily", date: { label: "Read", day: SPOTIFY_RANK_READ_ON } },
+  { num: BURNA_YT_AUDIENCE, label: "YouTube monthly audience, at peak", sub: `first African artist ever past 900 million — set ${BURNA_YT_AUDIENCE_SET_ON_LONG}`, href: siteHref("/records/africas-biggest"), freshness: "fixed", date: { label: "Set", day: BURNA_YT_AUDIENCE_SET_ON } },
+  { num: `No. ${spotifyGlobalRank}`, label: "Global rank by Spotify listeners", sub: "where he sits among every artist worldwide", href: siteHref("/records/africas-biggest"), freshness: "daily", date: { label: "Read", day: SPOTIFY_RANK_READ_ON } },
   { num: "2B+", label: "UK streams", sub: "the first African artist to pass two billion", href: "/records/firsts", freshness: "fixed", date: { label: "Set", day: ukTwoBillion.date } },
   { num: `${performedCountryCount}`, label: "Countries performed in", sub: `live shows across ${regionCount} regions, on every continent but Antarctica`, href: "/records/tours/map", freshness: "hand", date: { label: "Updated", day: TOURS_EDITED_ON } },
   { num: `${albums.length}`, label: "Studio albums", sub: "from L.I.F.E (2013) to No Sign of Weakness (2025)", href: "/music", freshness: "fixed", date: { label: "Set", day: newestAlbumOn } },

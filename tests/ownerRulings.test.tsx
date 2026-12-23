@@ -26,6 +26,7 @@ import ArtistPage from "../app/afrobeats/[artist]/page";
 import CertificationsPage from "../app/certifications/page";
 import StatCardMaker from "../app/components/StatCardMaker";
 import MobileStatCards from "../app/components/MobileStatCards";
+import { movedTo } from "../app/lib/faveiqMove";
 import { COUNTRIES, certSources, certIssuerIn, allItems, certHistory } from "../app/data/certifications";
 import { allChartItems } from "../app/data/charts";
 import { ceremonies } from "../app/data/awards";
@@ -232,11 +233,12 @@ describe("the Spanish Dai Dai page has the English page's navigation", () => {
 
   it("has every outro link the English page has", () => {
     const outroHrefs = (src: string) =>
-      [...(src.match(/className=\{styles\.outroLinks\}>([\s\S]*?)<\/div>/)?.[1] ?? "").matchAll(/href=(?:"([^"]+)"|\{(\w+)\})/g)].map(
-        (m) => m[1] ?? m[2],
+      [...(src.match(/className=\{styles\.outroLinks\}>([\s\S]*?)<\/div>/)?.[1] ?? "").matchAll(/href=(?:"([^"]+)"|\{siteHref\("([^"]+)"\)\}|\{(\w+)\})/g)].map(
+        (m) => m[1] ?? (m[2] ? `siteHref(${m[2]})` : m[3]),
       );
     const en = outroHrefs(EN);
-    expect(en).toEqual(["/records/charts?song=Dai%20Dai", "/records/africas-biggest", "/music"]);
+    // Africa's Biggest moved to FaveIQ (23 Dec 2026): both editions link it through siteHref, straight to its new home.
+    expect(en).toEqual(["/records/charts?song=Dai%20Dai", "siteHref(/records/africas-biggest)", "/music"]);
     const es = outroHrefs(read("app/dai-dai/es/page.tsx"));
     for (const h of en) expect(es).toContain(h);
   });
@@ -341,6 +343,9 @@ describe("Talibans II carries one credit, Byron Messia's lead", () => {
   });
 });
 
+/** The stat cards' pages that moved to FaveIQ, by their old path (app/lib/faveiqMove.ts). */
+const MOVED_CARD_PAGES: Record<string, string> = { "/records/africas-biggest": movedTo("/records/africas-biggest")! };
+
 // ── 10. C-14: /share shares the stat's own page ────────────────────────────
 describe("/share links the chosen stat's own page", () => {
   const CARDS = [
@@ -352,10 +357,12 @@ describe("/share links the chosen stat's own page", () => {
       .map((a) => a.getAttribute("href") ?? "")
       .filter((h) => h.startsWith("https://x.com/intent/tweet") || h.startsWith("https://wa.me/"));
 
-  it("every real card's page is a plain path, so origin + href is a canonical URL", () => {
+  it("every real card's page is a plain path, so origin + href is a canonical URL, or the FaveIQ address its page moved to", () => {
     const cards = getStatCards();
     expect(cards.length).toBeGreaterThan(0);
-    for (const c of cards) expect(c.href, c.id).toMatch(/^\/[a-z0-9/-]*$/);
+    for (const c of cards) expect(c.href, c.id).toMatch(/^(?:\/[a-z0-9/-]*|https:\/\/faveiq\.com\/[a-z0-9/-]+)$/);
+    // A moved card's address is the one its old path moves to, never a third.
+    for (const c of cards.filter((each) => each.href.startsWith("https://"))) expect(Object.values(MOVED_CARD_PAGES), c.id).toContain(c.href);
     // /share passes the origin, not a finished URL.
     const src = read("app/share/page.tsx");
     expect(src).not.toContain("pageUrl=");
@@ -378,6 +385,15 @@ describe("/share links the chosen stat's own page", () => {
       // Shipped: every card shared https://burnaboystats.com/share.
       expect(url).not.toContain("burnaboystats.com/share");
       expect(url).not.toContain("?stat=");
+    }
+    // A card whose page moved to FaveIQ is shared at that address, as it is: never the origin in front of it.
+    const moved = { ...CARDS[0], id: "listeners", chip: "Listeners", href: MOVED_CARD_PAGES["/records/africas-biggest"] };
+    const again = render(<Comp cards={[moved]} verified="24 September 2026" origin="https://burnaboystats.com" />);
+    const shared = shareHrefs(again.container).map((h) => decodeURIComponent(h));
+    expect(shared).toHaveLength(2);
+    for (const url of shared) {
+      expect(url).toContain("https://faveiq.com/africas-biggest");
+      expect(url).not.toContain("burnaboystats.comhttps");
     }
   });
 });
