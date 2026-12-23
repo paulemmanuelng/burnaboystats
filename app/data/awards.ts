@@ -689,7 +689,7 @@ export const ceremonies: Ceremony[] = [
       // 2020: BellaNaija, https://www.bellanaija.com/2020/01/soundcity-mvp-2020-winners/;
       // https://soundcity.tv/who-will-be-crowned-african-artiste-of-the-year-soundcity-mvp-awards-festival-returns-january-11th-2020-see-nominees/.
       // Read 22 Dec 2026.
-      { year: 2020, category: "Listeners' Choice", work: "Kainama", won: false },
+      { year: 2020, category: "Listeners' Choice", work: "Kainama (Harmonize ft. Burna Boy & Diamond Platnumz)", won: false },
       { year: 2020, category: "Video of the Year", work: "Dangote", won: false },
       { year: 2023, category: "African Artiste of the Year", won: true },
       { year: 2023, category: "Song of the Year", work: "Last Last", won: false },
@@ -996,7 +996,7 @@ export const ceremonies: Ceremony[] = [
       { year: 2020, category: "Entertainer of the Year", won: false },
       { year: 2020, category: "Song of the Year", work: "Anybody", won: false },
       { year: 2020, category: "Best Collaboration", work: "Jerusalema (Remix) (Master KG ft. Burna Boy & Nomcebo Zikode)", won: false },
-      { year: 2020, category: "Best Music Video", work: "Kainama (Harmonize ft. Burna Boy)", won: false },
+      { year: 2020, category: "Best Music Video", work: "Kainama (Harmonize ft. Burna Boy & Diamond Platnumz)", won: false },
       // 2021: African Entertainment Awards USA (official winners), https://aeausa.net/winners/;
       // African Entertainment Awards USA (official nominees),
       // https://aeausa.net/press-release/7th-annual-african-entertainment-awards-usa-aeausa-2021-nomination-list/.

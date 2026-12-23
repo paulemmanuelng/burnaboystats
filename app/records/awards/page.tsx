@@ -5,7 +5,7 @@ import KeepExploring from "../../components/KeepExploring";
 import AwardExplorer from "../../components/AwardExplorer";
 import BreadcrumbBar from "../../components/BreadcrumbBar";
 import MobileAwards from "../../components/MobileAwards";
-import { totalWins, totalNominations, decidedNominations, pendingNominations, ceremonyCount, honours, honourCount, grammyWins, ceremonies, rankedCeremonies, DOCK_MAJORS, AWARDS_EDITED_MONTH } from "../../data/awards";
+import { totalWins, totalNominations, decidedNominations, pendingNominations, noResultNominations, ceremonyCount, honours, honourCount, grammyWins, ceremonies, rankedCeremonies, DOCK_MAJORS, AWARDS_EDITED_MONTH } from "../../data/awards";
 import { pageMetadata, CANONICAL_ORIGIN } from "../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -240,6 +240,9 @@ export default function AwardsPage() {
               each ceremony&apos;s results, last updated {AWARDS_EDITED_MONTH}; nominations are listed even where the
               award went elsewhere. Nominations at ceremonies still to be held stay listed
               as nominations until the results are confirmed.
+              {noResultNominations > 0
+                ? ` For ${noResultNominations} nominations no result was ever published: they count as nominations, and are left out of the percentage.`
+                : ""}
             </Provenance>
             <Link href="/records" className={`btn btnSecondary ${styles.back}`}>
               ← Career Records
