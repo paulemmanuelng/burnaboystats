@@ -63,6 +63,7 @@ import { BURNA_BOY_REAL_NAME, BURNA_BOY_SAME_AS, CANONICAL_ORIGIN } from "../seo
 import { coverFor } from "../covers";
 import { artAt } from "../artAt";
 import { routeDay } from "../routeStamps";
+import { PAGE_WORDS_ON } from "../../data/pageWordsOn";
 import type { CareerPart } from "../careerRecords";
 
 // ── Shared types (spec §3) ──────────────────────────────────────────────────
@@ -376,10 +377,19 @@ export function sourceRouteOf(faveiq: string): string {
   return faveiq;
 }
 
+/** Burna Boy's three pages take their figures' day from pages of this site that
+ *  don't carry FaveIQ's words (sourceRouteOf). So the day of those words is
+ *  added here, and new ones never date /certifications or /records/charts. */
+const BURNA_WORDS_ON: Readonly<Record<string, string>> = {
+  [artistHref(BURNA_SLUG)]: PAGE_WORDS_ON.artists,
+  [chartsHref(BURNA_SLUG)]: PAGE_WORDS_ON.charts,
+  [liveHref(BURNA_SLUG)]: PAGE_WORDS_ON.live,
+};
+
 /** A FaveIQ page's lastModified: the same evidence burnaboystats' sitemap
  *  dates the page it moves from with, or `fallback` where that page has none. */
 export const lastModifiedOf = (faveiq: string, fallback: string): string =>
-  routeDay(sourceRouteOf(faveiq)) ?? fallback;
+  newest([routeDay(sourceRouteOf(faveiq)) ?? fallback, BURNA_WORDS_ON[faveiq]]);
 
 // ── Small shared builders ───────────────────────────────────────────────────
 
