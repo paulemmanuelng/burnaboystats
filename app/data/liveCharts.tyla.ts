@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-22";
+  export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-22T23:12Z";
+  export const liveChartsBuiltAt = "2026-12-23T06:06Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify Albums","iTunes"];
@@ -153,16 +153,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 24,
-            "movement": -17
-          },
-          {
             "country": "MU",
             "name": "Mauritius",
-            "position": 34,
-            "movement": -5
+            "position": 36,
+            "movement": -6
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 38,
+            "movement": -27
           }
         ]
       },
@@ -194,14 +194,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 26,
-            "movement": -20
+            "position": 37,
+            "movement": -25
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 54,
-            "movement": -40
+            "position": 58,
+            "movement": -42
           }
         ]
       }
@@ -244,6 +244,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "IS IT",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 17,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "IS IT LOVE",
     "platforms": [
       {
@@ -273,7 +294,7 @@
           {
             "country": "PH",
             "name": "Philippines",
-            "position": 158,
+            "position": 200,
             "movement": null,
             "status": "new"
           }
