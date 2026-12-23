@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T05:17Z";
+  export const liveChartsBuiltAt = "2026-12-23T23:02Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","YouTube","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -62,41 +62,28 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 17,
-            "movement": 3
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 21,
             "movement": 0
           },
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 63,
-            "movement": -6
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 29,
+            "movement": -12
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 135,
-            "movement": null,
-            "status": "new"
+            "country": "LR",
+            "name": "Liberia",
+            "position": 50,
+            "movement": 13
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 187,
-            "movement": 9
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 193,
-            "movement": 1
+            "movement": 0
           }
         ]
       },
@@ -107,14 +94,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 20,
-            "movement": -3
+            "position": 22,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 51,
-            "movement": -1
+            "movement": 0
           }
         ]
       },
@@ -149,6 +136,19 @@
             "movement": 16
           }
         ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 44,
+            "movement": null,
+            "status": "new"
+          }
+        ]
       }
     ],
     "kind": "song",
@@ -159,21 +159,15 @@
     "title": "SHAKE IT TO THE MAX",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "AI",
-            "name": "Anguilla",
-            "position": 181,
+            "country": "KZ",
+            "name": "Kazakhstan",
+            "position": 29,
             "movement": null,
             "status": "new"
-          },
-          {
-            "country": "SC",
-            "name": "Seychelles",
-            "position": 190,
-            "movement": -3
           }
         ]
       }
@@ -192,8 +186,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 159,
-            "movement": -6
+            "position": 163,
+            "movement": -4
           }
         ]
       }

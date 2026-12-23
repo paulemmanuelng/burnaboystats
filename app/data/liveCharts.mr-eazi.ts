@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T05:17Z";
+  export const liveChartsBuiltAt = "2026-12-23T23:02Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","YouTube","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -64,14 +64,14 @@
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 10,
-            "movement": 1
+            "position": 19,
+            "movement": -9
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 26,
-            "movement": 5
+            "position": 27,
+            "movement": -1
           },
           {
             "country": "UG",
@@ -80,53 +80,47 @@
             "movement": 0
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 63,
-            "movement": 59
-          },
-          {
             "country": "KE",
             "name": "Kenya",
-            "position": 74,
-            "movement": -7
+            "position": 68,
+            "movement": 6
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 91,
-            "movement": -31
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 102,
-            "movement": -4
+            "country": "GM",
+            "name": "Gambia",
+            "position": 83,
+            "movement": -20
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 109,
-            "movement": -5
+            "position": 112,
+            "movement": -3
           },
           {
-            "country": "SC",
-            "name": "Seychelles",
-            "position": 151,
-            "movement": -74
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 156,
-            "movement": null,
-            "status": "new"
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 123,
+            "movement": -21
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 178,
-            "movement": -11
+            "position": 173,
+            "movement": 5
+          },
+          {
+            "country": "SC",
+            "name": "Seychelles",
+            "position": 186,
+            "movement": -35
+          },
+          {
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 192,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -137,7 +131,7 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 3,
+            "position": 4,
             "movement": -1
           },
           {
@@ -149,50 +143,50 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 11,
-            "movement": -5
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 18,
-            "movement": -3
+            "position": 12,
+            "movement": -1
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 19,
-            "movement": 0
+            "position": 18,
+            "movement": 1
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 20,
+            "movement": -2
           },
           {
             "country": "CM",
             "name": "Cameroon",
             "position": 25,
-            "movement": -2
+            "movement": 0
           },
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 32,
-            "movement": -3
+            "position": 39,
+            "movement": -7
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 72,
-            "movement": -9
+            "position": 78,
+            "movement": -6
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 92,
-            "movement": -9
+            "position": 84,
+            "movement": 8
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
             "position": 100,
-            "movement": -6
+            "movement": 0
           }
         ]
       },
@@ -203,8 +197,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 19,
-            "movement": 3
+            "position": 20,
+            "movement": -1
           }
         ]
       }
@@ -221,41 +215,28 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 17,
-            "movement": 3
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 21,
             "movement": 0
           },
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 63,
-            "movement": -6
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 29,
+            "movement": -12
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 135,
-            "movement": null,
-            "status": "new"
+            "country": "LR",
+            "name": "Liberia",
+            "position": 50,
+            "movement": 13
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 187,
-            "movement": 9
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 193,
-            "movement": 1
+            "movement": 0
           }
         ]
       },
@@ -266,14 +247,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 20,
-            "movement": -3
+            "position": 22,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 51,
-            "movement": -1
+            "movement": 0
           }
         ]
       },
@@ -304,8 +285,21 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 179,
-            "movement": 16
+            "position": 190,
+            "movement": -11
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 44,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -350,8 +344,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 64,
-            "movement": 4
+            "position": 74,
+            "movement": -10
           }
         ]
       }
@@ -359,27 +353,6 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/ef1cb84fc7b70a390d80af20768cf065/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Tellin Me Something",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 135,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/20b3ff2e3c43e3953da4dcd2dc56577a/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Nobody",
@@ -391,8 +364,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 155,
-            "movement": -5
+            "position": 147,
+            "movement": 8
           }
         ]
       }

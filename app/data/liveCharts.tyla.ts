@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T13:55Z";
+  export const liveChartsBuiltAt = "2026-12-23T23:02Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify Albums","iTunes"];
@@ -64,51 +64,36 @@
           {
             "country": "ZA",
             "name": "South Africa",
-            "position": 30,
-            "movement": 0
-          },
-          {
-            "country": "MV",
-            "name": "Maldives",
-            "position": 35,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 56,
-            "movement": -24
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 61,
-            "movement": 29
-          },
-          {
-            "country": "BW",
-            "name": "Botswana",
-            "position": 62,
-            "movement": -16
-          },
-          {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 123,
-            "movement": null,
-            "status": "new"
+            "position": 33,
+            "movement": -3
           },
           {
             "country": "LC",
             "name": "St. Lucia",
-            "position": 128,
-            "movement": null,
-            "status": "new"
+            "position": 40,
+            "movement": 88
           },
           {
-            "country": "UG",
-            "name": "Uganda",
+            "country": "BW",
+            "name": "Botswana",
+            "position": 50,
+            "movement": 12
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 52,
+            "movement": 4
+          },
+          {
+            "country": "NA",
+            "name": "Namibia",
+            "position": 71,
+            "movement": -10
+          },
+          {
+            "country": "MW",
+            "name": "Malawi",
             "position": 129,
             "movement": null,
             "status": "new"
@@ -116,15 +101,27 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 140,
-            "movement": null,
-            "status": "new"
+            "position": 146,
+            "movement": -6
           },
           {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 186,
-            "movement": -25
+            "country": "MV",
+            "name": "Maldives",
+            "position": 155,
+            "movement": -120
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 160,
+            "movement": -31
+          },
+          {
+            "country": "QA",
+            "name": "Qatar",
+            "position": 181,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -149,40 +146,32 @@
     "title": "Water",
     "platforms": [
       {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "FM",
-            "name": "Micronesia",
-            "position": 25,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BN",
-            "name": "Brunei Darussalam",
-            "position": 43,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
         "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
             "country": "MU",
             "name": "Mauritius",
-            "position": 39,
-            "movement": -9
+            "position": 45,
+            "movement": -11
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 43,
-            "movement": -23
+            "position": 49,
+            "movement": -25
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 11,
+            "movement": 14
           }
         ]
       }
@@ -201,14 +190,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 45,
-            "movement": -26
+            "position": 48,
+            "movement": -22
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 63,
-            "movement": -42
+            "position": 83,
+            "movement": -29
           }
         ]
       }
@@ -237,9 +226,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 135,
+            "country": "MU",
+            "name": "Mauritius",
+            "position": 148,
             "movement": null,
             "status": "new"
           }
@@ -249,6 +238,34 @@
     "kind": "album",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/65d6063121e97ede49869ceedc250875/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "TYLA",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "MR",
+            "name": "Mauritania",
+            "position": 99,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "QA",
+            "name": "Qatar",
+            "position": 190,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b246276eba02e22c9e08605924395480/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "THAT GIRL",
@@ -281,7 +298,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 22,
+            "position": 27,
             "movement": null,
             "status": "new"
           }
@@ -332,26 +349,6 @@
     "kind": "song",
     "firstSeen": "2026-11-24",
     "cover": "https://cdn-images.dzcdn.net/images/cover/5abac68deeb720d1aaea68ae179608df/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "WWP - Single",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TC",
-            "name": "Turks and Caicos",
-            "position": 180,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-22"
   }
 ];
   

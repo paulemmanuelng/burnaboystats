@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T05:17Z";
+  export const liveChartsBuiltAt = "2026-12-23T23:03Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","iTunes"];
@@ -64,38 +64,38 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 47,
-            "movement": 9
+            "position": 49,
+            "movement": -2
           },
           {
             "country": "UG",
             "name": "Uganda",
             "position": 65,
-            "movement": -5
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 81,
-            "movement": 67
+            "movement": 0
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 109,
-            "movement": 52
+            "position": 101,
+            "movement": 8
           },
           {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 145,
-            "movement": -76
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 104,
+            "movement": -23
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 162,
-            "movement": 15
+            "position": 121,
+            "movement": 41
+          },
+          {
+            "country": "MW",
+            "name": "Malawi",
+            "position": 122,
+            "movement": 23
           }
         ]
       },
@@ -106,14 +106,14 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 129,
-            "movement": -1
+            "position": 131,
+            "movement": -2
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 130,
-            "movement": 6
+            "position": 131,
+            "movement": -1
           }
         ]
       }
@@ -126,20 +126,39 @@
     "title": "Party No Dey Stop",
     "platforms": [
       {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 116,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 159,
+            "movement": 30
+          }
+        ]
+      },
+      {
         "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 75,
-            "movement": -13
+            "position": 84,
+            "movement": -9
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 80,
-            "movement": -32
+            "position": 127,
+            "movement": -47
           }
         ]
       },
@@ -150,20 +169,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 133,
-            "movement": 7
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 189,
-            "movement": 5
+            "position": 182,
+            "movement": -49
           }
         ]
       }
@@ -182,14 +189,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 94,
-            "movement": 0
+            "position": 95,
+            "movement": -1
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 200,
-            "movement": -24
+            "position": 173,
+            "movement": 27
           }
         ]
       },
@@ -200,8 +207,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 115,
-            "movement": -12
+            "position": 100,
+            "movement": 15
           }
         ]
       }
@@ -209,39 +216,6 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Afro Pop, Vol. 1",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 173,
-            "movement": 15
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 174,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 176,
-            "movement": 3
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tequila Ever After",
@@ -265,8 +239,8 @@
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 165,
-            "movement": -115
+            "position": 167,
+            "movement": -2
           }
         ]
       }
@@ -274,6 +248,59 @@
     "kind": "album",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/e86ab7166b57a8cdbf56258f4a2c8ecb/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Afro Pop, Vol. 1",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 128,
+            "movement": 45
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 151,
+            "movement": 25
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Gold",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 137,
+            "movement": 31
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 188,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/c5a340518ae305efb378b995507e0b61/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Catch Me If You Can",
@@ -297,8 +324,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 188,
-            "movement": -78
+            "position": 196,
+            "movement": -75
           }
         ]
       }
@@ -317,8 +344,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 11,
-            "movement": -2
+            "position": 14,
+            "movement": -3
           }
         ]
       }
@@ -328,16 +355,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/f46a74caa65e77425ce587e5cfa480b4/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Pick Up",
+    "title": "Money In A Wheelbarrow",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 40,
+            "position": 168,
             "movement": null,
             "status": "new"
           }
@@ -346,7 +373,7 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/c5a340518ae305efb378b995507e0b61/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/70c8cf5b349c88995d2dc2f4f6f14b4c/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "High",
@@ -356,9 +383,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 165,
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 169,
             "movement": null,
             "status": "new"
           }
@@ -370,6 +397,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/05ba3ed47b0af042f38e49cb3789ec7c/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "PAMI",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 59,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Fuji Xtra",
     "platforms": [
       {
@@ -379,8 +427,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 165,
-            "movement": -1
+            "position": 118,
+            "movement": 47
           }
         ]
       }
@@ -388,27 +436,6 @@
     "kind": "album",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/0c0246810b0600a5ded873645d975b48/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Gold",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 168,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/c5a340518ae305efb378b995507e0b61/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Fuji",
@@ -420,8 +447,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 96,
-            "movement": -17
+            "position": 103,
+            "movement": -13
           }
         ]
       }

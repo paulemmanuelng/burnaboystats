@@ -686,32 +686,37 @@
  },
  "ckay": {
   "spotify": "048LktY5zMnakWq7PTtFrz",
-  "updated": "2026-12-21",
-  "total": 3159809710,
+  "updated": "2026-12-22",
+  "total": 3160899194,
   "songs": [
    {
     "id": "2Xr1dTzJee307rmrkt8c0g",
     "title": "love nwantiti (ah ah ah)",
-    "streams": 1100283099
+    "streams": 1100621778
    },
    {
     "id": "4gvrJnKCKIPiacNsWVQwEU",
     "title": "love nwantiti (feat. Dj Yo! & AX'EL) - Remix",
-    "streams": 753687027
+    "streams": 753859426
    },
    {
     "id": "6bW7YnPQQffit1iwule5Vv",
     "title": "emiliana",
-    "streams": 329814362
+    "streams": 329906436
    },
    {
     "id": "1EYeZGTMCjV7uVey5fNWXM",
     "title": "love nwantiti (feat. ElGrande Toto) - North African Remix",
-    "streams": 213202244
+    "streams": 213284397
    }
   ],
   "totals": {
-   "2026-12-21": 3159809710
+   "2026-12-21": 3159809710,
+   "2026-12-22": 3160899194
+  },
+  "paired": {
+   "day": "2026-12-22",
+   "total": 3160899194
   }
  },
  "black-sherif": {
