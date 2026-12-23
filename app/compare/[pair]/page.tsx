@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CompareView } from "../page";
 import { pageMetadata } from "../../lib/seo";
 import { allPairs, canonicalPair, pairCopy, pairSlug, parsePair } from "../../lib/comparePairs";
+import { pairWords } from "../../lib/pairFaqs";
 
 /**
  * /compare/<a>-vs-<b> — the compare page with both artists filled, as a page
@@ -29,9 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   if (!parsed) notFound();
   const [a, b] = canonicalPair(parsed[0], parsed[1]);
   const copy = pairCopy(a, b);
+  const { title, description } = pairWords(a, b) ?? copy;
   return pageMetadata({
-    title: copy.title,
-    description: copy.description,
+    title,
+    description,
     path: `/compare/${pairSlug(a, b)}`,
     shareTitle: `${a.name} vs ${b.name}`,
     shareDescription: copy.sub,

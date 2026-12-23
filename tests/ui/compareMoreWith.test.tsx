@@ -20,6 +20,8 @@ vi.mock("next/link", () => ({
 import ComparePage from "../../app/compare/page";
 import PairPage from "../../app/compare/[pair]/page";
 import styles from "../../app/compare/compare.module.css";
+import { SEARCHED_PAIRS } from "../../app/data/searchedPairs";
+import { compareView } from "../../app/lib/boardFeeds/compare";
 import { comparableArtists } from "../../app/lib/certUnits";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
 import { pickerArtists } from "../../app/lib/comparePicker";
@@ -28,14 +30,32 @@ import { pairStays, siteHref } from "../../app/lib/faveiqMove";
 
 /**
  * J2-7 with fixes 51 and 55f (design review 8 Oct 2026): above Next, one row
- * per side — "More with {X}", the first six of X's compare-with list in
- * picker order without the other side, then "All {n} pairs ↗" (n = the
- * roster less one) to X's own page, which carries the whole list. Nothing
- * folds. Every chip is a static pair page: no new query link (#464).
+ * per side — "More with {X}", six of X's other pairs, then "All {n} pairs ↗"
+ * (n = the roster less one) to X's own page, which carries the whole list.
+ * Nothing folds. Every chip is a static pair page: no new query link (#464).
  *
- * The six are rebuilt here from the picker's order and the pair pages'
- * canonical slugs, not read off compareWithLinks.
+ * Which six changed on 23 Dec 2026: at most three of the pairs people look up,
+ * then X's others in turn round the Board's order. They were the first six of
+ * that order, the same on every page, and many comparisons were on none.
+ *
+ * The six are rebuilt here from the list, the picker's order and the pair
+ * pages' canonical slugs, not read off moreWithLinks.
  */
+const sixFor = (x: string, other: string): string[] => {
+  const six: string[] = [];
+  for (const pair of SEARCHED_PAIRS) {
+    if (six.length === 3) break;
+    if (pair[0] === other || pair[1] === other) continue;
+    if (pair[0] === x) six.push(pair[1]);
+    if (pair[1] === x) six.push(pair[0]);
+  }
+  const board = pickerArtists().map((y) => y.slug);
+  for (let i = board.indexOf(other) + 1; six.length < 6 && i < board.indexOf(other) + board.length; i++) {
+    const next = board[i % board.length];
+    if (next !== x && next !== "burna-boy" && !six.includes(next)) six.push(next);
+  }
+  return six;
+};
 
 const CSS = readFileSync("app/compare/compare.module.css", "utf8");
 const root = (markup: string) => {
@@ -48,19 +68,24 @@ const pairPage = async (slug: string) => root(renderToStaticMarkup(await PairPag
 const query = async (sp: Record<string, string>) => root(renderToStaticMarkup(await ComparePage({ searchParams: Promise.resolve(sp) })));
 const at = (w: number) => (m: string | null) => m === null || (/max-width: 900px/.test(m) ? w <= 900 : /min-width: 901px/.test(m) ? w > 900 : false);
 
+/** The row's link to all the pairs: the last one, after any link to the artist's certifications. */
+const allPairsLink = (row: Element) => [...row.querySelectorAll(`a.${styles.allPairs}`)].find((a) => /^All \d+ pairs ↗$/.test(norm(a.textContent)))!;
+
 describe("More with {A} and More with {B}, above Next", () => {
-  it("Burna Boy vs Wizkid: six each, in picker order, then All 19 pairs ↗ to each artist's page", async () => {
+  it("Burna Boy vs Wizkid: six each, the pairs people look up first, then All {n} pairs ↗ to each artist's page", async () => {
     const page = await pairPage("burna-boy-vs-wizkid");
     const rows = [...page.querySelectorAll(`nav.${styles.moreWith}`)];
     expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual(["More pairs with Burna Boy", "More pairs with Wizkid"]);
     expect(rows.map((r) => norm(r.querySelector("h2")?.textContent))).toEqual(["More with Burna Boy", "More with Wizkid"]);
-    // Read on 14 Oct 2026 (the picker's order is by certifications held); since
-    // 18 Dec 2026 Tyla (81) holds one more than Tems (80), so she comes first.
-    expect(rows.map((r) => [...r.querySelectorAll(`li a`)].map((a) => norm(a.textContent)))).toEqual([
-      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tyla", "vs Tems"],
-      ["vs Seyi Vibez", "vs Davido", "vs Rema", "vs Asake", "vs Tyla", "vs Tems"],
-    ]);
-    const all = rows.map((r) => r.querySelector(`a.${styles.allPairs}`)!);
+    // Read off the list on 23 Dec 2026: two of his pairs people look up, his pair with Wizkid out; three of Wizkid's.
+    const chips = rows.map((r) => [...r.querySelectorAll(`li a`)].map((a) => norm(a.textContent)));
+    expect(chips.map((c) => c.length)).toEqual([6, 6]);
+    expect(chips[0].slice(0, 2)).toEqual(["vs Rema", "vs Asake"]);
+    expect(chips[1].slice(0, 3)).toEqual(["vs Davido", "vs Rema", "vs Seyi Vibez"]);
+    // The rest take turns down the Board from the artist after the other side: Burna Boy's row never names him, nor does Wizkid's.
+    const name = (slug: string) => comparableArtists.find((x) => x.slug === slug)!.name;
+    expect(chips).toEqual([sixFor("burna-boy", "wizkid"), sixFor("wizkid", "burna-boy")].map((six) => six.map((slug) => `vs ${name(slug)}`)));
+    const all = rows.map(allPairsLink);
     expect(all.map((a) => norm(a.textContent))).toEqual([`All ${comparableArtists.length - 1} pairs ↗`, `All ${comparableArtists.length - 1} pairs ↗`]);
     // Wizkid's board page moved to FaveIQ on launch day (S2); his stays here.
     expect(all.map((a) => a.getAttribute("href"))).toEqual(["/certifications", "https://faveiq.com/afrobeats/wizkid"]);
@@ -73,7 +98,7 @@ describe("More with {A} and More with {B}, above Next", () => {
     }
   });
 
-  it("on every 10th pair: the six are the picker's first six without the other side, each a static pair page, none the pair on screen", async () => {
+  it("on every 10th pair: three looked-up pairs at most, then the rest in turn, each a static pair page, none the pair on screen; the feed sends the same six first", async () => {
     const pairs = allPairs().filter((_, i) => i % 10 === 0);
     for (const [a, b] of pairs) {
       const slug = pairSlug(a, b);
@@ -81,9 +106,9 @@ describe("More with {A} and More with {B}, above Next", () => {
       const rows = [...page.querySelectorAll(`nav.${styles.moreWith}`)];
       expect(rows.length, slug).toBe(2);
       for (const [x, other, row] of [[a, b, rows[0]], [b, a, rows[1]]] as const) {
-        const want = pickerArtists(x.slug)
-          .filter((y) => y.slug !== other.slug)
-          .slice(0, 6)
+        const six = sixFor(x.slug, other.slug);
+        const want = six
+          .map((y) => comparableArtists.find((z) => z.slug === y)!)
           // A page that stays (Burna Boy's pairs) links the moved pairs on
           // FaveIQ since launch day (S2); a moved page keeps its links.
           .map((y) => (pairStays(slug) ? siteHref : (h: string) => h)(`/compare/${pairSlug(x, y)}`));
@@ -91,12 +116,41 @@ describe("More with {A} and More with {B}, above Next", () => {
         expect(got, `${slug} · ${x.name}`).toEqual(want);
         expect(got, slug).not.toContain(`/compare/${slug}`);
         for (const h of got) expect(h, slug).not.toContain("?");
-        const allLink = row.querySelector(`a.${styles.allPairs}`)!;
+        // FaveIQ draws the first six the feed sends; the feed still sends every other pair of theirs, once.
+        const sent = compareView({ a: a.slug, b: b.slug }, { path: `/compare/${slug}` }).more![x.slug === a.slug ? "a" : "b"];
+        expect(sent.links.slice(0, 6).map((l) => l.slug), `${slug} · ${x.name}`).toEqual(six);
+        expect(sent.links.map((l) => l.slug).sort(), `${slug} · ${x.name}`).toEqual(pickerArtists(x.slug).map((y) => y.slug).filter((y) => y !== other.slug).sort());
+        expect(sent.total, slug).toBe(comparableArtists.length - 1);
+        const allLink = allPairsLink(row);
         expect(allLink.getAttribute("href"), slug).toBe((pairStays(slug) ? siteHref : (h: string) => h)(x.href));
         expect(norm(allLink.textContent), slug).toBe(`All ${pickerArtists(x.slug).length} pairs ↗`);
         expect(pickerArtists(x.slug).length).toBe(comparableArtists.length - 1);
       }
     }
+  }, 60000);
+
+  it("each of Burna Boy's pairs links the other artist's certifications, by name, before All {n} pairs ↗", async () => {
+    const his = allPairs().filter((p) => p.some((x) => x.slug === "burna-boy"));
+    expect(his.length).toBe(comparableArtists.length - 1);
+    for (const [a, b] of his) {
+      const slug = pairSlug(a, b);
+      const rows = [...(await pairPage(slug)).querySelectorAll(`nav.${styles.moreWith}`)];
+      for (const [x, row] of [[a, rows[0]], [b, rows[1]]] as const) {
+        const drawn = [...row.querySelectorAll(`a.${styles.allPairs}`)];
+        // One box holds them, so on a narrow laptop both go to the next line, never the last one alone under the label.
+        for (const link of drawn) expect(link.parentElement!.className, `${slug} · ${x.name}`).toBe(styles.moreLinks);
+        const links = drawn.map((l) => [norm(l.textContent), l.getAttribute("href")]);
+        const pairs = [`All ${comparableArtists.length - 1} pairs ↗`, siteHref(x.href)];
+        // His own certifications are on this site, one press away in every menu.
+        expect(links, `${slug} · ${x.name}`).toEqual(
+          x.slug === "burna-boy" ? [pairs] : [[`All ${x.name} certifications ↗`, `https://faveiq.com/afrobeats/${x.slug}`], pairs],
+        );
+      }
+    }
+    // A pair that moved keeps the one link: its page is FaveIQ's.
+    const moved = await pairPage("wizkid-vs-davido");
+    expect(moved.querySelectorAll(`nav.${styles.moreWith} a.${styles.allPairs}`).length).toBe(2);
+    expect(moved.textContent).not.toMatch(/All \S.* certifications/);
   }, 60000);
 
   it("only a pair view carries them", async () => {
@@ -119,6 +173,14 @@ describe("More with {A} and More with {B}, above Next", () => {
     for (const r of rules(CSS).filter((x) => /\.(moreWith|moreWithHead|moreChips)\b/.test(x.selector))) expect(r.body, r.selector).not.toMatch(/--gold/);
     expect(parseFloat(winning(CSS, ".chip", "min-height", at(390)) ?? "0")).toBeGreaterThanOrEqual(44);
     expect(parseFloat(winning(CSS, ".allPairs", "min-height", at(390)) ?? "0")).toBeGreaterThanOrEqual(44);
+    // Two links side by side on the phone, whose row is a plain block: the first keeps the row's own gap from the second.
+    expect(winning(CSS, ".moreWith", "display", at(390))).toBe("block");
+    expect(winning(CSS, ".allPairs:not(:last-child)", "margin-right", at(390))).toBe("16px");
+    expect(winning(CSS, ".moreWith", "gap", at(1440))).toBe("10px 16px");
+    // On a computer they move as one, with that same gap; the phone's row places each link itself.
+    expect(winning(CSS, ".moreLinks", "display", at(1440))).toBe("flex");
+    expect(winning(CSS, ".moreLinks", "gap", at(1440))).toBe("16px");
+    expect(winning(CSS, ".moreLinks", "display", at(390))).toBe("contents");
   });
 });
 

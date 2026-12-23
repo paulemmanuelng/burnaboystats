@@ -1,8 +1,9 @@
 import { compareView, type CompareViewOut } from "./boardFeeds/compare";
 import { certCountryCodes, countrySlug, priceCountry, type CountryRecord } from "./certCountry";
-import { comparableArtists, type ComparableArtist } from "./certUnits";
+import { artistBySlug, comparableArtists, type ComparableArtist } from "./certUnits";
 import { allPairs } from "./comparePairs";
 import { comparisonKey } from "./pageDates";
+import { answersFor, measuresOf, pairSideOf } from "./pairFaqs";
 
 /**
  * THE RECIPE: which figures a comparison, a country page and an artist's
@@ -76,12 +77,23 @@ const line = (l: Line | null) =>
     notCounted: l.notCounted ? [l.notCounted.plaques, titled(l.notCounted.top)] : null,
   };
 
+/** What a comparison's answers count: certifications, units, No. 1s, chart
+ *  entries and award wins, for both artists. Not their streams, which move
+ *  every day. Nothing for a comparison that answers nothing. */
+const answered = (a: string, b: string) => {
+  const [x, y] = [artistBySlug(a)!, artistBySlug(b)!];
+  if (!answersFor(x, y)) return {};
+  const counts = measuresOf(pairSideOf(x), pairSideOf(y)).filter((m) => m.id !== "streams");
+  return { answered: counts.map((m) => [m.id, m.a, m.b]) };
+};
+
 /** What /compare/<a>-vs-<b> prints: both totals, Nigeria's line, every row of
- *  the table and what is folded under it. */
+ *  the table, what is folded under it, and what its answers count. */
 export function comparisonFigures(a: string, b: string) {
   const [first, second] = [a, b].sort();
   const view = compareView({ a: first, b: second });
   return {
+    ...answered(first, second),
     nigeriaCounted: view.state.includeNigeria,
     a: side(view.sides.a!),
     b: side(view.sides.b!),

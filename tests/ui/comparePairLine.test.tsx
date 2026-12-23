@@ -33,6 +33,10 @@ import { winning } from "../fixtures/cssRules";
  * lower "more", equal "Both hold {n}". The second clause says whose
  * certifications are worth more units. The site's noun is "certifications"
  * (Copy 2, B-10), so the sentence says so.
+ *
+ * Since 23 Dec 2026 it says what it leaves out: "Outside Nigeria" while
+ * Nigeria is counted on its own line, "as lead artist" while guest
+ * appearances are off, and neither when both are in.
  */
 
 const root = (markup: string) => {
@@ -52,11 +56,12 @@ const held = (aSlug: string, bSlug: string, view: { ng?: boolean; feat?: boolean
   const includeNigeria = view.ng ?? nigeriaDefault(a, b, includeFeatures).on;
   const pa = priceArtist(a, { includeNigeria, includeFeatures });
   const pb = priceArtist(b, { includeNigeria, includeFeatures });
-  return { a: pa.pricedPlaques + pa.excludedPlaques, b: pb.pricedPlaques + pb.excludedPlaques, ta: pa.total, tb: pb.total };
+  return { a: pa.pricedPlaques + pa.excludedPlaques, b: pb.pricedPlaques + pb.excludedPlaques, ta: pa.total, tb: pb.total, includeNigeria, includeFeatures };
 };
 
 describe("the rule (synthetic counts)", () => {
-  const at = (plaquesA: number, plaquesB: number, totalA = 10, totalB = 5) => pairLine({ nameA: "A", nameB: "B", plaquesA, plaquesB, totalA, totalB });
+  const all = { includeNigeria: true, includeFeatures: true };
+  const at = (plaquesA: number, plaquesB: number, totalA = 10, totalB = 5, view = all) => pairLine({ nameA: "A", nameB: "B", plaquesA, plaquesB, totalA, totalB, ...view });
 
   it("the band edges are whole-number comparisons", () => {
     expect(at(39, 20)).toBe("A holds twice the certifications (39 vs 20), and they are worth more units."); // 1.95
@@ -77,7 +82,7 @@ describe("the rule (synthetic counts)", () => {
     // A tenth below ten, as the verdict prints it ("a floor 3.0× the size").
     expect(at(30, 10, 5, 9)).toBe("A holds 3.0× the certifications (30 vs 10); B's are worth more units.");
     expect(at(30, 10, 9, 9)).toBe("A holds 3.0× the certifications (30 vs 10); their units are level.");
-    expect(pairLine({ nameA: "Tems", nameB: "A", plaquesA: 4, plaquesB: 10, totalA: 9, totalB: 1 })).toBe("A holds 2.5× the certifications (10 vs 4); Tems' are worth more units.");
+    expect(pairLine({ nameA: "Tems", nameB: "A", plaquesA: 4, plaquesB: 10, totalA: 9, totalB: 1, ...all })).toBe("A holds 2.5× the certifications (10 vs 4); Tems' are worth more units.");
   });
 
   it("equal counts: both hold n, then whose units lead", () => {
@@ -88,6 +93,27 @@ describe("the rule (synthetic counts)", () => {
 
   it("a side holding none is 'more', never an infinite ratio", () => {
     expect(at(5, 0)).toBe("A holds more certifications (5 vs 0), and they are worth more units.");
+  });
+
+  it("says what the counts leave out: Nigeria first, guest appearances after the certifications", () => {
+    const apart = { includeNigeria: false, includeFeatures: true };
+    expect(at(51, 9, 10, 5, apart)).toBe("Outside Nigeria, A holds 5.7× the certifications (51 vs 9), and they are worth more units.");
+    expect(at(19, 20, 10, 5, apart)).toBe("Outside Nigeria, B holds more certifications (20 vs 19); A's are worth more units.");
+    expect(at(19, 19, 2, 2, apart)).toBe("Outside Nigeria, both hold 19 certifications; their units are level.");
+    const leads = { includeNigeria: true, includeFeatures: false };
+    expect(at(40, 20, 10, 5, leads)).toBe("A holds twice the certifications as lead artist (40 vs 20), and they are worth more units.");
+    expect(at(1, 1, 2, 1, leads)).toBe("Both hold 1 certification as lead artist; A's are worth more units.");
+    const both = { includeNigeria: false, includeFeatures: false };
+    expect(at(30, 10, 5, 9, both)).toBe("Outside Nigeria, A holds 3.0× the certifications as lead artist (30 vs 10); B's are worth more units.");
+    expect(at(1, 1, 2, 1, both)).toBe("Outside Nigeria, both hold 1 certification as lead artist; A's are worth more units.");
+  });
+
+  it("negative control: the line until 23 Dec 2026 gave Rema's 51 outside Nigeria as if it were all of his", () => {
+    // faveiq.com/afrobeats/compare/rema-vs-asake, 21 Dec 2026: he holds 89, Asake 82.
+    const live = "Rema holds 5.7× the certifications (51 vs 9), and they are worth more units.";
+    const line = pairLine({ nameA: "Rema", nameB: "Asake", plaquesA: 51, plaquesB: 9, totalA: 2, totalB: 1, includeNigeria: false, includeFeatures: true });
+    expect(line).not.toBe(live);
+    expect(line).toBe(`Outside Nigeria, ${live}`);
   });
 });
 
@@ -107,7 +133,10 @@ describe("the line on the pages", () => {
     ];
     for (const [label, page, a, b, view] of cases) {
       const h = held(a, b, view);
-      expect(lineOf(page), label).toBe(pairLine({ nameA: artistBySlug(a)!.name, nameB: artistBySlug(b)!.name, plaquesA: h.a, plaquesB: h.b, totalA: h.ta, totalB: h.tb }));
+      const { includeNigeria, includeFeatures } = h;
+      expect(lineOf(page), label).toBe(pairLine({ nameA: artistBySlug(a)!.name, nameB: artistBySlug(b)!.name, plaquesA: h.a, plaquesB: h.b, totalA: h.ta, totalB: h.tb, includeNigeria, includeFeatures }));
+      expect(lineOf(page)!.startsWith("Outside Nigeria, "), label).toBe(!includeNigeria);
+      expect(lineOf(page)!.includes(" as lead artist"), label).toBe(!includeFeatures);
     }
     // The switches reach the line: each changes what Burna Boy vs Wizkid counts.
     const base = held("burna-boy", "wizkid");
@@ -123,8 +152,9 @@ describe("the line on the pages", () => {
       const line = lineOf(page)!;
       const h = held(a.slug, b.slug);
       const [more, fewer] = h.a >= h.b ? [h.a, h.b] : [h.b, h.a];
-      expect(line, pairSlug(a, b)).toContain(h.a === h.b ? `Both hold ${h.a.toLocaleString("en-US")} ` : `(${more.toLocaleString("en-US")} vs ${fewer.toLocaleString("en-US")})`);
-      expect(line).toBe(pairLine({ nameA: a.name, nameB: b.name, plaquesA: h.a, plaquesB: h.b, totalA: h.ta, totalB: h.tb }));
+      expect(line, pairSlug(a, b)).toContain(h.a === h.b ? `oth hold ${h.a.toLocaleString("en-US")} ` : `(${more.toLocaleString("en-US")} vs ${fewer.toLocaleString("en-US")})`);
+      expect(line).toBe(pairLine({ nameA: a.name, nameB: b.name, plaquesA: h.a, plaquesB: h.b, totalA: h.ta, totalB: h.tb, includeNigeria: h.includeNigeria, includeFeatures: h.includeFeatures }));
+      expect(line.startsWith("Outside Nigeria, "), pairSlug(a, b)).toBe(!h.includeNigeria);
       expect(page.querySelector("h1")!.nextElementSibling?.classList.contains(styles.pairLine), pairSlug(a, b)).toBe(true);
       expect(page.querySelector(`.${styles.lede}`), pairSlug(a, b)).toBeNull();
       expect(line).not.toMatch(/\bplaques?\b|\bawards?\b/);

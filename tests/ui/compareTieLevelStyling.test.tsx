@@ -68,8 +68,9 @@ describe("a tie styles neither side as the leader", () => {
   it("Black Sherif vs Tiwa Savage, featured off and Nigeria separated: both at 0, both styled the same", async () => {
     const { sides, diff } = head(await page(TIE));
 
-    // The premise: this is the tie the live page showed.
-    expect(diff).toBe("Level — both at least 0 certified units.");
+    // The premise: this is the tie the live page showed. Since 23 Dec 2026 the
+    // line says the totals leave Nigeria out.
+    expect(diff).toBe("Level — both at least 0 certified units outside Nigeria.");
     expect(sides.map((s) => s.figure)).toEqual(["0", "0"]);
 
     expect(sides.map(behind)).toEqual([

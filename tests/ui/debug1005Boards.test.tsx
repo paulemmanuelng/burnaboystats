@@ -274,7 +274,7 @@ describe("the pair pages", () => {
 
   it("compareA-15: Seyi Vibez vs Black Sherif, Nigeria separated, says it once", async () => {
     const t = text(await compare({ a: "seyi-vibez", b: "black-sherif", ng: "0" }));
-    expect(t).toContain("Level — both at least 0 certified units.");
+    expect(t).toContain("Level — both at least 0 certified units outside Nigeria.");
     expect(t).not.toContain("Neither holds a certification outside Nigeria; include it to compare them.");
     expect(t).toContain("Neither Seyi Vibez nor Black Sherif holds a certification outside Nigeria — include Nigeria to compare them.");
   });

@@ -18,8 +18,9 @@ import { countryMeta, pageStamp } from "../../data/afrobeats";
 import { CERT_PROGRAMS, CERT_THRESHOLDS, type CertFormat, type TierUnits } from "../../data/certThresholds";
 import { numberWord } from "../homeData";
 import { PICKER_FOLD, fold, pickerArtists, pickerReleases, plaqueCount } from "../comparePicker";
-import { canonicalPair, compareWithLinks, featuredPairs, pairCopy, pairSlug } from "../comparePairs";
+import { canonicalPair, compareWithLinks, featuredPairs, moreWithLinks, pairCopy, pairSlug } from "../comparePairs";
 import { pairLine } from "../comparePairLine";
+import { pairWords, type PairWords } from "../pairFaqs";
 import { rereadClause, withLatestRead } from "../boardCadence";
 import { comparisonDay, countryDay, countryIndexDay } from "../pageDates";
 import { joinListed, listedOnly, marketSummary, summaryWords } from "../compareSummary";
@@ -48,6 +49,7 @@ import {
   countryBoards,
   countryCopy,
   countryFromSlug,
+  countryLead,
   countryIndexCopy,
   countrySlug,
   marketLeader,
@@ -629,7 +631,12 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
         : to(pairPath)
       : to("/compare");
 
-  const seo: Seo = (() => {
+  // The two questions a comparison answers, and the title and description that
+  // promise the first. Its own address only: with a switch thrown, the table
+  // shows other figures than the ones they give.
+  const asked = served.pairTitle && pairView ? pairWords(a!, b!) : null;
+
+  const seo: Seo & Partial<Pick<PairWords, "withoutBillboard">> = (() => {
     if (countryMode) {
       if (!countryCode) {
         const i = countryIndexCopy();
@@ -651,8 +658,9 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
     if (pair) {
       const copy = pairCopy(a!, b!);
       return {
-        title: copy.title,
-        description: copy.description,
+        title: (asked ?? copy).title,
+        description: (asked ?? copy).description,
+        ...(asked ? { withoutBillboard: asked.withoutBillboard } : {}),
         shareTitle: copy.title,
         shareDescription: copy.sub,
         noindex: false,
@@ -718,12 +726,12 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
     : countryBoard
       ? countryBoard.counted
         ? {
-            before: `Every certification the ${roster} artists hold in ${countryBoard.inSentence}, priced at ${pricingPhrase(countryBoard, "own published threshold")} and ranked. Each figure is a floor — a certification says `,
+            before: `${countryLead(countryBoard, roster)} Every certification the ${roster} artists hold in ${countryBoard.inSentence}, priced at ${pricingPhrase(countryBoard, "own published threshold")} and ranked. Each figure is a floor — a certification says `,
             em: "at least",
             after: ", never what a record sold.",
           }
         : {
-            before: `Every certification the ${roster} artists hold in ${countryBoard.inSentence}. ${countryBoard.body} publishes no unit threshold, so these certifications are listed here and never summed — each is real, the scale is not published.`,
+            before: `${countryLead(countryBoard, roster)} Every certification the ${roster} artists hold in ${countryBoard.inSentence}. ${countryBoard.body} publishes no unit threshold, so these certifications are listed here and never summed — each is real, the scale is not published.`,
             em: null,
             after: "",
           }
@@ -735,12 +743,14 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
           }
         : genericLede;
 
+  // The totals leave Nigeria out unless the reader brings it in, and the line says which.
+  const outside = ngOn ? "" : " outside Nigeria";
   const leadLine = ready
     ? tie
-      ? { strong: "Level", rest: ` — both at least ${fmt(totalA)} certified units.` }
+      ? { strong: "Level", rest: ` — both at least ${fmt(totalA)} certified units${outside}.` }
       : {
           strong: leadA ? nameA : nameB,
-          rest: ` leads by at least ${fmt(diff)} certified units${ratio && ratio >= 1.05 ? ` — a floor ${ratioWords(ratio)}× the size of ${trailing(leadA ? nameB : nameA)}` : ""}.`,
+          rest: ` leads by at least ${fmt(diff)} certified units${outside}${ratio && ratio >= 1.05 ? ` — a floor ${ratioWords(ratio)}× the size of ${trailing(leadA ? nameB : nameA)}` : ""}.`,
         }
     : null;
   const waiting =
@@ -785,14 +795,11 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
   };
 
   const ngToggle = href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" });
-  const showMore = (x: ComparableArtist, other: ComparableArtist) => {
-    const all = compareWithLinks(x.slug);
-    return {
-      links: all.filter((l) => l.slug !== other.slug).map((l) => ({ slug: l.slug, name: l.name, href: to(l.href) })),
-      total: all.length,
-      allHref: artistOf(x).href,
-    };
-  };
+  const showMore = (x: ComparableArtist, other: ComparableArtist) => ({
+    links: moreWithLinks(x.slug, other.slug).map((l) => ({ slug: l.slug, name: l.name, href: to(l.href) })),
+    total: compareWithLinks(x.slug).length,
+    allHref: artistOf(x).href,
+  });
 
   return {
     state: {
@@ -847,7 +854,7 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
     },
     words: {
       kicker: served.pairTitle ? "Certified units, compared" : "Afrobeats Board › Compare",
-      h1: served.pairTitle ?? (countryBoard ? `Certified units in ${countryBoard.inSentence}` : countryMode ? "Certified units by country" : "Certified units, compared"),
+      h1: served.pairTitle ?? (countryBoard ? `Afrobeats certifications in ${countryBoard.inSentence}` : countryMode ? "Certified units by country" : "Certified units, compared"),
       lede,
       pairLine:
         pairView && c
@@ -858,6 +865,8 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
               plaquesB: c.b.pricedPlaques + c.b.excludedPlaques,
               totalA: c.a.total,
               totalB: c.b.total,
+              includeNigeria: ngOn,
+              includeFeatures,
             })
           : null,
       coverage: `${scope}${registers}`,
@@ -928,6 +937,8 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
       : [],
     country: countryMode ? (countryCode ? countryBoardOut(countryCode, includeFeatures) : countryIndexOut(includeFeatures)) : null,
     share: pair ? (({ title, sub, totals, scope: s }) => ({ title, sub, totals: [totals[0], totals[1]], scope: s }))(pairCopy(a!, b!)) : null,
+    faqs: asked?.faqs ?? [],
+    ...(asked ? { faqLinks: asked.faqLinks } : {}),
   };
 }
 
