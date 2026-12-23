@@ -19,7 +19,7 @@ export const rugerCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2026-12-22", kind: "headline", status: "unconfirmed", event: "ICONIQ Fest: BlownBoy", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/article/concerts-to-attend-in-lagos-for-detty-december-2026/"]] },
+    { date: "2026-12-22", kind: "headline", event: "ICONIQ Fest: BlownBoy", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/ruger-lights-up-his-first-lagos-headline-concert-at-iconiq-fest-video/"]] },
     { date: "2026-09", kind: "festival", event: "Afro Plus Fest", venue: "Northwest Stadium", city: "Landover", c: "US", sources: [["The FADER", "https://www.thefader.com/2026/09/14/see-photos-from-afroplus-almost-rained-out-chaotic-weekend"], ["The Washington Informer", "https://www.washingtoninformer.com/?p=1254543"]] },
     { date: "2026-09", kind: "festival", status: "unconfirmed", event: "Odwira Festival concert", venue: "Superb Lounge", city: "Akropong", c: "GH", sources: [["Yen", "https://yen.com.gh/entertainment/celebrities/312619-ruger-arrives-ghana-odwira-festival-2026-concert-akropong-receives-royal-style-welcome/"]] },
     { date: "2026-08-01", kind: "guest", event: "Landlord Pakwao Concert (Gwamba)", venue: "Bingu National Stadium", city: "Lilongwe", c: "MW", sources: [["The Nation", "https://mwnation.com/nigerian-ruger-thrills-patrons/"], ["Malawi24", "https://malawi24.com/2026/06/12/gwamba-show-to-create-over-1500-jobs/"]] },
@@ -92,6 +92,7 @@ export const rugerCareer: Career = {
     { date: "2022-12-31", kind: "headline", event: "End of Year Party", venue: "Garden City Rooftop", city: "Kampala", c: "UG", headlined: true, sources: [["Sqoop", "https://www.sqoop.co.ug/202301/news/events/ruger-costa-titch-usher-kampala-into-new-year.html"], ["Matooke Republic", "https://www.matookerepublic.com/entertainment/20221202/costa-titch-ruger-to-light-up-the-garden-city-new-years-eve-party/"]] },
     { date: "2022-12-28", kind: "festival", event: "SoFire Festival", venue: "Wild Waters", city: "Mombasa", c: "KE", sources: [["Pulse Kenya", "https://pulselive.co.ke/entertainment/celebrities/stivo-simple-boy-was-forced-to-share-bed-with-2-women-in-mombasa/44mensf"], ["Mpasho", "https://www.mpasho.co.ke/exclusives/2023-01-05-stevo-simple-boy-discloses-promise-eric-omondi-allegedly-gave-him-before-so-fire-fest"]] },
     { date: "2022-12-24", kind: "guest", event: "Flytime Fest (Wizkid)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["African Folder", "https://africanfolder.com/5-epic-moments-at-the-flytime-fest-2022/"]] },
+    { date: "2022-12-22", kind: "festival", event: "Gbamgbaode Festival", venue: "Sugarland Beach, Goderich", city: "Freetown", c: "SL", headlined: true, sources: [["FAMBUL", "https://fambul.com/directory/gbamgbaodefestival"], ["Mina Bilkis", "https://www.minabilkis.com/post/top-7-things-to-do-in-freetown-in-december-2022"]] },
     { date: "2022-12-10", kind: "festival", event: "Clout Talk Concert: The Victory Lap", venue: "Wonderland, Eko Atlantic", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/events/clout-africa-thrills-lagos-with-sizzling-concert/"]] },
     { date: "2022-10-15", kind: "headline", event: "Ruger live in Juba", venue: "Nyakuron Cultural Centre", city: "Juba", c: "SS", sources: [["Eye Radio", "https://eyeradio.org/ruger-departs-to-nigeria-i-will-never-forget-this-day/"], ["Sqoop", "https://www.sqoop.co.ug/202311/four-one-one/jose-chameleone-ruger-perform-at-promoter-bol-abuk-and-wifes-lavish-wedding.html"]] },
     { date: "2022-10-08", kind: "headline", event: "Walker Town Concert", venue: "Kinoru Stadium", city: "Meru", c: "KE", headlined: true, sources: [["NotJustOk", "https://notjustok.com/uncategorized/eric-omondi-react-ruger-concert-meru-kenya-2/"], ["Uzalendo News", "https://uzalendonews.co.ke/ruger-shuts-down-kinoru-stadium/"], ["NTV Kenya", "https://ntvkenya.co.ke/arts-lifestyle/girlfriend-hitmaker-ruger-arrives-in-kenya-ahead-of-walker-town-concert-in-meru/"]] },
@@ -151,6 +152,7 @@ export const rugerCareer: Career = {
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2021-all-winners/"],
     notjustok5: ["NotJustOk", "https://notjustok.com/news/see-full-list-of-winners-at-the-afrimma-2021/"],
     aeausa5: ["African Entertainment Awards USA", "https://aeausa.net/press-release/7th-annual-african-entertainment-awards-usa-aeausa-2021-nomination-list/"],
+    duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-male-artist"],
   },
   awards: [
     {
@@ -269,6 +271,12 @@ export const rugerCareer: Career = {
       ceremony: "The Beatz Awards",
       results: [
         { year: 2021, category: "Songwriter of the Year", work: "Bounce", won: false, from: ["thebeatza"] },
+      ],
+    },
+    {
+      ceremony: "Dubai Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best International Male Artist", won: false, from: ["duma"] },
       ],
     },
   ],

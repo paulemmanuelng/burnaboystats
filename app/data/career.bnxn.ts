@@ -20,7 +20,8 @@ export const bnxnCareer: Career = {
   shows: [
     { date: "2026-12-29", kind: "guest", status: "upcoming", event: "Chiké Live in Concert", venue: "Eko Hotel & Suites", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2026/12/livewire-concert-december-takeover/"]] },
     { date: "2026-12-21", kind: "festival", status: "unconfirmed", event: "Elite Fest 2026", venue: "Balmoral Convention Centre, Federal Palace", city: "Lagos", c: "NG", sources: [["Arise News", "https://www.arise.tv/detty-december-lagos-concerts-and-festivals-to-look-out-for-this-december/"], ["Pulse Nigeria", "https://www.pulse.ng/story/lagos-detty-december-concerts-wizkid-davido-lineup-2026111412561866036"]] },
-    { date: "2026-12-19", kind: "headline", status: "unconfirmed", event: "Still In Charge (ICONIQ Fest 2.0)", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/article/concerts-to-attend-in-lagos-for-detty-december-2026/"], ["Legit.ng", "https://www.legit.ng/entertainment/music/1747112-iconiq-fest-20-returns-night-lagos-concert-abuja-show/"]] },
+    { date: "2026-12-20", kind: "guest", event: "FOLA: Cloud 9 (ICONIQ Fest)", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/fola-returns-the-favour-as-olamide-joins-him-at-cloud-9/"]] },
+    { date: "2026-12-19", kind: "headline", event: "ICONIQ Fest: The Captain, Still in Charge", venue: "The Lekki Coliseum", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/bnxn-brings-out-fola-to-open-iconiq-fest-in-lagos/"]] },
     { date: "2026-12-13", kind: "festival", event: "Blankets & Wine Kampala", venue: "Millennium Grounds, Lugogo", city: "Kampala", c: "UG", headlined: true, sources: [["Sqoop", "https://www.sqoop.co.ug/202612/news/events/music-fashion-and-bnxn-mark-blankets-wines-kampala-return.html"]] },
     { date: "2026-12-02", kind: "guest", event: "CAF Awards 2026", venue: "Wole Soyinka Centre for Culture and the Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["THISDAY", "https://www.thisdaylive.com/2026/12/05/caf-awards-nigeria-missing-on-podium-of-glory/"], ["The Star, on allAfrica", "https://allafrica.com/stories/202612040281.html"]] },
     { date: "2026-10-24", kind: "guest", status: "unconfirmed", event: "Asake: In God We Trust World Tour", venue: "Accor Arena", city: "Paris", c: "FR", sources: [["tooXclusive", "https://tooxclusive.com/news/bnxn-asake-in-god-we-trust-tour/"], ["NotJustOk", "https://notjustok.com/news/bnxn-set-to-join-asakes-in-god-we-trust-tour-as-supporting-act/"]] },
@@ -166,6 +167,7 @@ export const bnxnCareer: Career = {
     citypeopl: ["City People", "https://citypeopleonline.com/winners-emerge-at-2020-city-people-music-awards-full-list/"],
     citypeopl2: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     notjustok7: ["NotJustOk", "https://notjustok.com/news/naira-marley-rexxie-missing-as-headies-announces-2019-nominees-list/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -296,6 +298,12 @@ export const bnxnCareer: Career = {
       ceremony: "City People Music Awards",
       results: [
         { year: 2020, category: "Revelation of the Year", won: true, from: ["citypeopl", "citypeopl2"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Album Rollout of the Year", work: "The Game Needs Us", won: false, from: ["vistanom"] },
       ],
     },
   ],

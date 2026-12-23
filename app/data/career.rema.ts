@@ -22,6 +22,7 @@ export const remaCareer: Career = {
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
     { date: "2027-07-09", kind: "headline", status: "upcoming", event: "Off Track, with Triangle des Bermudes", venue: "Hippodrome ParisLongchamp", city: "Paris", c: "FR", sources: [["L'Agenda Culturel", "https://75.agendaculturel.fr/concert/rema-triangle-des-bermudes.html"]] },
+    { date: "2026-12-19", kind: "guest", event: "Black Coffee’s set at THIS IS ME", venue: "Eko Atlantic", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/burna-boy-asake-and-rema-join-black-coffee-on-stage-in-lagos/"]] },
     { date: "2026-12-13", kind: "festival", status: "absent", event: "Sole DXB", venue: "The Square, Nad Al Sheba", city: "Dubai", c: "AE", sources: [["Gulf News", "https://gulfnews.com/amp/story/entertainment%2Fcalm-down-singer-rema-wont-be-performing-at-sole-dxb-tonight-1.500782012"], ["Curly Tales", "https://curlytales.com/middle-east/experiences/rema-wont-perform-at-sole-dxb-tonight-refund-details-updated-line-up-and-new-set-times/"]] },
     { date: "2026-08-14", kind: "headline", status: "unconfirmed", venue: "99 Scott - Main Room", city: "New York", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43361594-rema-at-99-scott-main-room"]] },
     { date: "2026-07-04", kind: "headline", event: "Remaland", city: "Paris", c: "FR", sources: [["BellaNaija", "https://www.bellanaija.com/2026/07/rema-nigerian-national-anthem-kelebu-paris-remaland/"]] },
@@ -396,6 +397,7 @@ export const remaCareer: Career = {
     sortirapa: ["Sortiraparis", "https://www.sortiraparis.com/en/what-to-see-in-paris/concerts-music-festival/articles/288828-les-flammes-2026-the-lineup-of-artists-tracks-and-projects-announced"],
     arise: ["Arise News", "https://www.arise.tv/davido-wins-best-international-act-at-2026-liberian-entertainment-awards/"],
     legit: ["Legit.ng", "https://www.legit.ng/entertainment/music/1707414-davido-beats-tyla-rema-win-international-act-award-liberian-entertainment-award/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -817,6 +819,12 @@ export const remaCareer: Career = {
       ceremony: "Liberian Entertainment Awards",
       results: [
         { year: 2026, category: "Best International Act", won: false, from: ["arise", "legit"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Live Performance of the Year", work: "Mawazine", won: false, from: ["vistanom"] },
       ],
     },
   ],

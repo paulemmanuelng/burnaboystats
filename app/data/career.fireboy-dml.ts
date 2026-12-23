@@ -21,7 +21,8 @@ export const fireboyDmlCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2026-12-18", kind: "guest", status: "unconfirmed", event: "Olamide’s YBNL reunion at Future Fest", venue: "Oasis Ground, Victoria Island", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/olamide-assembles-the-ybnl-avengers-for-december-2026-concert/"]] },
+    { date: "2026-12-29", kind: "headline", status: "upcoming", event: "ZUKO! live", venue: "Wole Soyinka Centre for Culture and the Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/fireboy-dml-takes-zuko-to-lagos-national-theatre/"]] },
+    { date: "2026-12-18", kind: "guest", event: "Olamide’s YBNL reunion at Future Fest", venue: "Oasis Ground, Victoria Island", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/olamide-and-fireboy-dml-take-the-stage-at-the-ybnl-reunion/"], ["GoldMyne TV", "https://goldmyne.tv/ybnl-reunion-concert-olamide-fireboy-lil-kesh-and-pheelz-set-lagos-ablaze/"]] },
     { date: "2026-10-11", kind: "festival", status: "postponed", event: "AFROSOUL", venue: "Eatons Hill", city: "Brisbane", c: "AU", sources: [["Rolling Stone Australia", "https://au.rollingstone.com/music/music-news/israel-adesanya-afrosoul-festival-australia-tickets-dates-98525/"], ["Rolling Stone Australia", "https://au.rollingstone.com/music/music-news/afrosoul-postpones-brisbane-auckland-festivals-100113/"]] },
     { date: "2026-10-10", kind: "headline", status: "unconfirmed", venue: "Wilson&Bay", city: "Los Angeles", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/43424614-fireboy-dml-at-wilson-and-bay"]] },
     { date: "2026-10-10", kind: "festival", status: "postponed", event: "AFROSOUL", venue: "Go Media Stadium (Lilyworld)", city: "Auckland", c: "NZ", sources: [["Rolling Stone Australia", "https://au.rollingstone.com/music/music-news/israel-adesanya-afrosoul-festival-australia-tickets-dates-98525/"], ["Rolling Stone Australia", "https://au.rollingstone.com/music/music-news/afrosoul-postpones-brisbane-auckland-festivals-100113/"]] },
@@ -214,6 +215,7 @@ export const fireboyDmlCareer: Career = {
     theheadie: ["The Headies", "https://theheadies.com/17th-headies-nominees-winners/"],
     musicinaf17: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2025-all-nominees/"],
     bizcommun: ["Bizcommunity", "https://www.bizcommunity.com/article/tyla-kabza-de-small-and-zee-nxumalo-lead-2026-urban-music-awards-nominations-417189a"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -459,6 +461,12 @@ export const fireboyDmlCareer: Career = {
       ceremony: "Urban Music Awards South Africa",
       results: [
         { year: 2026, category: "Best International Collaboration", work: "Imali", won: false, from: ["bizcommun"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Album Rollout of the Year", work: "ZUKO!", won: false, from: ["vistanom"] },
       ],
     },
   ],

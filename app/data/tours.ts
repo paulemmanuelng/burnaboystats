@@ -922,6 +922,13 @@ export const otherShows: Festival[] = [
   // https://lanouvelletribune.info/2025/12/weloveya-2025-cotonou-rassemble-les-foules-et-les-grandes-voix-de-lafrobeat/
   // Read 22 and 23 Dec 2026.
   { year: "2025", name: "WeLovEya Festival", location: "Place de l'Amazone, Cotonou, Benin", note: "On a bill with Gims, Davido, Wizkid and Tiwa Savage (December 2025)." },
+  // https://www.vistanaij.com/news/burna-boy-asake-and-rema-join-black-coffee-on-stage-in-lagos/
+  // Read 23 Dec 2026.
+  { year: "2026", date: "2026-12-19", name: "THIS IS ME, with Black Coffee", location: "Eko Atlantic, Lagos", note: "A surprise guest in Black Coffee's set (19 December 2026), on stage with Asake." },
+  // https://www.pulse.ng/story/flytime-fest-2026-davido-burna-boy-reunion-2026122312124853064
+  // https://www.vistanaij.com/news/davido-and-burna-boy-reunite-on-stage-at-flytime-fest-video/
+  // Read 23 Dec 2026.
+  { year: "2026", date: "2026-12-22", name: "Flytime Fest, with Davido", location: "Eko Convention Centre, Lagos", note: "Davido's surprise guest at Flytime Fest (22 December 2026), where they sang Last Last and Anybody together." },
 ];
 
 // Solo headline concerts — his own standalone shows (not festival slots, and not

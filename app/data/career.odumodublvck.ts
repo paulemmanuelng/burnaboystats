@@ -171,6 +171,7 @@ export const odumodublvckCareer: Career = {
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/african-entertainment-awards-unveil-2023-winners/"],
     turntable3: ["TurnTable", "https://www.turntablecharts.com/news/1206"],
     notjustok11: ["NotJustOk", "https://notjustok.com/news/tiwa-savage-asake-win-at-turntable-awards-see-full-list/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -284,6 +285,12 @@ export const odumodublvckCareer: Career = {
       ceremony: "TurnTable Music Awards",
       results: [
         { year: 2023, category: "No. 1 New Artiste", won: true, from: ["turntable3", "notjustok11"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Street Certified Song of the Year", work: "10 Minutes", won: false, from: ["vistanom"] },
       ],
     },
   ],

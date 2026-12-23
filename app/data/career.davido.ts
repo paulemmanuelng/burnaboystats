@@ -21,7 +21,7 @@ export const davidoCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2026-12-22", kind: "festival", status: "unconfirmed", event: "Flytime Fest", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["DancehallMag", "https://www.dancehallmag.com/2026/12/22/news/latto-makes-nigeria-debut-at-flytime-fest-with-davido-and-sexyy-red-as-ruger-headlines-blownboy-fest.html"]] },
+    { date: "2026-12-22", kind: "festival", event: "Flytime Fest", venue: "Eko Convention Centre", city: "Lagos", c: "NG", headlined: true, sources: [["Pulse Nigeria", "https://www.pulse.ng/story/flytime-fest-2026-davido-burna-boy-reunion-2026122312124853064"], ["Vistanaij", "https://www.vistanaij.com/news/davido-and-burna-boy-reunite-on-stage-at-flytime-fest-video/"]] },
     { date: "2026-12-19", kind: "headline", event: "ORIADÉ: The Residency, Friend Night", venue: "Wole Soyinka Centre for Culture and Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Peoples Gazette", "https://gazettengr.com/davido-wraps-up-three-night-lagos-oriade-the-residency-concert/"], ["BellaNaija", "https://www.bellanaija.com/2026/09/davido-oriade-residency-national-theatre-lagos/"], ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-davido-announces-three-night-lagos-residency-at-national-theatre/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
     { date: "2026-12-18", kind: "headline", event: "ORIADÉ: The Residency, Idol Night", venue: "Wole Soyinka Centre for Culture and Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Peoples Gazette", "https://gazettengr.com/davido-wraps-up-three-night-lagos-oriade-the-residency-concert/"], ["BellaNaija", "https://www.bellanaija.com/2026/09/davido-oriade-residency-national-theatre-lagos/"], ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-davido-announces-three-night-lagos-residency-at-national-theatre/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
     { date: "2026-12-17", kind: "headline", event: "ORIADÉ: The Residency, Legend Night", venue: "Wole Soyinka Centre for Culture and Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Peoples Gazette", "https://gazettengr.com/davido-wraps-up-three-night-lagos-oriade-the-residency-concert/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/20/wizkid-and-davidos-december-2026-concert-highlights-the-songs-guest-artistes-and-moments-fans-are-discussing/"], ["BellaNaija", "https://www.bellanaija.com/2026/09/davido-oriade-residency-national-theatre-lagos/"], ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-davido-announces-three-night-lagos-residency-at-national-theatre/"]] },
@@ -256,7 +256,7 @@ export const davidoCareer: Career = {
     { date: "2018-08-31", kind: "headline", venue: "House of Blues", city: "Boston", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/davidos-locked-up-us-tour-boston-sold-out-shut-down/"], ["NotJustOk", "https://notjustok.com/news/davido-cancels-the-locked-up-tour-to-obey-his-clarion-call-in-nysc/"], ["Songkick", "https://www.songkick.com/concerts/34720654-davido-at-house-of-blues-boston"]] },
     { date: "2018-08-29", kind: "headline", status: "unconfirmed", venue: "Park West", city: "Chicago", c: "US", sources: [["Songkick", "https://www.songkick.com/concerts/34718069-davido-at-park-west"]] },
     { date: "2018-08-28", kind: "headline", status: "postponed", venue: "First Avenue", city: "Minneapolis", c: "US", sources: [["First Avenue", "https://first-avenue.com/event/davido-postponed/"], ["NotJustOk", "https://notjustok.com/news/davidos-locked-up-us-tour-boston-sold-out-shut-down/"], ["Songkick", "https://www.songkick.com/concerts/34718054-davido-at-first-avenue"]] },
-    { date: "2018-08-17", kind: "festival", event: "Festival of the Ministry of Tourism, Culture and Sports", city: "Cotonou", c: "BJ", sources: [["Africanews", "https://www.africanews.com/2018/08/22/nigeria-s-wizkid-meets-president-talon-declares-benin-his-new-home/"], ["BellaNaija", "https://www.bellanaija.com/2018/08/aww-davido-wows-fans-bringing-girlfriend-chioma-stage-perform-assurance/"]] },
+    { date: "2018-08-17", kind: "festival", event: "229 Urban Vibes Festival", venue: "Plage de Fidjrossè", city: "Cotonou", c: "BJ", sources: [["Difalmédias", "https://www.difalmedias.com/229-urban-vibes-festival-3-grands-concerts-gratuits-ce-weekend-a-cotonou/"], ["Africanews", "https://www.africanews.com/2018/08/22/nigeria-s-wizkid-meets-president-talon-declares-benin-his-new-home/"], ["BellaNaija", "https://www.bellanaija.com/2018/08/aww-davido-wows-fans-bringing-girlfriend-chioma-stage-perform-assurance/"]] },
     { date: "2018-08-11", kind: "festival", event: "MTC 081Every1 Fest", venue: "Sam Nujoma Stadium", city: "Windhoek", c: "NA", headlined: true, sources: [["Namibian Sun", "https://namibiansun.com/news/countdown-to-081every1fest2018-07-26"], ["Namibian Sun", "https://namibiansun.com/news/oh-what-a-night2018-08-16"], ["WithinNigeria", "https://www.withinnigeria.com/2018/08/14/wizkid-and-davido-pull-large-crowd-in-namibia-new-york-concerts/"]] },
     { date: "2018-08", kind: "guest", event: "AXE Party of the Year", venue: "Pablo Cubana, Victoria Island", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2018/08/axe-deodorant-party/"]] },
     { date: "2018-07-21", kind: "guest", event: "Mayorkun’s Mayor of Ibadan", venue: "Palms Shopping Mall", city: "Ibadan", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/mayorkun-debunks-claims-of-sexual-activities-in-his-concert-in-ibadan/"], ["NotJustOk", "https://notjustok.com/news/mayorkun-shuts-down-ibadan-with-mayor-concert-featuring-davido-duncan-mighty-more/"]] },
@@ -780,6 +780,8 @@ export const davidoCareer: Career = {
     standardm: ["The Standard", "https://www.standardmedia.co.ke/business/entertainment/article/2001543340/kenyas-top-entertainers-scoop-multiple-nominations-at-eaea-global-2026"],
     arise: ["Arise News", "https://www.arise.tv/davido-wins-best-international-act-at-2026-liberian-entertainment-awards/"],
     legit: ["Legit.ng", "https://www.legit.ng/entertainment/music/1707414-davido-beats-tyla-rema-win-international-act-award-liberian-entertainment-award/"],
+    thewillduma: ["THEWILL", "https://thewillnews.com/davido-wins-top-award-at-first-ever-dubai-urban-music-awards/"],
+    sundiata: ["Sundiata Post", "https://sundiatapost.com/davido-named-best-male-artist-at-dubai-music-awards/"],
   },
   awards: [
     {
@@ -1584,6 +1586,12 @@ export const davidoCareer: Career = {
         { year: 2026, category: "Best International Act", won: true, from: ["arise", "legit"] },
       ],
     },
+    {
+      ceremony: "Dubai Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best International Male Artist", won: true, from: ["thewillduma", "sundiata"] },
+      ],
+    },
   ],
   firsts: [
     { kind: "history", date: "2026-07-08", claim: "First artist with a No. 1 song in Nigeria in seven calendar years, with I Know Who I Be", source: ["TurnTable", "https://www.turntablecharts.com/news/2193"] },
@@ -1709,6 +1717,7 @@ export const davidoCareer: Career = {
     { title: "PARTY", with: "Didi B", year: 2026, onBoard: ["PARTY"], spotify: "4uyr0Cw61kDhk0JBJOfDAK" },
   ],
   moments: [
+    { date: "2026-12-22", claim: "Reunites with Burna Boy on stage at Flytime Fest in Lagos", source: ["Vistanaij", "https://www.vistanaij.com/news/davido-and-burna-boy-reunite-on-stage-at-flytime-fest-video/"] },
     { date: "2026-05-09", claim: "5IVE Alive tour, 42 dates on four continents", source: ["Music In Africa", "https://www.musicinafrica.net/node/391487"] },
     { date: "2025-10-22", claim: "Chairman, Osun State Sports Trust Fund", source: ["NotJustOk", "https://notjustok.com/news/davido-lands-major-leadership-role-in-osun-state/"] },
     { date: "2025", claim: "Bringing Bright Chimezie back for With You", source: ["Pulse Nigeria", "https://www.pulse.ng/story/davido-hosts-nigerian-music-legend-bright-chimezie-in-lagos-2025052009291347706"] },

@@ -157,8 +157,10 @@ describe("festivals-01: the festivals footer's 'as of' month moves with the fest
     // Re-pinned 23 Dec 2026: the Board's research
     // (docs/sweeps/board-research-2026-12-23.md) added the festivals, guest
     // spots and concerts it found, and gave eleven rows their day; the stamp moved.
+    // Re-pinned again the same day: the two nights of 19 and 22 December 2026
+    // in Lagos (Black Coffee's and Davido's) filed with the other appearances.
     expect({ fingerprint: print({ festivals, otherShows, concerts }), stamp: FESTIVALS_VERIFIED_ON }).toEqual({
-      fingerprint: "903a7176ed884df2",
+      fingerprint: "320667dcad258e9f",
       stamp: "2026-12-23",
     });
   });

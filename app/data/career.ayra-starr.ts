@@ -41,7 +41,9 @@ export const ayraStarrCareer: Career = {
     { date: "2027-01-24", kind: "headline", status: "upcoming", tour: "Starrgirl World Tour", venue: "Zenith Paris", city: "Paris", c: "FR", sources: [["The FADER", "https://www.thefader.com/2026/10/12/ayra-starr-2027-starrgirl-world-tour"], ["BroadwayWorld", "https://www.broadwayworld.com/article/Ayra-Starr-to-Launch-STARRGIRL-World-Tour-JanuaryApril-2027-20261012"]] },
     { date: "2027-01-21", kind: "headline", status: "upcoming", tour: "Starrgirl World Tour", venue: "Melkweg", city: "Amsterdam", c: "NL", sources: [["The FADER", "https://www.thefader.com/2026/10/12/ayra-starr-2027-starrgirl-world-tour"], ["BroadwayWorld", "https://www.broadwayworld.com/article/Ayra-Starr-to-Launch-STARRGIRL-World-Tour-JanuaryApril-2027-20261012"]] },
     { date: "2027-01-20", kind: "headline", status: "upcoming", tour: "Starrgirl World Tour", venue: "Live Music Hall", city: "Cologne", c: "DE", sources: [["The FADER", "https://www.thefader.com/2026/10/12/ayra-starr-2027-starrgirl-world-tour"], ["BroadwayWorld", "https://www.broadwayworld.com/article/Ayra-Starr-to-Launch-STARRGIRL-World-Tour-JanuaryApril-2027-20261012"]] },
-    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12", kind: "festival", status: "unconfirmed", event: "Gbamgbaode Festival", city: "Freetown", c: "SL", sources: [["NAIJA TV", "https://naijatv.ng/ayra-starr-gbamgbaode-festival-2026-sierra-leone/"]] },
+    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/wizkid-and-ayra-starr-close-flytime-fest-on-christmas-eve/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12-20", kind: "guest", event: "The Showdown II, a boxing night", venue: "State House Forecourt", city: "Accra", c: "GH", sources: [["Graphic Online", "https://www.graphic.com.gh/sports/sports-news/showdown-ii-allotey-stops-edwards-tetteh-outpoints-ahorgah.html"]] },
     { date: "2026-11-29", kind: "guest", event: "Johnny’s Room Live 8 (Johnny Drille)", venue: "Muri Okunola Park", city: "Lagos", c: "NG", sources: [["Johnny Drille's tickets", "https://johnnydrille.tix.to/JRL8"], ["BellaNaija", "https://www.bellanaija.com/2026/12/johnny-drille-ayra-starr-heaven-baby/"]] },
     { date: "2026-10-11", kind: "guest", event: "NFL London Game halftime show", venue: "Tottenham Hotspur Stadium", city: "London", c: "GB", sources: [["BusinessDay", "https://businessday.ng/sports/article/nigerian-afrobeats-star-ayra-starr-makes-nfl-history-with-london-halftime-show/"], ["BellaNaija", "https://www.bellanaija.com/2026/10/watch-ayra-starrs-2026-nfl-halftime-performance/"], ["NotJustOk", "https://notjustok.com/news/ayra-starr-performance-at-nfl-london-halftime-show/"]] },
     { date: "2026-09", kind: "festival", event: "Afro Plus Fest", venue: "Northwest Stadium", city: "Landover", c: "US", headlined: true, sources: [["The Washington Informer", "https://www.washingtoninformer.com/?p=1254843"]] },
@@ -167,6 +169,7 @@ export const ayraStarrCareer: Career = {
     { date: "2023", kind: "festival", status: "absent", event: "Rocking the Daisies", c: "ZA", sources: [["Music In Africa", "https://musicinafrica.net/magazine/rocking-daisies-partners-platoon-cape-town-festival/"], ["Sunday World", "https://sundayworld.co.za/celebrity-news/nigerian-starlet-ayra-starrs-special-mzansi-show-cancelled"]] },
     { date: "2022-12-28", kind: "festival", event: "Afrochella", venue: "El Wak Sports Stadium", city: "Accra", c: "GH", sources: [["NotJustOk", "https://notjustok.com/news/ayra-starr-calls-out-afrochella-after-falling-on-stage/"], ["Ghana News Agency", "https://gna.org.gh/2022/12/afrochella-2022-fireboy-dml-shatta-wale-amp-up-opening-day-with-a-bang/"]] },
     { date: "2022-12-24", kind: "guest", event: "Flytime Fest (Wizkid)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["African Folder", "https://africanfolder.com/5-epic-moments-at-the-flytime-fest-2022/"]] },
+    { date: "2022-12-21", kind: "festival", event: "Gbamgbaode Festival", venue: "Sugarland Beach, Goderich", city: "Freetown", c: "SL", headlined: true, sources: [["FAMBUL", "https://fambul.com/directory/gbamgbaodefestival"], ["NAIJA TV", "https://naijatv.ng/ayra-starr-gbamgbaode-festival-2026-sierra-leone/"]] },
     { date: "2022-12-16", kind: "guest", event: "Mavin All-Star Concert (Livespot X Festival)", venue: "Livespot Entertarium, Lekki", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2022/12/livespot-x-festival/"], ["BellaNaija", "https://www.bellanaija.com/2022/12/mavin-all-star-concert-livespot-x-festival/"]] },
     { date: "2022-10-02", kind: "festival", status: "cancelled", event: "Lost in Riddim 2022", venue: "Lake Cunningham Park", city: "San Jose", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-burna-boy-and-davido-us-festival-lost-in-riddim/"], ["OkayAfrica", "https://www.okayafrica.com/this-years-lost-in-riddim-music-festival-is-canceled/108889"]] },
     { date: "2022-07-16", kind: "festival", event: "Gurtenfestival", venue: "Gurten (Zeltbühne)", city: "Bern", c: "CH", sources: [["SRF 3", "https://www.srf.ch/radio-srf-3/festivalsommer/feiern-auf-dem-guesche-das-gurtenfestival-2022-ist-eroeffnet"], ["Songkick", "https://www.songkick.com/festivals/1937-gurtenfestival/id/40184759-gurtenfestival-2022"]] },
@@ -346,6 +349,9 @@ export const ayraStarrCareer: Career = {
     notjustok6: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
     theheadie: ["The Headies", "https://theheadies.com/18th-headies-nominees/"],
     thebeatza: ["The Beatz Awards", "https://thebeatzawards.com/nominees-2026"],
+    vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-female-artist"],
   },
   awards: [
     {
@@ -752,6 +758,20 @@ export const ayraStarrCareer: Career = {
       ceremony: "The Beatz Awards",
       results: [
         { year: 2026, category: "Songwriter of the Year", work: "Heaven Baby", won: false, from: ["thebeatza"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Album Rollout of the Year", work: "Starrgirl", won: true, from: ["vistacoma"] },
+        { year: 2026, category: "Live Performance of the Year", work: "NFL halftime show", won: false, from: ["vistanom"] },
+        { year: 2026, category: "Most Influential Sound of the Year", work: "Heaven Baby", won: false, from: ["vistanom"] },
+      ],
+    },
+    {
+      ceremony: "Dubai Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best International Female Artist", won: false, from: ["duma"] },
       ],
     },
   ],

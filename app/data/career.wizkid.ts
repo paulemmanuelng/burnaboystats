@@ -30,7 +30,9 @@ export const wizkidCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
-    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12-27", kind: "festival", status: "upcoming", event: "Taste the Culture", venue: "El-Wak Sports Stadium", city: "Accra", c: "GH", sources: [["MyJoyOnline", "https://www.myjoyonline.com/wizkid-stonebwoy-king-promise-headline-taste-the-culture-2026/"]] },
+    { date: "2026-12-24", kind: "festival", status: "upcoming", event: "Flytime Fest", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/wizkid-and-ayra-starr-close-flytime-fest-on-christmas-eve/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12-20", kind: "guest", event: "Skyla Tylaa’s set at Dance Èkó", venue: "Orange Island", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/wizkid-makes-surprise-appearance-during-skyla-tylaas-dance-eko-set/"]] },
     { date: "2026-12-18", kind: "festival", event: "Detty December Fest, opening concert", venue: "Detty December Village, Ilubirin", city: "Lagos", c: "NG", sources: [["GhanaMMA", "https://www.ghanamma.com/2026/12/19/wizkid-headlines-detty-december-fest-opening-night-in-lagos/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/20/wizkid-and-davidos-december-2026-concert-highlights-the-songs-guest-artistes-and-moments-fans-are-discussing/"], ["NotJustOk", "https://notjustok.com/news/wizkid-announced-as-detty-december-fest-2026s-first-headliner/"]] },
     { date: "2026-12-13", kind: "festival", event: "Live Out Loud Music Festival", venue: "Eagle Square", city: "Abuja", c: "NG", soldOut: true, headlined: true, sources: [["Arise News", "https://www.arise.tv/video-wizkids-jam-packed-abuja-concert-raises-concerns-over-security-failures-robbery-allegations/"]] },
     { date: "2026-12-12", kind: "festival", event: "Detty Dezemba Festival", venue: "Laureate Gardens", city: "Nairobi", c: "KE", headlined: true, sources: [["Benin Web TV", "https://beninwebtv.bj/en/wizkid-returns-to-kenyan-stage-after-eight-years-away/"]] },
@@ -254,9 +256,9 @@ export const wizkidCareer: Career = {
     { date: "2018-08-26", kind: "festival", status: "unconfirmed", event: "Leeds Festival", city: "Leeds", c: "GB", sources: [["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/wizkid-performs-before-crowd-of-over-80000-at-reading-festival-id8773156.html"]] },
     { date: "2018-08-25", kind: "festival", event: "Reading Festival", city: "Reading", c: "GB", sources: [["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/wizkid-performs-before-crowd-of-over-80000-at-reading-festival-id8773156.html"]] },
     { date: "2018-08-24", kind: "festival", event: "Hype Festival", venue: "Turbinenhalle", city: "Oberhausen", c: "DE", sources: [["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/wizkid-performs-before-crowd-of-over-80000-at-reading-festival-id8773156.html"], ["Festivalhopper", "https://www.festivalhopper.de/festival/hype-festival-2018"]] },
+    { date: "2018-08-18", kind: "festival", event: "229 Urban Vibes Festival", venue: "Plage de Fidjrossè", city: "Cotonou", c: "BJ", headlined: true, sources: [["Difalmédias", "https://www.difalmedias.com/229-urban-vibes-festival-3-grands-concerts-gratuits-ce-weekend-a-cotonou/"], ["Africanews", "https://www.africanews.com/2018/08/22/nigeria-s-wizkid-meets-president-talon-declares-benin-his-new-home/"]] },
     { date: "2018-08-11", kind: "festival", event: "One Africa Music Fest", venue: "Ford Amphitheater, Coney Island", city: "New York", c: "US", headlined: true, sources: [["Pulse Nigeria", "https://www.pulse.ng/entertainment/music/watch-wizkid-light-up-the-stage-at-one-africa-music-new-york-id8715922.html"]] },
     { date: "2018-08-09", kind: "festival", status: "unconfirmed", event: "MEO Sudoeste", city: "Zambujeira do Mar", c: "PT", sources: [["Echo Boomer", "https://echoboomer.pt/wizkid-piruka-sam-kid-meo-sudoeste/"]] },
-    { date: "2018-08", kind: "festival", event: "Cotonou music festival", city: "Cotonou", c: "BJ", headlined: true, sources: [["Africanews", "https://www.africanews.com/amp/2018/08/22/nigeria-s-wizkid-meets-president-talon-declares-benin-his-new-home/"]] },
     { date: "2018-07-14", kind: "festival", status: "cancelled", event: "Afropunk Paris", city: "Paris", c: "FR", sources: [["Festivalinfo", "https://www.festivalinfo.nl/news/43522/Davido-vervangt-Wizkid-op-Dour-Festival/"], ["NotJustOk", "https://notjustok.com/news/seems-wizkid-is-out-as-nneka-davido-mr-eazi-set-to-perform-at-afropunk-fest-paris/amp/"]] },
     { date: "2018-07-12", kind: "festival", status: "cancelled", event: "Dour Festival", city: "Dour", c: "BE", sources: [["Festivalinfo", "https://www.festivalinfo.nl/news/43522/Davido-vervangt-Wizkid-op-Dour-Festival/"]] },
     { date: "2018-06-02", kind: "festival", event: "One Africa Music Fest", city: "London", c: "GB", sources: [["BellaNaija", "https://www.bellanaija.com/2018/06/wizkid-skales-reunite-oneafricamusicfest/"]] },
@@ -323,6 +325,7 @@ export const wizkidCareer: Career = {
     { date: "2016-06", kind: "guest", status: "unconfirmed", event: "Chris Brown’s One Hell of a Nite Tour", city: "Oberhausen", c: "DE", sources: [["BellaNaija", "https://www.bellanaija.com/2016/06/wizkid-joins-chris-brown-on-his-one-hell-of-a-nite-world-tour/"]] },
     { date: "2016-05-14", kind: "festival", event: "African Music Concert Malaysia", city: "Kuala Lumpur", c: "MY", headlined: true, sources: [["Music In Africa", "https://musicinafrica.net/node/15218"], ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-headline-african-music-festival-malaysia/"]] },
     { date: "2016-05", kind: "guest", event: "Ghana Music Awards", venue: "Accra International Conference Centre", city: "Accra", c: "GH", sources: [["The Guardian Nigeria", "https://guardian.ng/life/events/wizkid-thrills-fans-with-performance-at-ghana-music-awards-2016/"]] },
+    { date: "2016-04-30", kind: "headline", venue: "National Heroes Stadium", city: "Lusaka", c: "ZM", sources: [["Chronicle", "https://www.heraldonline.co.zw/wizkid-fails-to-impress-in-zambia/"], ["Lusaka Times", "https://www.lusakatimes.com/2016/04/30/wiz-kid-concert-set-tonight-heroes-stadium/"]] },
     { date: "2016-04-28", kind: "headline", venue: "National Stadium", city: "Freetown", c: "SL", sources: [["NotJustOk", "https://notjustok.com/article/8-times-wizkid-performed-at-stadiums-across-the-world/"]] },
     { date: "2016-04-08", kind: "headline", status: "absent", venue: "Old Hararians Sports Club", city: "Harare", c: "ZW", sources: [["Nehanda Radio", "https://nehandaradio.com/2016/04/10/drama-wizkid-fails-turn-show/"], ["Nehanda Radio", "https://nehandaradio.com/2016/03/11/nigerias-wizkid-perform-zimbabwe/"]] },
     { date: "2016-04-03", kind: "festival", status: "unconfirmed", event: "Akon Lighting Africa concert", venue: "Stade de la Concorde, Kintélé", city: "Brazzaville", c: "CG", sources: [["BellaNaija", "https://www.bellanaija.com/2016/04/last-night-in-congo-was-crazy-davido-b-red-akon-wizkid-in-brazzaville/"], ["The Will", "https://thewillnews.com/wizkid-davido-b-red-akon-rolling-together-in-congo/"]] },
@@ -337,8 +340,10 @@ export const wizkidCareer: Career = {
     { date: "2015-12", kind: "guest", event: "Sarkodie’s Rapperholic concert", c: "GH", sources: [["NotJustOk", "https://notjustok.com/songs/videos/video-sarkodies-performance-2015-with-wizkid-fuse-odg-r2bees/"]] },
     { date: "2015-12", kind: "headline", event: "Industry Nite, end-of-year special", venue: "Grand Ballroom, Oriental Hotel", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2016/01/all-the-photos-of-2baba-ice-prince-banky-w-tiwa-savage-more-stars-at-industry-nites-superstar-edition-with-wizkid-powered-by-st-remy/"], ["BellaNaija", "https://www.bellanaija.com/2016/12/davido-headlines-industry-nite-grand-finale-powered-by-st-remy-tomorrow-december-21st/"]] },
     { date: "2015-11", kind: "festival", event: "Africa Music Concert", venue: "Nasrec", city: "Johannesburg", c: "ZA", sources: [["TimesLIVE", "https://www.timeslive.co.za/news/south-africa/2015-11-23-wizkid-pays-fans-an-expensive-compliment/"]] },
+    { date: "2015-10-31", kind: "headline", event: "Wizkid Live in Dar", venue: "Leaders Club", city: "Dar es Salaam", c: "TZ", sources: [["Global Publishers", "https://globalpublishers.co.tz/2015/11/05/wizkid-awakubali-diamond-kiba/"], ["EATV", "https://eatv.tv/news/entertainment/watakaomsindikiza-wizkid-watambulishwa"]] },
     { date: "2015-10-04", kind: "guest", status: "unconfirmed", event: "Basketmouth: Lord of the Ribs", venue: "Eko Hotel", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2015/09/basketmouth-is-back-with-lord-of-the-ribs-okey-bakassi-bovi-buchi-ndumiso-lindi-more-lined-up/"]] },
     { date: "2015-10-02", kind: "festival", status: "unconfirmed", event: "Afrolicious Fest", c: "DE", sources: [["BellaNaija", "https://www.bellanaija.com/2015/09/hey-wizkid-see-the-star-boys-new-hot-shots/"]] },
+    { date: "2015-09-26", kind: "festival", event: "Ebola: Tous ensemble vers la victoire", venue: "Esplanade du Palais du Peuple", city: "Conakry", c: "GN", sources: [["TRUE Africa", "https://trueafrica.co/picture_story/massive-concert-in-conakry-with-wizkid-and-banlieuzart-to-celebrate-the-end-of-ebola/"], ["Vivendi", "https://www.vivendi.com/en/press-release/vivendi-organizes-major-music-event-in-conakry-on-september-26-ebola-all-together-towards-victory/"]] },
     { date: "2015-09-19", kind: "festival", status: "absent", event: "AfrikCan Celebration", venue: "La Marina", city: "New York", c: "US", sources: [["Afropop Worldwide", "https://www.afropop.org/articles/wizkid-to-headline-afrikcan-celebration-in-nyc"]] },
     { date: "2015-09", kind: "guest", event: "Delphino’s Acoustic Night", city: "Abuja", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2015/09/gazing-into-each-others-eyes-wizkid-tania-at-delphinos-acoustic-night-in-abuja/"]] },
     { date: "2015-08-22", kind: "festival", event: "Star Music Trek", venue: "Trans Amusement Park, Samonda", city: "Ibadan", c: "NG", sources: [["Nigerian Breweries", "https://www.nbplc.com/pasuma-wizkid-wande-coal-others-in-unforgettable-star-music-trek-concert-in-ibadan/"]] },
@@ -450,6 +455,7 @@ export const wizkidCareer: Career = {
     { dates: ["2019-10-19"], venue: "The O2 Arena", city: "London", c: "GB" },
     { dates: ["2018-05-26"], venue: "The O2 Arena", city: "London", c: "GB" },
     { dates: ["2017"], venue: "Stade Général Seyni Kountché", city: "Niamey", c: "NE" },
+    { dates: ["2016-04-30"], venue: "National Heroes Stadium", city: "Lusaka", c: "ZM" },
     { dates: ["2016-04-28"], venue: "National Stadium", city: "Freetown", c: "SL" },
     { dates: ["2016"], venue: "Independence Stadium", city: "Bakau", c: "GM" },
     { dates: ["2016-03-26"], venue: "Stade Camtel, Bépanda", city: "Douala", c: "CM" },
@@ -866,6 +872,7 @@ export const wizkidCareer: Career = {
     caribbean: ["Caribbean Entertainment Hub", "https://caribbeanentertainmenthub.com/caribbean-music-awards-over-150-exceptional-nominees-across-40-plus-categories"],
     turntable: ["TurnTable", "https://turntablecharts.com/news/2250"],
     elimparci: ["El Imparcial", "https://www.elimparcial.com/espectaculos/2026/09/04/premios-juventud-2026-estos-son-todos-los-ganadores-de-la-noche/"],
+    vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
   },
 
   // By ceremony; the year is the ceremony's own label for its edition.
@@ -1897,6 +1904,12 @@ export const wizkidCareer: Career = {
       ceremony: "BMI R&B/Hip-Hop Awards",
       results: [
         { year: 2017, category: "Most-Performed R&B/Hip-Hop Songs", work: "One Dance", won: true, from: ["bmi17r"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Most Influential Sound of the Year", work: "Jogodo", won: true, from: ["vistacoma"] },
       ],
     },
   ],

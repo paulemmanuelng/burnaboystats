@@ -106,7 +106,7 @@ describe("the eight drawn cases match research/countries.md", () => {
   });
 
   it("the screen-reader lines read as the response writes them", () => {
-    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 71 festival and one-off appearances, 6 cities, 2010 to 2024.");
+    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 73 festival and one-off appearances, 6 cities, 2010 to 2026.");
     expect(get("Benin").say).toBe("Benin, Africa: 1 festival or one-off appearance, 1 city, 2025.");
   });
 
@@ -216,15 +216,17 @@ describe("the headline figures", () => {
   // Mumbai) left the announced list for the festivals: one appearance, one
   // show, one city (Navi Mumbai) and one country (India) more.
   // 23 Dec 2026: the Board's research added his older Nigerian shows, guest
-  // spots and festival sets; every figure here is card_counts.py's own.
-  it("265 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
+  // spots and festival sets; every figure here is card_counts.py's own. The
+  // same day his two guest nights in Lagos (19 and 22 December 2026): two
+  // appearances and two shows more.
+  it("267 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
       countries: 58,
       regions: 7,
       continents: 6,
       tourDates: 105,
-      appearances: 160,
-      documentedShows: 265,
+      appearances: 162,
+      documentedShows: 267,
       milestones: 8,
       cities: 117,
       years: "2010–2026",

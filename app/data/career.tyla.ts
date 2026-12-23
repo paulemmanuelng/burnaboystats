@@ -298,6 +298,7 @@ export const tylaCareer: Career = {
     parismatc: ["Paris Match Belgium", "https://www.parismatch.be/culture/musique/2026/10/24/la-belgique-bien-representee-la-star-academy-en-force-record-cadeau-danniversaire-voici-le-palmares-complet-des-nrj-music-awards-2026-TWWON6KVNFE47BG2QPKRAWXLXY/"],
     complex: ["Complex", "https://complex.com/pop-culture/a/tracewilliamcowen/streamer-awards-2026-winners-roundup"],
     upstream: ["Upstream", "https://upstream.so/blog/streamer-awards-2026-winners/"],
+    duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-female-artist"],
   },
   awards: [
     {
@@ -729,6 +730,12 @@ export const tylaCareer: Career = {
       ceremony: "The Streamer Awards",
       results: [
         { year: 2026, category: "Best Mainstream Collab", work: "With Kai Cenat", won: true, from: ["complex", "upstream"] },
+      ],
+    },
+    {
+      ceremony: "Dubai Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best International Female Artist", won: false, from: ["duma"] },
       ],
     },
   ],
