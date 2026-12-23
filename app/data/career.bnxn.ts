@@ -47,7 +47,7 @@ export const bnxnCareer: Career = {
     { date: "2025-05-24", kind: "guest", event: "Basketball Africa League, Nile Conference: post-game show", venue: "BK Arena", city: "Kigali", c: "RW", sources: [["Sound of Africa", "https://soundofafrica.rw/bk-arena-to-host-bruce-melodie-and-bnxn-in-bal-finals-celebration/"]] },
     { date: "2024-12-31", kind: "festival", event: "Greater Lagos Countdown", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/highlights-from-greater-lagos-countdown-2025-at-tafawa-balewa-square/"]] },
     { date: "2024-12-22", kind: "guest", event: "Rema live in Lagos", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/highlights-of-rema-concert-at-tbs-lagos/"]] },
-    { date: "2024-12-22", kind: "festival", event: "Rhythm Unplugged", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["Coca-Cola Nigeria", "https://www.coca-cola.com/ng/en/media-center/rhythm-unplugged-2024"], ["Legit.ng", "https://www.legit.ng/entertainment/music/1632660-coca-cola-rhythm-unplugged-2024-a-celebration-africas-musical-brilliance"]] },
+    { date: "2024-12-22", kind: "festival", event: "Rhythm Unplugged", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["NME", "https://www.nme.com/news/music/watch-tyla-joins-gunna-for-jump-at-his-first-concert-in-nigeria-3824468"], ["Coca-Cola Nigeria", "https://www.coca-cola.com/ng/en/media-center/rhythm-unplugged-2024"], ["Legit.ng", "https://www.legit.ng/entertainment/music/1632660-coca-cola-rhythm-unplugged-2024-a-celebration-africas-musical-brilliance"]] },
     { date: "2024-12-13", kind: "guest", event: "Keystone Bank customer dinner", venue: "Eko Hotel & Suites", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2024/12/keystone-bank-2024-customer-dinner/"]] },
     { date: "2024-11-23", kind: "festival", event: "Friends of Amstel Experience", venue: "Kigali Conference and Exhibition Village", city: "Kigali", c: "RW", headlined: true, sources: [["KT Press", "https://ktpress.rw/2024/11/nigerias-bnxn-to-thrill-kigali"]] },
     { date: "2024-07-27", kind: "festival", event: "Blastfest", venue: "Fisher Pavilion, Seattle Center", city: "Seattle", c: "US", sources: [["Pulse Nigeria", "https://www.pulse.ng/story/davido-ayra-starr-bnxn-shine-at-blastfest-seattle-2024092614580335054"]] },
@@ -74,7 +74,7 @@ export const bnxnCareer: Career = {
     { date: "2022-12-24", kind: "guest", event: "Flytime Fest (Wizkid)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["African Folder", "https://africanfolder.com/5-epic-moments-at-the-flytime-fest-2022/"]] },
     { date: "2022-12-22", kind: "guest", event: "Palmwine Music Festival 5", venue: "Muri Okunola Park", city: "Lagos", c: "NG", sources: [["The Guardian Nigeria", "https://guardian.ng/saturday-magazine/weekend-beats/show-dem-camp-tems-oxlade-thrill-fans-at-palm-wine-music-festival-5/"]] },
     { date: "2022-12-21", kind: "festival", event: "Pepsi Rhythm Unplugged 2022 (Flytime Fest)", venue: "Eko Convention Centre", city: "Lagos", c: "NG", sources: [["African Folder", "https://africanfolder.com/5-epic-moments-at-the-flytime-fest-2022/"]] },
-    { date: "2022-12-18", kind: "festival", event: "Livespot X Festival", venue: "Livespot Entertarium, Lekki", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2022/12/livespot-festival-entertainment-week-lagos/"]] },
+    { date: "2022-12-18", kind: "festival", event: "Livespot X Festival", venue: "Livespot Entertarium, Lekki", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2022/12/livespot-x-festival/"], ["BellaNaija", "https://www.bellanaija.com/2022/12/livespot-festival-entertainment-week-lagos/"]] },
     { date: "2022-12-17", kind: "festival", status: "unconfirmed", event: "Vertical Rave", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2022/11/vertical-rave-2022/"]] },
     { date: "2022-12-10", kind: "festival", event: "Clout Talk Concert: The Victory Lap", venue: "Wonderland, Eko Atlantic", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/events/clout-africa-thrills-lagos-with-sizzling-concert/"]] },
     { date: "2022-11-26", kind: "headline", tour: "Bad Since ’97", venue: "indigo at The O2", city: "London", c: "GB", soldOut: true, sources: [["Dancewax", "https://dancewax.net/2022/12/05/bnxns-bad-since-97-at-indigo-o2/"], ["NotJustOk", "https://notjustok.com/events/bnxn-buju-sold-out-show-at-indigo-o2/"], ["Culture Custodian", "https://culturecustodian.com/what-happened-at-the-wizkid-rema-and-bnxn-shows-last-week/"]] },
@@ -138,6 +138,7 @@ export const bnxnCareer: Career = {
     okayafric: ["OkayAfrica", "https://www.okayafrica.com/here-are-all-the-winners-at-the-afrima-awards/269408"],
     notjustok4: ["NotJustOk", "https://notjustok.com/news/the-full-list-of-winners-at-the-afrima-awards-2023/"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2023/02/smvp-2023-all-the-winners/"],
+    soundcity: ["Soundcity", "https://soundcity.tv/tingo-mobile-soundcity-mvp-awards-nominees-announced/"],
     notjustok5: ["NotJustOk", "https://notjustok.com/news/full-list-of-winners-at-the-soundcity-mvp-awards-2023/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/vodafone-ghana-music-awards-2023-all-nominees/"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-europe-all-nominees/"],
@@ -150,6 +151,7 @@ export const bnxnCareer: Career = {
     musicinaf6: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-2022-kidi-edges-black-sherif-win-top-honour/"],
     musicinaf7: ["Music In Africa", "https://musicinafrica.net/magazine/global-music-awards-africa-2022-all-nominees/"],
     thenet: ["The NET", "https://thenet.ng/net-honours-full-list-of-class-of-2022-winners/"],
+    thenetng: ["The Net", "https://thenetng.com/net-honours-full-list-of-class-of-2022-winners/"],
     theheadie3: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
     theheadie4: ["The Headies", "https://theheadies.com/15th-headies-winners-list/"],
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/fr/magazine/hipipo-music-awards-2022-voici-la-liste-complete-des-nomines/"],
@@ -235,7 +237,7 @@ export const bnxnCareer: Career = {
     {
       ceremony: "Soundcity MVP Awards",
       results: [
-        { year: 2023, category: "Viewers’ Choice", work: "Cold Outside", won: false, from: ["bellanaij2"] },
+        { year: 2023, category: "Viewers’ Choice", work: "Cold Outside", won: false, from: ["bellanaij2", "soundcity"] },
         { year: 2023, category: "Best Collaboration", work: "Finesse", won: true, from: ["bellanaij2", "notjustok5"] },
       ],
     },
@@ -275,7 +277,7 @@ export const bnxnCareer: Career = {
     {
       ceremony: "Net Honours",
       results: [
-        { year: 2022, category: "Breakout Artiste of the Year (Male)", won: false, from: ["thenet"] },
+        { year: 2022, category: "Breakout Artiste of the Year (Male)", won: false, from: ["thenet", "thenetng"] },
       ],
     },
     {

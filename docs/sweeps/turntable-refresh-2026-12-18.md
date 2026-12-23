@@ -65,7 +65,7 @@ These new runs are real and read, but each needs its artist's Career Records ent
 | Asake | Playtime (Shenseea & Asake) | 87 | 19 Nov |
 | Seyi Vibez | Ndu Ka Aku (Phyno & Seyi Vibez) | 58 | 5 Nov |
 
-Burna Boy's two, "Bigger" (TurnTable: "Bigger (from GTAVI: The Album)", No. 23 from 26 Nov) and "Twice as Tall" (album, No. 17 → 16 on 3 Dec), wait for his next sweep: his total of 384 chart entries was quoted in nine sweep documents, which moved together with his next read (22 December 2026: 398).
+Burna Boy's two, "Bigger" (TurnTable: "Bigger (from GTAVI: The Album)", No. 23 from 26 Nov) and "Twice as Tall" (album, No. 17 → 16 on 3 Dec), wait for his next sweep: his total of 398 chart entries was quoted in nine sweep documents, which moved together with his next read (22 December 2026: 398).
 
 ## Left as they were
 

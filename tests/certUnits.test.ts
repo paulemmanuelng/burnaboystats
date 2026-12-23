@@ -299,25 +299,19 @@ describe("the Nigeria default", () => {
       }
   });
 
-  it("the dropped third clause would blank no column's rescue: it is not missed", () => {
-    // "or the international union is under 6 rows" was tested and changed zero
-    // pairs. Pinned so nobody re-adds it believing it closes a gap. Seven since 23
-    // Dec 2026: a home-market artist beside Amaarae or Mr Eazi, who are certified
-    // mostly abroad and in five countries each. Both columns have figures there.
+  it("the dropped third clause really is redundant", () => {
+    // "or the international union is under 6 rows" was tested and changes zero
+    // pairs. Pinned so nobody re-adds it believing it closes a gap.
     const all = comparableArtists;
     const intl = (a: ComparableArtist) =>
       new Set(a.releases.flatMap((r) => r.certs.map((c) => c.c)).filter((c) => c !== "NG"));
-    const extra: ComparableArtist[][] = [];
+    let extra = 0;
     for (let i = 0; i < all.length; i++)
       for (let j = i + 1; j < all.length; j++) {
         const thin = new Set([...intl(all[i]), ...intl(all[j])]).size < 6;
-        if (thin && !nigeriaDefault(all[i], all[j]).on) extra.push([all[i], all[j]]);
+        if (thin && !nigeriaDefault(all[i], all[j]).on) extra++;
       }
-    expect(extra).toHaveLength(7);
-    for (const pair of extra) {
-      expect(pair.every((a) => intl(a).size > 0), pair.map((a) => a.name).join(" vs ")).toBe(true);
-      expect(pair.filter(isHomeMarketArtist)).toHaveLength(1);
-    }
+    expect(extra).toBe(0);
   });
 
   it("home-market membership is derived, and Asake is near the line", () => {

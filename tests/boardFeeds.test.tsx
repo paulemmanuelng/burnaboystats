@@ -326,10 +326,15 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ...hub("ruger", PARTS.filter((p) => p !== "biggest-shows")),
       ...hub("oxlade", PARTS.filter((p) => p !== "biggest-shows")),
       ...hub("tiwa-savage", PARTS.filter((p) => p !== "streaming")),
+      ...hub("mr-eazi", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("moliy", PARTS.filter((p) => p !== "tours" && p !== "biggest-shows")),
+      ...hub("amaarae", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("odumodublvck", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
+      ...hub("adekunle-gold", PARTS.filter((p) => p !== "biggest-shows")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage"]);
+    expect(withCareer).toEqual(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });

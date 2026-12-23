@@ -61,8 +61,8 @@ const EXPECTED = {
   // Joined 23 Dec 2026, every certificate read at its register that morning (their
   // documents under docs/sweeps). None holds a Diamond.
   "mr-eazi": { total: 11, diamond: 0 },
-  moliy: { total: 10, diamond: 0 },
-  amaarae: { total: 7, diamond: 0 },
+  moliy: { total: 11, diamond: 0 },
+  amaarae: { total: 8, diamond: 0 },
   odumodublvck: { total: 43, diamond: 0 },
   "adekunle-gold": { total: 16, diamond: 0 },
 } as const;

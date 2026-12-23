@@ -30,14 +30,14 @@ export const moliyCareer: Career = {
     { date: "2025-07-17", kind: "festival", event: "Reggae Sumfest (Global Fete)", venue: "Catherine Hall Stadium", city: "Montego Bay", c: "JM", sources: [["Jamaica Observer", "https://www.jamaicaobserver.com/2025/07/24/moliy-grateful-support/"], ["Caribbean National Weekly", "https://www.caribbeannationalweekly.com/posts/reggae-sumfest-2025-stalk-ashley-yung-bredda-moliy-shine-sound-clash-ignites"], ["Jamaica Observer", "https://www.jamaicaobserver.com/2025/05/30/reggae-sumfest-2025-ignites-buzz-star-studded-montego-bay-launch/"]] },
     { date: "2025-07-13", kind: "guest", event: "Wireless Festival (Vybz Kartel’s set)", venue: "Finsbury Park", city: "London", c: "GB", sources: [["Kaboom", "https://www.kaboommag.com/post/wireless-spectacular-drake-shares-stage-with-dancehall-heavyweights-in-historic-finale"], ["Music In Africa", "https://musicinafrica.net/magazine/ghana-moliy-shares-new-single-backie/"]] },
     { date: "2025-07-12", kind: "festival", event: "Ghana Party in the Park (20th edition)", venue: "Barnet Playing Fields", city: "London", c: "GB", sources: [["MyJoyOnline", "https://www.myjoyonline.com/ghana-party-in-the-park-2025-was-a-great-success-albert-nii-amartey-armah/"], ["Yen", "https://yen.com.gh/entertainment/celebrities/287639-moliys-performances-memorable-singer-reacts-strongly-nyb-negative-comments/"]] },
-    { date: "2025-07-05", kind: "festival", event: "Essence Festival of Culture", venue: "Caesars Superdome", city: "New Orleans", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/davido-to-perform-at-2025-essence-festival-of-culture-in-new-orleans/"], ["Jamaica Observer", "https://www.jamaicaobserver.com/2025/07/24/moliy-grateful-support/"]] },
+    { date: "2025-07-05", kind: "festival", event: "Essence Festival of Culture", venue: "Caesars Superdome", city: "New Orleans", c: "US", sources: [["Hype Hair", "https://hypehair.com/8299/curls-culture-concerts-essence-festival-2025-was-a-crown-worthy-celebration/"], ["NotJustOk", "https://notjustok.com/news/davido-to-perform-at-2025-essence-festival-of-culture-in-new-orleans/"], ["Jamaica Observer", "https://www.jamaicaobserver.com/2025/07/24/moliy-grateful-support/"]] },
     { date: "2025-06-26", kind: "festival", status: "unconfirmed", event: "AfroJam Jamaica", venue: "Wavz Beach", city: "Negril", c: "JM", sources: [["DancehallMag", "https://www.dancehallmag.com/2025/04/30/news/moliy-yung-wylin-and-more-to-perform-at-afrojam-jamaica.html"]] },
     { date: "2025-06-20", kind: "festival", event: "Hot 97 Summer Jam, Who’s Next Festival Stage", venue: "Mulberry Commons, outside the Prudential Center", city: "Newark", c: "US", sources: [["The Knockturnal", "https://theknockturnal.com/hot-97s-summer-jam-2025-ignites-newark-with-an-unforgettable-night-of-hip-hop/"]] },
     { date: "2025-06-09", kind: "guest", event: "BET Awards", venue: "Peacock Theater", city: "Los Angeles", c: "US", sources: [["OkayAfrica", "https://www.okayafrica.com/how-african-stars-showed-up-at-the-2025-bet-awards-red-carpet/282307"], ["DailyGuide Network", "https://dailyguidenetwork.com/moliy-flies-ghanas-flag-high-with-bet-awards-performance/"]] },
     { date: "2025-05-31", kind: "festival", status: "absent", event: "One Caribbean Music Festival", venue: "Queen’s Park Savannah", city: "Port of Spain", c: "TT", sources: [["World Music Views", "https://worldmusicviews.com/vybz-kartel-moliy-pull-out-of-2025-one-caribbean-music-festival-lineup-over-contract-obligations/"]] },
     { date: "2025-05-10", kind: "guest", event: "Telecel Ghana Music Awards (26th)", venue: "Grand Arena, Accra International Conference Centre", city: "Accra", c: "GH", sources: [["Pulse Ghana", "https://www.pulse.com.gh/story/tgma-2025-7-grammy-worthy-performances-that-set-social-media-ablaze-2025051213425608107"], ["Yen", "https://yen.com.gh/entertainment/music/283223-tgma-2025-top-performances-ghanaian-artistes-event/"]] },
     { date: "2025-04-12", kind: "guest", event: "Reggae Fest: The Return of Vybz Kartel", venue: "Barclays Center", city: "Brooklyn", c: "US", sources: [["World Music Views", "https://worldmusicviews.com/put-some-respect-on-dancehalls-name-cj-milan-of-reggae-fest-breaks-down-the-history-making-vybz-kartel-return-at-barclays/"], ["Yen", "https://yen.com.gh/entertainment/281512-vybz-kartel-signs-moliy-joint-performance-hints-coming-ghana-december/"]] },
-    { date: "2024-12-21", kind: "guest", event: "Black Sherif’s Zaama Disco", venue: "Untamed Empire", city: "Accra", c: "GH", sources: [["MyJoyOnline", "https://www.myjoyonline.com/black-sherif-stamps-authority-with-aura-as-high-as-his-shoulder-pads-at-zaama-disco-concert/"]] },
+    { date: "2024-12-21", kind: "guest", event: "Black Sherif’s Zaama Disco", venue: "Untamed Empire", city: "Accra", c: "GH", sources: [["3News", "https://3news.com/showbiz/music/in-photos-3rd-edition-of-black-sherifs-annual-zaama-disco-concert"], ["MyJoyOnline", "https://www.myjoyonline.com/black-sherif-stamps-authority-with-aura-as-high-as-his-shoulder-pads-at-zaama-disco-concert/"]] },
     { date: "2022-05-01", kind: "festival", event: "GoldBlock Party, third edition", city: "Accra", c: "GH", sources: [["BellaNaija", "https://www.bellanaija.com/2022/05/buju-victony-kwesi-arthur-goldblock-party/"]] },
   ],
   biggest: [
@@ -58,6 +58,7 @@ export const moliyCareer: Career = {
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2026/05/tyla-wins-two-2026-ama-awards/"],
     turntable: ["TurnTable", "https://turntablecharts.com/news/2245"],
     notjustok2: ["NotJustOk", "https://notjustok.com/news/2026-afrimma-awards-full-list-of-nominees/"],
+    afrimma: ["AFRIMMA", "https://afrimma.com/"],
     notjustok3: ["NotJustOk", "https://notjustok.com/news/full-list-of-winners-at-the-2026-afrimma-awards/"],
     worldmusi: ["World Music Views", "https://worldmusicviews.com/lady-lava-leads-caribbean-music-awards-2026-with-9-nominations/"],
     jamaicagl: ["Jamaica Gleaner", "https://jamaica-gleaner.com/article/entertainment/20260924/shenseea-leads-dancehall-cmas-lila-ike-tops-reggae"],
@@ -87,7 +88,7 @@ export const moliyCareer: Career = {
     notjustok4: ["NotJustOk", "https://notjustok.com/news/vgma23-full-list-of-winners-at-the-vodafone-ghana-music-awards/"],
     musicinaf7: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-france-2022-all-nominees/"],
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-uk-2022-all-winners/"],
-    myjoyonli4: ["MyJoyOnline", "https://www.myjoyonline.com/ghana-music-awards-uk-check-out-full-list-of-winners/"],
+    gmauk: ["Ghana Music Awards UK", "https://gmauk.co.uk/wp-content/uploads/2025/02/ALTERNATIVE-SONG.jpg"],
   },
   awards: [
     {
@@ -160,8 +161,8 @@ export const moliyCareer: Career = {
     {
       ceremony: "AFRIMMA",
       results: [
-        { year: 2026, category: "Best Female Reggae/Dancehall", won: false, from: ["notjustok2"] },
-        { year: 2026, category: "Best Female West Africa", won: false, from: ["notjustok2"] },
+        { year: 2026, category: "Best Female Reggae/Dancehall", won: false, from: ["notjustok2", "afrimma"] },
+        { year: 2026, category: "Best Female West Africa", won: false, from: ["notjustok2", "afrimma"] },
         { year: 2026, category: "Song of the Year", work: "Shake It to the Max", won: false, from: ["notjustok2", "notjustok3"] },
       ],
     },
@@ -252,8 +253,8 @@ export const moliyCareer: Career = {
     {
       ceremony: "Ghana Music Awards UK",
       results: [
-        { year: 2022, category: "Alternative Song of the Year", work: "Deja Vu", won: false, from: ["musicinaf8"] },
-        { year: 2022, category: "Alternative Song of the Year", work: "Sad Girlz Luv Money (Remix)", won: true, from: ["musicinaf8", "myjoyonli4"] },
+        { year: 2022, category: "Alternative Song of the Year", work: "Deja Vu", won: false, from: ["musicinaf8", "gmauk"] },
+        { year: 2022, category: "Alternative Song of the Year", work: "Sad Girlz Luv Money (Remix)", won: true, from: ["musicinaf8", "gmauk"] },
       ],
     },
   ],
@@ -278,6 +279,7 @@ export const moliyCareer: Career = {
     { title: "Shake It to the Max (Fly) (Remix)", with: "Silent Addy, Skillibeng and Shenseea", year: 2025, onBoard: ["Shake It To The Max (FLY) (Remix)"], source: ["Kworb", "https://kworb.net/spotify/artist/2hVWBpjLW4Q7fboYz2pVYK_songs.html"] },
     { title: "Body Go", with: "Tyla", year: 2025, onBoard: ["Body Go"], source: ["OkayAfrica", "https://www.okayafrica.com/moliy-teams-up-with-grammy-winning-tyla-for-a-club-ready-banger-body-go/1414805"] },
     { title: "Comfort", with: "Mr Eazi", year: 2026, onBoard: ["Comfort"], source: ["NotJustOk", "https://notjustok.com/songs/mr-eazi-moliy-comfort/"] },
+    { title: "Shake It To The Max (FLY)", with: "Silent Addy", year: 2024, onBoard: ["Shake It To The Max (FLY)"], spotify: "1ErzFR9pq5D8XtEU4TcRKd" },
   ],
   moments: [
     { date: "2026-10-01", claim: "The headline tour of Europe and the UK is postponed", source: ["Pulse Ghana", "https://www.pulse.com.gh/story/moliy-explains-why-she-postponed-her-europe-and-uk-tour-2026100109385474541"] },

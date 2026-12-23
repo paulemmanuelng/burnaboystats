@@ -191,7 +191,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 102 award wins from 447 nominations across 68 bodies", () => {
+  it("counts 103 award wins from 447 nominations across 69 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -233,12 +233,13 @@ describe("handoff checklist — data integrity", () => {
     // for "Dai Dai", won in Cannes 23 Oct — NRJ's own palmarès. The row was
     // already counted as a nomination (16 Sep), so the total holds at 251
     // (tests/nrjAwards.test.ts).
-    // 85 → 102, 252 → 447 and 51 → 68 bodies on 23 Dec 2026: every ceremony of his
-    // career walked again (docs/sweeps/board-research-2026-12-23.md). 194 rows
-    // joined, 17 of them wins; two wins were another artist's and two logged losses
+    // 85 → 103, 252 → 447 and 51 → 69 bodies on 23 Dec 2026: every ceremony of his
+    // career walked again (docs/sweeps/board-research-2026-12-23.md). 195 rows
+    // joined, 18 of them wins; two wins were another artist's and two logged losses
     // were wins, so the corrections hold the count; one row split in two (The
-    // Headies 2023 named two songs of his for Song of the Year).
-    expect(wins).toBe(102);
+    // Headies 2023 named two songs of his for Song of the Year) and one came off (Trace
+    // 2025: the body's list has "Higher", which stays, and not "Active").
+    expect(wins).toBe(103);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -264,13 +265,13 @@ describe("handoff checklist — data integrity", () => {
     // Performance for "Dai Dai" (with Shakira), on the Recording Academy's own
     // artist page (announced 16 Nov). Ceremony 7 Feb 2027, Crypto.com Arena —
     // pending. The Grammys are already a body, so the count of bodies holds.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 194 + 1);
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
-    expect(ceremonyCount).toBe(68);
+    expect(ceremonyCount).toBe(69);
   });
 
-  it("counts 58 countries performed in and 63 firsts", () => {
+  it("counts 58 countries performed in and 64 firsts", () => {
     // 57 -> 58 on 13 Dec 2026: India, Rolling Loud India of 12 Dec 2026 (his
     // first show there; data/tours.ts `festivals`).
     expect(performedCountryCount).toBe(58);
@@ -284,10 +285,11 @@ describe("handoff checklist — data integrity", () => {
     // French rap school French — nationality, not birthplace.
     // 55th on 14 Oct 2026: the first African artist past 2 billion Spotify
     // streams in a calendar year (ChartMasters' post that day, all credits).
-    // 55 → 63 on 23 Dec 2026: four halls sold out first (State Farm Arena, Dublin's
+    // 55 → 64 on 23 Dec 2026: four halls sold out first (State Farm Arena, Dublin's
     // 3Arena, the Accor Arena twice, the Apollo), two Grammy counts, Boomplay's
-    // first 100 million and TurnTable's first No. 1, each on a page read that week.
-    expect(firstsCount).toBe(63);
+    // first 100 million, TurnTable's first No. 1 and the Metro FM Music Awards' first
+    // One Africa Award, each on a page read that week.
+    expect(firstsCount).toBe(64);
   });
 
   it("values the current car collection at $17.54M — current only", () => {

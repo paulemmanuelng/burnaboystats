@@ -89,7 +89,7 @@ describe("'at least' stays with its number on every pair page", () => {
     it(slug, async () => {
       const { strip, lead } = lines(await pair(slug));
       // Mr Eazi and MOLIY hold nothing in Nigeria, so their page has no strip.
-      expect(strip, slug).toHaveLength(slug === "mr-eazi-vs-moliy" ? 0 : 2);
+      expect(strip, slug).toHaveLength(slug === "moliy-vs-mr-eazi" ? 0 : 2);
       for (const t of strip) expect(stripGlued(t), JSON.stringify(t)).toBe(true);
       expect(leadGlued(lead), JSON.stringify(lead)).toBe(true);
     });

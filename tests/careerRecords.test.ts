@@ -240,7 +240,7 @@ const ledgerOf = (slug: string) => {
 
 describe("career records: the cover and the songs of each album and EP", () => {
   /** Not on Apple Music, and no page opened so far gives its songs in order. */
-  const UNLISTED: readonly string[] = ["olamide: 2 Kings"];
+  const UNLISTED: readonly string[] = ["olamide: 2 Kings", "mr-eazi: About to Blow"];
   const listed = Object.entries(careerTracklists).flatMap(([slug, own]) => Object.entries(own!).map(([title, x]) => ({ slug, title, ...x! })));
 
   it("every release has both, but the ones Apple Music doesn't list", () => {
@@ -343,10 +343,13 @@ describe("career records: the albums and the shared songs, against the board's l
     "seyi-vibez": ["234", "40 BTC", "90's", "Abu Dhabi", "Accidentally", "Akpan Akpari", "Alafia", "Alaska", "Albert Einstein", "All The Time", "Alubarika", "AMA", "Ama", "Amdallah", "Apala Interlude", "BACK 2 U", "Bad Type", "Bank Of America", "BD Baby", "Big Vibe", "Billion Dollar", "Blacka Rhythm", "Bullion Van", "C Major", "Cana", "Casablanca", "Cash", "Catalyst", "Chance (Na Ham)", "Dejavu", "Diamonds", "Different Pattern", "Doha", "El Jaja", "Flakky", "For the Gods", "For The Gods", "FUJI HOUSE", "Fuji House", "Fuji Interlude", "Fuji Moto", "FUJI MOTO (single)", "G.O.A.T", "Gangsta", "Gangsta (original)", "Go Low", "GOD", "God Sent", "GTA", "HAPPY SONG", "Happy Song", "Hat-Trick", "HOW ARE YOU", "How Are You", "Hushpuppi", "Ife", "IG Story", "Ilome", "IQ", "Karma", "Kingdom", "Kun Faya Kun (Be and It Is)", "Kun Faya Kun (Be And It Is)", "Lagos", "Man of the Year", "Man Of The Year", "Manchester", "MARIO KART", "Mario Kart", "Melanin", "Migos", "NSNV", "Oble (Original)", "Ogochukwu", "Over Sabi", "Pansa", "Para Boi", "Pressure", "Professor", "Professor Peller", "Psalm 23", "Santorini", "Saro", "SHAOLIN", "Shaolin", "Shazam", "Superstar", "Today", "Tortoise Mambo", "Trumpet", "UNIVERSE", "Universe", "Volume"],
     rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "SUGA", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "Velvet", "VILLAIN", "Woman", "YAYO", "Yayo"],
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
+    "adekunle-gold": ["5 Star", "Believe", "Coco Money", "Do You Mind?", "It Is What It Is", "Life Of The Faaji", "Many People", "Mercy", "Obimo", "Ogaranya", "Okay", "Omo Eko", "Rodo", "The Life I Chose"],
     "black-sherif": ["45", "Body", "Dreamer", "Eye Open", "First Sermon", "January 9th", "Jolie", "Konongo Zongo", "Kwaku The Traveller", "OH NO", "Oh Paradise", "Oil In My Head", "One", "PopStar", "Rebel Music", "Sacrifice", "Soja", "Soma Obi", "SWAGGA", "The Homeless Song", "The Victory Song", "Top Of The Morning", "Wasteman"],
     bnxn: ["16", "5hrs Till Nairobi", "Ashimolowo", "Bad Man Wicked", "Bad Since '97", "Best Of Me", "Captain", "Cutesy", "Daniel Benson", "Deliberate Work", "Eleyi", "For Days", "I Alone", "If You Like", "In My Mind", "In My Mind - A COLORS SHOW", "Jies", "Laye Mi", "Loose Emotions", "Mukulu", "My Life", "Never Stopped", "Omo Elewa", "Online", "Outside", "Party Don't Stop", "Phenomena", "Pidgin & English", "Pray", "Right Energy", "Say My Name", "So Lovely", "Sweet Tea (Aduke)", "Testimony", "Totori", "Toxic", "Traboski", "Yes Sir"],
     ckay: ["BADAMINTON", "by now", "E CLEAR", "Egwu Eji", "Emiliana", "Felony", "forever", "In My Bed", "IS IT YOU?", "love nwantiti (ah ah ah)", "mmadu", "MYSTERIOUS LOVE", "nwayi", "SHEGE", "you"],
     "kizz-daniel": ["Addict", "Anchovy", "Black Girl Magic", "Boys Are Bad", "Burn", "Double", "Eh God (Barnabas)", "Eyo", "Flex", "Holy Romance", "Lie", "Marhaba", "My G", "Pour Me Water", "Red & Green", "RTID (Rich Till I Die)", "Showa", "Shu-Peru", "Sooner", "To Be A Man", "Too Busy To Be Bae"],
+    "mr-eazi": ["Advice", "Casanova", "Chop Time, No Friend", "Corny", "Fefe Ne Fefe", "Leg Over", "Legalize", "Love Me Now", "Make E No Tey", "Panadol"],
+    odumodublvck: ["2:02PM IN LONDON (FREESTYLE)", "ADAMMA BEKE", "BANZA BOY", "CANDY MUSIC", "COMMEND", "DECLAN RICE", "Dog Eat Dog", "HAMMER TIME", "INDUSTRY MACHINE", "ISALE EKO", "LEGOLAS", "MC OLUOMO", "NOT ALL THAT", "SHOOT AND GO HOME", "THEY LOVE ME", "VINICIUS", "WAGE WAR"],
     olamide: ["1 Shot", "Alujon", "Another Level", "Burukutu", "Celebrate", "Cup of Tea", "Doom", "Duro", "Elohim", "Eru", "Gaza", "Green Light", "Hardcore", "Hasibunallah", "Hybrid", "Idan Buruku (Freestyle)", "Jinja", "Jogor", "Julie", "Lalakipo", "Life Goes On", "Luvaluvah", "Makaveli", "Metaverse", "Morowore", "Need For Speed", "No Worries", "Problem", "Rock", "Rock Me Gentle", "Ruba", "Skoskola", "So Much More", "Special", "Street Jam", "Supplier", "We Outside"],
     oxlade: ["ARABAMBI", "DOINGZ", "KATIGORI", "Ku Lo Sa", "Ku Lo Sa - A COLORS SHOW"],
     ruger: ["All Die", "Asiwaju", "Bounce", "Dior", "Girlfriend", "I Want Peace", "Jay Jay", "Jonzing Boy", "Kristy", "Luv Again", "Make Way", "Muhammad Ali (Can't Relate)", "Red Flags", "Snapchat", "Toro (A Colors Show)", "Tour", "WeWe"],
@@ -562,7 +565,8 @@ describe("career records: the feed", () => {
       const { tours, festivals } = careerFeed(c.slug)!.data;
       const rows = [...(tours ? [...tours.tours, tours.others, tours.guests] : []), festivals].flatMap((l) => l?.unplayed ?? []);
       const sent = rows.map((r) => `${r.date.iso} ${r.venue ?? "-"}`).sort();
-      const held = c.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      const held = c.shows.filter((s) => !wasPlayed(s) && (tours || s.kind === "festival")).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      expect(tours === null, c.slug).toBe(!c.shows.some((s) => s.kind === "headline" && wasPlayed(s)));
       expect(sent, c.slug).toEqual(held);
       venues += rows.filter((r) => r.venue).length;
     }
@@ -593,6 +597,22 @@ describe("career records: the feed", () => {
       expect(f.a, f.q).toMatch(/\.$/);
       expect(f.a, f.q).not.toMatch(/undefined|null|NaN|\s{2}|,,|\(\)/);
     }
+  });
+
+  it("a year of birth without its day is said as a year, and asks no age", () => {
+    const own = Object.values(careerFeed("amaarae")!.data.faqs).flat();
+    expect(own.find((f) => f.q === "What is Amaarae's real name?")!.a).toBe("Amaarae's real name is Ama Serwah Genfi. Amaarae was born in 1994 in the Bronx, New York.");
+    expect(own.some((f) => f.q === "How old is Amaarae?")).toBe(false);
+  });
+
+  it("a mixtape is listed and counted, and is never called the first album", () => {
+    const { albums, faqs } = careerFeed("odumodublvck")!.data;
+    const mixtapes = careers.odumodublvck.albums!.filter((x) => x.form === "mixtape").map((x) => x.title);
+    expect(mixtapes).toEqual(["THE MACHINE IS COMING", "EZIOKWU"]);
+    for (const title of mixtapes) expect(albums!.rows.some((r) => r.title === title), title).toBe(true);
+    const said = Object.values(faqs).flat();
+    expect(said.find((f) => f.q === "What was ODUMODUBLVCK's first album?")!.a).toContain("“INDUSTRY MACHINE”");
+    expect(said.find((f) => f.q === "What is ODUMODUBLVCK's latest album?")!.a).toContain("“INDUSTRY MACHINE”");
   });
 
   it("the answers say what the rows add up to", () => {

@@ -114,13 +114,13 @@ describe("the Sunday, re-read", () => {
 });
 
 describe("played, it counts", () => {
-  it("one appearance more on the map: 60 on 13 Dec 2026, 145 since the research", () => {
+  it("one appearance more on the map: 60 on 13 Dec 2026, 160 since the research", () => {
     // 58 on main when the row was announced (21 Oct 2026). A literal, so a row
     // counted early or twice moves it: 59 from 4 Nov 2026 (the Apple Music
     // Hall night joined the concerts), 60 from 13 Dec 2026 (this night).
-    // 145 since 23 Dec 2026: 85 more, the sets and concerts the Board's research
+    // 160 since 23 Dec 2026: 100 more, the sets and concerts the Board's research
     // found (docs/sweeps/board-research-2026-12-23.md).
-    expect(tourMapTotals.appearances).toBe(58 + 2 + 85);
+    expect(tourMapTotals.appearances).toBe(58 + 2 + 100);
   });
 
   it("India is on the performance map, from this night alone, and the country count moves with the list", () => {

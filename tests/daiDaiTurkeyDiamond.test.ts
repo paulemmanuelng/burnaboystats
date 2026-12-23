@@ -280,10 +280,10 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // + 1 on 21 Dec 2026: Wizkid's "One Dance" 🇫🇮 2× Platinum, read on IFPI
     // Finland's own certificate (docs/sweeps/wizkid-certifications-v1.md).
     const ADDED_21_DEC = 1;
-    // + 93 on 23 Dec 2026: the five who joined hold 87 (11, 10, 7, 43 and 16), and six
+    // + 95 on 23 Dec 2026: the five who joined hold 89 (11, 11, 8, 43 and 16), and six
     // Nigerian ones on five boards that were here (BNXN two; Ruger, Kizz Daniel,
     // Seyi Vibez and Victony one each).
-    const ADDED_23_DEC = 87 + 6;
+    const ADDED_23_DEC = 89 + 6;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
       SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC,
     );

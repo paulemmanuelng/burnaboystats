@@ -98,7 +98,9 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
   // The O2 Arena has a number of its own.
   "biggest-shows": ({ biggest: b }) => (b!.top ? [b!.top.tickets, b!.top.year, ...(b!.top.venue.match(/\d+/g) ?? [])] : []),
   places: ({ places: p }) => [p!.shows, p!.count],
+  // A festival with a year in its name (AFCON 2025 fan zone).
   festivals: ({ festivals: f }) => [
+    ...f!.rows.flatMap((r) => (r.under ?? "").match(/\d+/g) ?? []),
     festivalsIn(f!.rows).size,
     f!.rows.length,
     new Set(f!.rows.map((r) => r.country.name)).size,

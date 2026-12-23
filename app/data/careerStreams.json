@@ -783,5 +783,94 @@
   "totals": {
    "2026-12-05": 743689841
   }
+ },
+ "mr-eazi": {
+  "spotify": "4TAoP0f9OuWZUesao43xUW",
+  "updated": "2026-12-16",
+  "total": 1638780411,
+  "songs": [
+   {
+    "id": "7knLcYCOSaURD0d7HUULFM",
+    "title": "COMO UN BEBÉ",
+    "streams": 341095564
+   },
+   {
+    "id": "4Kqtd1P1RSGlLx2mjGIdf1",
+    "title": "Let Me Live",
+    "streams": 130452439
+   },
+   {
+    "id": "70eehEqNug7oAhozjhG21t",
+    "title": "Bad Vibe",
+    "streams": 130342320
+   }
+  ],
+  "totals": {
+   "2026-12-16": 1638780411
+  }
+ },
+ "moliy": {
+  "spotify": "2hVWBpjLW4Q7fboYz2pVYK",
+  "updated": "2026-12-15",
+  "total": 2076134093,
+  "songs": [
+   {
+    "id": "0ABKtkw5dRWJwHH5Q3dbws",
+    "title": "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)",
+    "streams": 636107104
+   },
+   {
+    "id": "0QCIpQV3twfqo9kh0t8Zza",
+    "title": "SHAKE IT TO THE MAX (FLY) - REMIX",
+    "streams": 533285037
+   }
+  ],
+  "totals": {
+   "2026-12-15": 2076134093
+  }
+ },
+ "amaarae": {
+  "spotify": "21UPYSRWFKwtqvSAnFnSvS",
+  "updated": "2026-12-20",
+  "total": 1429507336,
+  "songs": [
+   {
+    "id": "0ABKtkw5dRWJwHH5Q3dbws",
+    "title": "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)",
+    "streams": 637256976
+   },
+   {
+    "id": "23uUytja1B1mUOOIoygf6u",
+    "title": "Angels in Tibet",
+    "streams": 150311783
+   }
+  ],
+  "totals": {
+   "2026-12-20": 1429507336
+  }
+ },
+ "odumodublvck": {
+  "spotify": "3LOm0AZjpwVQebvkyanjDy",
+  "updated": "2026-12-17",
+  "total": 1464171659,
+  "songs": [],
+  "totals": {
+   "2026-12-17": 1464171659
+  }
+ },
+ "adekunle-gold": {
+  "spotify": "2IK173RXLiCSQ8fhDlAb3s",
+  "updated": "2026-12-20",
+  "total": 942747305,
+  "songs": [
+   {
+    "id": "49ytLGEP5S20N3AhB5YuwJ",
+    "title": "Party No Dey Stop (with Zinoleesky)",
+    "streams": 129381835
+   }
+  ],
+  "totals": {
+   "2026-12-20": 942747305
+  }
  }
 }

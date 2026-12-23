@@ -191,11 +191,12 @@ describe("all 58 match research/countries.md", () => {
     expect(tourMapCountries.length).toBe(Number(m[1]));
     expect(tourMapCountries.filter((c) => c.links.some((l) => l.peak !== undefined)).length).toBe(Number(m[2]));
     expect(tourMapCountries.filter((c) => c.links.some((l) => l.label.startsWith("Certifications in"))).length).toBe(Number(m[3]));
-    // Seven countries are known only from the map's event lines — nine until
+    // Six countries are known only from the map's event lines — nine until
     // 4 Oct 2026, when Ireland's 3Arena night became a Space Drift tour date,
-    // and eight until 23 Dec 2026, when Benin's WeLovEya set joined the lists.
+    // and eight until 23 Dec 2026, when Benin's WeLovEya set and Botswana's
+    // Diamond City Concert joined the lists.
     expect(tourMapCountries.filter((c) => !c.documented).map((c) => c.name)).toEqual([
-      "Cameroon", "Tanzania", "Zambia", "Botswana", "Austria", "Haiti", "Antigua & Barbuda",
+      "Cameroon", "Tanzania", "Zambia", "Austria", "Haiti", "Antigua & Barbuda",
     ]);
   });
 });
@@ -251,7 +252,7 @@ describe("the headline figures", () => {
     // Negative control: the card as it read on 5 Oct 2026.
     expect(us.documented).not.toBe("50 tour dates · 7 festival and one-off appearances · 2 live milestones · 30 cities · 2018–2025");
     expect(MOMENT_PLACE["FIFA World Cup Final halftime show"]).toEqual({ country: "United States", city: "East Rutherford", repeats: false });
-    expect(tourMapCities.find((c) => c.city === "Washington, D.C.")?.line).toBe("4 documented tour dates");
+    expect(tourMapCities.find((c) => c.city === "Washington, D.C.")?.line).toBe("4 documented tour dates · 1 festival or one-off appearance");
     expect(tourMapCities.find((c) => c.city === "Silver Spring, MD")?.line).toBe("1 documented tour date");
   });
 

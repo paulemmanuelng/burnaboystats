@@ -149,7 +149,8 @@ describe("the post card, 1080×1350", () => {
     expect(c.cover).not.toBeNull();
     expect([c.headSize, c.coverSize]).toEqual([88, 360]); // 38 characters
     expect(c.source).toBeNull();
-    expect(c.kindLine).toBe("RELEASE · + 2 MORE MILESTONES ON THIS DAY");
+    // Three since 23 Dec 2026: Afro Nation Portugal, 2025, joined the day.
+    expect(c.kindLine).toBe("RELEASE · + 3 MORE MILESTONES ON THIS DAY");
   });
 
   it("12 August: a headline at 104 keeps the full 420 cover", () => {

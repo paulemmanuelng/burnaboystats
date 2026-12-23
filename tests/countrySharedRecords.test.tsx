@@ -443,19 +443,22 @@ describe("every board: one record, counted once — and only one", () => {
     const [ngP, ngG, ngS, ngAP, ngAS] = [tcsn("Platinum", "single"), tcsn("Gold", "single"), tcsn("Silver", "single"), tcsn("Platinum", "album"), tcsn("Silver", "album")];
     const ng25 = { lines: 40 * ngP + 16 * ngG + 25 * ngS + 6 * ngAP + 2 * ngAS, twice: 14 * ngP + 9 * ngG + 3 * ngS + ngAS };
     const single = (c: string, level: "Gold" | "Platinum", more: { x?: number; body?: string } = {}) => unitsForCert({ c, level, ...more }, "single").units!;
-    // "SAD GIRLZ LUV MONEY" is MOLIY's and Amaarae's one record in five countries.
-    const sadGirlz = { US: single("US", "Platinum"), CA: single("CA", "Platinum"), NZ: single("NZ", "Platinum"), UK: single("UK", "Gold"), FR: single("FR", "Gold") };
-    // MOLIY's "Shake It To The Max" and Mr Eazi's plaques, on no other line.
+    // "SAD GIRLZ LUV MONEY" is MOLIY's and Amaarae's one record in six countries.
+    const sadGirlz = { US: single("US", "Platinum"), CA: single("CA", "Platinum"), NZ: single("NZ", "Platinum"), UK: single("UK", "Gold"), FR: single("FR", "Gold"), PL: single("PL", "Gold") };
+    // MOLIY's "Shake It To The Max" and Mr Eazi's plaques, on no other line. In the UK:
+    // "Bad Vibe" 2x Platinum, "Decline" and "Shake It To The Max (FLY)" Platinum, and
+    // "Skin Tight", "Leg Over" and "Dance for Me" Silver.
     const alone = {
       US: single("US", "Gold") + single("US", "Platinum", { x: 5, body: "RIAA Latin" }) + single("US", "Platinum", { body: "RIAA Latin" }),
       NZ: single("NZ", "Platinum") + single("NZ", "Gold"),
       FR: single("FR", "Platinum"),
       DK: single("DK", "Gold"),
+      UK: single("UK", "Platinum", { x: 2 }) + 2 * single("UK", "Platinum") + 3 * bpiSilverSingle,
     };
     expect(changed).toEqual({
       NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep + ng25.lines, units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep + ng25.lines - ng25.twice, shared: 71 + 19, plaques: 672 + 6 + 47 },
       US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum + 2 * sadGirlz.US + alone.US, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum + sadGirlz.US + alone.US, shared: 4 + 1, plaques: 46 + 1 + 4 },
-      UK: { lines: 43_620_000 + 2 * bpiSilverSingle + 2 * sadGirlz.UK, units: 41_420_000 + 2 * bpiSilverSingle + sadGirlz.UK, shared: 8 + 1, plaques: 93 + 2 + 1 },
+      UK: { lines: 43_620_000 + 2 * bpiSilverSingle + 2 * sadGirlz.UK + alone.UK, units: 41_420_000 + 2 * bpiSilverSingle + sadGirlz.UK + alone.UK, shared: 8 + 1, plaques: 93 + 2 + 7 },
       FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1 + 2 * sadGirlz.FR + alone.FR, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + sadGirlz.FR + alone.FR, shared: 1 + 1, plaques: 59 + 1 + 2 },
       CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep + 2 * sadGirlz.CA, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep + sadGirlz.CA, shared: 4 + 1, plaques: 65 + 1 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, shared: 3, plaques: 36 + 2 - 1 + 4 },
@@ -466,6 +469,8 @@ describe("every board: one record, counted once — and only one", () => {
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
       // PT, 18 Dec 2026: + one Platinum and one Gold, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026: on both, none shared.
       PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), shared: 1, plaques: 27 + 3 + 3 + 2 },
+      // Poland joins with its first shared record: "SAD GIRLZ LUV MONEY" Gold (ZPAV, 5 July 2023), read on 23 Dec 2026.
+      PL: { lines: 1_905_000 + 2 * sadGirlz.PL, units: 1_905_000 + sadGirlz.PL, shared: 1, plaques: 9 + 1 },
     });
   });
 });
@@ -591,8 +596,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     expect(ng.description).toContain("23 of the Board's 25 Afrobeats artists hold 725 TurnTable certifications in Nigeria, at least 75,850,000 certified units.");
     // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
     // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
-    // 95 -> 96 and +400,000 on 23 Dec 2026: "SAD GIRLZ LUV MONEY" UK Gold (Amaarae and MOLIY).
-    expect(uk.description).toContain("19 of the Board's 25 Afrobeats artists hold 96 BPI certifications in the United Kingdom, at least 42,220,000 units.");
+    // 95 -> 102 and +3,400,000 on 23 Dec 2026: "SAD GIRLZ LUV MONEY" Gold (Amaarae and
+    // MOLIY), MOLIY's "Shake It To The Max (FLY)" and five of Mr Eazi's (the test above).
+    expect(uk.description).toContain("20 of the Board's 25 Afrobeats artists hold 102 BPI certifications in the United Kingdom, at least 45,220,000 units.");
     // Live, 5 Oct 2026 (curl; debug pass C-01/D-01): 675 plaques, 71,050,000.
     expect(ng.description).not.toMatch(/\b675\b|71,050,000/);
     // The UK's shipped figure (94 / 41,620,000 on 4 Oct) counted "Sungba" and
@@ -600,9 +606,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 94 / 41,620,000 by coincidence ("Sekkle Down" UK Silver joined), and since
     // 13 Dec 2026 it is 95 / 41,820,000 ("Playboy" UK Silver joined), so the
     // control is the same double count on today's records: one more plaque and
-    // one more 200,000-unit Silver (96 and 42,220,000 are the true figures since
-    // 23 Dec 2026, "SAD GIRLZ LUV MONEY" Gold).
-    expect(uk.description).not.toMatch(/\b97\b|42,420,000/);
+    // one more 200,000-unit Silver (96 and 42,020,000 until 23 Dec
+    // 2026, 103 and 45,420,000 since).
+    expect(uk.description).not.toMatch(/\b103\b|45,420,000/);
     const hub = countryBoards().reduce((n, b) => n + b.plaques, 0);
     // 1,240 until "Dynamite" was one Nigerian record (5 Oct 2026, compareIn-01).
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water"
