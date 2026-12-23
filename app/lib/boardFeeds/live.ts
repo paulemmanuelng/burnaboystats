@@ -27,6 +27,7 @@ import {
 } from "../liveChartMeta";
 import { catalogueTitle } from "../liveChartTitles";
 import { releaseArt } from "../liveReleaseArt";
+import { liveDay } from "../pageDates";
 import type { LiveBoard } from "../../data/liveBoards";
 import { aboutOf, segmentsOf, type DataLineOut, type Seo } from "./artist";
 import { abs, artistRef, boardArtistBySlug, dated, isBurna, liveBoardOf, type BoardArtist } from "./shared";
@@ -124,7 +125,7 @@ export function liveFeed(slug: string) {
       lead,
       dataLine,
       seo,
-      lastModified: board.updated,
+      lastModified: liveDay(board.updated),
     },
   };
 }

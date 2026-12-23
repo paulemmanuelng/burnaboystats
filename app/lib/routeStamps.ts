@@ -19,7 +19,7 @@ import { monthlyListenersSeries } from "../data/trends";
 import { ANALYSIS_STAMP } from "./analysisStamp";
 import { lastUpdated } from "./api";
 import { withLatestRead } from "./boardCadence";
-import { artistDay, comparisonDay, countryDay, countryIndexDay } from "./pageDates";
+import { artistDay, boardDay, chartsDay, comparisonDay, countryDay, countryIndexDay, liveDay } from "./pageDates";
 
 /*
  * Each route's evidence-backed date: the sitemap's <lastmod> (app/sitemap.ts)
@@ -143,8 +143,10 @@ export const VISUALIZED_STAMP = [
 const contentStamp: Record<string, string> = {
   // The minute the board was rebuilt, not its day: the day read as noon ran
   // ahead of the build, and the minute is what the API publishes as builtAt.
+  // A board artist's live page also asks and answers questions, so since 23 Dec
+  // 2026 new words on it count too (liveDay); /live-charts asks none.
   "/live-charts": liveChartsBuiltAt,
-  ...Object.fromEntries(LIVE_BOARDS.map((b) => [`/afrobeats/${b.slug}/live`, b.builtAt])),
+  ...Object.fromEntries(LIVE_BOARDS.map((b) => [`/afrobeats/${b.slug}/live`, liveDay(b.builtAt)])),
   ...Object.fromEntries(
     sweptArtists.flatMap((a): [string, string][] => {
       // The later of the sweep the page prints and an edit made without a
@@ -153,12 +155,13 @@ const contentStamp: Record<string, string> = {
       // 18 Sep and 6 Sep) — and, since both pages print chart rows, the last
       // chart sweep (chartPageStamp; 5 Oct 2026: Seyi Vibez's charts page said
       // 6 Sep beside rows re-read on 2 Oct). It is the same date the pages
-      // declare as their Dataset's dateModified (D-05, 4 Oct 2026). The artist's
-      // page also asks and answers questions, so since 22 Dec 2026 new words on
-      // it count too (artistDay); its Dataset keeps the day of its figures.
+      // declare as their Dataset's dateModified (D-05, 4 Oct 2026). Both pages
+      // also ask and answer questions, so new words on one count for it too:
+      // artistDay since 22 Dec 2026, chartsDay since 23 Dec. Their Datasets keep
+      // the day of their figures.
       return [
         [`/afrobeats/${a.slug}`, artistDay(a)],
-        [`/afrobeats/${a.slug}/charts`, chartPageStamp(a)],
+        [`/afrobeats/${a.slug}/charts`, chartsDay(a)],
       ];
     }),
   ),
@@ -168,8 +171,9 @@ const contentStamp: Record<string, string> = {
   // read max(verifiedOn) and said 4 Oct while it printed 5 Oct's "15 of the
   // board's plaques" (review of the 4 Oct debug PR). Since 15 Oct 2026 it also
   // prints the newest targeted register read ("latest 14 October 2026",
-  // question 2), so that day counts too (withLatestRead).
-  "/afrobeats": withLatestRead([...sweptArtists.map(pageStamp), CERTS_STAMP]),
+  // question 2), so that day counts too (withLatestRead), and since 23 Dec 2026
+  // the day it was given questions of its own (boardDay).
+  "/afrobeats": boardDay(withLatestRead([...sweptArtists.map(pageStamp), CERTS_STAMP])),
   // The methodology prints Burna Boy's certification rule and its exceptions,
   // the board's, and the "Dai Dai" rebuttal — every figure derived from those
   // plaques — so its stamp is theirs. The feed alone held it at 14 Sep while

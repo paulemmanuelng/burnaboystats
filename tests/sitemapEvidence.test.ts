@@ -174,9 +174,11 @@ function evidenceFor(path: string): string[] {
   // their pages are not words on it, so it has a day of its own for those.
   if (path === "/compare/in") dates.push(...certCountryCodes().map(countryEvidence), PAGE_WORDS_ON.countryIndex);
   if (path === "/updates") dates.push([...updates.map((u) => u.date)].sort().at(-1));
-  if (path === "/afrobeats") dates.push([...swept.map((a) => a.verifiedOn)].sort().at(-1));
+  // The Board and every live page also ask and answer questions, so new words
+  // on them count (23 Dec 2026). /live-charts asks none.
+  if (path === "/afrobeats") dates.push([...swept.map((a) => a.verifiedOn)].sort().at(-1), PAGE_WORDS_ON.board);
   const board = LIVE_BOARDS.find((b) => `/afrobeats/${b.slug}/live` === path);
-  if (board) dates.push(board.updated);
+  if (board) dates.push(board.updated, PAGE_WORDS_ON.live);
   const artist = swept.find(
     (a) => path === `/afrobeats/${a.slug}` || path === `/afrobeats/${a.slug}/charts`,
   );
@@ -186,9 +188,10 @@ function evidenceFor(path: string): string[] {
   // Both pages print chart rows, re-read in the board's last chart sweep
   // ("Last re-read in the board's chart sweep of 2 October 2026").
   if (artist) dates.push(AFROBEATS_LAST_CHART_SWEEP);
-  // The artist's own page also asks and answers questions, so new words on
-  // every artist's page date it, and not the charts page (22 Dec 2026).
-  if (artist && path === `/afrobeats/${artist.slug}`) dates.push(PAGE_WORDS_ON.artists);
+  // The artist's own page and the charts page also ask and answer questions, so
+  // new words on every page of the one kind date it, and not the other (22 and
+  // 23 Dec 2026).
+  if (artist) dates.push(path === `/afrobeats/${artist.slug}` ? PAGE_WORDS_ON.artists : PAGE_WORDS_ON.charts);
   return dates.filter((d): d is string => Boolean(d));
 }
 
@@ -224,16 +227,25 @@ describe("sitemap lastmod is evidence-backed", () => {
     expect(overstated).toEqual([]);
   });
 
-  it("nor does the day FaveIQ is given for a comparison or a country page that moved there", () => {
-    // Launch day (S2) took 171 comparisons, every country board and their index
-    // out of this sitemap, and with them out of the check above. FaveIQ's own
-    // sitemap still prints the stamp they had here (lastModFor).
-    const moved = [
-      ...allPairs().map(([a, b]) => `/compare/${pairSlug(a, b)}`),
-      ...certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
-      "/compare/in",
-    ].filter((path) => movedTo(path));
-    expect(moved.length).toBeGreaterThan(171);
+  it("nor does the day FaveIQ is given for a page that moved there: the Board, an artist's pages, a comparison, a country page", () => {
+    // Launch day (S2) took the Board, every artist's three pages, every
+    // comparison without Burna Boy, every country board and their index out of
+    // this sitemap, and with them out of the check above. FaveIQ's own sitemap
+    // still prints the stamp they had here (lastModFor).
+    const kinds: Record<string, string[]> = {
+      "the Board": ["/afrobeats"],
+      "artists' pages": swept.map((a) => `/afrobeats/${a.slug}`),
+      "charts pages": swept.map((a) => `/afrobeats/${a.slug}/charts`),
+      "live pages": LIVE_BOARDS.map((b) => `/afrobeats/${b.slug}/live`),
+      comparisons: allPairs().filter((pair) => pair.every((a) => a.slug !== "burna-boy")).map(([a, b]) => `/compare/${pairSlug(a, b)}`),
+      "country pages": certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
+      "their index": ["/compare/in"],
+    };
+    for (const [kind, paths] of Object.entries(kinds)) {
+      expect(paths.length, kind).toBeGreaterThan(0);
+      expect(paths.filter((path) => !movedTo(path)), kind).toEqual([]);
+    }
+    const moved = Object.values(kinds).flat();
     const wrong = moved
       .map((path) => ({ path, said: dayOf(lastModFor(path)), best: evidenceFor(path).sort().at(-1) }))
       .filter((r) => r.said !== r.best)

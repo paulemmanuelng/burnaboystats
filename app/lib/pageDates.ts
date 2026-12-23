@@ -19,7 +19,8 @@ import type { CareerPart } from "./careerRecords";
  * An artist's page takes the later of chartPageStamp (app/data/afrobeats.ts), a
  * day moved by hand which the file only checks moved with the plaques, and the
  * day of its words; a Career Records page, of the day the career was last read
- * and the day of its words.
+ * and the day of its words. The Board, a charts page and a live page do the same
+ * with the days their own figures carry.
  */
 type Row = { on: string; figures: string };
 export type PageDatesFile = {
@@ -55,9 +56,21 @@ export const countryDay = (code: string): string => later([file.countries[code]?
 export const countryIndexDay = (): string =>
   later([...Object.values(file.countries).map((r) => r.on), PAGE_WORDS_ON.countryIndex]);
 
-/** The day an artist's page last changed. The artist's charts page asks no
- *  questions, so new ones here don't date it: it stays on chartPageStamp. */
+/** The day an artist's page last changed. Their charts page prints the same
+ *  chart rows and asks questions of its own, so new words on one don't date the
+ *  other. */
 export const artistDay = (a: { slug: string; verifiedOn: string }): string => later([chartPageStamp(a), PAGE_WORDS_ON.artists]);
+
+/** The day an artist's charts page last changed. */
+export const chartsDay = (a: { slug: string; verifiedOn: string }): string => later([chartPageStamp(a), PAGE_WORDS_ON.charts]);
+
+/** When an artist's live page last changed. `built` is its snapshot's day, or
+ *  the minute it was built ("2026-12-22T11:50Z"), which counts as later than the
+ *  same day without one. */
+export const liveDay = (built: string): string => later([built, PAGE_WORDS_ON.live]);
+
+/** The day the Board last changed, from the newest of its figures' days. */
+export const boardDay = (figures: string): string => later([figures, PAGE_WORDS_ON.board]);
 
 /** The day a Career Records page last changed: the hub (`part` null) or a part. */
 export const careerDay = (readOn: string, part: CareerPart | null): string =>

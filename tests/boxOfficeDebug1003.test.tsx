@@ -480,11 +480,13 @@ describe("sw-5 / C8: both box-office routes carry the board's read date", () => 
     // 5 Oct debug pass (chartPageStamp builds on pageStamp). The sitemap's
     // stamps moved to app/lib/routeStamps.ts on 14 Oct 2026 (Job 4, J4-3). Since
     // 22 Dec 2026 the artist's page also takes the day of its words (artistDay,
-    // app/lib/pageDates.ts), which builds on chartPageStamp in its turn.
+    // app/lib/pageDates.ts), and since 23 Dec the charts page the day of its own
+    // (chartsDay); both build on chartPageStamp in their turn.
     const stamps = read("app/lib/routeStamps.ts");
     expect(stamps).toContain("[`/afrobeats/${a.slug}`, artistDay(a)],");
-    expect(stamps).toContain("[`/afrobeats/${a.slug}/charts`, chartPageStamp(a)],");
+    expect(stamps).toContain("[`/afrobeats/${a.slug}/charts`, chartsDay(a)],");
     expect(read("app/lib/pageDates.ts")).toMatch(/artistDay = [\s\S]{0,120}later\(\[chartPageStamp\(a\), PAGE_WORDS_ON\.artists\]\)/);
+    expect(read("app/lib/pageDates.ts")).toMatch(/chartsDay = [\s\S]{0,120}later\(\[chartPageStamp\(a\), PAGE_WORDS_ON\.charts\]\)/);
     expect(read("app/data/afrobeats.ts")).toMatch(/chartPageStamp = [\s\S]{0,120}\[pageStamp\(a\), AFROBEATS_LAST_CHART_SWEEP\]/);
   });
 
