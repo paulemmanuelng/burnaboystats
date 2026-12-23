@@ -468,11 +468,14 @@ describe("the Billboard switch (spec §7)", () => {
       for (const field of ["order", "railOrder", "mostCharted", "stats", "sourceClause", "ledes", "sourceNote", "seo", "share"])
         expect(c[field].withoutBillboard, `${slug} charts ${field}`).toEqual(c[field].all);
       expect(a.seo.withoutBillboard).toEqual(a.seo.all);
-      for (const f of a.faqs as Any[]) expect(f.a.withoutBillboard).toBe(f.a.all);
+      for (const f of [...a.faqs, ...c.faqs] as Any[]) expect(f.a.withoutBillboard, `${slug}: ${f.q}`).toBe(f.a.all);
     }
     // A FAQ answer that moves is the No. 1s one, and only it.
     for (const f of a.faqs as Any[])
       if (f.a.withoutBillboard !== f.a.all) expect(f.q).toMatch(/^How many No\. 1s does /);
+    // On the Charts page, Billboard's own question goes with Billboard's rows, and only it.
+    for (const f of c.faqs as Any[])
+      expect(f.a.withoutBillboard === "", `${slug}: ${f.q}`).toBe(/ Billboard chart history\?$/.test(f.q) || c.stats.withoutBillboard.entries === 0);
   });
 
   it("the whole board twins on the same rule", () => {

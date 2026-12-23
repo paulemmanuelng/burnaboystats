@@ -14,13 +14,13 @@
 | CKay | love nwantiti (ah ah ah) | SG | 5 | RIAS Top Charts, Top Streaming Chart, week 41/2021 (8 to 14 October 2021), again in the list saved 10 November | <https://web.archive.org/web/20211019101218/https://www.rias.org.sg/wp-admin/admin-ajax.php?action=wp_ajax_ninja_tables_public_action&table_id=1830&target_action=get-all-data&default_sorting=manual_sort> |
 | CKay | love nwantiti (ah ah ah) | IN | 1 | IMI International Top 20 Singles, week 39/2021, week ending 4 October 2021 | <https://web.archive.org/web/20211004124619/https://imicharts.com/> |
 | CKay | love nwantiti (ah ah ah) | LB | 12 | The Official Lebanese Top 20, dated 1 November 2021 | <http://www.olt20.com/Artists/Lebanese_Top_20/Ckay> |
-| CKay | Emiliana | NL | 21 | Dutch Single Top 100, 21 weeks | <https://dutchcharts.nl/search.asp?cat=s&search=CKay> |
+| CKay | Emiliana | NL | 21 | Dutch Single Top 100, 21 weeks | <https://swisscharts.com/song/CKay/Emiliana-2243780> |
 | CKay | Emiliana | PT | 137 | AFP Top 200 Singles, chart of 21 Jan 2022 | <https://portuguesecharts.com/song/ckay/emiliana-2243780> |
 | Davido | Sensational | SR | 4 | Nationale Top 40 (Suriname), 7 to 14 December 2023 | <https://nationaletop40.sr/top40-7-dec-t-m-14-dec-2023/> |
 | Fireboy DML | Peru | LB | 2 | The Official Lebanese Top 20, dated 14 March 2022 | <http://www.olt20.com/Artists/Lebanese_Top_20/Fireboy_DML> |
 | Omah Lay | Company | SR | 5 | Nationale Top 40 (Suriname), 19 to 26 November 2026 | <https://nationaletop40.sr/top-40-12-19-november-2026/> |
 | Omah Lay | As We Get High | SR | 17 | Nationale Top 40 (Suriname), 10 to 17 December 2026 | <https://nationaletop40.sr/top40-10-tot-en-met-17-december-2026/> · <https://nationaletop40.sr/top40-17-tot-en-met-24-december-2026/> |
-| Oxlade | Ku Lo Sa | NL | 13 | Dutch Single Top 100, 45 weeks | <https://dutchcharts.nl/search.asp?cat=s&search=Oxlade> |
+| Oxlade | Ku Lo Sa | NL | 13 | Dutch Single Top 100, 45 weeks | <https://swisscharts.com/song/Oxlade/Ku-Lo-Sa-A-Colors-Show-2291609> |
 | Oxlade | Ku Lo Sa - A COLORS SHOW | PT | 60 | AFP Top 200 Singles, chart of 23 Sep 2022 | <https://portuguesecharts.com/singles/2022-09-23> · <https://portuguesecharts.com/song/oxlade/ku-lo-sa-a-colors-show-2291609> |
 | Tems | Move | PT | 113 | AFP Top 200 Singles, chart of 5 Aug 2022 | <https://portuguesecharts.com/song/beyonce-feat-grace-jones-and-tems/move-2292841> |
 | Tyla | Show Me Love | GR | 8 | IFPI Greece Digital Singles Chart (International), best week 19/2025 | <https://web.archive.org/web/20250703124748/https://www.ifpi.gr/digital_ien.html> |
@@ -30,7 +30,7 @@
 
 | Artist | Title | Country | Was | Now | Chart and week | Page |
 |---|---|---|---|---|---|---|
-| Fireboy DML | Peru | NL | 21 | 11 | Dutch Single Top 100, 44 weeks | <https://dutchcharts.nl/search.asp?cat=s&search=Fireboy> |
+| Fireboy DML | Peru | NL | 21 | 11 | Dutch Single Top 100, 44 weeks | <https://swisscharts.com/song/Fireboy-DML-&-Ed-Sheeran/Peru-2241026> |
 | Rema | Oh No | SR | 27 | 2 | Nationale Top 40 (Suriname), 9 to 16 October 2026 | <https://nationaletop40.sr/top-40-09-tot-en-met-16-oktober-2026/> |
 | Victony | SLICK | SR | 4 | 1 | Nationale Top 40 (Suriname), 9 to 16 October 2026 | <https://nationaletop40.sr/top-40-09-tot-en-met-16-oktober-2026/> |
 
@@ -94,8 +94,8 @@ Read on 22 and 23 December 2026: every ceremony, show, first and honour of his c
 | Own It | Portugal, AFP Top 200 Singles | 80 | chart of 29 Nov 2019 | [portuguesecharts.com, singles chart of 29 Nov 2019](https://portuguesecharts.com/singles/2019-11-29); [portuguesecharts.com, song page](https://portuguesecharts.com/song/stormzy-feat-ed-sheeran-burna-boy/own-it-1921912) |
 | Loved by You | Portugal, AFP Top 200 Singles | 107 | chart of 26 Mar 2021 | [portuguesecharts.com, singles chart of 26 Mar 2021](https://portuguesecharts.com/singles/2021-03-26); [portuguesecharts.com, song page](https://portuguesecharts.com/song/justin-bieber-feat-burna-boy/loved-by-you-2167095) |
 | For My Hand | Lebanon, The Official Lebanese Top 20 | 20 | dated 12 October 2022 on the page | [The Official Lebanese Top 20, page of Burna Boy](http://www.olt20.com/Artists/Lebanese_Top_20/Burna_Boy) |
-| Sittin' on Top of the World | Netherlands, Dutch Single Top 100 | 98 | 2023-07-01 | [Dutch Single Top 100](https://dutchcharts.nl/search.asp?cat=s&search=Burna+Boy) |
-| Cheat on Me | Netherlands, Dutch Single Top 100 | 46 | 2023-09-02 | [Dutch Single Top 100](https://dutchcharts.nl/search.asp?cat=s&search=Burna+Boy) |
+| Sittin' on Top of the World | Netherlands, Dutch Single Top 100 | 98 | 2023-07-01 | [Dutch Single Top 100](https://swisscharts.com/song/Burna-Boy/Sittin%27-On-Top-Of-The-World-2377322) |
+| Cheat on Me | Netherlands, Dutch Single Top 100 | 46 | 2023-09-02 | [Dutch Single Top 100](https://swisscharts.com/song/Burna-Boy-feat.-Dave/Cheat-On-Me-2391401) |
 | Just Like Me | Greece, IFPI Greece Digital Singles Chart (International) | 53 | week 3/2024 | [IFPI Greece, Digital Singles Chart (International), week 3/2024 (saved copy)](https://web.archive.org/web/20240124102349/https://www.ifpi.gr/digital_ien.html) |
 | Just Like Me | Portugal, AFP Top 200 Singles | 171 | chart of 19 Jan 2024 | [portuguesecharts.com, singles chart of 19 Jan 2024](https://portuguesecharts.com/singles/2024-01-19); [portuguesecharts.com, song page](https://portuguesecharts.com/song/21-savage-burna-boy-metro-boomin/just-like-me-2421317) |
 | Just Like Me | Canada, Billboard Canadian Hot 100 | 49 | week of 27 January 2024 | [Billboard Canada, Canadian Hot 100, week of 27 Jan 2024](https://ca.billboard.com/charts/billboard-canadian-hot-100/2024-01-27) |
