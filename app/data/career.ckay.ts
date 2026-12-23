@@ -88,7 +88,7 @@ export const ckayCareer: Career = {
     { date: "2021-09-25", kind: "guest", event: "Global Citizen Live (guest of Davido)", venue: "New Afrika Shrine", city: "Lagos", c: "NG", sources: [["Global Citizen", "https://www.globalcitizen.org/en/content/best-moments-global-citizen-live-in-lagos/"]] },
     { date: "2021-05-16", kind: "festival", event: "Max Live Concert", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2021/05/max-live-concert/"]] },
     { date: "2018-10-14", kind: "festival", status: "unconfirmed", event: "DJ Xclusive’s All-White Party", venue: "Landmark Event Centre", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2018/10/dj-xclusive-all-white-party/"]] },
-    { date: "2018-06", kind: "festival", status: "unconfirmed", event: "Control the Economy Tour", c: "NG", sources: [["Pulse Nigeria", "https://www.pulse.ng/story/chocolate-city-record-label-announces-nationwide-tour-tagged-control-the-economy-2024073122331409487"], ["BellaNaija", "https://www.bellanaija.com/2018/05/control-economy-chocolate-city-tour/"]] },
+    { date: "2018-06", kind: "festival", status: "unconfirmed", event: "Control the Economy Tour", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2018/05/control-economy-chocolate-city-tour/"], ["Pulse Nigeria", "https://www.pulse.ng/story/chocolate-city-record-label-announces-nationwide-tour-tagged-control-the-economy-2024073122331409487"]] },
   ],
   biggest: [
   ],
