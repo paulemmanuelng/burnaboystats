@@ -11,9 +11,11 @@ const rema = { spotify: "46pWGuE3dSwY3bMMXGBvVS", updated: "2026-12-17", total: 
 const remaRow = { spotify: rema.spotify, total: 7_123_646_346, through: "2026-12-16", kworb: 7_036_608_567 };
 
 // Paul, 23 Dec 2026, on the 14 whose ChartMasters pages weren't read yet: "just use kworb for now".
+// Burna Boy's Career Records joined the board the same day (Paul: "research burna boy and get his
+// career page up"), read on kworb like those 14 until his ChartMasters page is read.
 // A reading goes into careerStreamsAnchors.json, and its artist comes off this list.
 const ON_KWORB_FOR_NOW = [
-  "adekunle-gold", "amaarae", "black-sherif", "bnxn", "ckay", "kizz-daniel", "moliy",
+  "adekunle-gold", "amaarae", "black-sherif", "bnxn", "burna-boy", "ckay", "kizz-daniel", "moliy",
   "mr-eazi", "odumodublvck", "olamide", "oxlade", "ruger", "tiwa-savage", "victony",
 ];
 

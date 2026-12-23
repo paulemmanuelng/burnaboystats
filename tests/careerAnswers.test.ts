@@ -73,7 +73,8 @@ describe("the career pages' answers stand alone", () => {
         // No sentence stops on a word that needs the next one: a row cut short
         // (“mixing interviews with”) is a broken answer.
         expect(f.a, f.q).not.toMatch(/\b(?:with|and|of|the|a|an|to|in|on|for|by|from|as|at|or|its|his|her|their)[.;]/);
-        expect(f.a, f.q).not.toMatch(/\b(?:richer|winner|unofficial|fan-made)\b/i);
+        // Burna Boy's “Born Winner” is a song: here too what stands in quotes is a name.
+        expect(f.a.replace(/“[^”]*”/g, "“”"), f.q).not.toMatch(/\b(?:richer|winner|unofficial|fan-made)\b/i);
         // Nothing FaveIQ shows names this site, and FaveIQ's own name is for the artist page.
         expect(`${f.q} ${f.a}`).not.toMatch(/burnaboystats|FaveIQ/i);
         // A name that ends in s takes the apostrophe alone: "Tems'".

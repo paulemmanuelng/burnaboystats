@@ -880,5 +880,130 @@
   "totals": {
    "2026-12-20": 942747305
   }
+ },
+ "burna-boy": {
+  "spotify": "3wcj11K77LjEY1PkEazffa",
+  "updated": "2026-12-22",
+  "total": 11502045387,
+  "songs": [
+   {
+    "id": "6KFWubocLBhrLs31RpEdR9",
+    "title": "Location (feat. Burna Boy)",
+    "streams": 753346495
+   },
+   {
+    "id": "0kosUz0jePvjiz4ctmR6wL",
+    "title": "Dai Dai",
+    "streams": 635007123
+   },
+   {
+    "id": "4LPNkxES0zCGn6S2Y1vmJN",
+    "title": "Last Last",
+    "streams": 632105938
+   },
+   {
+    "id": "1zIk8RJEKGvoH4FioFnGyJ",
+    "title": "On the Low",
+    "streams": 450860986
+   },
+   {
+    "id": "4QPEwDdOMhY7rNS05mTyMR",
+    "title": "Own It (feat. Ed Sheeran & Burna Boy)",
+    "streams": 421417890
+   },
+   {
+    "id": "51aYPHVdOL9sIPOZj9dlXK",
+    "title": "Be Honest",
+    "streams": 398874849
+   },
+   {
+    "id": "4N7AXHRMQYh9GHQd5hE6NP",
+    "title": "For My Hand (feat. Ed Sheeran)",
+    "streams": 393511129
+   },
+   {
+    "id": "0WsC4ETIXyiHDMXRaPMvKe",
+    "title": "wgft (feat. Burna Boy)",
+    "streams": 356774891
+   },
+   {
+    "id": "2lEl1iNGpz9r2B7R5BqXSD",
+    "title": "Ye",
+    "streams": 350621576
+   },
+   {
+    "id": "4RoKNqyZ9622tcAeNPNv5k",
+    "title": "City Boys",
+    "streams": 301203107
+   },
+   {
+    "id": "1PlYxNrefqOBvk52umixt9",
+    "title": "Gbona",
+    "streams": 299808288
+   },
+   {
+    "id": "6xX6zmaXeKzB4u9TiM1XgU",
+    "title": "WE PRAY",
+    "streams": 268416775
+   },
+   {
+    "id": "3PEkfP69a7aMMb8yI7PD88",
+    "title": "It's Plenty",
+    "streams": 226586203
+   },
+   {
+    "id": "0AoBY2Y3qs6dtGgOD6c91N",
+    "title": "Alone",
+    "streams": 225055867
+   },
+   {
+    "id": "2KoHxhRyWxJzA0VafWd5Nk",
+    "title": "My Oasis (feat. Burna Boy)",
+    "streams": 214629745
+   },
+   {
+    "id": "2tB9OFgAHjAds3cqquLlvp",
+    "title": "Loved By You (feat. Burna Boy)",
+    "streams": 160551463
+   },
+   {
+    "id": "51mLQ3w7yR7vjdSTFLWaY5",
+    "title": "Ginger (feat. Burna Boy)",
+    "streams": 143049386
+   },
+   {
+    "id": "0JoEdvXnroF2eVAaErd945",
+    "title": "Anybody",
+    "streams": 129261540
+   },
+   {
+    "id": "3qvZW1bLvAsJIUhYcuvf4F",
+    "title": "Real Life (feat. Stormzy)",
+    "streams": 123590041
+   },
+   {
+    "id": "6RvYoPlvBr8aevCvzjRpoa",
+    "title": "Gum Body (feat. Jorja Smith)",
+    "streams": 112127769
+   },
+   {
+    "id": "4Lk9PYDhAucTZMyccvt66Z",
+    "title": "Tested, Approved & Trusted",
+    "streams": 107672664
+   },
+   {
+    "id": "0gEWqO7DPGx1DXNSfk6te3",
+    "title": "Play Play (feat. Burna Boy)",
+    "streams": 106158869
+   },
+   {
+    "id": "4k4pdUWX8632g7yByxC3rS",
+    "title": "Sungba (feat. Burna Boy) - Remix",
+    "streams": 105228408
+   }
+  ],
+  "totals": {
+   "2026-12-22": 11502045387
+  }
  }
 }

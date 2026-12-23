@@ -299,6 +299,7 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     const PARTS = ["tours", "biggest-shows", "places", "festivals", "awards", "firsts", "albums", "collaborations", "streaming", "timeline", "film-tv", "brands-honours"];
     const hub = (slug: string, parts = PARTS) => [[`/afrobeats/${slug}/career`, null], ...parts.map((p) => [`/afrobeats/${slug}/career/${p}`, p])];
     expect(career.map((p) => [p.path, p.part])).toEqual([
+      ...hub("burna-boy"),
       ...hub("olamide", PARTS.filter((p) => p !== "biggest-shows")),
       ...hub("black-sherif", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
       ...hub("bnxn", PARTS.filter((p) => p !== "biggest-shows")),
@@ -336,11 +337,13 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ...hub("odumodublvck", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
       ...hub("adekunle-gold", PARTS.filter((p) => p !== "biggest-shows")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["burna-boy", "olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]);
+    expect(withCareer).toEqual(["burna-boy", "olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
+    // Burna Boy's, and only his, are marked noindex: this site's own pages hold his records for search.
+    expect(career.filter((p) => p.noindex).map((p) => p.path)).toEqual(hub("burna-boy").map(([path]) => path));
   });
 
   it("marks no page noindex today (every artist is swept)", () => {
