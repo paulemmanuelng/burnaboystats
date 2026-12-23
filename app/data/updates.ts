@@ -72,6 +72,14 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  {
+    // YouTube's own counters, both videos opened four seconds apart (15:44 UTC).
+    date: "2026-12-23",
+    category: "Firsts & Records",
+    big: true,
+    text: "The most-viewed music video ever by a Nigerian artist: “Dai Dai” with Shakira has passed “Calm Down” by Rema and Selena Gomez on YouTube, 1,566,736,555 views to 1,566,311,977.",
+    href: "/records/firsts",
+  },
   // <research of 23 Dec 2026>
   {
     // Sony Music's own "FIFA World Cup Official Song 2026" plaque, whose 2x

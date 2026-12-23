@@ -261,7 +261,7 @@ describe("streaks, rankings and the video are ruled lists", () => {
     expect(lists.length).toBe(3);
     const counts = lists.map((l) => l.querySelectorAll("li").length);
     expect(counts[1]).toBe(5);
-    expect(counts[2]).toBe(2);
+    expect(counts[2]).toBe(3);
     expect(counts[0]).toBeGreaterThanOrEqual(5);
     for (const li of lists.flatMap((l) => [...l.querySelectorAll("li")])) {
       expect(text(li.querySelector('[class*="rowKey"]'))).not.toBe("");

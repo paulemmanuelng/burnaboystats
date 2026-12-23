@@ -19,14 +19,17 @@ The data carries each link as `proof: { url, quote, readOn }`
 (app/data/firsts.ts, FirstSource). The quote is the page's own words or table
 row, as read on 4 Nov 2026. Both layouts open it in a new tab.
 
-## Linked: 30 firsts
+## Linked: 31 firsts
 
 Each row is the data's `url` and `quote`, exactly (tests/firstsProof.test.tsx
 holds the two together). The kworb rows quote the table rows the first rests
 on: the first and fifth of the five songs past 400,000,000, the 23rd of 23
 past 100,000,000, the 52nd of 52 past 50,000,000, the albums past 500,000,000
 and 1,000,000,000, and the daily table's Peak row for "Dai Dai" (Global). The
-last 9 rows joined on 23 Dec 2026, read the day before.
+last 10 rows joined on 23 Dec 2026: nine read the day before, and the last one,
+the video record, that day. It is a count, so it stands on two pages: YouTube
+printed 1,566,736,555 views for "Dai Dai" and, four seconds later, 1,566,311,977
+for "Calm Down" with Selena Gomez (youtube.com/watch?v=WcIcVapfqXw).
 
 | First | Source | Quote, as read |
 |---|---|---|
@@ -60,6 +63,7 @@ last 9 rows joined on 23 Dec 2026, read the day before.
 | First winner of the Metro FM Music Awards' One Africa Award | https://musicinafrica.net/magazine/newcomers-emtee-and-fifi-cooper-win-big-metro-fm-awards/ | Burna Boy ended up winning the category |
 | First artist to reach 100 million streams on Boomplay | https://www.pulse.ng/story/burnaboy-becomes-the-first-artiste-to-hit-100-million-streams-on-boomplay-2024081810465126719 | He became the first artiste to hit 100 million streams on streaming platform |
 | First No. 1 of Nigeria's TurnTable Top 50 | https://www.bellanaija.com/2020/11/wizkid-burna-ginger-turntable/ | made history as the first number 1 song on the maiden edition of TurnTable |
+| Most-viewed music video by a Nigerian artist | https://www.youtube.com/watch?v=fcnDmrtj6Sk | 1,566,736,555 views |
 
 What the pages are:
 - **The venue's own page:** stadefrance.com; queenelizabetholympicpark.co.uk,

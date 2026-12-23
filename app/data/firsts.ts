@@ -199,6 +199,13 @@ export const draftFirstGroups: DraftGroup[] = [
       { year: "2026", title: "First African artist with a song over 6 million Spotify streams in a day", text: "“Dai Dai” drew a single-day high of 6.72 million Spotify streams — the first time any African artist's song has crossed 6 million daily streams.", proof: { url: "https://kworb.net/spotify/track/0kosUz0jePvjiz4ctmR6wL.html", quote: "Peak · Global · 1 (6,723,310)", readOn: "2026-11-04" } },
       { year: "2026", title: "First African artist to reach 60 million Spotify monthly listeners", text: "Crossed 60 million on 8 August 2026 — 60,012,272 listeners at No. 37 among all artists worldwide, the first and only African act ever at that height. The next-closest African peak is under 47 million.", proof: { url: "https://chartmasters.org/artist/burna-boy/", quote: "2026-08-08 Listeners 60,000,000", readOn: "2026-11-04" } },
       { year: "2026", title: "First African artist to reach 50 million Spotify monthly listeners", text: "Crossed 50 million in July 2026 — the first African artist ever to reach the mark, powered by the “Dai Dai” World Cup run — then kept climbing.", proof: { url: "https://chartmasters.org/artist/burna-boy/", quote: "2026-07-06 Listeners 50,000,000", readOn: "2026-11-04" } },
+      // YouTube's own counters, both videos opened four seconds apart on 23 Dec
+      // 2026 (15:44 UTC). "Calm Down" is the version with Selena Gomez, on her
+      // channel; Rema's own video has 718.6 million. The 248 music videos above
+      // these two on kworb's all-time list were read the same day: none has a
+      // Nigerian artist on it. "Nigerian", not "African": French Montana, born
+      // in Casablanca, is on "Unforgettable", which has more.
+      { year: "2026", title: "Most-viewed music video by a Nigerian artist", text: "“Dai Dai” with Shakira passed “Calm Down” by Rema and Selena Gomez on YouTube on 23 December 2026: 1,566,736,555 views against 1,566,311,977.", asOf: "2026-12-23", proof: { url: "https://www.youtube.com/watch?v=fcnDmrtj6Sk", quote: "1,566,736,555 views", readOn: "2026-12-23" } },
       { year: "2026", title: "First Nigerian artist to surpass 4 billion YouTube views", text: "His channel passed 4 billion views across 344 videos — 4,029,086,804 read at youtube.com/@BurnaBoy on 3 September 2026. The next-highest Nigerian tally is Wizkid's 2.66 billion, then Rema (2.60B) and Davido (2.47B), so the mark is his alone by more than a billion views.", proof: { url: "https://www.youtube.com/@BurnaBoy/about", quote: "4,112,644,501 views", readOn: "2026-11-04" } },
       // A peak, not a reading of today (929M was set 12 Aug 2026; the platform
       // showed 875M on a later day), and YouTube, as the board it links to

@@ -599,6 +599,17 @@ export const DAI_DAI_UWC_NO1_WEEKS = 13;
  *  not bettered it since (the note on the row in page.tsx). */
 export const DAI_DAI_DEEZER_WORLDWIDE_PEAK = 13;
 
+/** The day "Dai Dai" became the most-viewed music video by a Nigerian artist,
+ *  passing "Calm Down" (Rema, with Selena Gomez): YouTube's own counters, both
+ *  videos opened at 15:44 UTC. A snapshot of that day, never re-read. The log,
+ *  23 Dec 2026, states both figures; so does the first (data/firsts.ts). */
+export const DAI_DAI_NIGERIAN_VIDEO_RANK = 1;
+export const DAI_DAI_NIGERIAN_VIDEO_ON = "2026-12-23";
+export const DAI_DAI_NIGERIAN_VIDEO_VIEWS = 1_566_736_555;
+export const DAI_DAI_NIGERIAN_VIDEO_PASSED = 1_566_311_977;
+export const DAI_DAI_NIGERIAN_VIDEO_ON_LONG = longDate(DAI_DAI_NIGERIAN_VIDEO_ON, "en-GB");
+export const DAI_DAI_NIGERIAN_VIDEO_ON_LONG_ES = longDate(DAI_DAI_NIGERIAN_VIDEO_ON, "es-ES");
+
 /**
  * Days at No. 1 on Spotify's Global Music Video chart, as last counted on the
  * chart of 23 August. The log's last statement is the 28th, on 22 Aug 2026 ("A

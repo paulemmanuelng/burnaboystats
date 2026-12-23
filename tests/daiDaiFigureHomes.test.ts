@@ -12,7 +12,11 @@ import {
   DAI_DAI_DEEZER_WORLDWIDE_PEAK,
   DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS,
   BURNA_GLOBAL_DIGITAL_ARTIST_POSITION,
+  DAI_DAI_NIGERIAN_VIDEO_ON,
+  DAI_DAI_NIGERIAN_VIDEO_PASSED,
+  DAI_DAI_NIGERIAN_VIDEO_VIEWS,
 } from "../app/data/daiDai";
+import { allFirsts } from "../app/data/firsts";
 
 // "Dai Dai"'s days-at-No.1 figure is the most-quoted number on this site and
 // has by far the widest spread: every statement of it listed below, across nine
@@ -243,6 +247,7 @@ describe("the record's ruled-list values each read a constant held to its line",
     { name: "DAI_DAI_DEEZER_WORLDWIDE_PEAK", en: /v: `No\. \$\{DAI_DAI_DEEZER_WORLDWIDE_PEAK\}`/, es: /v: `N\.º \$\{DAI_DAI_DEEZER_WORLDWIDE_PEAK\}`/ },
     { name: "DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS", en: /v: `\$\{DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS\} days`/, es: /v: `\$\{DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS\} días`/ },
     { name: "BURNA_GLOBAL_DIGITAL_ARTIST_POSITION", en: /v: `No\. \$\{BURNA_GLOBAL_DIGITAL_ARTIST_POSITION\}`/, es: /v: `N\.º \$\{BURNA_GLOBAL_DIGITAL_ARTIST_POSITION\}`/ },
+    { name: "DAI_DAI_NIGERIAN_VIDEO_RANK", en: /v: `No\. \$\{DAI_DAI_NIGERIAN_VIDEO_RANK\}`/, es: /v: `N\.º \$\{DAI_DAI_NIGERIAN_VIDEO_RANK\}`/ },
   ];
   // The rows as PR 350 shipped them (c1e3a9aa), both editions.
   const SHIPPED = [
@@ -263,7 +268,7 @@ describe("the record's ruled-list values each read a constant held to its line",
   ];
   const typed = /\{ v: "(?:\d+ (?:weeks|days|semanas|días)|No\. \d+|N\.º \d+)", l: "/;
 
-  it("both editions read all seven from the constants, and type none of them", () => {
+  it("both editions read all eight from the constants, and type none of them", () => {
     const EN = read("app/dai-dai/page.tsx");
     const ES = read("app/dai-dai/es/page.tsx");
     for (const r of ROWS) {
@@ -273,6 +278,15 @@ describe("the record's ruled-list values each read a constant held to its line",
     for (const line of SHIPPED) expect(typed.test(line), `the check no longer catches: ${line}`).toBe(true);
     expect(EN.match(new RegExp(typed, "g")) ?? [], "EN types a ruled-list value").toEqual([]);
     expect(ES.match(new RegExp(typed, "g")) ?? [], "ES types a ruled-list value").toEqual([]);
+  });
+
+  it("the video record's two counts are the log's and the first's, and the first passed the second", () => {
+    const both = [DAI_DAI_NIGERIAN_VIDEO_VIEWS, DAI_DAI_NIGERIAN_VIDEO_PASSED].map((n) => n.toLocaleString("en-US"));
+    const entry = updates.find((u) => u.date === DAI_DAI_NIGERIAN_VIDEO_ON && u.text.startsWith("The most-viewed music video ever by a Nigerian artist"));
+    const first = allFirsts.find((f) => f.title === "Most-viewed music video by a Nigerian artist");
+    for (const n of both) expect([entry?.text.includes(n), first?.text.includes(n)], n).toEqual([true, true]);
+    expect(first?.asOf).toBe(DAI_DAI_NIGERIAN_VIDEO_ON);
+    expect(both.length === 2 && DAI_DAI_NIGERIAN_VIDEO_VIEWS > DAI_DAI_NIGERIAN_VIDEO_PASSED).toBe(true);
   });
 
   /** Every number `re` reads out of the feed, with its entry's date. */
