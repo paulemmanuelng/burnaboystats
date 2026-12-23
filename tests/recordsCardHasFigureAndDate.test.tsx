@@ -35,6 +35,7 @@ import { tours, festivals, concerts, otherShows } from "../app/data/tours";
 import { performedCountries } from "../app/data/performedCountries";
 import { revenueShows } from "../app/data/tourRevenue";
 import { cars } from "../app/data/cars";
+import { screenGroups } from "../app/data/filmTvBrands";
 
 /**
  * recordsCardHasFigureAndDate (Job 4, J4-3: fixes 80, 81, 82 and 94).
@@ -52,7 +53,7 @@ const SHELVES: [string, string[]][] = [
   ["Charts & streaming", ["Official Charts", "Africa's Biggest", "By the Numbers", "Visualized"]],
   ["Awards & firsts", ["Awards", "Firsts", "Career Timeline", "On This Day"]],
   ["On the road", ["Tours", "Where He's Performed", "Highest-Grossing Shows", "Festivals"]],
-  ["Off stage", ["Car Collection"]],
+  ["Off stage", ["Film, TV & Brands", "Car Collection"]],
 ];
 
 /** Each card's figure and its unit's two forms, recounted from the data. */
@@ -71,6 +72,7 @@ const EXPECTED: Record<string, [number, string, string]> = {
   // FaveIQ, and its card left the shelf.
   "/records/tours/revenue": [revenueShows.filter((s) => s.artist === "Burna Boy").length, "show ranked", "shows ranked"],
   "/records/tours/festivals": [festivals.length + concerts.length + otherShows.length, "appearance", "appearances"],
+  "/records/film-tv-brands": [screenGroups.reduce((n, g) => n + g.rows.length, 0), "entry", "entries"],
   "/records/cars": [cars.filter((c) => !c.status).length, "car", "cars"],
 };
 

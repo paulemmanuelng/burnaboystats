@@ -1,0 +1,24 @@
+/* /records/film-tv-brands: the questions, in the list /records/africas-biggest uses. Everything else on the page is /records/firsts' own stylesheet. */
+.faqList { margin-top: 22px; border-top: 1px solid var(--line); }
+.faqItem {
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: 40px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* Sentence case in the body face — a question is prose, not display type. */
+.faqQ {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin: 0;
+}
+/* At the measure: the answer column grew 120px with the 1360 frame (J0-10). */
+.faqA { font-size: 14.5px; line-height: 1.65; color: var(--text-body); margin: 0; max-width: var(--measure); }
+@media (max-width: 1239px) {
+  .faqItem { grid-template-columns: 1fr; gap: 10px; }
+}

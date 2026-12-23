@@ -24,6 +24,7 @@ import { totalWins } from "../data/awards";
 import { tours } from "../data/tours";
 import { firstsCount } from "../data/firsts";
 import { carCount } from "../data/cars";
+import { screenCount } from "../data/filmTvBrands";
 import { updates } from "../data/updates";
 import { albums, eps, compilations } from "../data/albums";
 import { liveNumberOnes } from "../data/liveCharts";
@@ -62,6 +63,7 @@ const deepData: NavRow[] = [
   { label: "Firsts", href: "/records/firsts", meta: String(firstsCount) },
   { label: "Africa's biggest", href: "/records/africas-biggest", meta: String(africaBoards.length) },
   { label: "By the numbers", href: "/records/by-the-numbers", meta: String(byTheNumbers.length) },
+  { label: "Film, TV & brands", href: "/records/film-tv-brands", meta: String(screenCount) },
   { label: "Cars", href: "/records/cars", meta: `${carCount} cars` },
   { label: "Visualized", href: "/records/visualized", meta: `${visualizedCharts.length} charts` },
 ];

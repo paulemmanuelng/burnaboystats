@@ -12,7 +12,7 @@ describe("mobile nav sheet", () => {
     expect(navGroups.map((g) => g.name)).toEqual(["Browse", "Deep data", "The site"]);
   });
 
-  it("lists 30 routes — 8 browse, 8 record books, 14 site", () => {
+  it("lists 31 routes — 8 browse, 9 record books, 14 site", () => {
     // 8 Aug 2026: +2 site routes — /curator and /press.
     // 11 Aug 2026: +/dai-dai/es. The Spanish edition had one inbound link in
     // the whole site; the sheet now carries it on every page.
@@ -26,8 +26,10 @@ describe("mobile nav sheet", () => {
     // SEO audit found the calendar in neither the sheet nor the footer.
     // 26 Sep 2026: +/embed, The site — the home footer's "The site" column
     // links it, and that footer is hidden on phones.
-    expect(navGroups.map((g) => g.items.length)).toEqual([8, 8, 14]);
-    expect(navRoutes).toHaveLength(30);
+    // 23 Dec 2026: +/records/film-tv-brands, Record books — his films,
+    // television, games and brands (Paul, 23 Dec).
+    expect(navGroups.map((g) => g.items.length)).toEqual([8, 9, 14]);
+    expect(navRoutes).toHaveLength(31);
   });
 
   it("links every route exactly once", () => {

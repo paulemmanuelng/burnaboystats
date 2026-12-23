@@ -20,6 +20,7 @@ import { REJECTED_CLAIMS_EDITED_ON } from "../app/data/rejectedClaims";
 import { CAREER_STREAMS_ANCHOR_READ_ON } from "../app/data/streamingTotals";
 import { songs } from "../app/data/songs";
 import { allFirsts } from "../app/data/firsts";
+import { FILM_TV_BRANDS_READ_ON } from "../app/data/filmTvBrands";
 import { allPairs, pairSlug } from "../app/lib/comparePairs";
 import { certCountryCodes, countrySlug } from "../app/lib/certCountry";
 import { siteUrl } from "../app/site";
@@ -144,6 +145,8 @@ function evidenceFor(path: string): string[] {
   // the role split of his songs past 100 million, and its entries' readings.
   if (path === "/records/firsts")
     dates.push(CERTS_VERIFIED_ON, CERTS_EDITED_ON, SONG_ROLES_READ_ON, ...allFirsts.flatMap((f) => (f.asOf ? [f.asOf] : [])));
+  // /records/film-tv-brands prints the day its rows were last read.
+  if (path === "/records/film-tv-brands") dates.push(FILM_TV_BRANDS_READ_ON);
   // The board index and the methodology print Burna Boy's plaques (the board
   // row, the off-register count, the rule's exceptions, the Dai Dai rebuttal)
   // and every swept artist's.

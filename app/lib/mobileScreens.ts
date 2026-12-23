@@ -26,6 +26,7 @@ export const BACK_BAR_ROUTES = new Set<string>([
   "/records/charts",
   "/records/awards",
   "/records/firsts",
+  "/records/film-tv-brands",
   "/records/cars",
   "/records/tours",
   "/records/tours/revenue",
@@ -80,6 +81,7 @@ export const ACTION_BAR_ROUTES = new Set<string>([
   "/records/charts",
   "/records/awards",
   "/records/firsts",
+  "/records/film-tv-brands",
   // NOT /records/cars: the September 2026 car-collection design (CARS-HANDOFF
   // §5.1–5.2) draws the five-tab bar under both the tiled index and every car
   // page, Records lit — a reader deep in the garage can still thumb straight to

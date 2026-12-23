@@ -12,6 +12,7 @@ import { tours, festivals, concerts, otherShows } from "../data/tours";
 import { countryCount as performedCountryCount } from "../data/performedCountries";
 import { revenueShows } from "../data/tourRevenue";
 import { carCount } from "../data/cars";
+import { screenCount } from "../data/filmTvBrands";
 import { plural } from "./plural";
 
 /**
@@ -43,6 +44,7 @@ const FIGURES: Record<string, Figure> = {
   // His shows alone since launch day (S2): the full board moved to FaveIQ.
   "/records/tours/revenue": { n: revenueShows.filter((s) => s.artist === "Burna Boy").length, one: "show ranked", many: "shows ranked" },
   "/records/tours/festivals": { n: festivals.length + concerts.length + otherShows.length, one: "appearance", many: "appearances" },
+  "/records/film-tv-brands": { n: screenCount, one: "entry", many: "entries" },
   "/records/cars": { n: carCount, one: "car", many: "cars" },
 };
 

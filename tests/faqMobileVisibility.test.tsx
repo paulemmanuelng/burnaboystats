@@ -28,6 +28,7 @@ import ArtistPage from "../app/afrobeats/[artist]/page";
 import AwardsPage from "../app/records/awards/page";
 import AfricasBiggestPage from "../app/records/africas-biggest/page";
 import CarsPage from "../app/records/cars/page";
+import FilmTvBrandsPage from "../app/records/film-tv-brands/page";
 import { songSlugs } from "../app/data/songs";
 import { albumPageSlugs } from "../app/data/albumPages";
 import { afrobeatsArtists } from "../app/data/afrobeats";
@@ -113,6 +114,7 @@ const CHECKED = [
   "records/africas-biggest/page.tsx",
   "records/awards/page.tsx",
   "records/cars/page.tsx",
+  "records/film-tv-brands/page.tsx",
 ];
 
 /**
@@ -490,6 +492,12 @@ describe("every route emitting FAQPage answers a phone reader", () => {
   it("/records/cars serves its answers, open", () => {
     expectAnswersVisibleOnAPhone(servedMarkup(<CarsPage />), "/records/cars");
   });
+
+  // 23 Dec 2026: the phone screen it shares with /records/firsts takes the
+  // questions as its children.
+  it("/records/film-tv-brands serves its answers, open", () => {
+    expectAnswersVisibleOnAPhone(servedMarkup(<FilmTvBrandsPage />), "/records/film-tv-brands");
+  });
 });
 
 /**
@@ -579,6 +587,12 @@ describe("and the phone accordion folds those answers without losing them", () =
     const { container } = render(<CarsPage />);
     const answers = promisedAnswers(container).length;
     expect(expectAnswersReachableOnAPhone(container, "/records/cars")).toBe(answers - 1);
+  });
+
+  it("/records/film-tv-brands keeps every answer one tap away", () => {
+    const { container } = render(<FilmTvBrandsPage />);
+    const answers = promisedAnswers(container).length;
+    expect(expectAnswersReachableOnAPhone(container, "/records/film-tv-brands")).toBe(answers - 1);
   });
 
   // The two routes that were already right and are NOT in the accordion's

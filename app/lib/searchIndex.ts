@@ -329,6 +329,13 @@ export const searchIndex: SearchDoc[] = [
     keywords: ["map", "world map", "countries", "performed", "cities", "where"],
   },
   {
+    title: "Film, TV & Brands",
+    path: "/records/film-tv-brands",
+    section: "Records",
+    description: "Burna Boy's films, series, TV shows, award nights, video games and brand deals, each with its source.",
+    keywords: ["film", "movie", "movies", "tv", "television", "actor", "acting", "soundtrack", "gidi up", "3 cold dishes", "tiny desk", "jimmy fallon", "jimmy kimmel", "daily show", "breakfast club", "halftime", "gta", "fifa", "brand", "brands", "brand ambassador", "endorsement", "endorsements", "pepsi", "star lager", "martell", "burberry", "calvin klein", "boss", "sportybet", "chipper cash"],
+  },
+  {
     title: "Car Collection",
     path: "/records/cars",
     section: "Records",
