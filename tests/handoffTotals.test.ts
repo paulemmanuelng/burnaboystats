@@ -275,7 +275,7 @@ describe("handoff checklist — data integrity", () => {
     expect(ceremonyCount).toBe(69);
   });
 
-  it("counts 58 countries performed in and 64 firsts", () => {
+  it("counts 58 countries performed in and 65 firsts", () => {
     // 57 -> 58 on 13 Dec 2026: India, Rolling Loud India of 12 Dec 2026 (his
     // first show there; data/tours.ts `festivals`).
     expect(performedCountryCount).toBe(58);
@@ -293,7 +293,10 @@ describe("handoff checklist — data integrity", () => {
     // 3Arena, the Accor Arena twice, the Apollo), two Grammy counts, Boomplay's
     // first 100 million, TurnTable's first No. 1 and the Metro FM Music Awards' first
     // One Africa Award, each on a page read that week.
-    expect(firstsCount).toBe(64);
+    // 65th on 23 Dec 2026: the most-viewed music video by a Nigerian artist
+    // ("Dai Dai", 1,566,736,555 views against "Calm Down" with Selena Gomez,
+    // both read on YouTube's own pages that day).
+    expect(firstsCount).toBe(65);
   });
 
   it("values the current car collection at $17.54M — current only", () => {
