@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/records/charts", priority: 0.9, changeFrequency: "weekly" },
     { path: "/live-charts", priority: 0.9, changeFrequency: "daily" },
     { path: "/certifications", priority: 0.8, changeFrequency: "weekly" },
-    // Burna Boy's 19 pairs, canonical order only. The compare tool, every
+    // Burna Boy's 24 pairs, canonical order only. The compare tool, every
     // other pair and the country boards moved to FaveIQ on launch day (S2,
     // app/lib/faveiqMove.ts), and a sitemap lists only this site's own pages.
     ...allPairs()

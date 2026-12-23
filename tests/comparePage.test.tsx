@@ -395,8 +395,9 @@ describe("the pair pages", () => {
     const n = comparableArtists.length;
     expect(pairs).toHaveLength((n * (n - 1)) / 2);
     // 120 pairs of 16 artists until 25 Sep 2026; Kizz Daniel, Ruger, Oxlade and
-    // Tiwa Savage make it 20 artists and 190 pairs.
-    expect(pairs).toHaveLength(190);
+    // Tiwa Savage made it 20 artists and 190 pairs, and the five of 23 Dec 2026
+    // make it 25 and 300.
+    expect(pairs).toHaveLength(300);
     const slugs = pairs.map(([a, b]) => pairSlug(a, b));
     expect(new Set(slugs).size).toBe(pairs.length);
     for (const [a, b] of pairs) {
@@ -520,7 +521,7 @@ describe("the method card names every stream-ratio body the table prices", () =>
 // card's "fourteen" and the method card's three country lists were typed —
 // four figures that follow CERT_THRESHOLDS and comparableArtists but did not.
 describe("the pair page derives its remaining typed figures", () => {
-  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three"];
   // "the Czech Republic", as the table row, h1 and breadcrumb name it (5 Oct 2026).
   const nameOf = (code: string) => (code === "NL" ? "the Netherlands" : code === "CZ" ? "the Czech Republic" : countryMeta(code).name);
 

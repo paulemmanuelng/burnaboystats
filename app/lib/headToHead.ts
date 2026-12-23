@@ -12,6 +12,10 @@
 // certifying countries are the widest spread on the board, two short of his 26. An even
 // number of artists would need only one; twelve leaves a remainder after Wizkid,
 // and a second off-board pairing is better than a peer pairing that says nothing.
+//
+// Since 23 Dec 2026 one pairing is not returned. Twenty-four artists on the board,
+// three of them set against Burna Boy, leave an odd number, so somebody has to be
+// asked about an artist who is asked about someone else: Mr Eazi, about Tiwa Savage.
 
 import {
   artistBySlug,

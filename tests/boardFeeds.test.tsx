@@ -240,31 +240,32 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
   const pages = index.pages as { path: string; kind: string; canonical: string | null; noindex: boolean }[];
 
   // 284 and 29 markets since 17 Dec 2026: Central America (CFC). 285 and 30
-  // since 21 Dec 2026: Finland (IFPI Finland's own certificate).
-  it("holds 285 pages, ten types, each once", () => {
-    expect(pages.length).toBe(285);
-    expect(new Set(pages.map((p) => p.path)).size).toBe(285);
+  // since 21 Dec 2026: Finland (IFPI Finland's own certificate). 410 since 23
+  // Dec 2026: five artists join, with three pages each and 110 pairs.
+  it("holds 410 pages, ten types, each once", () => {
+    expect(pages.length).toBe(410);
+    expect(new Set(pages.map((p) => p.path)).size).toBe(410);
     const kinds = Object.fromEntries([...new Set(pages.map((p) => p.kind))].map((k) => [k, pages.filter((p) => p.kind === k).length]));
     expect(kinds).toEqual({
       board: 1,
-      artist: 20,
-      "artist-charts": 20,
-      "artist-live": 20,
+      artist: 25,
+      "artist-charts": 25,
+      "artist-live": 25,
       compare: 1,
-      pair: 190,
+      pair: 300,
       "country-index": 1,
       country: 30,
       "box-office": 1,
       "box-office-countries": 1,
     });
-    expect(index.pairs.length).toBe(190);
-    expect(index.pairOrder.length).toBe(190);
+    expect(index.pairs.length).toBe(300);
+    expect(index.pairOrder.length).toBe(300);
     expect(index.countries.length).toBe(30);
-    expect(index.featuredPairs.length).toBe(11);
+    expect(index.featuredPairs.length).toBe(14);
     expect(index.pairs.map((p: { slug: string }) => p.slug)).toEqual(allPairs().map(([a, b]) => pairSlug(a, b)));
   });
 
-  it("gives Burna Boy's 22 the canonicals handoff §5 lists, and no other page one", () => {
+  it("gives Burna Boy's 27 the canonicals handoff §5 lists, and no other page one", () => {
     // Typed as the handoff gives them: a real-string control, not the code's
     // own map read back.
     const expected: Record<string, string> = {
@@ -280,7 +281,7 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       expected[pair!.path] = `https://burnaboystats.com/compare/${pair!.path.split("/").at(-1)}`;
     }
     const withCanonical = Object.fromEntries(pages.filter((p) => p.canonical).map((p) => [p.path, p.canonical]));
-    expect(Object.keys(withCanonical).length).toBe(22);
+    expect(Object.keys(withCanonical).length).toBe(27); // 22 until 23 Dec 2026: five more comparisons
     expect(withCanonical).toEqual(expected);
   });
 

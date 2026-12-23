@@ -34,7 +34,7 @@ const byName = (a: string, b: string) => a.replace(/^the /, "").localeCompare(b.
 
 /** A link as the page drawing it prints it. Launch day (S2): the tool, the
  *  country boards and every pair but Burna Boy's moved to FaveIQ, so a page
- *  that stays here (his 19 pairs) points its links straight at FaveIQ
+ *  that stays here (his 24 pairs) points its links straight at FaveIQ
  *  (siteHref, app/lib/faveiqMove.ts). A moved page keeps its links as they
  *  were: it is never served now, and it stays the reference FaveIQ's feeds
  *  are tested against. */

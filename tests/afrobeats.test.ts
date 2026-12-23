@@ -34,9 +34,9 @@ import { plaqueDomain, PLAQUE_DOMAIN_FLOOR, countryDomain, COUNTRY_DOMAIN_FLOOR 
 const EXPECTED = {
   asake: { total: 82, diamond: 0 }, // 14 Nov 2026: 80 -> 82, + "Work of Art" and "Mr. Money With The Vibe" 🇳🇬 9× Platinum, TurnTable's own articles 2178 and 2260 counted as TCSN's announcement (Paul's ruling), album levels
   "omah-lay": { total: 63, diamond: 2 }, // 14 Nov 2026: "With You" 🇳🇬 4× → 5× Platinum (TurnTable's own article 2242, Paul's ruling), an upgrade in place, so the total holds; + "understand" 🇵🇹 Ouro, AFP March 2026 card; 2 Oct 2026: + "Bad Influence" 🇳🇬 2× Platinum (TCSN files it under "Asake"; Paul's ruling)
-  "seyi-vibez": { total: 102, diamond: 0 },
+  "seyi-vibez": { total: 103, diamond: 0 }, // 23 Dec 2026: 102 -> 103, + "Vibez Incorporation Mixtape, Vol. 1" 🇳🇬 Platinum (TurnTable's own article 1344)
   wizkid: { total: 164, diamond: 6 }, // 21 Dec 2026: 163 -> 164, + "One Dance" 🇫🇮 2× Platinum (IFPI Finland's own certificate, dated 21 Dec 2026), a new country; 16 Dec 2026: Diamond 5 -> 6, "One Dance" 🇺🇸 15× Platinum -> Diamond (15× Platinum) (Paul's ruling: a US award of 10× or more is a Diamond), the total holds; 162 -> 163, + "Essence" 🇩🇰 Gold (IFPI Danmark, 08.12.2026), no new country; 21 Nov 2026: 161 -> 162, + "Essence" 🇵🇹 Gold (Audiogest's emailed answer to a fan, certified 25 Jul 2025, relayed by Paul; his ruling); 20 Nov 2026: 160 -> 161, + "Fever" 🇨🇦 Gold (Music Canada, November 20, 2026), a new plaque; "Ginger" and "Call Me Every Day" 🇨🇦 Gold → Platinum the same day, upgrades in place; 13 Nov 2026: + "Boom" 🇳🇴 2× Platinum (IFPI Norway, 04/11/2026), a new plaque and a new country; 23 Oct 2026: "One Dance" 🇺🇸 11× → 15× Platinum (RIAA row default_455530), an upgrade in place, so the total and the Diamond count hold; 21 Oct 2026: 6 -> 5, "One Dance" 🇺🇸 Diamond -> 11× Platinum as RIAA prints it (Paul's ruling), an upgrade in place, so the total holds; 2 Oct 2026: "One Dance" 🇳🇿 10× → 11× and 🇩🇰 5× → 6× are upgrades, so the total holds; 23 Sep 2026: + "Boom" 🇩🇰 Platin ⚠ (IFPI Danmark truncates the credit; Paul's ruling); 28 Sep 2026: + "Glow in the Dark" 🇬🇧 Silver (BPI, 04.09.2026), read by the owner on the register; + "System" (Dave ft. Wizkid) 🇬🇧 Gold (BPI, 04.10.2024, filed under DAVE alone — Paul's ruling, as with "Boom")
-  victony: { total: 24, diamond: 0 }, // + "Soweto" 🇫🇷 Or, SNEP constat 27 Aug 2026
+  victony: { total: 25, diamond: 0 }, // 23 Dec 2026: 24 -> 25, + "Outlaw" 🇳🇬 Platinum (TurnTable's own article 1324); + "Soweto" 🇫🇷 Or, SNEP constat 27 Aug 2026
   "fireboy-dml": { total: 37, diamond: 1 }, // 13 Dec 2026: 36 -> 37, + "Playboy" 🇬🇧 Silver (BPI, 27.11.2026: the register's own card, read by Paul by hand), no new country
   davido: { total: 92, diamond: 0 }, // 14 Nov 2026: 91 -> 92, + "B4 B4" 🇳🇬 Silver (TurnTable's own article 2241); "With You" 4× → 5× and "Fem" Gold → Platinum (2242; 2186's 2× is the higher reading, so Platinum) are upgrades in place — TurnTable's own articles, Paul's ruling
   rema: { total: 89, diamond: 5 }, // 17 Dec 2026: 88 -> 89, + "Bubalu" in Central America, Platinum (CFC's own list, 14/08/2024), a new market and the 25th; 23 Nov 2026: 87 -> 88, + "Soundgasm" 🇵🇹 Gold (Audiogest's emailed answer to a fan, relayed by Paul; his ruling of 21 Nov 2026); 15 Nov 2026: 86 -> 87, + "Secondhand" 🇦🇺 Gold (ARIA's year-to-date singles list, "Don Toliver | Secondhand | WAR | GOLD": filed under the lead act alone, counted on Paul's ruling of 28 Sep 2026, as with Wizkid's "System"); 11 Nov 2026: 85 -> 86, + "Baby (Is It A Crime)" 🇿🇦 Gold (RiSA, 2026-10-06, read by Paul by hand), South Africa his 24th country; + "Secondhand" 🇵🇹 Ouro, AFP's own July 2026 award card; 23 Sep 2026: + "Calm Down" 🇨🇿 Gold and 🇸🇰 Platinum (ČNS IFPI chart badges), + "Smooth Criminal" 🇳🇬 Gold (TCSN 21 Feb 2026 capture)
@@ -50,14 +50,21 @@ const EXPECTED = {
   // each issuing body by hand.
   olamide: { total: 54, diamond: 0 },
   "black-sherif": { total: 25, diamond: 0 }, // 2 Oct 2026: + "Road Runners" 🇳🇬 Silver (TCSN files it under "Blaqbonez ft. Seyi Vibez"; Paul's ruling)
-  bnxn: { total: 67, diamond: 0 }, // 14 Nov 2026: 65 -> 67, + "Back Outside" 🇳🇬 Platinum and the EP "The Game Needs Us" 🇳🇬 Silver (album levels), TurnTable's own article 2170 (Paul's ruling)
+  bnxn: { total: 69, diamond: 0 }, // 23 Dec 2026: 67 -> 69, + "RnB" 🇳🇬 Silver (article 1294) and "Bling" 🇳🇬 Gold (a register row whose credit is misprinted); 14 Nov 2026: 65 -> 67, + "Back Outside" 🇳🇬 Platinum and the EP "The Game Needs Us" 🇳🇬 Silver (album levels), TurnTable's own article 2170 (Paul's ruling)
   // Joined 25 Sep 2026 (verified 24–25 Sep). Oxlade's one Diamond is France's
   // "Ku Lo Sa"; the other three hold none. Oxlade 13 -> 14 on 25 Sep 2026: "Ku Lo
   // Sa" UK Platinum (BPI, 06.02.2026), read by the owner on the register.
-  "kizz-daniel": { total: 36, diamond: 0 }, // 35 -> 36: "Buga" UK Silver (BPI, 18.09.2026), read by the owner on the register 28 Sep 2026
-  ruger: { total: 19, diamond: 0 }, // 18 -> 19: "Asiwaju" UK Silver (BPI, 08.11.2024), read by the owner on the register 25 Sep 2026
+  "kizz-daniel": { total: 37, diamond: 0 }, // 23 Dec 2026: 36 -> 37, + "TZA - EP" 🇳🇬 Platinum (article 1292); 35 -> 36: "Buga" UK Silver (BPI, 18.09.2026), read by the owner on the register 28 Sep 2026
+  ruger: { total: 20, diamond: 0 }, // 23 Dec 2026: 19 -> 20, + "RnB" 🇳🇬 Silver (article 1294); 18 -> 19: "Asiwaju" UK Silver (BPI, 08.11.2024), read by the owner on the register 25 Sep 2026
   oxlade: { total: 15, diamond: 1 }, // 14 -> 15: "Ku Lo Sa" 🇵🇹 Ouro, Gal. "OU" in AFP's 2022 annual TOP (Streaming #544, Singles + EPs #527), read 26 Sep 2026 from the owner's download
   "tiwa-savage": { total: 12, diamond: 0 },
+  // Joined 23 Dec 2026, every certificate read at its register that morning (their
+  // documents under docs/sweeps). None holds a Diamond.
+  "mr-eazi": { total: 6, diamond: 0 },
+  moliy: { total: 9, diamond: 0 },
+  amaarae: { total: 7, diamond: 0 },
+  odumodublvck: { total: 43, diamond: 0 },
+  "adekunle-gold": { total: 16, diamond: 0 },
 } as const;
 
 describe("the Afrobeats board", () => {
@@ -497,6 +504,20 @@ describe("records that appear on two boards", () => {
       "Oshe|NG", "Energy|NG", "Forgiveness|NG", "Ole|NG", "Lately|NG", "Bounce|NG",
       "Alubarika|NG", "Melanin|NG", "Running|NG", "Woman|NG", "Soweto|NG",
       "Julie|NG", "Outside|NG", "Mukulu|NG",
+      // 23 Dec 2026: the five who joined brought six more bare titles that are
+      // different records on another board, each told apart by the artiste line of
+      // TurnTable's own weekly issues:
+      //   "Balance"     Simi & Adekunle Gold (NG 42) against Wizkid's own (NG 19).
+      //   "Gold"        J Hus & Asake's single (NG 9) against Adekunle Gold's album
+      //                 of 2016 (NG 92 on the albums chart).
+      //   "HALLELUJAH"  ODUMODUBLVCK, Tobe Nwigwe, Jeriq & Phyno (NG 97) against
+      //                 CKay & Blaqbonez (NG 9).
+      //   "Ogaranya"    Adekunle Gold's own (NG 5) against Reminisce ft. Fireboy DML
+      //                 (NG 95).
+      //   "Sinner"      Adekunle Gold ft. Lucky Daye (NG 2) against Iyanya & BNXN (NG 31).
+      //   "Wahala"      Bien, Adekunle Gold & ShineTTW (NG 31) against CKay ft. Olamide
+      //                 (NG 20).
+      "Balance|NG", "Gold|NG", "HALLELUJAH|NG", "Ogaranya|NG", "Sinner|NG", "Wahala|NG",
     ]);
     const conflicts: string[] = [];
     for (const [title, per] of shared()) {
@@ -576,6 +597,17 @@ describe("records that appear on two boards", () => {
         // 5 Oct 2026: three different records under one title once the
         // register's owner tags came off them, in `known` above.
         "Julie", "Mukulu", "Outside",
+        // 23 Dec 2026: Mr Eazi, MOLIY, Amaarae, ODUMODUBLVCK and Adekunle Gold join.
+        // The same record on two boards at the same peak…
+        "100 MILLION", "ANGELS", "Al-Jannah", "BIG TIME", "Bling", "Body Go", "Comfort", "DRTY",
+        "EASY WITH ME", "FIREGUN", "Formation", "Funds", "KUBOLOR", "Money", "Normally",
+        "Olufunmi Reimagined", "On God", "PITY THIS BOY", "Pano Tona", "SAD GIRLZ LUV MONEY",
+        "Tales By Moonlight", "WAR MACHINE", "WOTOWOTO SEASONING", "Wrong Person",
+        // …Wizkid and Rema's "Feel Alright", No. 1 for both since December…
+        "Feel Alright",
+        // …and five more titles that are different records, in `known` above ("Wahala"
+        // stood here already).
+        "Balance", "Gold", "HALLELUJAH", "Ogaranya", "Sinner",
       ].sort(),
     );
   });
@@ -625,13 +657,16 @@ describe("hooks that state a figure", () => {
     // 102, not 103: "Road Runners" was removed on 27 Aug 2026 as a false
     // credit — the track is Blaqbonez ft. Black Sherif, and Seyi Vibez has no
     // recording of that title. Titles collide; match on artist AND title.
-    expect(certCount(seyi)).toBe(102);
+    // 102 -> 103 on 23 Dec 2026: "Vibez Incorporation Mixtape, Vol. 1" Platinum,
+    // from TurnTable's own article of 21 July 2024.
+    expect(certCount(seyi)).toBe(103);
     // 114 -> 115 on 17 Sep 2026: "BACK 2 U" entered TurnTable's Top 100 in
     // week 36 and read rank 10 / peak 8 in week 37 — published at its open peak.
     // 115 -> 129 on 2 Oct 2026: the charts sweep added "Billion Dollar" (NG 10,
     // the pre-July-2022 Top 50), the twelve "Swaguu" songs that debuted on the
     // 24 Sep 2026 Top 100, and the "Swaguu" album (No. 1, 18–24 Sep 2026).
-    expect(chartEntries(seyi)).toBe(129);
+    // 129 -> 130 on 23 Dec 2026: the board's research (docs/sweeps/board-research-2026-12-23.md).
+    expect(chartEntries(seyi)).toBe(130);
     // The whole point of his line: everything he has is Nigerian.
     expect(new Set(seyi.releases.flatMap((r) => r.certs.map((c) => c.c)))).toEqual(new Set(["NG"]));
     expect(new Set(seyi.charts.flatMap((r) => r.entries.map((e) => e.c)))).toEqual(new Set(["NG"]));
@@ -708,11 +743,15 @@ describe("head-to-head pairings", () => {
     }
   });
 
-  it("pairs artists mutually, and never with themselves", () => {
+  it("pairs artists mutually but for one, and never with themselves", () => {
+    // Twenty-four artists, three of them set against Burna Boy, leave an odd
+    // number (23 Dec 2026): Mr Eazi asks about Tiwa Savage, whose own is Kizz Daniel.
+    const oneWay = Object.entries(HEAD_TO_HEAD).filter(([slug, rival]) => rival !== "burna-boy" && HEAD_TO_HEAD[rival] !== slug);
+    expect(oneWay).toEqual([["mr-eazi", "tiwa-savage"]]);
     for (const [slug, rival] of Object.entries(HEAD_TO_HEAD)) {
       expect(rival, `${slug} is paired with itself`).not.toBe(slug);
       // Burna has no board page, so his side of the pairing lives off the board.
-      if (rival === "burna-boy") continue;
+      if (rival === "burna-boy" || slug === "mr-eazi") continue;
       expect(HEAD_TO_HEAD[rival], `${slug} → ${rival} is not returned`).toBe(slug);
     }
   });
@@ -724,8 +763,8 @@ describe("head-to-head pairings", () => {
     // Anything else here would be the "he is bigger" page this map replaced.
     //
     // Black Sherif joined that list on 28 Aug 2026, for a reason and a
-    // constraint. The reason: he is the only Ghanaian here, and the only artist
-    // on this board who took a record to No. 1 on a national chart that is not
+    // constraint. The reason: he was the only Ghanaian here (until 23 Dec 2026), and
+    // he is the only artist on this board who took a record to No. 1 on a national chart that is not
     // his own country's — "Kwaku the Traveller", in Nigeria. No peer here has
     // done that, so no peer pairing can ask it. The constraint: board pairings
     // must be mutual, and 15 artists cannot pair mutually while an even number
@@ -753,8 +792,9 @@ describe("head-to-head pairings", () => {
 describe("hub scatter", () => {
 
   it("plots every swept artist plus Burna Boy", () => {
-    // 16 until 25 Sep 2026, when Kizz Daniel, Ruger, Oxlade and Tiwa Savage joined.
-    expect(sweptArtists.length + 1).toBe(20);
+    // 16 until 25 Sep 2026, when Kizz Daniel, Ruger, Oxlade and Tiwa Savage joined;
+    // 20 until 23 Dec 2026, when five more did.
+    expect(sweptArtists.length + 1).toBe(25);
   });
 
   it("keeps every pair inside the drawn axes", () => {
@@ -894,7 +934,7 @@ describe("cover art", () => {
     "asake+ayra-starr", "asake+davido", "asake+fireboy-dml", "asake+fireboy-dml+olamide",
     "asake+olamide", "asake+olamide", "asake+olamide", "asake+olamide+seyi-vibez+wizkid",
     "asake+rema", "asake+tems", "asake+tiwa-savage", "asake+victony", "asake+wizkid",
-    "asake+wizkid", "asake+wizkid", "ayra-starr+ckay", "ayra-starr+omah-lay",
+    "asake+wizkid", "ayra-starr+ckay", "ayra-starr+omah-lay",
     "ayra-starr+omah-lay", "ayra-starr+rema", "ayra-starr+rema", "ayra-starr+seyi-vibez",
     "ayra-starr+tiwa-savage", "ayra-starr+wizkid", "black-sherif+fireboy-dml",
     "bnxn+fireboy-dml+olamide+rema", "bnxn+kizz-daniel+seyi-vibez", "bnxn+rema", "bnxn+ruger",
@@ -902,9 +942,20 @@ describe("cover art", () => {
     "ckay+olamide", "davido+kizz-daniel", "davido+kizz-daniel", "davido+omah-lay+victony",
     "fireboy-dml+rema", "kizz-daniel+olamide", "kizz-daniel+seyi-vibez",
     "kizz-daniel+tiwa-savage", "olamide+omah-lay", "olamide+seyi-vibez", "olamide+wizkid",
-    "omah-lay+seyi-vibez", "omah-lay+tems", "omah-lay+wizkid", "rema+victony",
+    "omah-lay+seyi-vibez", "omah-lay+tems", "rema+victony",
     "ruger+tiwa-savage", "tems+tyla", "tems+wizkid",
-  ];
+    // 23 Dec 2026, the five who joined. One recording on both boards: High (Adekunle
+    // Gold, Davido), Pano Tona, Wrong Person, Pami (a third artist on it), Bling, SAD
+    // GIRLZ LUV MONEY, Wotowoto Seasoning, Funds, Firegun, Olufunmi Reimagined,
+    // Al-Jannah, War Machine, On God, 100 Million, Pity This Boy and Normally. One
+    // album: EZIOKWU (KUBOLOR), Protect Sarz At All Costs (Getting Paid, Mademoiselle)
+    // and INDUSTRY MACHINE (GROOVING). Every sleeve looked at beside its titles.
+    "adekunle-gold+davido", "adekunle-gold+kizz-daniel", "adekunle-gold+odumodublvck", "adekunle-gold+omah-lay+wizkid",
+    "amaarae+bnxn", "amaarae+moliy", "amaarae+odumodublvck", "asake+odumodublvck+wizkid",
+    "black-sherif+odumodublvck", "davido+odumodublvck", "fireboy-dml+odumodublvck", "fireboy-dml+odumodublvck",
+    "kizz-daniel+odumodublvck", "odumodublvck+rema", "odumodublvck+seyi-vibez", "odumodublvck+tiwa-savage",
+    "odumodublvck+victony", "bnxn+odumodublvck", "davido+odumodublvck",
+  ].sort();
 
   const sharedPairs = () => {
     const byCover = new Map<string, Set<string>>();
@@ -955,21 +1006,39 @@ describe("cover art", () => {
     "asake+ayra-starr", "asake+bnxn", "asake+davido", "asake+fireboy-dml",
     "asake+fireboy-dml+olamide", "asake+olamide", "asake+olamide", "asake+olamide",
     "asake+olamide+seyi-vibez+wizkid", "asake+rema", "asake+tems", "asake+tiwa-savage",
-    "asake+victony", "asake+wizkid", "asake+wizkid", "asake+wizkid", "ayra-starr+ckay",
+    "asake+victony", "asake+wizkid", "asake+wizkid", "ayra-starr+ckay",
     "ayra-starr+omah-lay", "ayra-starr+omah-lay", "ayra-starr+oxlade", "ayra-starr+rema",
     "ayra-starr+rema", "ayra-starr+seyi-vibez", "ayra-starr+tiwa-savage", "ayra-starr+tyla",
     "ayra-starr+wizkid", "black-sherif+davido", "black-sherif+fireboy-dml",
     "black-sherif+fireboy-dml", "bnxn+fireboy-dml+olamide+rema", "bnxn+kizz-daniel+seyi-vibez",
-    "bnxn+olamide", "bnxn+oxlade", "bnxn+rema", "bnxn+rema", "bnxn+ruger", "bnxn+ruger",
+    "bnxn+olamide", "bnxn+rema", "bnxn+rema", "bnxn+ruger", "bnxn+ruger",
     "bnxn+seyi-vibez+victony", "bnxn+victony", "bnxn+wizkid", "bnxn+wizkid", "bnxn+wizkid",
     "ckay+davido", "ckay+davido+tiwa-savage", "ckay+olamide", "davido+kizz-daniel",
-    "davido+kizz-daniel", "davido+omah-lay+victony", "davido+wizkid", "fireboy-dml+rema",
+    "davido+kizz-daniel", "davido+omah-lay+victony", "fireboy-dml+rema",
     "kizz-daniel+olamide", "kizz-daniel+seyi-vibez", "kizz-daniel+tiwa-savage",
     "olamide+omah-lay", "olamide+seyi-vibez", "olamide+tiwa-savage", "olamide+victony",
     "olamide+wizkid", "omah-lay+seyi-vibez", "omah-lay+tems", "omah-lay+tyla",
-    "omah-lay+wizkid", "rema+victony", "ruger+tiwa-savage", "seyi-vibez+wizkid", "tems+tyla",
+    "rema+victony", "ruger+tiwa-savage", "seyi-vibez+wizkid", "tems+tyla",
     "tems+wizkid", "tyla+victony",
-  ];
+    // 23 Dec 2026: those above, and what only the chart rows reach. One recording:
+    // Formation, Money (Riton's), Easy With Me, Angels, Drty, Body Go, Comfort, and,
+    // on rows that had no sleeve until that day, Alle and Amina, Wahala, Obianuju, She
+    // Knows, One Shirt, Can't Let You Go and Feel Alright. One album: Fuji (Only God
+    // Can Save Me), Euphoria (Fast Fast, Loner), Water & Garri (Tales By Moonlight),
+    // Emeka Must Shine (DOLLERZ, ROAD RUNNERS), Body & Soul (Normally, Wetin Be Love,
+    // Woman), INDUSTRY MACHINE (BIG TIME, GROOVING) and Palmwine Music 3 (Live Life,
+    // Mine Alone).
+    "adekunle-gold+davido", "adekunle-gold+kizz-daniel", "adekunle-gold+odumodublvck", "adekunle-gold+omah-lay+wizkid",
+    "amaarae+bnxn", "amaarae+moliy", "amaarae+odumodublvck", "asake+odumodublvck+wizkid",
+    "black-sherif+odumodublvck", "davido+odumodublvck", "fireboy-dml+odumodublvck", "fireboy-dml+odumodublvck",
+    "kizz-daniel+odumodublvck", "odumodublvck+rema", "odumodublvck+seyi-vibez", "odumodublvck+tiwa-savage",
+    "odumodublvck+victony", "adekunle-gold+davido", "adekunle-gold+kizz-daniel", "adekunle-gold+olamide",
+    "amaarae+tiwa-savage", "ayra-starr+rema", "black-sherif+odumodublvck", "bnxn+ckay+odumodublvck+oxlade",
+    "ckay+olamide", "ckay+victony", "davido+mr-eazi", "davido+odumodublvck+wizkid",
+    "fireboy-dml+olamide", "moliy+mr-eazi", "moliy+tyla", "odumodublvck+omah-lay",
+    "odumodublvck+ruger", "odumodublvck+wizkid", "oxlade+tems", "rema+ruger",
+    "rema+tiwa-savage", "rema+wizkid",
+  ].sort();
 
   it("shares a cover across artists only where the recording is shared, charts included", () => {
     const byCover = new Map<string, Set<string>>();
@@ -1160,13 +1229,13 @@ describe("board FAQ comparisons", () => {
     expect(mentions).toEqual(["wizkid"]);
   });
 
-  it("pairs FAQ peers mutually, but for Davido's and Black Sherif's", () => {
+  it("pairs FAQ peers mutually, but for Davido's, Black Sherif's and Mr Eazi's", () => {
     const oneWay: string[] = [];
     for (const [slug, peer] of Object.entries(FAQ_PEER)) {
       expect(peer, `${slug} is paired with itself`).not.toBe(slug);
       if (FAQ_PEER[peer] !== slug) oneWay.push(slug);
     }
-    expect(oneWay.sort()).toEqual(["black-sherif", "davido"]);
+    expect(oneWay.sort()).toEqual(["black-sherif", "davido", "mr-eazi"]);
   });
 
   it("agrees with itself from either side of a mutual pairing", () => {
@@ -1174,7 +1243,7 @@ describe("board FAQ comparisons", () => {
       const rival = faqPeerOf(a);
       if (!rival || rival.isBurna) continue;
       const rivalSlug = rival.href.split("/").pop()!;
-      // A one-way question (Davido's, Black Sherif's) has no answer back.
+      // A one-way question (Davido's, Black Sherif's, Mr Eazi's) has no answer back.
       if (FAQ_PEER[rivalSlug] !== a.slug) continue;
       const mine = comparisonOf(a.slug)!.a;
       const theirs = comparisonOf(rivalSlug)!.a;

@@ -122,7 +122,7 @@ describe("South Africa counts each plaque once", () => {
   it("the page, its description and its share card print the records' figure", async () => {
     const t = text(await html({ mode: "country", country: "south-africa" }));
     expect(t).toContain("2,850,000");
-    expect(t).toContain("8 of 20 artists certified · 41 of 41 certs counted 3 records shared by two or more artists, counted once");
+    expect(t).toContain("8 of 25 artists certified · 41 of 41 certs counted 3 records shared by two or more artists, counted once");
     // Its own line, never a "·"-led run-on (it wrapped that way at 1440).
     expect(t).not.toContain("· 3 records shared");
     expect(t).toContain("Shared records");
@@ -143,7 +143,7 @@ describe("South Africa counts each plaque once", () => {
     // Each holder's line still prints its own figure.
     for (const l of za.lines) expect(t, l.artist.name).toContain(l.units.toLocaleString("en-US"));
     const copy = countryCopy(za);
-    expect(copy.description).toContain("8 of the Board's 20 Afrobeats artists hold 41 certifications in South Africa, at least 2,850,000 certified units.");
+    expect(copy.description).toContain("8 of the Board's 25 Afrobeats artists hold 41 certifications in South Africa, at least 2,850,000 certified units.");
     expect(copy.sub).toBe("8 artists · 41 plaques · at least 2,850,000 units");
   });
 
@@ -429,16 +429,39 @@ describe("every board: one record, counted once — and only one", () => {
     // 18 Dec 2026: Davido's "Nakupenda" Gold -> 2× Platinum in Nigeria, from
     // TurnTable's own news article of 23 Nov 2026: one board, no new plaque.
     const nakupendaStep = unitsForCert({ c: "NG", level: "Platinum", x: 2 }, "single").units! - unitsForCert({ c: "NG", level: "Gold" }, "single").units!;
+    // 23 Dec 2026: the board grows to twenty-five artists, and six Nigerian plaques
+    // join five others. A record that already stood on another board, or that two of
+    // the new rows share, adds to the lines and not to the units.
+    //   Nigeria, singles: ODUMODUBLVCK's 33 Platinum steps, 9 Gold and 17 Silver,
+    //   Adekunle Gold's 7, 4 and 8, Amaarae's 2 Gold, BNXN's "Bling" Gold; albums:
+    //   ODUMODUBLVCK's 3 Platinum steps, one each for Kizz Daniel, Seyi Vibez and
+    //   Victony, and "RnB" Silver on BNXN's line and on Ruger's.
+    //   Counted once: Funds, Pity This Boy and Wotowoto Seasoning (3x each), High (2x),
+    //   Al-Jannah, Big Time and Pami; Easy With Me, Firegun, Grooving, Normally, On God,
+    //   War Machine, Pano Tona, Kubolor and Bling; 100 Million, Olufunmi Reimagined and
+    //   Wrong Person; RnB.
+    const [ngP, ngG, ngS, ngAP, ngAS] = [tcsn("Platinum", "single"), tcsn("Gold", "single"), tcsn("Silver", "single"), tcsn("Platinum", "album"), tcsn("Silver", "album")];
+    const ng25 = { lines: 40 * ngP + 16 * ngG + 25 * ngS + 6 * ngAP + 2 * ngAS, twice: 14 * ngP + 9 * ngG + 3 * ngS + ngAS };
+    const single = (c: string, level: "Gold" | "Platinum", more: { x?: number; body?: string } = {}) => unitsForCert({ c, level, ...more }, "single").units!;
+    // "SAD GIRLZ LUV MONEY" is MOLIY's and Amaarae's one record in five countries.
+    const sadGirlz = { US: single("US", "Platinum"), CA: single("CA", "Platinum"), NZ: single("NZ", "Platinum"), UK: single("UK", "Gold"), FR: single("FR", "Gold") };
+    // MOLIY's "Shake It To The Max" and Mr Eazi's plaques, on no other line.
+    const alone = {
+      US: single("US", "Gold") + single("US", "Platinum", { x: 5, body: "RIAA Latin" }) + single("US", "Platinum", { body: "RIAA Latin" }),
+      NZ: single("NZ", "Platinum") + single("NZ", "Gold"),
+      FR: single("FR", "Platinum"),
+      DK: single("DK", "Gold"),
+    };
     expect(changed).toEqual({
-      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep, units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep, shared: 71, plaques: 672 + 6 },
-      US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum, shared: 4, plaques: 46 + 1 },
-      UK: { lines: 43_620_000 + 2 * bpiSilverSingle, units: 41_420_000 + 2 * bpiSilverSingle, shared: 8, plaques: 93 + 2 },
-      FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!), shared: 1, plaques: 59 + 1 },
-      CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep, shared: 4, plaques: 65 + 1 },
+      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep + ng25.lines, units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep + ng25.lines - ng25.twice, shared: 71 + 19, plaques: 672 + 6 + 47 },
+      US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum + 2 * sadGirlz.US + alone.US, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum + sadGirlz.US + alone.US, shared: 4 + 1, plaques: 46 + 1 + 4 },
+      UK: { lines: 43_620_000 + 2 * bpiSilverSingle + 2 * sadGirlz.UK, units: 41_420_000 + 2 * bpiSilverSingle + sadGirlz.UK, shared: 8 + 1, plaques: 93 + 2 + 1 },
+      FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1 + 2 * sadGirlz.FR + alone.FR, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + sadGirlz.FR + alone.FR, shared: 1 + 1, plaques: 59 + 1 + 2 },
+      CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep + 2 * sadGirlz.CA, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep + sadGirlz.CA, shared: 4 + 1, plaques: 65 + 1 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8, shared: 3, plaques: 36 + 2 - 1 + 4 },
-      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle, shared: 3, plaques: 55 + 1 + 1 },
+      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + 2 * sadGirlz.NZ + alone.NZ, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + sadGirlz.NZ + alone.NZ, shared: 3 + 1, plaques: 55 + 1 + 1 + 3 },
       CH: { lines: 755_000, units: 710_000, shared: 2, plaques: 25 },
-      DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle, units: 1_885_000 + ifpiDkGoldSingle, shared: 1, plaques: 21 + 1 },
+      DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle + alone.DK, units: 1_885_000 + ifpiDkGoldSingle + alone.DK, shared: 1, plaques: 21 + 1 + 1 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
       // PT, 18 Dec 2026: + one Platinum and one Gold, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026: on both, none shared.
@@ -475,8 +498,11 @@ function unmergedPairs(code: string, lines: CountryArtistLine[], records: Countr
   records.forEach((r, i) =>
     r.holders.forEach((h) => {
       const line = lines.find((l) => l.artist.slug === h.artist.slug)!;
-      for (const x of line.plaqueList)
-        if (x.format === r.plaque.format && baseTitle(x.title) === baseTitle(r.plaque.title)) recordOf.set(`${h.artist.slug}|${x.title}|${x.format}`, i);
+      // One artist can hold two records under one base title (Seyi Vibez's two
+      // "On God"s): then the record's own title or sleeve says which of them it is.
+      const same = line.plaqueList.filter((x) => x.format === r.plaque.format && baseTitle(x.title) === baseTitle(r.plaque.title));
+      const its = same.length > 1 ? same.filter((x) => x.title === r.plaque.title || (!!x.cover && x.cover === r.plaque.cover)) : same;
+      for (const x of its) recordOf.set(`${h.artist.slug}|${x.title}|${x.format}`, i);
     }),
   );
   const items: Holder[] = lines.flatMap((l) =>
@@ -560,10 +586,13 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     const uk = countryCopy(priceCountry("UK"));
     // 672 -> 678 and +1,387,500 on 14 Nov 2026: TurnTable's own articles (Paul's
     // ruling) — six new Nigerian records and three upgrades (the test above).
-    expect(ng.description).toContain("All 20 of the Board's Afrobeats artists hold 678 TurnTable certifications in Nigeria, at least 72,037,500 certified units.");
+    // 678 -> 725 and +3,812,500 on 23 Dec 2026: five artists join and six plaques are
+    // added (the test above). Mr Eazi and MOLIY hold none in Nigeria.
+    expect(ng.description).toContain("23 of the Board's 25 Afrobeats artists hold 725 TurnTable certifications in Nigeria, at least 75,850,000 certified units.");
     // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
     // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
-    expect(uk.description).toContain("17 of the Board's 20 Afrobeats artists hold 95 BPI certifications in the United Kingdom, at least 41,820,000 units.");
+    // 95 -> 96 and +400,000 on 23 Dec 2026: "SAD GIRLZ LUV MONEY" UK Gold (Amaarae and MOLIY).
+    expect(uk.description).toContain("19 of the Board's 25 Afrobeats artists hold 96 BPI certifications in the United Kingdom, at least 42,220,000 units.");
     // Live, 5 Oct 2026 (curl; debug pass C-01/D-01): 675 plaques, 71,050,000.
     expect(ng.description).not.toMatch(/\b675\b|71,050,000/);
     // The UK's shipped figure (94 / 41,620,000 on 4 Oct) counted "Sungba" and
@@ -571,8 +600,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 94 / 41,620,000 by coincidence ("Sekkle Down" UK Silver joined), and since
     // 13 Dec 2026 it is 95 / 41,820,000 ("Playboy" UK Silver joined), so the
     // control is the same double count on today's records: one more plaque and
-    // one more 200,000-unit Silver.
-    expect(uk.description).not.toMatch(/\b96\b|42,020,000/);
+    // one more 200,000-unit Silver (96 and 42,220,000 are the true figures since
+    // 23 Dec 2026, "SAD GIRLZ LUV MONEY" Gold).
+    expect(uk.description).not.toMatch(/\b97\b|42,420,000/);
     const hub = countryBoards().reduce((n, b) => n + b.plaques, 0);
     // 1,240 until "Dynamite" was one Nigerian record (5 Oct 2026, compareIn-01).
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water"
@@ -614,8 +644,11 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // none shared.
     // 1,276 since 21 Dec 2026: "One Dance" in Finland (Wizkid, IFPI Finland's own
     // certificate), a record no other artist holds.
-    expect(hub).toBe(1_276); // 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
-    expect(hub).not.toBe(1_275);
+    // 1,338 since 23 Dec 2026: 58 records the five new artists bring (43 Nigerian, and
+    // 15 abroad: four in the United States, three in New Zealand, two in France and
+    // one each in Canada, the UK, Denmark, Greece, Spain and Australia), and four
+    // Nigerian albums from TurnTable's own articles of 2024 (the ledger's comments).
+    expect(hub).toBe(1_276 + 58 + 4);
     expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);
@@ -662,6 +695,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
 const KNOWN_DIFFERENT_ON_ONE_SLEEVE = [
   "NG 2Factor[asake] | Lalala (Young Jonn & Rema)[rema]",
   "NG Last Time[omah-lay] | Many Roads[ayra-starr]",
+  // Two songs of Sarz's album Protect Sarz At All Costs, on its sleeve.
+  "NG Getting Paid[asake] | Mademoiselle[odumodublvck]",
+  "NG Getting Paid[wizkid] | Mademoiselle[odumodublvck]",
 ];
 
 /** Plaques whose credit names another board artist and are rightly not that

@@ -62,6 +62,7 @@ The shape of this career is unmistakable. **35 of the 66 entries (53%) are Niger
 | On the Road | 🇳🇬 #19 | **1** |
 | Amazing Grace (ft. Black Sherif) | 🇳🇬 #20 | **1** |
 | Money (Riton ft. Kah-Lo, Mr Eazi & Davido) | 🇧🇪 #22 | **1** |
+| Money (Zlatan ft. Davido) | 🇳🇬 #27 (its own row since 23 Dec 2026: it had been put on Riton’s) | **1** |
 | Yaya (ft. Aya Nakamura) | 🇳🇬 #23 | **1** |
 | My Light (ft. Llona) | 🇳🇬 #24 | **1** |
 | Constantly | 🇳🇬 #25 | **1** |

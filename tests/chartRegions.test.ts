@@ -50,7 +50,7 @@ describe("fix 58: the continent groups cover CHART_COUNTRIES exactly", () => {
     for (const g of groups) expect(g.codes).toEqual(KEYS.filter((k) => REGION_OF[k] === g.region));
   });
 
-  it("every chart code on any page has a group — his and all twenty board artists'", () => {
+  it("every chart code on any page has a group — his and every board artist's", () => {
     const codes = new Set([...burna, ...afrobeatsArtists.flatMap((a) => a.charts)].flatMap((r) => r.entries.map((e) => e.c)));
     for (const c of codes) expect(() => regionOf(c), c).not.toThrow();
     // The codes only a board artist charts in.

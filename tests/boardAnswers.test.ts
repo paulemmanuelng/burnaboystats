@@ -11,7 +11,7 @@ import { outsideNigeria } from "../app/lib/headToHead";
 import { isLabelPlaque } from "../app/lib/headlineAward";
 
 /**
- * The questions on the board's twenty artist pages (lib/boardFaqs), as FaveIQ's
+ * The questions on the board's artist pages (lib/boardFaqs), as FaveIQ's
  * feed sends them. An assistant quotes one answer at a time, so each has to be
  * true and complete with nothing around it (22 Dec 2026).
  *
@@ -38,7 +38,7 @@ const madeUp = (songs: Readonly<Record<string, BoardArtist["releases"][number]["
 
 describe("the artist pages' answers stand alone", () => {
   it("covers the whole board", () => {
-    expect(boardArtists).toHaveLength(20);
+    expect(boardArtists).toHaveLength(25);
     for (const a of boardArtists) expect(feeds.get(a.slug)!.length, a.name).toBeGreaterThanOrEqual(4);
   });
 

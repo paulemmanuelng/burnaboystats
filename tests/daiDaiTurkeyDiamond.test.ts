@@ -138,7 +138,7 @@ describe("Turkey and Colombia on /compare", () => {
     expect(countryCopy(board).description).toBe(
       // Since 18 Dec 2026 one of the three ("Jump" Platinum) has no published level.
       // Two of the three are Epic Records' own, so no body is named for them all.
-      "2 of the Board's 20 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
+      "2 of the Board's 25 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
     );
   });
 });

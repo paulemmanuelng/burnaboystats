@@ -104,7 +104,7 @@ describe("a board that holds nothing: features off, where every certification is
     // Nothing to count with features off, so the title has no figure then.
     expect(off.title).toBe("Afrobeats Certifications in Finland");
     expect(on.title).toBe(`${off.title} — 1 Artist, 1 Plaque`);
-    expect(on.description).toBe("Wizkid holds 1 certification in Finland, at least 120,000 certified units: the only one of the Board's 20 Afrobeats artists with one there.");
+    expect(on.description).toBe("Wizkid holds 1 certification in Finland, at least 120,000 certified units: the only one of the Board's 25 Afrobeats artists with one there.");
     expect(on.sub).toBe("1 artist · 1 plaque · at least 120,000 units");
   });
 

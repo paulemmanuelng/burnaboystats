@@ -15,7 +15,7 @@ Tochukwu Gbubemi Ojogwu, Nigeria. Every body prints the name in capitals; the se
 
 ## Total: 76 singles + 4 albums = 80 chart entries
 
-**7 No. 1s**: *BLOOD ON THE DANCE FLOOR*, *Cast*, *JUJU*, *Funds*, *EZIOKWU*, *THE MACHINE IS COMING*, *INDUSTRY MACHINE*. **1 territory**.
+**7 No. 1s**: *BLOOD ON THE DANCE FLOOR*, *Cast*, *JUJU*, *Funds*, *EZIOKWU*, *THE MACHINE IS COMING*, *INDUSTRY MACHINE (album)*. **1 territory**.
 
 Distribution: 🇳🇬 80 = **80** ✓. No country appears twice for the same title.
 
@@ -193,7 +193,7 @@ issue.
 | NO PROTOCOL | singles | **99** | 7 December 2023 | 7 December 2023 | ODUMODUBLVCK, Teni & Masicka |
 | EZIOKWU | albums | **1** | 12 October 2023 | 12 October 2023 | ODUMODUBLVCK |
 | THE MACHINE IS COMING | albums | **1** | 3 April 2025 | 3 April 2025 | ODUMODUBLVCK |
-| INDUSTRY MACHINE | albums | **1** | read on TurnTable, 23 December 2026 | — | read on TurnTable's page, 23 December 2026 |
+| INDUSTRY MACHINE (album) | albums | **1** | read on TurnTable, 23 December 2026 | — | read on TurnTable's page, 23 December 2026 |
 | Time & Chance (Deluxe) | albums | **46** | 8 June 2023 | 8 June 2023 | ODUMODUBLVCK |
 
 ## Not on the board

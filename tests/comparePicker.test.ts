@@ -7,7 +7,7 @@ describe("the compare picker misses nothing", () => {
     const all = pickerArtists();
     expect(all.map((a) => a.slug).sort()).toEqual(comparableArtists.map((a) => a.slug).sort());
     expect(all).toHaveLength(comparableArtists.length);
-    expect(all).toHaveLength(20); // Burna Boy + the board's 19 (25 Sep 2026)
+    expect(all).toHaveLength(25); // Burna Boy + the board's 24 (23 Dec 2026)
   });
 
   it("from any chosen side, offers every OTHER artist and never the same one", () => {
