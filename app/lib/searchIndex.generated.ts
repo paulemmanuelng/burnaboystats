@@ -963,6 +963,40 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "Burna Boy vs Adekunle Gold",
+    "path": "/compare/burna-boy-vs-adekunle-gold",
+    "section": "Compare",
+    "description": "Burna Boy against Adekunle Gold by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "adekunle gold",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Amaarae",
+    "path": "/compare/burna-boy-vs-amaarae",
+    "section": "Compare",
+    "description": "Burna Boy against Amaarae by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "amaarae",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
     "title": "Burna Boy vs Asake",
     "path": "/compare/burna-boy-vs-asake",
     "section": "Compare",
@@ -1089,6 +1123,57 @@ export const generatedDocs: SearchDoc[] = [
     "keywords": [
       "burna boy",
       "kizz daniel",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs MOLIY",
+    "path": "/compare/burna-boy-vs-moliy",
+    "section": "Compare",
+    "description": "Burna Boy against MOLIY by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "moliy",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Mr Eazi",
+    "path": "/compare/burna-boy-vs-mr-eazi",
+    "section": "Compare",
+    "description": "Burna Boy against Mr Eazi by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "mr eazi",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs ODUMODUBLVCK",
+    "path": "/compare/burna-boy-vs-odumodublvck",
+    "section": "Compare",
+    "description": "Burna Boy against ODUMODUBLVCK by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "odumodublvck",
       "vs",
       "versus",
       "compare",

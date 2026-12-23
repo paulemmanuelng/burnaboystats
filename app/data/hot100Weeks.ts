@@ -51,7 +51,12 @@
 // `stillCharting` from that week's chart, then move both dates below.
 
 /** The Hot 100 issue the counts reflect — the chart's own date, a Saturday, as
- *  Billboard prints it ("Week of December 12, 2026"). Moved from 28 Nov on
+ *  Billboard prints it ("Week of December 26, 2026"). Moved from 12 Dec on
+ *  23 Dec 2026 on Paul's word about the charts dated 19 and 26 Dec: asked
+ *  whether any African artist is on either, he answered that none is. Nothing
+ *  counted was on the 12 Dec chart, so no row moves and every total stands
+ *  (Tems 162 weeks, Burna Boy 73).
+ *  Before that, it moved from 28 Nov on
  *  9 Dec 2026 on Paul's word about the chart published Tuesday 8 Dec: asked
  *  whether any African act is charting on the Hot 100 dated 12 Dec, he
  *  answered "No African act on it". Nothing counted was on the 28 Nov chart
@@ -80,11 +85,11 @@
  *  29, "Dai Dai" week 17). On the 26 Sep chart F3miii's "Noble" (No. 60, week
  *  19) and Shaboozey's "Cowgirl" (No. 49) were on it too, and are not counted
  *  — see `hot100NotCounted`. */
-export const HOT100_CHART_DATE = "2026-12-12";
+export const HOT100_CHART_DATE = "2026-12-26";
 
-/** The day the chart was read: Paul's word on it on 9 Dec 2026, as on 25 Nov
- *  and 10 Oct (the chart-history pages, off his screenshots, on 11 Nov). */
-export const HOT100_READ_ON = "2026-12-09";
+/** The day the chart was read: Paul's word on it on 23 Dec 2026, as on 9 Dec,
+ *  25 Nov and 10 Oct (the chart-history pages, off his screenshots, on 11 Nov). */
+export const HOT100_READ_ON = "2026-12-23";
 
 /** Paul's dated hold on the next re-read: the Billboard pages are hand reads
  *  off his screen. The ten-day alarm in tests/hot100Weeks.test.tsx stands down
@@ -94,8 +99,9 @@ export const HOT100_READ_ON = "2026-12-09";
  *  sent Billboard pages, extend the Hot 100 hold two weeks") briefly extended
  *  it to 25 Nov; he sent the pages that morning, so the condition fell and the
  *  chart dated 14 Nov was read instead. On 25 Nov his word on the chart dated
- *  28 Nov was the re-read, so no hold was needed, and on 9 Dec his word on
- *  the chart dated 12 Dec. Set a hold only with his words and a date on it. */
+ *  28 Nov was the re-read, so no hold was needed, and so were his words on
+ *  9 Dec (the chart dated 12 Dec) and 23 Dec (the charts dated 19 and 26 Dec).
+ *  Set a hold only with his words and a date on it. */
 export const HOT100_REREAD_HELD: { on: string; until: string; said: string } | null = null;
 
 /** Where the chart itself lives. */
@@ -335,7 +341,7 @@ export const hot100Artists: Hot100Artist[] = [
   },
   {
     slug: "moliy",
-    name: "Moliy",
+    name: "MOLIY",
     country: "GH",
     source: week("2025-09-27"),
     read: "weekly-charts",
@@ -560,6 +566,26 @@ export const hot100Artists: Hot100Artist[] = [
     songs: [],
     note: "Billboard's page for this artist carries no chart history.",
   })),
+  // The three of the five artists who joined the board on 23 Dec 2026 that have
+  // no row above. None has a US Hot 100 peak in the board's own swept chart
+  // data, and none is on the charts dated 19 or 26 Dec 2026 (Paul's word). Their
+  // own Billboard pages are a hand read and have not been opened: unread, so
+  // unranked — never counted as zero.
+  ...(
+    [
+      ["mr-eazi", "Mr Eazi"],
+      ["odumodublvck", "ODUMODUBLVCK"],
+      ["adekunle-gold", "Adekunle Gold"],
+    ] as const
+  ).map(([slug, name]): Hot100Artist => ({
+    slug,
+    name,
+    country: "NG",
+    source: src(slug),
+    read: "unreadable",
+    songs: [],
+    note: "Billboard's page for this artist has not been read.",
+  })),
 ];
 
 /**
@@ -758,6 +784,6 @@ export const HOT100_SOURCE = (() => {
     `Billboard gives some acts no chart module: ${via("co-artist-page")} were read off a co-credited artist's chart history, ` +
     `and ${via("weekly-charts")} off the weekly Hot 100 itself — each song's weeks-on-chart figure in its last week, with the weeks after it checked for its absence. ` +
     `Nationality decides who counts: an artist's nationality and where the career sits, not birthplace or parentage. ` +
-    `Seether and Kongos count as South African, Moliy and Amaarae as Ghanaian. Not counted: ${left}.`
+    `Seether and Kongos count as South African, MOLIY and Amaarae as Ghanaian. Not counted: ${left}.`
   );
 })();

@@ -4,7 +4,13 @@
 
 ✓ = seen in the issuing body's own **live** register. ✓ᴬ = confirmed in the issuing body's own **archived** register (Wayback capture of the same URL, `…id_/…` raw form).
 
-## Total: **102 certifications** — 102 of 102 verified body-side — across **1 country**
+## Total: **103 certifications** — 103 of 103 verified body-side — across **1 country**
+
+> **23 Dec 2026 — the first album-format plaque** (102 → **103**). ***Vibez
+> Incorporation Mixtape, Vol. 1* (Vibez Inc & Seyi Vibez) — 🇳🇬 Platinum, ✓ᴾ.**
+> TurnTable's own article 1344 (21 July 2024, https://turntablecharts.com/news/1344).
+> No readable state of the register holds a row for it, and it is priced at TCSN's album levels. Counted on the owner's ruling of 14 Nov 2026: TurnTable's own articles count as the body's announcement (mark ✓ᴾ, defined in `README.md`). The 102
+> below are all singles; the tables further down count those, as the register reads.
 
 > **Removed 27 Aug 2026 — *Road Runners*, on the credit test.** This sweep
 > recorded it as *"Road Runners (Blaqbonez ft. Seyi Vibez)"*, Nigerian Silver,

@@ -36,7 +36,7 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   olamide: "bnxn",
   bnxn: "olamide",
 
-  // The only Ghanaian here, and the comparison that makes the point: he took
+  // A Ghanaian, and the comparison that makes the point: he took
   // "Kwaku the Traveller" to No. 1 on NIGERIA's chart, a foreign act topping
   // someone else's national chart — which is the same trick, in reverse, that
   // the artist this site is about pulled everywhere else.
@@ -82,6 +82,22 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   ruger: "oxlade",
   oxlade: "ruger",
 
+  // Joined 23 Dec 2026. Two Ghanaian careers that share one record, "SAD GIRLZ
+  // LUV MONEY", certified in the same five countries on both boards; MOLIY's
+  // own "Shake It To The Max (FLY)" is what sets the two apart.
+  moliy: "amaarae",
+  amaarae: "moliy",
+
+  // Joined 23 Dec 2026. Two careers built at home, a generation of sound apart,
+  // and one record together ("Wrong Person"). Nigeria certifies both.
+  odumodublvck: "adekunle-gold",
+  "adekunle-gold": "odumodublvck",
+
+  // Joined 23 Dec 2026. No Nigerian plaque: every one of his was awarded abroad,
+  // on records with other acts, as most of Tiwa Savage's are. One way only: her
+  // pairing above is Kizz Daniel.
+  "mr-eazi": "tiwa-savage",
+
   // The second pairing that leaves the board, and the reason is the country
   // count: 24 certifying countries against Burna Boy's 26 (South Africa joined
   // on 3 Oct 2026). Hers is the widest spread on the board, so this is the one
@@ -95,7 +111,7 @@ export const HEAD_TO_HEAD: Record<string, string> = {
  * have other artists"; then, 13 Dec: "Tyla vs Ayra". So it is the map above
  * with four changes: Tyla and Ayra Starr are asked about each other; Black
  * Sherif, whose pairing above also points at Burna Boy, is asked about Tyla,
- * the board's other artist from outside Nigeria; and Burna Boy's own board
+ * the other artist from outside Nigeria when he joined; and Burna Boy's own board
  * page, which FaveIQ carries, asks about Wizkid. Davido keeps Ayra Starr, his
  * pairing above, so his and Black Sherif's are the two questions the other
  * artist does not ask back. The head-to-head panel is not part of the ruling

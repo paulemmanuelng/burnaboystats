@@ -11,7 +11,18 @@ holding nothing is a **proven zero**; a register that could not be read is a
 own published announcement, not a register row — TurnTable's own news articles,
 on the owner's ruling of 14 Nov 2026 (mark defined in `README.md`).
 
-## Total: **67 certifications**
+## Total: **69 certifications**
+
+> **23 Dec 2026 — two more Nigerian plaques** (67 → **69**; no new country).
+>
+> - ***RnB* (the EP with Ruger) — 🇳🇬 Silver, ✓ᴾ.** TurnTable's own article 1294 (25 May 2024, https://turntablecharts.com/news/1294) calls it certified Silver. No readable state of the register holds a row for it, and it is priced at TCSN's album levels. Counted on the owner's ruling of 14 Nov 2026: TurnTable's own articles count as the body's announcement (mark ✓ᴾ, defined in `README.md`).
+> - ***Bling* (Blaqbonez ft. Amaarae & Buju) — 🇳🇬 Gold, ✓ᴬ.** The register's row 2088
+>   prints the credit as `Blaqbonez ft. Amaarae & Bling`: the title stands where the
+>   third name belongs. TurnTable's own chart credits the record to `Blaqbonez ft.
+>   Amaarae & Buju`, 18 weeks, best No. 3. A search on "BNXN" or on "Buju" cannot
+>   find the row; a search on the title does. Amaarae's board carries the same plaque.
+>
+> Gold 14 → **15**, Silver 19 → **20** in Nigeria; 🇳🇬 57 → **59**.
 
 > **14 Nov 2026 — two new Nigerian plaques, both ✓ᴾ** (65 → **67**; no new country;
 > `docs/sweeps/targeted-sweep-2026-11-14.md`). TurnTable's own article 2170 (14 Jun
@@ -36,7 +47,7 @@ on the owner's ruling of 14 Nov 2026 (mark defined in `README.md`).
 > added under its current stamp, at any tier. Platinum 25 → **26**, Silver 20 →
 > **21**; 🇳🇬 55 → **57**.
 
-**Country split:** 🇳🇬 NG 57 · 🇬🇧 UK 3 · 🇺🇸 US 2 · 🇨🇦 CA 2 · 🇳🇿 NZ 2 · 🇫🇷 FR 1
+**Country split:** 🇳🇬 NG 59 · 🇬🇧 UK 3 · 🇺🇸 US 2 · 🇨🇦 CA 2 · 🇳🇿 NZ 2 · 🇫🇷 FR 1
 
 ## Nigeria — read from the register's own archive, not its live page
 
@@ -44,11 +55,12 @@ TCSN's live register at `turntablecharts.com/certification` serves a hard cap of
 **500 rows and no Silver at all**. The Nigerian rows here are taken from the
 register's own **archived capture of 21 Feb 2026 — 2,477 rows**, read via
 `__NEXT_DATA__` → `props.pageProps.certEntries`, which carries all 817 Silvers
-the live page withholds. BNXN holds **57** Nigerian plaques:
-**24 Platinum, 14 Gold, 19 Silver** — 55 read in the register (23 Platinum, 14
-Gold, 18 Silver) and two ✓ᴾ from TurnTable's own article 2170 (14 Jun 2026;
-applied 14 Nov 2026, above): *Back Outside* Platinum and the EP *The Game Needs
-Us* Silver.
+the live page withholds. BNXN holds **59** Nigerian plaques:
+**24 Platinum, 15 Gold, 20 Silver** — 56 read in the register (23 Platinum, 15
+Gold, 18 Silver) and three ✓ᴾ from TurnTable's own articles: *Back Outside*
+Platinum and the EP *The Game Needs Us* Silver (article 2170, 14 Jun 2026;
+applied 14 Nov 2026, above), and the EP *RnB* Silver (article 1294, 25 May 2024;
+applied 23 Dec 2026).
 
 Rows are keyed on **(title, artiste)**, never on title alone — the register
 appends the primary artist in parentheses to separate colliding titles, and it

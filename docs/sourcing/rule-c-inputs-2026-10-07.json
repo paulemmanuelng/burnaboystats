@@ -31,7 +31,12 @@
   "kizz-daniel": "Kizz Daniel",
   "ruger": "Ruger",
   "oxlade": "Oxlade",
-  "tiwa-savage": "Tiwa Savage"
+  "tiwa-savage": "Tiwa Savage",
+  "mr-eazi": "Mr Eazi",
+  "moliy": "MOLIY",
+  "amaarae": "Amaarae",
+  "odumodublvck": "ODUMODUBLVCK",
+  "adekunle-gold": "Adekunle Gold"
  },
  "burna": {
   "Dai Dai": {
@@ -1455,6 +1460,11 @@
     "spotifyId": "2NQSSMmLLt33liE9HiBA9Z",
     "spotifyTitle": "Yes Sir",
     "firstListed": true
+   },
+   "Bling": {
+    "spotifyId": "7MQ2FWFVuim1L1O3wXjkdZ",
+    "spotifyTitle": "Bling (feat. Amaarae & Buju)",
+    "firstListed": false
    }
   },
   "wizkid": {
@@ -4482,6 +4492,343 @@
     "spotifyId": "5g0IP3VhC5gOXQj4AsZdkU",
     "spotifyTitle": "NSV",
     "firstListed": false
+   }
+  },
+  "mr-eazi": {
+   "Como un bebé": {
+    "spotifyId": "7knLcYCOSaURD0d7HUULFM",
+    "spotifyTitle": "COMO UN BEBÉ",
+    "firstListed": false
+   },
+   "Let Me Live": {
+    "spotifyId": "4Kqtd1P1RSGlLx2mjGIdf1",
+    "spotifyTitle": "Let Me Live",
+    "firstListed": false
+   },
+   "Arcoíris": {
+    "spotifyId": "5zzbORcD0GwLY0wQHP1Xs1",
+    "spotifyTitle": "Arcoíris",
+    "firstListed": false
+   },
+   "Can't Lose": {
+    "billing": "Gilli & Mr Eazi",
+    "note": "billing \"Gilli & Mr Eazi\" (TCSN register row)"
+   }
+  },
+  "moliy": {
+   "SAD GIRLZ LUV MONEY": {
+    "spotifyId": "0ABKtkw5dRWJwHH5Q3dbws",
+    "spotifyTitle": "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)",
+    "firstListed": false
+   },
+   "Shake It To The Max (FLY) (Remix)": {
+    "spotifyId": "0QCIpQV3twfqo9kh0t8Zza",
+    "spotifyTitle": "SHAKE IT TO THE MAX (FLY) - REMIX",
+    "firstListed": true
+   }
+  },
+  "amaarae": {
+   "SAD GIRLZ LUV MONEY": {
+    "spotifyId": "0ABKtkw5dRWJwHH5Q3dbws",
+    "spotifyTitle": "SAD GIRLZ LUV MONEY Remix (feat. Kali Uchis and Moliy)",
+    "firstListed": true
+   },
+   "Bling": {
+    "spotifyId": "7MQ2FWFVuim1L1O3wXjkdZ",
+    "spotifyTitle": "Bling (feat. Amaarae & Buju)",
+    "firstListed": false
+   },
+   "KUBOLOR": {
+    "spotifyId": "7sFukIJffFFLwnazXIbqP5",
+    "spotifyTitle": "KUBOLOR (feat. Amaarae)",
+    "firstListed": false
+   }
+  },
+  "odumodublvck": {
+   "Cast": {
+    "spotifyId": "6BWgLorAwF17ofyu8361HM",
+    "spotifyTitle": "Cast",
+    "firstListed": false
+   },
+   "DOG EAT DOG II": {
+    "spotifyId": "3vr9oX942YBLxEtG0pwofN",
+    "spotifyTitle": "DOG EAT DOG II (feat. Cruel Santino and Bella Shmurda)",
+    "firstListed": true
+   },
+   "JUJU": {
+    "spotifyId": "4OnCrs3h948Ee4yLLTcaRx",
+    "spotifyTitle": "JUJU (with Smur Lee & Shallipopi)",
+    "firstListed": true
+   },
+   "BLOOD ON THE DANCE FLOOR": {
+    "spotifyId": "668HhzscVthVZSXi7cjhOt",
+    "spotifyTitle": "BLOOD ON THE DANCE FLOOR (feat. Bloody Civilian and Wale)",
+    "firstListed": true
+   },
+   "Funds": {
+    "spotifyId": "7LZkMeX1k8PXQJ0SVYn1A5",
+    "spotifyTitle": "Funds (feat. ODUMODUBLVCK & Chike)",
+    "firstListed": false
+   },
+   "PITY THIS BOY": {
+    "spotifyId": "3RMr94P81nO3GtW9MfqNp5",
+    "spotifyTitle": "PITY THIS BOY (with Victony)",
+    "firstListed": true
+   },
+   "WOTOWOTO SEASONING": {
+    "spotifyId": "2LP8KwtvzUx1onvXKQCoKR",
+    "spotifyTitle": "WOTOWOTO SEASONING (feat. Black Sherif)",
+    "firstListed": true
+   },
+   "Al-Jannah": {
+    "spotifyId": "0mCxHKr5bp05PMdD7jU4rW",
+    "spotifyTitle": "Al-Jannah",
+    "firstListed": false
+   },
+   "BIG TIME": {
+    "spotifyId": "1SCq26Tt8KuSLgqo7Cxzgo",
+    "spotifyTitle": "BIG TIME (feat. Wizkid)",
+    "firstListed": true
+   },
+   "COMMEND": {
+    "spotifyId": "2g73LWIHxVYbcKQXayqcSy",
+    "spotifyTitle": "COMMEND",
+    "firstListed": true
+   },
+   "DECLAN RICE": {
+    "spotifyId": "7vWJ0vpT8M3UVPkTea9E4D",
+    "spotifyTitle": "DECLAN RICE",
+    "firstListed": true
+   },
+   "INDUSTRY MACHINE": {
+    "spotifyId": "3wxFGa444tOpit0dsToPd6",
+    "spotifyTitle": "INDUSTRY MACHINE",
+    "firstListed": true
+   },
+   "LEGOLAS": {
+    "spotifyId": "0OWPr4POCQ7iH9BGmTxOZV",
+    "spotifyTitle": "LEGOLAS",
+    "firstListed": true
+   },
+   "MOTION SICKNESS": {
+    "spotifyId": "6WM4CKz1XNByGXX1B7CKHv",
+    "spotifyTitle": "MOTION SICKNESS (feat. Zlatan)",
+    "firstListed": true
+   },
+   "PICANTO": {
+    "spotifyId": "21UPij8E7IYq4u9MUve5eD",
+    "spotifyTitle": "PICANTO (feat. Zlatan and ECko Miles)",
+    "firstListed": true
+   },
+   "EASY WITH ME": {
+    "spotifyId": "3gvi43dx7YWnQX0Tb5T2NV",
+    "spotifyTitle": "EASY WITH ME",
+    "firstListed": false
+   },
+   "FIREGUN": {
+    "spotifyId": "5ouvhGflOlbGRQjOyyGqT2",
+    "spotifyTitle": "FIREGUN (feat. Fireboy DML)",
+    "firstListed": true
+   },
+   "GROOVING": {
+    "spotifyId": "1u10EEaduQ4XgAFcXTMNOi",
+    "spotifyTitle": "GROOVING (feat. Davido and Seun Kuti)",
+    "firstListed": true
+   },
+   "KUBOLOR": {
+    "spotifyId": "2S0K7goh86XWabWFpqFMWz",
+    "spotifyTitle": "KUBOLOR (feat. Amaarae)",
+    "firstListed": true
+   },
+   "MC OLUOMO": {
+    "spotifyId": "7eqwP3HGY3oq3vM8IuwyK9",
+    "spotifyTitle": "MC OLUOMO",
+    "firstListed": true
+   },
+   "Normally": {
+    "spotifyId": "4cPKw3rzgmaU4zixJe6wge",
+    "spotifyTitle": "Normally",
+    "firstListed": false
+   },
+   "Oganigwe": {
+    "spotifyId": "7DRGQ7JVWzXxHbPXOU172t",
+    "spotifyTitle": "Oganigwe",
+    "firstListed": false
+   },
+   "On God": {
+    "spotifyId": "5MK0laOw0gGrdzejgs2viA",
+    "spotifyTitle": "On God",
+    "firstListed": false
+   },
+   "WAR MACHINE": {
+    "spotifyId": "4tw5Za3CCg7QpFj3sGDGww",
+    "spotifyTitle": "WAR MACHINE",
+    "firstListed": false
+   },
+   "100 MILLION": {
+    "billing": "ODUMODUBLVCK & Tiwa Savage",
+    "note": "billing \"ODUMODUBLVCK & Tiwa Savage\" (TCSN register row)"
+   },
+   "2:02PM IN LONDON (FREESTYLE)": {
+    "spotifyId": "7fkCiUlTXr6AAHXXtrIRd4",
+    "spotifyTitle": "2:02PM IN LONDON (FREESTYLE)",
+    "firstListed": true
+   },
+   "ADAMMA BEKE": {
+    "spotifyId": "1w1Xb3YpRimH5lczxVkWh5",
+    "spotifyTitle": "ADAMMA BEKE",
+    "firstListed": true
+   },
+   "Big Smile": {
+    "spotifyId": "70kzTb35rANBc5TRvX2OH6",
+    "spotifyTitle": "Big Smile (Pose For Me) [feat. ODUMODUBLVCK]",
+    "firstListed": false
+   },
+   "Devil Wears White": {
+    "spotifyId": "2gcOLxQioot3aJEzyVQZUr",
+    "spotifyTitle": "Devil Wears White",
+    "firstListed": false
+   },
+   "FLAKO": {
+    "spotifyId": "4gNOP9BGhyl2apkm8Xy7Eg",
+    "spotifyTitle": "FLAKO",
+    "firstListed": false
+   },
+   "HAMMER TIME": {
+    "spotifyId": "4GJdEO9IDosSYKqTVpVnUv",
+    "spotifyTitle": "HAMMER TIME",
+    "firstListed": true
+   },
+   "IF YOU LIKE GYM": {
+    "spotifyId": "2451dy14BzkQppGdfqUJFf",
+    "spotifyTitle": "IF YOU LIKE GYM (feat. Modenine)",
+    "firstListed": true
+   },
+   "Mademoiselle": {
+    "spotifyId": "1iYBlO1RGEFeDnG3AH4gUE",
+    "spotifyTitle": "Mademoiselle (feat. ODUMODUBLVCK, Shallipopi, Theodora, Zeina)",
+    "firstListed": false
+   },
+   "Ndi Ike": {
+    "spotifyId": "0YGSh7YrEtSQ6z4icTszc1",
+    "spotifyTitle": "NDI IKE",
+    "firstListed": false
+   },
+   "Olufunmi Reimagined": {
+    "spotifyId": "2pHN40DKHx6CSc3xqLiyzG",
+    "spotifyTitle": "Olufunmi Reimagined (feat. Boj & Joeboy)",
+    "firstListed": false
+   },
+   "PAY ME": {
+    "spotifyId": "3Q0ieUvRhRRDND40w4jbW9",
+    "spotifyTitle": "PAY ME (feat. Stormzy and Zlatan)",
+    "firstListed": true
+   },
+   "SHOOT AND GO HOME": {
+    "spotifyId": "50Zx7WBCjFPXLP0NT3hEm5",
+    "spotifyTitle": "SHOOT AND GO HOME",
+    "firstListed": true
+   },
+   "TECHNICIAN": {
+    "spotifyId": "60qIa2znv2BICoDyJS8rNv",
+    "spotifyTitle": "TECHNICIAN (feat. Blaqbonez & Lekaa Beats)",
+    "firstListed": true
+   },
+   "TESLA BOY": {
+    "spotifyId": "5BdpZmEvEpONsa05I3xofg",
+    "spotifyTitle": "TESLA BOY (feat. Blaqbonez)",
+    "firstListed": true
+   },
+   "TOY GIRL": {
+    "spotifyId": "3iHp95MVzN1hBiOuR0cJmy",
+    "spotifyTitle": "TOY GIRL (with Juno & Valentino Rose)",
+    "firstListed": true
+   },
+   "Wrong Person": {
+    "spotifyId": "0upnuatnbGnFV7HJgCm9Xj",
+    "spotifyTitle": "Wrong Person (with ODUMODUBLVCK)",
+    "firstListed": false
+   }
+  },
+  "adekunle-gold": {
+   "Party No Dey Stop": {
+    "spotifyId": "49ytLGEP5S20N3AhB5YuwJ",
+    "spotifyTitle": "Party No Dey Stop (with Zinoleesky)",
+    "firstListed": true
+   },
+   "High": {
+    "spotifyId": "4G11wDzAKuCFqApL4g3ixC",
+    "spotifyTitle": "High",
+    "firstListed": true
+   },
+   "Pami": {
+    "spotifyId": "6iC4xfqow6iAsRhPh5IrWz",
+    "spotifyTitle": "PAMI (feat. Wizkid, Adekunle Gold & Omah Lay)",
+    "firstListed": false
+   },
+   "Sinner": {
+    "spotifyId": "7e9FvhmqibLIhZ6x8bKyT4",
+    "spotifyTitle": "Sinner",
+    "firstListed": true
+   },
+   "It Is What It Is": {
+    "spotifyId": "2GVeh0VTzmdRKQ1VDie5zT",
+    "spotifyTitle": "It Is What It Is",
+    "firstListed": true
+   },
+   "Many People": {
+    "spotifyId": "7vvkwyBS1rexK8EdZAeUXD",
+    "spotifyTitle": "Many People",
+    "firstListed": true
+   },
+   "Ogaranya": {
+    "spotifyId": "3XmvXK6pJRewCn6mAfmsdS",
+    "spotifyTitle": "Ogaranya",
+    "firstListed": true
+   },
+   "Pano Tona": {
+    "spotifyId": "4rYrmw13Viwwu3c5vM89ty",
+    "spotifyTitle": "Pano Tona",
+    "firstListed": false
+   },
+   "5 Star": {
+    "spotifyId": "5l6ZVWdSdot8a1FjPBiXvz",
+    "spotifyTitle": "5 Star",
+    "firstListed": true
+   },
+   "Bobo": {
+    "spotifyId": "3pfz2lC3SxolfEeUVo1sPE",
+    "spotifyTitle": "Bobo",
+    "firstListed": true
+   },
+   "Coco Money": {
+    "spotifyId": "0h5WuZR2KzHYSRX2NhF2GF",
+    "spotifyTitle": "Coco Money",
+    "firstListed": true
+   },
+   "Mercy": {
+    "spotifyId": "68DOwQvRBFSccgLwVTcTKy",
+    "spotifyTitle": "Mercy",
+    "firstListed": true
+   },
+   "Obimo": {
+    "spotifyId": "702h9Y3tw1xaFAxCTRr7Ck",
+    "spotifyTitle": "Obimo",
+    "firstListed": true
+   },
+   "Okay": {
+    "spotifyId": "2Iv3GHM3xFKIPbYSnhJAXO",
+    "spotifyTitle": "Okay",
+    "firstListed": true
+   },
+   "Rodo": {
+    "billing": "Adekunle Gold",
+    "note": "billing \"Adekunle Gold\" (TCSN register row)"
+   },
+   "Wrong Person": {
+    "spotifyId": "0upnuatnbGnFV7HJgCm9Xj",
+    "spotifyTitle": "Wrong Person (with ODUMODUBLVCK)",
+    "firstListed": true
    }
   }
  }

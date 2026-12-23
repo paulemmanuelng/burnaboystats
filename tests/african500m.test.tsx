@@ -180,7 +180,7 @@ describe("the roster: who the board reads", () => {
       if (there) expect(a.country, a.name).toBe(there.country);
     }
     // The premise: the contested three are on both pages' lists.
-    for (const name of ["Moliy", "Amaarae", "Libianca"]) expect(hot100Artists.some((h) => h.name === name), name).toBe(true);
+    for (const name of ["MOLIY", "Amaarae", "Libianca"]) expect(hot100Artists.some((h) => h.name === name), name).toBe(true);
     for (const name of ["French Montana", "Sade", "Troye Sivan"]) {
       expect(out.has(name), name).toBe(true);
       expect(roster500.excluded.some((x) => x.name === name), name).toBe(true);

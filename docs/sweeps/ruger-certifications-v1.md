@@ -15,15 +15,18 @@ label `Jonzing World, Columbia Records`). The name is also a firearms brand: eve
 register was searched for "Ruger" and no row in any of them is a firearms title
 or credit. Every hit below credits the artist.
 
-## Total: **19 certifications**
+## Total: **20 certifications**
 
-**Country split:** NG + NZ + FR + UK = 16 + 1 + 1 + 1 = **19** ✓
+**Country split:** NG + NZ + FR + UK = 17 + 1 + 1 + 1 = **20** ✓
 
-**Tier split:** Platinum + Gold + Silver = 9 + 6 + 4 = **19** ✓ (the six Golds are four Nigerian, one New Zealand and one French; the British plaque is *Asiwaju*'s Silver)
+**Tier split:** Platinum + Gold + Silver = 9 + 6 + 5 = **20** ✓ (the six Golds are four Nigerian, one New Zealand and one French; the British plaque is *Asiwaju*'s Silver)
 
-All 19 are **singles**. No register holds an album or EP of his: TCSN files
-every row as a single, and no other register names him on any long-form title
-(*Pandemic*, *The Second Wave*, *RU The World*, or *RnB* with BNXN).
+Nineteen are **singles**. The twentieth is *RnB*, the EP with BNXN: 🇳🇬 Silver,
+✓ᴾ, added 23 Dec 2026 from TurnTable's own article 1294 (25 May 2024, https://turntablecharts.com/news/1294).
+No readable state of the register holds a row for it, and it is priced at TCSN's album levels. Counted on the owner's ruling of 14 Nov 2026: TurnTable's own articles count as the body's announcement (mark ✓ᴾ, defined in `README.md`).
+No register holds an album or EP by Ruger: TCSN files every row as a single, and no
+other register names Ruger on any long-form title (*Pandemic*, *The Second Wave*,
+*RU The World*).
 
 ## Nigeria — read live where the live page reaches, and from the archive below it
 
@@ -35,7 +38,8 @@ exist only in the register's own **archived capture of 21 Feb 2026 — 2,477 row
 ten live rows is also in that capture, at the same tier, so the live page adds
 nothing the capture lacks. No capture after 19 Aug 2026 exists.
 
-Ruger holds **16** Nigerian plaques: **9 Platinum, 4 Gold, 3 Silver**.
+Ruger holds **17** Nigerian plaques: **9 Platinum, 4 Gold, 4 Silver** — 16 in the
+register and *RnB*, above.
 
 Rows are keyed on **(title, artiste)**, never on title alone. *Bounce* is the
 live trap here: the register carries **three different records** of that name —
@@ -63,6 +67,7 @@ on his page.
 | 14 | Bienvenue | `DJ Neptune & Ruger` | Silver | ✓ᴬ | 2329 |
 | 15 | Red Flags | `Ruger` | Silver | ✓ᴬ | 2224 |
 | 16 | Tour | `Ruger` | Silver | ✓ᴬ | 2445 |
+| 17 | RnB (EP) | BNXN & Ruger, in the article | Silver | ✓ᴾ | article 1294 |
 
 Live rows print `Platinum_1`, `Platinum_2`…; the capture prints a single
 Platinum as plain `Platinum`. `certifiedDate` is a batch stamp (2023-06-08,

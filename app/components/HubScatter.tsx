@@ -97,7 +97,9 @@ interface Place {
 const PLACE: Record<string, Place> = {
   "burna-boy": { anchor: "end", dx: -16, dy: -14 },
   wizkid: { anchor: "end", dx: -14, dy: -12 },
-  "seyi-vibez": { anchor: "start", dx: 14, dy: -4 },
+  // 23 Dec 2026: on one line and 2px higher, which leaves ODUMODUBLVCK's label
+  // its room below (see the five who joined that day, at the end).
+  "seyi-vibez": { anchor: "start", dx: 14, dy: -6, inline: true },
   davido: { anchor: "start", dx: 12, dy: -10 },
   // 11 Nov 2026: Rema's ZA Gold moved his dot to 86 plaques in 24 countries,
   // onto Tyla's label. dy −10 → −12 lifts his figures clear of her name and
@@ -164,6 +166,18 @@ const PLACE: Record<string, Place> = {
   // 7 Oct 2026: 5px nearer his dot and 1 up, so at 1240 his name clears Omah
   // Lay's figures and his figures clear the axis.
   oxlade: { anchor: "end", dx: -9, dy: -7 },
+  // 23 Dec 2026: five join. ODUMODUBLVCK (43 plaques, one country) stands on
+  // Seyi Vibez's line between Seyi's dot and Black Sherif's, with Olamide's
+  // label to the right: the free band is above Olamide's, so a hairline leads up
+  // to it. Adekunle Gold hangs below the same column on a hairline; MOLIY and
+  // Amaarae share a country count two plaques apart, one line each, above and
+  // below; Mr Eazi drops to the axis side. Measured like the rest: every label
+  // box at every plot width from 1,038 to 1,158.
+  odumodublvck: { anchor: "start", dx: 12, dy: -65, leader: [2, -8, 9, -53] },
+  "adekunle-gold": { anchor: "start", dx: 14, dy: 42, leader: [3, 8, 11, 34] },
+  moliy: { anchor: "start", dx: 9, dy: -11, inline: true },
+  amaarae: { anchor: "start", dx: 15, dy: 16, inline: true },
+  "mr-eazi": { anchor: "start", dx: 14, dy: 29, inline: true, leader: [4, 7, 11, 21] },
 };
 
 const FALLBACK: Place = { anchor: "start", dx: 14, dy: -6 };

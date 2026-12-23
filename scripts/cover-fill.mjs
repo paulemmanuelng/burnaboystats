@@ -78,6 +78,10 @@ const NAMES = {
   ruger: ["ruger"],
   stonebwoy: ["stonebwoy", "stone bwoy"],
   sarkodie: ["sarkodie"],
+  moliy: ["moliy"],
+  amaarae: ["amaarae"],
+  odumodublvck: ["odumodublvck"],
+  "adekunle-gold": ["adekunle gold"],
 };
 
 const JUNK = /karaoke|tribute|8.?bit|chiptune|instrumental|made famous by|made popular by|originally performed|cover version|ringtone|lullaby|piano version|workout mix|sped up|slowed/i;
