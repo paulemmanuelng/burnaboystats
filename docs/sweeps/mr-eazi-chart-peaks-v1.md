@@ -441,19 +441,6 @@ stand without being re-read.
 
 ## Verifier notes (25 Sep 2026)
 
-- Evidence is under `/Users/paulemmanuelng/burnaboy-work/board7/verify-charts/mr-eazi/`:
-  - `tt/issues/{1,2}/`: the verifier's own 509-issue cache, plus `walk.log`,
-    `tt/fetch-stats.json` and `tt/latest-check/` (the week-39 fallback proofs).
-  - `verify-walk-analysis.json` / `.txt` (every Mr Eazi appearance) and
-    `findpass-cache-analysis.*` (the same analysis over the find pass's cache; it
-    is identical).
-  - `row-verdicts-ng.json` and `row-verdicts.json`: every row with its verbatim
-    line, source URL, saved file and verdict, plus the held rows and leads.
-  - `ng-table.md`, `titlescan.mjs` / `.txt` (Mr Eazi's titles under any credit) and
-    `analyse-eazi.mjs`.
-  - `bodies/`: OCC, IRMA, Hung Medien (42 items, `hm-summary.txt`), Ultratop
-    (Wayback), SNEP (`snep-parse.txt`), PROMUSICAE, Hitlisten, Sverigetopplistan,
-    NZ, Suriname and the Wikipedia leads. Each host's robots.txt is kept alongside.
 - The repo's `scripts/turntable-walk.mjs` sends `User-Agent: Mozilla/5.0 (archive
   read; burnaboystats sweep)`. This pass ran a copy with an honest User-Agent and
   got the same 307 + 202 issues.
@@ -470,4 +457,3 @@ stand without being re-read.
 - Email addresses printed in saved pages were redacted in every saved copy: the
   Hitlisten, Sverigetopplistan, IRMA and Ultratop footers. No email address was
   used in any request.
-- Nothing in any repo or worktree was edited.
