@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T06:06Z";
+  export const liveChartsBuiltAt = "2026-12-23T13:55Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -130,39 +130,20 @@
         ]
       },
       {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 7,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 157,
-            "movement": -152
-          }
-        ]
-      },
-      {
         "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 18,
-            "movement": 2
+            "position": 17,
+            "movement": 1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 147,
-            "movement": 10
+            "position": 132,
+            "movement": 15
           }
         ]
       },
@@ -179,14 +160,27 @@
         ]
       },
       {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 75,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
         "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 17,
-            "movement": 17
+            "position": 14,
+            "movement": 3
           }
         ]
       },
@@ -223,8 +217,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 19,
-            "movement": -12
+            "position": 20,
+            "movement": -13
           },
           {
             "country": "SL",
@@ -290,14 +284,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 151,
-            "movement": -8
+            "position": 154,
+            "movement": -3
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 180,
-            "movement": -5
+            "position": 176,
+            "movement": 4
           }
         ]
       },
@@ -320,8 +314,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 25,
-            "movement": -11
+            "position": 20,
+            "movement": 5
           }
         ]
       },
@@ -358,7 +352,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 18,
+            "position": 34,
             "movement": 25
           },
           {
@@ -432,6 +426,19 @@
             "name": "Nigeria",
             "position": 45,
             "movement": -1
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 63,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -673,8 +680,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 66,
-            "movement": -17
+            "position": 67,
+            "movement": -10
           }
         ]
       }
@@ -735,8 +742,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 31,
-            "movement": -4
+            "position": 29,
+            "movement": 2
           }
         ]
       }
@@ -937,8 +944,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 147,
-            "movement": -3
+            "position": 140,
+            "movement": 7
           }
         ]
       }
@@ -1347,8 +1354,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 25,
-            "movement": 0
+            "position": 26,
+            "movement": -1
           }
         ]
       }
@@ -1398,6 +1405,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/a8c088ce8f133901305e47938b4f981a/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Already",
+    "platforms": [
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 81,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/aaf7372a5d512f3beb4dbebfcc391936/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "GWAGWALADA",
     "platforms": [
       {
@@ -1428,7 +1456,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 67,
+            "position": 66,
             "movement": 0
           }
         ]
@@ -1468,8 +1496,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 115,
-            "movement": -27
+            "position": 146,
+            "movement": -31
           }
         ]
       }
@@ -1489,7 +1517,7 @@
             "country": "GH",
             "name": "Ghana",
             "position": 121,
-            "movement": 1
+            "movement": 0
           }
         ]
       }
