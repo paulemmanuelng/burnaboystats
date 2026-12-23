@@ -1934,10 +1934,9 @@ export const honours: Honour[] = [
     note: "“TaTaTa”, with Travis Scott, was on the list.",
   },
   {
-    title: "RCN video awards: On The Low Platinum, Gbona and Anybody Gold",
+    title: "Three video awards: On The Low Platinum, Gbona and Anybody Gold",
     org: "Recording Certification of Nigeria",
     year: 2021,
-    date: "2021-03-18",
     // https://web.archive.org/web/20211214213228/https://www.rcnigeria.org/certification/
     // The body's own list; its site is gone. Read 22 Dec 2026.
     note: "Announced on 18 March 2021, for views of the music videos in Nigeria, in the body's only round of awards. Not counted with the certifications.",

@@ -3309,7 +3309,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 March",
     "path": "/on-this-day/18-march",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 18 March, 2021–2022.",
+    "description": "1 Burna Boy milestone dated 18 March, 2022.",
     "keywords": [
       "march 18",
       "geneva arena",
