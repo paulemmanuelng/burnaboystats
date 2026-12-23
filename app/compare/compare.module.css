@@ -779,7 +779,8 @@
    One row per side above Next: the label, six pair chips (the page's own
    .chip), then "All {n} pairs ↗" in the action colour. The label is muted
    mono, never gold. On the phone the chips wrap at the 44px floor (the
-   .chip rule after the 900 block) and the link takes its own 44px row. */
+   .chip rule after the 900 block) and the link takes its own 44px row, or
+   shares one with "All {artist} certifications ↗" where both fit. */
 .moreWith {
   display: flex;
   flex-wrap: wrap;
@@ -969,6 +970,7 @@ a.modeItem:hover { background: var(--bg-raised); color: var(--text); }
   .moreWith { display: block; padding-top: 12px; }
   .moreWithHead { width: auto; margin: 0 0 10px; }
   .allPairs { min-height: 44px; margin-top: 4px; }
+  .allPairs:not(:last-child) { margin-right: 16px; }
 
   /* Mode: one full-width pill, equal thirds (design: height 44). Three long
      labels do not fit 343px, so the phone shows the short ones. */

@@ -1,4 +1,5 @@
 import pairOrder from "../data/pairOrder.json";
+import { SEARCHED_PAIRS } from "../data/searchedPairs";
 import { comparableArtists, compare, type ComparableArtist } from "./certUnits";
 import { pickerArtists, plaqueCount } from "./comparePicker";
 import { HEAD_TO_HEAD } from "./headToHead";
@@ -62,6 +63,27 @@ export function compareWithLinks(slug: string): { slug: string; name: string; hr
   const self = comparableArtists.find((x) => x.slug === slug);
   if (!self) return [];
   return pickerArtists(slug).map((x) => ({ slug: x.slug, name: x.name, href: `/compare/${pairSlug(self, x)}` }));
+}
+
+/** One side's list under a comparison: up to three of the pairs people look up
+ *  (SEARCHED_PAIRS), then that artist's others in the Board's order, starting
+ *  after the artist on the other side; then the rest, so the feed still sends
+ *  every pair of theirs. The page draws the first six.
+ *
+ *  It was the first six of the Board's order on every page, so the artists who
+ *  hold the most certifications took every place and many comparisons were
+ *  offered on no other (23 Dec 2026). Starting after the other artist hands the
+ *  last places round: page by page, each of the artist's others gets its turn. */
+export function moreWithLinks(slug: string, other: string): { slug: string; name: string; href: string }[] {
+  const all = compareWithLinks(slug).filter((l) => l.slug !== other);
+  const searched = SEARCHED_PAIRS.filter((p) => p.includes(slug) && !p.includes(other))
+    .map((p) => p.find((s) => s !== slug)!)
+    .slice(0, 3);
+  const order = pickerArtists().map((a) => a.slug);
+  const at = order.indexOf(other);
+  const turn = [...order.slice(at + 1), ...order.slice(0, at)].filter((s) => s !== slug && s !== "burna-boy" && !searched.includes(s));
+  const first = [...searched, ...turn].slice(0, 6);
+  return [...first.map((s) => all.find((l) => l.slug === s)!), ...all.filter((l) => !first.includes(l.slug))];
 }
 
 /** Parse "<a>-vs-<b>". Slugs contain hyphens, so split on the literal "-vs-".

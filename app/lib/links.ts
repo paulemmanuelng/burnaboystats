@@ -166,14 +166,15 @@ export const exploreFor: Record<string, string[]> = {
   // — whose third card is "Career Records", pointing /records back at /records.
   "/records": ["charts", "tours", "certifications"],
   // The other record pages were dead-ends too — point each onward to sibling
-  // flagship stats (never to itself).
-  "/records/awards": ["certifications", "charts", "share"],
+  // flagship stats (never to itself). Awards and tours send the reader on to the
+  // Afrobeats Board too, where the other artists' records are.
+  "/records/awards": ["certifications", "afrobeats", "charts"],
   "/records/charts": ["live-charts", "dai-dai", "analysis"],
   "/live-charts": ["charts", "dai-dai", "africas-biggest"],
   "/dai-dai": ["live-charts", "charts", "share"],
   // The Spanish edition's rail: the same three, in Spanish (A-24).
   "/dai-dai/es": ["live-charts", "charts", "share"],
-  "/records/tours": ["records", "certifications", "charts"],
+  "/records/tours": ["records", "afrobeats", "certifications"],
   "/records/firsts": ["dai-dai", "charts", "certifications"],
   "/records/africas-biggest": ["afrobeats", "certifications", "charts"],
   "/analysis/spotify-unmerge": ["analysis", "by-the-numbers", "methodology"],

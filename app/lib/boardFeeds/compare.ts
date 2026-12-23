@@ -18,7 +18,7 @@ import { countryMeta, pageStamp } from "../../data/afrobeats";
 import { CERT_PROGRAMS, CERT_THRESHOLDS, type CertFormat, type TierUnits } from "../../data/certThresholds";
 import { numberWord } from "../homeData";
 import { PICKER_FOLD, fold, pickerArtists, pickerReleases, plaqueCount } from "../comparePicker";
-import { canonicalPair, compareWithLinks, featuredPairs, pairCopy, pairSlug } from "../comparePairs";
+import { canonicalPair, compareWithLinks, featuredPairs, moreWithLinks, pairCopy, pairSlug } from "../comparePairs";
 import { pairLine } from "../comparePairLine";
 import { rereadClause, withLatestRead } from "../boardCadence";
 import { comparisonDay, countryDay, countryIndexDay } from "../pageDates";
@@ -785,14 +785,11 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
   };
 
   const ngToggle = href(sp, { ng: ngOn ? (ngDefault ? "0" : null) : ngDefault ? null : "1" });
-  const showMore = (x: ComparableArtist, other: ComparableArtist) => {
-    const all = compareWithLinks(x.slug);
-    return {
-      links: all.filter((l) => l.slug !== other.slug).map((l) => ({ slug: l.slug, name: l.name, href: to(l.href) })),
-      total: all.length,
-      allHref: artistOf(x).href,
-    };
-  };
+  const showMore = (x: ComparableArtist, other: ComparableArtist) => ({
+    links: moreWithLinks(x.slug, other.slug).map((l) => ({ slug: l.slug, name: l.name, href: to(l.href) })),
+    total: compareWithLinks(x.slug).length,
+    allHref: artistOf(x).href,
+  });
 
   return {
     state: {

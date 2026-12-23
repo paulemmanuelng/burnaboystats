@@ -71,7 +71,7 @@ const longDate = (iso: string) =>
 const ukPlatinum = CERT_THRESHOLDS.UK.single!.platinum!;
 import type { Metadata } from "next";
 import { PICKER_FOLD, fold, pickerArtists, pickerReleases } from "../lib/comparePicker";
-import { compareWithLinks, featuredPairs, pairCopy, pairSlug } from "../lib/comparePairs";
+import { compareWithLinks, featuredPairs, moreWithLinks, pairCopy, pairSlug } from "../lib/comparePairs";
 import { pairLine } from "../lib/comparePairLine";
 import { rereadClause } from "../lib/boardCadence";
 import { comparisonDay } from "../lib/pageDates";
@@ -1710,22 +1710,22 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
         </>
         )}
 
-        {/* More pairs with each side, above Next (J2-7, fixes 51 and 55f):
-            the first six of that artist's own compare-with list, in picker
-            order, without the pair on screen — each a static pair page, so
-            no new query link — then "All {n} pairs ↗" to the artist's page,
-            which carries the whole list (n = the roster less one). Nothing
-            folds. */}
+        {/* More pairs with each side, above Next (J2-7, fixes 51 and 55f): six
+            of that artist's other pairs, the ones people look up first and the
+            rest in turn (lib/comparePairs.moreWithLinks), without the pair on
+            screen — each a static pair page, so no new query link — then "All
+            {n} pairs ↗" to the artist's page, which carries the whole list (n =
+            the roster less one). Nothing folds. On a pair page that stays here,
+            the other artist's certifications, which moved to FaveIQ, get a link
+            that says so. */}
         {pairView &&
           [a!, b!].map((x) => {
             const other = x.slug === a!.slug ? b! : a!;
-            const all = compareWithLinks(x.slug);
             return (
               <nav key={x.slug} aria-label={`More pairs with ${x.name}`} className={styles.moreWith}>
                 <h2 className={styles.moreWithHead}>More with {x.name}</h2>
                 <ul className={styles.moreChips}>
-                  {all
-                    .filter((l) => l.slug !== other.slug)
+                  {moreWithLinks(x.slug, other.slug)
                     .slice(0, 6)
                     .map((l) => (
                       <li key={l.href}>
@@ -1733,8 +1733,13 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                       </li>
                     ))}
                 </ul>
+                {movedTo(path) === null && x.slug !== "burna-boy" && (
+                  <Link href={siteHref(`/afrobeats/${x.slug}`)} className={styles.allPairs}>
+                    All {x.name} certifications <span aria-hidden="true">↗</span>
+                  </Link>
+                )}
                 <Link href={go(x.href)} className={styles.allPairs}>
-                  All {all.length} pairs <span aria-hidden="true">↗</span>
+                  All {compareWithLinks(x.slug).length} pairs <span aria-hidden="true">↗</span>
                 </Link>
               </nav>
             );
