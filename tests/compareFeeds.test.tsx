@@ -112,14 +112,20 @@ function expectAnswersMatchTable(view: Any, pair: string) {
   expect(view.seo.title.startsWith(`${a.name} vs ${b.name}: Who Is Bigger?`), view.seo.title).toBe(true);
   expect(view.seo.withoutBillboard.title.startsWith(`${a.name} vs ${b.name}: Who Is Bigger?`), pair).toBe(true);
   const [x, y] = [view.sides.a, view.sides.b];
-  const figures = (p: number, q: number) => [Math.max(p, q), Math.min(p, q)].map((n) => (n === 0 ? "none" : n.toLocaleString("en-US")));
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  const figures = (p: number, q: number) => [Math.max(p, q), Math.min(p, q)].map((n) => (n === 0 ? "none" : fmt(n)));
   const said = (p: number, q: number) => (p === q ? `they are level: at least ${figures(p, q)[0]} certified units each.` : `${(p > q ? a : b).name} leads: at least ${figures(p, q).join(" certified units to ")}.`);
+  // Outside Nigeria, "none" is for an artist with no certification there. One whose certifications there have no
+  // published level holds some, and has 0 units.
+  const [more, fewer] = x.total >= y.total ? [x, y] : [y, x];
+  const outside = more.total === fewer.total ? `${fmt(more.total)} each` : `${fmt(more.total)} to ${fewer.plaquesHeld === 0 ? "none" : fmt(fewer.total)}`;
   for (const who of Object.values(view.faqs[0].a) as string[]) {
     if (view.state.includeNigeria) {
       expect(who, pair).toContain(said(x.total, y.total));
       expect(who, pair).not.toContain("counted on its own line");
     } else {
-      expect(who, pair).toContain(`certified units outside Nigeria (at least ${figures(x.total, y.total).join(" to ")})`);
+      if (more.total === 0) expect(who, pair).not.toContain("certified units outside Nigeria");
+      else expect(who, pair).toContain(`certified units outside Nigeria (at least ${outside})`);
       if (x.nigeria.units === 0 && y.nigeria.units === 0) expect(who, pair).not.toContain("In Nigeria");
       else expect(who, pair).toContain(`In Nigeria, counted on its own line, ${said(x.nigeria.units, y.nigeria.units)}`);
     }
