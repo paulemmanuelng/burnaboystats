@@ -14,13 +14,13 @@ import {
   chartSourceClause,
   chartTerritories,
 } from "../../data/afrobeats";
-import { BURNA_LAST_CHART_SWEEP } from "../../data/charts";
 import { chartsSnippet } from "../boardSnippets";
 import { byReachOrder } from "../chartOrder";
 import { MOST_CHARTED_SHOWN, mostCharted, regionOf } from "../chartRegions";
 import { monogramFor } from "../monogram";
 import { count } from "../plural";
 import { aboutOf, segmentsOf, type Seo } from "./artist";
+import { chartsPageFaqs } from "./pageFaqs";
 import {
   artistRef,
   boardArtistBySlug,
@@ -28,7 +28,6 @@ import {
   chartsHref,
   dated,
   isBillboardRow,
-  isBurna,
   lastModifiedOf,
   liveBoardOf,
   liveHref,
@@ -44,7 +43,11 @@ export function chartsFeed(slug: string) {
   const a = boardArtistBySlug(slug);
   if (!a || a.charts.length === 0) return null;
 
-  const sweep = dated(isBurna(a) ? BURNA_LAST_CHART_SWEEP : AFROBEATS_LAST_CHART_SWEEP);
+  // One sweep read every artist's rows, Burna Boy's too. The later days in
+  // data/charts.ts are single rows of his read again, "not a sweep" in that
+  // file's own words, and until 23 Dec 2026 his page gave one of them as the
+  // day of the board's chart sweep.
+  const sweep = dated(AFROBEATS_LAST_CHART_SWEEP);
   const codes = [...new Set(a.charts.flatMap((r) => r.entries.map((e) => e.c)))];
 
   /** The page's own orders, for either twin. */
@@ -150,6 +153,7 @@ export function chartsFeed(slug: string) {
           `Peaks on ${chartSourceClause(x)} — the same standard for every artist on the board. Genre and platform charts excluded; airplay charts only where a country publishes no other. Last re-read in the board's chart sweep of ${sweep.long}.`,
       ),
       liveHref: live ? liveHref(a.slug) : null,
+      faqs: chartsPageFaqs(a),
       seo: twin(a, seoOf),
       share: twin(a, (x) => ({
         bestPeaks: bestPeaks(x, 8).map((e) => {

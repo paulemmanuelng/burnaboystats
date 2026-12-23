@@ -30,6 +30,7 @@ import { releaseArt } from "../liveReleaseArt";
 import { liveDay } from "../pageDates";
 import type { LiveBoard } from "../../data/liveBoards";
 import { aboutOf, segmentsOf, type DataLineOut, type Seo } from "./artist";
+import { livePageFaqs } from "./pageFaqs";
 import { abs, artistRef, boardArtistBySlug, dated, isBurna, liveBoardOf, type BoardArtist } from "./shared";
 
 /** The record doing the most work on the board right now: the one the
@@ -124,6 +125,7 @@ export function liveFeed(slug: string) {
       cadence: { adverb: LIVE_CADENCE_ADVERB, phrase: LIVE_CADENCE, label: LIVE_CADENCE_LABEL },
       lead,
       dataLine,
+      faqs: livePageFaqs(a, board),
       seo,
       lastModified: liveDay(board.updated),
     },
