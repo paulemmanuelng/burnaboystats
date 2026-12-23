@@ -1,5 +1,5 @@
 import Link from "../../../components/SiteLink";
-import { count, owner, plural } from "../../../lib/plural";
+import { count, plural } from "../../../lib/plural";
 import { notFound } from "next/navigation";
 import styles from "../../../records/charts/charts.module.css";
 import Provenance from "../../../components/Provenance";
@@ -12,7 +12,7 @@ import ArtistSwitcher from "../../../components/ArtistSwitcher";
 import { artistPageSegments } from "../../../lib/artistPages";
 import { liveBoardFor } from "../../../data/liveBoards";
 import { lastUpdated } from "../../../lib/api";
-import { chartsJoinedOn } from "../../../lib/boardCadence";
+import { chartsJoinedOn, chartsRead } from "../../../lib/boardCadence";
 import { chartsSnippet } from "../../../lib/boardSnippets";
 import { pageMetadata, datasetJsonLd } from "../../../lib/seo";
 import { numberOnes as burnaNo1s, chartEntryCount as burnaEntries } from "../../../data/charts";
@@ -241,7 +241,7 @@ export default async function AfroArtistChartsPage({
               countries that publish no non-airplay chart at all. Counted by exactly the standard
               behind Burna Boy&apos;s{" "}
               <Link href="/records/charts">{burnaEntries} entries and {burnaNo1s} No. 1s</Link>, so
-              the two records can be read side by side. {joined ? `${owner(a.name)} charts were read on ${joined}.` : `The board's charts were last re-read in its chart sweep of ${chartSweepLong}.`}
+              the two records can be read side by side. {joined ? chartsRead(a) : `The board's charts were last re-read in its chart sweep of ${chartSweepLong}.`}
             </Provenance>
             <div className={styles.splitPanel}>
               <div className={styles.splitKicker}>This artist&apos;s record</div>
