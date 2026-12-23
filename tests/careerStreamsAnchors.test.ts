@@ -11,15 +11,20 @@ const rema = { spotify: "46pWGuE3dSwY3bMMXGBvVS", updated: "2026-12-17", total: 
 const remaRow = { spotify: rema.spotify, total: 7_123_646_346, through: "2026-12-16", kworb: 7_036_608_567 };
 
 // Paul, 23 Dec 2026, on the 14 whose ChartMasters pages weren't read yet: "just use kworb for now".
-// Burna Boy's Career Records joined the board the same day (Paul: "research burna boy and get his
-// career page up"), read on kworb like those 14 until his ChartMasters page is read.
-// A reading goes into careerStreamsAnchors.json, and its artist comes off this list.
+// A reading goes into careerStreamsAnchors.json, and its artist comes off this list. The last of
+// them (Adekunle Gold, Amaarae, ODUMODUBLVCK, and Burna Boy, whose Career Records joined the board
+// that day) were read the same evening, through 22 December.
+// MOLIY stays on kworb: her ChartMasters page that evening gave 1,451,314,172 through 22 December,
+// listing the Sad Girlz Luv Money remix once, at 637,921,435; kworb's page (stamped 15 December)
+// lists it twice, under two track ids, at 636,107,104 and 635,891,568, so kworb's total is the
+// higher one. A row that isn't paired with kworb's page of the next day only shows while it is
+// above kworb's total.
 // Oxlade stays on kworb: on 23 Dec 2026 his ChartMasters page, though stamped
 // through 21 December like every other, showed no weekly figure and 0 daily
 // streams on every song, and a total 310,521,854 below kworb's: its figures
 // had not been refreshed, so they are not his total.
 const ON_KWORB_FOR_NOW = [
-  "adekunle-gold", "amaarae", "burna-boy", "moliy", "odumodublvck", "oxlade",
+  "moliy", "oxlade",
 ];
 
 describe("career streams: ChartMasters' count", () => {
