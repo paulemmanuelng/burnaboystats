@@ -330,6 +330,45 @@ describe("the pages carry the later of two days: their figures' and their kind's
     const parts = [null, ...CAREER_PARTS];
     expect(parts.map((part) => careerDay("2026-12-17", part))).toEqual(parts.map((part) => later("2026-12-17", careerWords(words, part))));
   });
+
+  it("every page and feed asks for its own kind's day: here each kind's words are newer than any figure", async () => {
+    // The tests above read today's figures, and those are soon as new as the
+    // words: a live snapshot's always are. A page that forgot its words would
+    // then give the right day by luck.
+    vi.resetModules();
+    const words: Any = Object.fromEntries(Object.keys(PAGE_WORDS_ON).map((kind, i) => [kind, `2099-01-${10 + i}`]));
+    vi.doMock("../app/data/pageWordsOn", () => ({ PAGE_WORDS_ON: words }));
+    const board = await import("../app/lib/boardFeeds/board");
+    const { artistFeed } = await import("../app/lib/boardFeeds/artist");
+    const { chartsFeed } = await import("../app/lib/boardFeeds/charts");
+    const { liveFeed } = await import("../app/lib/boardFeeds/live");
+    const { lastModFor } = await import("../app/lib/routeStamps");
+
+    const rowOf: Record<string, string> = {
+      board: "board",
+      artist: "artists",
+      "artist-charts": "charts",
+      "artist-live": "live",
+      pair: "comparisons",
+      country: "countries",
+      "country-index": "countryIndex",
+    };
+    const { pages, careerPages } = board.boardIndex().data;
+    for (const [kind, row] of Object.entries(rowOf))
+      expect([...new Set(pages.filter((p) => p.kind === kind).map((p) => p.lastModified))], kind).toEqual([words[row]]);
+    // A kind of page with no row takes nobody else's.
+    for (const p of pages.filter((x) => !rowOf[x.kind])) expect(p.lastModified < "2099", p.path).toBe(true);
+    for (const p of careerPages) expect(p.lastModified, p.path).toBe(later(careerFor(p.slug)!.readOn, careerWords(words, p.part)));
+
+    expect(board.boardFeed().data.lastModified).toBe(words.board);
+    for (const slug of ["burna-boy", "rema"]) {
+      expect(artistFeed(slug)!.data.lastModified, slug).toBe(words.artists);
+      expect(chartsFeed(slug)!.data.lastModified, slug).toBe(words.charts);
+      expect(liveFeed(slug)!.data.lastModified, slug).toBe(words.live);
+    }
+    // Burna Boy's own pages on this site ask nothing, so FaveIQ's words never date them.
+    for (const path of ["/certifications", "/records/charts", "/live-charts"]) expect(lastModFor(path)!.getUTCFullYear(), path).toBeLessThan(2099);
+  });
 });
 
 /**
