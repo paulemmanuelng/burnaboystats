@@ -1738,14 +1738,16 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
                       </li>
                     ))}
                 </ul>
-                {movedTo(path) === null && x.slug !== "burna-boy" && (
-                  <Link href={siteHref(`/afrobeats/${x.slug}`)} className={styles.allPairs}>
-                    All {x.name} certifications <span aria-hidden="true">↗</span>
+                <div className={styles.moreLinks}>
+                  {movedTo(path) === null && x.slug !== "burna-boy" && (
+                    <Link href={siteHref(`/afrobeats/${x.slug}`)} className={styles.allPairs}>
+                      All {x.name} certifications <span aria-hidden="true">↗</span>
+                    </Link>
+                  )}
+                  <Link href={go(x.href)} className={styles.allPairs}>
+                    All {compareWithLinks(x.slug).length} pairs <span aria-hidden="true">↗</span>
                   </Link>
-                )}
-                <Link href={go(x.href)} className={styles.allPairs}>
-                  All {compareWithLinks(x.slug).length} pairs <span aria-hidden="true">↗</span>
-                </Link>
+                </div>
               </nav>
             );
           })}

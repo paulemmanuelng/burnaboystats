@@ -136,7 +136,10 @@ describe("More with {A} and More with {B}, above Next", () => {
       const slug = pairSlug(a, b);
       const rows = [...(await pairPage(slug)).querySelectorAll(`nav.${styles.moreWith}`)];
       for (const [x, row] of [[a, rows[0]], [b, rows[1]]] as const) {
-        const links = [...row.querySelectorAll(`a.${styles.allPairs}`)].map((l) => [norm(l.textContent), l.getAttribute("href")]);
+        const drawn = [...row.querySelectorAll(`a.${styles.allPairs}`)];
+        // One box holds them, so on a narrow laptop both go to the next line, never the last one alone under the label.
+        for (const link of drawn) expect(link.parentElement!.className, `${slug} · ${x.name}`).toBe(styles.moreLinks);
+        const links = drawn.map((l) => [norm(l.textContent), l.getAttribute("href")]);
         const pairs = [`All ${comparableArtists.length - 1} pairs ↗`, siteHref(x.href)];
         // His own certifications are on this site, one press away in every menu.
         expect(links, `${slug} · ${x.name}`).toEqual(
@@ -174,6 +177,10 @@ describe("More with {A} and More with {B}, above Next", () => {
     expect(winning(CSS, ".moreWith", "display", at(390))).toBe("block");
     expect(winning(CSS, ".allPairs:not(:last-child)", "margin-right", at(390))).toBe("16px");
     expect(winning(CSS, ".moreWith", "gap", at(1440))).toBe("10px 16px");
+    // On a computer they move as one, with that same gap; the phone's row places each link itself.
+    expect(winning(CSS, ".moreLinks", "display", at(1440))).toBe("flex");
+    expect(winning(CSS, ".moreLinks", "gap", at(1440))).toBe("16px");
+    expect(winning(CSS, ".moreLinks", "display", at(390))).toBe("contents");
   });
 });
 

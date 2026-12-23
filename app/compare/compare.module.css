@@ -780,7 +780,9 @@
    .chip), then "All {n} pairs ↗" in the action colour. The label is muted
    mono, never gold. On the phone the chips wrap at the 44px floor (the
    .chip rule after the 900 block) and the link takes its own 44px row, or
-   shares one with "All {artist} certifications ↗" where both fit. */
+   shares one with "All {artist} certifications ↗" where both fit. On a
+   computer the two stay together: with no room for both beside the chips,
+   both go to the next line. */
 .moreWith {
   display: flex;
   flex-wrap: wrap;
@@ -802,6 +804,7 @@
   margin: 0;
 }
 .moreChips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.moreLinks { display: flex; gap: 16px; }
 .allPairs {
   display: inline-flex;
   align-items: center;
@@ -969,6 +972,7 @@ a.modeItem:hover { background: var(--bg-raised); color: var(--text); }
   /* More pairs: the label over the chips, the link on a 44px row of its own. */
   .moreWith { display: block; padding-top: 12px; }
   .moreWithHead { width: auto; margin: 0 0 10px; }
+  .moreLinks { display: contents; }
   .allPairs { min-height: 44px; margin-top: 4px; }
   .allPairs:not(:last-child) { margin-right: 16px; }
 
