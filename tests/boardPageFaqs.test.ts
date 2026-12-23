@@ -276,7 +276,9 @@ describe("the charts pages' answers", () => {
     expect(twin.withoutBillboard).toBe("");
     const words = twin.all;
     expect(words.startsWith(`${name} has had `), words).toBe(true);
-    expect(words).toMatch(/, by the Afrobeats Board's count\. .* Each number is the highest position reached\.$/);
+    const numbers = rows.length + ["GLB", "GLBX"].filter((c) => rowsOf(a).some((r) => r.c === c)).length;
+    expect(words).toMatch(/, by the Afrobeats Board's count\. The /);
+    expect(words.endsWith(numbers === 1 ? "). That is the highest position it reached." : ". Each number is the highest position reached."), words).toBe(true);
     for (const [kind, chart, one, many] of [
       ["Singles", "Billboard Hot 100", "song", "songs"],
       ["Albums", "Billboard 200", "album", "albums"],

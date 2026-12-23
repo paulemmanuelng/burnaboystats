@@ -170,7 +170,7 @@ describe("the Billboard chart history, in every form", () => {
     expect(billboard({ A: { NG: 1, GLB: 5, GLBX: 5 } })).toBeUndefined();
     const { q, a } = billboard({ A: { NG: 1, US: 71 } })!;
     expect(q).toBe(`What is ${NAME}'s Billboard chart history?`);
-    expect(a).toEqual({ all: `${NAME} has had 1 song on the Billboard Hot 100, by the Afrobeats Board's count. The song is “A” (No. 71). Each number is the highest position reached.`, withoutBillboard: "" });
+    expect(a).toEqual({ all: `${NAME} has had 1 song on the Billboard Hot 100, by the Afrobeats Board's count. The song is “A” (No. 71). That is the highest position it reached.`, withoutBillboard: "" });
   });
 
   it("keeps songs and albums apart, the highest first", () => {
@@ -178,7 +178,15 @@ describe("the Billboard chart history, in every form", () => {
       `${NAME} has had 2 songs on the Billboard Hot 100 and 2 albums on the Billboard 200, by the Afrobeats Board's count. The songs are “D” (No. 2) and “A” (No. 71). ` +
         `The albums are “C” (No. 9) and “B” (No. 40). Each number is the highest position reached.`,
     );
-    expect(billboard({ "Album: B": { US: 40 } })!.a.all).toMatch(/ has had 1 album on the Billboard 200, by .* The album is “B” \(No\. 40\)\./);
+    expect(billboard({ "Album: B": { US: 40 } })!.a.all).toMatch(/ has had 1 album on the Billboard 200, by .* The album is “B” \(No\. 40\)\. That is the highest position it reached\.$/);
+  });
+
+  it("speaks of each number only where there is more than one", () => {
+    const end = (rows: Rows) => billboard(rows)!.a.all.split(/(?<=[.)]\.|US\.) /).at(-1);
+    expect(end({ A: { US: 71 } })).toBe("That is the highest position it reached.");
+    expect(end({ A: { US: 71, GLB: 90 } })).toBe("Each number is the highest position reached.");
+    expect(end({ A: { US: 71 }, B: { GLBX: 90 } })).toBe("Each number is the highest position reached.");
+    expect(end({ A: { US: 71 }, "Album: B": { US: 40 } })).toBe("Each number is the highest position reached.");
   });
 
   it("names ten of a longer list and counts the rest, and never half of a tie", () => {

@@ -251,10 +251,12 @@ function billboardHistory(a: BoardArtist): string {
         : glbx
           ? ` On Billboard's Global 200 Excl. US the highest ${highest(glbx)}.`
           : "";
+  const oneNumber = songs.length + albums.length === 1 && !world;
 
   return (
     `${a.name} has had ${held}, by the Afrobeats Board's count.` +
-    `${titles(songs, "song", "songs")}${titles(albums, "album", "albums")}${world} Each number is the highest position reached.`
+    `${titles(songs, "song", "songs")}${titles(albums, "album", "albums")}${world}` +
+    ` ${oneNumber ? "That is the highest position it reached." : "Each number is the highest position reached."}`
   );
 }
 
