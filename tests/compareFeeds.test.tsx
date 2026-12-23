@@ -113,14 +113,15 @@ function expectAnswersMatchTable(view: Any, pair: string) {
   expect(view.seo.withoutBillboard.title.startsWith(`${a.name} vs ${b.name}: Who Is Bigger?`), pair).toBe(true);
   const [x, y] = [view.sides.a, view.sides.b];
   const figures = (p: number, q: number) => [Math.max(p, q), Math.min(p, q)].map((n) => (n === 0 ? "none" : n.toLocaleString("en-US")));
-  const said = (p: number, q: number) => `${(p > q ? a : b).name} leads: at least ${figures(p, q).join(" certified units to ")}.`;
+  const said = (p: number, q: number) => (p === q ? `they are level: at least ${figures(p, q)[0]} certified units each.` : `${(p > q ? a : b).name} leads: at least ${figures(p, q).join(" certified units to ")}.`);
   for (const who of Object.values(view.faqs[0].a) as string[]) {
     if (view.state.includeNigeria) {
       expect(who, pair).toContain(said(x.total, y.total));
       expect(who, pair).not.toContain("counted on its own line");
     } else {
       expect(who, pair).toContain(`certified units outside Nigeria (at least ${figures(x.total, y.total).join(" to ")})`);
-      expect(who, pair).toContain(`In Nigeria, counted on its own line, ${said(x.nigeria.units, y.nigeria.units)}`);
+      if (x.nigeria.units === 0 && y.nigeria.units === 0) expect(who, pair).not.toContain("In Nigeria");
+      else expect(who, pair).toContain(`In Nigeria, counted on its own line, ${said(x.nigeria.units, y.nigeria.units)}`);
     }
   }
 }

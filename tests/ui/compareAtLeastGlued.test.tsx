@@ -84,11 +84,13 @@ describe("negative control: the lines the live site shipped fail", () => {
 });
 
 describe("'at least' stays with its number on every pair page", () => {
+  /** Two artists with no certification in Nigeria have no Nigeria strip. */
+  const inNigeria = (artist: { releases: readonly { certs: readonly { c: string }[] }[] }) => artist.releases.some((r) => r.certs.some((c) => c.c === "NG"));
   for (const [a, b] of allPairs()) {
     const slug = pairSlug(a, b);
     it(slug, async () => {
       const { strip, lead } = lines(await pair(slug));
-      expect(strip, slug).toHaveLength(2);
+      expect(strip, slug).toHaveLength(inNigeria(a) || inNigeria(b) ? 2 : 0);
       for (const t of strip) expect(stripGlued(t), JSON.stringify(t)).toBe(true);
       expect(leadGlued(lead), JSON.stringify(lead)).toBe(true);
     });

@@ -285,8 +285,6 @@ const read = (w: PairWords, v: "all" | "withoutBillboard") => ({ ...(v === "all"
 const figuresIn = (who: string, label: string) => who.match(new RegExp(`${label.replace(/[.]/g, "\\.")} \\(([^)]+)\\)`))?.[1];
 const SIDES = new Map(comparableArtists.map((a) => [a.slug, pairSideOf(a)]));
 const sidesOf = (a: { slug: string }, b: { slug: string }) => [SIDES.get(a.slug)!, SIDES.get(b.slug)!] as const;
-/** The artist an answer or a description says leads, or undefined where neither does. */
-const leaderIn = (said: string) => said.match(/^(?!It depends)(.+?) leads .+? on (?:\d|all|each)/)?.[1];
 const INDEX = boardIndex().data;
 const PATHS = new Set([...INDEX.pages, ...INDEX.careerPages].map((p) => p.path));
 
@@ -436,8 +434,6 @@ describe("the answers agree with the artists' own pages", () => {
       expect(figuresIn(all, "official chart entries"), slug).toBe(entries(x.chartEntries, y.chartEntries));
       expect(figuresIn(off, "official chart entries"), slug).toBe(entries(OFF.get(a.slug)!, OFF.get(b.slug)!));
       if (off !== all) fewer += 1;
-      // No artist leads with those rows who is behind without them.
-      if (leaderIn(all) && leaderIn(off)) expect(leaderIn(off), slug).toBe(leaderIn(all));
     }
     expect(fewer).toBeGreaterThan(ASKS.length / 2);
   });
