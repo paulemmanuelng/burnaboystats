@@ -203,6 +203,7 @@ export const omahLayCareer: Career = {
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     myjoyonli: ["MyJoyOnline", "https://www.myjoyonline.com/gyakie-kidi-diana-hamilton-black-sherif-others-nominated-for-afrima-2021/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/afrimas-2021-all-winners/"],
+    web: ["Afro X Digital (archived)", "https://web.archive.org/web/20220316155255/https://www.afroxdigital.com/winners.php"],
     notjustok: ["NotJustOk", "https://notjustok.com/news/2026-afrimma-awards-full-list-of-nominees/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2022-all-winners/"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2020-all-winners/"],
@@ -308,7 +309,7 @@ export const omahLayCareer: Career = {
     {
       ceremony: "Afro X Digital Awards",
       results: [
-        { year: 2021, category: "Break Out Act of the Year", won: true, from: ["list"] },
+        { year: 2021, category: "Break Out Act of the Year", won: true, from: ["web"] },
       ],
     },
     {

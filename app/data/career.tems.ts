@@ -319,6 +319,7 @@ export const temsCareer: Career = {
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2025-all-nominees/"],
     pulse6: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"],
     awardswat: ["AwardsWatch", "https://awardswatch.com/23rd-black-reel-award-winners-the-woman-king-black-panther-wakanda-forever-the-inspection/"],
+    web: ["Afro X Digital (archived)", "https://web.archive.org/web/20220316155255/https://www.afroxdigital.com/winners.php"],
     hollywood: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/music-news/naacp-image-awards-2023-night-one-winners-1235330363/"],
     musicinaf4: ["Music In Africa", "https://musicinafrica.net/fr/magazine/muzikol-music-awards-2021-qui-sont-les-artistes-nomines/"],
     afrimma: ["AFRIMMA", "https://afrimma.com/"],
@@ -606,7 +607,7 @@ export const temsCareer: Career = {
     {
       ceremony: "Afro X Digital Awards",
       results: [
-        { year: 2021, category: "Pop Song of the Year (Female)", work: "Damages", won: true, from: ["list"] },
+        { year: 2021, category: "Pop Song of the Year (Female)", work: "Damages", won: true, from: ["web"] },
       ],
     },
     {
