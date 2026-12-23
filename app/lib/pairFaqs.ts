@@ -3,7 +3,7 @@ import { careerFor } from "../data/careers";
 import { careerStreams } from "../data/careerStreams";
 import { streamsAnchors } from "../data/careerStreamsAnchors";
 import { clearMeasureLeader } from "./biggestArtist";
-import { rereadClause } from "./boardCadence";
+import { chartsJoinedOn, rereadClause } from "./boardCadence";
 import { heldWords, homeWords, outsideNigeriaWords } from "./boardFaqs";
 import { hubRowOf } from "./boardFeeds/board";
 import { streamsShown } from "./boardFeeds/career";
@@ -46,9 +46,13 @@ export type PairSide = {
   chartEntries: number;
   /** Null while the artist has no awards page: no wins on it is not no wins. */
   awardWins: number | null;
-  streams: { total: number; readOn: string } | null;
+  /** `by`: whose count it is. ChartMasters' has every song an artist is credited
+   *  on, kworb's has fewer (data/careerStreamsAnchors.ts): they are never set side by side. */
+  streams: { total: number; readOn: string; by: "ChartMasters" | "Kworb" } | null;
   /** The day every one of their registers was last read. */
   registersReadOn: string;
+  /** The day their chart rows were read, for an artist who joined the board after its last chart sweep. */
+  chartsReadOn?: string;
 };
 
 /** The career of an artist who has an awards page. */
@@ -73,8 +77,9 @@ export function pairSideOf(x: ComparableArtist, board: BoardArtist = boardArtist
     no1s: row.no1s,
     chartEntries: row.chartEntries,
     awardWins: awarded && careerTotals(awarded).awardsWon,
-    streams: streams && { total: streams.total, readOn: streams.updated },
+    streams: streams && { total: streams.total, readOn: streams.updated, by: streamsAnchors[x.slug] ? "ChartMasters" : "Kworb" },
     registersReadOn: x.registersReadOn,
+    chartsReadOn: chartsJoinedOn(x),
   };
 }
 
@@ -128,7 +133,8 @@ const days = (x: string, y: string) => {
 const some = (n: number) => (n === 0 ? "none" : fmt(n));
 
 /** The six, less any that neither artist has something in, and any that the
- *  Board holds for only one of them. */
+ *  Board holds for only one of them: streams count as held for both only where
+ *  both are by the same count. */
 export function measuresOf(a: PairSide, b: PairSide): PairMeasure[] {
   const plain = (id: PairMeasure["id"], x: number, y: number, one: string, many: string): PairMeasure => {
     const [more, fewer] = [Math.max(x, y), Math.min(x, y)];
@@ -151,7 +157,7 @@ export function measuresOf(a: PairSide, b: PairSide): PairMeasure[] {
     plain("no1s", a.no1s, b.no1s, "No. 1", "No. 1s"),
     plain("entries", a.chartEntries, b.chartEntries, "chart entry", "chart entries"),
     ...(a.awardWins !== null && b.awardWins !== null ? [plain("awards", a.awardWins, b.awardWins, "award", "awards")] : []),
-    ...(a.streams && b.streams ? [streams(a.streams, b.streams)] : []),
+    ...(a.streams && b.streams && a.streams.by === b.streams.by ? [streams(a.streams, b.streams)] : []),
   ].filter((m) => m.a > 0 || m.b > 0);
 }
 
@@ -257,12 +263,16 @@ function nigeriaSentence(a: PairSide, b: PairSide, totals: { includeNigeria: boo
  *  sweep of 2 October 2026.": the days the figures were read, as the
  *  comparison's own line and the artists' charts pages give them. An edit moves
  *  neither. Not "re-read in full": that sweep left the charts no script may
- *  open for a check by hand (docs/sweeps/charts-sweep-2026-10-02.md). */
+ *  open for a check by hand (docs/sweeps/charts-sweep-2026-10-02.md). An artist
+ *  who joined after it has a day of their own: "chart peaks last re-read in the
+ *  board's chart sweep of 2 October 2026 (Rema) and read 23 December 2026
+ *  (MOLIY)." */
 function readSentence(a: PairSide, b: PairSide): string {
   const registers = a.registersReadOn === b.registersReadOn ? longDay(a.registersReadOn) : `${longDay(a.registersReadOn)} (${a.name}) and ${longDay(b.registersReadOn)} (${b.name})`;
   // The page holds "(latest 16 December 2026)" on one line; inside an answer it breaks where it likes.
   const again = rereadClause([a.registersReadOn, b.registersReadOn]).replace(/\u00a0/g, " ");
-  return ` Registers read ${registers}${again}; chart peaks last re-read in the board's chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}.`;
+  const charts = (x: PairSide) => (x.chartsReadOn ? `read ${longDay(x.chartsReadOn)}` : `last re-read in the board's chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}`);
+  return ` Registers read ${registers}${again}; chart peaks ${charts(a) === charts(b) ? charts(a) : `${charts(a)} (${a.name}) and ${charts(b)} (${b.name})`}.`;
 }
 
 export function biggerAnswer(a: PairSide, b: PairSide, totals: { includeNigeria: boolean; a: number; b: number }): string {

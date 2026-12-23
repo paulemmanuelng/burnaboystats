@@ -332,7 +332,18 @@ export function peakMeta(a: { slug: string }, code: string): { name: string; fla
   return chartCountryMeta(code);
 }
 
-export const isBillboardRow = (a: { slug: string }, code: string): boolean => isBillboardBody(peakMeta(a, code).body);
+/** The chart one row was read from: the list the row names itself (AfroPeak's
+ *  `body`), else its country's chart. */
+export const bodyOfPeak = (a: { slug: string }, e: { c: string; body?: string }): string => e.body ?? peakMeta(a, e.c).body;
+
+/** The chart a country's chip names on one artist's page: the one list every
+ *  row of theirs there was read from, else the country's own chart. */
+export function chipBody(a: BoardArtist, code: string): string {
+  const lists = new Set(a.charts.flatMap((r) => r.entries).filter((e) => e.c === code).map((e) => bodyOfPeak(a, e)));
+  return lists.size === 1 ? [...lists][0] : peakMeta(a, code).body;
+}
+
+export const isBillboardRow = (a: { slug: string }, e: { c: string; body?: string }): boolean => isBillboardBody(bodyOfPeak(a, e));
 
 /** The artist with every Billboard row taken down, and every release left
  *  with no row taken down with them (a release that charted only on Billboard
@@ -340,7 +351,7 @@ export const isBillboardRow = (a: { slug: string }, code: string): boolean => is
 export const withoutBillboard = (a: BoardArtist): BoardArtist => ({
   ...a,
   charts: a.charts
-    .map((r) => ({ ...r, entries: r.entries.filter((e) => !isBillboardRow(a, e.c)) }))
+    .map((r) => ({ ...r, entries: r.entries.filter((e) => !isBillboardRow(a, e)) }))
     .filter((r) => r.entries.length > 0),
 });
 

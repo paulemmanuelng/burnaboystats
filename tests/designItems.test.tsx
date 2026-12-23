@@ -73,9 +73,10 @@ describe("NPD-03: a pair page's h1 names the pair", () => {
     const n = comparableArtists.length;
     expect(seen.size).toBe((n * (n - 1)) / 2);
     // 120 pairs of 16 artists when this item shipped (24 Sep 2026); Kizz Daniel,
-    // Ruger, Oxlade and Tiwa Savage make it 20 artists and 190 pairs.
-    expect(seen.size).toBe(190);
-  });
+    // Ruger, Oxlade and Tiwa Savage made it 20 artists and 190 pairs, and the
+    // five of 23 Dec 2026 make it 25 and 300.
+    expect(seen.size).toBe(300);
+  }, 90_000); // 300 whole pages: about 25 s here, half as long again as 190
 
   it("the four artists who joined on 25 Sep 2026 get their own h1s too", async () => {
     const { pairSlug } = await import("../app/lib/comparePairs");

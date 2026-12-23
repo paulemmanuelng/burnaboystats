@@ -38,7 +38,7 @@ export const albumPages: AlbumPage[] = [
     blurb:
       "Burna Boy's 2013 debut studio album on Aristokrat Records, its title an acronym for Leaving an Impact for Eternity. Carried by “Like to Party”, “Tonight” and “Run My Race”, it announced a sound already fluent in Fela's afrobeat and dancehall — and was an Album of the Year nominee at both The Headies and the Nigeria Entertainment Awards in 2014.",
     extraFacts: [
-      { v: "2× nom", l: "Album of the Year — The Headies and the Nigeria Entertainment Awards, 2014" },
+      { v: "3× nom", l: "Album of the Year — the tooXclusive Awards 2013, The Headies and the Nigeria Entertainment Awards 2014" },
       { v: "15", l: "tracks on the standard edition, with 2face Idibia, Timaya, Wizkid, Olamide and Reminisce among the guests" },
     ],
     faqs: [

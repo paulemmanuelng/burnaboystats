@@ -42,8 +42,10 @@
  *  re-read, "Dai Dai"'s UK (weeks 19 to 22, through the chart of 5 November),
  *  not a sweep. 11 Nov 2026: two rows read, "Dai Dai"'s GLB (weeks 20 to 24)
  *  and GLBX (weeks 18 to 25), through the issue of 14 November, off the
- *  owner's screenshots of Billboard's own chart-history pages, not a sweep. */
-export const BURNA_LAST_CHART_SWEEP = "2026-11-11";
+ *  owner's screenshots of Billboard's own chart-history pages, not a sweep.
+ *  22 Dec 2026: the board's research (docs/sweeps/board-research-2026-12-23.md):
+ *  fifteen new entries and one better peak, from the bodies' own weekly charts. */
+export const BURNA_LAST_CHART_SWEEP = "2026-12-22";
 
 /** The day this file's rows last changed WITHOUT a chart read. 7 Oct 2026:
  *  seventeen releases refiled from `featureCharts` to `singleCharts` by Rule C
@@ -310,8 +312,9 @@ export const albumCharts: ChartRelease[] = [
     { c: "NL", peak: 10 }, { c: "UK", peak: 11 }, { c: "CH", peak: 12 }, { c: "CA", peak: 19 }, { c: "BE", peak: 22 },
     // TurnTable Official Top 50 Albums (now Top 100 Albums): 17 on the 2 Feb 2023
     // and 16 Feb 2023 issues; 25 was its debut on the chart's first issue,
-    // 2 Nov 2022. Every issue to 10 Sep 2026 read (26, 184 weeks, still charting).
-    { c: "FR", peak: 29 }, { c: "IE", peak: 31 }, { c: "NO", peak: 34 }, { c: "NG", peak: 17, note: "TurnTable Official Top 100 Albums — 17 on the 2 and 16 February 2023 issues; still on the chart at the 10 Sep 2026 issue." }, { c: "SE", peak: 47 }, { c: "US", peak: 54 },
+    // 2 Nov 2022. Every issue to 10 Sep 2026 read (26, 184 weeks, still charting);
+    // 16 on the issue of 27 Nov to 3 Dec 2026 (read 18 Dec 2026).
+    { c: "FR", peak: 29 }, { c: "IE", peak: 31 }, { c: "NO", peak: 34 }, { c: "NG", peak: 16, note: "TurnTable Official Top 100 Albums — 16 on the issue of 3 December 2026, past its 17 of February 2023." }, { c: "SE", peak: 47 }, { c: "US", peak: 54 },
     { c: "AT", peak: 69 },
   ] },
   { title: "African Giant", year: 2019, entries: [
@@ -494,6 +497,8 @@ export const singleCharts: ChartRelease[] = [
     { c: "NG", peak: 1, peakDate: "2022-07-14" }, { c: "SR", peak: 3 }, { c: "ZA", peak: 4 }, { c: "UK", peak: 18 }, { c: "DK", peak: 23 },
     { c: "NL", peak: 25 }, { c: "SE", peak: 38 }, { c: "IE", peak: 47 }, { c: "GLB", peak: 52 },
     { c: "CH", peak: 59 }, { c: "CA", peak: 63 }, { c: "FR", peak: 173 },
+    // Read 22 Dec 2026: The Official Lebanese Top 20, October 2022 (20).
+    { c: "LB", peak: 20 },
   ] },
   // From the Black Panther: Wakanda Forever soundtrack. Peaks per the song's
   // cited chart table; its UK Afrobeats No.1, UK Hip-Hop/R&B and US Rhythmic
@@ -509,9 +514,13 @@ export const singleCharts: ChartRelease[] = [
     // Read 2 Oct 2026: Schweizer Hitparade, 3 Sep 2023 (56, new, 1 week);
     // Sverigetopplistan vecka 35/2023 (65, 1 week).
     { c: "CH", peak: 56 }, { c: "SE", peak: 65 },
+    // Read 22 Dec 2026: Single Top 100, 2 Sep 2023 (46; 2 weeks).
+    { c: "NL", peak: 46 },
   ] },
   { title: "Sittin' on Top of the World", credit: "feat. 21 Savage", year: 2023, entries: [
     { c: "NG", peak: 8, peakDate: "2023-06-08" }, { c: "UK", peak: 36 }, { c: "NZ", peak: 36 }, { c: "US", peak: 80 },
+    // Read 22 Dec 2026: Single Top 100, 1 Jul 2023 (98, 1 week).
+    { c: "NL", peak: 98 },
   ] },
   { title: "Big 7", year: 2023, entries: [{ c: "NG", peak: 2, peakDate: "2023-08-03" }, { c: "UK", peak: 53 }] },
   // The NATIVE's recap of TurnTable's I Told Them... week: "Giza" at No. 2,
@@ -530,7 +539,11 @@ export const singleCharts: ChartRelease[] = [
   // CH: Schweizer Hitparade, 1 Jun 2025 (75, new, 1 week). SR: the Nationale
   // Top 40 prints it "Ta Ta Ta — Burna Boy ft Travis Scott", No.6 for four lists
   // from 3–10 Jul 2025. Both read 2 Oct 2026.
-  { title: "TaTaTa", credit: "feat. Travis Scott", year: 2025, entries: [{ c: "NG", peak: 5, peakDate: "2025-05-29" }, { c: "SR", peak: 6 }, { c: "CH", peak: 75 }, { c: "UK", peak: 84 }] },
+  { title: "TaTaTa", credit: "feat. Travis Scott", year: 2025, entries: [
+    { c: "NG", peak: 5, peakDate: "2025-05-29" }, { c: "SR", peak: 6 }, { c: "CH", peak: 75 }, { c: "UK", peak: 84 },
+    // Read 22 Dec 2026: Portugal's Top 200 Singles, 30 May 2025 (160, 1 week).
+    { c: "PT", peak: 160 },
+  ] },
   { title: "Higher", year: 2024, entries: [{ c: "NG", peak: 1, peakDate: "2024-07-11" }, { c: "UK", peak: 99 }] },
   { title: "Love", year: 2025, entries: [{ c: "NG", peak: 1, peakDate: "2025-07-24" }] },
   // ── Nigeria sweep, 18 Sep 2026 ─────────────────────────────────────────
@@ -624,7 +637,12 @@ export const singleCharts: ChartRelease[] = [
     { c: "CA", peak: 53 }, { c: "US", peak: 99 }, { c: "NG", peak: 16 }
   ] },
   { title: "4 Kampé II", credit: "Joé Dwèt Filé ft. Burna Boy", year: 2025, entries: [{ c: "FR", peak: 61 }, { c: "NG", peak: 36 }] },
-  { title: "Just Like Me", credit: "21 Savage, Burna Boy & Metro Boomin", year: 2024, entries: [{ c: "US", peak: 67 }, { c: "NG", peak: 72 }] },
+  { title: "Just Like Me", credit: "21 Savage, Burna Boy & Metro Boomin", year: 2024, entries: [
+    { c: "US", peak: 67 }, { c: "NG", peak: 72 },
+    // Read 22 Dec 2026: Canadian Hot 100, 27 Jan 2024 (49, 1 week); IFPI Greece, week 3 of 2024
+    // (53, new); Portugal's Top 200 Singles, 19 Jan 2024 (171, 1 week).
+    { c: "CA", peak: 49 }, { c: "GR", peak: 53 }, { c: "PT", peak: 171 },
+  ] },
   { title: "Tshwala Bam (Remix)", credit: "TitoM, Yuppe & Burna Boy ft. S.N.E", year: 2024, entries: [{ c: "NG", peak: 1, peakDate: "2024-05-23" }] },
   // From the Nigeria sweep, 18 Sep 2026 (every issue of TurnTable's Official
   // Nigeria Top 100, at its own archive route): credits as the chart prints
@@ -641,6 +659,11 @@ export const singleCharts: ChartRelease[] = [
   // Top 100, each read at the weekly issue; credits as the OCC prints them.
   // Evidence in docs/sweeps/charts-sweep-2026-10-02.md.
   { title: "Play Play", credit: "J Hus ft. Burna Boy", year: 2020, entries: [{ c: "UK", peak: 11 }, { c: "IE", peak: 38 }] },
+  // TurnTable's Official Nigeria Top 100, "Bigger (from GTAVI: The Album)": 23
+  // on the issue of 26 Nov 2026 (read 18 Dec 2026).
+  { title: "Bigger", year: 2026, entries: [{ c: "NG", peak: 23, peakDate: "2026-11-26" }] },
+  // SNEP's Top Singles, week 51 of 2026: 62, new (read 22 Dec 2026).
+  { title: "Hello", credit: "No Limit, Tiakola, Burna Boy & Skread", year: 2026, entries: [{ c: "FR", peak: 62 }] },
 ];
 
 // Songs where Burna Boy is featured, by Rule C (Paul, 7 Oct 2026; app/data/
@@ -656,8 +679,12 @@ export const featureCharts: ChartRelease[] = [
     // Read 2 Oct 2026, each row billing Burna Boy in the credit or the title:
     // AGATA 2019-W48 (25, new; 13 weeks); ČNS IFPI CZ Singles Digitál 48/2019
     // (66, 1 week) and SK 48/2019 (48; 8 weeks); GfK 29.11.2019 (75, 1 week).
-    // VG-lista's No.26 (2019-48) is NOT added: VG-lista was a Top 20 then.
+    // VG-lista's No.26 (2019-48) was left out until 23 Dec 2026: VG-lista was a Top 20 then.
     { c: "LT", peak: 25 }, { c: "SK", peak: 48 }, { c: "CZ", peak: 66 }, { c: "DE", peak: 75 },
+    // Read 22 Dec 2026: IFPI Greece's Digital Singles Chart (International), week 48 of 2019 (43);
+    // Portugal's Top 200 Singles, 29 Nov 2019 (80, new; 16 weeks). Norway, topplista.no: best place
+    // 26, 1 week, 2019, read again 23 Dec 2026 and counted by the owner's ruling of that day.
+    { c: "GR", peak: 43 }, { c: "PT", peak: 80 }, { c: "NO", peak: 26, note: "The printed chart was a Top 20 in 2019; the chart's own site gives 26 as the song's best place." },
   ] },
   { title: "Jerusalema (Remix)", credit: "Master KG ft. Burna Boy & Nomcebo Zikode", year: 2020, entries: [
     { c: "BE", peak: 1 }, { c: "CH", peak: 1 }, { c: "HU", peak: 1 }, { c: "NL", peak: 1 },
@@ -683,6 +710,8 @@ export const featureCharts: ChartRelease[] = [
     // Hitparade 25 Aug 2019 (51, new; 3 weeks).
     { c: "LT", peak: 46 }, { c: "CH", peak: 51 },
     { c: "AU", peak: 77 },
+    // Read 22 Dec 2026: IFPI Greece's Digital Singles Chart (International), week 35 of 2019 (75).
+    { c: "GR", peak: 75 },
   ] },
   { title: "Location", credit: "Dave ft. Burna Boy", year: 2019, entries: [
     { c: "UK", peak: 6 }, { c: "IE", peak: 20 },
@@ -694,7 +723,11 @@ export const featureCharts: ChartRelease[] = [
   // Chart of 26 Mar 2021 holds three Bieber tracks, none of them this one.
   // Added the same day: Hitlisten uge 12/2021 (28, 1 week), ČNS IFPI SK 12/2021
   // (49, 1 week), Sverigetopplistan vecka 12/2021 (100, 1 week).
-  { title: "Loved by You", credit: "Justin Bieber ft. Burna Boy", year: 2021, entries: [{ c: "NG", peak: 4, peakDate: "2021-03-25" }, { c: "DK", peak: 28 }, { c: "SK", peak: 49 }, { c: "US", peak: 87 }, { c: "SE", peak: 100 }] },
+  { title: "Loved by You", credit: "Justin Bieber ft. Burna Boy", year: 2021, entries: [
+    { c: "NG", peak: 4, peakDate: "2021-03-25" }, { c: "DK", peak: 28 }, { c: "SK", peak: 49 }, { c: "US", peak: 87 }, { c: "SE", peak: 100 },
+    // Read 22 Dec 2026: Portugal's Top 200 Singles, 26 Mar 2021 (107, 1 week).
+    { c: "PT", peak: 107 },
+  ] },
   { title: "Ginger", credit: "Wizkid ft. Burna Boy", year: 2020, entries: [{ c: "NG", peak: 1, peakDate: "2020-11-05" }, { c: "UK", peak: 67 }] },
   { title: "Sungba (Remix)", credit: "Asake ft. Burna Boy", year: 2022, entries: [{ c: "NG", peak: 1, peakDate: "2022-03-31" }] },
   // ── Nigeria sweep, 18 Sep 2026 ─────────────────────────────────────────
@@ -717,6 +750,9 @@ export const featureCharts: ChartRelease[] = [
   { title: "She's Not Anyone", credit: "D-Block Europe ft. Burna Boy", year: 2022, entries: [{ c: "UK", peak: 30 }, { c: "IE", peak: 86 }] },
   { title: "Siberia", credit: "Headie One ft. Burna Boy", year: 2021, entries: [{ c: "UK", peak: 35 }, { c: "IE", peak: 72 }] },
   { title: "Good Time", credit: "J Hus ft. Burna Boy", year: 2017, entries: [{ c: "UK", peak: 88 }] },
+  // SNEP's Top Singles, week 47 of 2019: 131, new, its best of three weeks
+  // (131, 139, 196; read 22 Dec 2026).
+  { title: "Donne-moi l'accord", credit: "Dadju ft. Burna Boy", year: 2019, entries: [{ c: "FR", peak: 131 }] },
 ];
 
 // Helpers

@@ -31,6 +31,11 @@ import { liveCharts as kizzDaniel, liveChartsUpdated as kizzDanielAt, liveCharts
 import { liveCharts as ruger, liveChartsUpdated as rugerAt, liveChartsBuiltAt as rugerBuilt } from "./liveCharts.ruger";
 import { liveCharts as oxlade, liveChartsUpdated as oxladeAt, liveChartsBuiltAt as oxladeBuilt } from "./liveCharts.oxlade";
 import { liveCharts as tiwaSavage, liveChartsUpdated as tiwaSavageAt, liveChartsBuiltAt as tiwaSavageBuilt } from "./liveCharts.tiwa-savage";
+import { liveCharts as odumodublvck, liveChartsUpdated as odumodublvckAt, liveChartsBuiltAt as odumodublvckBuilt } from "./liveCharts.odumodublvck";
+import { liveCharts as adekunleGold, liveChartsUpdated as adekunleGoldAt, liveChartsBuiltAt as adekunleGoldBuilt } from "./liveCharts.adekunle-gold";
+import { liveCharts as moliy, liveChartsUpdated as moliyAt, liveChartsBuiltAt as moliyBuilt } from "./liveCharts.moliy";
+import { liveCharts as amaarae, liveChartsUpdated as amaaraeAt, liveChartsBuiltAt as amaaraeBuilt } from "./liveCharts.amaarae";
+import { liveCharts as mrEazi, liveChartsUpdated as mrEaziAt, liveChartsBuiltAt as mrEaziBuilt } from "./liveCharts.mr-eazi";
 
 export interface LiveBoard {
   slug: string;
@@ -114,6 +119,11 @@ export const LIVE_BOARDS: LiveBoard[] = [
   board("ruger", ruger, rugerAt, rugerBuilt),
   board("oxlade", oxlade, oxladeAt, oxladeBuilt),
   board("tiwa-savage", tiwaSavage, tiwaSavageAt, tiwaSavageBuilt),
+  board("odumodublvck", odumodublvck, odumodublvckAt, odumodublvckBuilt),
+  board("adekunle-gold", adekunleGold, adekunleGoldAt, adekunleGoldBuilt),
+  board("moliy", moliy, moliyAt, moliyBuilt),
+  board("amaarae", amaarae, amaaraeAt, amaaraeBuilt),
+  board("mr-eazi", mrEazi, mrEaziAt, mrEaziBuilt),
 ];
 
 /** The same builder for any snapshot in this shape — the FaveIQ board feeds

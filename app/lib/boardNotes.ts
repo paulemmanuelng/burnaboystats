@@ -27,13 +27,13 @@ export function andMore(top: string | undefined, total: number): string | undefi
  * are. Counts by BODY rather than by country, because several countries share
  * one — Billboard covers the US and Canada — and a reader counts registers.
  */
-export function topBody(
-  entries: { c: string }[],
-  bodyOf: (code: string) => string
+export function topBody<E extends { c: string }>(
+  entries: readonly E[],
+  bodyOf: (code: string, entry: E) => string
 ): { top?: string; total: number } {
   const tally = new Map<string, number>();
   for (const e of entries) {
-    const body = bodyOf(e.c);
+    const body = bodyOf(e.c, e);
     if (!body) continue;
     tally.set(body, (tally.get(body) ?? 0) + 1);
   }

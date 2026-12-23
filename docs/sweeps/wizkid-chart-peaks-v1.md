@@ -549,7 +549,7 @@ The Netherlands "Boom" figure stays at **#33** (Nederlandse Top 40) rather than 
 
 ### Context
 
-Under the **identical standard**, Burna Boy has **384 chart entries** and **46 No. 1 placements** across **69 chart countries** ([burnaboystats.com](https://burnaboystats.com)).
+Under the **identical standard**, Burna Boy has **399 chart entries** and **46 No. 1 placements** across **69 chart countries** ([burnaboystats.com](https://burnaboystats.com)).
 
 Comparing honestly:
 

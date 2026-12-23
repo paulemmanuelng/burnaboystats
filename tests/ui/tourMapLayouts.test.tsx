@@ -369,7 +369,7 @@ describe("the text of every card, once, visually hidden (item 74)", () => {
     expect(section.className).toBe("visuallyHidden");
     expect(section.hasAttribute("hidden")).toBe(false);
     expect(section.querySelectorAll("li")).toHaveLength(58);
-    expect(section.querySelector("#country-gb")!.textContent).toContain("Documented: 10 tour dates");
+    expect(section.querySelector("#country-gb")!.textContent).toContain("Documented: 11 tour dates"); // 10 until 23 Dec 2026 (Manchester, 20 Mar 2022)
     expect(section.querySelectorAll("a, button, [tabindex]")).toHaveLength(0);
   });
 });

@@ -12,6 +12,10 @@
 // certifying countries are the widest spread on the board, two short of his 26. An even
 // number of artists would need only one; twelve leaves a remainder after Wizkid,
 // and a second off-board pairing is better than a peer pairing that says nothing.
+//
+// Since 23 Dec 2026 one pairing is not returned. Twenty-four artists on the board,
+// three of them set against Burna Boy, leave an odd number, so somebody has to be
+// asked about an artist who is asked about someone else: Mr Eazi, about Tiwa Savage.
 
 import {
   artistBySlug,
@@ -36,7 +40,7 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   olamide: "bnxn",
   bnxn: "olamide",
 
-  // The only Ghanaian here, and the comparison that makes the point: he took
+  // A Ghanaian, and the comparison that makes the point: he took
   // "Kwaku the Traveller" to No. 1 on NIGERIA's chart, a foreign act topping
   // someone else's national chart — which is the same trick, in reverse, that
   // the artist this site is about pulled everywhere else.
@@ -82,6 +86,22 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   ruger: "oxlade",
   oxlade: "ruger",
 
+  // Joined 23 Dec 2026. Two Ghanaian careers that share one record, "SAD GIRLZ
+  // LUV MONEY", certified in the same five countries on both boards; MOLIY's
+  // own "Shake It To The Max (FLY)" is what sets the two apart.
+  moliy: "amaarae",
+  amaarae: "moliy",
+
+  // Joined 23 Dec 2026. Two careers built at home, a generation of sound apart,
+  // and one record together ("Wrong Person"). Nigeria certifies both.
+  odumodublvck: "adekunle-gold",
+  "adekunle-gold": "odumodublvck",
+
+  // Joined 23 Dec 2026. No Nigerian plaque: every one of his was awarded abroad,
+  // on records with other acts, as most of Tiwa Savage's are. One way only: her
+  // pairing above is Kizz Daniel.
+  "mr-eazi": "tiwa-savage",
+
   // The second pairing that leaves the board, and the reason is the country
   // count: 24 certifying countries against Burna Boy's 26 (South Africa joined
   // on 3 Oct 2026). Hers is the widest spread on the board, so this is the one
@@ -95,7 +115,7 @@ export const HEAD_TO_HEAD: Record<string, string> = {
  * have other artists"; then, 13 Dec: "Tyla vs Ayra". So it is the map above
  * with four changes: Tyla and Ayra Starr are asked about each other; Black
  * Sherif, whose pairing above also points at Burna Boy, is asked about Tyla,
- * the board's other artist from outside Nigeria; and Burna Boy's own board
+ * the other artist from outside Nigeria when he joined; and Burna Boy's own board
  * page, which FaveIQ carries, asks about Wizkid. Davido keeps Ayra Starr, his
  * pairing above, so his and Black Sherif's are the two questions the other
  * artist does not ask back. The head-to-head panel is not part of the ruling
@@ -124,6 +144,7 @@ export function outsideNigeria(a: { country: string; releases: readonly { certs:
 }
 
 export interface Opponent {
+  slug: string;
   name: string;
   href: string;
   total: number;
@@ -154,6 +175,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
 
   if (slug === "burna-boy") {
     return {
+      slug: "burna-boy",
       name: "Burna Boy",
       href: "/certifications",
       total: totalAwards(),
@@ -170,6 +192,7 @@ function opponentFor(slug: string | undefined): Opponent | null {
   if (!o || !o.swept) return null;
 
   return {
+    slug: o.slug,
     name: o.name,
     href: `/afrobeats/${o.slug}`,
     total: certCount(o),

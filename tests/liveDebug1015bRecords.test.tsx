@@ -20,7 +20,7 @@ vi.mock("next/link", () => ({
 
 import AwardsPage from "../app/records/awards/page";
 import awardStyles from "../app/components/mobileAwards.module.css";
-import { totalWins, totalNominations, decidedNominations, pendingNominations } from "../app/data/awards";
+import { totalWins, totalNominations, decidedNominations, noResultNominations, pendingNominations } from "../app/data/awards";
 import ByTheNumbersPage from "../app/records/by-the-numbers/page";
 import sitemap from "../app/sitemap";
 import { recordShelves } from "../app/lib/recordShelves";
@@ -75,7 +75,8 @@ describe("REC-8: the awards strike rate names what it is taken over", () => {
     const note = words(cell.querySelector(`.${awardStyles.statNote}`));
     const rate = Math.round((totalWins / decidedNominations) * 100);
     expect(note).toBe(`${rate}% of ${decidedNominations} decided, ${pendingNominations} pending`);
-    expect(decidedNominations + pendingNominations).toBe(totalNominations);
+    // A row with no published result (`noResult`) is in no strike rate.
+    expect(decidedNominations + pendingNominations + noResultNominations).toBe(totalNominations);
     expect(honest(note, totalNominations)).toBe(true);
     // Two lines at 390 ("35% of 238 decided," / "11 pending"): a comma, so no
     // "·" ends the first.

@@ -40,7 +40,10 @@ describe("the public API", () => {
   });
 
   it("covers the whole board plus its subject", () => {
-    expect(afrobeatsArtists.length).toBe(19); // + Olamide, Black Sherif and BNXN, 28 Aug 2026; + Kizz Daniel, Ruger, Oxlade and Tiwa Savage, 25 Sep 2026
+    // + Olamide, Black Sherif and BNXN, 28 Aug 2026; + Kizz Daniel, Ruger, Oxlade and
+    // Tiwa Savage, 25 Sep 2026; + Mr Eazi, MOLIY, Amaarae, ODUMODUBLVCK and Adekunle Gold,
+    // 23 Dec 2026
+    expect(afrobeatsArtists.length).toBe(24);
     const src = readFileSync("app/api/v1/afrobeats/route.ts", "utf8");
     // The subject is included deliberately — a comparison dataset that omits
     // the artist it exists to compare against is a strange thing to publish.

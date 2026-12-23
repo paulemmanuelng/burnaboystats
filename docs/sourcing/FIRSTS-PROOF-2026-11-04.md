@@ -19,13 +19,14 @@ The data carries each link as `proof: { url, quote, readOn }`
 (app/data/firsts.ts, FirstSource). The quote is the page's own words or table
 row, as read on 4 Nov 2026. Both layouts open it in a new tab.
 
-## Linked: 21 firsts
+## Linked: 30 firsts
 
 Each row is the data's `url` and `quote`, exactly (tests/firstsProof.test.tsx
 holds the two together). The kworb rows quote the table rows the first rests
 on: the first and fifth of the five songs past 400,000,000, the 23rd of 23
 past 100,000,000, the 52nd of 52 past 50,000,000, the albums past 500,000,000
-and 1,000,000,000, and the daily table's Peak row for "Dai Dai" (Global).
+and 1,000,000,000, and the daily table's Peak row for "Dai Dai" (Global). The
+last 9 rows joined on 23 Dec 2026, read the day before.
 
 | First | Source | Quote, as read |
 |---|---|---|
@@ -50,6 +51,15 @@ and 1,000,000,000, and the daily table's Peak row for "Dai Dai" (Global).
 | First African artist with five songs past 400 million Spotify streams | https://kworb.net/spotify/artist/3wcj11K77LjEY1PkEazffa_songs.html | * Location (feat. Burna Boy) 745,069,648 … * Own It (feat. Ed Sheeran & Burna Boy) 417,838,026 |
 | First African artist with more than 20 songs past 100 million Spotify streams | https://kworb.net/spotify/artist/3wcj11K77LjEY1PkEazffa_songs.html | * Sungba (feat. Burna Boy) - Remix 102,981,111 |
 | First African artist with 50 songs past 50 million Spotify streams | https://kworb.net/spotify/artist/3wcj11K77LjEY1PkEazffa_songs.html | * Miss You Bad 50,276,935 |
+| First African artist to sell out State Farm Arena, Atlanta | https://www.qed.ng/burna-boy-beats-wizkid-davido-as-first-african-artiste-to-sell-out-state-farm-arena-in-atlanta/ | Burna Boy becomes the first African artiste to sell out the State Farm Arena |
+| First Nigerian artist to sell out Dublin's 3Arena | https://www.bellanaija.com/2022/03/burna-boy-concert-3arena/ | becoming the first Nigerian artist to sell out the 13,000-capacity arena |
+| First Nigerian artist to sell out the Accor Arena in Paris twice | https://guardian.ng/saturday-magazine/burna-boy-becomes-first-nigerian-artiste-to-sell-out-accor-arena-twice/ | the first Nigerian artiste to sell out the 20,300-capacity stadium in Paris, twice |
+| First Nigerian artist to sell out the Apollo Theater in Harlem | https://www.okayafrica.com/burna-boy-african-giant-tour-concert-show-nyc-apollo-theatre/ | he is the first Nigerian artist to have accomplished this feat |
+| Most Grammy nominations by a Nigerian artist | https://www.bellanaija.com/2026/11/african-artists-nominated-69th-grammy-awards-2027/ | extends his record as Nigeria’s most-nominated artist in Grammy history with 14 career nods |
+| First Nigerian artist with Grammy nominations for five studio albums in a row | https://www.tvcnews.tv/burna-boy-sets-record-as-first-nigerian-with-five-grammy-album-nominations/ | This marks Burna Boy's fifth consecutive album nomination |
+| First winner of the Metro FM Music Awards' One Africa Award | https://musicinafrica.net/magazine/newcomers-emtee-and-fifi-cooper-win-big-metro-fm-awards/ | Burna Boy ended up winning the category |
+| First artist to reach 100 million streams on Boomplay | https://www.pulse.ng/story/burnaboy-becomes-the-first-artiste-to-hit-100-million-streams-on-boomplay-2024081810465126719 | He became the first artiste to hit 100 million streams on streaming platform |
+| First No. 1 of Nigeria's TurnTable Top 50 | https://www.bellanaija.com/2020/11/wizkid-burna-ginger-turntable/ | made history as the first number 1 song on the maiden edition of TurnTable |
 
 What the pages are:
 - **The venue's own page:** stadefrance.com; queenelizabetholympicpark.co.uk,

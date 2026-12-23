@@ -32,17 +32,24 @@ const peakDoc = (slug: string) => join(DIR, `${slug}-chart-peaks-v1.md`);
 const DOCUMENTED_ENTRY_DIVERGENCES: Record<string, { doc: number; data: number; why: string }> = {
   // 238/237 until 2 Oct 2026; the charts sweep added three rows to both
   // (Checklist LT and SK, One Dance GR), so the divergence is still one row.
-  wizkid: { doc: 241, data: 240, why: '"Dynamite" ZA #45 removed under the same depth rule the file applies to "Money & Love" ZA #98' },
+  wizkid: { doc: 241, data: 242, why: '"Dynamite" ZA #45 removed under the same depth rule the file applies to "Money & Love" ZA #98; and 2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)' },
   // The TurnTable refresh of 18 Dec 2026 (docs/sweeps/turntable-refresh-2026-12-18.md)
   // added Nigerian rows after these documents were written.
   olamide: { doc: 106, data: 114, why: "eight Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
   bnxn: { doc: 104, data: 111, why: "seven Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
-  rema: { doc: 161, data: 162, why: "“Best” NG No. 80 from the TurnTable refresh of 18 Dec 2026" },
-  "omah-lay": { doc: 98, data: 100, why: "two Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
-  "fireboy-dml": { doc: 81, data: 85, why: "four Nigerian rows from the TurnTable refresh of 18 Dec 2026" },
+  rema: { doc: 161, data: 169, why: "“Best” NG No. 80 from the TurnTable refresh of 18 Dec 2026; and 7 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  "omah-lay": { doc: 98, data: 102, why: "two Nigerian rows from the TurnTable refresh of 18 Dec 2026; and 2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  "fireboy-dml": { doc: 81, data: 86, why: "four Nigerian rows from the TurnTable refresh of 18 Dec 2026; and 1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
   "kizz-daniel": { doc: 55, data: 56, why: "one Nigerian row from the TurnTable refresh of 18 Dec 2026" },
   ruger: { doc: 45, data: 46, why: "one Nigerian row from the TurnTable refresh of 18 Dec 2026" },
   "tiwa-savage": { doc: 34, data: 35, why: "one Nigerian row from the TurnTable refresh of 18 Dec 2026" },
+  asake: { doc: 139, data: 142, why: "3 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  "ayra-starr": { doc: 111, data: 113, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  ckay: { doc: 70, data: 78, why: "8 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  davido: { doc: 146, data: 151, why: "5 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  "seyi-vibez": { doc: 129, data: 130, why: "1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  tems: { doc: 138, data: 140, why: "2 rows from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
+  tyla: { doc: 187, data: 188, why: "1 row from the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md)" },
 };
 
 describe("sweep documents back the Afrobeats Board", () => {

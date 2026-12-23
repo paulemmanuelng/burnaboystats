@@ -67,7 +67,8 @@ describe("the career pages' answers stand alone", () => {
         expect(f.q, day).toContain(name);
         expect(f.a, `${day}: ${f.q}`).toContain(name);
         expect(f.a, f.q).toMatch(/\.$/);
-        expect(f.a, f.q).not.toMatch(/\bthis (?:page|list|site|board)\b|\bon this\b|\bright now\b|\bstill to come\b/i);
+        // A song's own title may say it (Tyla's “RIGHT NOW”): what stands in quotes is a name.
+        expect(f.a.replace(/“[^”]*”/g, "“”"), f.q).not.toMatch(/\bthis (?:page|list|site|board)\b|\bon this\b|\bright now\b|\bstill to come\b/i);
         expect(f.a, f.q).not.toMatch(/undefined|null|NaN|\s{2}|,,|\(\)|\.\./);
         // No sentence stops on a word that needs the next one: a row cut short
         // (“mixing interviews with”) is a broken answer.
@@ -125,10 +126,14 @@ describe("the biggest song is worked out from three measures", () => {
     } else expect(level.length).toBeGreaterThan(2);
 
     // Streams: the first song of the Streaming page, on the day the songs were read.
-    const first = careerFeed(c.slug, TODAY)!.data.streaming!.groups[0].songs[0];
-    const byStreams = led.get("Spotify streams")!;
-    expect(bare(byStreams.title)).toBe(bare(first.title));
-    expect(byStreams.words).toContain(`streamed ${first.streams} times (read ${longDay(careerStreams[c.slug]!.updated)})`);
+    // With no song past 100 million there is no such page, and no such measure.
+    const first = careerFeed(c.slug, TODAY)!.data.streaming?.groups[0].songs[0];
+    const byStreams = led.get("Spotify streams");
+    expect(Boolean(byStreams)).toBe(Boolean(first));
+    if (first && byStreams) {
+      expect(bare(byStreams.title)).toBe(bare(first.title));
+      expect(byStreams.words).toContain(`streamed ${first.streams} times (read ${longDay(careerStreams[c.slug]!.updated)})`);
+    }
 
     // Official charts: the longest list of them, and every song as long. Left
     // out only where more than three are, or where none of those leads by
@@ -158,8 +163,9 @@ describe("the biggest song is worked out from three measures", () => {
 
   it("the day beside a song's streams is the songs' own, on both answers", () => {
     for (const { c } of all) {
-      const day = longDay(careerStreams[c.slug]!.updated);
-      expect(answer(c, /most streamed song on Spotify\?$/), c.slug).toContain(` streams (read ${day}).`);
+      const said = answer(c, /most streamed song on Spotify\?$/);
+      if (careerStreams[c.slug]!.songs.length === 0) expect(said, c.slug).toBeUndefined();
+      else expect(said, c.slug).toContain(` streams (read ${longDay(careerStreams[c.slug]!.updated)}).`);
     }
   });
 });

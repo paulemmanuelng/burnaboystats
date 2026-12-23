@@ -149,7 +149,8 @@ describe("the post card, 1080×1350", () => {
     expect(c.cover).not.toBeNull();
     expect([c.headSize, c.coverSize]).toEqual([88, 360]); // 38 characters
     expect(c.source).toBeNull();
-    expect(c.kindLine).toBe("RELEASE · + 2 MORE MILESTONES ON THIS DAY");
+    // Three since 23 Dec 2026: Afro Nation Portugal, 2025, joined the day.
+    expect(c.kindLine).toBe("RELEASE · + 3 MORE MILESTONES ON THIS DAY");
   });
 
   it("12 August: a headline at 104 keeps the full 420 cover", () => {
@@ -194,7 +195,8 @@ describe("the post card, 1080×1350", () => {
     expect(dayPostCard(day("24-october")).kindLine).toBe("SHOW · + 2 MORE MILESTONES ON THIS DAY");
     expect(dayPostCard(day("24-october")).source).toBe("TOURINGDATA");
     for (const slug of ["17-july", "31-august"]) expect(dayPostCard(day(slug)).kindLine).toBe("CHARTS · + 2 MORE ON THIS DAY"); // TURNTABLE TOP 100 ALBUMS
-    expect(dayPostCard(day("3-november")).kindLine).toBe("CHARTS · + 3 MORE ON THIS DAY");
+    // Four since 23 Dec 2026: Guinness Colourful World of More, 2013, joined the day.
+    expect(dayPostCard(day("3-november")).kindLine).toBe("CHARTS · + 4 MORE ON THIS DAY");
     // The sixth, 10 November, beside NIGERIA ENTERTAINMENT AWARDS, had room
     // for the count alone — but its headline names that source, so the card
     // prints none (cardSource) and the kind line is said in full.

@@ -72,6 +72,35 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  // <research of 23 Dec 2026>
+  {
+    // Sony Music's own "FIFA World Cup Official Song 2026" plaque, whose 2x
+    // PLATINUM column lists South Africa (owner's screenshots, 6-7 Oct 2026;
+    // counted by the owner's ruling of 23 Dec 2026: certifications.ts, the
+    // release row). No award date is printed, so none is given.
+    date: "2026-12-23",
+    category: "Certifications",
+    big: true,
+    text: "“Dai Dai” with Shakira is 2× Platinum in South Africa, on Sony Music's own plaque for the World Cup song: the 21st country to certify it.",
+    href: "/certifications",
+  },
+  {
+    // SNEP's Top Singles, week 51 of 2026, read on snepmusique.com on 22 Dec
+    // 2026: 62, its first week (charts.ts, the "Hello" row).
+    date: "2026-12-23",
+    category: "Charts",
+    text: "“Hello”, with No Limit, Tiakola and Skread, entered France's Top Singles at No. 62 in week 51 of 2026, its first week there.",
+    href: "/music/hello",
+  },
+  {
+    // TurnTable's Official Top 100 Albums, issue of 27 Nov to 3 Dec 2026, read
+    // 18 Dec 2026: 16, past its 17 of February 2023 (charts.ts, the album row).
+    date: "2026-12-23",
+    category: "Charts",
+    text: "Six years after its release, “Twice as Tall” has a new best on Nigeria's albums chart: No. 16 in the issue of 3 December 2026, one place above its peak of February 2023.",
+    href: "/records/charts",
+  },
+  // </research of 23 Dec 2026>
   {
     // The night itself. Dated the night it was played, as the 19 Oct entry
     // below is dated the day the lineup was announced; logged 13 Dec 2026,

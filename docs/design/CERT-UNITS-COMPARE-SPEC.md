@@ -353,6 +353,8 @@ A third clause — "or the international union is under ~6 rows" — was tested 
 **provably redundant: it changes 0 pairs.** Every non-home-market artist holds at
 least 14 international countries, so a thin union already implies both sides are
 home-market, which clause one catches. Two clauses, no magic number. Do not re-add it.
+(23 December 2026: with 25 artists it would change 7 of 300 pairs, each a home-market
+artist beside Amaarae or Mr Eazi. Both columns have figures there, so it stays out.)
 
 Both clauses derive from the plaque arrays. Nothing is typed:
 ```

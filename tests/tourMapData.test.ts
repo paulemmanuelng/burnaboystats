@@ -90,7 +90,8 @@ describe("the eight drawn cases match research/countries.md", () => {
     expect(rows("United Kingdom")).toEqual(["Tour dates on the Tours page", "Festivals & shows", "Certifications in the UK", "Chart peak here: No. 1"]);
     expect(rows("Canada")).toEqual(["Tour dates on the Tours page", "Certifications in Canada", "Chart peak here: No. 3"]);
     expect(rows("Nigeria")).toEqual(["Tour dates on the Tours page", "Festivals & shows", "Certifications in Nigeria", "Chart peak here: No. 1"]);
-    expect(rows("Benin")).toEqual([]);
+    // WeLovEya, December 2025, joined the lists on 23 Dec 2026.
+    expect(rows("Benin")).toEqual(["Festivals & shows"]);
     expect(rows("Mexico")).toEqual([]);
     expect(rows("Barbados")).toEqual(["Tour dates on the Tours page"]);
     expect(rows("Kosovo")).toEqual(["Festivals & shows"]);
@@ -105,8 +106,8 @@ describe("the eight drawn cases match research/countries.md", () => {
   });
 
   it("the screen-reader lines read as the response writes them", () => {
-    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 1 festival or one-off appearance, 1 city, 2016 to 2021.");
-    expect(get("Benin").say).toBe("Benin, Africa: known from WeLoveYa Festival, Cotonou, 2025.");
+    expect(get("Nigeria").say).toBe("Nigeria, Africa: 1 tour date, 71 festival and one-off appearances, 6 cities, 2010 to 2024.");
+    expect(get("Benin").say).toBe("Benin, Africa: 1 festival or one-off appearance, 1 city, 2025.");
   });
 
   it("negative control: the shipped card for Nigeria had no documented line, only its events and 'and more'", () => {
@@ -190,10 +191,12 @@ describe("all 58 match research/countries.md", () => {
     expect(tourMapCountries.length).toBe(Number(m[1]));
     expect(tourMapCountries.filter((c) => c.links.some((l) => l.peak !== undefined)).length).toBe(Number(m[2]));
     expect(tourMapCountries.filter((c) => c.links.some((l) => l.label.startsWith("Certifications in"))).length).toBe(Number(m[3]));
-    // Eight countries are known only from the map's event lines — nine until
-    // 4 Oct 2026, when Ireland's 3Arena night became a Space Drift tour date.
+    // Six countries are known only from the map's event lines — nine until
+    // 4 Oct 2026, when Ireland's 3Arena night became a Space Drift tour date,
+    // and eight until 23 Dec 2026, when Benin's WeLovEya set and Botswana's
+    // Diamond City Concert joined the lists.
     expect(tourMapCountries.filter((c) => !c.documented).map((c) => c.name)).toEqual([
-      "Benin", "Cameroon", "Tanzania", "Zambia", "Botswana", "Austria", "Haiti", "Antigua & Barbuda",
+      "Cameroon", "Tanzania", "Zambia", "Austria", "Haiti", "Antigua & Barbuda",
     ]);
   });
 });
@@ -212,17 +215,19 @@ describe("the headline figures", () => {
   // 13 Dec 2026 Rolling Loud India (12 Dec 2026, Loud Park, Kharghar, Navi
   // Mumbai) left the announced list for the festivals: one appearance, one
   // show, one city (Navi Mumbai) and one country (India) more.
-  it("159 documented shows, 100 cities, 2014–2026, London Stadium 58,973", () => {
+  // 23 Dec 2026: the Board's research added his older Nigerian shows, guest
+  // spots and festival sets; every figure here is card_counts.py's own.
+  it("265 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
       countries: 58,
       regions: 7,
       continents: 6,
-      tourDates: 99,
-      appearances: 58 + 2,
-      documentedShows: 157 + 2,
-      milestones: 7 + 1,
-      cities: 100,
-      years: "2014–2026",
+      tourDates: 105,
+      appearances: 160,
+      documentedShows: 265,
+      milestones: 8,
+      cities: 117,
+      years: "2010–2026",
       itinerariesFrom: 2018,
       biggestNight: { venue: "London Stadium", city: "London", when: "29 Jun 2024", tickets: "58,973" },
       dots: 8,
@@ -243,11 +248,11 @@ describe("the headline figures", () => {
 
   it("the United States card counts the World Cup Final at MetLife and files the Fillmore under Silver Spring", () => {
     const us = get("United States");
-    expect(us.documented).toBe("50 tour dates · 7 festival and one-off appearances · 3 live milestones · 32 cities · 2018–2026");
+    expect(us.documented).toBe("51 tour dates · 14 festival and one-off appearances · 3 live milestones · 34 cities · 2017–2026");
     // Negative control: the card as it read on 5 Oct 2026.
     expect(us.documented).not.toBe("50 tour dates · 7 festival and one-off appearances · 2 live milestones · 30 cities · 2018–2025");
     expect(MOMENT_PLACE["FIFA World Cup Final halftime show"]).toEqual({ country: "United States", city: "East Rutherford", repeats: false });
-    expect(tourMapCities.find((c) => c.city === "Washington, D.C.")?.line).toBe("4 documented tour dates");
+    expect(tourMapCities.find((c) => c.city === "Washington, D.C.")?.line).toBe("4 documented tour dates · 1 festival or one-off appearance");
     expect(tourMapCities.find((c) => c.city === "Silver Spring, MD")?.line).toBe("1 documented tour date");
   });
 

@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({
 
 import DayPage from "../app/on-this-day/[day]/page";
 import MobileOnThisDayDay from "../app/components/MobileOnThisDayDay";
-import { dayBySlug, onThisDayDays, onThisDayEvents } from "../app/lib/onThisDay";
+import { SHORT_BODY, dayBySlug, onThisDayDays, onThisDayEvents } from "../app/lib/onThisDay";
 import { dayPostCard, dayPreview, sharePublisher } from "../app/lib/onThisDayShare";
 import { honours } from "../app/data/awards";
 import { concerts } from "../app/data/tours";
@@ -111,7 +111,8 @@ describe("a detail that repeats its source prints once", () => {
       const publisher = sharePublisher(d.lead);
       const c = dayPostCard(d);
       if (!publisher) continue;
-      if (c.source === null && names(c.headline, publisher)) dropped.push(d.slug);
+      // By its full name, or by the short one two bodies go by in a headline (23 Dec 2026).
+      if (c.source === null && (names(c.headline, publisher) || names(c.headline, SHORT_BODY[publisher] ?? publisher))) dropped.push(d.slug);
       else if (c.source !== publisher.toUpperCase()) wrong.push(`${d.slug}: ${c.source} for ${publisher}`);
     }
     expect(wrong).toEqual([]);
@@ -121,7 +122,9 @@ describe("a detail that repeats its source prints once", () => {
     // THE YEAR joins them, the one event on 22 October (tests/blmaAwards.test.ts).
     // 24 Oct 2026: NRJ MUSIC AWARDS: COLLAB' INTERNATIONALE, the one event on
     // 23 October (tests/nrjAwards.test.ts).
-    expect(dropped).toEqual(["30-june", "22-september", "22-october", "23-october", "10-november"]);
+    // 23 Dec 2026: ten more joined with the Board's research, nine
+    // award days and a hall's plaque, each headline naming its own publisher.
+    expect(dropped).toEqual(["28-february", "22-march", "7-may", "30-june", "7-september", "22-september", "5-october", "7-october", "10-october", "22-october", "23-october", "10-november", "14-november", "15-november", "19-december"]);
   });
 
   it("a negative control: 10 November's card as the branch set it fails the same read", () => {

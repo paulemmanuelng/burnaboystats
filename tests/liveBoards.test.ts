@@ -65,12 +65,15 @@ describe("the board's live charts", () => {
 
   it("names the boards allowed to be empty, so that list cannot grow unseen", () => {
     // A floor of 0 is a declaration in scripts/live-artists.mjs, not a
-    // default. These are the live boards carrying it on 25 Sep 2026; adding
-    // one here is a deliberate edit, the same as adding it there.
+    // default. These are the live boards carrying it on 25 Sep 2026, and the five
+    // who joined on 23 Dec 2026; adding one here is a deliberate edit, the same as
+    // adding it there.
     const mayBeEmpty = LIVE_BOARDS.filter((b) => placementFloor(LIVE_REGISTRY[b.slug] ?? { slug: b.slug }) === 0)
       .map((b) => b.slug)
       .sort();
-    expect(mayBeEmpty).toEqual(["black-sherif", "bnxn", "ckay", "olamide", "oxlade", "tiwa-savage"]);
+    expect(mayBeEmpty).toEqual([
+      "adekunle-gold", "amaarae", "black-sherif", "bnxn", "ckay", "moliy", "mr-eazi", "odumodublvck", "olamide", "oxlade", "tiwa-savage",
+    ]);
   });
 
   it("is never Burna Boy's data", () => {

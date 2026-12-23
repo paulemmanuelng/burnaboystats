@@ -247,8 +247,8 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
   const songsStreamed = streaming?.groups.flatMap((g) => g.songs) ?? [];
   const songsRead = songsReadOn(c);
   const onlyAlbums = albums?.rows.filter((r) => r.kind === "album") ?? [];
-  // A compilation or a live album is listed and counted, but the first and
-  // the latest album are studio albums: the ones a reader means.
+  // A compilation, a live album or a mixtape is listed and counted, but the first
+  // and the latest album are studio albums: the ones a reader means.
   const formOf = (title: string) => c.albums?.find((x) => x.title === title)?.form;
   const studioAlbums = onlyAlbums.filter((r) => !formOf(r.title));
   const onlyEps = albums?.rows.filter((r) => r.kind === "ep") ?? [];
@@ -263,7 +263,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
   const dated = (r: { title: string; date: { iso: string } }) => `${quoted(r.title)} (${r.date.iso.slice(0, 4)})`;
   const albumDated = (r: { title: string; date: { iso: string } }) => {
     const form = formOf(r.title);
-    return form ? `${quoted(r.title)} (${r.date.iso.slice(0, 4)}, ${form === "live" ? "a live album" : "a compilation"})` : dated(r);
+    return form ? `${quoted(r.title)} (${r.date.iso.slice(0, 4)}, ${form === "live" ? "a live album" : `a ${form}`})` : dated(r);
   };
   // The songs on screen, for a row that opens with the song's name: those in a
   // series or on a film's soundtrack, and those on the music released with it.
@@ -330,7 +330,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
 
   return {
     hub: [
-      ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born on ${fullDate(c.born.date)} in ${c.born.place}.`),
+      ...ask(`What is ${whose} real name?`, c.born && fullName !== name && `${whose} real name is ${fullName}. ${name} was born ${c.born.date.length === 10 ? "on" : "in"} ${fullDate(c.born.date)} in ${c.born.place}.`),
       ...ask(`How old is ${name}?`, c.born?.date.length === 10 && `${name} is ${ageOn(c.born.date, today)} years old, born on ${fullDate(c.born.date)}.`),
       ...ask(
         `How many awards, albums and shows does ${name} have?`,
@@ -427,6 +427,10 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
           }`,
       ),
       ...ask(
+        `What songs are on ${whose} ${quoted(studioAlbums[0]?.title ?? "")}?`,
+        studioAlbums[0]?.tracklist && `${whose} ${quoted(studioAlbums[0].title)} has ${count(studioAlbums[0].tracklist.songs.length, "song", "songs")}: ${listed(studioAlbums[0].tracklist.songs.map((s) => quoted(s.title)))}.`,
+      ),
+      ...ask(
         `When is ${whose} new album coming out?`,
         next &&
           `${name} had announced no release date by ${fullDate(c.readOn)}. The next album${nth ? `, the ${nth},` : ""} is called ${quoted(next.title)}, the title given at ${next.titled.at} on ${fullDate(next.titled.date)}${
@@ -463,7 +467,8 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
       ),
       ...ask(
         `How many Spotify streams does ${name} have?`,
-        streaming && `${name} has ${streaming.total} Spotify streams across every song ${name} is credited on, as read on ${fullDate(streaming.readOn.iso)}. ${count(streaming.count, "song is", "songs are")} past 100 million.`,
+        // kworb lists fewer songs than an artist is credited on, so its total is a floor.
+        streaming && `${name} has ${streaming.source.name === "Kworb" ? `at least ${streaming.total} Spotify streams, counting the songs Kworb lists for ${name}` : `${streaming.total} Spotify streams across every song ${name} is credited on`}, as read on ${fullDate(streaming.readOn.iso)}. ${count(streaming.count, "song is", "songs are")} past 100 million.`,
       ),
     ],
     timeline: [

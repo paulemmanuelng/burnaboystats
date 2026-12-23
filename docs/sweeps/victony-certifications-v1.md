@@ -2,17 +2,21 @@
 
 **Method:** identical to the rest of this series — a certification counts when it appears in the **issuing body's own register**, never in a press release, a fan tally or a wiki. One plaque per title per country at its **current** tier (a 3× Platinum is one plaque, not three; an upgrade replaces, it does not add). **Lead, co-billed and featured credits all count**; writer and producer credits do not. A register read in full and holding nothing is a **proven zero**; a register that could not be read is a **gap**, never a zero. Swept **21 Aug 2026**; France added **2 Sep 2026** (SNEP certified “Soweto” Or, date de constat 27 Aug 2026 — after this sweep ran, so it is a new award rather than a missed row).
 
-## Total: **24 certifications** across **6 countries**
+## Total: **25 certifications** across **6 countries**
 
 | tier | count |
 |---|---|
 | Diamond | 0 |
-| Platinum | 10 |
+| Platinum | 11 |
 | Gold | 7 |
 | Silver | 7 |
-| **total** | **24** |
+| **total** | **25** |
 
-**Country split:** 🇳🇬 NG 19 · 🇵🇹 PT 1 · 🇺🇸 US 1 · 🇬🇧 UK 1 · 🇪🇸 ES 1 · 🇫🇷 FR 1
+> **23 Dec 2026 — *Outlaw* (EP), 🇳🇬 Platinum, ✓ᴾ** (24 → **25**).
+> TurnTable's own article 1324 (30 June 2024, https://turntablecharts.com/news/1324).
+> No readable state of the register holds a row for it, and it is priced at TCSN's album levels. Counted on the owner's ruling of 14 Nov 2026: TurnTable's own articles count as the body's announcement (mark ✓ᴾ, defined in `README.md`). The other 24 are singles.
+
+**Country split:** 🇳🇬 NG 20 · 🇵🇹 PT 1 · 🇺🇸 US 1 · 🇬🇧 UK 1 · 🇪🇸 ES 1 · 🇫🇷 FR 1
 
 ## Every certification
 
@@ -25,6 +29,7 @@
 | Everything (Victony) | 🇳🇬 NG | TurnTable (TCSN) | Platinum |
 | Golibe (Fola) | 🇳🇬 NG | TurnTable (TCSN) | Platinum |
 | Holy Father | 🇳🇬 NG | TurnTable (TCSN) | Platinum |
+| Outlaw (EP) | 🇳🇬 NG | TurnTable (its own news page, 30 June 2024) | Platinum |
 | Kolomental | 🇳🇬 NG | TurnTable (TCSN) | Platinum |
 | OHEMA | 🇳🇬 NG | TurnTable (TCSN) | Platinum |
 | Apollo | 🇳🇬 NG | TurnTable (TCSN) | Gold |

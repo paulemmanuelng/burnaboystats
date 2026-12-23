@@ -249,6 +249,15 @@ function certificationEvents(): OnThisDayEvent[] {
   return out;
 }
 
+/** A body whose full name and a long category run past the day card's four
+ *  lines goes by its own short name in the headline. The day's page prints the
+ *  full one (`body`), and the card, its body named already, no source line
+ *  (onThisDayShare's cardSource). */
+export const SHORT_BODY: Record<string, string> = {
+  "International Reggae & World Music Awards (IRAWMA)": "IRAWMA",
+  "African Entertainment Awards USA": "AEAUSA",
+};
+
 function awardEvents(): OnThisDayEvent[] {
   const out: OnThisDayEvent[] = [];
   for (const c of ceremonies) {
@@ -259,7 +268,7 @@ function awardEvents(): OnThisDayEvent[] {
         date: n.date,
         year: n.year,
         kind: "award",
-        headline: `${c.name}: ${n.category}`,
+        headline: `${SHORT_BODY[c.name] ?? c.name}: ${n.category}`,
         detail: n.work ? `Won · ${n.work}` : "Won",
         body: c.name,
         href: `/records/awards#body=${encodeURIComponent(c.name)}`,
@@ -355,6 +364,10 @@ function showEvents(): OnThisDayEvent[] {
     ["otherShows", otherShows, (n: string) => `Burna Boy played ${n}`, 42],
     ["concerts", concerts, (n: string) => (n.includes("Burna Boy") ? n : `Burna Boy headlined ${n}`), 48],
   ] as const;
+  // On a day that also holds a night of his own tour, a guest spot or another
+  // bill's festival set gives way to it (23 Dec 2026, when 69 of them joined:
+  // 15 August is Berlin's Waldbühne before 2015's Star Music Trek).
+  const tourDays = new Set(out.map((e) => e.date.slice(5)));
   for (const [data, list, words, rank] of sets) {
     list.forEach((f, index) => {
       // A set that was also a tour date (`tour`, SummerJam 2025) is that
@@ -370,7 +383,7 @@ function showEvents(): OnThisDayEvent[] {
         body: f.location,
         href: "/records/tours/festivals",
         source: { data, index },
-        rank,
+        rank: data === "otherShows" && tourDays.has(f.date.slice(5)) ? 33 : rank,
       });
     });
   }

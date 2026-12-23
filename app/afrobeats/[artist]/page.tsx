@@ -34,7 +34,7 @@ import {
   tierCount,
   type AfroArtist,
   countryMeta,
-  chartCountryMeta,
+  peakBody,
   chartEntries,
   chartTerritories,
   chartNo1s,
@@ -44,12 +44,11 @@ import {
   offRegisterCount,
   certProvenance,
   type Tier,
-  AFROBEATS_LAST_FULL_SWEEP,
   lastVerifiedOn,
   chartPageStamp,
 } from "../../data/afrobeats";
 import { LIVE_CADENCE_ADVERB } from "../../lib/liveChartMeta";
-import { BURNA_REGISTERS_VERIFIED_LONG, registersVerifiedOf } from "../../lib/boardCadence";
+import { BURNA_REGISTERS_VERIFIED_LONG, bothRead, everyRegisterRead, registersVerifiedOf } from "../../lib/boardCadence";
 import { awardLabel, awardRank } from "../../lib/awardName";
 import CertViewSwap from "../../components/CertViewSwap";
 import { CERT_VIEW_PRE_PAINT, CERT_VIEW_PRE_PAINT_CSS, certSwap } from "../../lib/certViewPrepaint";
@@ -120,13 +119,8 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
   const offRegister = offRegisterPhrase(a);
   const hold = offRegisterHold(a);
   // "Re-read at every register" dates from the last FULL sweep, not from
-  // verifiedOn, which a partial read moves (debug pass, 3 Oct 2026).
-  const fullSweepLong = new Date(`${AFROBEATS_LAST_FULL_SWEEP}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  // verifiedOn, which a partial read moves (debug pass, 3 Oct 2026); an artist
+  // who joined since has a day of their own (lib/boardCadence, 23 Dec 2026).
   // The page prints both dates, so each says which event it is: the artist's
   // own registers ("Tyla's registers last verified 7 October 2026") and the
   // board's full sweep ("the last full board sweep re-read every register on
@@ -142,14 +136,13 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
   // under "re-read at every register on 2 October" (debug pass, 5 Oct 2026).
   // A later logged read of one of the artist's own registers follows it.
   const registersVerified = registersVerifiedOf(a);
-  const fullSweepSentence = `the last full board sweep re-read every register on ${fullSweepLong}`;
   const rival = opponentOf(a);
   // Which register and which platform a reader is about to open. Both derived:
   // "and more" only appears when there genuinely is more than one.
-  // chartCountryMeta, not countryMeta: this note names the chart bodies a
+  // peakBody, not countryMeta: this note names the chart bodies a
   // reader is about to open, and countryMeta answers with the CERTIFYING body —
   // so it named RIAA, BPI and BVMI as the sources of chart peaks.
-  const bodies = topBody(a.charts.flatMap((r) => r.entries), (c) => chartCountryMeta(c).body);
+  const bodies = topBody(a.charts.flatMap((r) => r.entries), (_, e) => peakBody(e));
   const chartsNote = andMore(bodies.top, bodies.total);
   const plats = live ? topPlatform(live.platformTotals) : { total: 0 };
   const liveNote = andMore(plats.top, plats.total);
@@ -679,8 +672,8 @@ export default async function AfroArtistPage({ params }: { params: Promise<{ art
               was. */}
           {scoped((_x, v) => (viewKey(v) === "all" ? null : <>Every certification held: the switches above do not narrow this pair.{" "}</>))}
           {rival.isBurna
-            ? `Burna Boy's registers were last verified ${BURNA_REGISTERS_VERIFIED_LONG}; ${fullSweepSentence}.`
-            : `Both are read at source; ${fullSweepSentence}.`}{" "}
+            ? `Burna Boy's registers were last verified ${BURNA_REGISTERS_VERIFIED_LONG}; ${everyRegisterRead(a)}.`
+            : bothRead(a, rival)}{" "}
           <Link href={rival.href}>{rival.name}&apos;s page ↗</Link>
         </p>
         {/* Every head-to-head page this artist is on, by its own URL — the

@@ -10,10 +10,24 @@ import type { SearchDoc } from "./searchIndex";
 
 export const generatedDocs: SearchDoc[] = [
   {
+    "title": "3Music Awards",
+    "path": "/records/awards#body=3Music%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 4 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
     "title": "4Syte TV Music Video Awards",
     "path": "/records/awards#body=4Syte%20TV%20Music%20Video%20Awards",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "2 wins from 3 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -27,7 +41,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Africa Arts and Entertainment Awards (AAEA)",
     "path": "/records/awards#body=Africa%20Arts%20and%20Entertainment%20Awards%20(AAEA)",
     "section": "Awards",
-    "description": "1 win from 1 nomination.",
+    "description": "1 win from 3 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -41,7 +55,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "African Entertainment Awards USA",
     "path": "/records/awards#body=African%20Entertainment%20Awards%20USA",
     "section": "Awards",
-    "description": "3 wins from 10 nominations.",
+    "description": "5 wins from 35 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -55,7 +69,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "African Muzik Magazine Awards (AFRIMMA)",
     "path": "/records/awards#body=African%20Muzik%20Magazine%20Awards%20(AFRIMMA)",
     "section": "Awards",
-    "description": "8 wins from 23 nominations.",
+    "description": "8 wins from 40 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -69,7 +83,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "All Africa Music Awards (AFRIMA)",
     "path": "/records/awards#body=All%20Africa%20Music%20Awards%20(AFRIMA)",
     "section": "Awards",
-    "description": "7 wins from 17 nominations.",
+    "description": "7 wins from 24 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -82,6 +96,20 @@ export const generatedDocs: SearchDoc[] = [
   {
     "title": "American Music Awards",
     "path": "/records/awards#body=American%20Music%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 3 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "BEN TV Awards",
+    "path": "/records/awards#body=BEN%20TV%20Awards",
     "section": "Awards",
     "description": "0 wins from 3 nominations.",
     "keywords": [
@@ -111,7 +139,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "BET Hip Hop Awards",
     "path": "/records/awards#body=BET%20Hip%20Hop%20Awards",
     "section": "Awards",
-    "description": "0 wins from 7 nominations.",
+    "description": "0 wins from 8 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -167,7 +195,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "BreakTudo Awards",
     "path": "/records/awards#body=BreakTudo%20Awards",
     "section": "Awards",
-    "description": "0 wins from 3 nominations.",
+    "description": "0 wins from 7 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -182,6 +210,20 @@ export const generatedDocs: SearchDoc[] = [
     "path": "/records/awards#body=BRIT%20Awards",
     "section": "Awards",
     "description": "0 wins from 5 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Cameroon International Music Festival Awards",
+    "path": "/records/awards#body=Cameroon%20International%20Music%20Festival%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -210,6 +252,34 @@ export const generatedDocs: SearchDoc[] = [
     "path": "/records/awards#body=Channel%20O%20Africa%20Music%20Video%20Awards",
     "section": "Awards",
     "description": "0 wins from 3 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "City People Entertainment Awards",
+    "path": "/records/awards#body=City%20People%20Entertainment%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 3 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "City People Music Awards",
+    "path": "/records/awards#body=City%20People%20Music%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 8 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -251,7 +321,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Ghana Entertainment Awards USA",
     "path": "/records/awards#body=Ghana%20Entertainment%20Awards%20USA",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "2 wins from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -265,7 +335,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Ghana Music Awards",
     "path": "/records/awards#body=Ghana%20Music%20Awards",
     "section": "Awards",
-    "description": "3 wins from 4 nominations.",
+    "description": "3 wins from 8 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Ghana Music Awards Europe",
+    "path": "/records/awards#body=Ghana%20Music%20Awards%20Europe",
+    "section": "Awards",
+    "description": "1 win from 3 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -279,7 +363,35 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Ghana Music Awards UK",
     "path": "/records/awards#body=Ghana%20Music%20Awards%20UK",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "2 wins from 3 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Ghana Music Awards USA",
+    "path": "/records/awards#body=Ghana%20Music%20Awards%20USA",
+    "section": "Awards",
+    "description": "1 win from 1 nomination.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Global Awards",
+    "path": "/records/awards#body=Global%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -293,7 +405,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Global Music Awards Africa",
     "path": "/records/awards#body=Global%20Music%20Awards%20Africa",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "1 win from 9 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -335,7 +447,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "iHeartRadio Music Awards",
     "path": "/records/awards#body=iHeartRadio%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 3 nominations.",
+    "description": "1 win from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -349,7 +461,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "International Reggae & World Music Awards (IRAWMA)",
     "path": "/records/awards#body=International%20Reggae%20%26%20World%20Music%20Awards%20(IRAWMA)",
     "section": "Awards",
-    "description": "3 wins from 6 nominations.",
+    "description": "6 wins from 8 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -377,7 +489,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Metro FM Music Awards",
     "path": "/records/awards#body=Metro%20FM%20Music%20Awards",
     "section": "Awards",
-    "description": "3 wins from 3 nominations.",
+    "description": "4 wins from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -391,7 +503,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "MOBO Awards",
     "path": "/records/awards#body=MOBO%20Awards",
     "section": "Awards",
-    "description": "3 wins from 5 nominations.",
+    "description": "3 wins from 6 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -405,7 +517,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "MTN Liberia Music Awards",
     "path": "/records/awards#body=MTN%20Liberia%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "1 win from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -419,7 +531,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "MTV Africa Music Awards",
     "path": "/records/awards#body=MTV%20Africa%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 4 nominations.",
+    "description": "1 win from 10 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -447,7 +559,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "MTV Video Music Awards",
     "path": "/records/awards#body=MTV%20Video%20Music%20Awards",
     "section": "Awards",
-    "description": "0 wins from 4 nominations.",
+    "description": "0 wins from 6 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Muzikol Music Awards",
+    "path": "/records/awards#body=Muzikol%20Music%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 6 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -461,7 +587,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "NAACP Image Awards",
     "path": "/records/awards#body=NAACP%20Image%20Awards",
     "section": "Awards",
-    "description": "0 wins from 7 nominations.",
+    "description": "0 wins from 9 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -475,7 +601,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "NET Honours",
     "path": "/records/awards#body=NET%20Honours",
     "section": "Awards",
-    "description": "0 wins from 3 nominations.",
+    "description": "1 win from 11 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -503,7 +629,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Nigeria Entertainment Awards",
     "path": "/records/awards#body=Nigeria%20Entertainment%20Awards",
     "section": "Awards",
-    "description": "3 wins from 5 nominations.",
+    "description": "2 wins from 10 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Nigeria Music Video Awards",
+    "path": "/records/awards#body=Nigeria%20Music%20Video%20Awards",
+    "section": "Awards",
+    "description": "1 win from 6 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -545,7 +685,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "NRJ Music Awards",
     "path": "/records/awards#body=NRJ%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 1 nomination.",
+    "description": "1 win from 2 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -615,7 +755,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Soul Train Awards",
     "path": "/records/awards#body=Soul%20Train%20Awards",
     "section": "Awards",
-    "description": "0 wins from 4 nominations.",
+    "description": "0 wins from 8 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -629,7 +769,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Soundcity MVP Awards Festival",
     "path": "/records/awards#body=Soundcity%20MVP%20Awards%20Festival",
     "section": "Awards",
-    "description": "8 wins from 19 nominations.",
+    "description": "8 wins from 23 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -643,7 +783,63 @@ export const generatedDocs: SearchDoc[] = [
     "title": "South African Hip Hop Awards",
     "path": "/records/awards#body=South%20African%20Hip%20Hop%20Awards",
     "section": "Awards",
-    "description": "0 wins from 3 nominations.",
+    "description": "0 wins from 4 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "STARQT Awards",
+    "path": "/records/awards#body=STARQT%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Tanzania Music Awards",
+    "path": "/records/awards#body=Tanzania%20Music%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "That Grape Juice End of Year Awards",
+    "path": "/records/awards#body=That%20Grape%20Juice%20End%20of%20Year%20Awards",
+    "section": "Awards",
+    "description": "1 win from 6 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "The Beatz Awards",
+    "path": "/records/awards#body=The%20Beatz%20Awards",
+    "section": "Awards",
+    "description": "0 wins from 4 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -657,7 +853,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "The Future Awards Africa",
     "path": "/records/awards#body=The%20Future%20Awards%20Africa",
     "section": "Awards",
-    "description": "2 wins from 2 nominations.",
+    "description": "2 wins from 3 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -671,7 +867,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "The Headies",
     "path": "/records/awards#body=The%20Headies",
     "section": "Awards",
-    "description": "10 wins from 34 nominations.",
+    "description": "10 wins from 46 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "tooXclusive Awards",
+    "path": "/records/awards#body=tooXclusive%20Awards",
+    "section": "Awards",
+    "description": "4 wins from 9 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -685,7 +895,21 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Trace Awards",
     "path": "/records/awards#body=Trace%20Awards",
     "section": "Awards",
-    "description": "1 win from 6 nominations.",
+    "description": "1 win from 11 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "TurnTable Music Awards",
+    "path": "/records/awards#body=TurnTable%20Music%20Awards",
+    "section": "Awards",
+    "description": "1 win from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -699,7 +923,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Uganda HiPipo Music Awards",
     "path": "/records/awards#body=Uganda%20HiPipo%20Music%20Awards",
     "section": "Awards",
-    "description": "0 wins from 2 nominations.",
+    "description": "0 wins from 5 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -713,7 +937,35 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Urban Music Awards",
     "path": "/records/awards#body=Urban%20Music%20Awards",
     "section": "Awards",
-    "description": "1 win from 2 nominations.",
+    "description": "0 wins from 4 nominations.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Urban Music Awards South Africa",
+    "path": "/records/awards#body=Urban%20Music%20Awards%20South%20Africa",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Xtreem Awards (Kenya)",
+    "path": "/records/awards#body=Xtreem%20Awards%20(Kenya)",
+    "section": "Awards",
+    "description": "0 wins from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -963,6 +1215,40 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "Burna Boy vs Adekunle Gold",
+    "path": "/compare/burna-boy-vs-adekunle-gold",
+    "section": "Compare",
+    "description": "Burna Boy against Adekunle Gold by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "adekunle gold",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Amaarae",
+    "path": "/compare/burna-boy-vs-amaarae",
+    "section": "Compare",
+    "description": "Burna Boy against Amaarae by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "amaarae",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
     "title": "Burna Boy vs Asake",
     "path": "/compare/burna-boy-vs-asake",
     "section": "Compare",
@@ -1089,6 +1375,57 @@ export const generatedDocs: SearchDoc[] = [
     "keywords": [
       "burna boy",
       "kizz daniel",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs MOLIY",
+    "path": "/compare/burna-boy-vs-moliy",
+    "section": "Compare",
+    "description": "Burna Boy against MOLIY by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "moliy",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Mr Eazi",
+    "path": "/compare/burna-boy-vs-mr-eazi",
+    "section": "Compare",
+    "description": "Burna Boy against Mr Eazi by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "mr eazi",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs ODUMODUBLVCK",
+    "path": "/compare/burna-boy-vs-odumodublvck",
+    "section": "Compare",
+    "description": "Burna Boy against ODUMODUBLVCK by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "odumodublvck",
       "vs",
       "versus",
       "compare",
@@ -2240,9 +2577,19 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 1 December",
     "path": "/on-this-day/1-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 1 December, 2023.",
+    "description": "3 Burna Boy milestones dated 1 December, 2018–2023.",
     "keywords": [
       "december 1"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 1 January",
+    "path": "/on-this-day/1-january",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 1 January, 2023.",
+    "keywords": [
+      "january 1"
     ],
     "generated": true
   },
@@ -2267,10 +2614,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 1 October",
+    "path": "/on-this-day/1-october",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 1 October, 2016.",
+    "keywords": [
+      "october 1"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 1 September",
     "path": "/on-this-day/1-september",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 1 September, 2023.",
+    "description": "2 Burna Boy milestones dated 1 September, 2016–2023.",
     "keywords": [
       "september 1"
     ],
@@ -2280,7 +2637,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 10 August",
     "path": "/on-this-day/10-august",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 10 August, 2026.",
+    "description": "2 Burna Boy milestones dated 10 August, 2013–2026.",
     "keywords": [
       "august 10"
     ],
@@ -2319,6 +2676,26 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 10 July",
+    "path": "/on-this-day/10-july",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 10 July, 2017.",
+    "keywords": [
+      "july 10"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 10 June",
+    "path": "/on-this-day/10-june",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 10 June, 2022.",
+    "keywords": [
+      "june 10"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 10 November",
     "path": "/on-this-day/10-november",
     "section": "On this day",
@@ -2327,6 +2704,16 @@ export const generatedDocs: SearchDoc[] = [
       "november 10",
       "accor arena",
       "paris"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 10 October",
+    "path": "/on-this-day/10-october",
+    "section": "On this day",
+    "description": "2 Burna Boy milestones dated 10 October, 2015–2020.",
+    "keywords": [
+      "october 10"
     ],
     "generated": true
   },
@@ -2376,7 +2763,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 11 July",
     "path": "/on-this-day/11-july",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 11 July, 2024–2026.",
+    "description": "4 Burna Boy milestones dated 11 July, 2024–2026.",
     "keywords": [
       "july 11"
     ],
@@ -2386,7 +2773,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 11 March",
     "path": "/on-this-day/11-march",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 11 March, 2024.",
+    "description": "2 Burna Boy milestones dated 11 March, 2012–2024.",
     "keywords": [
       "march 11",
       "amalie arena",
@@ -2401,6 +2788,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 11 October, 2025.",
     "keywords": [
       "october 11"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 11 September",
+    "path": "/on-this-day/11-september",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 11 September, 2022.",
+    "keywords": [
+      "september 11"
     ],
     "generated": true
   },
@@ -2420,7 +2817,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 12 August",
     "path": "/on-this-day/12-august",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 12 August, 2013.",
+    "description": "2 Burna Boy milestones dated 12 August, 2013–2022.",
     "keywords": [
       "august 12"
     ],
@@ -2487,6 +2884,26 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 13 August",
+    "path": "/on-this-day/13-august",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 13 August, 2022.",
+    "keywords": [
+      "august 13"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 13 July",
+    "path": "/on-this-day/13-july",
+    "section": "On this day",
+    "description": "2 Burna Boy milestones dated 13 July, 2022–2025.",
+    "keywords": [
+      "july 13"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 13 June",
     "path": "/on-this-day/13-june",
     "section": "On this day",
@@ -2522,7 +2939,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 14 April",
     "path": "/on-this-day/14-april",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 14 April, 2022.",
+    "description": "3 Burna Boy milestones dated 14 April, 2019–2022.",
     "keywords": [
       "april 14",
       "ziggo dome",
@@ -2537,6 +2954,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "2 Burna Boy milestones dated 14 August, 2020–2026.",
     "keywords": [
       "august 14"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 14 December",
+    "path": "/on-this-day/14-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 14 December, 2018.",
+    "keywords": [
+      "december 14"
     ],
     "generated": true
   },
@@ -2563,10 +2990,40 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 14 November",
+    "path": "/on-this-day/14-november",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 14 November, 2015.",
+    "keywords": [
+      "november 14"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 14 September",
+    "path": "/on-this-day/14-september",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 14 September, 2013.",
+    "keywords": [
+      "september 14"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 15 April",
+    "path": "/on-this-day/15-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 15 April, 2017.",
+    "keywords": [
+      "april 15"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 15 August",
     "path": "/on-this-day/15-august",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 15 August, 2019–2025.",
+    "description": "3 Burna Boy milestones dated 15 August, 2015–2025.",
     "keywords": [
       "august 15",
       "waldbühne",
@@ -2580,7 +3037,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 15 December",
     "path": "/on-this-day/15-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 15 December, 2025.",
+    "description": "2 Burna Boy milestones dated 15 December, 2019–2025.",
     "keywords": [
       "december 15",
       "bell centre",
@@ -2624,7 +3081,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 15 November",
     "path": "/on-this-day/15-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 15 November, 2019.",
+    "description": "2 Burna Boy milestones dated 15 November, 2013–2019.",
     "keywords": [
       "november 15"
     ],
@@ -2655,6 +3112,16 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 16 December",
+    "path": "/on-this-day/16-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 16 December, 2018.",
+    "keywords": [
+      "december 16"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 16 January",
     "path": "/on-this-day/16-january",
     "section": "On this day",
@@ -2680,7 +3147,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 16 November",
     "path": "/on-this-day/16-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 16 November, 2025.",
+    "description": "2 Burna Boy milestones dated 16 November, 2018–2025.",
     "keywords": [
       "november 16",
       "climate pledge arena",
@@ -2774,7 +3241,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 17 November",
     "path": "/on-this-day/17-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 17 November, 2023.",
+    "description": "2 Burna Boy milestones dated 17 November, 2018–2023.",
     "keywords": [
       "november 17",
       "toyota center",
@@ -2810,7 +3277,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 December",
     "path": "/on-this-day/18-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 18 December, 2025.",
+    "description": "3 Burna Boy milestones dated 18 December, 2013–2025.",
     "keywords": [
       "december 18",
       "scotiabank arena",
@@ -2822,7 +3289,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 July",
     "path": "/on-this-day/18-july",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 18 July, 2024.",
+    "description": "2 Burna Boy milestones dated 18 July, 2015–2024.",
     "keywords": [
       "july 18"
     ],
@@ -2864,7 +3331,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 18 November",
     "path": "/on-this-day/18-november",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 18 November, 2023–2025.",
+    "description": "3 Burna Boy milestones dated 18 November, 2022–2025.",
     "keywords": [
       "november 18",
       "oakland arena",
@@ -2897,10 +3364,30 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 19 April",
+    "path": "/on-this-day/19-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 19 April, 2013.",
+    "keywords": [
+      "april 19"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 19 August",
+    "path": "/on-this-day/19-august",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 19 August, 2023.",
+    "keywords": [
+      "august 19"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 19 December",
     "path": "/on-this-day/19-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 19 December, 2025.",
+    "description": "3 Burna Boy milestones dated 19 December, 2024–2026.",
     "keywords": [
       "december 19"
     ],
@@ -2920,7 +3407,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 19 May",
     "path": "/on-this-day/19-may",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 19 May, 2022.",
+    "description": "2 Burna Boy milestones dated 19 May, 2017–2022.",
     "keywords": [
       "may 19"
     ],
@@ -2939,10 +3426,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 19 October",
+    "path": "/on-this-day/19-october",
+    "section": "On this day",
+    "description": "2 Burna Boy milestones dated 19 October, 2013–2019.",
+    "keywords": [
+      "october 19"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 2 April",
     "path": "/on-this-day/2-april",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 2 April, 2026.",
+    "description": "2 Burna Boy milestones dated 2 April, 2023–2026.",
     "keywords": [
       "april 2"
     ],
@@ -2955,6 +3452,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 2 August, 2025.",
     "keywords": [
       "august 2"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 2 December",
+    "path": "/on-this-day/2-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 2 December, 2017.",
+    "keywords": [
+      "december 2"
     ],
     "generated": true
   },
@@ -3013,6 +3520,36 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 20 April",
+    "path": "/on-this-day/20-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 April, 2014.",
+    "keywords": [
+      "april 20"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 20 December",
+    "path": "/on-this-day/20-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 December, 2019.",
+    "keywords": [
+      "december 20"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 20 February",
+    "path": "/on-this-day/20-february",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 February, 2016.",
+    "keywords": [
+      "february 20"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 20 January",
     "path": "/on-this-day/20-january",
     "section": "On this day",
@@ -3021,6 +3558,30 @@ export const generatedDocs: SearchDoc[] = [
       "january 20",
       "hallenstadion",
       "zurich"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 20 March",
+    "path": "/on-this-day/20-march",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 March, 2022.",
+    "keywords": [
+      "march 20",
+      "ao arena",
+      "manchester"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 20 May",
+    "path": "/on-this-day/20-may",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 20 May, 2023.",
+    "keywords": [
+      "may 20",
+      "paris la défense arena",
+      "paris"
     ],
     "generated": true
   },
@@ -3038,7 +3599,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 20 October",
     "path": "/on-this-day/20-october",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 20 October, 2019–2025.",
+    "description": "4 Burna Boy milestones dated 20 October, 2012–2025.",
     "keywords": [
       "october 20",
       "brisbane entertainment centre",
@@ -3076,7 +3637,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 21 August",
     "path": "/on-this-day/21-august",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 21 August, 2026.",
+    "description": "2 Burna Boy milestones dated 21 August, 2022–2026.",
     "keywords": [
       "august 21"
     ],
@@ -3117,6 +3678,28 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 21 March",
+    "path": "/on-this-day/21-march",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 21 March, 2022.",
+    "keywords": [
+      "march 21",
+      "accor arena",
+      "paris"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 21 May",
+    "path": "/on-this-day/21-may",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 21 May, 2026.",
+    "keywords": [
+      "may 21"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 21 October",
     "path": "/on-this-day/21-october",
     "section": "On this day",
@@ -3150,7 +3733,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 22 December",
     "path": "/on-this-day/22-december",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 22 December, 2016–2023.",
+    "description": "4 Burna Boy milestones dated 22 December, 2016–2024.",
     "keywords": [
       "december 22"
     ],
@@ -3172,7 +3755,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 22 March",
     "path": "/on-this-day/22-march",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 22 March, 2019.",
+    "description": "3 Burna Boy milestones dated 22 March, 2019–2024.",
     "keywords": [
       "march 22"
     ],
@@ -3194,7 +3777,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 22 October",
     "path": "/on-this-day/22-october",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 22 October, 2026.",
+    "description": "3 Burna Boy milestones dated 22 October, 2016–2026.",
     "keywords": [
       "october 22"
     ],
@@ -3214,7 +3797,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 23 December",
     "path": "/on-this-day/23-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 23 December, 2021.",
+    "description": "2 Burna Boy milestones dated 23 December, 2021.",
     "keywords": [
       "december 23"
     ],
@@ -3224,7 +3807,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 23 January",
     "path": "/on-this-day/23-january",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 23 January, 2025–2026.",
+    "description": "4 Burna Boy milestones dated 23 January, 2025–2026.",
     "keywords": [
       "january 23",
       "ing arena",
@@ -3275,10 +3858,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 24 December",
+    "path": "/on-this-day/24-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 24 December, 2012.",
+    "keywords": [
+      "december 24"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 24 February",
     "path": "/on-this-day/24-february",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 24 February, 2024.",
+    "description": "2 Burna Boy milestones dated 24 February, 2013–2024.",
     "keywords": [
       "february 24",
       "scotiabank arena",
@@ -3295,6 +3888,16 @@ export const generatedDocs: SearchDoc[] = [
       "july 24",
       "toyota center",
       "houston"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 24 March",
+    "path": "/on-this-day/24-march",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 24 March, 2019.",
+    "keywords": [
+      "march 24"
     ],
     "generated": true
   },
@@ -3327,12 +3930,32 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 25 April",
+    "path": "/on-this-day/25-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 25 April, 2015.",
+    "keywords": [
+      "april 25"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 25 August",
     "path": "/on-this-day/25-august",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 25 August, 2023.",
+    "description": "2 Burna Boy milestones dated 25 August, 2012–2023.",
     "keywords": [
       "august 25"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 25 December",
+    "path": "/on-this-day/25-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 25 December, 2019.",
+    "keywords": [
+      "december 25"
     ],
     "generated": true
   },
@@ -3345,6 +3968,26 @@ export const generatedDocs: SearchDoc[] = [
       "february 25",
       "scotiabank arena",
       "toronto"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 25 January",
+    "path": "/on-this-day/25-january",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 25 January, 2018.",
+    "keywords": [
+      "january 25"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 25 June",
+    "path": "/on-this-day/25-june",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 25 June, 2022.",
+    "keywords": [
+      "june 25"
     ],
     "generated": true
   },
@@ -3396,7 +4039,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 26 December",
     "path": "/on-this-day/26-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 26 December, 2024.",
+    "description": "2 Burna Boy milestones dated 26 December, 2018–2024.",
     "keywords": [
       "december 26"
     ],
@@ -3423,12 +4066,32 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 26 November",
+    "path": "/on-this-day/26-november",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 26 November, 2016.",
+    "keywords": [
+      "november 26"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 26 October",
     "path": "/on-this-day/26-october",
     "section": "On this day",
     "description": "1 Burna Boy milestone dated 26 October, 2023.",
     "keywords": [
       "october 26"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 26 September",
+    "path": "/on-this-day/26-september",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 26 September, 2021.",
+    "keywords": [
+      "september 26"
     ],
     "generated": true
   },
@@ -3458,7 +4121,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 27 December",
     "path": "/on-this-day/27-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 27 December, 2021.",
+    "description": "5 Burna Boy milestones dated 27 December, 2015–2023.",
     "keywords": [
       "december 27",
       "eko convention centre",
@@ -3485,6 +4148,38 @@ export const generatedDocs: SearchDoc[] = [
       "july 27",
       "the pavilion at toyota music factory",
       "irving"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 27 March",
+    "path": "/on-this-day/27-march",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 27 March, 2021.",
+    "keywords": [
+      "march 27"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 27 May",
+    "path": "/on-this-day/27-may",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 27 May, 2023.",
+    "keywords": [
+      "may 27"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 27 November",
+    "path": "/on-this-day/27-november",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 27 November, 2021.",
+    "keywords": [
+      "november 27",
+      "barclays arena",
+      "hamburg"
     ],
     "generated": true
   },
@@ -3526,7 +4221,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 28 February",
     "path": "/on-this-day/28-february",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 28 February, 2024.",
+    "description": "2 Burna Boy milestones dated 28 February, 2015–2024.",
     "keywords": [
       "february 28",
       "bell centre",
@@ -3555,14 +4250,34 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 29 April",
+    "path": "/on-this-day/29-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 29 April, 2024.",
+    "keywords": [
+      "april 29"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 29 August",
     "path": "/on-this-day/29-august",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 29 August, 2019.",
+    "description": "2 Burna Boy milestones dated 29 August, 2015–2019.",
     "keywords": [
       "august 29",
       "the wiltern",
       "los angeles"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 29 December",
+    "path": "/on-this-day/29-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 29 December, 2022.",
+    "keywords": [
+      "december 29"
     ],
     "generated": true
   },
@@ -3604,7 +4319,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 29 June",
     "path": "/on-this-day/29-june",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 29 June, 2024.",
+    "description": "4 Burna Boy milestones dated 29 June, 2019–2024.",
     "keywords": [
       "june 29",
       "london stadium",
@@ -3639,6 +4354,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 29 September, 2026.",
     "keywords": [
       "september 29"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 3 April",
+    "path": "/on-this-day/3-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 3 April, 2013.",
+    "keywords": [
+      "april 3"
     ],
     "generated": true
   },
@@ -3710,7 +4435,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 3 November",
     "path": "/on-this-day/3-november",
     "section": "On this day",
-    "description": "4 Burna Boy milestones dated 3 November, 2019–2023.",
+    "description": "5 Burna Boy milestones dated 3 November, 2013–2023.",
     "keywords": [
       "november 3",
       "bmo stadium",
@@ -3721,12 +4446,32 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 3 October",
+    "path": "/on-this-day/3-october",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 3 October, 2021.",
+    "keywords": [
+      "october 3"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 3 September",
     "path": "/on-this-day/3-september",
     "section": "On this day",
     "description": "1 Burna Boy milestone dated 3 September, 2026.",
     "keywords": [
       "september 3"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 30 April",
+    "path": "/on-this-day/30-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 30 April, 2016.",
+    "keywords": [
+      "april 30"
     ],
     "generated": true
   },
@@ -3746,7 +4491,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 30 June",
     "path": "/on-this-day/30-june",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 30 June, 2026.",
+    "description": "3 Burna Boy milestones dated 30 June, 2019–2026.",
     "keywords": [
       "june 30"
     ],
@@ -3756,7 +4501,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 30 May",
     "path": "/on-this-day/30-may",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 30 May, 2018.",
+    "description": "2 Burna Boy milestones dated 30 May, 2014–2018.",
     "keywords": [
       "may 30",
       "howard theatre",
@@ -3768,7 +4513,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 30 November",
     "path": "/on-this-day/30-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 30 November, 2022.",
+    "description": "3 Burna Boy milestones dated 30 November, 2012–2022.",
     "keywords": [
       "november 30",
       "hallenstadion",
@@ -3790,7 +4535,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 31 December",
     "path": "/on-this-day/31-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 31 December, 2017.",
+    "description": "3 Burna Boy milestones dated 31 December, 2012–2024.",
     "keywords": [
       "december 31"
     ],
@@ -3831,6 +4576,36 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 31 October",
+    "path": "/on-this-day/31-october",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 31 October, 2021.",
+    "keywords": [
+      "october 31"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 4 April",
+    "path": "/on-this-day/4-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 4 April, 2015.",
+    "keywords": [
+      "april 4"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 4 August",
+    "path": "/on-this-day/4-august",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 4 August, 2023.",
+    "keywords": [
+      "august 4"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 4 March",
     "path": "/on-this-day/4-march",
     "section": "On this day",
@@ -3844,11 +4619,23 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 4 September",
     "path": "/on-this-day/4-september",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 4 September, 2019.",
+    "description": "2 Burna Boy milestones dated 4 September, 2019–2022.",
     "keywords": [
       "september 4",
       "summit",
       "denver"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 5 April",
+    "path": "/on-this-day/5-april",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 5 April, 2019.",
+    "keywords": [
+      "april 5",
+      "apollo theater",
+      "new york"
     ],
     "generated": true
   },
@@ -3897,10 +4684,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 5 October",
+    "path": "/on-this-day/5-october",
+    "section": "On this day",
+    "description": "2 Burna Boy milestones dated 5 October, 2019.",
+    "keywords": [
+      "october 5"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 6 December",
     "path": "/on-this-day/6-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 6 December, 2025.",
+    "description": "2 Burna Boy milestones dated 6 December, 2018–2025.",
     "keywords": [
       "december 6",
       "ubs arena",
@@ -3934,7 +4731,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 6 May",
     "path": "/on-this-day/6-may",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 6 May, 2021.",
+    "description": "2 Burna Boy milestones dated 6 May, 2017–2021.",
     "keywords": [
       "may 6"
     ],
@@ -3944,9 +4741,11 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 6 November",
     "path": "/on-this-day/6-november",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 6 November, 2019.",
+    "description": "2 Burna Boy milestones dated 6 November, 2019–2021.",
     "keywords": [
       "november 6",
+      "hovet",
+      "stockholm",
       "albert hall",
       "manchester"
     ],
@@ -3966,7 +4765,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 6 September",
     "path": "/on-this-day/6-september",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 6 September, 2025.",
+    "description": "2 Burna Boy milestones dated 6 September, 2014–2025.",
     "keywords": [
       "september 6"
     ],
@@ -3979,6 +4778,16 @@ export const generatedDocs: SearchDoc[] = [
     "description": "1 Burna Boy milestone dated 7 April, 2023.",
     "keywords": [
       "april 7"
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 7 December",
+    "path": "/on-this-day/7-december",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 7 December, 2019.",
+    "keywords": [
+      "december 7"
     ],
     "generated": true
   },
@@ -4003,6 +4812,16 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 7 June",
+    "path": "/on-this-day/7-june",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 7 June, 2014.",
+    "keywords": [
+      "june 7"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 7 March",
     "path": "/on-this-day/7-march",
     "section": "On this day",
@@ -4011,6 +4830,16 @@ export const generatedDocs: SearchDoc[] = [
       "march 7",
       "capital one arena",
       "washington, d.c."
+    ],
+    "generated": true
+  },
+  {
+    "title": "On this day: 7 May",
+    "path": "/on-this-day/7-may",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 7 May, 2023.",
+    "keywords": [
+      "may 7"
     ],
     "generated": true
   },
@@ -4030,7 +4859,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 7 October",
     "path": "/on-this-day/7-october",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 7 October, 2018–2021.",
+    "description": "3 Burna Boy milestones dated 7 October, 2018–2021.",
     "keywords": [
       "october 7",
       "o2 academy brixton",
@@ -4042,7 +4871,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 7 September",
     "path": "/on-this-day/7-september",
     "section": "On this day",
-    "description": "2 Burna Boy milestones dated 7 September, 2020–2023.",
+    "description": "3 Burna Boy milestones dated 7 September, 2020–2024.",
     "keywords": [
       "september 7"
     ],
@@ -4064,7 +4893,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 8 December",
     "path": "/on-this-day/8-december",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 8 December, 2022–2025.",
+    "description": "4 Burna Boy milestones dated 8 December, 2018–2025.",
     "keywords": [
       "december 8",
       "state farm arena",
@@ -4330,7 +5159,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Be Honest",
     "path": "/records/charts#song=Be%20Honest",
     "section": "Release",
-    "description": "Jorja Smith ft. Burna Boy — 6 certifications · 7 chart entries.",
+    "description": "Jorja Smith ft. Burna Boy — 6 certifications · 8 chart entries.",
     "keywords": [
       "jorja",
       "smith",
@@ -4346,6 +5175,17 @@ export const generatedDocs: SearchDoc[] = [
     "path": "/records/charts#song=Big%207",
     "section": "Release",
     "description": "1 certification · 2 chart entries.",
+    "keywords": [
+      "song",
+      "release"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Bigger",
+    "path": "/music/bigger",
+    "section": "Release",
+    "description": "1 chart entry.",
     "keywords": [
       "song",
       "release"
@@ -4418,7 +5258,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Cheat on Me",
     "path": "/records/charts#song=Cheat%20on%20Me",
     "section": "Release",
-    "description": "feat. Dave — 2 certifications · 7 chart entries.",
+    "description": "feat. Dave — 2 certifications · 8 chart entries.",
     "keywords": [
       "feat",
       "dave",
@@ -4502,7 +5342,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Dai Dai",
     "path": "/records/charts#song=Dai%20Dai",
     "section": "Release",
-    "description": "Shakira & Burna Boy — 20 certifications · 70 chart entries.",
+    "description": "Shakira & Burna Boy — 21 certifications · 70 chart entries.",
     "keywords": [
       "shakira",
       "burna",
@@ -4587,7 +5427,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Donne-moi l'accord",
     "path": "/certifications#release=Donne-moi%20l'accord",
     "section": "Release",
-    "description": "Dadju ft. Burna Boy — 1 certification.",
+    "description": "Dadju ft. Burna Boy — 1 certification · 1 chart entry.",
     "keywords": [
       "dadju",
       "burna",
@@ -4630,7 +5470,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "For My Hand",
     "path": "/records/charts#song=For%20My%20Hand",
     "section": "Release",
-    "description": "feat. Ed Sheeran — 10 certifications · 12 chart entries.",
+    "description": "feat. Ed Sheeran — 10 certifications · 13 chart entries.",
     "keywords": [
       "feat",
       "sheeran",
@@ -4716,6 +5556,22 @@ export const generatedDocs: SearchDoc[] = [
       "feat",
       "jorja",
       "smith",
+      "song",
+      "release"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Hello",
+    "path": "/music/hello",
+    "section": "Release",
+    "description": "No Limit, Tiakola, Burna Boy & Skread — 1 chart entry.",
+    "keywords": [
+      "limit",
+      "tiakola",
+      "burna",
+      "boy",
+      "skread",
       "song",
       "release"
     ],
@@ -4849,7 +5705,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Just Like Me",
     "path": "/records/charts#song=Just%20Like%20Me",
     "section": "Release",
-    "description": "21 Savage, Burna Boy & Metro Boomin — 2 chart entries.",
+    "description": "21 Savage, Burna Boy & Metro Boomin — 5 chart entries.",
     "keywords": [
       "savage",
       "burna",
@@ -4973,7 +5829,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Loved by You",
     "path": "/records/charts#song=Loved%20by%20You",
     "section": "Release",
-    "description": "Justin Bieber ft. Burna Boy — 2 certifications · 5 chart entries.",
+    "description": "Justin Bieber ft. Burna Boy — 2 certifications · 6 chart entries.",
     "keywords": [
       "justin",
       "bieber",
@@ -5162,7 +6018,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Own It",
     "path": "/records/charts#song=Own%20It",
     "section": "Release",
-    "description": "Stormzy ft. Ed Sheeran & Burna Boy — 6 certifications · 13 chart entries.",
+    "description": "Stormzy ft. Ed Sheeran & Burna Boy — 6 certifications · 16 chart entries.",
     "keywords": [
       "stormzy",
       "sheeran",
@@ -5382,9 +6238,9 @@ export const generatedDocs: SearchDoc[] = [
   },
   {
     "title": "Sittin' on Top of the World",
-    "path": "/certifications#release=Sittin'%20on%20Top%20of%20the%20World",
+    "path": "/records/charts#song=Sittin'%20on%20Top%20of%20the%20World",
     "section": "Release",
-    "description": "feat. 21 Savage — 4 certifications · 4 chart entries.",
+    "description": "feat. 21 Savage — 4 certifications · 5 chart entries.",
     "keywords": [
       "feat",
       "savage",
@@ -5451,7 +6307,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "TaTaTa",
     "path": "/music/tatata",
     "section": "Release",
-    "description": "feat. Travis Scott — 1 certification · 4 chart entries.",
+    "description": "feat. Travis Scott — 1 certification · 5 chart entries.",
     "keywords": [
       "feat",
       "travis",

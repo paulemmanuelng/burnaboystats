@@ -29,14 +29,14 @@ the remix, which every body that carries it files under the *same* chart entry a
 the COLORS original (below). Every other credit is printed "Oxlade" everywhere; no
 body prints a variant spelling.
 
-## Total: 31 singles + 1 album = 32 chart entries
+## Total: 33 singles + 1 album = 34 chart entries (32 until 23 December 2026)
 
 **0 No. 1s.** **9 territories** (🇳🇬 Nigeria, 🇸🇷 Suriname, 🇨🇭 Switzerland,
 🇫🇷 France, 🇬🇧 United Kingdom, 🇧🇪 Belgium, 🇸🇪 Sweden, 🇮🇪 Ireland,
 🇬🇷 Greece).
 
 Distribution: 🇳🇬 23 (22 singles + 1 album) + 🇬🇧 2 + one each for SR, CH, FR,
-BE, SE, IE, GR = **32** ✓. No country appears twice for the same title.
+BE, SE, IE, GR, NL, PT = **34** ✓ (NL and PT since 23 December 2026). No country appears twice for the same title.
 
 **Swept 24 Sep 2026** (find pass), and **every row re-read at its chart body by a
 separate verifier on 24–25 Sep 2026**: 35 rows STAND, 0 are REFUTED, 0 are
@@ -45,7 +45,8 @@ archived TOSAC pages and is held for Paul's hand check under the 25 Sep 2026
 ruling (below). The Netherlands #13 and Portugal #60 were published at first, on
 Hung Medien's database, and **dropped on 25 Sep 2026** when a re-read on an allowed
 host could confirm the peak but not the chart or the week (below); both are on
-Paul's hand check too. The Nigerian archive was walked a second time, end to end, and
+Paul's hand check too. **Both went back on 23 December 2026**, once the chart and the
+week had been read (the section "Outside Nigeria", below). The Nigerian archive was walked a second time, end to end, and
 reproduces every row. **Three Billboard peaks for *Ku Lo Sa* are leads, not rows**
 (Canada 59, Global 200 79, Luxembourg 12 — below): Billboard could not be read.
 
@@ -195,7 +196,7 @@ checked; no spot-check failed.
   is a different record from Oxlade's "OLOLUFE"; the test keys on the exact
   title, so the two strings do not meet.
 
-## Outside Nigeria — nine entries, each read at the body
+## Outside Nigeria — eleven entries
 
 | release | country · chart | peak | weeks at peak / weeks | mark | verbatim, as the body prints it |
 |---|---|---|---|---|---|
@@ -207,9 +208,17 @@ checked; no spot-check failed.
 | KU LO SA – A COLORS SHOW | 🇸🇪 Sverigetopplistan | **35** | 1 / 9 | ✓ | Vecka 38/2022, position 35. Stats panel: "9 \| Veckor på listan \| 58 \| Föregående placering \| 35 \| Högsta placering \| Första placering: Vecka 35, 2 september 2022". Run 90, 47, 36, **35**, 41, 46, 46, 58, 77. |
 | KU LO SA - A COLORS SHOW | 🇮🇪 Official Irish Singles Chart (IRMA) | **50** | — (not published) | ✓ | IRMA: "KU LO SA - A COLORS SHOW \| OXLADE \| Singles \| Peak \| # \| 50 \| Label \| COLUMBIA". OCC's Irish chart of 14/10/2022: "Number 50 \| KU LO SA - A COLORS SHOW \| OXLADE \| LW: 67 , Peak: 50 , Weeks: 7". |
 | KU LO SA - A COLORS SHOW | 🇬🇷 IFPI Greece Digital Singles (International) | **83** | — (floor, not recorded) | ✓ᴬ | Week 37/2022: "83 \| Oxlade \| KU LO SA - A COLORS SHOW \| Panik/Sony \| QMEU32209358 \| \| \| 1 \| 83 \| 2022_37 \| NE"; week 38/2022: "89 \| … \| 83 \| 2 \| 83 \| 2022_37 \| DOWN". |
+| Ku Lo Sa - A Colors Show | 🇳🇱 Dutch Single Top 100 | **13** | — / 45 | ✓ᴰ | swisscharts.com's page of the song prints the sister sites' places, the Netherlands' among them: "NL \| Peak: 13 / Wochen: 45", <https://swisscharts.com/song/Oxlade/Ku-Lo-Sa-A-Colors-Show-2291609>. |
+| Ku Lo Sa - A Colors Show | 🇵🇹 AFP Top 200 Singles | **60** | 1 / 25 | ✓ᴰ | portuguesecharts.com's chart of 23 September 2022: "60 \| Ku Lo Sa - A Colors Show \| Oxlade \| Last week #76 \| Peak position #60 \| Weeks on chart 4"; its song page: "Peak position 60, 1 wk at this position, Weeks on chart 25"; swisscharts.com: "PT \| Peak: 60 / Wochen: 25". |
 | INTOXYCATED (Oxlade ft. Dave) | 🇬🇧 Official Singles Chart Top 100 | **49** | 1 / 3 | ✓ | Chart of 21/7/2023: "Number 49 \| New \| INTOXYCATED \| OXLADE FT DAVE \| LW: New Peak: 49 , Weeks: 1". Run 49, 68, 96. Label COLUMBIA. |
 
+✓ᴰ: read on 22 and 23 December 2026 for the board's research
+(`board-research-2026-12-23.md`), with the chart named, which is what the re-read of
+25 September could not find. AFP's own PDFs stay by hand.
+
 ### Dropped on 25 Sep 2026: the Netherlands #13 and Portugal #60
+
+*As it stood that day. Both rows are back since 23 December 2026 (above).*
 
 Both were published at first, marked ✓ᴴ, on Hung Medien's database: the NL figure
 from the cross-country block on swisscharts.com and an archived Ultratop page, the

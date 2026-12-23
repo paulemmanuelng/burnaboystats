@@ -32,7 +32,7 @@ export function GET() {
   return apiJson({
     endpoint: "/awards",
     description:
-      `Every competitive award nomination, one row each, with the ceremony, year, category and the work it was for. \`won\` is false both for a loss and for a nomination whose result is not yet known; this endpoint does not separate the two, and the result column of ${downloadBySlug("awards").path} does (won, nominated or pending). Honours and special recognitions are listed separately from the competitive total, by design.`,
+      `Every competitive award nomination, one row each, with the ceremony, year, category and the work it was for. \`won\` is false for a loss, for a nomination whose result is not yet known and for one whose result was never published; this endpoint does not separate them, and the result column of ${downloadBySlug("awards").path} sets the pending ones apart (won, nominated or pending). Honours and special recognitions are listed separately from the competitive total, by design.`,
     count: nominations.length,
     countOf: "nominations",
     data: {

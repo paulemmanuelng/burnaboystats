@@ -115,16 +115,17 @@ describe("the Colombian plaque is the label's, and the rule says so", () => {
     // is Sony Music's Platinum — owner's ruling, docs/sweeps/turkey-label-plaques-2026-10-07.md.
     // Three again since 15 Oct 2026: IFPI Danmark's register lists the Danish
     // Gold (29.09.2026), so it is a register row and the third kind goes. The
-    // count is the label plaques', read from the data.
+    // count is the label plaques', read from the data. Four since 23 Dec 2026: "Dai Dai"'s
+    // South African line on the same Sony Music plaque (owner's ruling).
     expect(t).toContain(
-      `${RULE} In Burna Boy's own record, the ${burnaLabelPlaques.length} exceptions are markets with no current public register, where the labels' own plaques stand: “Dai Dai”'s Platinum in Colombia, issued by Sony Music, and “Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye; and a register that holds no row for the title, where the label's own plaque stands: “All Eyes on Me”'s 19× Platinum in South Africa, issued by Sony Music Africa.`,
+      `${RULE} In Burna Boy's own record, the ${burnaLabelPlaques.length} exceptions are markets with no current public register, where the labels' own plaques stand: “Dai Dai”'s Platinum in Colombia, issued by Sony Music, and “Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye; and a register that holds no row for the title, where the label's own plaque stands: “Dai Dai”'s 2× Platinum in South Africa, issued by Sony Music; “All Eyes on Me”'s 19× Platinum in South Africa, issued by Sony Music Africa.`,
     );
     // Negative controls: "the one exception", over two, shipped first; "the 2
     // exceptions", with no Denmark, shipped on 4 Oct 2026; and the Danish
     // clause, as main printed it from 5 to 15 Oct.
     expect(t).not.toContain("In Burna Boy's own record, the one exception is");
     expect(t).not.toContain("In Burna Boy's own record, the 2 exceptions are");
-    expect(t).not.toContain("In Burna Boy's own record, the 4 exceptions are");
+    expect(t).not.toContain("In Burna Boy's own record, the 3 exceptions are");
     expect(t).not.toContain(
       "and a register that has not yet listed the certification, where the body's own publication stands: “Dai Dai”'s Gold in Denmark, published by IFPI Denmark on Hitlisten, its official chart, in week 38 of 2026, and not yet in its database.",
     );
@@ -310,7 +311,8 @@ describe("Talibans II carries one credit, Byron Messia's lead", () => {
 
   it("on the award and in the album's tracklist too", () => {
     const works = ceremonies.flatMap((c) => c.noms.map((n) => n.work ?? "")).filter((w) => w.startsWith("Talibans II"));
-    expect(works).toEqual([`Talibans II (${CREDIT})`]);
+    // Three rows since 23 Dec 2026, one credit.
+    expect([...new Set(works)]).toEqual([`Talibans II (${CREDIT})`]);
     const tracks = albums.flatMap((a) => a.tracks).filter((t) => t.startsWith("Talibans II"));
     expect(tracks).toEqual([`Talibans II (${CREDIT})`]);
   });

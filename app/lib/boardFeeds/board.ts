@@ -24,7 +24,7 @@ import {
 import { boardDescription } from "../boardSnippets";
 import { boardOrder, rankLabel, rankRows, type HubRow, type HubSortKey, type RankedRow } from "../hubTable";
 import { hubLists } from "../hubRows";
-import { rereadClause, withLatestRead } from "../boardCadence";
+import { boardRereadClause, sweptCount, withLatestRead } from "../boardCadence";
 import { provenanceTileSentence } from "../offRegister";
 import { allPairs, featuredPairs, pairSlug } from "../comparePairs";
 import { certCountryCodes, countrySlug } from "../certCountry";
@@ -315,8 +315,9 @@ export function boardFeed() {
       },
       cadence: {
         fullSweep,
-        reread: rereadClause([AFROBEATS_LAST_FULL_SWEEP]),
-        rereadCurly: rereadClause([AFROBEATS_LAST_FULL_SWEEP], "’"),
+        swept: sweptCount(field.length),
+        reread: boardRereadClause(),
+        rereadCurly: boardRereadClause("’"),
       },
       provenanceTile: provenanceTileSentence(),
       liveNote: LIVE_CADENCE_NOTE,

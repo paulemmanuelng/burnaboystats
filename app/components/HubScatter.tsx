@@ -97,7 +97,9 @@ interface Place {
 const PLACE: Record<string, Place> = {
   "burna-boy": { anchor: "end", dx: -16, dy: -14 },
   wizkid: { anchor: "end", dx: -14, dy: -12 },
-  "seyi-vibez": { anchor: "start", dx: 14, dy: -4 },
+  // 23 Dec 2026: on one line and 2px higher, which leaves ODUMODUBLVCK's label
+  // its room below (see the five who joined that day, at the end).
+  "seyi-vibez": { anchor: "start", dx: 14, dy: -6, inline: true },
   davido: { anchor: "start", dx: 12, dy: -10 },
   // 11 Nov 2026: Rema's ZA Gold moved his dot to 86 plaques in 24 countries,
   // onto Tyla's label. dy −10 → −12 lifts his figures clear of her name and
@@ -138,7 +140,7 @@ const PLACE: Record<string, Place> = {
   //   go up past the end of Seyi's label on hairlines that fan apart: Olamide's
   //   to the foot of a right-aligned label, Tiwa Savage's to a one-line label
   //   beyond it, as hers was before.
-  olamide: { anchor: "start", dx: 12, dy: -10 },
+  olamide: { anchor: "start", dx: 12, dy: -14 },
   "kizz-daniel": { anchor: "start", dx: 12, dy: -10 },
   "black-sherif": { anchor: "start", dx: 12, dy: -2 },
   ruger: { anchor: "start", dx: 20, dy: -5 },
@@ -164,6 +166,19 @@ const PLACE: Record<string, Place> = {
   // 7 Oct 2026: 5px nearer his dot and 1 up, so at 1240 his name clears Omah
   // Lay's figures and his figures clear the axis.
   oxlade: { anchor: "end", dx: -9, dy: -7 },
+  // 23 Dec 2026: five join. ODUMODUBLVCK (43 plaques, one country) stands on
+  // Seyi Vibez's line between Seyi's dot and Black Sherif's, with Olamide's
+  // label to the right: the free band is above Olamide's, so a hairline leads up
+  // to it. Adekunle Gold hangs below the same column on a hairline. MOLIY and
+  // Amaarae share a country count three plaques apart: MOLIY keeps the two lines
+  // beside its dot, and Amaarae's stand to the left, on a hairline, in the gap
+  // before Mr Eazi's column; Mr Eazi's one line drops below on a hairline. Measured
+  // like the rest: every label box at every plot width from 1,038 to 1,158.
+  odumodublvck: { anchor: "start", dx: 12, dy: -65, leader: [2, -8, 9, -53] },
+  "adekunle-gold": { anchor: "start", dx: 14, dy: 42, leader: [3, 8, 11, 34] },
+  moliy: { anchor: "start", dx: 9, dy: -4 },
+  amaarae: { anchor: "end", dx: -36, dy: 12, leader: [-8, 1, -33, 4] },
+  "mr-eazi": { anchor: "start", dx: 15, dy: 31, inline: true, leader: [4, 7, 12, 23] },
 };
 
 const FALLBACK: Place = { anchor: "start", dx: 14, dy: -6 };

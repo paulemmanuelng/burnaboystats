@@ -49,7 +49,7 @@ export const performedCountries: PerformedCountry[] = [
   { name: "Rwanda", code: 646, region: "Africa", flag: "🇷🇼", events: ["Burna Boy Experience, Kigali (2019)"] },
   { name: "Senegal", code: 686, region: "Africa", flag: "🇸🇳", events: ["Festi Dakar, Grand Théâtre, Dakar (2022)"] },
   { name: "Côte d'Ivoire", code: 384, region: "Africa", flag: "🇨🇮", events: ["Stell'Air Festival, Abidjan (2024)"] },
-  { name: "Benin", code: 204, region: "Africa", flag: "🇧🇯", events: ["WeLoveYa Festival, Cotonou (2025)"] },
+  { name: "Benin", code: 204, region: "Africa", flag: "🇧🇯", events: ["WeLovEya Festival, Cotonou (2025)"] },
   { name: "Cameroon", code: 120, region: "Africa", flag: "🇨🇲", events: ["SBO Show, Douala (2019)"] },
   { name: "Tanzania", code: 834, region: "Africa", flag: "🇹🇿", events: ["Next Door, Dar es Salaam (2019)"] },
   { name: "Zambia", code: 894, region: "Africa", flag: "🇿🇲", events: ["Lusaka Showgrounds (2019)"] },

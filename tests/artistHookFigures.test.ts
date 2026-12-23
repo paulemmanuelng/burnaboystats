@@ -268,8 +268,11 @@ describe("the count guards read the noun the hooks use", () => {
   });
 
   it("negative control: Seyi Vibez's hook as it shipped on 27 Aug 2026 is read, and is wrong", () => {
-    // The words quoted at the top of this file, over a data count of 102.
+    // The words quoted at the top of this file, over a data count of 102 that day.
+    // A plaque of 2024 found on 23 Dec 2026 makes the count 103 again, so the half
+    // that is still wrong today is the chart entries'.
     expect(countIn("103 plaques and 114 chart entries")).toBe(103);
-    expect(certCount(afrobeatsArtists.find((x) => x.slug === "seyi-vibez")!)).not.toBe(103);
+    expect(countIn("103 plaques and 114 chart entries")).not.toBe(102);
+    expect(chartCount(afrobeatsArtists.find((x) => x.slug === "seyi-vibez")!)).not.toBe(114);
   });
 });

@@ -62,7 +62,7 @@ const tours = (name: string, t: Body<"tours">, today: string): Snippet => {
   const own = [...t.tours, ...(t.others ? [t.others] : [])];
   const all = [...own, ...(t.guests ? [t.guests] : [])];
   const upcoming = (lists: typeof all) => lists.flatMap((l) => l.unplayed ?? []).filter((r) => r.status === "upcoming");
-  const years = [...all.flatMap((l) => l.rows), ...upcoming(own)].map((r) => yearOf(r.date.iso));
+  const years = [...all.flatMap((l) => l.rows), ...upcoming(all)].map((r) => yearOf(r.date.iso));
   const [from, to] = [Math.min(...years), Math.max(...years)];
 
   const later = new Date(Date.parse(`${today}T12:00:00Z`) + AHEAD_DAYS * 86_400_000).toISOString().slice(0, 10);
@@ -212,9 +212,8 @@ const albums = (name: string, a: Body<"albums">, studio: readonly { title: strin
       : first && a.count === 1
         ? [`the album ${dated(first)}${eps}`]
         : [];
-  const has = (what: "peaks" | "certs") => a.rows.some((r) => r[what].length > 0);
-  const held = [...when(has("peaks"), "chart peaks"), ...when(has("certs"), "plaques")];
-  const withThese = [held, held.slice(0, 1), []].flatMap((more) => ["release dates", "dates"].map((dates) => `, with ${listed([dates, ...more])}.`));
+  const songs = when(a.rows.some((r) => r.tracklist), "tracklists");
+  const withThese = [songs, []].flatMap((more) => ["release dates", "dates"].map((dates) => `, with ${listed([dates, ...more])}.`));
   const open = `${owner(name)} discography in order: `;
   return {
     title: titled(`${head}, Release Dates`, head),
@@ -239,12 +238,13 @@ const collaborations = (name: string, c: Body<"collaborations">): Snippet => {
 /**
  * The total moves every day, so the line gives the day it was read. That day is
  * the total's alone, and the songs' own counts can be from another: the line
- * names the first song and leaves its count to the page.
+ * names the first song and leaves its count to the page. Kworb's total leaves
+ * some of the artist's songs out, so it is a floor.
  */
 const streaming = (name: string, s: Body<"streaming">): Snippet => {
   const [lead] = s.groups[0].songs;
   const open = `${name} has ${counted(s.count, "song", "songs")} past 100 million Spotify streams`;
-  const total = `and ${s.total} streams across every credit, read ${s.readOn.short}.`;
+  const total = `and ${s.source.name === "Kworb" ? `at least ${s.total} streams in all` : `${s.total} streams across every credit`}, read ${s.readOn.short}.`;
   return {
     title: titled(`${name} Spotify Streams — ${counted(s.count, "Song", "Songs")} Past 100 Million`),
     description: described(`${open}, ${s.count === 1 ? "" : "led by "}“${lead.title}”, ${total}`, `${open}, ${total}`),

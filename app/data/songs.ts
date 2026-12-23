@@ -468,7 +468,7 @@ export const songs: Song[] = [
       { v: "No. 7", l: "L.I.F.E on Billboard's US Reggae Albums chart — his first American chart placing" },
       { v: "30 May 2012", l: "released as the album's lead single" },
       { v: "Leriq", l: "L.I.F.E was produced end to end by Leriq" },
-      { v: "2× nom", l: "Album of the Year at The Headies and the Nigeria Entertainment Awards, 2014" },
+      { v: "3× nom", l: "Album of the Year at the tooXclusive Awards 2013, The Headies and the Nigeria Entertainment Awards 2014" },
     ],
     faqs: [
       {
@@ -541,7 +541,6 @@ export const songs: Song[] = [
     // lookup of this row is Burna Boy's alone (lib/liveReleaseArt.ts).
     cover: "https://i.scdn.co/image/ab67616d0000b273b6a36f9f6b443ea9590de20c",
     spotify: "https://open.spotify.com/track/0wK8ZH0T9lvGiM3AaQDoah",
-    storyOnly: true,
     tagline: "His song on Grand Theft Auto VI: The Album",
     blurb:
       "Track 13 of Grand Theft Auto VI: The Album, the 34-track soundtrack album for Rockstar Games' Grand Theft Auto VI, out on 20 November 2026. He also co-hosts AfroBank FM, one of the game's radio stations, with DJ Palms Trax.",
@@ -580,7 +579,6 @@ export const songs: Song[] = [
     // 640px rung (the page's own artwork is the same image's smaller rungs).
     cover: "https://i.scdn.co/image/ab67616d0000b2733cc7ae25598982b2d7b8db37",
     spotify: "https://open.spotify.com/track/6QFXeM42zjNSjwodtLRndq",
-    storyOnly: true,
     tagline: "His single with Tiakola, out 11 December 2026",
     blurb:
       "A single credited to No Limit, Tiakola, Burna Boy and Skread, out on 11 December 2026 on NO LIMIT PROD, distributed by Epic Records France, part of Sony Music. It runs 3:16.",

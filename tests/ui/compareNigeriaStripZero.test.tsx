@@ -76,10 +76,13 @@ describe("the Nigeria strip needs a Nigerian plaque on screen", () => {
     // 24/11/2026), + 20,000 (BRMA's Platinum 40,000 less its Gold 20,000).
     // 3,304,689 later on 9 Dec 2026: its Italian Gold -> Platinum (FIMI, week
     // 49/2026), + 100,000 (FIMI's single Platinum 200,000 less its Gold 100,000).
+    // 3,384,689 on 23 Dec 2026: its South African 2× Platinum, on Sony Music's own plaque
+    // (owner's ruling), + 80,000 (2 × RiSA's single Platinum of 40,000).
     // 30,006,333 on 21 Dec 2026: One Dance's Finnish 2× Platinum (IFPI Finland's own
     // certificate), + 120,000 (2 × its single Platinum of 60,000). Neither record
-    // had a Finnish row before, so the table goes from 24 rows to 25.
-    ["Dai Dai vs One Dance", DAI_DAI, ["3,304,689", (25_886_333 + (15 - 11) * 1_000_000 + 2 * 60_000).toLocaleString("en-US")], 25],
+    // had a Finnish row before, so the table goes from 24 rows to 25, and to 26 on 23 Dec
+    // 2026, for neither had a South African one.
+    ["Dai Dai vs One Dance", DAI_DAI, ["3,384,689", (25_886_333 + (15 - 11) * 1_000_000 + 2 * 60_000).toLocaleString("en-US")], 26],
     ["African Giant vs Rave & Roses", GIANT, ["293,604", "290,000"], 8],
   ] as const) {
     it(`${name}: no strip of zeros, either way round`, async () => {

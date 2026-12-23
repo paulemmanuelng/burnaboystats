@@ -25,10 +25,11 @@ const BOTH: CertView = { scope: "intl", credit: "lead" };
 const SHIPPED = "3 certifications from the label's own plaque (Colombia, South Africa, Turkey); 1 in Denmark from IFPI Denmark's own chart";
 
 describe("burnaOffRegisterPhrase", () => {
-  it("the all view: three label plaques by evidence, A–Z", () => {
+  it("the all view: four label plaques by evidence, A–Z", () => {
     // Denmark left the line on 15 Oct 2026, when IFPI Danmark's register
-    // listed "Dai Dai"'s Gold (29.09.2026): a register row is not off-register.
-    expect(burnaOffRegisterPhrase()).toBe("3 certifications from the label's own plaque (Colombia, South Africa, Turkey)");
+    // listed "Dai Dai"'s Gold (29.09.2026): a register row is not off-register. Four
+    // since 23 Dec 2026: "Dai Dai" in South Africa, on Sony Music's plaque.
+    expect(burnaOffRegisterPhrase()).toBe("4 certifications from the label's own plaque (Colombia, South Africa, Turkey)");
     expect(burnaOffRegisterPhrase(ALL_VIEW)).toBe(burnaOffRegisterPhrase());
   });
 
@@ -47,15 +48,15 @@ describe("burnaOffRegisterPhrase", () => {
     expect(COUNTRIES.DK.body).toBe("IFPI Denmark");
     expect(SHIPPED).toContain(`from ${COUNTRIES.DK.body}'s own chart`);
     expect(SHIPPED).not.toContain("Danmark");
-    // Today's line no longer does, and its label part is the shipped one.
+    // Today's line no longer does, and its label part is the shipped one, with one more.
     expect(burnaOffRegisterPhrase()).not.toBe(SHIPPED);
     expect(burnaOffRegisterPhrase()).not.toContain("Denmark");
-    expect(SHIPPED.startsWith(`${burnaOffRegisterPhrase()!}; `)).toBe(true);
+    expect(SHIPPED.replace(/^3 /, "4 ").startsWith(`${burnaOffRegisterPhrase()!}; `)).toBe(true);
   });
 
-  it("per view: features off drops 'All Eyes on Me' — a featured credit — and South Africa with it", () => {
+  it("per view: features off drops 'All Eyes on Me', a featured credit; South Africa stays with 'Dai Dai'", () => {
     expect(features.map((r) => r.title)).toContain("All Eyes on Me");
-    expect(burnaOffRegisterPhrase(LEAD)).toBe("2 certifications from the label's own plaque (Colombia, Turkey)");
+    expect(burnaOffRegisterPhrase(LEAD)).toBe("3 certifications from the label's own plaque (Colombia, South Africa, Turkey)");
     expect(burnaOffRegisterPhrase(BOTH)).toBe(burnaOffRegisterPhrase(LEAD));
     // None of the four is in Nigeria, so the home switch changes nothing.
     expect(burnaOffRegisterPhrase(INTL)).toBe(burnaOffRegisterPhrase());

@@ -205,7 +205,8 @@ const boardData = obj({
   field: arr(obj({ slug: str, name: str, countries: int, plaques: int })),
   lists: arr(obj({ title: str, sub: str, max: int, rows: arr(obj({ slug: str, name: str, href: str, value: int, rank })) })),
   rails: obj({ chartEntries: bb(arr(chip)), live: arr(chip) }),
-  cadence: obj({ fullSweep: dated, reread: str, rereadCurly: str }),
+  // swept: how many of the board's artists fullSweep is true of (23 Dec 2026).
+  cadence: obj({ fullSweep: dated, swept: int, reread: str, rereadCurly: str }, ["swept"]),
   provenanceTile: str,
   liveNote: str,
   faqs: arr(obj({ q: str, a: bb(str) })),
@@ -303,6 +304,8 @@ const chartsData = obj({
   stats: bb(obj({ entries: int, no1s: int, territories: int, releases: int, globalLines: int, territoryNote: str })),
   sourceClause: bb(obj({ long: str, short: str })),
   chartSweep: dated,
+  // chartsReadOn: the day of an artist who joined after that sweep (23 Dec 2026).
+  chartsReadOn: dated,
   ledes: bb(obj({ phone: str, desktop: str })),
   sourceNote: bb(str),
   liveHref: nullable(str),
@@ -310,7 +313,7 @@ const chartsData = obj({
   seo: bb(seo),
   share: bb(obj({ bestPeaks: arr(obj({ c: str, flag: str, name: str, peak: int })) })),
   lastModified: day,
-});
+}, ["chartsReadOn"]);
 
 // ── 4.5 Artist · Live ───────────────────────────────────────────────────────
 
@@ -414,7 +417,25 @@ const careerData = obj({
   ),
   firsts: nullable(obj({ count: int, history: arr(careerMoment), career: arr(careerMoment) })),
   albums: nullable(
-    obj({ count: int, eps: int, rows: arr(obj({ title: str, kind: oneOfValues("album", "ep"), with: str, date: careerDate, source: careerSource, ...careerLedgers }, ["with"])) }),
+    obj({
+      count: int,
+      eps: int,
+      rows: arr(
+        obj(
+          {
+            title: str,
+            kind: oneOfValues("album", "ep"),
+            with: str,
+            date: careerDate,
+            source: careerSource,
+            cover: str,
+            tracklist: obj({ songs: arr(obj({ title: str, with: str }, ["with"])), source: careerSource }),
+            ...careerLedgers,
+          },
+          ["with", "cover", "tracklist"],
+        ),
+      ),
+    }),
   ),
   collaborations: nullable(obj({ count: int, rows: arr(obj({ title: str, with: str, year: int, streams: str, ...careerLedgers }, ["streams"])) })),
   streaming: nullable(

@@ -25,6 +25,7 @@ import { cardTextWidth } from "./cardTextWidth";
 import { REVENUE_PUBLISHERS } from "./revenueSource";
 import {
   KIND_MARK,
+  SHORT_BODY,
   creditedHeadline,
   guestCredit,
   isRecordLine,
@@ -118,8 +119,11 @@ export function sharePublisher(e: OnThisDayEvent): string | null {
 export function cardSource(headline: string, publisher: string | null): string | null {
   if (!publisher) return null;
   const name = publisher.toUpperCase();
-  const phrase = new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
-  return phrase.test(headline.toUpperCase()) ? null : name;
+  // Named by its full name, or by the short one the headline goes by.
+  const named = [name, SHORT_BODY[publisher]].some(
+    (n) => n && new RegExp(`(?<![\\p{L}\\p{N}])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(headline.toUpperCase()),
+  );
+  return named ? null : name;
 }
 
 // ── Sizes ───────────────────────────────────────────────────────────────────

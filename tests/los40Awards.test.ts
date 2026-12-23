@@ -9,6 +9,7 @@ import {
   ceremonyCount,
   pendingNominations,
   decidedNominations,
+  noResultNominations,
 } from "../app/data/awards";
 import { updates } from "../app/data/updates";
 
@@ -85,7 +86,8 @@ describe("LOS40 Music Awards 2026", () => {
     // (the strike rate's denominator) gains it.
     expect(los40.noms.some((n) => isPending(LOS40, n))).toBe(false);
     expect(pendingNominations).toBe(pendingElsewhere);
-    expect(decidedNominations).toBe(nomsElsewhere - pendingElsewhere + 1);
+    // A row with no published result (`noResult`) is in no strike rate.
+    expect(decidedNominations).toBe(nomsElsewhere - pendingElsewhere - noResultNominations + 1);
   });
 
   /** The texts this site prints about the nomination that use the English gloss. */

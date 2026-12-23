@@ -240,31 +240,32 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
   const pages = index.pages as { path: string; kind: string; canonical: string | null; noindex: boolean }[];
 
   // 284 and 29 markets since 17 Dec 2026: Central America (CFC). 285 and 30
-  // since 21 Dec 2026: Finland (IFPI Finland's own certificate).
-  it("holds 285 pages, ten types, each once", () => {
-    expect(pages.length).toBe(285);
-    expect(new Set(pages.map((p) => p.path)).size).toBe(285);
+  // since 21 Dec 2026: Finland (IFPI Finland's own certificate). 410 since 23
+  // Dec 2026: five artists join, with three pages each and 110 pairs.
+  it("holds 410 pages, ten types, each once", () => {
+    expect(pages.length).toBe(410);
+    expect(new Set(pages.map((p) => p.path)).size).toBe(410);
     const kinds = Object.fromEntries([...new Set(pages.map((p) => p.kind))].map((k) => [k, pages.filter((p) => p.kind === k).length]));
     expect(kinds).toEqual({
       board: 1,
-      artist: 20,
-      "artist-charts": 20,
-      "artist-live": 20,
+      artist: 25,
+      "artist-charts": 25,
+      "artist-live": 25,
       compare: 1,
-      pair: 190,
+      pair: 300,
       "country-index": 1,
       country: 30,
       "box-office": 1,
       "box-office-countries": 1,
     });
-    expect(index.pairs.length).toBe(190);
-    expect(index.pairOrder.length).toBe(190);
+    expect(index.pairs.length).toBe(300);
+    expect(index.pairOrder.length).toBe(300);
     expect(index.countries.length).toBe(30);
-    expect(index.featuredPairs.length).toBe(11);
+    expect(index.featuredPairs.length).toBe(14);
     expect(index.pairs.map((p: { slug: string }) => p.slug)).toEqual(allPairs().map(([a, b]) => pairSlug(a, b)));
   });
 
-  it("gives Burna Boy's 22 the canonicals handoff §5 lists, and no other page one", () => {
+  it("gives Burna Boy's 27 the canonicals handoff §5 lists, and no other page one", () => {
     // Typed as the handoff gives them: a real-string control, not the code's
     // own map read back.
     const expected: Record<string, string> = {
@@ -280,7 +281,7 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       expected[pair!.path] = `https://burnaboystats.com/compare/${pair!.path.split("/").at(-1)}`;
     }
     const withCanonical = Object.fromEntries(pages.filter((p) => p.canonical).map((p) => [p.path, p.canonical]));
-    expect(Object.keys(withCanonical).length).toBe(22);
+    expect(Object.keys(withCanonical).length).toBe(27); // 22 until 23 Dec 2026: five more comparisons
     expect(withCanonical).toEqual(expected);
   });
 
@@ -294,6 +295,9 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     const PARTS = ["tours", "biggest-shows", "places", "festivals", "awards", "firsts", "albums", "collaborations", "streaming", "timeline", "film-tv", "brands-honours"];
     const hub = (slug: string, parts = PARTS) => [[`/afrobeats/${slug}/career`, null], ...parts.map((p) => [`/afrobeats/${slug}/career/${p}`, p])];
     expect(career.map((p) => [p.path, p.part])).toEqual([
+      ...hub("olamide", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("black-sherif", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
+      ...hub("bnxn", PARTS.filter((p) => p !== "biggest-shows")),
       ["/afrobeats/wizkid/career", null],
       ["/afrobeats/wizkid/career/tours", "tours"],
       ["/afrobeats/wizkid/career/biggest-shows", "biggest-shows"],
@@ -312,14 +316,25 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
       ...hub("tems"),
       ...hub("tyla"),
       ...hub("ayra-starr", PARTS.filter((p) => p !== "biggest-shows")),
-      ...hub("asake", PARTS.filter((p) => p !== "brands-honours")),
+      ...hub("asake"),
       ...hub("omah-lay", PARTS.filter((p) => p !== "biggest-shows")),
-      ...hub("seyi-vibez", PARTS.filter((p) => p !== "biggest-shows" && p !== "film-tv")),
+      ...hub("seyi-vibez", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("victony", PARTS.filter((p) => p !== "biggest-shows")),
       ...hub("fireboy-dml"),
+      ...hub("ckay", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("kizz-daniel", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("ruger", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("oxlade", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("tiwa-savage", PARTS.filter((p) => p !== "streaming")),
+      ...hub("mr-eazi", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("moliy", PARTS.filter((p) => p !== "tours" && p !== "biggest-shows")),
+      ...hub("amaarae", PARTS.filter((p) => p !== "biggest-shows")),
+      ...hub("odumodublvck", PARTS.filter((p) => p !== "biggest-shows" && p !== "streaming")),
+      ...hub("adekunle-gold", PARTS.filter((p) => p !== "biggest-shows")),
     ]);
-    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "fireboy-dml"]));
+    expect(new Set(career.map((p) => p.slug))).toEqual(new Set(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]));
     const withCareer = (index.artists as { slug: string; pages: { career: boolean } }[]).filter((a) => a.pages.career).map((a) => a.slug);
-    expect(withCareer).toEqual(["wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "fireboy-dml"]);
+    expect(withCareer).toEqual(["olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
   });
@@ -424,15 +439,22 @@ describe("the Billboard switch (spec §7)", () => {
     "PH", "TH", "ID", "TW", "MX", "EC",
   ];
 
+  // Three rows of 23 Dec 2026 come from the country's own official list of 2021, before
+  // Billboard had one there (owner's ruling): each names that list, and the switch leaves them.
+  const OWN_LIST = ["ckay CO", "ckay PE", "moliy PE", "amaarae PE"];
+
   it("flags exactly the rows read from a Billboard chart", () => {
+    const own = new Set<string>();
     for (const slug of slugs) {
       for (const r of data(`/api/v1/board/${slug}/charts`).releases as Any[])
         for (const e of r.entries) {
           expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(isBillboardBody(e.body));
-          if (slug !== "burna-boy") expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(BILLBOARD_22.includes(e.c));
+          if (!e.billboard && BILLBOARD_22.includes(e.c) && slug !== "burna-boy") own.add(`${slug} ${e.c}`);
+          else if (slug !== "burna-boy") expect(e.billboard, `${slug} ${r.title} ${e.c}`).toBe(BILLBOARD_22.includes(e.c));
           else if (e.billboard) expect(BILLBOARD_22, `burna-boy ${r.title} ${e.c}`).toContain(e.c);
         }
     }
+    expect([...own].sort()).toEqual([...OWN_LIST].sort());
   });
 
   it("negative control: Burna Boy's Ecuador row was read from IFPI Latin America, and stays up", () => {

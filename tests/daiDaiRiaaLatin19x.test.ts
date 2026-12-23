@@ -74,16 +74,18 @@ describe("Dai Dai: 19× Platino in the RIAA's Latin programme", () => {
 
   it("an upgrade: the song's and his plaque counts hold", () => {
     // + 1 on 18 Nov 2026: the song's New Zealand Gold (RMNZ, 2026-10-22), a
-    // later plaque in another country, not this upgrade.
-    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1);
+    // later plaque in another country, not this upgrade; + 1 on 23 Dec 2026: its South
+    // African 2× Platinum (Sony Music's plaque, owner's ruling).
+    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1);
     // + 1 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI), another song's plaque;
     // + 1 on 18 Nov 2026: the New Zealand Gold above; + 1 on 21 Nov 2026: "Last
     // Last" Portugal Platinum (Audiogest's card), another song's plaque; − 1 the
     // same day: "Last Last" South Africa Platinum taken off (no source); + 2 on
     // 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
     // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
-    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 - 1 + 2 + 1);
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's;
+    // + 1 on 23 Dec 2026: the South African plaque above.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 - 1 + 2 + 1 + 1);
   });
 
   it("the RIAA read moves the sources line's date", () => {
@@ -128,6 +130,8 @@ describe("Dai Dai's 19× Platino on /compare", () => {
     expect(latin.lines.map((l) => [l.artist.slug, l.units])).toEqual([
       ["burna-boy", UNITS],
       ["ayra-starr", 16 * PLATINO],
+      // Como un bebé (5×) and Arcoíris, 23 Dec 2026.
+      ["mr-eazi", 6 * PLATINO],
       ["rema", 2 * PLATINO],
     ]);
   });

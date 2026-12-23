@@ -338,6 +338,11 @@ export const SEGMENT_LABELS: Record<string, string> = {
   ruger: "Ruger",
   oxlade: "Oxlade",
   "tiwa-savage": "Tiwa Savage",
+  "mr-eazi": "Mr Eazi",
+  moliy: "MOLIY",
+  amaarae: "Amaarae",
+  odumodublvck: "ODUMODUBLVCK",
+  "adekunle-gold": "Adekunle Gold",
   "dai-dai": "The Dai Dai Story",
   // The leaf of /dai-dai/es. With no entry here the generated trail published
   // `"name":"es"` as the leaf of an INDEXED page's BreadcrumbList. Since 5 Oct

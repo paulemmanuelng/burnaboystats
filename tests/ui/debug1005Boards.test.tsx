@@ -150,10 +150,12 @@ describe("the /compare/in country boards", () => {
   it("compareIn-10: the records level with the tenth are named, not cut", async () => {
     const t = text(await compare({ mode: "country", country: "nigeria" }));
     // Three since 14 Nov 2026: "With You" 4× → 5× Platinum (TurnTable's own
-    // article, Paul's ruling) joined "Reason" and "Twe Twe" at 500,000.
-    const tied = t.match(/\+ 3 more at 500,000 units: ([^.]+)\./)?.[1].split(", ").sort();
-    expect(tied).toEqual(["Reason", "Twe Twe", "With You"]);
-    expect(t).not.toMatch(/\+ 2 more at 500,000 units/);
+    // article, Paul's ruling) joined "Reason" and "Twe Twe" at 500,000. Four since
+    // 23 Dec 2026: ODUMODUBLVCK's "Cast" is one of the ten, and "Last Last" is
+    // behind them.
+    const tied = t.match(/\+ 4 more at 500,000 units: ([^.]+)\./)?.[1].split(", ").sort();
+    expect(tied).toEqual(["Last Last", "Reason", "Twe Twe", "With You"]);
+    expect(t).not.toMatch(/\+ 3 more at 500,000 units/);
   });
 
   it("compareIn-11: a tie at second is said to be one", async () => {
@@ -190,8 +192,9 @@ describe("the /compare/in country boards", () => {
     const h = await compare({ mode: "country", country: "united-states" });
     // 44 at RIAA since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA's row
     // default_455979, certified 5 Nov 2026); it had read 43.
-    expect(h).toMatch(/cbFigureShared[^"]*">44 at RIAA, 3 at RIAA Latin</);
-    expect(h).not.toContain(" · 44 at RIAA");
+    // 46 and 5 since 23 Dec 2026 (MOLIY, Amaarae and Mr Eazi).
+    expect(h).toMatch(/cbFigureShared[^"]*">46 at RIAA, 5 at RIAA Latin</);
+    expect(h).not.toContain(" · 46 at RIAA");
   });
 
   it("compareA-05: the UK board's highest plaque for Asake is his Gold", async () => {

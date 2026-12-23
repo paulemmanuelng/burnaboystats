@@ -39,7 +39,6 @@ describe("rejected claims are still rejected", () => {
   it("quotes the site's real figure in every disputed count", () => {
     // "AFRIMMA — 10 wins" is only a useful rejection while the site says 8.
     expect(winsFor("AFRIMMA")).toBe(8);
-    expect(winsFor("Metro FM")).toBe(3);
     expect(winsFor("BMI")).toBe(1);
     expect(winsFor("Galaxy")).toBe(1);
     // Four award-wins disputes above, plus one chart-position dispute added
@@ -57,7 +56,11 @@ describe("rejected claims are still rejected", () => {
     // No. 1 on Billboard's Rhythmic Airplay (5 and 12 Sep charts), so a
     // circulating "No. 2" sits BELOW the site's figure and no longer belongs
     // under "Counts that circulate higher than ours".
-    expect(disputedCounts.length).toBe(6);
+    // Five since 23 Dec 2026: Metro FM's "4 wins" was right (2015's Best
+    // Collaboration), so it moved to the corrections, with three bodies out of the
+    // unsourced list and the site at the figures it once refused.
+    expect(winsFor("Metro FM")).toBe(4);
+    expect(disputedCounts.length).toBe(5);
     expect(disputedCounts.filter((c) => /rhythmic/i.test(`${c.claim} ${c.reason}`)).length).toBe(0);
     const units = disputedCounts.find((c) => /6,050,000/.test(c.claim));
     const dd = priceRelease(artistBySlug("burna-boy")!, "Dai Dai")!;

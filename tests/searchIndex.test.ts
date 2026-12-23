@@ -150,9 +150,10 @@ describe("launch day: the search lists no moved address", () => {
       expect(movedTo(path), path).not.toBeNull();
   });
 
-  it("still finds each of Burna Boy's 19 pairs, which stay", () => {
+  it("still finds each of Burna Boy's 24 pairs, which stay", () => {
     const pairs = generatedDocs.filter((d) => d.path.startsWith("/compare/"));
-    expect(pairs.length).toBe(19);
+    // 19 until 23 Dec 2026, when five artists joined the board.
+    expect(pairs.length).toBe(24);
     expect(pairs.every((d) => d.path.startsWith("/compare/burna-boy-vs-"))).toBe(true);
     expect(searchDocs("burna boy vs wizkid")[0]?.path).toBe("/compare/burna-boy-vs-wizkid");
   });

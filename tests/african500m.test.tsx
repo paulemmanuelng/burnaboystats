@@ -180,7 +180,7 @@ describe("the roster: who the board reads", () => {
       if (there) expect(a.country, a.name).toBe(there.country);
     }
     // The premise: the contested three are on both pages' lists.
-    for (const name of ["Moliy", "Amaarae", "Libianca"]) expect(hot100Artists.some((h) => h.name === name), name).toBe(true);
+    for (const name of ["MOLIY", "Amaarae", "Libianca"]) expect(hot100Artists.some((h) => h.name === name), name).toBe(true);
     for (const name of ["French Montana", "Sade", "Troye Sivan"]) {
       expect(out.has(name), name).toBe(true);
       expect(roster500.excluded.some((x) => x.name === name), name).toBe(true);
@@ -969,7 +969,7 @@ describe("8 Oct 2026: “Dai Dai” past 500M on Spotify's own count, and only a
   const ONE_SONG = ["Wizkid", "Freshlyground", "Libianca", "Seether", "Amaarae", "Master KG", "Nomcebo Zikode"];
   // The board as it shipped on 7 Oct 2026 (#443), top to bottom: a seven-way
   // tie at two, then seven artists with one.
-  const SHIPPED_ROWS = ["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "Moliy", ...ONE_SONG];
+  const SHIPPED_ROWS = ["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "MOLIY", ...ONE_SONG];
   const day = rank500(FIXTURE_ROSTER, FIXTURE_SNAPSHOT);
   const dayBoard = listed500(day, FIXTURE_ROSTER.listFrom ?? 1);
   const shape = (rows: typeof standings500) => rows.map((r) => `${r.rank} ${r.name} ${r.count}`);
@@ -987,7 +987,7 @@ describe("8 Oct 2026: “Dai Dai” past 500M on Spotify's own count, and only a
       "2 Tyla 2",
       "2 CKay 2",
       "2 Ayra Starr 2",
-      "2 Moliy 2",
+      "2 MOLIY 2",
     ]);
     const dd = dayBoard[0].songs.find((s) => s.id === DAI_DAI)!;
     expect(dd).toMatchObject({ title: "Dai Dai", streams: 501_627_594, role: "lead", reading: { read: "2026-10-08", source: "Spotify's own count", kworb: 499_449_618 } });
@@ -1194,6 +1194,6 @@ describe("8 Oct 2026: “Dai Dai” past 500M on Spotify's own count, and only a
     // same words were false.
     const shipped = rank500({ ...FIXTURE_ROSTER, readings: [] }, FIXTURE_SNAPSHOT);
     expect(shipped.find((r) => r.name === HIGHLIGHT)!.count).toBe(2);
-    expect(shipped.filter((r) => r.count === 2).map((r) => r.name)).toEqual(["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "Moliy"]);
+    expect(shipped.filter((r) => r.count === 2).map((r) => r.name)).toEqual(["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "MOLIY"]);
   });
 });

@@ -43,6 +43,8 @@ def repeats_tour_date(f):
             continue
         if f["date"] and sdate(s).isoformat() == f["date"]:
             return s
+        if f["date"]:  # its own day: another night in the same hall is another show
+            continue
         if f["city"] and s["city"].split(",")[0] == f["city"].split(",")[0] and (
             f["name"].split(":")[-1].strip().lower() in s["venue"].lower()
             or s["venue"].split(" (")[0].lower() in f["location"].lower()):

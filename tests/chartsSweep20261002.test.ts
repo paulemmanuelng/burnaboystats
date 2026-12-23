@@ -73,7 +73,7 @@ describe("Burna Boy: added and corrected", () => {
 
   it("back-catalogue singles in Europe", () => {
     expect([peak("Own It", "LT"), peak("Own It", "CZ"), peak("Own It", "SK"), peak("Own It", "DE")]).toEqual([25, 66, 48, 75]);
-    expect(peak("Own It", "NO")).toBeUndefined(); // VG-lista was a Top 20 in 2019: held
+    expect(peak("Own It", "NO")).toBe(26); // held until 23 Dec 2026, VG-lista being a Top 20 in 2019; the owner ruled that a place the chart's own site gives counts
     expect([peak("Be Honest", "LT"), peak("Be Honest", "CH")]).toEqual([46, 51]);
     expect([peak("Loved by You", "DK"), peak("Loved by You", "SK"), peak("Loved by You", "SE")]).toEqual([28, 49, 100]);
     expect([peak("Cheat on Me", "CH"), peak("Cheat on Me", "SE")]).toEqual([56, 65]);
@@ -223,9 +223,10 @@ describe("the Afrobeats board", () => {
     expect(boardPeak("wizkid", "One Dance", "GR")).toBe(8);
     expect(boardPeak("ckay", "love nwantiti (ah ah ah)", "SK")).toBe(6);
     expect(boardPeak("rema", "Calm Down", "IS")).toBe(24);
-    expect(boardPeak("rema", "Calm Down", "NO")).toBeUndefined(); // Top 20 rule: held
+    expect(boardPeak("rema", "Calm Down", "NO")).toBe(27); // held until 23 Dec 2026 by the Top 20 rule
     expect(boardPeak("asake", "M$NEY", "IE", "Albums")).toBe(58);
-    expect(boardPeak("victony", "SLICK", "SR")).toBe(4);
+    // No. 4 at this sweep; No. 1 on the Board research of 23 Dec 2026 (docs/sweeps/board-research-2026-12-23.md).
+    expect(boardPeak("victony", "SLICK", "SR")).toBe(1);
   });
 });
 

@@ -42,6 +42,8 @@ const NAMES: Record<string, string[]> = {
   // RMNZ's register, "Shakira And Burna Boy | Dai Dai | Gold | 2026-10-22",
   // read 18 Nov 2026 (docs/sweeps/targeted-sweep-2026-11-18.md).
   NZ: ["New Zealand", "Nueva Zelanda"],
+  // Sony Music's own plaque, counted on the owner's ruling of 23 Dec 2026.
+  ZA: ["South Africa", "Sudáfrica"],
 };
 
 /** The pages that used to carry a hand-written enumeration. The story's

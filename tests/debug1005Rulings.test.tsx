@@ -201,7 +201,8 @@ describe("records-02: one credit per record across the certifications, charts, a
 
   it("Yaba Buluku's nomination and Jerusalema's song page carry the same credit", () => {
     const works = ceremonies.flatMap((c) => c.noms).filter((n) => n.work?.startsWith("Yaba Buluku (Remix) ("));
-    expect(works.map((n) => n.work)).toEqual([`Yaba Buluku (Remix) (${cert("Yaba Buluku (Remix)")})`]);
+    // Several rows since 23 Dec 2026, one credit.
+    expect([...new Set(works.map((n) => n.work))]).toEqual([`Yaba Buluku (Remix) (${cert("Yaba Buluku (Remix)")})`]);
     expect(songs.find((s) => s.slug === "jerusalema")?.credit).toBe(cert("Jerusalema (Remix)"));
   });
 

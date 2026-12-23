@@ -450,6 +450,16 @@ export const singles: Release[] = [
     // CURRENT tier, so the Platinum replaces the Gold; moved to the end of the
     // list with the upgrade, as the newest award.
     { c: "IT", level: "Platinum" },
+    // ZA 2x Platinum, LABEL-ISSUED (owner's ruling, 23 Dec 2026). The same Sony
+    // Music "FIFA World Cup Official Song 2026" plaque as Colombia's and
+    // Turkey's above: its 2x PLATINUM column lists South Africa (owner's
+    // screenshots, 6-7 Oct 2026; the photos are not committed). RiSA's register
+    // held no Dai Dai row under his name when the owner last searched it, on 2
+    // Oct 2026, and its robots.txt bars this site's reader, so the label's own
+    // plaque stands, as it does for "All Eyes on Me" and for Tyla. The issuer is
+    // named as the plaque names it, Sony Music. Twenty-first country for the
+    // song; South Africa was already his.
+    { c: "ZA", level: "Platinum", x: 2, body: "Sony Music" },
   ] },
   { title: "Last Last", year: 2022, certs: [
     { c: "CA", level: "Platinum", x: 4 }, { c: "NZ", level: "Platinum", x: 3 }, { c: "UK", level: "Platinum", x: 2 },
@@ -1474,6 +1484,10 @@ export const certHistory: CertEvent[] = [
   // `date`. An upgrade, so the plaque count holds; upgrade rows append, so the
   // Gold row (week 33) stays.
   { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "IT", level: "Platinum", year: 2026 },
+  // 23 Dec 2026 — South Africa, 2x Platinum for "Dai Dai", on the Sony Music
+  // plaque of early October (see the release row; owner's ruling). A new
+  // plaque. No award date is printed, so no `date`.
+  { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "ZA", level: "Platinum", x: 2, year: 2026, body: "Sony Music" },
 ];
 
 // Helpers
@@ -1532,7 +1546,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-12-16";
+export const CERTS_VERIFIED_ON = "2026-12-22";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1755,6 +1769,14 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // (AFROBEATS_VERIFIED_ON_37); nothing for Burna Boy or the other seventeen.
   // docs/sweeps/targeted-sweep-2026-12-16.md.
   { on: "2026-12-16", codes: ["DK"] },
+  // 22 Dec 2026 — the Board's research: these registers read for Burna Boy and
+  // every board artist, most of them matched whole from their first years. None
+  // held a row the site lacked; five Nigerian certifications came from TurnTable's
+  // own articles of 2024 and a misprinted credit (AFROBEATS_VERIFIED_ON_42).
+  // ARIA's lists were matched on the owner's copies, to November. The BPI, RiSA,
+  // AFP and Ultratop stay hand checks.
+  // docs/sweeps/targeted-sweep-2026-12-22.md.
+  { on: "2026-12-22", codes: ["US", "CA", "NZ", "IT", "DK", "MX", "DE", "NL", "AT", "CH", "NO", "HU", "FR", "ES", "BR", "CZ", "SK", "GR", "CAM", "CO", "NG"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a
@@ -1777,8 +1799,10 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
  *  word until he finds a source — no register read, and no provenance field,
  *  so the fingerprint holds; the stamp is the read's of the same day.
  *  16 Dec 2026: "Dai Dai"'s US award prints as Diamante (19× Platino), the
- *  RIAA's 10×-and-over band named as its Diamond; no read, no plaque added. */
-export const CERTS_EDITED_ON = "2026-12-16";
+ *  RIAA's 10×-and-over band named as its Diamond; no read, no plaque added.
+ *  23 Dec 2026: "Dai Dai" 2× Platinum in South Africa, on the Sony Music plaque
+ *  of October (owner's ruling), no register read. */
+export const CERTS_EDITED_ON = "2026-12-23";
 
 /** The date the routes that print these plaques are stamped with — the later
  *  of the read and the edit (sitemap lastmod, /certifications' dateModified). */

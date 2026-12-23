@@ -212,17 +212,20 @@ describe("creditInScope: Burna Boy", () => {
   // Paul's ruling), both his own releases; Portugal was in the lead set already.
   // 9 Dec 2026: 255 -> 256 and 198 -> 199 — "Bank On It" New Zealand Gold
   // (RMNZ, 2026-12-03), his own release; New Zealand was in the lead set already.
-  it("256 plaques in all; 199 as lead artist; the 57 on his 13 featured appearances hidden", () => {
+  // 23 Dec 2026: 256 -> 257 and 199 -> 200 — "Dai Dai" South Africa 2× Platinum (Sony
+  // Music's own plaque, owner's ruling), his own release, and the lead set's only South
+  // African plaque, so the lead views gain that country again.
+  it("257 plaques in all; 200 as lead artist; the 57 on his 13 featured appearances hidden", () => {
     const lead = creditInScope(allItems, burnaFeatured, "lead");
-    expect(totalAwards()).toBe(256);
+    expect(totalAwards()).toBe(257);
     expect(plaques(features)).toBe(57);
     expect(features).toHaveLength(13);
-    expect(certTotals(lead).total).toBe(199);
+    expect(certTotals(lead).total).toBe(200);
     expect(certTotals(lead).total).toBe(totalAwards() - plaques(features));
     // The lead view is exactly his albums and singles, in order.
     expect(titles(lead)).toEqual(titles([...albums, ...singles]));
     expect(certTotals(lead).countries).toBe(countriesOf([...albums, ...singles]));
-    expect(certTotals(lead).countries).toBe(25);
+    expect(certTotals(lead).countries).toBe(26);
   });
 
   it("keeps co-leads and his own leads with a guest; hides his featured appearances (Rule C)", () => {
@@ -331,11 +334,13 @@ describe("certsInView: the two switches compose", () => {
     // 127 -> 129 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand"
     // Portugal Platinum (Audiogest's emailed reply), his own releases.
     // 129 -> 130 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), his own release.
-    expect([t.total, t.countries]).toEqual([130, 24]);
-    expect(both.flatMap((r) => r.certs).some((c) => c.c === "ZA")).toBe(false);
+    // 130 -> 131 and 24 -> 25 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum, his own release
+    // and the view's only South African plaque.
+    expect([t.total, t.countries]).toEqual([131, 25]);
+    expect(titles(both.filter((r) => r.certs.some((c) => c.c === "ZA")))).toEqual(["Dai Dai"]);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "NG")).toBe(false);
     expect(titles(both).some((x) => burnaFeatured.has(x))).toBe(false);
-    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("130 international certifications as lead artist across 24 countries"); // 129 until 9 Dec 2026
+    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("131 international certifications as lead artist across 25 countries"); // 130 across 24 until 23 Dec 2026
     // The order does not matter.
     expect(certsInScope(creditInScope(allItems, burnaFeatured, "lead"), "NG", "intl")).toEqual(both);
   });
@@ -473,7 +478,9 @@ describe("every view, pinned per artist", () => {
     // emailed reply, Paul's ruling), lead releases, not Nigerian.
     // 9 Dec 2026: + "Bank On It" NZ Gold (RMNZ), a lead release, not Nigerian;
     // "Dai Dai" BE Gold -> Platinum (Ultratop), an upgrade.
-    "burna-boy": { all: [256, 27], homeOff: [184, 26], featOff: [199, 25], bothOff: [130, 24] },
+    // 23 Dec 2026: + "Dai Dai" South Africa 2× Platinum (Sony Music's plaque), a lead release:
+    // one more in every view, and South Africa back in the two lead views.
+    "burna-boy": { all: [257, 27], homeOff: [185, 26], featOff: [200, 26], bothOff: [131, 25] },
     // 16 Dec 2026: + "Is It" ZA Platinum and + "She Did It Again", "That Girl" and
     // "Is It Love" ZA Gold (Sony Music Africa's post of 8 Dec 2026), lead singles at
     // home, so only the two views that keep South Africa move; "Chanel" ZA Gold ->
@@ -496,7 +503,9 @@ describe("every view, pinned per artist", () => {
     "black-sherif": { all: [25, 1], homeOff: [25, 1], featOff: [22, 1], bothOff: [22, 1] },
     // 14 Nov 2026: + "Back Outside" (a lead single) and the EP "The Game Needs Us",
     // both Nigerian (TurnTable's own article, Paul's ruling), so the home-off views hold.
-    bnxn: { all: [67, 6], homeOff: [10, 5], featOff: [56, 6], bothOff: [6, 5] },
+    // 23 Dec 2026: + "RnB" NG Silver (with Ruger, a lead) and "Bling" NG Gold (Blaqbonez's
+    // song, a feature; the register misprints the credit), both at home.
+    bnxn: { all: [69, 6], homeOff: [10, 5], featOff: [57, 6], bothOff: [6, 5] },
     "tiwa-savage": { all: [12, 2], homeOff: [1, 1], featOff: [10, 1], bothOff: [0, 0] },
   };
   const VIEWS = { all: ALL_VIEW, homeOff: INTL, featOff: LEAD, bothOff: BOTH } as const;

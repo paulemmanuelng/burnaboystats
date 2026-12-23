@@ -20,6 +20,7 @@ import {
   totalWins,
   pendingNominations as pendingNoms,
   decidedNominations as decidedNoms,
+  noResultNominations as noResultNoms,
   AWARDS_EDITED_ON,
 } from "../../data/awards";
 import { albumCharts, singleCharts, featureCharts, CHART_COUNTRIES } from "../../data/charts";
@@ -881,7 +882,8 @@ export default function VisualizedPage() {
           <p className={styles.caption}>
             Across every awards ceremony, {totalWins} of {decidedNoms} decided nominations
             converted to wins — a {winRate}% strike rate
-            {pendingNoms ? `, with ${pendingNoms} results still to come` : ""}.
+            {pendingNoms ? `, with ${pendingNoms} results still to come` : ""}
+            {noResultNoms ? `${pendingNoms ? " and" : ", with"} ${noResultNoms} never published` : ""}.
           </p>
         </section>
 

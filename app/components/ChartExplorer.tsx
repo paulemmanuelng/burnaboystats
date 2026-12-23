@@ -31,7 +31,7 @@ export interface ExplorerRelease {
   credit?: string;
   year?: number;
   note?: string;
-  entries: { c: string; peak: number; note?: string }[];
+  entries: { c: string; peak: number; note?: string; body?: string }[];
 }
 /** Title → artwork URL. A plain map rather than a lookup function, because a
  *  server page cannot hand a function to a client component. Omitted means
@@ -107,7 +107,7 @@ function Row({
             role="listitem"
             aria-label={`${c.name}: peak number ${e.peak}${e.note ? `, ${e.note}` : ""}`}
             className={`${styles.peak} ${styles[chartTier(e.peak)]} ${dim ? styles.peakDim : ""}`}
-            title={`${c.name} — ${c.body}${e.note ? ` (${e.note})` : ""}`}
+            title={`${c.name} — ${e.body ?? c.body}${e.note ? ` (${e.note})` : ""}`}
           >
             {/* Flag, the filter chip's own code, the peak: "🇲🇩 MD #2" (J3-4,
                 design review 8 Oct 2026; fix 70: the bands are unchanged). */}

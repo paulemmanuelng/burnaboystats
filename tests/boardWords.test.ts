@@ -98,7 +98,9 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
   // The O2 Arena has a number of its own.
   "biggest-shows": ({ biggest: b }) => (b!.top ? [b!.top.tickets, b!.top.year, ...(b!.top.venue.match(/\d+/g) ?? [])] : []),
   places: ({ places: p }) => [p!.shows, p!.count],
+  // A festival with a year in its name (AFCON 2025 fan zone).
   festivals: ({ festivals: f }) => [
+    ...f!.rows.flatMap((r) => (r.under ?? "").match(/\d+/g) ?? []),
     festivalsIn(f!.rows).size,
     f!.rows.length,
     new Set(f!.rows.map((r) => r.country.name)).size,
@@ -116,7 +118,8 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
     return [rows.length, rows.filter((r) => r.claim.startsWith("Guinness World Record for ")).length, ...(rows.length === 1 ? [yearOf(rows[0].date.iso)] : [])];
   },
   albums: ({ albums: a }) => [a!.rows.filter((r) => r.kind === "album").length, a!.rows.filter((r) => r.kind === "ep").length, ...a!.rows.map((r) => yearOf(r.date.iso))],
-  collaborations: ({ collaborations: c }) => [c!.rows.length],
+  // JAE5 has a number in the name.
+  collaborations: ({ collaborations: c }) => [c!.rows.length, ...c!.rows.flatMap((r) => r.with.match(/\d+/g) ?? [])],
   // "past 100 million", and the total with its day. A song's own count is not one of them.
   streaming: ({ streaming: s }) => [s!.groups.flatMap((g) => g.songs).length, 100, s!.total, Number(s!.readOn.iso.slice(8)), yearOf(s!.readOn.iso)],
   timeline: ({ timeline: t }) => [t!.years.flatMap((y) => y.rows).length, Math.min(...t!.years.map((y) => y.year))],
@@ -372,9 +375,10 @@ describe("a title promises what its page has", () => {
 
   it("the streaming pages: the total has the day it was read, and no song's own count stands beside it", () => {
     for (const d of careers.filter((x) => x.streaming)) {
-      const { total, readOn, groups } = d.streaming!;
+      const { total, readOn, source, groups } = d.streaming!;
       const { description } = d.seo.streaming!;
-      expect(description, d.artist.slug).toContain(`${total} streams across every credit, read ${readOn.short}.`);
+      // kworb's total leaves some songs out, so it is said as a floor (Paul, 23 Dec 2026: "just use kworb for now").
+      expect(description, d.artist.slug).toContain(source.name === "Kworb" ? `at least ${total} streams in all, read ${readOn.short}.` : `${total} streams across every credit, read ${readOn.short}.`);
       for (const s of groups.flatMap((g) => g.songs)) expect(numbersIn(description), `${d.artist.slug}: ${s.title}`).not.toContain(s.streams);
     }
   });

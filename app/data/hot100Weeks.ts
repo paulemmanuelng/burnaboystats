@@ -341,7 +341,7 @@ export const hot100Artists: Hot100Artist[] = [
   },
   {
     slug: "moliy",
-    name: "Moliy",
+    name: "MOLIY",
     country: "GH",
     source: week("2025-09-27"),
     read: "weekly-charts",
@@ -566,6 +566,26 @@ export const hot100Artists: Hot100Artist[] = [
     songs: [],
     note: "Billboard's page for this artist carries no chart history.",
   })),
+  // The three of the five artists who joined the board on 23 Dec 2026 that have
+  // no row above. None has a US Hot 100 peak in the board's own swept chart
+  // data, and none is on the charts dated 19 or 26 Dec 2026 (Paul's word). Their
+  // own Billboard pages are a hand read and have not been opened: unread, so
+  // unranked — never counted as zero.
+  ...(
+    [
+      ["mr-eazi", "Mr Eazi"],
+      ["odumodublvck", "ODUMODUBLVCK"],
+      ["adekunle-gold", "Adekunle Gold"],
+    ] as const
+  ).map(([slug, name]): Hot100Artist => ({
+    slug,
+    name,
+    country: "NG",
+    source: src(slug),
+    read: "unreadable",
+    songs: [],
+    note: "Billboard's page for this artist has not been read.",
+  })),
 ];
 
 /**
@@ -764,6 +784,6 @@ export const HOT100_SOURCE = (() => {
     `Billboard gives some acts no chart module: ${via("co-artist-page")} were read off a co-credited artist's chart history, ` +
     `and ${via("weekly-charts")} off the weekly Hot 100 itself — each song's weeks-on-chart figure in its last week, with the weeks after it checked for its absence. ` +
     `Nationality decides who counts: an artist's nationality and where the career sits, not birthplace or parentage. ` +
-    `Seether and Kongos count as South African, Moliy and Amaarae as Ghanaian. Not counted: ${left}.`
+    `Seether and Kongos count as South African, MOLIY and Amaarae as Ghanaian. Not counted: ${left}.`
   );
 })();

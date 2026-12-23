@@ -1,0 +1,1725 @@
+{
+ "tours": [
+  {
+   "name": "No Sign of Weakness Tour",
+   "years": "2025–26",
+   "gross": "$9.09M",
+   "tickets": "101,301",
+   "shows": 17,
+   "note": "His most expansive run yet — a genuine world tour across Oceania (Oct 2025), North America (Nov–Dec 2025) and Europe (Jan 2026), performed largely on a 360° in-the-round stage. He became the first Nigerian artist to headline Red Rocks, and the Oceania leg alone grossed $3.12M from 30,946 tickets across its four shows — the most for an African artist there.",
+   "dates": [
+    {
+     "date": "Oct 16, 2025",
+     "venue": "Sidney Myer Music Bowl",
+     "city": "Melbourne",
+     "country": "Australia",
+     "cap": 12000
+    },
+    {
+     "date": "Oct 18, 2025",
+     "venue": "Qudos Bank Arena",
+     "city": "Sydney",
+     "country": "Australia",
+     "cap": 21000
+    },
+    {
+     "date": "Oct 20, 2025",
+     "venue": "Brisbane Entertainment Centre",
+     "city": "Brisbane",
+     "country": "Australia",
+     "cap": 13500
+    },
+    {
+     "date": "Oct 24, 2025",
+     "venue": "RAC Arena",
+     "city": "Perth",
+     "country": "Australia",
+     "cap": 15500
+    },
+    {
+     "date": "Nov 12, 2025",
+     "venue": "Red Rocks Amphitheatre",
+     "city": "Morrison, CO",
+     "country": "USA",
+     "cap": 9525
+    },
+    {
+     "date": "Nov 16, 2025",
+     "venue": "Climate Pledge Arena",
+     "city": "Seattle",
+     "country": "USA",
+     "cap": 18100
+    },
+    {
+     "date": "Nov 18, 2025",
+     "venue": "Oakland Arena",
+     "city": "Oakland",
+     "country": "USA",
+     "cap": 19500
+    },
+    {
+     "date": "Nov 19, 2025",
+     "venue": "Intuit Dome",
+     "city": "Inglewood",
+     "country": "USA",
+     "cap": 18000
+    },
+    {
+     "date": "Nov 22, 2025",
+     "venue": "Toyota Center",
+     "city": "Houston",
+     "country": "USA",
+     "cap": 18055
+    },
+    {
+     "date": "Nov 24, 2025",
+     "venue": "American Airlines Center",
+     "city": "Dallas",
+     "country": "USA",
+     "cap": 20000
+    },
+    {
+     "date": "Dec 3, 2025",
+     "venue": "TD Garden",
+     "city": "Boston",
+     "country": "USA",
+     "cap": 19580
+    },
+    {
+     "date": "Dec 5, 2025",
+     "venue": "Capital One Arena",
+     "city": "Washington, D.C.",
+     "country": "USA",
+     "cap": 20356
+    },
+    {
+     "date": "Dec 6, 2025",
+     "venue": "UBS Arena",
+     "city": "Elmont, NY",
+     "country": "USA",
+     "cap": 19000
+    },
+    {
+     "date": "Dec 8, 2025",
+     "venue": "State Farm Arena",
+     "city": "Atlanta",
+     "country": "USA",
+     "cap": 21000
+    },
+    {
+     "date": "Dec 12, 2025",
+     "venue": "Prudential Center",
+     "city": "Newark",
+     "country": "USA",
+     "cap": 19500
+    },
+    {
+     "date": "Dec 15, 2025",
+     "venue": "Bell Centre",
+     "city": "Montreal",
+     "country": "Canada",
+     "cap": 21302
+    },
+    {
+     "date": "Dec 17, 2025",
+     "venue": "Scotiabank Arena",
+     "city": "Toronto",
+     "country": "Canada",
+     "cap": 19800
+    },
+    {
+     "date": "Dec 18, 2025",
+     "venue": "Scotiabank Arena",
+     "city": "Toronto",
+     "country": "Canada",
+     "cap": 19800
+    },
+    {
+     "date": "Jan 15, 2026",
+     "venue": "Avicii Arena",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "cap": 13850
+    },
+    {
+     "date": "Jan 17, 2026",
+     "venue": "Royal Arena",
+     "city": "Copenhagen",
+     "country": "Denmark",
+     "cap": 16000
+    },
+    {
+     "date": "Jan 20, 2026",
+     "venue": "Hallenstadion",
+     "city": "Zurich",
+     "country": "Switzerland",
+     "cap": 15000
+    },
+    {
+     "date": "Jan 23, 2026",
+     "venue": "ING Arena",
+     "city": "Brussels",
+     "country": "Belgium",
+     "cap": 15000
+    }
+   ]
+  },
+  {
+   "name": "I Told Them… Tour",
+   "years": "2023–25",
+   "gross": "$30.46M",
+   "tickets": "302,801",
+   "shows": 22,
+   "record": true,
+   "note": "The highest-grossing tour by an African artist in history — $30.46M from 302,801 tickets across 22 shows in North America and Europe, averaging about $1.4M a night. It also included the record-breaking London Stadium concert.",
+   "dates": [
+    {
+     "date": "Nov 3, 2023",
+     "venue": "BMO Stadium",
+     "city": "Los Angeles",
+     "country": "USA",
+     "cap": 22000
+    },
+    {
+     "date": "Nov 5, 2023",
+     "venue": "Climate Pledge Arena",
+     "city": "Seattle",
+     "country": "USA",
+     "cap": 18100
+    },
+    {
+     "date": "Nov 7, 2023",
+     "venue": "Rogers Arena",
+     "city": "Vancouver",
+     "country": "Canada",
+     "cap": 18910
+    },
+    {
+     "date": "Nov 9, 2023",
+     "venue": "Rogers Place",
+     "city": "Edmonton",
+     "country": "Canada",
+     "cap": 18500
+    },
+    {
+     "date": "Nov 17, 2023",
+     "venue": "Toyota Center",
+     "city": "Houston",
+     "country": "USA",
+     "cap": 18055
+    },
+    {
+     "date": "Nov 18, 2023",
+     "venue": "Moody Center",
+     "city": "Austin",
+     "country": "USA",
+     "cap": 15000
+    },
+    {
+     "date": "Dec 9, 2023",
+     "venue": "Mercedes-Benz Arena",
+     "city": "Berlin",
+     "country": "Germany"
+    },
+    {
+     "date": "Dec 10, 2023",
+     "venue": "Lanxess Arena",
+     "city": "Cologne",
+     "country": "Germany"
+    },
+    {
+     "date": "Dec 12, 2023",
+     "venue": "Sportpaleis",
+     "city": "Antwerp",
+     "country": "Belgium"
+    },
+    {
+     "date": "Feb 21, 2024",
+     "venue": "Wintrust Arena",
+     "city": "Chicago",
+     "country": "USA",
+     "cap": 10387
+    },
+    {
+     "date": "Feb 24, 2024",
+     "venue": "Scotiabank Arena",
+     "city": "Toronto",
+     "country": "Canada",
+     "cap": 19800
+    },
+    {
+     "date": "Feb 25, 2024",
+     "venue": "Scotiabank Arena",
+     "city": "Toronto",
+     "country": "Canada",
+     "cap": 19800
+    },
+    {
+     "date": "Feb 28, 2024",
+     "venue": "Bell Centre",
+     "city": "Montreal",
+     "country": "Canada",
+     "cap": 21302
+    },
+    {
+     "date": "Feb 29, 2024",
+     "venue": "Bell Centre",
+     "city": "Montreal",
+     "country": "Canada",
+     "cap": 21302
+    },
+    {
+     "date": "Mar 2, 2024",
+     "venue": "TD Garden",
+     "city": "Boston",
+     "country": "USA",
+     "cap": 19580
+    },
+    {
+     "date": "Mar 7, 2024",
+     "venue": "Capital One Arena",
+     "city": "Washington, D.C.",
+     "country": "USA",
+     "cap": 20356
+    },
+    {
+     "date": "Mar 9, 2024",
+     "venue": "State Farm Arena",
+     "city": "Atlanta",
+     "country": "USA",
+     "cap": 21000
+    },
+    {
+     "date": "Mar 11, 2024",
+     "venue": "Amalie Arena",
+     "city": "Tampa, FL",
+     "country": "USA"
+    },
+    {
+     "date": "Mar 12, 2024",
+     "venue": "Hard Rock Live",
+     "city": "Hollywood, FL",
+     "country": "USA",
+     "cap": 7000
+    },
+    {
+     "date": "Jun 29, 2024",
+     "venue": "London Stadium",
+     "city": "London",
+     "country": "UK",
+     "cap": 80000
+    },
+    {
+     "date": "Apr 18, 2025",
+     "venue": "Stade de France",
+     "city": "Paris",
+     "country": "France",
+     "cap": 80000
+    },
+    {
+     "date": "Apr 21, 2025",
+     "venue": "Co-op Live",
+     "city": "Manchester",
+     "country": "UK",
+     "cap": 23000
+    },
+    {
+     "date": "Jul 6, 2025",
+     "venue": "SummerJam Festival",
+     "city": "Cologne",
+     "country": "Germany"
+    },
+    {
+     "date": "Aug 15, 2025",
+     "venue": "Waldbühne",
+     "city": "Berlin",
+     "country": "Germany",
+     "cap": 22000
+    }
+   ]
+  },
+  {
+   "name": "Love, Damini Tour",
+   "years": "2022–23",
+   "gross": "$11.8M",
+   "meta": "Stadium era",
+   "partial": true,
+   "partialNote": "Not every night of the run is listed here.",
+   "note": "The stadium-era run behind the album — off the back of his Madison Square Garden debut, it made him the first African artist to headline a UK stadium (London Stadium) and to sell out a US stadium (Citi Field). The tour grossed roughly $11.8M across its dates.",
+   "dates": [
+    {
+     "date": "Jul 17, 2022",
+     "venue": "Tipsy All White Beach Party",
+     "city": "Bridgetown",
+     "country": "Barbados"
+    },
+    {
+     "date": "Jul 21, 2022",
+     "venue": "Aretha Franklin Amphitheatre",
+     "city": "Detroit",
+     "country": "USA",
+     "cap": 6000
+    },
+    {
+     "date": "Jul 22, 2022",
+     "venue": "The Armory",
+     "city": "Minneapolis",
+     "country": "USA",
+     "cap": 8400
+    },
+    {
+     "date": "Jul 23, 2022",
+     "venue": "Huntington Bank Pavilion at Northerly Island",
+     "city": "Chicago",
+     "country": "USA",
+     "cap": 30000
+    },
+    {
+     "date": "Jul 24, 2022",
+     "venue": "Toyota Center",
+     "city": "Houston",
+     "country": "USA",
+     "cap": 18055
+    },
+    {
+     "date": "Jul 27, 2022",
+     "venue": "The Pavilion at Toyota Music Factory",
+     "city": "Irving",
+     "country": "USA",
+     "cap": 8000
+    },
+    {
+     "date": "Jul 29, 2022",
+     "venue": "Leader Bank Pavilion",
+     "city": "Boston",
+     "country": "USA",
+     "cap": 5000
+    },
+    {
+     "date": "Jul 30, 2022",
+     "venue": "Osheaga Festival",
+     "city": "Montreal",
+     "country": "Canada"
+    },
+    {
+     "date": "Jul 31, 2022",
+     "venue": "State Farm Arena",
+     "city": "Atlanta",
+     "country": "USA",
+     "cap": 21000
+    },
+    {
+     "date": "Nov 30, 2022",
+     "venue": "Hallenstadion",
+     "city": "Zurich",
+     "country": "Switzerland",
+     "cap": 15000
+    },
+    {
+     "date": "Dec 8, 2022",
+     "venue": "Capital One Arena",
+     "city": "Washington, D.C.",
+     "country": "USA",
+     "cap": 20356
+    },
+    {
+     "date": "Dec 9, 2022",
+     "venue": "Addition Financial Arena",
+     "city": "Orlando",
+     "country": "USA"
+    },
+    {
+     "date": "Apr 8, 2023",
+     "venue": "Oakland Arena",
+     "city": "Oakland",
+     "country": "USA",
+     "cap": 19500
+    },
+    {
+     "date": "Jun 3, 2023",
+     "venue": "London Stadium",
+     "city": "London",
+     "country": "UK",
+     "cap": 80000
+    },
+    {
+     "date": "Jul 8, 2023",
+     "venue": "Citi Field",
+     "city": "New York",
+     "country": "USA",
+     "cap": 41922
+    }
+   ]
+  },
+  {
+   "name": "Space Drift World Tour",
+   "years": "2021–22",
+   "note": "His first run as a Grammy winner — a pandemic-forced repackaging of the shelved Twice as Tall tour into a new global trek celebrating both the African Giant and Twice as Tall eras. Highlights: his O2 Arena headline debut, becoming the first African artist to headline the Hollywood Bowl, an Amsterdam night that sold out the Ziggo Dome in 19 minutes — making him the first African artist ever to sell out the venue — a Lagos homecoming, and a Madison Square Garden finale — the first Nigerian artist to sell out the venue.",
+   "partial": true,
+   "dates": [
+    {
+     "date": "Aug 27, 2021",
+     "venue": "The O2 Arena",
+     "city": "London",
+     "country": "UK",
+     "cap": 20000
+    },
+    {
+     "date": "Oct 8, 2021",
+     "venue": "Hollywood Bowl",
+     "city": "Los Angeles",
+     "country": "USA",
+     "cap": 17500
+    },
+    {
+     "date": "Nov 10, 2021",
+     "venue": "Accor Arena",
+     "city": "Paris",
+     "country": "France",
+     "cap": 20300
+    },
+    {
+     "date": "Dec 27, 2021",
+     "venue": "Eko Convention Centre (The Live Experience)",
+     "city": "Lagos",
+     "country": "Nigeria"
+    },
+    {
+     "date": "Mar 17, 2022",
+     "venue": "3Arena",
+     "city": "Dublin",
+     "country": "Ireland",
+     "cap": 13000
+    },
+    {
+     "date": "Mar 18, 2022",
+     "venue": "Geneva Arena",
+     "city": "Geneva",
+     "country": "Switzerland",
+     "cap": 9500
+    },
+    {
+     "date": "Apr 12, 2022",
+     "venue": "Rotterdam Ahoy",
+     "city": "Rotterdam",
+     "country": "Netherlands",
+     "cap": 16000
+    },
+    {
+     "date": "Apr 14, 2022",
+     "venue": "Ziggo Dome",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "cap": 17000
+    },
+    {
+     "date": "Apr 28, 2022",
+     "venue": "Madison Square Garden (One Night in Space)",
+     "city": "New York",
+     "country": "USA",
+     "cap": 20000
+    }
+   ]
+  },
+  {
+   "name": "African Giant Tour",
+   "years": "2019",
+   "note": "The run behind the Grammy-nominated African Giant. After a spring US date in Boston (1 April 2019), its main leg — the African Giant Returns Tour — swept theatres and clubs across Canada, the US and Europe from August to November 2019, widening his worldwide audience ahead of the stadium era.",
+   "dates": [
+    {
+     "date": "Apr 1, 2019",
+     "venue": "Brighton Music Hall",
+     "city": "Boston",
+     "country": "USA",
+     "cap": 480
+    },
+    {
+     "date": "Aug 15, 2019",
+     "venue": "L'Olympia",
+     "city": "Montreal",
+     "country": "Canada",
+     "cap": 2300
+    },
+    {
+     "date": "Aug 16, 2019",
+     "venue": "Union Hall",
+     "city": "Edmonton",
+     "country": "Canada"
+    },
+    {
+     "date": "Aug 17, 2019",
+     "venue": "Vogue Theatre",
+     "city": "Vancouver",
+     "country": "Canada",
+     "cap": 1150
+    },
+    {
+     "date": "Aug 18, 2019",
+     "venue": "Rebel",
+     "city": "Toronto",
+     "country": "Canada",
+     "cap": 2500
+    },
+    {
+     "date": "Aug 28, 2019",
+     "venue": "House of Blues",
+     "city": "San Diego",
+     "country": "USA",
+     "cap": 1100
+    },
+    {
+     "date": "Aug 29, 2019",
+     "venue": "The Wiltern",
+     "city": "Los Angeles",
+     "country": "USA",
+     "cap": 1850
+    },
+    {
+     "date": "Sep 4, 2019",
+     "venue": "Summit",
+     "city": "Denver",
+     "country": "USA"
+    },
+    {
+     "date": "Sep 8, 2019",
+     "venue": "House of Blues",
+     "city": "Chicago",
+     "country": "USA",
+     "cap": 1300
+    },
+    {
+     "date": "Sep 10, 2019",
+     "venue": "Buckhead Theatre",
+     "city": "Atlanta",
+     "country": "USA",
+     "cap": 2500
+    },
+    {
+     "date": "Sep 13, 2019",
+     "venue": "Theatre of Living Arts",
+     "city": "Philadelphia",
+     "country": "USA",
+     "cap": 1000
+    },
+    {
+     "date": "Sep 15, 2019",
+     "venue": "The Fillmore",
+     "city": "Silver Spring, MD",
+     "country": "USA",
+     "cap": 2000
+    },
+    {
+     "date": "Sep 20, 2019",
+     "venue": "The Fillmore",
+     "city": "San Francisco",
+     "country": "USA",
+     "cap": 1150
+    },
+    {
+     "date": "Oct 20, 2019",
+     "venue": "Palais 12",
+     "city": "Brussels",
+     "country": "Belgium"
+    },
+    {
+     "date": "Oct 24, 2019",
+     "venue": "AFAS Live",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "cap": 6000
+    },
+    {
+     "date": "Oct 25, 2019",
+     "venue": "Columbiahalle",
+     "city": "Berlin",
+     "country": "Germany"
+    },
+    {
+     "date": "Nov 3, 2019",
+     "venue": "The SSE Arena, Wembley",
+     "city": "London",
+     "country": "UK",
+     "cap": 12500
+    },
+    {
+     "date": "Nov 6, 2019",
+     "venue": "Albert Hall",
+     "city": "Manchester",
+     "country": "UK",
+     "cap": 2500
+    },
+    {
+     "date": "Nov 9, 2019",
+     "venue": "O2 Academy",
+     "city": "Leicester",
+     "country": "UK",
+     "cap": 1450
+    }
+   ]
+  },
+  {
+   "name": "Life on the Outside Tour",
+   "years": "2018",
+   "meta": "First world tour",
+   "note": "His first international headline tour, behind Outside — his Atlantic Records debut. An intimate club-and-theatre run across North America in early summer, then a sold-out UK leg in the autumn, its biggest night a packed O2 Academy Brixton — growing his audience beyond Nigeria, just before the African Giant era.",
+   "dates": [
+    {
+     "date": "May 30, 2018",
+     "venue": "Howard Theatre",
+     "city": "Washington, D.C.",
+     "country": "USA",
+     "cap": 1100
+    },
+    {
+     "date": "May 31, 2018",
+     "venue": "Underground Arts",
+     "city": "Philadelphia",
+     "country": "USA"
+    },
+    {
+     "date": "Jun 2, 2018",
+     "venue": "Gramercy Theatre",
+     "city": "New York",
+     "country": "USA",
+     "cap": 650
+    },
+    {
+     "date": "Jun 8, 2018",
+     "venue": "Bottom Lounge",
+     "city": "Chicago",
+     "country": "USA"
+    },
+    {
+     "date": "Jun 12, 2018",
+     "venue": "The Crocodile",
+     "city": "Seattle",
+     "country": "USA"
+    },
+    {
+     "date": "Jun 14, 2018",
+     "venue": "House of Blues (Bronze Peacock)",
+     "city": "Houston",
+     "country": "USA"
+    },
+    {
+     "date": "Jun 16, 2018",
+     "venue": "Union Nightclub",
+     "city": "Los Angeles",
+     "country": "USA"
+    },
+    {
+     "date": "Oct 7, 2018",
+     "venue": "O2 Academy Brixton",
+     "city": "London",
+     "country": "UK",
+     "cap": 4900
+    },
+    {
+     "date": "Oct 24, 2018",
+     "venue": "Thekla",
+     "city": "Bristol",
+     "country": "UK",
+     "cap": 400
+    },
+    {
+     "date": "Oct 25, 2018",
+     "venue": "O2 Academy 2",
+     "city": "Birmingham",
+     "country": "UK",
+     "cap": 600
+    }
+   ]
+  }
+ ],
+ "festivals": [
+  {
+   "year": "2023",
+   "name": "St Kitts Music Festival",
+   "location": "St Kitts & Nevis",
+   "note": "The event's first-ever African headlining artist, anchoring the multi-day lineup."
+  },
+  {
+   "year": "2024",
+   "name": "Mawazine Festival",
+   "location": "Rabat, Morocco",
+   "note": "Headlined the OLM Souissi main stage at one of the world's largest festivals, on a 2024 bill that also featured Nicki Minaj, Kylie Minogue and Camila Cabello."
+  },
+  {
+   "year": "2025",
+   "name": "Flow Festival",
+   "location": "Helsinki, Finland",
+   "note": "A Main Stage headliner, topping one of the three nights — on a bill with Charli XCX, FKA twigs, Little Simz and Air."
+  },
+  {
+   "year": "2019",
+   "name": "Afro Nation",
+   "location": "Portimão, Portugal",
+   "note": "A headliner at the festival's inaugural edition, sharing the Saturday bill with Davido (Wizkid closed Sunday)."
+  },
+  {
+   "year": "2022",
+   "date": "2022-07-03",
+   "name": "Afro Nation",
+   "location": "Portimão, Portugal",
+   "note": "Closed the festival (3 July) with what press called a headline performance, after Davido and Wizkid topped the earlier nights."
+  },
+  {
+   "year": "2023",
+   "date": "2023-06-28",
+   "name": "Afro Nation",
+   "location": "Portimão, Portugal",
+   "note": "Headlined the opening night (28 June), with Wizkid and Asake the following night and 50 Cent and Davido closing the festival."
+  },
+  {
+   "year": "2023",
+   "name": "Afro Nation",
+   "location": "Miami, US",
+   "note": "Closed day one of the festival's Miami debut, with Wizkid headlining day two."
+  },
+  {
+   "year": "2023",
+   "name": "Afro Nation",
+   "location": "Detroit, US",
+   "note": "Closed day one with an hour-long set, alongside fellow headliner Davido, who closed day two."
+  },
+  {
+   "year": "2025",
+   "name": "Afro Nation",
+   "location": "Portimão, Portugal",
+   "note": "A main-stage headliner of the world's biggest Afrobeats festival (5th edition, July 2025), topping the bill alongside Davido and Mary J. Blige."
+  },
+  {
+   "year": "2026",
+   "date": "2026-07-03",
+   "name": "Afro Nation",
+   "location": "Portimão, Portugal",
+   "note": "Headliner of the main “Lit Stage,” topping the opening night (3 July) alongside Tyla — with Asake and Wizkid headlining the nights after."
+  },
+  {
+   "year": "2026",
+   "date": "2026-07-31",
+   "name": "Reggae Land",
+   "location": "Milton Keynes, UK",
+   "note": "Headlined the festival's first-ever Friday (31 July 2026) — a date added after the original Saturday–Sunday weekend sold out — before 35,000 at the 65,000-capacity National Bowl, topping a bill with Masicka, Christopher Martin and Julian Marley. The three days drew more than 135,000."
+  },
+  {
+   "year": "2026",
+   "date": "2026-12-12",
+   "name": "Rolling Loud India",
+   "location": "Loud Park, Kharghar, Navi Mumbai, India",
+   "note": "Top of the opening day's bill (Saturday 12 December 2026), with Metro Boomin, at Rolling Loud's second Indian edition — his first show in India, with Karan Aujla and Gunna heading the Sunday."
+  },
+  {
+   "year": "2025",
+   "date": "2025-12-19",
+   "name": "GTCO Music Concert",
+   "location": "Accra, Ghana",
+   "note": "A headline act at the free second edition (19 Dec 2025) before 30,000+ at the Accra Sports Stadium — on a stacked pan-African bill with Shatta Wale, Sarkodie, Ayra Starr, Patoranking, Fireboy DML, Joeboy, King Promise and R2Bees."
+  },
+  {
+   "year": "2025",
+   "date": "2025-03-01",
+   "name": "MadfunXperience",
+   "location": "Nairobi, Kenya",
+   "note": "Headlined the Uhuru Gardens show (1 Mar 2025) with his full band, The Outsiders — joined on stage by Sauti Sol, with Bensoul, Charisma and Vigro Deep supporting."
+  },
+  {
+   "year": "2022",
+   "name": "DStv Delicious Festival",
+   "location": "Johannesburg, South Africa",
+   "note": "Headlined the main stage at the food-and-music festival (Kyalami, Sep 2022), on a bill that also featured Babyface, Digable Planets and Stereo MCs."
+  },
+  {
+   "year": "2016",
+   "date": "2016-12-22",
+   "name": "NATIVELAND Festival",
+   "location": "Muri Okunola Park, Lagos",
+   "note": "A headliner of the inaugural NATIVELAND (22 Dec 2016), The NATIVE magazine's flagship Lagos festival — on a bill with Skepta, YCEE and Maleek Berry."
+  },
+  {
+   "year": "2025",
+   "date": "2025-10-11",
+   "name": "Afrosoul Festival",
+   "location": "Go Media Stadium, Auckland",
+   "note": "Headlined the inaugural Afrosoul (11 Oct 2025) — the first African artist to headline a stadium concert in New Zealand, opening his Oceania run."
+  },
+  {
+   "year": "2022",
+   "name": "World Creole Music Festival",
+   "location": "Windsor Park Stadium, Roseau, Dominica",
+   "note": "Headlined night two of Dominica's flagship festival (Oct 2022)."
+  },
+  {
+   "year": "2024",
+   "date": "2024-07-26",
+   "name": "Sunny Hill Festival",
+   "location": "Pristina, Kosovo",
+   "note": "Headlined the second night (Friday 26 July 2024) of Kosovo's biggest festival, in its first edition at the new Bërnicë site — wrapped in the Kosovo flag throughout."
+  },
+  {
+   "year": "2024",
+   "name": "Stell'Air Festival",
+   "location": "Abidjan, Côte d'Ivoire",
+   "note": "Drew about 20,000 during AFCON 2024 (Jan 2024)."
+  },
+  {
+   "year": "2022",
+   "name": "Festi Dakar",
+   "location": "Grand Théâtre, Dakar, Senegal",
+   "note": "Closed the festival's third edition (Feb 2022) — his first Dakar concert."
+  },
+  {
+   "year": "2023",
+   "name": "Roskilde Festival",
+   "location": "Roskilde, Denmark",
+   "note": "Closed the Orange Stage on Thursday night — a headline slot in the same rotation as Kendrick Lamar (Wednesday), Blur (Friday) and closing headliner Lizzo."
+  },
+  {
+   "year": "2022",
+   "name": "TOMAC Festival",
+   "location": "Plymouth Recreation Ground, Tobago",
+   "note": "Headlined Tobago's Music, Arts & Culture festival through torrential rain (Oct 2022)."
+  },
+  {
+   "year": "2021",
+   "name": "SNF Nostos Festival",
+   "location": "Athens, Greece",
+   "note": "His Greece debut (Aug 2021)."
+  },
+  {
+   "year": "2025",
+   "date": "2025-08-02",
+   "name": "Coca-Cola Food Fest",
+   "location": "Tribeca Mall, Mauritius",
+   "note": "Billed as the biggest live show Mauritius had ever seen (2 Aug 2025)."
+  },
+  {
+   "year": "2026",
+   "date": "2026-08-14",
+   "name": "Luna Loca launch",
+   "location": "O Beach Ibiza, San Antonio, Spain",
+   "note": "Headlined the global launch of Luna Loca, a pool-party live-music concept, on Friday 14 August 2026 — his first performance in Ibiza, with Steel Banglez on the decks."
+  },
+  {
+   "year": "2024",
+   "date": "2024-05-31",
+   "name": "We Love Green Festival",
+   "location": "Bois de Vincennes, Paris, France",
+   "note": "Headlined the festival (31 May) — telling the crowd “my second home is a place called Paris,” on a bill with Justice and L'Impératrice."
+  },
+  {
+   "year": "2025",
+   "date": "2025-07-06",
+   "name": "SummerJam Festival",
+   "location": "Fühlinger See, Cologne, Germany",
+   "note": "Top of the bill on the final day (Sunday 6 July 2025), over Beenie Man and Morgan Heritage — an I Told Them… Tour date, moved there that day from SparkassenPark Mönchengladbach, whose tickets were valid at the festival.",
+   "tour": "I Told Them… Tour"
+  },
+  {
+   "year": "2024",
+   "date": "2024-07-07",
+   "name": "SummerJam Festival",
+   "location": "Fühlinger See, Cologne, Germany",
+   "note": "Headlined the 37th edition (7 July)."
+  },
+  {
+   "year": "2024",
+   "date": "2024-07-18",
+   "name": "Gurtenfestival",
+   "location": "Bern, Switzerland",
+   "note": "Headlined the Thursday (18 July) before 18,000 — the organisers' own count for his night at a festival capped at 20,000 a day, which drew 73,000 entries over its four days — on a bill with Peter Fox and Justice."
+  },
+  {
+   "year": "2024",
+   "date": "2024-07-23",
+   "name": "Paléo Festival",
+   "location": "Nyon, Switzerland",
+   "note": "Headlined one of the world's biggest festivals (23 July) — all 200,000 tickets for the week sold out in 21 minutes, on a bill with Sean Paul, Patti Smith and Khruangbin."
+  },
+  {
+   "year": "2024",
+   "name": "Lollapalooza Berlin",
+   "location": "Olympiastadion & Olympiapark, Berlin, Germany",
+   "note": "A headliner (7–8 September) alongside Sam Smith and Martin Garrix."
+  },
+  {
+   "year": "2024",
+   "date": "2024-02-17",
+   "name": "Spilligate Festival",
+   "location": "Fort Charlotte, Nassau, Bahamas",
+   "note": "Headlined the festival (17 February) — originally booked for December 2023 but postponed."
+  }
+ ],
+ "otherShows": [
+  {
+   "year": "2019",
+   "name": "Coachella",
+   "location": "Indio, USA",
+   "note": "His Coachella debut, performing across both weekends on the main Coachella Stage."
+  },
+  {
+   "year": "2021",
+   "name": "Governors Ball Music Festival",
+   "location": "New York, USA",
+   "note": "A Sunday main-stage set at Citi Field, on a bill headlined by Post Malone."
+  },
+  {
+   "year": "2021",
+   "date": "2021-09-25",
+   "name": "Global Citizen Live",
+   "location": "New York, USA",
+   "note": "Performed on the Great Lawn in Central Park (25 Sep 2021), ahead of headliners Coldplay, Billie Eilish and Jennifer Lopez."
+  },
+  {
+   "year": "2023",
+   "name": "Coachella",
+   "location": "Indio, USA",
+   "note": "Returned to Coachella in 2023 for his second appearance."
+  },
+  {
+   "year": "2024",
+   "name": "Glastonbury Festival",
+   "location": "Worthy Farm, UK",
+   "note": "A primetime Pyramid Stage set, immediately before Sunday headliner SZA, on a bill topped by Dua Lipa and Coldplay."
+  },
+  {
+   "year": "2025",
+   "name": "Wireless Festival",
+   "location": "London, UK",
+   "note": "A top-billed name on the Sunday line-up at Finsbury Park, on a bill headlined by Drake — who headlined all three days."
+  },
+  {
+   "year": "2025",
+   "date": "2025-09-06",
+   "name": "The Town",
+   "location": "São Paulo, Brazil",
+   "note": "His first show in Brazil — a Skyline Stage set at the giant São Paulo festival (Autódromo de Interlagos, 6 Sep 2025), on a day topped by headliner Travis Scott, before a roughly 100,000-strong daily crowd."
+  },
+  {
+   "year": "2019",
+   "date": "2019-11-15",
+   "name": "One Africa Music Fest",
+   "location": "Dubai, UAE",
+   "note": "A featured act at the Afrobeats festival's Dubai edition (Festival Arena, 15 Nov 2019), on a bill led by Wizkid and also featuring Davido, Tiwa Savage, Tekno, Teni and 2Baba, hosted by Banky W."
+  },
+  {
+   "year": "2024",
+   "name": "Untold Festival",
+   "location": "Cluj-Napoca, Romania",
+   "note": "Performed at one of Europe's biggest festivals (Aug 2024) — his Romania debut."
+  },
+  {
+   "year": "2024",
+   "date": "2024-09-08",
+   "name": "Superbloom Festival",
+   "location": "Munich, Germany",
+   "note": "A set at the Munich festival in the Olympiapark (8 Sep 2024)."
+  },
+  {
+   "year": "2024",
+   "name": "MEO Kalorama",
+   "location": "Lisbon, Portugal",
+   "note": "A set at the Lisbon festival in Parque da Bela Vista (Aug 2024)."
+  },
+  {
+   "year": "2024",
+   "name": "Stavern Festival",
+   "location": "Stavern, Norway",
+   "note": "His Norway debut — a festival set in summer 2024."
+  },
+  {
+   "year": "2025",
+   "date": "2025-04-27",
+   "name": "New Orleans Jazz & Heritage Festival",
+   "location": "New Orleans, USA",
+   "note": "A Congo Square Stage set at the legendary Jazz Fest (27 April 2025)."
+  },
+  {
+   "year": "2026",
+   "date": "2026-07-11",
+   "name": "North Sea Jazz Festival",
+   "location": "Rotterdam, Netherlands",
+   "note": "A marquee name on the Saturday (11 July) bill of the festival's landmark 50th edition at Rotterdam Ahoy, alongside headliners including John Legend & The Roots, Diana Krall, Charlie Puth and Thundercat."
+  }
+ ],
+ "concerts": [
+  {
+   "year": "2026",
+   "date": "2026-10-29",
+   "name": "Burna Boy: Apple Music Live",
+   "location": "Apple Music Hall, Battersea Power Station, London",
+   "note": "A Thursday-night show (29 October 2026) at Apple's new 600-capacity venue, livestreamed worldwide on Apple Music. He was the only African artist among the eight shows announced for its opening run, and the night sold out the day tickets went on sale."
+  },
+  {
+   "year": "2026",
+   "date": "2026-04-11",
+   "name": "Burna Boy Live in El Gouna",
+   "location": "El Gouna Conference & Cultural Center, Egypt",
+   "note": "His first-ever performance in Egypt (11 April 2026), blending hits like On the Low and Gbona with cuts from No Sign of Weakness."
+  },
+  {
+   "year": "2022",
+   "date": "2022-06-03",
+   "name": "Burna Boy Live in Harare",
+   "location": "Belgravia Sports Club, Zimbabwe",
+   "note": "His Zimbabwe debut (3 June 2022) — also remembered for declining to wear a ruling-party (ZANU-PF) scarf, refusing any political endorsement."
+  },
+  {
+   "year": "2022",
+   "name": "National Stadium, Kingston",
+   "location": "Jamaica",
+   "note": "His first-ever headline concert in Jamaica — about 19,000 fans, joined on stage by Popcaan and Lila Iké, planting his flag in the home of reggae and dancehall."
+  },
+  {
+   "year": "2019",
+   "date": "2019-03-22",
+   "name": "Burna Boy Xperience",
+   "location": "Sheraton Gardens, Kampala",
+   "note": "A packed Kampala headline concert (22 March 2019) — his return to Uganda after debuting at Namboole Stadium's Club MegaFest in 2014."
+  },
+  {
+   "year": "2025",
+   "name": "Burna Boy Live in Madrid",
+   "location": "FITZ, Madrid",
+   "note": "Two nights in the Spanish capital (5–6 Nov 2025)."
+  },
+  {
+   "year": "2020",
+   "date": "2020-02-07",
+   "name": "Burna Boy Live in Rome",
+   "location": "Atlantico, Rome",
+   "note": "His first-ever performance in Italy (7 Feb 2020)."
+  },
+  {
+   "year": "2024",
+   "date": "2024-05-01",
+   "name": "Unforgettable Concert",
+   "location": "Guyana National Stadium, Providence",
+   "note": "Headlined the biggest concert in Guyana's history (1 May 2024) — about 20,000 fans, the country's most expensive show ever staged."
+  },
+  {
+   "year": "2019",
+   "date": "2019-03-23",
+   "name": "Burna Boy Experience",
+   "location": "Intare Conference Arena, Kigali",
+   "note": "A sold-out Kigali headline concert (23 March 2019)."
+  },
+  {
+   "year": "2017",
+   "date": "2017-12-31",
+   "name": "Burna Boy Live in Addis Ababa",
+   "location": "Addis Ababa, Ethiopia",
+   "note": "A New Year's Eve concert (31 December 2017) welcoming in 2018 — his Ethiopia debut."
+  },
+  {
+   "year": "2022",
+   "name": "Burna Boy Live in Suriname",
+   "location": "Paramaribo",
+   "note": "His first concert in Suriname (Dec 2022)."
+  },
+  {
+   "year": "2022",
+   "date": "2022-10-28",
+   "name": "Burna Boy Live in Curaçao",
+   "location": "Festival Center Brievengat, Willemstad",
+   "note": "A Love, Damini era show (28 October 2022) that drew fans from Aruba, Bonaire and Suriname."
+  },
+  {
+   "year": "2022",
+   "name": "Burna Boy Live in Windhoek",
+   "location": "Independence Stadium, Namibia",
+   "note": "His Namibia debut (Sep 2022) — originally booked for the African Giant tour in 2020 but postponed by COVID-19 restrictions; the show finally happened two years later."
+  },
+  {
+   "year": "2024",
+   "date": "2024-05-03",
+   "name": "Taste the Rhythms with Burna Boy",
+   "location": "Vigie Playing Field, Castries, Saint Lucia",
+   "note": "A standalone promoted concert (3 May 2024) — separate from that year's official Saint Lucia Jazz & Arts Festival, whose own headliners were Air Supply, Davido and Machel Montano."
+  }
+ ],
+ "upcomingShows": [
+  {
+   "venue": "London Stadium",
+   "city": "London",
+   "country": "UK",
+   "when": "2027",
+   "cap": 80000,
+   "note": "A return to the 80,000-capacity stadium he was the first African artist ever to headline — his third time there, after the sold-out 2023 debut and the 2024 night that set the African concert box-office record. No date announced yet.",
+   "short": "His third night there, after 2023 and 2024. No date yet.",
+   "source": "Announced by Burna Boy on X, 3 August 2026"
+  }
+ ],
+ "performedCountries": [
+  {
+   "name": "Nigeria",
+   "code": 566,
+   "region": "Africa",
+   "flag": "🇳🇬",
+   "events": [
+    "The Live Experience, Lagos (2021)",
+    "NATIVELAND Festival, Lagos (2016)"
+   ]
+  },
+  {
+   "name": "South Africa",
+   "code": 710,
+   "region": "Africa",
+   "flag": "🇿🇦",
+   "events": [
+    "DStv Delicious Festival, Johannesburg (2022)"
+   ]
+  },
+  {
+   "name": "Ghana",
+   "code": 288,
+   "region": "Africa",
+   "flag": "🇬🇭",
+   "events": [
+    "GTCO Music Concert, Accra (2025)"
+   ]
+  },
+  {
+   "name": "Kenya",
+   "code": 404,
+   "region": "Africa",
+   "flag": "🇰🇪",
+   "events": [
+    "MadfunXperience, Nairobi (2025)"
+   ]
+  },
+  {
+   "name": "Uganda",
+   "code": 800,
+   "region": "Africa",
+   "flag": "🇺🇬",
+   "events": [
+    "Burna Boy Xperience, Kampala (2019)",
+    "Club MegaFest, Namboole Stadium (2014)"
+   ]
+  },
+  {
+   "name": "Zimbabwe",
+   "code": 716,
+   "region": "Africa",
+   "flag": "🇿🇼",
+   "events": [
+    "Belgravia Sports Club, Harare (2022)"
+   ]
+  },
+  {
+   "name": "Morocco",
+   "code": 504,
+   "region": "Africa",
+   "flag": "🇲🇦",
+   "events": [
+    "Mawazine Festival, Rabat (2024)",
+    "AFCON 2025 Fan Zone finale, Rabat (2026)"
+   ]
+  },
+  {
+   "name": "Egypt",
+   "code": 818,
+   "region": "Africa",
+   "flag": "🇪🇬",
+   "events": [
+    "El Gouna Conference & Cultural Center (2026)"
+   ]
+  },
+  {
+   "name": "Rwanda",
+   "code": 646,
+   "region": "Africa",
+   "flag": "🇷🇼",
+   "events": [
+    "Burna Boy Experience, Kigali (2019)"
+   ]
+  },
+  {
+   "name": "Senegal",
+   "code": 686,
+   "region": "Africa",
+   "flag": "🇸🇳",
+   "events": [
+    "Festi Dakar, Grand Théâtre, Dakar (2022)"
+   ]
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "code": 384,
+   "region": "Africa",
+   "flag": "🇨🇮",
+   "events": [
+    "Stell'Air Festival, Abidjan (2024)"
+   ]
+  },
+  {
+   "name": "Benin",
+   "code": 204,
+   "region": "Africa",
+   "flag": "🇧🇯",
+   "events": [
+    "WeLoveYa Festival, Cotonou (2025)"
+   ]
+  },
+  {
+   "name": "Cameroon",
+   "code": 120,
+   "region": "Africa",
+   "flag": "🇨🇲",
+   "events": [
+    "SBO Show, Douala (2019)"
+   ]
+  },
+  {
+   "name": "Tanzania",
+   "code": 834,
+   "region": "Africa",
+   "flag": "🇹🇿",
+   "events": [
+    "Next Door, Dar es Salaam (2019)"
+   ]
+  },
+  {
+   "name": "Zambia",
+   "code": 894,
+   "region": "Africa",
+   "flag": "🇿🇲",
+   "events": [
+    "Lusaka Showgrounds (2019)"
+   ]
+  },
+  {
+   "name": "Botswana",
+   "code": 72,
+   "region": "Africa",
+   "flag": "🇧🇼",
+   "events": [
+    "National Stadium, Gaborone (2017)"
+   ]
+  },
+  {
+   "name": "Namibia",
+   "code": 516,
+   "region": "Africa",
+   "flag": "🇳🇦",
+   "events": [
+    "Independence Stadium, Windhoek (2022)"
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "code": 231,
+   "region": "Africa",
+   "flag": "🇪🇹",
+   "events": [
+    "New Year's Eve concert, Addis Ababa (2017)"
+   ]
+  },
+  {
+   "name": "Mauritius",
+   "code": 480,
+   "region": "Africa",
+   "flag": "🇲🇺",
+   "events": [
+    "Tribeca Mall, Coca-Cola Food Fest (2025)"
+   ],
+   "marker": {
+    "x": 589.6,
+    "y": 302.6
+   }
+  },
+  {
+   "name": "United Kingdom",
+   "code": 826,
+   "region": "Europe",
+   "flag": "🇬🇧",
+   "events": [
+    "London Stadium (2023 & 2024)",
+    "The O2 Arena, London (2021)"
+   ]
+  },
+  {
+   "name": "France",
+   "code": 250,
+   "region": "Europe",
+   "flag": "🇫🇷",
+   "events": [
+    "Stade de France, Paris (2025)",
+    "Accor Arena, Paris (2021)"
+   ]
+  },
+  {
+   "name": "Netherlands",
+   "code": 528,
+   "region": "Europe",
+   "flag": "🇳🇱",
+   "events": [
+    "Ziggo Dome, Amsterdam (2022)",
+    "Rotterdam Ahoy (2022 & 2026)"
+   ]
+  },
+  {
+   "name": "Belgium",
+   "code": 56,
+   "region": "Europe",
+   "flag": "🇧🇪",
+   "events": [
+    "ING Arena, Brussels (2026)",
+    "Palais 12, Brussels (2019)"
+   ]
+  },
+  {
+   "name": "Ireland",
+   "code": 372,
+   "region": "Europe",
+   "flag": "🇮🇪",
+   "events": [
+    "3Arena, Dublin (2022)"
+   ]
+  },
+  {
+   "name": "Spain",
+   "code": 724,
+   "region": "Europe",
+   "flag": "🇪🇸",
+   "events": [
+    "O Beach, Ibiza (2026)",
+    "FITZ, Madrid (2025)"
+   ]
+  },
+  {
+   "name": "Italy",
+   "code": 380,
+   "region": "Europe",
+   "flag": "🇮🇹",
+   "events": [
+    "Atlantico, Rome (2020)"
+   ]
+  },
+  {
+   "name": "Germany",
+   "code": 276,
+   "region": "Europe",
+   "flag": "🇩🇪",
+   "events": [
+    "Waldbühne, Berlin (2025)",
+    "Superbloom Festival, Munich (2024)"
+   ]
+  },
+  {
+   "name": "Switzerland",
+   "code": 756,
+   "region": "Europe",
+   "flag": "🇨🇭",
+   "events": [
+    "Paléo Festival, Nyon (2024)",
+    "Hallenstadion, Zurich (2022 & 2026)"
+   ]
+  },
+  {
+   "name": "Sweden",
+   "code": 752,
+   "region": "Europe",
+   "flag": "🇸🇪",
+   "events": [
+    "Avicii Arena, Stockholm (2026)"
+   ]
+  },
+  {
+   "name": "Norway",
+   "code": 578,
+   "region": "Europe",
+   "flag": "🇳🇴",
+   "events": [
+    "Stavern Festival (2024)"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "code": 208,
+   "region": "Europe",
+   "flag": "🇩🇰",
+   "events": [
+    "Royal Arena, Copenhagen (2026)",
+    "Roskilde Festival (2023)"
+   ]
+  },
+  {
+   "name": "Finland",
+   "code": 246,
+   "region": "Europe",
+   "flag": "🇫🇮",
+   "events": [
+    "Flow Festival, Helsinki (2025)"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "code": 620,
+   "region": "Europe",
+   "flag": "🇵🇹",
+   "events": [
+    "Afro Nation, Portimão (2025 & 2026)",
+    "MEO Kalorama, Lisbon (2024)"
+   ]
+  },
+  {
+   "name": "Romania",
+   "code": 642,
+   "region": "Europe",
+   "flag": "🇷🇴",
+   "events": [
+    "Untold Festival, Cluj-Napoca (2024)"
+   ]
+  },
+  {
+   "name": "Turkey",
+   "code": 792,
+   "region": "Europe",
+   "flag": "🇹🇷",
+   "events": [
+    "UEFA Champions League final, Istanbul (2023)"
+   ]
+  },
+  {
+   "name": "Greece",
+   "code": 300,
+   "region": "Europe",
+   "flag": "🇬🇷",
+   "events": [
+    "SNF Nostos Festival, Athens (2021)"
+   ]
+  },
+  {
+   "name": "Austria",
+   "code": 40,
+   "region": "Europe",
+   "flag": "🇦🇹",
+   "events": [
+    "Gasometer, Vienna (2020)"
+   ]
+  },
+  {
+   "name": "Kosovo",
+   "code": 383,
+   "region": "Europe",
+   "flag": "",
+   "events": [
+    "Sunny Hill Festival, Pristina (2024)"
+   ],
+   "marker": {
+    "x": 495.5,
+    "y": 98.7
+   }
+  },
+  {
+   "name": "United Arab Emirates",
+   "code": 784,
+   "region": "Asia",
+   "flag": "🇦🇪",
+   "events": [
+    "One Africa Music Fest, Dubai (2019)"
+   ]
+  },
+  {
+   "name": "India",
+   "code": 356,
+   "region": "Asia",
+   "flag": "🇮🇳",
+   "events": [
+    "Rolling Loud India, Navi Mumbai (2026)"
+   ]
+  },
+  {
+   "name": "United States",
+   "code": 840,
+   "region": "North America",
+   "flag": "🇺🇸",
+   "events": [
+    "Madison Square Garden, New York (2022)",
+    "Citi Field, New York (2023)"
+   ]
+  },
+  {
+   "name": "Canada",
+   "code": 124,
+   "region": "North America",
+   "flag": "🇨🇦",
+   "events": [
+    "Scotiabank Arena, Toronto (2024 & 2025)",
+    "Bell Centre, Montreal (2024 & 2025)"
+   ]
+  },
+  {
+   "name": "Mexico",
+   "code": 484,
+   "region": "North America",
+   "flag": "🇲🇽",
+   "events": [
+    "FIFA World Cup Opening Ceremony, Mexico City (2026)"
+   ]
+  },
+  {
+   "name": "Brazil",
+   "code": 76,
+   "region": "South America",
+   "flag": "🇧🇷",
+   "events": [
+    "The Town festival, São Paulo (2025)"
+   ]
+  },
+  {
+   "name": "Guyana",
+   "code": 328,
+   "region": "South America",
+   "flag": "🇬🇾",
+   "events": [
+    "Unforgettable Concert, National Stadium (2024)"
+   ]
+  },
+  {
+   "name": "Suriname",
+   "code": 740,
+   "region": "South America",
+   "flag": "🇸🇷",
+   "events": [
+    "Live in Paramaribo (2022)"
+   ]
+  },
+  {
+   "name": "Jamaica",
+   "code": 388,
+   "region": "Caribbean",
+   "flag": "🇯🇲",
+   "events": [
+    "National Stadium, Kingston (2022)"
+   ]
+  },
+  {
+   "name": "Curaçao",
+   "code": 531,
+   "region": "Caribbean",
+   "flag": "🇨🇼",
+   "events": [
+    "Festival Center Brievengat, Willemstad (2022)"
+   ],
+   "marker": {
+    "x": 273.5,
+    "y": 194
+   }
+  },
+  {
+   "name": "Barbados",
+   "code": 52,
+   "region": "Caribbean",
+   "flag": "🇧🇧",
+   "events": [
+    "Tipsy All White Beach Party, Bridgetown (2022)"
+   ],
+   "marker": {
+    "x": 303,
+    "y": 190.8
+   }
+  },
+  {
+   "name": "Bahamas",
+   "code": 44,
+   "region": "Caribbean",
+   "flag": "🇧🇸",
+   "events": [
+    "Spilligate Festival, Nassau (2024)"
+   ]
+  },
+  {
+   "name": "St Kitts & Nevis",
+   "code": 659,
+   "region": "Caribbean",
+   "flag": "🇰🇳",
+   "events": [
+    "St Kitts Music Festival (2023)"
+   ],
+   "marker": {
+    "x": 294.1,
+    "y": 176.4
+   }
+  },
+  {
+   "name": "Dominica",
+   "code": 212,
+   "region": "Caribbean",
+   "flag": "🇩🇲",
+   "events": [
+    "World Creole Music Festival, Roseau (2022)"
+   ],
+   "marker": {
+    "x": 299.2,
+    "y": 183.4
+   }
+  },
+  {
+   "name": "Trinidad & Tobago",
+   "code": 780,
+   "region": "Caribbean",
+   "flag": "🇹🇹",
+   "events": [
+    "O2 Park, Trinidad (2022)",
+    "TOMAC Festival, Tobago (2022)"
+   ]
+  },
+  {
+   "name": "Haiti",
+   "code": 332,
+   "region": "Caribbean",
+   "flag": "🇭🇹",
+   "events": [
+    "Live in Haiti (2020)"
+   ]
+  },
+  {
+   "name": "Saint Lucia",
+   "code": 662,
+   "region": "Caribbean",
+   "flag": "🇱🇨",
+   "events": [
+    "Taste the Rhythms with Burna Boy, Castries (2024)"
+   ],
+   "marker": {
+    "x": 299.7,
+    "y": 188.4
+   }
+  },
+  {
+   "name": "Antigua & Barbuda",
+   "code": 28,
+   "region": "Caribbean",
+   "flag": "🇦🇬",
+   "events": [
+    "Sir Vivian Richards Stadium (2022)"
+   ],
+   "marker": {
+    "x": 301.2,
+    "y": 178.5
+   }
+  },
+  {
+   "name": "Australia",
+   "code": 36,
+   "region": "Oceania",
+   "flag": "🇦🇺",
+   "events": [
+    "Qudos Bank Arena, Sydney (2025)",
+    "Sidney Myer Music Bowl, Melbourne (2025)"
+   ]
+  },
+  {
+   "name": "New Zealand",
+   "code": 554,
+   "region": "Oceania",
+   "flag": "🇳🇿",
+   "events": [
+    "Afrosoul Festival, Auckland (2025)"
+   ]
+  }
+ ]
+}

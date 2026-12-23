@@ -131,7 +131,8 @@ describe("the provenance caption", () => {
     expect(caption.textContent).toBe(
       `Read off-register: ${burnaOffRegisterPhrase()}. Burna Boy's registers last verified ${longDay(CERTS_VERIFIED_ON)}.`,
     );
-    expect(caption.textContent).toMatch(/^Read off-register: 3 certifications .*\. Burna Boy's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}\.$/);
+    // Four since 23 Dec 2026: the label's plaque for "Dai Dai" is South Africa's second.
+    expect(caption.textContent).toMatch(/^Read off-register: 4 certifications .*\. Burna Boy's registers last verified \d{1,2} [A-Z][a-z]+ \d{4}\.$/);
   });
 
   it("negative control: the old expectation — no caption, no 'last verified' — now fails", () => {
@@ -141,12 +142,13 @@ describe("the provenance caption", () => {
     expect(screenOf(container).textContent).toContain("registers last verified");
   });
 
-  it("his caption recounts with the switches: features off leaves South Africa out", () => {
+  it("his caption recounts with the switches: features off leaves one of South Africa's two out", () => {
     at("/certifications#feat=0");
     const { container } = render(<CertificationsPage />);
     const caption = heroOf(container).querySelector(`.${mobileStyles.provenance}`)!.textContent!;
     expect(caption).toContain(burnaOffRegisterPhrase({ scope: "all", credit: "lead" })!);
-    expect(caption).not.toContain("South Africa");
+    // "Dai Dai" counts as his own; the other plaque is on a song he features on.
+    expect(caption).toMatch(/^Read off-register: 3 certifications /);
   });
 
   // BNXN was the empty view until 7 Oct 2026, when Rule C made two of his

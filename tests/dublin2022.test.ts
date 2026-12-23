@@ -41,10 +41,12 @@ describe("Dublin, 17 Mar 2022 (3Arena, Space Drift)", () => {
     expect(ie.big?.line).toBe("3Arena, Dublin · 17 Mar 2022 · 7,504 tickets");
   });
 
-  it("/api/v1/tours counts nine Space Drift shows and carries the date", async () => {
+  // Nine until 23 Dec 2026: Stockholm, Hamburg, Manchester and the second Paris
+  // night joined.
+  it("/api/v1/tours counts thirteen Space Drift shows and carries the date", async () => {
     const body = await GET().json();
     const sd = body.data.tours.find((t: { name: string }) => t.name === "Space Drift World Tour");
-    expect(sd.shows).toBe(9);
+    expect(sd.shows).toBe(13);
     expect(sd.dates).toContainEqual({ date: "Mar 17, 2022", venue: "3Arena", city: "Dublin", country: "Ireland", capacity: 13000 });
   });
 });

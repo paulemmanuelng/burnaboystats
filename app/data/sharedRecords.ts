@@ -100,4 +100,10 @@ export const SHARED_RECORDS: SharedRecord[] = [
     credit: "BNXN & Ruger",
     source: "TCSN, docs/sweeps/ruger-certifications-v1.md",
   },
+  {
+    title: "Big Time",
+    artists: ["wizkid", "odumodublvck"],
+    credit: "ODUMODUBLVCK ft. Wizkid",
+    source: "TCSN, docs/sweeps/odumodublvck-certifications-v1.md",
+  },
 ];

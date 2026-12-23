@@ -215,7 +215,7 @@ const OPENINGS: [string, Layout, string | RegExp][] = [
   ["/records/firsts", "desktop", "Every milestone here was cross-checked against multiple sources"],
   ["/records/firsts", "phone", "Every milestone was cross-checked against multiple sources"],
   ["/records/awards", "desktop", "Includes a 2021 Grammy win"],
-  ["/records/awards", "phone", "Wins and nominations come from each body's own winners list."],
+  ["/records/awards", "phone", "Wins and nominations come from each body's own winners list, or a news report of it."],
   ["/records/by-the-numbers", "desktop", "Every figure links to the page that documents it"],
   ["/records/by-the-numbers", "phone", "Every figure is fact-checked against"],
   ["/records/visualized", "phone", "Every figure is computed from the same datasets"],

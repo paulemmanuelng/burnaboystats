@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { AFROBEATS_LAST_CHART_SWEEP, AFROBEATS_LAST_FULL_SWEEP, certCount, chartNo1s, countryCount } from "../app/data/afrobeats";
+import {
+  AFROBEATS_JOINED_SINCE_SWEEP,
+  AFROBEATS_LAST_CHART_SWEEP,
+  AFROBEATS_LAST_FULL_SWEEP,
+  certCount,
+  chartNo1s,
+  countryCount,
+} from "../app/data/afrobeats";
 import { TARGETED_REGISTER_READS } from "../app/data/certifications";
 import { artistFeed } from "../app/lib/boardFeeds/artist";
 import { boardFeed } from "../app/lib/boardFeeds/board";
@@ -11,6 +18,7 @@ import { feedBody } from "../app/lib/boardFeeds/envelope";
 import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { onWorldwideChart } from "../app/lib/liveChartMeta";
 import { catalogueTitle } from "../app/lib/liveChartTitles";
+import { owner } from "../app/lib/plural";
 import { countryInSentence } from "../app/lib/revenueByCountry";
 
 /**
@@ -49,7 +57,7 @@ const titlesIn = (words: string) => [...words.matchAll(/“([^”]+)”/g)].map(
 /** The artist without Billboard's rows, counted here and not by the feeds. */
 const off = (a: BoardArtist): BoardArtist => ({
   ...a,
-  charts: a.charts.map((r) => ({ ...r, entries: r.entries.filter((e) => !/\bBillboard\b/.test(peakMeta(a, e.c).body)) })).filter((r) => r.entries.length > 0),
+  charts: a.charts.map((r) => ({ ...r, entries: r.entries.filter((e) => !/\bBillboard\b/.test(e.body ?? peakMeta(a, e.c).body)) })).filter((r) => r.entries.length > 0),
 });
 const rowsOf = (a: BoardArtist): Row[] => a.charts.flatMap((r) => r.entries.map((e) => ({ title: r.title, kind: r.kind, c: e.c, peak: e.peak })));
 const versions = (a: BoardArtist) => [
@@ -317,15 +325,19 @@ describe("the charts pages' answers", () => {
     expect(asked).toBeLessThan(charted.length);
   });
 
-  it.each(charted)("%s: the day the charts were last re-read is the board's own chart sweep, on the page and in the answer", (_, a) => {
+  it.each(charted)("%s: the day the charts were last re-read is the board's own chart sweep, or the day the artist joined after it, on the page and in the answer", (_, a) => {
     // One sweep read every artist's rows. Burna Boy's page gave 11 November,
     // the day two rows of his were read again, as the day of that sweep.
-    const { chartSweep, sourceNote } = chartsOf.get(a.slug)!;
+    const { chartSweep, chartsReadOn, sourceNote } = chartsOf.get(a.slug)!;
     expect(chartSweep).toEqual({ iso: AFROBEATS_LAST_CHART_SWEEP, long: longDay(AFROBEATS_LAST_CHART_SWEEP) });
+    // The five of 23 Dec 2026 joined after that sweep: it never read their rows.
+    const joined = AFROBEATS_JOINED_SINCE_SWEEP[a.slug];
+    expect(chartsReadOn).toEqual(joined ? { iso: joined, long: longDay(joined) } : undefined);
     for (const v of both) {
-      expect(sourceNote[v]).toContain(`Last re-read in the board's chart sweep of ${chartSweep.long}.`);
+      expect(sourceNote[v].endsWith(joined ? ` publishes no other. Read on ${longDay(joined)}.` : ` Last re-read in the board's chart sweep of ${chartSweep.long}.`), sourceNote[v]).toBe(true);
       const words = answer(a, /highest chart position\?$/)![v];
-      if (words) expect(words.endsWith(` The Afrobeats Board's charts were last re-read in its chart sweep of ${chartSweep.long}.`), words).toBe(true);
+      const closing = joined ? ` ${owner(a.name)} charts were read on ${longDay(joined)}.` : ` The Afrobeats Board's charts were last re-read in its chart sweep of ${chartSweep.long}.`;
+      if (words) expect(words.endsWith(closing), words).toBe(true);
     }
   });
 });

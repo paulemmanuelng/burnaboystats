@@ -33,7 +33,7 @@ import { cars, totalValueUsd } from "../app/data/cars";
  */
 
 describe("handoff checklist — data integrity", () => {
-  it("counts 256 certifications across 27 countries", () => {
+  it("counts 257 certifications across 27 countries", () => {
     const certs = allItems.reduce((n, item) => n + item.certs.length, 0);
     const countries = new Set(allItems.flatMap((i) => i.certs.map((c) => c.c))).size;
 
@@ -65,14 +65,16 @@ describe("handoff checklist — data integrity", () => {
     // counted on his ruling of 21 Nov 2026); Portugal was his already, so 27 holds.
     // 255 -> 256 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ,
     // 2026-12-03); New Zealand was his already, so 27 holds.
-    expect(certs).toBe(256);
+    // 256 -> 257 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum, Sony Music's own
+    // plaque (owner's ruling); South Africa was his already, so 27 holds.
+    expect(certs).toBe(257);
     expect(countries).toBe(27); // Czechia joined at 26; Turkey makes 27
     // The page-facing helpers must agree with the raw reduce.
     expect(totalAwards()).toBe(certs);
     expect(certCountryCount).toBe(Object.keys(CERT_COUNTRIES).length);
   });
 
-  it("splits into 9 Diamond / 111 Platinum / 101 Gold / 35 Silver", () => {
+  it("splits into 9 Diamond / 112 Platinum / 101 Gold / 35 Silver", () => {
     // 6 Aug 2026: “Dai Dai” Portugal upgraded Gold → Platinum (AFP week-31 PDF).
     const byLevel = (level: string) =>
       allItems.reduce((n, i) => n + i.certs.filter((c) => c.level === level).length, 0);
@@ -126,7 +128,8 @@ describe("handoff checklist — data integrity", () => {
     // "Dai Dai" Italy Gold -> Platinum (FIMI, week 49/2026): Platinum 111 ->
     // 112, Gold 102 -> 101. An upgrade, so the total is unchanged.
     // 16 Dec 2026: "Dai Dai" US leaves this tier for Diamond (above): 112 -> 111.
-    expect(byLevel("Platinum")).toBe(111); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026), − Dai Dai US (a Diamond, 16 Dec 2026)
+    // 23 Dec 2026: + "Dai Dai" South Africa 2× Platinum (Sony Music's plaque): 111 -> 112.
+    expect(byLevel("Platinum")).toBe(112); // + Dai Dai CA, + Dai Dai SE, + Dai Dai AT, − Ginger CH, + Dai Dai GR, + Dai Dai CO, + Dai Dai CZ, + Dai Dai PL, + Ginger CA (Music Canada, 20 Nov 2026), + Last Last PT (Audiogest, 21 Nov 2026), − Last Last ZA (no source, 21 Nov 2026), + For My Hand PT (Audiogest, 23 Nov 2026), + Gbona PT, + Location PT (Audiogest's full list, 25 Nov 2026), + Dai Dai BE (Ultratop, 24 Nov 2026, read 9 Dec 2026), + Dai Dai IT (FIMI week 49/2026, read 9 Dec 2026), − Dai Dai US (a Diamond, 16 Dec 2026)
     // 23 Sep 2026 (TCSN, 21 Feb 2026 capture): Gold 98 -> 103 — No Panic, Buy
     // You Life, 28 Grams and Born Winner new, "Ye" NG up from Silver. Silver
     // 31 -> 35 — No Sign of Weakness (the song), Change Your Mind, Empty
@@ -145,7 +148,7 @@ describe("handoff checklist — data integrity", () => {
     expect(byLevel("Silver")).toBe(35); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold; + Sekkle Down UK (13 Nov 2026)
 
     const sum = byLevel("Diamond") + byLevel("Platinum") + byLevel("Gold") + byLevel("Silver");
-    expect(sum).toBe(256); // 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
+    expect(sum).toBe(257); // 256 -> 257 on 23 Dec 2026: + "Dai Dai" ZA 2× Platinum; 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
   });
 
   // A test NAME is not an assertion, which is how this one came to read "280
@@ -155,7 +158,7 @@ describe("handoff checklist — data integrity", () => {
   // retractions (RETRACTIONS #7, #8) moved the assertions and left the title
   // where it was. The title is a const now, and the last check in this block
   // recomposes it from the data, so it cannot drift again on its own.
-  const chartTitle = "counts 384 chart entries across 71 territories, 46 of them at No. 1";
+  const chartTitle = "counts 399 chart entries across 71 territories, 46 of them at No. 1";
 
   it(chartTitle, () => {
     const entries = allChartItems.reduce((n, r) => n + r.entries.length, 0);
@@ -175,7 +178,8 @@ describe("handoff checklist — data integrity", () => {
     // 18 Sep 2026 (later): 284 → 351 — the Nigeria sweep (see tests/charts.test.ts). No. 1s hold at 46.
     // 2 Oct 2026: 351 → 384 and 69 → 71 territories — the charts sweep (see
     // tests/charts.test.ts); North Macedonia and Slovenia are the two new ones.
-    expect(entries).toBe(384); // -2: unsupported Dominican and Salvadoran No. 1s removed
+    // 23 Dec 2026: 384 → 399, the Board's research (see tests/charts.test.ts).
+    expect(entries).toBe(399); // -2: unsupported Dominican and Salvadoran No. 1s removed
     expect(territories).toBe(71);
     expect(ones).toBe(46); // + Poland 29 Aug, - Dominican Republic and El Salvador 2 Sep
 
@@ -190,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 85 award wins from 252 nominations across 51 bodies", () => {
+  it("counts 102 award wins from 446 nominations across 69 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -232,7 +236,14 @@ describe("handoff checklist — data integrity", () => {
     // for "Dai Dai", won in Cannes 23 Oct — NRJ's own palmarès. The row was
     // already counted as a nomination (16 Sep), so the total holds at 251
     // (tests/nrjAwards.test.ts).
-    expect(wins).toBe(85);
+    // 85 → 102, 252 → 446 and 51 → 69 bodies on 23 Dec 2026: every ceremony of his
+    // career walked again (docs/sweeps/board-research-2026-12-23.md). 195 rows
+    // joined, 18 of them wins; two wins were another artist's and two logged losses
+    // were wins, so the corrections hold the count; one row split in two (The
+    // Headies 2023 named two songs of his for Song of the Year) and two came off (Trace
+    // 2025: the body's list has "Higher", which stays, and not "Active"; and the Urban
+    // Music Awards 2020 win, which no page could be found for).
+    expect(wins).toBe(102);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -258,13 +269,13 @@ describe("handoff checklist — data integrity", () => {
     // Performance for "Dai Dai" (with Shakira), on the Recording Academy's own
     // artist page (announced 16 Nov). Ceremony 7 Feb 2027, Crypto.com Arena —
     // pending. The Grammys are already a body, so the count of bodies holds.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1);
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
-    expect(ceremonyCount).toBe(51);
+    expect(ceremonyCount).toBe(69);
   });
 
-  it("counts 58 countries performed in and 55 firsts", () => {
+  it("counts 58 countries performed in and 64 firsts", () => {
     // 57 -> 58 on 13 Dec 2026: India, Rolling Loud India of 12 Dec 2026 (his
     // first show there; data/tours.ts `festivals`).
     expect(performedCountryCount).toBe(58);
@@ -278,7 +289,11 @@ describe("handoff checklist — data integrity", () => {
     // French rap school French — nationality, not birthplace.
     // 55th on 14 Oct 2026: the first African artist past 2 billion Spotify
     // streams in a calendar year (ChartMasters' post that day, all credits).
-    expect(firstsCount).toBe(55);
+    // 55 → 64 on 23 Dec 2026: four halls sold out first (State Farm Arena, Dublin's
+    // 3Arena, the Accor Arena twice, the Apollo), two Grammy counts, Boomplay's
+    // first 100 million, TurnTable's first No. 1 and the Metro FM Music Awards' first
+    // One Africa Award, each on a page read that week.
+    expect(firstsCount).toBe(64);
   });
 
   it("values the current car collection at $17.54M — current only", () => {

@@ -13,6 +13,7 @@ import {
   ceremonyCount,
   pendingNominations,
   decidedNominations,
+  noResultNominations,
 } from "../app/data/awards";
 import { updates } from "../app/data/updates";
 import { openingClause } from "../app/lib/bandHeadline";
@@ -87,7 +88,8 @@ describe("Billboard Latin Music Awards 2026", () => {
     expect(totalWins - winsElsewhere).toBe(1);
     // A result, not a pending row: the strike rate's denominator grows by one.
     expect(pendingNominations).toBe(pendingElsewhere);
-    expect(decidedNominations).toBe(nomsElsewhere - pendingElsewhere + 1);
+    // A row with no published result (`noResult`) is in no strike rate.
+    expect(decidedNominations).toBe(nomsElsewhere - pendingElsewhere - noResultNominations + 1);
   });
 
   it("is on the calendar on 22 October, dated by its own row", () => {

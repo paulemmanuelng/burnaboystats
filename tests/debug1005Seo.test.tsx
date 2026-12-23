@@ -85,18 +85,22 @@ describe("a page that prints chart rows is dated no earlier than the chart sweep
   });
 
   // Asake was the case until 7 Oct 2026, when the Rule C refile (no register
-  // read) moved his pageStamp past the chart sweep; Oxlade, with no release
-  // that changed group, is the artist whose plaque stamp still predates it.
-  it("Oxlade's pages, whose plaque stamp is still 26 Sep, declare the chart sweep in their Dataset", async () => {
+  // read) moved his pageStamp past the chart sweep; Oxlade until 23 Dec 2026,
+  // when the board's research gave him two new peaks. No artist's stamp predates
+  // the sweep now, so the rule itself is read on one that would (his of 26 Sep),
+  // and his pages on the day they do declare.
+  it("a plaque stamp older than the chart sweep gives way to it, and Oxlade's pages declare the later day in their Dataset", async () => {
+    const before = { slug: "no-one", verifiedOn: "2026-09-26" };
+    expect(pageStamp(before)).toBe("2026-09-26");
+    expect(chartPageStamp(before)).toBe(AFROBEATS_LAST_CHART_SWEEP);
     const oxlade = bySlug("oxlade");
-    expect(pageStamp(oxlade)).toBe("2026-09-26"); // its plaque stamp, no edit since
+    expect(pageStamp(oxlade) > AFROBEATS_LAST_CHART_SWEEP).toBe(true);
     const dated = async (el: Promise<React.ReactElement>) =>
       ldOf(renderToStaticMarkup(await el)).find((n) => n["@type"] === "Dataset")?.dateModified;
     expect(await dated(ArtistChartsPage({ params: Promise.resolve({ artist: "oxlade" }) }))).toBe(chartPageStamp(oxlade));
     expect(await dated(ArtistPage({ params: Promise.resolve({ artist: "oxlade" }) }))).toBe(chartPageStamp(oxlade));
     // Negative control: pageStamp alone, the date these routes carried.
-    expect(chartPageStamp(oxlade)).not.toBe(pageStamp(oxlade));
-    expect(chartPageStamp(oxlade)).toBe(AFROBEATS_LAST_CHART_SWEEP);
+    expect(chartPageStamp(before)).not.toBe(pageStamp(before));
     // A later edit made without a register read is kept (D-05): CKay's 3 Oct,
     // Olamide's 7 Oct (the Rule C refile).
     for (const slug of ["ckay", "olamide"]) {

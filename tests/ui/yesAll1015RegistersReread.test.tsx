@@ -24,7 +24,7 @@ import compareStyles from "../../app/compare/compare.module.css";
 import deskStyles from "../../app/afrobeats/afrobeats.module.css";
 import phoneStyles from "../../app/components/mobileAfrobeatsHub.module.css";
 import { COUNTRIES, CERTS_LAST_FULL_SWEEP, CERTS_VERIFIED_ON, TARGETED_REGISTER_READS } from "../../app/data/certifications";
-import { AFROBEATS_LAST_FULL_SWEEP } from "../../app/data/afrobeats";
+import { AFROBEATS_LAST_FULL_SWEEP, countryMeta } from "../../app/data/afrobeats";
 import { LATEST_REGISTER_READ } from "../../app/lib/boardCadence";
 import { comparableArtists } from "../../app/lib/certUnits";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
@@ -72,7 +72,9 @@ describe("Q2: the targeted reads are logged, and the newest is derived", () => {
       expect(r.on > CERTS_LAST_FULL_SWEEP && r.on > AFROBEATS_LAST_FULL_SWEEP, r.on).toBe(true);
       expect(r.on <= today, r.on).toBe(true);
       expect(r.codes.length, r.on).toBeGreaterThan(0);
-      for (const c of r.codes) expect(COUNTRIES[c], `${r.on} ${c}`).toBeDefined();
+      // Mexico and Central America certify the board's artists and not Burna Boy, so
+      // theirs are in the board's own table.
+      for (const c of r.codes) expect((COUNTRIES[c] ?? countryMeta(c)).body, `${r.on} ${c}`).not.toBe(c); // a code no table knows comes back as itself
       expect(new Set(r.codes).size, r.on).toBe(r.codes.length);
     }
     // Oldest first, one entry a day.
@@ -141,7 +143,7 @@ describe("Q2: the hub's cadence line, both layouts", () => {
     const lines = [...html().getElementsByClassName(deskStyles.cadence)];
     expect(lines).toHaveLength(1);
     expect(words(lines[0])).toBe(
-      `The board's registers were read in full on ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register's publishing day (latest ${latest()}). Burna Boy's registers were last verified ${long(CERTS_VERIFIED_ON)}.`,
+      `The board's registers were read in full on ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026. Burna Boy's registers were last verified ${long(CERTS_VERIFIED_ON)}.`,
     );
   });
 
@@ -176,7 +178,7 @@ describe("Q2: the hub's cadence line, both layouts", () => {
     const lines = [...html().getElementsByClassName(phoneStyles.cadence)];
     expect(lines).toHaveLength(1);
     expect(words(lines[0])).toBe(
-      `Registers read in full ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register’s publishing day (latest ${latest()}) · Burna Boy’s registers last verified ${long(CERTS_VERIFIED_ON)}`,
+      `Registers read in full ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026 · Burna Boy’s registers last verified ${long(CERTS_VERIFIED_ON)}`,
     );
   });
 });
@@ -190,15 +192,15 @@ describe("Q2: the hub's Provenance tile and both footers say the same", () => {
     const t = words(html().body);
     expect(t).toContain(`Read at source, read in full ${full()}`);
     expect(t).toContain(
-      `RIAA, BPI, SNEP, TurnTable and their equivalents — read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}).`,
+      `All 20 artists' registers — RIAA, BPI, SNEP, TurnTable and their equivalents — read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`,
     );
     expect(t).not.toContain("re-read at each sweep, last on");
   });
 
   it("desktop and phone footers", () => {
     const t = words(html().body);
-    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}).`);
-    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register’s publishing day (latest ${latest()}).`);
+    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`);
+    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`);
     expect(t).not.toContain("Every register last re-read");
   });
 });

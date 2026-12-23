@@ -14,6 +14,7 @@ import {
   chartSourceClause,
   chartTerritories,
 } from "../../data/afrobeats";
+import { chartsJoinedOn } from "../boardCadence";
 import { chartsSnippet } from "../boardSnippets";
 import { byReachOrder } from "../chartOrder";
 import { MOST_CHARTED_SHOWN, mostCharted, regionOf } from "../chartRegions";
@@ -27,6 +28,8 @@ import {
   chartStamp,
   chartsHref,
   dated,
+  bodyOfPeak,
+  chipBody,
   isBillboardRow,
   lastModifiedOf,
   liveBoardOf,
@@ -48,6 +51,8 @@ export function chartsFeed(slug: string) {
   // file's own words, and until 23 Dec 2026 his page gave one of them as the
   // day of the board's chart sweep.
   const sweep = dated(AFROBEATS_LAST_CHART_SWEEP);
+  // An artist who joined after the sweep has a day of their own (23 Dec 2026).
+  const joined = chartsJoinedOn(a);
   const codes = [...new Set(a.charts.flatMap((r) => r.entries.map((e) => e.c)))];
 
   /** The page's own orders, for either twin. */
@@ -119,12 +124,12 @@ export function chartsFeed(slug: string) {
             c: e.c,
             country: m.name,
             flag: m.flag,
-            body: m.body,
+            body: bodyOfPeak(a, e),
             peak: e.peak,
             ...(e.note ? { note: e.note } : {}),
             ...(e.weeksAtPeak !== undefined ? { weeksAtPeak: e.weeksAtPeak } : {}),
             ...(e.weeks !== undefined ? { weeks: e.weeks } : {}),
-            billboard: isBillboardRow(a, e.c),
+            billboard: isBillboardRow(a, e),
           };
         }),
       })),
@@ -134,12 +139,13 @@ export function chartsFeed(slug: string) {
       countries: Object.fromEntries(
         codes.map((code) => {
           const m = peakMeta(a, code);
-          return [code, { code, name: m.name, flag: m.flag, body: m.body, region: regionOf(code) }];
+          return [code, { code, name: m.name, flag: m.flag, body: chipBody(a, code), region: regionOf(code) }];
         }),
       ),
       stats: twin(a, statsOf),
       sourceClause: twin(a, (x) => ({ long: chartSourceClause(x), short: chartSourceClause(x, true) })),
       chartSweep: sweep,
+      ...(joined ? { chartsReadOn: dated(joined) } : {}),
       ledes: twin(a, (x) => {
         const s = statsOf(x);
         return {
@@ -150,7 +156,7 @@ export function chartsFeed(slug: string) {
       sourceNote: twin(
         a,
         (x) =>
-          `Peaks on ${chartSourceClause(x)} — the same standard for every artist on the board. Genre and platform charts excluded; airplay charts only where a country publishes no other. Last re-read in the board's chart sweep of ${sweep.long}.`,
+          `Peaks on ${chartSourceClause(x)} — the same standard for every artist on the board. Genre and platform charts excluded; airplay charts only where a country publishes no other. ${joined ? `Read on ${dated(joined).long}.` : `Last re-read in the board's chart sweep of ${sweep.long}.`}`,
       ),
       liveHref: live ? liveHref(a.slug) : null,
       faqs: chartsPageFaqs(a),

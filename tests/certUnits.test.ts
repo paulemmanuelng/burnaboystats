@@ -219,7 +219,7 @@ describe("rule 3 — what cannot be priced is counted and named", () => {
 });
 
 describe("the Nigeria default", () => {
-  it("fires on 92 of the 190 pairs on the default view (every plaque), 99 with lead credits only", () => {
+  it("fires on 145 of the 300 pairs on the default view (every plaque), 155 with lead credits only", () => {
     // Re-measured 25 Sep 2026 by a separate script over the plaque arrays when
     // Kizz Daniel, Ruger, Oxlade and Tiwa Savage joined: they add 35 firing
     // pairs to the default view (57 → 92) and 43 with lead credits only
@@ -239,6 +239,11 @@ describe("the Nigeria default", () => {
     // no longer fire with features off (106 → 99); Tiwa Savage, whose one
     // international plaque ("Romantic") is a featured appearance, is now the
     // blank column. The default view does not move (92).
+    // 23 Dec 2026: five artists join, measured again by a separate script (its count
+    // for the twenty alone is 92 and 99, as pinned before). ODUMODUBLVCK and Adekunle
+    // Gold hold no plaque outside Nigeria, so every pair of theirs fires (92 → 145,
+    // 99 → 155); Mr Eazi, MOLIY and Amaarae are certified mostly abroad and fire only
+    // against an artist who is not.
     const all = comparableArtists;
     const count = (includeFeatures: boolean) => {
       let n = 0;
@@ -247,9 +252,9 @@ describe("the Nigeria default", () => {
           if (nigeriaDefault(all[i], all[j], includeFeatures).on) n++;
       return n;
     };
-    expect(all).toHaveLength(20);
-    expect(count(false)).toBe(99);
-    expect(count(true)).toBe(92);
+    expect(all).toHaveLength(25);
+    expect(count(false)).toBe(155);
+    expect(count(true)).toBe(145);
   });
 
   // BNXN was the case until 7 Oct 2026, when Rule C made two of his
@@ -316,7 +321,8 @@ describe("the Nigeria default", () => {
     // 10 until 25 Sep 2026. Kizz Daniel, Ruger and Tiwa Savage hold most of
     // their plaques in Nigeria and join; Oxlade, with ten countries on one
     // record, does not.
-    expect(comparableArtists.filter(isHomeMarketArtist)).toHaveLength(13);
+    // 13 until 23 Dec 2026: ODUMODUBLVCK and Adekunle Gold.
+    expect(comparableArtists.filter(isHomeMarketArtist)).toHaveLength(15);
     expect(isHomeMarketArtist(bySlug("oxlade"))).toBe(false);
   });
 });
@@ -603,12 +609,13 @@ describe("RIAA's ladder does not stop at Diamond — both US plaques at the N× 
 });
 
 describe("the RIAA Latin roster audit is complete", () => {
-  it("exactly three plaques on the whole roster are Latin-programme", () => {
+  it("exactly five plaques on the whole roster are Latin-programme", () => {
     // All sixteen artists searched on RIAA's Latin tab 10 Sep 2026, including
     // under legal names, spellings and collaborator credit strings. Thirteen
     // returned "No matching results", each with a negative control. Pinned so a
     // fourth tag has to be deliberate — and so a lost tag fails loudly, since an
     // untagged Latin plaque is priced SIXTEEN times too high.
+    // Five since 23 Dec 2026: Mr Eazi's two with J Balvin, read on RIAA's own page.
     const tagged = comparableArtists.flatMap((a) =>
       a.releases.flatMap((r) =>
         r.certs.filter((c) => c.body === "RIAA Latin").map((c) => `${a.name} — ${r.title}`),
@@ -617,6 +624,8 @@ describe("the RIAA Latin roster audit is complete", () => {
     expect(tagged.sort()).toEqual([
       "Ayra Starr — Santa",
       "Burna Boy — Dai Dai",
+      "Mr Eazi — Arcoíris",
+      "Mr Eazi — Como un bebé",
       "Rema — Bubalu",
     ]);
   });
@@ -993,8 +1002,9 @@ describe("Greece is priced at IFPI's June 2013 level (Paul, 20 Sep 2026)", () =>
       expect(gr.historic).toBe(GR.historic);
       expect(p.historics).toContain(GR.historic);
     }
-    // Burna Boy, Wizkid, Rema, Tems and Tyla hold the seven Greek plaques.
-    expect(seen).toBe(5);
+    // Burna Boy, Wizkid, Rema, Tems and Tyla held the seven Greek plaques; MOLIY's
+    // "Shake It To The Max" is the eighth (23 Dec 2026).
+    expect(seen).toBe(6);
     // A multiplied Greek plaque carries † beside ¶, as it does for Austria.
     const tyla = priceRelease(bySlug("tyla"), "Water").byCountry.find((l) => l.country === "GR");
     expect(tyla?.units).toBe(12_000);

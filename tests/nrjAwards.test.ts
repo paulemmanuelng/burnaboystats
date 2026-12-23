@@ -9,6 +9,7 @@ import {
   totalWins,
   pendingNominations,
   decidedNominations,
+  noResultNominations,
 } from "../app/data/awards";
 import { updates } from "../app/data/updates";
 import { openingClause } from "../app/lib/bandHeadline";
@@ -40,7 +41,9 @@ const refused = (t: string) => [...t.matchAll(/\bfirst\b|\bplaques?\b/gi)].map((
 
 describe("NRJ Music Awards 2026", () => {
   it("carries the one category he was nominated in, as a win on the ceremony's day", () => {
+    // 23 Dec 2026: 2022's nomination joined, found by the research of every ceremony.
     expect(nrj.noms).toEqual([
+      { year: 2022, category: "International Revelation of the Year", won: false },
       { year: 2026, date: "2026-10-23", category: CATEGORY, work: "Dai Dai (with Shakira)", won: true },
     ]);
   });
@@ -61,15 +64,16 @@ describe("NRJ Music Awards 2026", () => {
     const pendingElsewhere = others.reduce((sum, c) => sum + c.noms.filter((n) => isPending(c.name, n)).length, 0);
     const nomsElsewhere = others.reduce((sum, c) => sum + c.noms.length, 0);
     const winsElsewhere = others.reduce((sum, c) => sum + c.noms.filter((n) => n.won).length, 0);
-    expect(totalNominations - nomsElsewhere).toBe(1);
+    expect(totalNominations - nomsElsewhere).toBe(2); // 2026's, and 2022's since 23 Dec 2026
     expect(totalWins - winsElsewhere).toBe(1);
     expect(pendingNominations).toBe(pendingElsewhere);
     // The day before, rebuilt: the same row, won: false, with NRJ pending.
-    const before = { wins: winsElsewhere, noms: nomsElsewhere + 1, pending: pendingElsewhere + 1 };
+    const before = { wins: winsElsewhere, noms: nomsElsewhere + 2, pending: pendingElsewhere + 1 };
     expect(totalWins - before.wins).toBe(1);
     expect(totalNominations).toBe(before.noms);
     expect(before.pending - pendingNominations).toBe(1);
-    expect(decidedNominations - (before.noms - before.pending)).toBe(1);
+    // A row with no published result (`noResult`) is in no strike rate.
+    expect(decidedNominations - (before.noms - before.pending - noResultNominations)).toBe(1);
   });
 
   it("is on the calendar on 23 October, dated by its own row", () => {
@@ -88,7 +92,7 @@ describe("NRJ Music Awards 2026", () => {
 
   it("logs one big Awards line, dated the ceremony, above the 22 Oct BLMA line", () => {
     expect(updates.filter((u) => openingClause(u.text) === HEADLINE)).toHaveLength(1);
-    expect(entry).toMatchObject({ date: nrj.noms[0].date, category: "Awards", big: true, href: "/records/awards" });
+    expect(entry).toMatchObject({ date: nrj.noms.find((n) => n.year === 2026)!.date, category: "Awards", big: true, href: "/records/awards" });
     // Above the BLMA line it was added over; a newer entry may later lead the
     // feed (leads1010Stamps and phoneHomeProof hold the top by relation).
     const blma = updates.findIndex((u) => u.text.includes(BLMA));

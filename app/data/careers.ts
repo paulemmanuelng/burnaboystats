@@ -35,15 +35,29 @@
 
 import { CONTINENT_OF, performedCountries, type Continent } from "./performedCountries";
 import { flagFor } from "../lib/flagFor";
+import { adekunleGoldCareer } from "./career.adekunle-gold";
+import { amaaraeCareer } from "./career.amaarae";
 import { asakeCareer } from "./career.asake";
 import { ayraStarrCareer } from "./career.ayra-starr";
+import { blackSherifCareer } from "./career.black-sherif";
+import { bnxnCareer } from "./career.bnxn";
+import { ckayCareer } from "./career.ckay";
 import { davidoCareer } from "./career.davido";
 import { fireboyDmlCareer } from "./career.fireboy-dml";
+import { kizzDanielCareer } from "./career.kizz-daniel";
+import { moliyCareer } from "./career.moliy";
+import { mrEaziCareer } from "./career.mr-eazi";
+import { odumodublvckCareer } from "./career.odumodublvck";
+import { olamideCareer } from "./career.olamide";
 import { omahLayCareer } from "./career.omah-lay";
+import { oxladeCareer } from "./career.oxlade";
 import { remaCareer } from "./career.rema";
+import { rugerCareer } from "./career.ruger";
 import { seyiVibezCareer } from "./career.seyi-vibez";
 import { temsCareer } from "./career.tems";
+import { tiwaSavageCareer } from "./career.tiwa-savage";
 import { tylaCareer } from "./career.tyla";
+import { victonyCareer } from "./career.victony";
 import { wizkidCareer } from "./career.wizkid";
 
 /** A source: its name as a reader knows it, and its address. */
@@ -114,9 +128,9 @@ export type CareerAlbum = {
   date: CareerDate;
   /** The artist it was made with. */
   with?: string;
-  /** A compilation or a live recording: listed with the albums, but never
-   *  named as the artist's first or latest album. */
-  form?: "compilation" | "live";
+  /** A compilation, a live recording or a mixtape: listed with the albums, but
+   *  never named as the artist's first or latest album. */
+  form?: "compilation" | "live" | "mixtape";
   onBoard?: CareerOnBoard;
   source: CareerSource;
 };
@@ -184,21 +198,29 @@ export type Career = {
 };
 
 /** Every artist with career records, by slug. */
-export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer, [omahLayCareer.slug]: omahLayCareer, [fireboyDmlCareer.slug]: fireboyDmlCareer };
+export const careers: Readonly<Record<string, Career>> = { [wizkidCareer.slug]: wizkidCareer, [temsCareer.slug]: temsCareer, [tylaCareer.slug]: tylaCareer, [ayraStarrCareer.slug]: ayraStarrCareer, [asakeCareer.slug]: asakeCareer, [remaCareer.slug]: remaCareer, [seyiVibezCareer.slug]: seyiVibezCareer, [davidoCareer.slug]: davidoCareer, [omahLayCareer.slug]: omahLayCareer, [fireboyDmlCareer.slug]: fireboyDmlCareer, [blackSherifCareer.slug]: blackSherifCareer, [bnxnCareer.slug]: bnxnCareer, [ckayCareer.slug]: ckayCareer, [kizzDanielCareer.slug]: kizzDanielCareer, [olamideCareer.slug]: olamideCareer, [oxladeCareer.slug]: oxladeCareer, [rugerCareer.slug]: rugerCareer, [tiwaSavageCareer.slug]: tiwaSavageCareer, [victonyCareer.slug]: victonyCareer, [adekunleGoldCareer.slug]: adekunleGoldCareer, [amaaraeCareer.slug]: amaaraeCareer, [moliyCareer.slug]: moliyCareer, [mrEaziCareer.slug]: mrEaziCareer, [odumodublvckCareer.slug]: odumodublvckCareer };
 
 export const careerFor = (slug: string): Career | undefined => (Object.hasOwn(careers, slug) ? careers[slug] : undefined);
 
 /** The countries not on the tour map (performedCountries), by code. */
 const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Continent }>> = {
   AO: { name: "Angola", continent: "Africa" },
+  CD: { name: "DR Congo", continent: "Africa" },
   CG: { name: "Republic of the Congo", continent: "Africa" },
   CY: { name: "Cyprus", continent: "Europe" },
   CZ: { name: "Czech Republic", continent: "Europe" },
+  DJ: { name: "Djibouti", continent: "Africa" },
+  DO: { name: "Dominican Republic", continent: "North America" },
+  DZ: { name: "Algeria", continent: "Africa" },
+  GA: { name: "Gabon", continent: "Africa" },
   GM: { name: "Gambia", continent: "Africa" },
+  GN: { name: "Guinea", continent: "Africa" },
+  HK: { name: "Hong Kong", continent: "Asia" },
   HR: { name: "Croatia", continent: "Europe" },
   ID: { name: "Indonesia", continent: "Asia" },
   IL: { name: "Israel", continent: "Asia" },
   JP: { name: "Japan", continent: "Asia" },
+  LR: { name: "Liberia", continent: "Africa" },
   LU: { name: "Luxembourg", continent: "Europe" },
   ML: { name: "Mali", continent: "Africa" },
   MT: { name: "Malta", continent: "Europe" },
@@ -209,12 +231,18 @@ const MORE_COUNTRIES: Readonly<Record<string, { name: string; continent: Contine
   PH: { name: "Philippines", continent: "Asia" },
   PL: { name: "Poland", continent: "Europe" },
   PR: { name: "Puerto Rico", continent: "North America" },
+  QA: { name: "Qatar", continent: "Asia" },
   SA: { name: "Saudi Arabia", continent: "Asia" },
+  SC: { name: "Seychelles", continent: "Africa" },
   SG: { name: "Singapore", continent: "Asia" },
   SL: { name: "Sierra Leone", continent: "Africa" },
+  SS: { name: "South Sudan", continent: "Africa" },
+  SZ: { name: "Eswatini", continent: "Africa" },
   TG: { name: "Togo", continent: "Africa" },
   TH: { name: "Thailand", continent: "Asia" },
+  UA: { name: "Ukraine", continent: "Europe" },
   VI: { name: "U.S. Virgin Islands", continent: "North America" },
+  YT: { name: "Mayotte", continent: "Africa" },
 };
 
 export type CareerCountry = { code: string; name: string; flag: string; continent: Continent };

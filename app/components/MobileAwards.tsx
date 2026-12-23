@@ -89,6 +89,9 @@ export default function MobileAwards({
     }))
     .filter((b) => b.rows.length > 0);
 
+  // Nominations whose result was never published: in no percentage (awards.ts's `noResult`).
+  const unpublished = ceremonies.reduce((n, c) => n + c.noms.filter((x) => x.noResult && !x.won).length, 0);
+
   const shown = bodies.reduce((n, b) => n + b.rows.length, 0);
   const noun =
     filter === "wins"
@@ -252,9 +255,13 @@ export default function MobileAwards({
       <MobileFaqSection title="Common questions" items={faqs} />
 
       <MobileProvenance size="p3" className={styles.footSlot}>
-        Wins and nominations come from each body&apos;s own winners list. Honours like the
+        Wins and nominations come from each body&apos;s own winners list, or a news report of
+        it. Honours like the
         MFR and TIME 100 are recognitions rather than competitive awards, so they are listed
         separately and not counted in the {wins}.
+        {unpublished > 0
+          ? ` For ${unpublished} nominations no result was ever published: they count as nominations, and are left out of the percentage.`
+          : ""}
       </MobileProvenance>
     </div>
   );

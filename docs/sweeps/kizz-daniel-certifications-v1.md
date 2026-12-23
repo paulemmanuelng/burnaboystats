@@ -14,14 +14,17 @@ Daniel Oluwatobiloba Anidugbe, Nigeria. He was billed **"Kiss Daniel"** until
 about 2018, so every register was searched under both names. No register holds
 a single row under the old spelling.
 
-## Total: **36 certifications**
+## Total: **37 certifications**
 
-**Country split:** NG + US + UK = 34 + 1 + 1 = **36** ✓
+**Country split:** NG + US + UK = 35 + 1 + 1 = **37** ✓
 
-**Tier split:** Platinum + Gold + Silver = 20 + 8 + 8 = **36** ✓ (the eight Golds are seven Nigerian and one American; the British plaque is *Buga*'s Silver)
+**Tier split:** Platinum + Gold + Silver = 21 + 8 + 8 = **37** ✓ (the eight Golds are seven Nigerian and one American; the British plaque is *Buga*'s Silver)
 
-All 35 are **singles**. No register holds an album or EP of his: TCSN files
-every row as a single, and no other register names him on any long-form title.
+Thirty-six are **singles**. The other is *TZA - EP*: 🇳🇬 Platinum, ✓ᴾ, added 23 Dec
+2026 from TurnTable's own article 1292 (25 May 2024, https://turntablecharts.com/news/1292).
+No readable state of the register holds a row for it, and it is priced at TCSN's album levels. Counted on the owner's ruling of 14 Nov 2026: TurnTable's own articles count as the body's announcement (mark ✓ᴾ, defined in `README.md`).
+No register holds an album or EP by Kizz Daniel: TCSN files every row as a single,
+and no other register names Kizz Daniel on any long-form title.
 
 ## Nigeria — read live where the live page reaches, and from the archive below it
 
@@ -34,7 +37,8 @@ Every one of the twenty live rows is also in that capture, at the same tier, so
 the live page adds nothing the capture lacks. No capture after 19 Aug 2026
 exists, and the 19 Aug capture holds the same 500 rows as the live page.
 
-Kizz Daniel holds **34** Nigerian plaques: **20 Platinum, 7 Gold, 7 Silver**.
+Kizz Daniel holds **35** Nigerian plaques: **21 Platinum, 7 Gold, 7 Silver** — 34 in
+the register and *TZA - EP*, above.
 
 Rows are keyed on **(title, artiste)**, never on title alone. *Sooner* is the
 live trap here: the register also carries **"Young Jonn | Sooner (Young Jonn)"**
@@ -79,6 +83,7 @@ not on his page.
 | 32 | Secure | `Kizz Daniel & Zlatan` | Silver | ✓ᴬ | 2375 |
 | 33 | Skin | `Kizz Daniel & Kelvyn Colt` (title `Skin (Kizz Daniel)`) | Silver | ✓ᴬ | 2631 |
 | 34 | Unleash | `Poco Lee & Kizz Daniel` (title `Unleash (Poco Lee)`) | Silver | ✓ᴬ | 2371 |
+| 35 | TZA - EP | Kizz Daniel, in the article | Platinum | ✓ᴾ | article 1292 |
 
 Live rows print `Platinum_1`, `Platinum_2`…; the capture prints a single
 Platinum as plain `Platinum`. `certifiedDate` is a batch stamp (2023-06-08,

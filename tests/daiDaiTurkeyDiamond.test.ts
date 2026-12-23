@@ -66,16 +66,18 @@ describe("Dai Dai: Diamond in Turkey, Platinum in Colombia — both label plaque
   it("one new plaque, one new country: Turkey is new, Colombia an upgrade", () => {
     expect(new Set(daiDai.certs.map((c) => c.c)).size).toBe(daiDai.certs.length);
     // + 1 more on 18 Nov 2026: "Dai Dai" New Zealand Gold (RMNZ, 2026-10-22),
-    // a later plaque in a twentieth country.
-    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1);
+    // a later plaque in a twentieth country; + 1 on 23 Dec 2026: its South African 2×
+    // Platinum, on the same Sony Music plaque as Colombia's, in a twenty-first.
+    expect(daiDaiCertCount).toBe(SHIPPED_DAI_DAI + 1 + 1 + 1);
     // + 1 more on 13 Nov 2026: "Sekkle Down" UK Silver (BPI), another song's
     // plaque; + 1 on 18 Nov 2026: the New Zealand Gold above; + 1 on 21 Nov
     // 2026: "Last Last" Portugal Platinum (Audiogest's card), another song's;
     // − 1 the same day: "Last Last" South Africa Platinum taken off (no source);
     // + 2 on 23 Nov 2026: "On the Low" Portugal Gold and "For My Hand" Portugal
     // Platinum (Audiogest's emailed reply to a fan), other songs' plaques;
-    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's.
-    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1);
+    // + 1 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), another song's;
+    // + 1 on 23 Dec 2026: the South African plaque above.
+    expect(totalAwards()).toBe(SHIPPED_TOTAL + 1 + 1 + 1 + 1 - 1 + 2 + 1 + 1);
   });
 
   it("the routes that print his plaques are stamped with the day", () => {
@@ -138,7 +140,7 @@ describe("Turkey and Colombia on /compare", () => {
     expect(countryCopy(board).description).toBe(
       // Since 18 Dec 2026 one of the three ("Jump" Platinum) has no published level.
       // Two of the three are Epic Records' own, so no body is named for them all.
-      "2 of the Board's 20 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
+      "2 of the Board's 25 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
     );
   });
 });
@@ -174,6 +176,7 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     expect(burnaLabelPlaques).toEqual([
       "“Dai Dai”'s Platinum in Colombia, issued by Sony Music",
       "“Dai Dai”'s Diamond in Turkey, issued by Sony Music Türkiye",
+      "“Dai Dai”'s 2× Platinum in South Africa, issued by Sony Music",
       "“All Eyes on Me”'s 19× Platinum in South Africa, issued by Sony Music Africa",
     ]);
     expect(certificationRule()).toContain(
@@ -201,7 +204,12 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     const ADDED_18_DEC_LABEL = 1;
     // + 1 on 21 Dec 2026: Wizkid's "One Dance" 🇫🇮 2× Platinum, IFPI Finland's own certificate.
     const ADDED_21_DEC_CERTIFICATE = 1;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE);
+    // + 8 on 23 Dec 2026, TurnTable's own articles: five of 2024 the register never
+    // listed (RnB on two boards), and three of ODUMODUBLVCK's.
+    const ADDED_23_DEC_ANNOUNCED = 8;
+    // + 1 the same day: "Dai Dai" 🇿🇦 2× Platinum, Sony Music's own plaque (owner's ruling).
+    const ADDED_23_DEC_LABEL = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE + ADDED_23_DEC_ANNOUNCED + ADDED_23_DEC_LABEL);
   });
 });
 
@@ -277,8 +285,12 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // + 1 on 21 Dec 2026: Wizkid's "One Dance" 🇫🇮 2× Platinum, read on IFPI
     // Finland's own certificate (docs/sweeps/wizkid-certifications-v1.md).
     const ADDED_21_DEC = 1;
+    // + 95 on 23 Dec 2026: the five who joined hold 89 (11, 11, 8, 43 and 16), and six
+    // Nigerian ones on five boards that were here (BNXN two; Ruger, Kizz Daniel,
+    // Seyi Vibez and Victony one each).
+    const ADDED_23_DEC = 89 + 6;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC,
     );
   });
 

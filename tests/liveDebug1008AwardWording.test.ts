@@ -35,6 +35,11 @@ const AWARD_USES = [
   /\/api\/v1\/awards\b/g, // the awards endpoint and awards.csv
   /\bAwards \(\d+ wins from \d+ nominations\b/g, // llms.txt, the awards definition
   /\btours, awards and firsts\b/g, // llms.txt, /records
+  // Since 23 Dec 2026, shows he played at ceremonies, by their own names.
+  /\bAbuja Young Entrepreneurs Awards\b/g,
+  /\bA set at the awards \(20 October 2012\)|\bChannel O Africa Music Video Awards\b/g,
+  /\bMTV Africa's Lagos party before its awards\b/g,
+  /\bMTV Africa Music Awards\b/g,
 ];
 const plaqueAwards = (t: string) => {
   let rest = t;

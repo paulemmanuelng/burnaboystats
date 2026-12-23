@@ -55,6 +55,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-burna-boy",
+    "destination": "/compare/burna-boy-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-burna-boy",
     "destination": "/compare/burna-boy-vs-fireboy-dml",
     "permanent": true
@@ -85,6 +90,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-burna-boy",
+    "destination": "/compare/burna-boy-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-burna-boy",
     "destination": "/compare/burna-boy-vs-oxlade",
     "permanent": true
@@ -92,6 +102,21 @@
   {
     "source": "/compare/tiwa-savage-vs-burna-boy",
     "destination": "/compare/burna-boy-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-burna-boy",
+    "destination": "/compare/burna-boy-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-burna-boy",
+    "destination": "/compare/burna-boy-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-burna-boy",
+    "destination": "/compare/burna-boy-vs-amaarae",
     "permanent": true
   },
   {
@@ -145,6 +170,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-wizkid",
     "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-fireboy-dml",
     "permanent": true
@@ -175,6 +205,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-wizkid",
     "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-oxlade",
     "permanent": true
@@ -182,6 +217,21 @@
   {
     "source": "/compare/tiwa-savage-vs-wizkid",
     "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-amaarae",
     "permanent": true
   },
   {
@@ -230,6 +280,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-seyi-vibez",
     "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-fireboy-dml",
     "permanent": true
@@ -260,6 +315,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-seyi-vibez",
     "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-oxlade",
     "permanent": true
@@ -267,6 +327,21 @@
   {
     "source": "/compare/tiwa-savage-vs-seyi-vibez",
     "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-amaarae",
     "permanent": true
   },
   {
@@ -310,6 +385,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-davido",
     "destination": "https://faveiq.com/afrobeats/compare/davido-vs-fireboy-dml",
     "permanent": true
@@ -340,6 +420,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-davido",
     "destination": "https://faveiq.com/afrobeats/compare/davido-vs-oxlade",
     "permanent": true
@@ -347,6 +432,21 @@
   {
     "source": "/compare/tiwa-savage-vs-davido",
     "destination": "https://faveiq.com/afrobeats/compare/davido-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-amaarae",
     "permanent": true
   },
   {
@@ -385,6 +485,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-rema",
     "destination": "https://faveiq.com/afrobeats/compare/rema-vs-fireboy-dml",
     "permanent": true
@@ -415,6 +520,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-rema",
     "destination": "https://faveiq.com/afrobeats/compare/rema-vs-oxlade",
     "permanent": true
@@ -422,6 +532,21 @@
   {
     "source": "/compare/tiwa-savage-vs-rema",
     "destination": "https://faveiq.com/afrobeats/compare/rema-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-amaarae",
     "permanent": true
   },
   {
@@ -455,6 +580,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/odumodublvck-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-odumodublvck",
+    "permanent": true
+  },
+  {
     "source": "/compare/fireboy-dml-vs-asake",
     "destination": "https://faveiq.com/afrobeats/compare/asake-vs-fireboy-dml",
     "permanent": true
@@ -485,6 +615,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-asake",
     "destination": "https://faveiq.com/afrobeats/compare/asake-vs-oxlade",
     "permanent": true
@@ -492,6 +627,21 @@
   {
     "source": "/compare/tiwa-savage-vs-asake",
     "destination": "https://faveiq.com/afrobeats/compare/asake-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-amaarae",
     "permanent": true
   },
   {
@@ -517,6 +667,11 @@
   {
     "source": "/compare/ayra-starr-vs-tyla",
     "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-ayra-starr",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -550,6 +705,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-tyla",
     "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-oxlade",
     "permanent": true
@@ -557,6 +717,21 @@
   {
     "source": "/compare/tiwa-savage-vs-tyla",
     "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-amaarae",
     "permanent": true
   },
   {
@@ -577,6 +752,11 @@
   {
     "source": "/compare/ayra-starr-vs-tems",
     "destination": "https://faveiq.com/afrobeats/compare/tems-vs-ayra-starr",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -610,6 +790,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-tems",
     "destination": "https://faveiq.com/afrobeats/compare/tems-vs-oxlade",
     "permanent": true
@@ -617,6 +802,21 @@
   {
     "source": "/compare/tiwa-savage-vs-tems",
     "destination": "https://faveiq.com/afrobeats/compare/tems-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-amaarae",
     "permanent": true
   },
   {
@@ -632,6 +832,11 @@
   {
     "source": "/compare/ayra-starr-vs-bnxn",
     "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-ayra-starr",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -665,6 +870,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-bnxn",
     "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-oxlade",
     "permanent": true
@@ -675,6 +885,21 @@
     "permanent": true
   },
   {
+    "source": "/compare/moliy-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-amaarae",
+    "permanent": true
+  },
+  {
     "source": "/compare/olamide-vs-omah-lay",
     "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-olamide",
     "permanent": true
@@ -682,6 +907,11 @@
   {
     "source": "/compare/ayra-starr-vs-omah-lay",
     "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-ayra-starr",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -715,6 +945,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-omah-lay",
     "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-oxlade",
     "permanent": true
@@ -725,8 +960,28 @@
     "permanent": true
   },
   {
+    "source": "/compare/moliy-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-amaarae",
+    "permanent": true
+  },
+  {
     "source": "/compare/ayra-starr-vs-olamide",
     "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-ayra-starr",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -760,6 +1015,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-olamide",
     "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-oxlade",
     "permanent": true
@@ -767,6 +1027,26 @@
   {
     "source": "/compare/tiwa-savage-vs-olamide",
     "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/odumodublvck-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-odumodublvck",
     "permanent": true
   },
   {
@@ -800,6 +1080,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ayra-starr",
     "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-oxlade",
     "permanent": true
@@ -807,6 +1092,81 @@
   {
     "source": "/compare/tiwa-savage-vs-ayra-starr",
     "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fireboy-dml-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-fireboy-dml",
+    "permanent": true
+  },
+  {
+    "source": "/compare/kizz-daniel-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-kizz-daniel",
+    "permanent": true
+  },
+  {
+    "source": "/compare/ckay-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-ckay",
+    "permanent": true
+  },
+  {
+    "source": "/compare/black-sherif-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-black-sherif",
+    "permanent": true
+  },
+  {
+    "source": "/compare/victony-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-victony",
+    "permanent": true
+  },
+  {
+    "source": "/compare/ruger-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-ruger",
+    "permanent": true
+  },
+  {
+    "source": "/compare/adekunle-gold-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
+    "source": "/compare/oxlade-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/tiwa-savage-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-amaarae",
     "permanent": true
   },
   {
@@ -835,6 +1195,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-fireboy-dml",
     "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-oxlade",
     "permanent": true
@@ -842,6 +1207,21 @@
   {
     "source": "/compare/tiwa-savage-vs-fireboy-dml",
     "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-amaarae",
     "permanent": true
   },
   {
@@ -865,6 +1245,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-kizz-daniel",
     "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-oxlade",
     "permanent": true
@@ -872,6 +1257,21 @@
   {
     "source": "/compare/tiwa-savage-vs-kizz-daniel",
     "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-amaarae",
     "permanent": true
   },
   {
@@ -890,6 +1290,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ckay",
     "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-oxlade",
     "permanent": true
@@ -897,6 +1302,21 @@
   {
     "source": "/compare/tiwa-savage-vs-ckay",
     "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-amaarae",
     "permanent": true
   },
   {
@@ -910,6 +1330,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/adekunle-gold-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-black-sherif",
     "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-oxlade",
     "permanent": true
@@ -920,8 +1345,28 @@
     "permanent": true
   },
   {
+    "source": "/compare/moliy-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-amaarae",
+    "permanent": true
+  },
+  {
     "source": "/compare/ruger-vs-victony",
     "destination": "https://faveiq.com/afrobeats/compare/victony-vs-ruger",
+    "permanent": true
+  },
+  {
+    "source": "/compare/adekunle-gold-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-adekunle-gold",
     "permanent": true
   },
   {
@@ -935,6 +1380,26 @@
     "permanent": true
   },
   {
+    "source": "/compare/moliy-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/adekunle-gold-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-adekunle-gold",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ruger",
     "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-oxlade",
     "permanent": true
@@ -945,8 +1410,93 @@
     "permanent": true
   },
   {
+    "source": "/compare/moliy-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/oxlade-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/tiwa-savage-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-amaarae",
+    "permanent": true
+  },
+  {
     "source": "/compare/tiwa-savage-vs-oxlade",
     "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-tiwa-savage",
+    "destination": "https://faveiq.com/afrobeats/compare/tiwa-savage-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-tiwa-savage",
+    "destination": "https://faveiq.com/afrobeats/compare/tiwa-savage-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-tiwa-savage",
+    "destination": "https://faveiq.com/afrobeats/compare/tiwa-savage-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-moliy",
+    "destination": "https://faveiq.com/afrobeats/compare/moliy-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-moliy",
+    "destination": "https://faveiq.com/afrobeats/compare/moliy-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-mr-eazi",
+    "destination": "https://faveiq.com/afrobeats/compare/mr-eazi-vs-amaarae",
     "permanent": true
   }
 ]

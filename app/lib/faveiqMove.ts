@@ -29,7 +29,7 @@
  * faveiq.com").
  *
  * What stays: everything else. That covers:
- * - Burna Boy's 19 pairs, asked either way round (the reverse order still
+ * - Burna Boy's 24 pairs, asked either way round (the reverse order still
  *   redirects here, to /compare/burna-boy-vs-<artist>), where the canonicals
  *   of FaveIQ's copies point;
  * - his own pages;

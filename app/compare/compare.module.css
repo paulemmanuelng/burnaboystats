@@ -660,6 +660,14 @@
 .bfTail { white-space: nowrap; }
 /* The issuer marker as built, muted behind its 1px divider (fix 50), 11px. */
 .bfPill .chipProgram { color: var(--text-muted); border-left-color: var(--rule-soft); }
+/* Just above the phone layout a seven-figure total and a three-word issuer are
+   9px too wide for one line (Burna Boy's South Africa, 1,020,000 with "Sony Music
+   Africa", since 23 Dec 2026). There the issuer takes the phone's short form; the
+   full name stays the spoken text and the tooltip. */
+@media (min-width: 901px) and (max-width: 940px) {
+  .bfPill .progLong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bfPill .progShort { display: inline; }
+}
 .bfDot { display: inline-block; vertical-align: middle; width: 7px; height: 7px; margin: -2px 5px 0 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--rule-soft); }
 .bfDotDiamond { background: var(--tier-diamond-ink); }
 .bfDotPlatinum { background: var(--tier-platinum-ink); }

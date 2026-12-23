@@ -46,6 +46,8 @@ Davido, "Nakupenda" (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan):
 
 ## Held for next week
 
+**All of these went in on 23 Dec 2026** (`board-research-2026-12-23.md`), each with its Career Records entry.
+
 These new runs are real and read, but each needs its artist's Career Records entry (a Collaborations or Albums row with a release date and a source) in the same change, so they go in with that work after 23 Dec:
 
 | Artist | Title (credit) | Peak | First issue |
@@ -63,7 +65,7 @@ These new runs are real and read, but each needs its artist's Career Records ent
 | Asake | Playtime (Shenseea & Asake) | 87 | 19 Nov |
 | Seyi Vibez | Ndu Ka Aku (Phyno & Seyi Vibez) | 58 | 5 Nov |
 
-Burna Boy's two, "Bigger" (TurnTable: "Bigger (from GTAVI: The Album)", No. 23 from 26 Nov) and "Twice as Tall" (album, No. 17 → 16 on 3 Dec), wait for his next sweep: his total of 384 chart entries is quoted in nine sweep documents, which move together.
+Burna Boy's two, "Bigger" (TurnTable: "Bigger (from GTAVI: The Album)", No. 23 from 26 Nov) and "Twice as Tall" (album, No. 17 → 16 on 3 Dec), wait for his next sweep: his total of 384 chart entries was quoted in nine sweep documents, which moved together with his next read (22 December 2026: 399).
 
 ## Left as they were
 

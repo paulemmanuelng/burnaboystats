@@ -4,6 +4,7 @@ import { GET as artistRoute } from "../app/api/v1/board/[artist]/route";
 import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { careerCountry, careerFor, careers, type Career } from "../app/data/careers";
 import { careerStreams } from "../app/data/careerStreams";
+import { careerTracklists } from "../app/data/careerTracklists";
 import { revenueShows, revenueStands } from "../app/data/tourRevenue";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { ceremonies } from "../app/data/awards";
@@ -237,6 +238,47 @@ const ledgerOf = (slug: string) => {
   return { songs: titles(false), albums: titles(true) };
 };
 
+describe("career records: the cover and the songs of each album and EP", () => {
+  /** Not on Apple Music, and no page opened so far gives its songs in order. */
+  const UNLISTED: readonly string[] = ["olamide: 2 Kings", "mr-eazi: About to Blow"];
+  const listed = Object.entries(careerTracklists).flatMap(([slug, own]) => Object.entries(own!).map(([title, x]) => ({ slug, title, ...x! })));
+
+  it("every release has both, but the ones Apple Music doesn't list", () => {
+    expect(all.flatMap((c) => (c.albums ?? []).filter((al) => !careerTracklists[c.slug]?.[al.title]).map((al) => `${c.slug}: ${al.title}`))).toEqual(UNLISTED);
+  });
+
+  it("no cover or song waits for a release the pages don't list", () => {
+    expect(listed.filter((x) => !careers[x.slug]?.albums?.some((al) => al.title === x.title)).map((x) => `${x.slug}: ${x.title}`)).toEqual([]);
+  });
+
+  it("each cover is Apple's own picture, and each song a title with its guests beside it", () => {
+    for (const x of listed) {
+      const at = `${x.slug}, ${x.title}`;
+      expect(x.cover, at).toMatch(/^https:\/\/is1-ssl\.mzstatic\.com\/image\/thumb\/\S+\/600x600bb\.jpg$/);
+      expect(x.songs.length, at).toBeGreaterThan(2);
+      // One song twice is two recordings, told apart by who is on it.
+      expect(new Set(x.songs.map((s) => `${s.title}, ${s.with}`)).size, at).toBe(x.songs.length);
+      for (const s of x.songs) {
+        expect(s.title, at).toBe(s.title.trim());
+        expect(`${s.title} ${s.with ?? ""}`, `${at}, ${s.title}`).not.toMatch(/[([](?:feat|ft|featuring)\b|[\u200b-\u200f\u2060\ufeff\u00ae]/i);
+        expect((s.with ?? "").split(/, | and /).map((n) => n.toLowerCase()), `${at}, ${s.title}`).not.toContain(boardArtists.find((a) => a.slug === x.slug)!.name.toLowerCase());
+      }
+    }
+  });
+
+  it("the feed sends them beside the release, and says where they were read", () => {
+    const rows = careerFeed("wizkid")!.data.albums!.rows;
+    const made = rows.find((r) => r.title === "Made in Lagos")!;
+    expect(made.cover).toBe(careerTracklists.wizkid!["Made in Lagos"]!.cover);
+    expect(made.tracklist!.songs).toHaveLength(14);
+    expect(made.tracklist!.songs[5]).toEqual({ title: "Smile", with: "H.E.R." });
+    expect(made.tracklist!.source).toEqual({ name: "Apple Music", url: "https://music.apple.com/gb/album/1531532301" });
+    // A release without them goes out plain, never with an empty list.
+    const plain = careerFeed("olamide")!.data.albums!.rows.find((r) => r.title === "2 Kings")!;
+    expect("cover" in plain || "tracklist" in plain).toBe(false);
+  });
+});
+
 describe("career records: the albums and the shared songs, against the board's ledgers", () => {
   it("every title they name is on a ledger", () => {
     for (const c of all) {
@@ -292,15 +334,27 @@ describe("career records: the albums and the shared songs, against the board's l
   it("every song the board has a row for is a shared song, or one of the artist's own", () => {
     const own: Readonly<Record<string, readonly string[]>> = {
       wizkid: OWN_SONGS,
-      tems: ["Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
+      tems: ["African Love Story", "Big Daddy", "Burning", "Crazy Tings", "Damages", "Free Mind", "Higher", "Live Life", "Love Me JeJe", "Me & U", "No Woman No Cry", "Not An Angel", "Replay", "The Key", "What You Need", "Wickedest"],
     tyla: ["Art", "Bliss", "Breathe Me", "Chanel", "Double Blind", "Is It", "Is It Love", "Mr. Nonchalant", "Push 2 Start", "Safer", "That Girl", "Truth or Dare", "Water"],
     "ayra-starr": ["All the Love", "Amina", "Away", "Birds Sing of Money", "Bloody Samaritan", "Commas", "Control", "Dangerous", "Fashion Killer", "Hot Body", "Jazzy's Song", "Lagos Love Story", "Midnight in New York", "Misunderstood", "Rhythm & Blues", "Rush", "Sability", "Tornado", "Treasure", "Where Do We Go"],
     "fireboy-dml": ["Afro Highlife", "Airplane Mode", "All Of Us (Ashawo)", "All of Us (Ashawo)", "BY FIRE!", "call me", "Change", "change your life", "Coming Back For You", "Count On Me", "Dopamine", "Everyday", "Hell And Back", "hell and back", "Hustler", "iseoluwa", "Iseoluwa", "Like I Do", "Nobody", "Obaa Sima", "Ogaranya", "Oh My", "ONE MAN REGIMENT", "One Of A Kind", "Outside", "Ozumba Mbadiwe (Remix)", "Playboy", "Playboy (single)", "Pressure", "She Knows", "Sofri", "Someone", "Timoti", "Vibration", "Yawa", "YAWA"],
     "omah-lay": ["AMEN", "ARTIFICIAL HAPPINESS", "Bad Influence", "Bend You", "bend you", "Blessings", "Can't Relate", "CANADA BREEZE", "come closer", "Come Closer", "Confession", "Damn", "Do Not Disturb", "DON'T LOVE ME", "Free My Mind", "Godly", "Hello Brother", "Holy Ghost", "How To Luv", "how to luv", "i", "I", "I AM", "I'm A Mess", "i'm a mess", "It's Yours", "it's yours", "JAH JAH KNOWS", "Joanna", "joanna", "JULIA", "Lo Lo", "MARY GO ROUND", "Moving", "My Bebe", "Never Forget", "never forget", "Peaches (Masterkraft Remix)", "reason", "Reason", "recognize", "Recognize", "Safe Haven", "safe haven", "soso", "Take It On (Sprite Limelight)", "Temptations", "temptations", "understand", "Understand", "Waist", "WATER SPIRIT", "Woman", "Ye Ye Ye", "You"],
     davido: ["10 Kilo", "Activate (Stonebwoy & Davido)", "Activate (Stonebwoy ft. Davido)", "Alaska", "All (Rexxie ft. Davido)", "Already Falling", "Anything", "Assurance", "Away", "Baddest Boy", "Be There Still", "Bum Bum (PaBrymo ft. Davido)", "CFMF", "Constantly", "Dodo", "Don't Know", "E Pain Me", "Easy On Me (Logos Olori & Davido)", "Fall", "Feel", "FEM", "Fem", "Five By Alhanislam", "For the Road", "Godfather", "Guide", "Heaven", "If", "Jowo", "Julie", "Lately", "LCND", "Magician (Morravey & Davido)", "Maserati (Remix) (Olakira ft. Davido)", "Nuttin Dey", "On the Road", "Over Dem", "Precision", "Risky / Risk", "Something Fishy", "Sunlight", "Very Special", "Yebo Lapho", "Zanzibar"],
     "seyi-vibez": ["234", "40 BTC", "90's", "Abu Dhabi", "Accidentally", "Akpan Akpari", "Alafia", "Alaska", "Albert Einstein", "All The Time", "Alubarika", "AMA", "Ama", "Amdallah", "Apala Interlude", "BACK 2 U", "Bad Type", "Bank Of America", "BD Baby", "Big Vibe", "Billion Dollar", "Blacka Rhythm", "Bullion Van", "C Major", "Cana", "Casablanca", "Cash", "Catalyst", "Chance (Na Ham)", "Dejavu", "Diamonds", "Different Pattern", "Doha", "El Jaja", "Flakky", "For the Gods", "For The Gods", "FUJI HOUSE", "Fuji House", "Fuji Interlude", "Fuji Moto", "FUJI MOTO (single)", "G.O.A.T", "Gangsta", "Gangsta (original)", "Go Low", "GOD", "God Sent", "GTA", "HAPPY SONG", "Happy Song", "Hat-Trick", "HOW ARE YOU", "How Are You", "Hushpuppi", "Ife", "IG Story", "Ilome", "IQ", "Karma", "Kingdom", "Kun Faya Kun (Be and It Is)", "Kun Faya Kun (Be And It Is)", "Lagos", "Man of the Year", "Man Of The Year", "Manchester", "MARIO KART", "Mario Kart", "Melanin", "Migos", "NSNV", "Oble (Original)", "Ogochukwu", "Over Sabi", "Pansa", "Para Boi", "Pressure", "Professor", "Professor Peller", "Psalm 23", "Santorini", "Saro", "SHAOLIN", "Shaolin", "Shazam", "Superstar", "Today", "Tortoise Mambo", "Trumpet", "UNIVERSE", "Universe", "Volume"],
-    rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "VILLAIN", "Woman", "YAYO", "Yayo"],
+    rema: ["Amina", "Are You There?", "AZAMAN", "Azaman", "Baby", "Bounce", "Bout U", "Charm", "Corny", "DND", "Don't Leave", "Dumebi", "EGUNGUN", "Egungun", "Fame – A COLORS ENCORE", "FUN", "Fun", "Ginger Me", "HEHEHE", "HeHeHe", "HEIS", "HEIS (single)", "Holiday", "Hov", "Jollof On The Jet", "Kelebu", "MARCH AM", "March Am", "NOW I KNOW", "Now I Know", "Oh No", "OZEBA", "Ozeba", "Peace of Mind", "Reason You", "Red Potion", "Smooth Criminal", "Soundgasm", "SUGA", "TEA", "Too Correct", "Too Correct (Crayon & Rema)", "Trouble Maker", "Velvet", "VILLAIN", "Woman", "YAYO", "Yayo"],
     asake: ["02:30", "2:30", "Ako (Live in London)", "Amen", "Awodi", "Baba God", "Bad Boy (Live in London)", "Basquiat", "BROTHER", "Dull", "Dupe", "Ego (Live in London)", "Forgiveness", "Fuji Vibe", "Gratitude", "Great Guy", "I Believe", "I Swear", "Introduction", "Joha", "Ligali", "Lonely At The Top", "MCBH", "Mentally", "Military", "Mogbe", "Mood", "Muse", "My Heart", "Nzaza", "Oba", "Olorun", "Only Me", "Organise", "Ototo", "Peace Be Unto You (PBUY)", "Psycho (Live in London)", "Remember", "Rora", "Skating", "Skilful", "Start", "Sungba", "Sunmomi", "Sunshine", "Terminator", "Trabaye", "Uhh Yeahh", "Wa", "What's Up My G", "Why Love", "Worldwide", "Yoga"],
+    "adekunle-gold": ["5 Star", "Believe", "Coco Money", "Do You Mind?", "It Is What It Is", "Life Of The Faaji", "Many People", "Mercy", "Obimo", "Ogaranya", "Okay", "Omo Eko", "Rodo", "The Life I Chose"],
+    "black-sherif": ["45", "Body", "Dreamer", "Eye Open", "First Sermon", "January 9th", "Jolie", "Konongo Zongo", "Kwaku The Traveller", "OH NO", "Oh Paradise", "Oil In My Head", "One", "PopStar", "Rebel Music", "Sacrifice", "Soja", "Soma Obi", "SWAGGA", "The Homeless Song", "The Victory Song", "Top Of The Morning", "Wasteman"],
+    bnxn: ["16", "5hrs Till Nairobi", "Ashimolowo", "Bad Man Wicked", "Bad Since '97", "Best Of Me", "Captain", "Cutesy", "Daniel Benson", "Deliberate Work", "Eleyi", "For Days", "I Alone", "If You Like", "In My Mind", "In My Mind - A COLORS SHOW", "Jies", "Laye Mi", "Loose Emotions", "Mukulu", "My Life", "Never Stopped", "Omo Elewa", "Online", "Outside", "Party Don't Stop", "Phenomena", "Pidgin & English", "Pray", "Right Energy", "Say My Name", "So Lovely", "Sweet Tea (Aduke)", "Testimony", "Totori", "Toxic", "Traboski", "Yes Sir"],
+    ckay: ["BADAMINTON", "by now", "E CLEAR", "Egwu Eji", "Emiliana", "Felony", "forever", "In My Bed", "IS IT YOU?", "love nwantiti (ah ah ah)", "mmadu", "MYSTERIOUS LOVE", "nwayi", "SHEGE", "you"],
+    "kizz-daniel": ["Addict", "Anchovy", "Black Girl Magic", "Boys Are Bad", "Burn", "Double", "Eh God (Barnabas)", "Eyo", "Flex", "Holy Romance", "Lie", "Marhaba", "My G", "Pour Me Water", "Red & Green", "RTID (Rich Till I Die)", "Showa", "Shu-Peru", "Sooner", "To Be A Man", "Too Busy To Be Bae"],
+    "mr-eazi": ["Advice", "Casanova", "Chop Time, No Friend", "Corny", "Fefe Ne Fefe", "Leg Over", "Legalize", "Love Me Now", "Make E No Tey", "Panadol"],
+    odumodublvck: ["2:02PM IN LONDON (FREESTYLE)", "ADAMMA BEKE", "BANZA BOY", "CANDY MUSIC", "COMMEND", "DECLAN RICE", "Dog Eat Dog", "HAMMER TIME", "INDUSTRY MACHINE", "ISALE EKO", "LEGOLAS", "MC OLUOMO", "NOT ALL THAT", "SHOOT AND GO HOME", "THEY LOVE ME", "VINICIUS", "WAGE WAR"],
+    olamide: ["1 Shot", "Alujon", "Another Level", "Burukutu", "Celebrate", "Cup of Tea", "Doom", "Duro", "Elohim", "Eru", "Gaza", "Green Light", "Hardcore", "Hasibunallah", "Hybrid", "Idan Buruku (Freestyle)", "Jinja", "Jogor", "Julie", "Lalakipo", "Life Goes On", "Luvaluvah", "Makaveli", "Metaverse", "Morowore", "Need For Speed", "No Worries", "Problem", "Rock", "Rock Me Gentle", "Ruba", "Skoskola", "So Much More", "Special", "Street Jam", "Supplier", "We Outside"],
+    oxlade: ["ARABAMBI", "DOINGZ", "KATIGORI", "Ku Lo Sa", "Ku Lo Sa - A COLORS SHOW"],
+    ruger: ["All Die", "Asiwaju", "Bounce", "Dior", "Girlfriend", "I Want Peace", "Jay Jay", "Jonzing Boy", "Kristy", "Luv Again", "Make Way", "Muhammad Ali (Can't Relate)", "Red Flags", "Snapchat", "Toro (A Colors Show)", "Tour", "WeWe"],
+    "tiwa-savage": ["10%", "African Baddie", "Forgiveness", "Koroba", "Lost Time", "Mega Money Mega", "Pick Up", "You4Me"],
+    victony: ["2FRESH", "All Power", "Anita", "Apollo", "Ba$tard, Don't Be Silly", "Everything", "FRE$H", "FYNE", "Glory", "Kolomental", "MISSIN PIECE", "My Darling", "Ordinary Things", "Risk", "SLICK", "TOO LIT", "TYPO"],
     };
     for (const c of all) {
       const known = new Set([...[...(c.songs ?? []), ...(c.undatedSongs ?? [])].flatMap((x) => x.onBoard ?? []), ...(own[c.slug] ?? [])]);
@@ -441,8 +495,9 @@ describe("career records: the feed", () => {
   });
 
   it("no card for an artist without career records", async () => {
-    const olamide = (await (await artistRoute(req("/api/v1/board/olamide"), params("olamide"))).json()) as { data: { careerCard: unknown } };
-    expect(olamide.data.careerCard).toBeNull();
+    // Burna Boy's are on this site's own pages, never in the feed.
+    const burna = (await (await artistRoute(req("/api/v1/board/burna-boy"), params("burna-boy"))).json()) as { data: { careerCard: unknown } };
+    expect(burna.data.careerCard).toBeNull();
   });
 
   it("every show of the artist's own that was played is on Places performed, and on Tours or Festivals", () => {
@@ -474,9 +529,11 @@ describe("career records: the feed", () => {
   });
 
   it("a show still to come reads as unconfirmed from the day after it, until its report is in", () => {
+    const announced: Career["shows"][number] = { date: "2026-12-18", kind: "festival", status: "upcoming", event: "Detty December Fest", city: "Lagos", c: "NG", sources: [["NotJustOk", "https://notjustok.com/news/wizkid-announced-as-detty-december-fest-2026s-first-headliner/"]] };
+    const shows = [announced, ...careers.wizkid.shows.filter((s) => s.date !== announced.date)];
     const upcoming = (today: string) =>
-      careerFeed("wizkid", today)!
-        .data.festivals!.unplayed!.filter((r) => r.date.iso === "2026-12-18")
+      withRows("wizkid", { shows }, () => careerFeed("wizkid", today)!.data.festivals!.unplayed!)
+        .filter((r) => r.date.iso === announced.date)
         .map((r) => r.status);
     expect(upcoming("2026-12-17")).toEqual(["upcoming"]);
     expect(upcoming("2026-12-18")).toEqual(["upcoming"]);
@@ -508,7 +565,8 @@ describe("career records: the feed", () => {
       const { tours, festivals } = careerFeed(c.slug)!.data;
       const rows = [...(tours ? [...tours.tours, tours.others, tours.guests] : []), festivals].flatMap((l) => l?.unplayed ?? []);
       const sent = rows.map((r) => `${r.date.iso} ${r.venue ?? "-"}`).sort();
-      const held = c.shows.filter((s) => !wasPlayed(s)).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      const held = c.shows.filter((s) => !wasPlayed(s) && (tours || s.kind === "festival")).map((s) => `${s.date} ${s.venue ?? "-"}`).sort();
+      expect(tours === null, c.slug).toBe(!c.shows.some((s) => s.kind === "headline" && wasPlayed(s)));
       expect(sent, c.slug).toEqual(held);
       venues += rows.filter((r) => r.venue).length;
     }
@@ -541,6 +599,22 @@ describe("career records: the feed", () => {
     }
   });
 
+  it("a year of birth without its day is said as a year, and asks no age", () => {
+    const own = Object.values(careerFeed("amaarae")!.data.faqs).flat();
+    expect(own.find((f) => f.q === "What is Amaarae's real name?")!.a).toBe("Amaarae's real name is Ama Serwah Genfi. Amaarae was born in 1994 in the Bronx, New York.");
+    expect(own.some((f) => f.q === "How old is Amaarae?")).toBe(false);
+  });
+
+  it("a mixtape is listed and counted, and is never called the first album", () => {
+    const { albums, faqs } = careerFeed("odumodublvck")!.data;
+    const mixtapes = careers.odumodublvck.albums!.filter((x) => x.form === "mixtape").map((x) => x.title);
+    expect(mixtapes).toEqual(["THE MACHINE IS COMING", "EZIOKWU"]);
+    for (const title of mixtapes) expect(albums!.rows.some((r) => r.title === title), title).toBe(true);
+    const said = Object.values(faqs).flat();
+    expect(said.find((f) => f.q === "What was ODUMODUBLVCK's first album?")!.a).toContain("“Odiegwu”");
+    expect(said.find((f) => f.q === "What is ODUMODUBLVCK's latest album?")!.a).toContain("“INDUSTRY MACHINE”");
+  });
+
   it("the answers say what the rows add up to", () => {
     const a = (q: string) => Object.values(feed.faqs).flat().find((f) => f.q === q)!.a;
     expect(a("What is Wizkid's real name?")).toBe("Wizkid's real name is Ayodeji Ibrahim Balogun. Wizkid was born on 16 July 1990 in Surulere, Lagos.");
@@ -560,7 +634,7 @@ describe("career records: the feed", () => {
       "Wizkid's songs are in, or on the soundtrack of, The Burbs (“Essence”, 2026), Spider-Man: Across the Spider-Verse (“Link Up”, 2023), Ted Lasso (“Essence”, 2023), Sex Education (“Joro”, 2021) and Pacific Rim Uprising (“Daddy Yo”, 2018). Wizkid is also on the music released with Bob Marley: One Love (“One Love”, 2024) and The Lion King: The Gift (“Brown Skin Girl”, 2019).",
     );
     expect(a("When is Wizkid's new album coming out?")).toBe(
-      "Wizkid had announced no release date by 17 December 2026. The next album, the seventh, is called “Sexy”, the title given at a party in Paris on 25 June 2026, and Wizkid told the crowd at Live Out Loud Music Festival in Abuja on 13 December 2026 that it is finished.",
+      `Wizkid had announced no release date by ${longDay(careers.wizkid.readOn)}. The next album, the seventh, is called “Sexy”, the title given at a party in Paris on 25 June 2026, and Wizkid told the crowd at Live Out Loud Music Festival in Abuja on 13 December 2026 that it is finished.`,
     );
     expect(a("Does Wizkid have a Guinness World Record?")).toBe("Yes. Guinness World Records lists Wizkid for the most All Africa Music Awards, 8 (2021) and the most Artist of the Year wins at the All Africa Music Awards, 3 (2021).");
     expect(a("Which Rolling Stone lists is Wizkid on?")).toBe("Wizkid is on 4 Rolling Stone lists: 250 greatest songs of the 21st century (“Essence”, at No. 22), 250 greatest albums of the 21st century (“Made in Lagos”, at No. 228), 500 Greatest Songs of All Time (“Essence”, at No. 414) and best song of 2021 (“Essence”).");
@@ -687,36 +761,36 @@ describe("career records: the feed", () => {
     expect(feed.biggest!.rows[0].figures!.width).toBe(100);
   });
 
-  it("Wizkid's figures, typed as they were read on 18 Dec 2026", () => {
+  it("Wizkid's figures, typed as they were read on 23 Dec 2026", () => {
     expect(feed.figures).toEqual({
-      awardsWon: 170,
-      awardsNominated: 334,
-      countries: 34,
-      firsts: 45,
+      awardsWon: 175,
+      awardsNominated: 421,
+      countries: 37,
+      firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
     });
     // The streaming count is a machine's reading, so it isn't typed here.
     expect(feed.parts.filter((p) => p.key !== "streaming").map((p) => [p.key, p.count])).toEqual([
       ["tours", 5],
       ["biggest-shows", 12],
-      ["places", 34],
-      ["festivals", 67],
-      ["awards", 505],
-      ["firsts", 45],
+      ["places", 37],
+      ["festivals", 73],
+      ["awards", 604],
+      ["firsts", 61],
       ["albums", 6],
-      ["collaborations", 85],
-      ["timeline", 77],
-      ["film-tv", 24],
-      ["brands-honours", 56],
+      ["collaborations", 86],
+      ["timeline", 116],
+      ["film-tv", 29],
+      ["brands-honours", 78],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
       return [t.from, t.to, t.shows, t.countries, t.unplayed?.length ?? 0];
     };
-    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 21, 3, 9]);
+    expect(tour("Made in Lagos Tour")).toEqual([2021, 2022, 22, 3, 6]);
     expect(tour("More Love, Less Ego Tour")).toEqual([2022, 2023, 2, 2, 41]);
     expect(tour("North American Tour 2017")).toEqual([2017, 2017, 0, 0, 5]);
-    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([69, 87, 388]);
+    expect([feed.tours!.guests!.shows, feed.festivals!.shows, careers.wizkid.shows.length]).toEqual([81, 95, 405]);
   });
 
   it("a part with no rows has no tile, no page and no body", () => {
@@ -732,9 +806,9 @@ describe("career records: the feed", () => {
   });
 
   it("the route answers an artist without career records with the JSON 404", async () => {
-    const res = await careerRoute(req("/api/v1/board/olamide/career"), params("olamide"));
+    const res = await careerRoute(req("/api/v1/board/burna-boy/career"), params("burna-boy"));
     expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/olamide/career" });
+    expect(await res.json()).toEqual({ error: "not-found", endpoint: "/api/v1/board/burna-boy/career" });
   });
 
   // 18 Dec 2026: three files spell it "BRIT Awards", the table "Brit Awards"; the BRITs fell below

@@ -12,6 +12,7 @@ import ArtistSwitcher from "../../../components/ArtistSwitcher";
 import { artistPageSegments } from "../../../lib/artistPages";
 import { liveBoardFor } from "../../../data/liveBoards";
 import { lastUpdated } from "../../../lib/api";
+import { chartsJoinedOn, chartsRead } from "../../../lib/boardCadence";
 import { chartsSnippet } from "../../../lib/boardSnippets";
 import { pageMetadata, datasetJsonLd } from "../../../lib/seo";
 import { numberOnes as burnaNo1s, chartEntryCount as burnaEntries } from "../../../data/charts";
@@ -87,12 +88,12 @@ export default async function AfroArtistChartsPage({
   // The chart sweep's date, not `verifiedOn`: that moves on certification
   // reads that read no chart (Tyla's and Tems's 3 Oct 2026), and this page
   // said they were "re-read at every register" that day (debug pass, 3 Oct).
-  const chartSweepLong = new Date(`${AFROBEATS_LAST_CHART_SWEEP}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const longDay = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const chartSweepLong = longDay(AFROBEATS_LAST_CHART_SWEEP);
+  // An artist who joined after that sweep: the day their own rows were read.
+  const joinedOn = chartsJoinedOn(a);
+  const joined = joinedOn && longDay(joinedOn);
   const no1s = chartNo1s(a);
   const releases = a.charts.length;
 
@@ -153,7 +154,7 @@ export default async function AfroArtistChartsPage({
   // The artist's three pages, this one current (J3-10): both layouts.
   const pages = artistPageSegments(a, "charts");
 
-  const sourceNote = `Peaks on ${sourceClause(a)} — the same standard used for Burna Boy. Genre and platform charts excluded; airplay charts only where a country publishes no other. Last re-read in the board's chart sweep of ${chartSweepLong}.`;
+  const sourceNote = `Peaks on ${sourceClause(a)} — the same standard used for Burna Boy. Genre and platform charts excluded; airplay charts only where a country publishes no other. ${joined ? `Read on ${joined}.` : `Last re-read in the board's chart sweep of ${chartSweepLong}.`}`;
 
   return (
     <main id="content">
@@ -240,7 +241,7 @@ export default async function AfroArtistChartsPage({
               countries that publish no non-airplay chart at all. Counted by exactly the standard
               behind Burna Boy&apos;s{" "}
               <Link href="/records/charts">{burnaEntries} entries and {burnaNo1s} No. 1s</Link>, so
-              the two records can be read side by side. The board&apos;s charts were last re-read in its chart sweep of {chartSweepLong}.
+              the two records can be read side by side. {joined ? chartsRead(a) : `The board's charts were last re-read in its chart sweep of ${chartSweepLong}.`}
             </Provenance>
             <div className={styles.splitPanel}>
               <div className={styles.splitKicker}>This artist&apos;s record</div>

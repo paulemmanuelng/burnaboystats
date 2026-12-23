@@ -40,6 +40,7 @@ import { homeScoreboard } from "../app/lib/homeScoreboard";
 import { tours, festivals, otherShows, concerts, upcomingShows, TOURS_EDITED_ON } from "../app/data/tours";
 import { SHIPPED_OCTOBER, SHIPPED_ROLLING_LOUD_INDIA, SHIPPED_RLI_FESTIVAL_NOTE } from "./fixtures/shippedOctoberShows";
 import { performedCountries } from "../app/data/performedCountries";
+import shows13Dec from "./fixtures/shows-2026-12-13.json";
 import { tourMapCountries } from "../app/lib/tourMapData";
 import { searchDocs } from "../app/lib/searchIndex";
 import { AFROBEATS_EDITED_ON, afrobeatsArtists, pageStamp } from "../app/data/afrobeats";
@@ -435,7 +436,18 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // same day: its festivals note names Gunna, not Skepta, beside Karan
     // Aujla at the top of the Sunday, as the festival's own page bills it;
     // the stamp was already that day.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "6081f100ad5517bc", stamp: "2026-12-13" });
+    // Re-pinned 23 Dec 2026: the Board's research
+    // (docs/sweeps/board-research-2026-12-23.md) added six tour nights and the
+    // festivals, guest spots and concerts it found; the stamp moved.
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "ce9932db07085fe0", stamp: "2026-12-23" });
+  });
+
+  it("and every earlier edit alone moved it: the older controls, on the data of 13 Dec 2026", () => {
+    const print = (data: unknown) => createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);
+    type Lists = { tours: typeof import("../app/data/tours").tours; festivals: typeof import("../app/data/tours").festivals; otherShows: typeof import("../app/data/tours").otherShows; concerts: typeof import("../app/data/tours").concerts; upcomingShows: typeof import("../app/data/tours").upcomingShows; performedCountries: typeof import("../app/data/performedCountries").performedCountries };
+    const { tours, festivals, otherShows, concerts, upcomingShows, performedCountries } = shows13Dec as unknown as Lists;
+    const fingerprint = print({ tours, festivals, otherShows, concerts, upcomingShows, performedCountries });
+    expect(fingerprint).toBe("6081f100ad5517bc");
     // Negative control for the Sunday edit: with the festivals note as #569
     // shipped it, the data prints the first 13 Dec fingerprint, so that edit
     // alone moved it.
@@ -708,15 +720,22 @@ describe("D-04 (review): /methodology, /afrobeats and the box-office routes are 
     // 2026-12-16 again: "Dai Dai"'s RIAA Latin plaque prints as Diamante (19×
     // Platino) on Paul's ruling — no read, the same award, so CERTS_EDITED_ON
     // moved (to the read's own day) and the fingerprint with it.
-    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({ fingerprint: "09cc17aab168ad57", stamp: "2026-12-16" });
+    expect({ fingerprint, stamp: CERTS_STAMP }).toEqual({
+      // The board's research read his registers on 22 Dec 2026 and found nothing new. On
+      // 23 Dec the owner ruled that Sony Music's plaque counts for "Dai Dai" in South
+      // Africa: no read, a label's plaque added, so CERTS_EDITED_ON and the fingerprint moved.
+      fingerprint: "e2bc76b586ee2856",
+      stamp: "2026-12-23",
+    });
     expect(CERTS_STAMP).toBe([CERTS_VERIFIED_ON, CERTS_EDITED_ON].sort().at(-1));
     // Negative control: the Danish Gold as it stood from 5 to 15 Oct 2026,
-    // marked as the body's own chart (and the US plaque as it was stored then).
+    // marked as the body's own chart (and the US plaque as it was stored then, and
+    // without the South African one of 23 Dec).
     const before = allItems.map((r) =>
       r.title === "Dai Dai"
         ? {
             ...r,
-            certs: r.certs.map((c) =>
+            certs: r.certs.filter((c) => c.c !== "ZA").map((c) =>
               c.c === "DK"
                 ? { c: c.c, level: c.level, source: "announcement" as const, announced: { via: "Hitlisten, its official chart, in week 38 of 2026" } }
                 : c.c === "US"

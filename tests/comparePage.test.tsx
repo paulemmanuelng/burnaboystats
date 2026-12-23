@@ -105,7 +105,8 @@ describe("the one-side hint follows the featured switch", () => {
     // 181: + Last Last PT Platinum, AFP's 25,000 (Audiogest's card of October's Platinum awards), read 21 Nov 2026
     // 180: − Last Last ZA Platinum, RiSA's 40,000, taken off 21 Nov 2026 on the owner's word (no source)
     // 182: + On the Low PT Gold and For My Hand PT Platinum, AFP's 12,000 and 25,000 (Audiogest's emailed reply to a fan, Paul's ruling), 23 Nov 2026
-    expect(on).toContain("183 counted"); // + Bank On It NZ Gold, RMNZ's 15,000 (register, 2026-12-03), read 9 Dec 2026
+    // 183: + Bank On It NZ Gold, RMNZ's 15,000 (register, 2026-12-03), read 9 Dec 2026
+    expect(on).toContain("184 counted"); // + Dai Dai ZA 2× Platinum, 2 × RiSA's 40,000 (Sony Music's plaque, owner's ruling), 23 Dec 2026
     expect(on).not.toContain("180 counted");
   });
 });
@@ -395,8 +396,9 @@ describe("the pair pages", () => {
     const n = comparableArtists.length;
     expect(pairs).toHaveLength((n * (n - 1)) / 2);
     // 120 pairs of 16 artists until 25 Sep 2026; Kizz Daniel, Ruger, Oxlade and
-    // Tiwa Savage make it 20 artists and 190 pairs.
-    expect(pairs).toHaveLength(190);
+    // Tiwa Savage made it 20 artists and 190 pairs, and the five of 23 Dec 2026
+    // make it 25 and 300.
+    expect(pairs).toHaveLength(300);
     const slugs = pairs.map(([a, b]) => pairSlug(a, b));
     expect(new Set(slugs).size).toBe(pairs.length);
     for (const [a, b] of pairs) {
@@ -520,7 +522,7 @@ describe("the method card names every stream-ratio body the table prices", () =>
 // card's "fourteen" and the method card's three country lists were typed —
 // four figures that follow CERT_THRESHOLDS and comparableArtists but did not.
 describe("the pair page derives its remaining typed figures", () => {
-  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three"];
   // "the Czech Republic", as the table row, h1 and breadcrumb name it (5 Oct 2026).
   const nameOf = (code: string) => (code === "NL" ? "the Netherlands" : code === "CZ" ? "the Czech Republic" : countryMeta(code).name);
 

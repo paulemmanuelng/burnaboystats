@@ -95,7 +95,7 @@ export interface Tour {
  *  India joins the countries he has performed in (data/performedCountries.ts).
  *  The same day its note names Gunna, not Skepta, beside Karan Aujla at the
  *  top of the Sunday, as the festival's own page now bills that day. */
-export const TOURS_EDITED_ON = "2026-12-13";
+export const TOURS_EDITED_ON = "2026-12-23";
 
 export const tours: Tour[] = [
   {
@@ -221,9 +221,8 @@ export const tours: Tour[] = [
     gross: "$11.8M",
     meta: "Stadium era",
     // Confirmed dates only (C-07, 5 Oct 2026): the list below omits at least
-    // his second 3Arena night, Dublin, Dec 2022 (see Space Drift below), and
-    // the La Défense Arena night of 2023 that the box-office board grosses
-    // under this tour — so /api/v1/tours must not publish it as complete.
+    // his second 3Arena night, Dublin, Dec 2022 (see Space Drift below), so
+    // /api/v1/tours must not publish it as complete.
     // Its itinerary was announced in full, so the note under its dates says
     // only that the list is not the whole run (C-07 review, 5 Oct 2026: the
     // stock "never publicly documented" was false here).
@@ -244,6 +243,10 @@ export const tours: Tour[] = [
       { date: "Dec 8, 2022", venue: "Capital One Arena", city: "Washington, D.C.", country: "USA", cap: 20356 },
       { date: "Dec 9, 2022", venue: "Addition Financial Arena", city: "Orlando", country: "USA" },
       { date: "Apr 8, 2023", venue: "Oakland Arena", city: "Oakland", country: "USA", cap: 19500 },
+      // https://www.defense-92.fr/musique/burna-boy-dechaine-la-paris-la-defense-arena-76437
+      // https://notjustok.com/news/moments-from-burna-boys-concert-in-france/
+      // Read 22 and 23 Dec 2026.
+      { date: "May 20, 2023", venue: "Paris La Défense Arena", city: "Paris", country: "France", cap: 40000 },
       { date: "Jun 3, 2023", venue: "London Stadium", city: "London", country: "UK", cap: 80000 },
       { date: "Jul 8, 2023", venue: "Citi Field", city: "New York", country: "USA", cap: 41922 },
     ],
@@ -256,7 +259,13 @@ export const tours: Tour[] = [
     dates: [
       { date: "Aug 27, 2021", venue: "The O2 Arena", city: "London", country: "UK", cap: 20000 },
       { date: "Oct 8, 2021", venue: "Hollywood Bowl", city: "Los Angeles", country: "USA", cap: 17500 },
+      // https://notjustok.com/article/burna-boy-arena-headline-europe-north-america/
+      // Read 22 and 23 Dec 2026.
+      { date: "Nov 6, 2021", venue: "Hovet", city: "Stockholm", country: "Sweden" },
       { date: "Nov 10, 2021", venue: "Accor Arena", city: "Paris", country: "France", cap: 20300 },
+      // https://notjustok.com/article/burna-boy-arena-headline-europe-north-america/
+      // Read 22 and 23 Dec 2026.
+      { date: "Nov 27, 2021", venue: "Barclays Arena", city: "Hamburg", country: "Germany" },
       { date: "Dec 27, 2021", venue: "Eko Convention Centre (The Live Experience)", city: "Lagos", country: "Nigeria" },
       // Added 4 Oct 2026 (owner's ruling on bo-08). Date: setlist.fm's 3Arena
       // set of 17 Mar 2022; the night's box office is TouringData's SPACE DRIFT
@@ -273,6 +282,13 @@ export const tours: Tour[] = [
       // 4 December (tests/onThisDayJoinHazard.test.ts simulates it).
       { date: "Mar 17, 2022", venue: "3Arena", city: "Dublin", country: "Ireland", cap: 13000 },
       { date: "Mar 18, 2022", venue: "Geneva Arena", city: "Geneva", country: "Switzerland", cap: 9500 },
+      // https://notjustok.com/article/burna-boy-arena-headline-europe-north-america/
+      // Read 22 and 23 Dec 2026.
+      { date: "Mar 20, 2022", venue: "AO Arena", city: "Manchester", country: "UK", cap: 21000 },
+      // https://notjustok.com/news/burna-boy-first-nigerian-artiste-to-sell-out-accor-arena/
+      // https://notjustok.com/article/burna-boy-arena-headline-europe-north-america/
+      // Read 22 and 23 Dec 2026.
+      { date: "Mar 21, 2022", venue: "Accor Arena", city: "Paris", country: "France", cap: 20300 },
       { date: "Apr 12, 2022", venue: "Rotterdam Ahoy", city: "Rotterdam", country: "Netherlands", cap: 16000 },
       { date: "Apr 14, 2022", venue: "Ziggo Dome", city: "Amsterdam", country: "Netherlands", cap: 17000 },
       { date: "Apr 28, 2022", venue: "Madison Square Garden (One Night in Space)", city: "New York", country: "USA", cap: 20000 },
@@ -281,12 +297,16 @@ export const tours: Tour[] = [
   {
     name: "African Giant Tour",
     years: "2019",
-    note: "The run behind the Grammy-nominated African Giant. After a spring US date in Boston (1 April 2019), its main leg — the African Giant Returns Tour — swept theatres and clubs across Canada, the US and Europe from August to November 2019, widening his worldwide audience ahead of the stadium era.",
+    note: "The run behind the Grammy-nominated African Giant. After spring US dates in Boston (1 April 2019) and at the Apollo Theater in Harlem (5 April), its main leg — the African Giant Returns Tour — swept theatres and clubs across Canada, the US and Europe from August to November 2019, widening his worldwide audience ahead of the stadium era.",
     dates: [
       // The spring 2019 US run (OkayAfrica, 12 Feb 2019, announced a Boston
       // stop). Date from listings only: Songkick "2019-04-01 Burna Boy @
       // Brighton Music Hall, Boston" and do617.com/events/2019/4/1.
       { date: "Apr 1, 2019", venue: "Brighton Music Hall", city: "Boston", country: "USA", cap: 480 },
+      // https://www.okayafrica.com/burna-boy-african-giant-tour-concert-show-nyc-apollo-theatre/
+      // https://news.pollstar.com/2021/11/03/bringing-burna-boy-to-the-bowl-duke-concept-builds-the-u-s-into-a-viable-touring-market-for-top-african-talent/
+      // Read 22 and 23 Dec 2026.
+      { date: "Apr 5, 2019", venue: "Apollo Theater", city: "New York", country: "USA" },
       // Postponed from 11 Aug: the venue's page (olympiamontreal.com, Wayback
       // 20190921130435) reads "The event originally scheduled for August 11 is
       // postponed to this Thursday, August 15!"
@@ -500,19 +520,19 @@ export interface Festival {
  *  concerts, from the announced shows, once played.
  *  13 Dec 2026: Rolling Loud India, Saturday 12 Dec 2026, filed with the
  *  festivals headlined, from the announced shows, once played. */
-export const FESTIVALS_VERIFIED_ON = "2026-12-13";
+export const FESTIVALS_VERIFIED_ON = "2026-12-23";
 
 // Festivals Burna Boy has HEADLINED (topped the bill).
 export const festivals: Festival[] = [
   { year: "2023", name: "St Kitts Music Festival", location: "St Kitts & Nevis", note: "The event's first-ever African headlining artist, anchoring the multi-day lineup." },
   { year: "2024", name: "Mawazine Festival", location: "Rabat, Morocco", note: "Headlined the OLM Souissi main stage at one of the world's largest festivals, on a 2024 bill that also featured Nicki Minaj, Kylie Minogue and Camila Cabello." },
-  { year: "2025", name: "Flow Festival", location: "Helsinki, Finland", note: "A Main Stage headliner, topping one of the three nights — on a bill with Charli XCX, FKA twigs, Little Simz and Air." },
-  { year: "2019", name: "Afro Nation", location: "Portimão, Portugal", note: "A headliner at the festival's inaugural edition, sharing the Saturday bill with Davido (Wizkid closed Sunday)." },
+  { year: "2025", name: "Flow Festival", location: "Helsinki, Finland", note: "A Main Stage headliner in August 2025, topping one of the three nights — on a bill with Charli XCX, FKA twigs, Little Simz and Air." },
+  { year: "2019", name: "Afro Nation", location: "Portimão, Portugal", note: "A headliner at the festival's inaugural edition, sharing the Saturday bill with Davido (Wizkid closed Sunday). He came back the next day to sing Ye during Mist's set." },
   { year: "2022", date: "2022-07-03", name: "Afro Nation", location: "Portimão, Portugal", note: "Closed the festival (3 July) with what press called a headline performance, after Davido and Wizkid topped the earlier nights." },
   { year: "2023", date: "2023-06-28", name: "Afro Nation", location: "Portimão, Portugal", note: "Headlined the opening night (28 June), with Wizkid and Asake the following night and 50 Cent and Davido closing the festival." },
-  { year: "2023", name: "Afro Nation", location: "Miami, US", note: "Closed day one of the festival's Miami debut, with Wizkid headlining day two." },
-  { year: "2023", name: "Afro Nation", location: "Detroit, US", note: "Closed day one with an hour-long set, alongside fellow headliner Davido, who closed day two." },
-  { year: "2025", name: "Afro Nation", location: "Portimão, Portugal", note: "A main-stage headliner of the world's biggest Afrobeats festival (5th edition, July 2025), topping the bill alongside Davido and Mary J. Blige." },
+  { year: "2023", date: "2023-05-27", name: "Afro Nation", location: "Miami, US", note: "Closed day one of the festival's Miami debut (27 May 2023), with Wizkid headlining day two." },
+  { year: "2023", date: "2023-08-19", name: "Afro Nation", location: "Detroit, US", note: "Closed day one (19 August 2023) with an hour-long set, alongside fellow headliner Davido, who closed day two." },
+  { year: "2025", date: "2025-07-11", name: "Afro Nation", location: "Portimão, Portugal", note: "A main-stage headliner of the world's biggest Afrobeats festival (5th edition, 11 July 2025), topping the bill alongside Davido and Mary J. Blige." },
   { year: "2026", date: "2026-07-03", name: "Afro Nation", location: "Portimão, Portugal", note: "Headliner of the main “Lit Stage,” topping the opening night (3 July) alongside Tyla — with Asake and Wizkid headlining the nights after." },
   // Written as a future commitment ("Headlining…", no date) and left that way
   // for five weeks after the set happened — the only entry on this list a
@@ -555,7 +575,7 @@ export const festivals: Festival[] = [
   { year: "2024", date: "2024-07-26", name: "Sunny Hill Festival", location: "Pristina, Kosovo", note: "Headlined the second night (Friday 26 July 2024) of Kosovo's biggest festival, in its first edition at the new Bërnicë site — wrapped in the Kosovo flag throughout." },
   { year: "2024", name: "Stell'Air Festival", location: "Abidjan, Côte d'Ivoire", note: "Drew about 20,000 during AFCON 2024 (Jan 2024)." },
   { year: "2022", name: "Festi Dakar", location: "Grand Théâtre, Dakar, Senegal", note: "Closed the festival's third edition (Feb 2022) — his first Dakar concert." },
-  { year: "2023", name: "Roskilde Festival", location: "Roskilde, Denmark", note: "Closed the Orange Stage on Thursday night — a headline slot in the same rotation as Kendrick Lamar (Wednesday), Blur (Friday) and closing headliner Lizzo." },
+  { year: "2023", date: "2023-06-29", name: "Roskilde Festival", location: "Roskilde, Denmark", note: "Closed the Orange Stage on Thursday night (29 June 2023) — a headline slot in the same rotation as Kendrick Lamar (Wednesday), Blur (Friday) and closing headliner Lizzo." },
   { year: "2022", name: "TOMAC Festival", location: "Plymouth Recreation Ground, Tobago", note: "Headlined Tobago's Music, Arts & Culture festival through torrential rain (Oct 2022)." },
   { year: "2021", name: "SNF Nostos Festival", location: "Athens, Greece", note: "His Greece debut (Aug 2021)." },
   { year: "2025", date: "2025-08-02", name: "Coca-Cola Food Fest", location: "Tribeca Mall, Mauritius", note: "Billed as the biggest live show Mauritius had ever seen (2 Aug 2025)." },
@@ -579,21 +599,44 @@ export const festivals: Festival[] = [
   { year: "2024", date: "2024-07-23", name: "Paléo Festival", location: "Nyon, Switzerland", note: "Headlined one of the world's biggest festivals (23 July) — all 200,000 tickets for the week sold out in 21 minutes, on a bill with Sean Paul, Patti Smith and Khruangbin." },
   { year: "2024", name: "Lollapalooza Berlin", location: "Olympiastadion & Olympiapark, Berlin, Germany", note: "A headliner (7–8 September) alongside Sam Smith and Martin Garrix." },
   { year: "2024", date: "2024-02-17", name: "Spilligate Festival", location: "Fort Charlotte, Nassau, Bahamas", note: "Headlined the festival (17 February) — originally booked for December 2023 but postponed." },
+  // https://thenativemag.com/diplo-headlines-gidi-fest/
+  // https://culturecustodian.com/gidifest-2017-pictures/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-04-15", name: "Gidi Fest", location: "Eko Atlantic, Lagos", note: "One of the headliners (15 April 2017), with Diplo and Davido." },
+  // https://www.jamaicaobserver.com/2020/01/14/alkaline-burna-boy-and-wizkid-sizzle-at-first-ever-afro-nation-ghana/
+  // https://www.myjoyonline.com/opinion-afronation-shook-accra-gave-us-surreal-global-entertainment-experience/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-12-27", name: "Afro Nation", location: "Accra, Ghana", note: "Headlined a day of the festival's first Ghana edition (27 December 2019), at Laboma Beach, with Wizkid, Davido and Shatta Wale heading the others." },
+  // https://notjustok.com/news/watch-burna-boy-in-sacramento-video/
+  // https://ca.finance.yahoo.com/news/lost-riddim-festival-organizers-bring-120000915.html
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-10-03", name: "Lost in Riddim", location: "Railyards District, Sacramento, USA", note: "Headlined the second day (3 October 2021)." },
+  // https://www.okayafrica.com/afropunk-brooklyn-festival-review
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-09-11", name: "Afropunk Brooklyn", location: "Commodore Barry Park, New York, USA", note: "Headlined the second day (11 September 2022)." },
+  // https://mg.co.za/friday/2023-01-28-an-african-extravaganza/
+  // https://notjustok.com/news/ayra-starr-calls-out-afrochella-after-falling-on-stage/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-12-29", name: "Afrochella", location: "El-Wak Sports Stadium, Accra", note: "Played the second night (29 December 2022), after missing the first." },
+  // https://www.thenationalnews.com/arts-culture/music-stage/2023/08/05/burna-boy-at-the-big-slap-festival-in-sweden-in-pictures
+  // https://www.mynewsdesk.com/se/allthingslivesweden/pressreleases/big-slap-festival-full-line-up-2023-slaeppt-3239171
+  // Read 22 and 23 Dec 2026.
+  { year: "2023", date: "2023-08-04", name: "Big Slap", location: "Malmö, Sweden", note: "Headlined the Friday (4 August 2023)." },
 ];
 
 // Other festivals & one-off shows he performed at (NOT as the headliner).
 export const otherShows: Festival[] = [
   // The NATIVE's weekend-one review: he "strolled unto the Coachella main
   // stage" (Sunday 14 Apr 2019, 4:15 pm).
-  { year: "2019", name: "Coachella", location: "Indio, USA", note: "His Coachella debut, performing across both weekends on the main Coachella Stage." },
-  { year: "2021", name: "Governors Ball Music Festival", location: "New York, USA", note: "A Sunday main-stage set at Citi Field, on a bill headlined by Post Malone." },
+  { year: "2019", date: "2019-04-14", name: "Coachella", location: "Indio, USA", note: "His Coachella debut, on the main Coachella Stage on both Sundays (14 April 2019 and 21 April)." },
+  { year: "2021", date: "2021-09-26", name: "Governors Ball Music Festival", location: "New York, USA", note: "A Sunday main-stage set at Citi Field (26 September 2021), on a bill headlined by Post Malone." },
   { year: "2021", date: "2021-09-25", name: "Global Citizen Live", location: "New York, USA", note: "Performed on the Great Lawn in Central Park (25 Sep 2021), ahead of headliners Coldplay, Billie Eilish and Jennifer Lopez." },
   // "On a bigger stage than his 2019 debut" until 5 Oct 2026 — nothing is
   // bigger than the main Coachella Stage he played in 2019, and no source here
   // names the 2023 stage.
   { year: "2023", name: "Coachella", location: "Indio, USA", note: "Returned to Coachella in 2023 for his second appearance." },
-  { year: "2024", name: "Glastonbury Festival", location: "Worthy Farm, UK", note: "A primetime Pyramid Stage set, immediately before Sunday headliner SZA, on a bill topped by Dua Lipa and Coldplay." },
-  { year: "2025", name: "Wireless Festival", location: "London, UK", note: "A top-billed name on the Sunday line-up at Finsbury Park, on a bill headlined by Drake — who headlined all three days." },
+  { year: "2024", date: "2024-06-30", name: "Glastonbury Festival", location: "Worthy Farm, UK", note: "A primetime Pyramid Stage set (30 June 2024), immediately before Sunday headliner SZA, on a bill topped by Dua Lipa and Coldplay." },
+  { year: "2025", date: "2025-07-13", name: "Wireless Festival", location: "London, UK", note: "A top-billed name on the Sunday line-up at Finsbury Park (13 July 2025), on a bill headlined by Drake — who headlined all three days." },
   { year: "2025", date: "2025-09-06", name: "The Town", location: "São Paulo, Brazil", note: "His first show in Brazil — a Skyline Stage set at the giant São Paulo festival (Autódromo de Interlagos, 6 Sep 2025), on a day topped by headliner Travis Scott, before a roughly 100,000-strong daily crowd." },
   { year: "2019", date: "2019-11-15", name: "One Africa Music Fest", location: "Dubai, UAE", note: "A featured act at the Afrobeats festival's Dubai edition (Festival Arena, 15 Nov 2019), on a bill led by Wizkid and also featuring Davido, Tiwa Savage, Tekno, Teni and 2Baba, hosted by Banky W." },
   { year: "2024", name: "Untold Festival", location: "Cluj-Napoca, Romania", note: "Performed at one of Europe's biggest festivals (Aug 2024) — his Romania debut." },
@@ -607,6 +650,278 @@ export const otherShows: Festival[] = [
   // and no source calls him the headliner of a multi-stage festival (owner,
   // 15 Oct 2026, #31; live debug festivals-02).
   { year: "2026", date: "2026-07-11", name: "North Sea Jazz Festival", location: "Rotterdam, Netherlands", note: "A marquee name on the Saturday (11 July) bill of the festival's landmark 50th edition at Rotterdam Ahoy, alongside headliners including John Legend & The Roots, Diana Krall, Charlie Puth and Thundercat." },
+  // https://www.bellanaija.com/2013/11/bn-exclusive-my-most-embarrasing-moment-is-falling-off-stage-fun-facts-about-channel-o-africa-music-video-awards-nominee-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2010", name: "Calabar Carnival", location: "Calabar", note: "The first stage he played, by his own account (December 2010)." },
+  // https://notjustok.com/article/afrobeats-the-business/peedi-picasso-aristokrat-afrobeats-the-business/
+  // Read 22 and 23 Dec 2026.
+  { year: "2011", name: "A night with Davido", location: "Play Nightclub, Port Harcourt", note: "He and Davido shared the bill in 2011, and recorded Trumpet the same day." },
+  // https://www.bellanaija.com/2012/09/partying-with-music-stars-photos-from-the-hennessy-artistry-club-tour-in-lagos-join-dammy-krane-flowssick-today-at-aura-lounge/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", name: "Hennessy Artistry Club Tour", location: "Lagos", note: "A guest on the club tour in 2012, with Rayce, Dammy Krane and LOS." },
+  // https://www.bellanaija.com/2012/02/experience-the-best-of-music-from-new-edition-banky-w-omawumi-eldee-more-at-live-in-concert-with-the-new-edition-in-lagos-port-harcourt/
+  // https://www.bellanaija.com/2012/08/who-is-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-03-11", name: "New Edition with Bobby Brown", location: "Polo Club, Port Harcourt", note: "On stage at the American group's Port Harcourt show (11 March 2012), with eLDee and Modenine." },
+  // https://www.bellanaija.com/2012/08/the-stars-are-out-in-the-garden-city-photos-of-naeto-c-denrele-toolz-chidinma-chuddy-k-waje-timi-dakolo-more-at-the-aztech-arcum-opening-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-08-25", name: "Aztech Arcum opening concert", location: "Aztech Arcum, Port Harcourt", note: "On the bill that opened the hall (25 August 2012), with Chidinma, Chuddy K and Rayce." },
+  // https://www.bellanaija.com/2012/10/femi-kuti-asa-2face-idibia-tiwa-savage-wizkid-a-host-of-stars-perform-at-felabration-2012-photos-videos-of-highlight-moments/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", name: "Felabration", location: "New Afrika Shrine, Lagos", note: "A set at the yearly festival in Fela Kuti's memory (October 2012)." },
+  // https://www.bellanaija.com/2013/11/bn-exclusive-my-most-embarrasing-moment-is-falling-off-stage-fun-facts-about-channel-o-africa-music-video-awards-nominee-burna-boy/
+  // https://www.bellanaija.com/2012/10/bn-red-carpet-fab-the-2012-headies-hip-hop-world-awards/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-10-20", name: "The Headies", location: "Eko Hotel & Suites, Lagos", note: "A set at the awards (20 October 2012). He fell off the stage, which he later called his most embarrassing moment." },
+  // https://www.bellanaija.com/2012/12/dj-sose-burna-boy-entertain-the-ladies-as-they-step-out-in-style-for-the-snapp-launch-party-in-benin-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-11-30", name: "SNAPP launch party", location: "Benin City", note: "Played the party at the Indigo and Lincx clubs (30 November 2012)." },
+  // https://www.bellanaija.com/2013/01/bn-red-carpet-fab-2012-music-meets-runway/
+  // https://www.bellanaija.com/2012/12/2012-music-meets-runway-nkili-meets-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-12-24", name: "Music Meets Runway", location: "Eko Hotel & Suites, Lagos", note: "Played for the label Nkili at the fashion and music show (24 December 2012)." },
+  // https://ynaija.com/mi-abaga-burna-boy-go-on-stage-at-the-nneka-lagos-tour-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", date: "2012-12-31", name: "LoudNProud Live: Nneka and Friends", location: "Ayo Bankole Art Centre, Lagos", note: "Joined Nneka with M.I on the last stop of the tour (31 December 2012)." },
+  // https://www.bellanaija.com/2013/01/champagne-fashion-music-horses-photos-of-eku-edewor-burna-boy-temi-dollface-olisa-adibua-more-at-the-lagos-polo-clubs-annual-presidents-cup-tournament/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", name: "Lagos Polo Club President's Cup", location: "Lagos Polo Club, Lagos", note: "Played the evening, with BlackMagic (January 2013)." },
+  // https://www.bellanaija.com/2013/02/its-iyanya-photos-of-m-i-burna-boy-wande-coal-vector-more-at-the-kukere-masters-abuja-iyanya-vs-desire-album-launch/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-02-24", name: "Iyanya vs Desire album launch", location: "Abuja International Conference Centre, Abuja", note: "A guest set at Iyanya's album launch (24 February 2013)." },
+  // https://www.bellanaija.com/2013/04/bn-music-presents-i-spent-a-day-in-l-marshalls-entourage-the-experience/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-04-03", name: "Industry Nite", location: "GET Arena, Lagos", note: "A guest set (3 April 2013)." },
+  // https://www.bellanaija.com/2013/05/ice-prince-bovi-praiz-burna-boy-more-at-the-2013-abuja-young-entrepreneurs-awards-all-the-exclusive-photos-scoop/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-04-19", name: "Abuja Young Entrepreneurs Awards", location: "Abuja International Conference Centre, Abuja", note: "Performed at the ceremony, with Ice Prince (19 April 2013)." },
+  // https://www.bellanaija.com/2013/08/bn-exclusive-p-square-funke-akindele-lynxxx-ini-edo-naeto-c-omawumi-more-superstars-at-the-glo-slide-bounce-event-in-lagos-all-the-must-see-photos-scoop/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-08-10", name: "Glo Slide and Bounce", location: "Oriental Hotel, Lagos", note: "A set at the phone network's concert (10 August 2013)." },
+  // https://www.bellanaija.com/2013/09/celebs-battle-on-the-basketball-court-view-shots-of-mi-tiwa-savage-dbanj-burna-boy-more-at-the-dstv-basketball-throwdown-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-09-14", name: "DStv Basketball Throwdown", location: "University of Lagos, Lagos", note: "A set in the sports hall (14 September 2013), with Olamide also on the bill." },
+  // https://www.bellanaija.com/2013/10/party-of-the-year-photos-of-dbanj-toolz-naeto-c-omowunmi-akinnifesi-may-d-tonto-dikeh-beverly-osu-more-at-the-2013-hennessy-artistry-finale-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-10-19", name: "Hennessy Artistry finale", location: "Federal Palace Hotel, Lagos", note: "On a bill with 2Face Idibia and Naeto C (19 October 2013)." },
+  // https://www.bellanaija.com/2013/10/inspired-by-abami-eda-burna-boy-closes-felabration-2013-in-his-underwear-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-10-20", name: "Felabration", location: "New Afrika Shrine, Lagos", note: "Played the closing night (20 October 2013)." },
+  // https://www.bellanaija.com/2013/11/guinness-presents-colourfulworldofmore-concert-in-lagos-photos-of-dbanj-chidinma-p-square-wizkid-flavour-burna-boy-more/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-11-03", name: "Guinness Colourful World of More", location: "Eko Convention Centre, Lagos", note: "On a bill with D'banj, P-Square, Wizkid and Davido (3 November 2013)." },
+  // https://mg.co.za/friday/2013-12-02-africa-s-musical-greats-gather-for-channel-o-awards/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-11-30", name: "Channel O Africa Music Video Awards", location: "Walter Sisulu Square, Soweto, South Africa", note: "Performed at the ceremony (30 November 2013)." },
+  // https://www.bellanaija.com/2013/12/ik-osakioduwa-osas-ighodaro-burna-boy-mai-atafo-davido-dj-sose-more-stars-come-out-for-the-fayrouz-loriginal-event-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2013", date: "2013-12-18", name: "Fayrouz Party for the Originals", location: "Oriental Hotel, Lagos", note: "Opened the show (18 December 2013)." },
+  // https://www.bellanaija.com/2015/12/win-soundcity-urban-blast-festival-2015-tickets-see-olamide-iyanya-kiss-daniel-davido-more-live/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", name: "Soundcity Urban Blast Festival", location: "Landmark Event Centre, Lagos", note: "On a bill with Wizkid and Wande Coal in 2014." },
+  // https://www.bellanaija.com/2014/04/guinness-parties-orijinally-with-burna-boy-seyi-shay-more-at-its-orijin-drink-launch/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", date: "2014-04-20", name: "Orijin launch", location: "Elegushi Beach, Lagos", note: "A beach party set, with Seyi Shay and Oritse Femi (20 April 2014)." },
+  // https://www.bellanaija.com/2014/06/lynxxx-fade-uti-toke-davido-lagos-party-peeps-at-the-road-to-mamas/
+  // https://bhmng.com/mtv-mama-nominees-give-fans-biggest-road-mamas-concert-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", date: "2014-05-30", name: "Road to the MAMAs party", location: "Federal Palace Hotel, Lagos", note: "MTV Africa's Lagos party before its awards, with Mafikizolo, Davido and Olamide (30 May 2014)." },
+  // https://www.bizcommunity.com/Article/196/480/114499.html
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", date: "2014-06-07", name: "MTV Africa Music Awards", location: "Durban International Convention Centre, Durban", note: "Performed at the ceremony (7 June 2014)." },
+  // https://www.bellanaija.com/2014/09/burna-boy-cynthia-morgan-more-perform-at-the-club-with-remy-martin-in-lagos-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", name: "At the Club with Rémy Martin", location: "Lagos", note: "A club night in September 2014." },
+  // https://www.bellanaija.com/2014/09/gulder-hosts-darey-art-alade-dj-xclusive-more-at-its-stillultimateparty-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", date: "2014-09-06", name: "Gulder Still Ultimate party", location: "Eko Hotel & Suites, Lagos", note: "Played the party at Oceanview (6 September 2014)." },
+  // https://www.bellanaija.com/2014/12/mi-burna-boy-rock-at-martells-1st-edition-night-of-caractere/
+  // Read 22 and 23 Dec 2026.
+  { year: "2014", name: "Martell Night of Caractère", location: "XO Lounge, Abuja", note: "A set, with M.I (November 2014)." },
+  // https://www.bellanaija.com/2015/04/first-photos-burna-boy-m-i-falz-waje-efya-bez-more-perform-at-the-star-studded-gidi-culture-festival/
+  // https://www.bellanaija.com/2015/04/pepsi-co-sponsored-gidi-culture-festival-excites-lagosians-at-easter/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-04-04", name: "Gidi Culture Festival", location: "Eko Atlantic, Lagos", note: "On a bill with M.I, Falz and Waje (4 April 2015)." },
+  // https://www.bellanaija.com/2015/05/photos-feel-the-fun-from-attheclubwithremy-party-with-mi-jesse-jagz-aka-burna-boy-reminisce-more/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-04-25", name: "Rémy Martin party", location: "Oceanview Marquee, Lagos", note: "On a bill with M.I, AKA and Ice Prince (25 April 2015)." },
+  // https://www.bellanaija.com/2015/06/smirnoff-lights-up-industry-nite-in-grand-style-with-dj-spinall/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", name: "Industry Nite with DJ Spinall", location: "Lagos", note: "A guest at DJ Spinall's night (June 2015)." },
+  // https://www.sowetan.co.za/entertainment/2015-07-19-the-winners-at-the-2015-mamas/
+  // https://www.standardmedia.co.ke/entertainment/news/article/2000169729/full-list-of-mtv-mama-award-winners
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-07-18", name: "MTV Africa Music Awards", location: "Durban International Convention Centre, Durban", note: "Performed at the ceremony (18 July 2015)." },
+  // https://www.nbplc.com/benin-on-fire-as-mi-cynthia-morgan-wande-coal-burna-boy-others-grab-headlines-at-star-music-trek/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-08-15", name: "Star Music Trek", location: "Samuel Ogbemudia Stadium, Benin City", note: "A stop of the beer brand's tour of Nigeria (15 August 2015)." },
+  // https://www.nbplc.com/2face-cynthia-morgan-burna-boy-mi-sound-sultan-others-round-off-star-music-trek-2015-in-style-at-stunning-lagos-finale/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-08-29", name: "Star Music Trek finale", location: "Gbagada Open Field, Lagos", note: "Closed the night (29 August 2015)." },
+  // https://www.bellanaija.com/2015/12/etisalat-ambassador-olamide-caps-2015-with-electrifying-concert-olic2/
+  // Read 22 and 23 Dec 2026.
+  { year: "2015", date: "2015-12-27", name: "Olamide Live in Concert 2", location: "Eko Convention Centre, Lagos", note: "A guest at Olamide's concert (27 December 2015)." },
+  // https://www.bellanaija.com/2016/02/light-colour-and-so-much-fun-as-lagos-meets-thespecialone-guinness-africa-special/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-02-20", name: "Guinness Africa Special launch", location: "GET Arena, Lagos", note: "A set at the launch party (20 February 2016)." },
+  // https://www.bellanaija.com/2016/05/burna-boy-pays-tribute-to-his-famous-grandfather-benson-idonije-at-the-lagos-international-jazz-festival/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-04-30", name: "Lagos International Jazz Festival", location: "Lagos", note: "A few songs for his grandfather, Benson Idonije (30 April 2016)." },
+  // https://www.nbplc.com/2face-ice-prince-cynthia-morgan-wande-coal-burna-boy-shut-down-makurdi/
+  // https://www.thisdaylive.com/2016/09/25/how-makurdi-received-star-music-trekabuja-is-next/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", name: "Star Music The Trek", location: "IBB Square, Makurdi", note: "Played the tour's opening concert (September 2016)." },
+  // https://www.pulse.ng/story/pulse-list-2016-top-5-nigerian-concerts-of-the-year-2024080302182060793
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-09-01", name: "Jidenna: Classic Man Concert", location: "Lagos", note: "A guest at Jidenna's concert (1 September 2016)." },
+  // https://www.bellanaija.com/2016/10/when-star-music-shook-calabar-see-photos-of-phyno-m-i-sound-sultan-chidinma-cynthia-morgan-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-10-22", name: "Star Music The Trek", location: "Municipal Gardens, Calabar", note: "The tour's Calabar stop (22 October 2016)." },
+  // https://www.bellanaija.com/2016/11/2baba-dbanj-tiwa-savage-falz-simi-olamide-others-thrill-fans-at-the-star-music-threk-2016-grand-finale-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-11-26", name: "Star Music The Trek finale", location: "Eagle Club, Surulere, Lagos", note: "On a bill with 2Baba, Tiwa Savage and D'banj (26 November 2016)." },
+  // https://www.bellanaija.com/2017/07/wizkid-free-launch-party-sftos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-07-10", name: "Wizkid's free album party", location: "Shoreditch, London", note: "Joined Wizkid on stage, with Skepta (10 July 2017)." },
+  // https://thenativemag.com/surprise-performances-made-nativeland-talked-concert-2017/
+  // https://thenativemag.com/skeptas-homecoming-return-for-the-people/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", name: "NATIVELAND", location: "Lagos", note: "A surprise set at The NATIVE magazine's second festival (December 2017)." },
+  // https://www.mmegi.bw/lifestyle/thumbs-up-to-diamond-city-concerts-gig/news
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-12-02", name: "Diamond City Concert", location: "National Stadium, Gaborone, Botswana", note: "On a bill topped by Wizkid (2 December 2017)." },
+  // https://www.bellanaija.com/2018/08/jameson-connects-abuja/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", name: "Jameson Connects", location: "The Building, Abuja", note: "A set in August 2018." },
+  // https://notjustok.com/news/mayorkun-storms-abuja-with-burna-boy-skales-more-for-mayor-of-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", name: "Mayorkun: Mayor of Abuja", location: "Abuja", note: "A guest at Mayorkun's concert (August 2018)." },
+  // https://www.bellanaija.com/2018/11/glenfiddich-mavericksnight-highlights/
+  // https://www.bellanaija.com/2018/11/glenfiddich-mavericksnight-party-2/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-11-16", name: "Glenfiddich Mavericks Night", location: "The Boss Lounge, Port Harcourt", note: "The main act of the night (16 November 2018)." },
+  // https://www.bellanaija.com/2018/11/festival-of-lights-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-11-17", name: "Festival of Lights", location: "Harrow Park, Abuja", note: "A Saturday set (17 November 2018)." },
+  // https://www.bellanaija.com/2018/12/redtv-rave3-lagos-party/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-01", name: "REDTV Rave", location: "Lagos", note: "A set at its third edition (1 December 2018)." },
+  // https://www.bellanaija.com/2018/12/at-the-club-with-remy-martin-grand-finale/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-06", name: "At the Club with Rémy Martin, grand finale", location: "Nigeria", note: "With Teni, Maleek Berry and Mr Eazi (6 December 2018)." },
+  // https://notjustok.com/events/olamide-timaya-falz-davido-burna-boy-and-more-shut-down-lagos-with-the-hennessy-artistry-2018-finale-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-08", name: "Hennessy Artistry finale", location: "Balmoral Convention Centre, Lagos", note: "On a bill with Davido, Timaya and Olamide (8 December 2018)." },
+  // https://notjustok.com/news/epic-performance-of-classics-hits-burnas-surprise-all-at-king-coal-in-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-14", name: "Wande Coal: King Coal in Concert", location: "Eko Convention Centre, Lagos", note: "A surprise guest at Wande Coal's concert (14 December 2018)." },
+  // https://www.qed.ng/tiwa-savage-falz-olamide-burna-boy-davido-shine-at-bafest-2018/
+  // https://www.bellanaija.com/2018/12/born-in-africa-festival-recap/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-16", name: "Born in Africa Festival", location: "Eko Atlantic City, Lagos", note: "On a bill with Olamide, Davido and Tiwa Savage (16 December 2018)." },
+  // https://www.bellanaija.com/2018/12/from-his-entrance-to-guest-appearances-of-his-daughters-the-davido-live-concert-was-a-total-shutdown-experience-we-have-all-the-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-27", name: "Davido Live in Concert", location: "Eko Atlantic City, Lagos", note: "A guest at Davido's concert (27 December 2018), the night after his own." },
+  // https://www.bellanaija.com/2019/04/caribbean-concert-abuja/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-03-24", name: "Caribbean Concert", location: "Transcorp Hilton, Abuja", note: "A set, with Zlatan (24 March 2019)." },
+  // https://www.bellanaija.com/2019/07/big-brother-naija-2019/
+  // https://notjustok.com/article/burna-boys-most-valuable-endorsement-deals/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-06-30", name: "Big Brother Naija launch show", location: "Lagos", note: "Performed at the opening of its fourth season, with Teni (30 June 2019)." },
+  // https://www.musicinafrica.net/node/47364
+  // https://numero.com/culture/musique/solange-ibeyi-janelle-monae-decouvrez-la-programmation-du-festival-afropunk/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", name: "Afropunk Paris", location: "La Seine Musicale, Paris", note: "A set at the festival (July 2019)." },
+  // https://www.bellanaija.com/2019/10/access-bank-design-fashion-week/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-10-05", name: "Design Fashion Africa finale", location: "Eko Hotel & Suites, Lagos", note: "A set, with Tiwa Savage (5 October 2019)." },
+  // https://www.okayafrica.com/wizkid-starboy-fest-2019-o2-arena-london
+  // https://notjustok.com/?p=317320
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-10-19", name: "Starboy Fest", location: "The O2 Arena, London", note: "A surprise guest at Wizkid's festival (19 October 2019), where he sang Ye and Anybody." },
+  // https://notjustok.com/news/see-how-burna-boy-be-killin-dem-sha-at-cardis-show-%f0%9f%98%8e/
+  // https://notjustok.com/news/watch-cardi-bs-performance-that-shut-down-lagos-it-was-mad-o/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-12-07", name: "Livespot X Festival", location: "Lagos", note: "On the bill of Cardi B's Lagos show (7 December 2019)." },
+  // https://www.bellanaija.com/2019/12/access-bank-livespot-260-bafest/
+  // https://notjustok.com/news/watch-rare-video-of-why-burna-boy-angrily-walked-out-of-the-stage-during-performance-at-bafest/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-12-15", name: "Born in Africa Festival", location: "Eko Atlantic City, Lagos", note: "On a bill with Flavour, Teni and Patoranking (15 December 2019)." },
+  // https://notjustok.com/news/watch-highlights-of-burna-boys-last-performance-at-rhythm-unplugged-in-preparation-for-his-christmas-show-tonight/
+  // https://notjustok.com/news/mae-koffee-patoranking-teni-burnaboy-thrill-fans-at-the-pepsi-rhythm-unplugged-2019/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-12-20", name: "Rhythm Unplugged", location: "Eko Convention Centre, Lagos", note: "A set at the Flytime Music Festival (20 December 2019), five days before his own night there." },
+  // https://kqed.org/arts/13905586/photos-kehlani-tame-impala-bring-a-festive-close-to-outside-lands
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-10-31", name: "Outside Lands", location: "Golden Gate Park, San Francisco, USA", note: "A Twin Peaks stage set on Halloween (31 October 2021)." },
+  // https://notjustok.com/news/wizkid-with-burna-boy-at-o2-arena-concert/
+  // https://notjustok.com/news/burna-boy-koffee-ckay-join-wizkid-at-3-day-02-arena-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-12-01", name: "Wizkid: Made in Lagos Tour", location: "The O2 Arena, London", note: "Joined Wizkid on the last of three nights to sing Ginger (1 December 2021)." },
+  // https://notjustok.com/events/wizkid-burna-boy-buju-headline-show-in-lagos/
+  // https://notjustok.com/news/buju-shuts-down-lagos-for-his-sorry-im-late-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-12-22", name: "BNXN: Sorry I'm Late", location: "Balmoral Convention Centre, Lagos", note: "A guest at BNXN's concert, as Wizkid was (22 December 2021)." },
+  // https://notjustok.com/news/reaction-as-burna-boy-davido-wizkid-performed-at-tony-elumelus-party/
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-12-23", name: "Tony Elumelu's Christmas party", location: "Lagos", note: "On one stage with Davido and Wizkid (23 December 2021)." },
+  // https://www.dazeddigital.com/music/article/56354/1/here-are-the-6-best-moments-from-primavera-sound-2022
+  // https://notjustok.com/news/burna-boy-set-the-stage-ablaze-in-barcelona/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-06-10", name: "Primavera Sound", location: "Parc del Fòrum, Barcelona, Spain", note: "A Friday set on the festival's second weekend (10 June 2022)." },
+  // https://www.nme.com/photos/burna-boy-live-at-glastonbury-2022-other-stage-photos-3255636
+  // https://notjustok.com/news/burna-boy-at-the-glastonbury-festival-2022/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-06-25", name: "Glastonbury Festival", location: "Worthy Farm, UK", note: "An Other Stage set (25 June 2022), just before Megan Thee Stallion." },
+  // https://floodmagazine.com/114992/live-in-photos-flow-festival-2022/
+  // https://www.clashmusic.com/live/live-report-flow-festival-2022/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-08-12", name: "Flow Festival", location: "Helsinki, Finland", note: "Played the opening night (12 August 2022)." },
+  // https://thelineofbestfit.com/features/festivals/way-out-west-2022-comes-roaring-back-record-breaking-success
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-08-13", name: "Way Out West", location: "Slottsskogen, Gothenburg, Sweden", note: "A Saturday set on the Flamingo stage (13 August 2022)." },
+  // https://www.festivalinfo.nl/review/7974/Lowlands-2022-zondag/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-08-21", name: "Lowlands", location: "Biddinghuizen, Netherlands", note: "A Sunday set (21 August 2022)." },
+  // https://notjustok.com/events/injured-burna-boy-made-in-america-performance/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-09-04", name: "Made in America", location: "Benjamin Franklin Parkway, Philadelphia, USA", note: "A set on the second day (4 September 2022)." },
+  // https://culturecustodian.com/what-went-down-at-the-black-sherif-wizkid-and-ckay-shows-last-week/
+  // https://www.myjoyonline.com/black-sherif-blows-away-uk-fans-at-debut-concert-in-london/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-11-18", name: "Black Sherif at KOKO", location: "KOKO, London", note: "Joined Black Sherif for their Second Sermon (Remix) (18 November 2022)." },
+  // https://clture.org/dreamville-fest-2023-recap
+  // https://www.yahoo.com/news/dreamville-festival-wraps-raleigh-second-002028209.html
+  // Read 22 and 23 Dec 2026.
+  { year: "2023", date: "2023-04-02", name: "Dreamville Festival", location: "Dorothea Dix Park, Raleigh, USA", note: "Played the last night (2 April 2023), before J. Cole and Drake." },
+  // https://notjustok.com/news/burna-boy-davido-perform-at-tony-elumelus-all-white-party/
+  // Read 22 and 23 Dec 2026.
+  { year: "2023", name: "Tony Elumelu's All-White Party", location: "Lagos", note: "A set, as Davido played too (December 2023)." },
+  // https://notjustok.com/news/burna-boy-and-seyi-vibez-performs-giza-at-concert-in-lagos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2023", date: "2023-12-27", name: "Seyi Vibez live in concert", location: "Eko Convention Centre, Lagos", note: "Joined Seyi Vibez for the first performance of Giza (27 December 2023)." },
+  // https://notjustok.com/article/fan-affairs/most-talked-about-celebrity-moments-of-december-2024/
+  // Read 22 and 23 Dec 2026.
+  { year: "2024", name: "UBA All-White Party", location: "Lagos", note: "Joined Wizkid on stage (December 2024)." },
+  // https://notjustok.com/news/burna-boy-davido-and-wizkid-light-up-oandos-2024-end-of-year-party/
+  // Read 22 and 23 Dec 2026.
+  { year: "2024", date: "2024-12-19", name: "Oando end-of-year party", location: "Lagos", note: "A set, as Davido and Wizkid played too (19 December 2024)." },
+  // https://www.zikoko.com/announcements/flytime-fest-2024-recap/
+  // https://www.coca-cola.com/ng/en/media-center/rhythm-unplugged-2024
+  // Read 22 and 23 Dec 2026.
+  { year: "2024", date: "2024-12-22", name: "Rhythm Unplugged", location: "Eko Convention Centre, Lagos", note: "A set at Flytime Fest (22 December 2024)." },
+  // https://notjustok.com/news/highlights-from-greater-lagos-countdown-2025-at-tafawa-balewa-square/
+  // https://www.thisdaylive.com/2025/01/04/wizkid-others-shine-at-greater-lagos-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2024", date: "2024-12-31", name: "Greater Lagos Countdown", location: "Tafawa Balewa Square, Lagos", note: "New Year's Eve (31 December 2024), with Tiwa Savage also on the bill." },
+  // https://notjustok.com/news/burna-boy-thrills-thousands-at-gala-des-pieces-jaunes-event-in-paris/
+  // https://notjustok.com/news/burna-boy-j-hope-bts-to-perform-at-gala-des-pieces-jaunes-2025/
+  // Read 22 and 23 Dec 2026.
+  { year: "2025", date: "2025-01-23", name: "Gala des Pièces Jaunes", location: "Paris La Défense Arena, Paris", note: "The French hospitals charity concert (23 January 2025)." },
+  // https://lanouvelletribune.info/2025/12/weloveya-2025-cotonou-rassemble-les-foules-et-les-grandes-voix-de-lafrobeat/
+  // Read 22 and 23 Dec 2026.
+  { year: "2025", name: "WeLovEya Festival", location: "Place de l'Amazone, Cotonou, Benin", note: "On a bill with Gims, Davido, Wizkid and Tiwa Savage (December 2025)." },
 ];
 
 // Solo headline concerts — his own standalone shows (not festival slots, and not
@@ -635,7 +950,7 @@ export const concerts: Festival[] = [
   // counted as a tour date AND a solo concert "separate from the routed
   // tours", so /records/tours and /festivals said 59 appearances and the map
   // 58. It is the tour date; Space Drift's note carries the Lagos homecoming.
-  { year: "2022", name: "National Stadium, Kingston", location: "Jamaica", note: "His first-ever headline concert in Jamaica — about 19,000 fans, joined on stage by Popcaan and Lila Iké, planting his flag in the home of reggae and dancehall." },
+  { year: "2022", date: "2022-12-18", name: "National Stadium, Kingston", location: "Jamaica", note: "His first-ever headline concert in Jamaica (18 December 2022) — about 19,000 fans, joined on stage by Popcaan and Lila Iké, planting his flag in the home of reggae and dancehall." },
   { year: "2019", date: "2019-03-22", name: "Burna Boy Xperience", location: "Sheraton Gardens, Kampala", note: "A packed Kampala headline concert (22 March 2019) — his return to Uganda after debuting at Namboole Stadium's Club MegaFest in 2014." },
   { year: "2025", name: "Burna Boy Live in Madrid", location: "FITZ, Madrid", note: "Two nights in the Spanish capital (5–6 Nov 2025)." },
   { year: "2020", date: "2020-02-07", name: "Burna Boy Live in Rome", location: "Atlantico, Rome", note: "His first-ever performance in Italy (7 Feb 2020)." },
@@ -646,4 +961,47 @@ export const concerts: Festival[] = [
   { year: "2022", date: "2022-10-28", name: "Burna Boy Live in Curaçao", location: "Festival Center Brievengat, Willemstad", note: "A Love, Damini era show (28 October 2022) that drew fans from Aruba, Bonaire and Suriname." },
   { year: "2022", name: "Burna Boy Live in Windhoek", location: "Independence Stadium, Namibia", note: "His Namibia debut (Sep 2022) — originally booked for the African Giant tour in 2020 but postponed by COVID-19 restrictions; the show finally happened two years later." },
   { year: "2024", date: "2024-05-03", name: "Taste the Rhythms with Burna Boy", location: "Vigie Playing Field, Castries, Saint Lucia", note: "A standalone promoted concert (3 May 2024) — separate from that year's official Saint Lucia Jazz & Arts Festival, whose own headliners were Air Supply, Davido and Machel Montano." },
+  // https://www.bellanaija.com/2012/08/who-is-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", name: "Industry Nite with Burna Boy", location: "Lagos", note: "Headlined a night of Lagos's Industry Nite series in 2012." },
+  // https://notjustok.com/article/afrobeats-the-business/peedi-picasso-aristokrat-afrobeats-the-business/
+  // https://www.bellanaija.com/2012/08/who-is-burna-boy/
+  // Read 22 and 23 Dec 2026.
+  { year: "2012", name: "Burna Live", location: "Port Harcourt", note: "His own concert in his home town (April 2012), put on by his label, Aristokrat." },
+  // https://www.bellanaija.com/?p=842561
+  // Read 22 and 23 Dec 2026.
+  { year: "2016", date: "2016-10-01", name: "Burna Boy: Homecoming", location: "Eventim Apollo, London", note: "His first headline show in the UK (1 October 2016), at the Hammersmith Apollo." },
+  // https://www.bellanaija.com/2017/05/burna-boy-kicks-off-his-outside-us-tour-in-new-york-with-swizz-beats-jidenna-see-photos/
+  // https://www.okayafrica.com/this-is-what-burna-boys-first-ever-nyc-concert-looked-like/301318
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-05-06", name: "Burna Boy in New York", location: "PlayStation Theater, Times Square, New York", note: "His first concert in New York City (6 May 2017), opening his first American tour, Outside, with Swizz Beatz and Jidenna as guests." },
+  // https://www.bellanaija.com/2017/06/watch-moni-talks-interview-burna-boy-d-c-concert-recap/
+  // https://www.bellanaija.com/2017/05/burna-boy-us-tour-not-suspended/
+  // Read 22 and 23 Dec 2026.
+  { year: "2017", date: "2017-05-19", name: "Outside, US tour", location: "Howard Theatre, Washington, D.C., USA", note: "A night of his first American tour (19 May 2017)." },
+  // https://notjustok.com/news/wizkid-tiwa-mr-eazi-show-up-for-burna-boys-album-release-party-in-london-photos/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-01-25", name: "Outside release party", location: "The Curtain, London", note: "The party for his album Outside (25 January 2018), where J Hus and Mabel joined him on stage." },
+  // https://www.bellanaija.com/2018/12/burna-boy-concert-burna-live/
+  // https://notjustok.com/news/burnalive-burna-boy-gave-a-show-worth-the-hype-more/
+  // Read 22 and 23 Dec 2026.
+  { year: "2018", date: "2018-12-26", name: "Burna Live", location: "Eko Convention Centre, Lagos", note: "His own concert in Lagos (26 December 2018)." },
+  // https://notjustok.com/songs/videos/watch-burna-boys-epic-dramatic-stage-entrance/
+  // https://notjustok.com/news/watch-the-moment-wizkid-joined-burna-boy-on-stage-to-perform-joro/
+  // Read 22 and 23 Dec 2026.
+  { year: "2019", date: "2019-12-25", name: "Burna Boy Live", location: "Eko Convention Centre, Lagos", note: "His own night to close the Flytime Music Festival (25 December 2019)." },
+  // https://notjustok.com/news/watch-burna-boy-perform-in-the-abidjan-rain/
+  // Read 22 and 23 Dec 2026.
+  { year: "2020", name: "Burna Boy in Abidjan", location: "Abidjan, Côte d'Ivoire", note: "A set in the rain over the weekend of 11 and 12 January 2020." },
+  // https://www.bellanaija.com/2021/03/cheering-fans-huge-concert-dssrs-award-burna-boys-port-harcourt-homecoming-in-photos/
+  // https://notjustok.com/news/bose-ogulu-talks-homecoming-concert-with-ebuka/
+  // Read 22 and 23 Dec 2026.
+  { year: "2021", date: "2021-03-27", name: "Homecoming concert", location: "EUI Event Centre, Port Harcourt", note: "A concert in his home town (27 March 2021), the month he won his first Grammy." },
+  // https://notjustok.com/news/burna-boy-extra-after-uk-show-tickets-sold-out-in-three-minutes/
+  // https://www.myjoyonline.com/popcaan-shares-snippet-of-unreleased-song-with-black-sherif/
+  // Read 22 and 23 Dec 2026.
+  { year: "2022", date: "2022-07-13", name: "Love, Damini album show", location: "Pryzm, Kingston upon Thames", note: "A small show (13 July 2022), five days after the album came out." },
+  // https://www.bellanaija.com/2023/01/burna-boy-apologises-for-the-lagos-concert/
+  // Read 22 and 23 Dec 2026.
+  { year: "2023", date: "2023-01-01", name: "Lagos Loves Damini", location: "Lagos", note: "His New Year's Day concert (1 January 2023). He came on at about 3 a.m." },
 ];

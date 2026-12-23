@@ -7,7 +7,7 @@ Every certification and chart peak on [/afrobeats](https://burnaboystats.com/afr
 | `<artist>-certifications-v1.md` | every plaque, per title, per country, with a verification mark |
 | `<artist>-chart-peaks-v1.md` | every charting position, per title, per country |
 
-One pair of files for every artist on the board; `tests/sweepDocs.test.ts` fails if one is missing. The first nine (Wizkid, Davido, Rema, Tems, Tyla, Ayra Starr, Asake, Omah Lay, Seyi Vibez) were swept 15–19 August 2026; the rest joined later, each with its own dated sweep.
+One pair of files for every artist on the board; `tests/sweepDocs.test.ts` fails if one is missing. The first nine (Wizkid, Davido, Rema, Tems, Tyla, Ayra Starr, Asake, Omah Lay, Seyi Vibez) were swept 15–19 August 2026; the rest joined later, each with its own dated sweep. Mr Eazi was swept on 24 September 2026 and brought up to date on 23 December 2026, when MOLIY, Amaarae, ODUMODUBLVCK and Adekunle Gold were swept.
 
 One file is Burna Boy's own: `burna-boy-nigeria-2026-09-18.md` — every issue of TurnTable's Nigeria Top 100 and Top 100 Albums walked for his catalogue on 18 September 2026 (the 89 Nigerian peaks in `app/data/charts.ts`, each with the issue that set it). The walker is `scripts/turntable-walk.mjs`.
 
