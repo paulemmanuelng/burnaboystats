@@ -27,6 +27,7 @@ import { GET as liveRoute } from "../app/api/v1/board/[artist]/live/route";
 import { GET as careerRoute } from "../app/api/v1/board/[artist]/career/route";
 import { GET as boxOfficeRoute } from "../app/api/v1/box-office/route";
 import { GET as boxOfficeCountriesRoute } from "../app/api/v1/box-office/countries/route";
+import { GET as africasBiggestRoute } from "../app/api/v1/africas-biggest/route";
 
 import ArtistPage, { generateMetadata as artistMeta } from "../app/afrobeats/[artist]/page";
 import ChartsPage, { generateMetadata as chartsMeta } from "../app/afrobeats/[artist]/charts/page";
@@ -84,6 +85,7 @@ const bodies = await (async () => {
   }
   out.push({ schema: "box-office", res: await read(boxOfficeRoute()) });
   out.push({ schema: "box-office-countries", res: await read(boxOfficeCountriesRoute()) });
+  out.push({ schema: "africas-biggest", res: await read(africasBiggestRoute()) });
   return out;
 })();
 
@@ -112,7 +114,8 @@ const textOf = (html: string) => unescapeHtml(html.replace(/<[^>]+>/g, ""));
 describe("the board feeds: envelope and headers (spec §2)", () => {
   it("answers every page of the section, 200 and JSON", () => {
     // Career records: the artists with a career file, Wizkid alone today.
-    expect(bodies.length).toBe(2 + slugs.length * 3 + Object.keys(careers).length + 2);
+    // The last three: box office, box office by country, Africa's Biggest.
+    expect(bodies.length).toBe(2 + slugs.length * 3 + Object.keys(careers).length + 3);
     for (const b of bodies) expect(b.res.status, b.res.body.endpoint).toBe(200);
   });
 
@@ -182,6 +185,7 @@ describe("the board feeds: the schema (spec 4.9, §8)", () => {
       "/api/v1/compare/in",
       "/api/v1/compare/in/{country}",
       "/api/v1/methodology",
+      "/api/v1/africas-biggest",
     ]);
     for (const e of doc.endpoints) expect(doc.$defs[e.schema.replace("#/$defs/", "")]).toBeTruthy();
   });
