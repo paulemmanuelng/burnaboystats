@@ -129,13 +129,13 @@ describe("the frozen boards", () => {
   it("negative control, 7 Oct 2026 (no reading yet): two, one of seven at the top — no “most”", () => {
     const shipped = rank500({ ...FIXTURE_ROSTER, readings: [] }, FIXTURE_SNAPSHOT);
     // The premise, as tests/african500m.test.tsx has the board that shipped.
-    expect(shipped.filter((r) => r.rank === 1).map((r) => r.name)).toEqual(["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "Moliy"]);
+    expect(shipped.filter((r) => r.rank === 1).map((r) => r.name)).toEqual(["Rema", "Tems", "Tyla", "CKay", "Ayra Starr", "Burna Boy", "MOLIY"]);
     for (const listFrom of [1, 2]) {
       const c = fiveHundredCard(shipped, listFrom);
       expect(c.value).toBe("2");
       expect(c.kicker).toBe("Joint first among African artists: “Location” (Dave ft. Burna Boy) and “Last\u00a0Last”");
       expect(MOST.test(`${c.label} ${c.kicker}`)).toBe(false);
-      expect(c.detail).toContain("Rema, Tems, Tyla, CKay, Ayra Starr and Moliy have as many.");
+      expect(c.detail).toContain("Rema, Tems, Tyla, CKay, Ayra Starr and MOLIY have as many.");
       expect(c.detail).not.toContain("read on");
       expect(c.asOf).toBe("2026-10-06");
     }
@@ -178,7 +178,7 @@ describe("the frozen boards", () => {
     // the card said plain "No. 7" here.
     expect(ranked.filter((r) => r.rank === 7).length).toBeGreaterThan(1);
     expect(c.kicker).toBe("Joint No. 7 among African artists: “Last\u00a0Last”");
-    expect(c.detail).toContain("Rema, Tems, Tyla, CKay, Ayra Starr and Moliy lead the board with two.");
+    expect(c.detail).toContain("Rema, Tems, Tyla, CKay, Ayra Starr and MOLIY lead the board with two.");
     expect(c.detail.endsWith(" have as many as Burna Boy.")).toBe(true);
   });
 });
