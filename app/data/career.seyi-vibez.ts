@@ -23,6 +23,7 @@ export const seyiVibezCareer: Career = {
   shows: [
     { date: "2026-12-30", kind: "festival", status: "upcoming", event: "AfroBeat Carnival", venue: "Moshood Abiola National Stadium", city: "Abuja", c: "NG", sources: [["tooXclusive", "https://tooxclusive.com/news/seyi-vibez-headline-afrobeat-carnival/"]] },
     { date: "2026-12-29", kind: "headline", status: "upcoming", event: "SWAGUU Live in Concert", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12-21", kind: "festival", status: "unconfirmed", event: "Elite Fest 2026", venue: "Balmoral Convention Centre, Federal Palace", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/seyi-vibez-bnxn-and-blaqbonez-headline-elite-fest-in-lagos/"]] },
     { date: "2026-12-19", kind: "festival", event: "Apitainment Music Festival", venue: "Abuja Velodrome", city: "Abuja", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/seyi-vibez-brings-his-rick-ross-collaboration-to-the-abuja-stage/"], ["The Guardian Nigeria", "https://guardian.ng/?p=2954676"]] },
     { date: "2026-12-12", kind: "festival", event: "Goldberg Golden Xmas Concert", venue: "Ibadan Polo Club, Eleyele", city: "Ibadan", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2026/12/goldberg-seyi-vibez-wande-coal/"]] },
     { date: "2026-08-23", kind: "headline", event: "Summer On The Hills", venue: "Underbridge Annex, East Legon", city: "Accra", c: "GH", headlined: true, sources: [["DailyGuide Network", "https://dailyguidenetwork.com/seyi-vibez-thrills-fans-at-summer-on-the-hills/"]] },
@@ -94,6 +95,8 @@ export const seyiVibezCareer: Career = {
     theheadie2: ["The Headies", "https://theheadies.com/wp-content/uploads/2026/08/BEST-COLLABO-Olamide.webp"],
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
     notjustok: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
+    vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -150,6 +153,13 @@ export const seyiVibezCareer: Career = {
       ceremony: "Africa Arts Entertainment Awards",
       results: [
         { year: 2025, category: "Best Male Artist, West Africa", won: true, from: ["notjus", "nigeri", "list"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Street Certified Song of the Year", work: "GTA", won: true, from: ["vistacoma"] },
+        { year: 2026, category: "Club Anthem of the Year", work: "Pansa", won: false, from: ["vistanom"] },
       ],
     },
   ],

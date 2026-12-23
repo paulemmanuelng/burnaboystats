@@ -102,6 +102,15 @@ export const updates: Update[] = [
   },
   // </research of 23 Dec 2026>
   {
+    // Pulse Nigeria and Vistanaij, both of 23 Dec 2026 (tours.ts, the
+    // `otherShows` row): he wasn't on the night's bill, and the two sang Last
+    // Last and Anybody. Dated the night itself, as the festival rows are.
+    date: "2026-12-22",
+    category: "Tours",
+    text: "Davido brought Burna Boy out as a surprise guest at Flytime Fest in Lagos on Tuesday 22 December, and they sang “Last Last” and “Anybody” together.",
+    href: "/records/tours/festivals",
+  },
+  {
     // The night itself. Dated the night it was played, as the 19 Oct entry
     // below is dated the day the lineup was announced; logged 13 Dec 2026,
     // when the row was filed with the festivals headlined. Sources in full

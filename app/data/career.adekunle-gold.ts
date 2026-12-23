@@ -19,7 +19,10 @@ export const adekunleGoldCareer: Career = {
 
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
+    { date: "2026-12-27", kind: "headline", status: "upcoming", event: "The Greatest Showman", venue: "Wole Soyinka Centre for Culture and the Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/adekunle-golds-first-national-theatre-night-sells-out/"]] },
     { date: "2026-12-26", kind: "headline", status: "upcoming", event: "The Greatest Showman", venue: "Wole Soyinka Centre for Culture and the Creative Arts (National Theatre)", city: "Lagos", c: "NG", sources: [["Arise News", "https://www.arise.tv/adekunle-gold-announces-return-of-the-greatest-showman/"], ["tooXclusive", "https://tooxclusive.com/news/adekunle-gold-headline-national-theatre/"], ["tooXclusive", "https://tooxclusive.com/news/adekunle-gold-the-greatest-showman-tickets/"]] },
+    { date: "2026-12-22", kind: "guest", event: "DJames’ set at The Blueprint Vol. 3", venue: "J. Randle Centre, Onikan", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/adekunle-gold-surprises-djames-crowd-with-new-song-video/"]] },
+    { date: "2026-12-19", kind: "festival", status: "unconfirmed", event: "FUZE Festival 5.0", venue: "Tafawa Balewa Square", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/tiwa-savage-adekunle-gold-and-flavour-lead-free-fuze-concert/"]] },
     { date: "2026-12-18", kind: "guest", status: "unconfirmed", event: "Olamide’s YBNL reunion at Future Fest", venue: "Oasis Ground, Victoria Island", city: "Lagos", c: "NG", sources: [["News Central", "https://newscentraltv.com/olamide-asake-shows-futurefest-apologises-to-fans/"], ["NotJustOk", "https://notjustok.com/news/olamide-assembles-the-ybnl-avengers-for-december-2026-concert/"]] },
     { date: "2026-12-11", kind: "festival", status: "unconfirmed", event: "Lagos feat. Paris Festival", venue: "J. Randle Centre, Onikan", city: "Lagos", c: "NG", sources: [["BellaNaija", "https://www.bellanaija.com/2026/12/ag-baby-lagos-feat-paris/"]] },
     { date: "2026-12-10", kind: "headline", event: "The Residency, night one", venue: "Royal Box Centre, Victoria Island", city: "Lagos", c: "NG", headlined: true, sources: [["NotJustOk", "https://notjustok.com/news/the-macallan-present-the-residency-in-lagos-with-larry-gaaga/"], ["Business a.m.", "https://businessamlive.com/adekunle-gold-connects-5-star-to-his-sickle-cell-journey-and-advocacy/"]] },
@@ -285,6 +288,7 @@ export const adekunleGoldCareer: Career = {
     tooxclusi6: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2015-winners/"],
     tooxclusi7: ["tooXclusive", "https://tooxclusive.com/news/nigerian-music-video-awards-nmva-2015-nominees-list/"],
     ynaija2: ["YNaija", "https://ynaija.com/vector-wins-video-of-the-year-as-nmva-announces-2015-winners/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
   },
   awards: [
     {
@@ -503,6 +507,12 @@ export const adekunleGoldCareer: Career = {
       ceremony: "City People Entertainment Awards",
       results: [
         { year: 2015, category: "Most Promising Act of the Year (Male)", won: false, from: ["tooxclusi5"] },
+      ],
+    },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Live Performance of the Year", won: false, from: ["vistanom"] },
       ],
     },
   ],

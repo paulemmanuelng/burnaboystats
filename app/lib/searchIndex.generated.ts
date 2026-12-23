@@ -3387,7 +3387,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 19 December",
     "path": "/on-this-day/19-december",
     "section": "On this day",
-    "description": "3 Burna Boy milestones dated 19 December, 2024–2026.",
+    "description": "4 Burna Boy milestones dated 19 December, 2024–2026.",
     "keywords": [
       "december 19"
     ],
@@ -3733,7 +3733,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 22 December",
     "path": "/on-this-day/22-december",
     "section": "On this day",
-    "description": "4 Burna Boy milestones dated 22 December, 2016–2024.",
+    "description": "5 Burna Boy milestones dated 22 December, 2016–2026.",
     "keywords": [
       "december 22"
     ],

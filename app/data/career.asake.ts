@@ -22,6 +22,7 @@ export const asakeCareer: Career = {
   // Newest first. A date is as exact as its source: a day, a month or a year.
   shows: [
     { date: "2026-12-20", kind: "headline", event: "Future Fest ’26: M$NEY in Lagos", venue: "Oasis Ground, Victoria Island", city: "Lagos", c: "NG", sources: [["Daily Times", "https://dailytimesng.com/asake-thrills-lagos-fans-at-mney-concert/"], ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1747903-asake-fccpc-breaks-silence-singer-fans-waiting-hours-lagos-concert/"], ["WithinNigeria", "https://www.withinnigeria.com/2026/12/07/wizkid-davido-asake-olamides-ybnl-reunion-others-detty-december-2026-concert-lineup-dates-and-venues/"]] },
+    { date: "2026-12-19", kind: "guest", event: "Black Coffee’s set at THIS IS ME", venue: "Eko Atlantic", city: "Lagos", c: "NG", sources: [["Vistanaij", "https://www.vistanaij.com/news/burna-boy-asake-and-rema-join-black-coffee-on-stage-in-lagos/"]] },
     { date: "2026-10-24", kind: "headline", venue: "Accor Arena", city: "Paris", c: "FR", sources: [["NotJustOk", "https://notjustok.com/news/asake-2026-tour-dates-venue-and-special-guest/"], ["Legit.ng", "https://www.legit.ng/entertainment/music/1737940-asake-walks-paris-accor-arena-hand-hand-mother-final-tour-show-clip-trends/"], ["Songkick", "https://www.songkick.com/concerts/43237837-asake-at-accor-arena"]] },
     { date: "2026-10-15", kind: "headline", tour: "In God We Trust Tour", venue: "The O2", city: "London", c: "GB", sources: [["BellaNaija", "https://www.bellanaija.com/2026/10/fans-react-to-asakes-o2-arena-show-in-london/"], ["BellaNaija", "https://www.bellanaija.com/2026/10/nigerian-artists-who-have-sold-out-londons-o2-arena/"], ["The O2", "https://www.theo2.co.uk/events/detail/asake-in-god-we-trust-world-tour"]] },
     { date: "2026-09-06", kind: "headline", status: "cancelled", tour: "In God We Trust World Tour", venue: "The Greek Theatre", city: "Los Angeles", c: "US", sources: [["NotJustOk", "https://notjustok.com/news/asake-cancels-a-2026-us-concert-date/"]] },
@@ -233,6 +234,11 @@ export const asakeCareer: Career = {
     bellanaij4: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
     theheadie3: ["The Headies", "https://theheadies.com/wp-content/uploads/2026/08/HEADIES-VIEWES-CHOICE07.webp"],
     notjustok9: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
+    olori: ["OloriSuperGal", "https://olorisupergal.com/asakes-mney-wins-cover-art-of-the-year-at-2026-coma-awards/"],
+    olori2: ["OloriSuperGal", "https://olorisupergal.com/asakes-red-bull-symphonic-wins-live-performance-of-the-year-at-2026-coma-awards/"],
+    vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
+    vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-male-artist"],
   },
   awards: [
     {
@@ -546,8 +552,26 @@ export const asakeCareer: Career = {
         { year: 2025, category: "Best International Collaboration", work: "Active", won: false, from: ["hypemagaz"] },
       ],
     },
+    {
+      ceremony: "Cool FM Music Awards",
+      results: [
+        { year: 2026, category: "Cover Art of the Year", work: "M$NEY", won: true, from: ["olori"] },
+        { year: 2026, category: "Live Performance of the Year", work: "Red Bull Symphonic", won: true, from: ["olori2"] },
+        { year: 2026, category: "Most Influential Sound of the Year", work: "Jogodo", won: true, from: ["vistacoma"] },
+        { year: 2026, category: "Live Performance of the Year", work: "In God We Trust, Paris", won: false, from: ["vistanom"] },
+        { year: 2026, category: "Most Influential Sound of the Year", work: "Chanel", won: false, from: ["vistanom"] },
+        { year: 2026, category: "Album Rollout of the Year", work: "M$NEY", won: false, from: ["vistanom"] },
+      ],
+    },
+    {
+      ceremony: "Dubai Urban Music Awards",
+      results: [
+        { year: 2026, category: "Best International Male Artist", won: false, from: ["duma"] },
+      ],
+    },
   ],
   firsts: [
+    { kind: "history", date: "2026-12-22", claim: "First Nigerian artist with four albums past 600 million Spotify streams each", source: ["Vistanaij", "https://www.vistanaij.com/news/asakes-mney-hits-600m-breaks-burna-boys-spotify-record/"] },
     { kind: "history", date: "2026-09-16", claim: "Longest-running No. 1 album in Nigeria: M$NEY, 17 weeks", source: ["TurnTable", "https://www.turntablecharts.com/news/2264"] },
     { kind: "history", date: "2026-07-24", claim: "First full-length concert film of an album put out by Spotify: M$NEY Live in London", source: ["Arise News", "https://www.arise.tv/asake-becomes-first-artist-to-release-full-length-live-concert-film-on-spotify/"] },
     { kind: "history", date: "2026-05-20", claim: "Quickest artist to four No. 1 songs in one year in Nigeria: five months, with Forgiveness", source: ["TurnTable", "https://www.turntablecharts.com/news/2153"] },
