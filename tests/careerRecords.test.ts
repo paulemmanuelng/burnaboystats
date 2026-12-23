@@ -611,7 +611,7 @@ describe("career records: the feed", () => {
     expect(mixtapes).toEqual(["THE MACHINE IS COMING", "EZIOKWU"]);
     for (const title of mixtapes) expect(albums!.rows.some((r) => r.title === title), title).toBe(true);
     const said = Object.values(faqs).flat();
-    expect(said.find((f) => f.q === "What was ODUMODUBLVCK's first album?")!.a).toContain("“INDUSTRY MACHINE”");
+    expect(said.find((f) => f.q === "What was ODUMODUBLVCK's first album?")!.a).toContain("“Odiegwu”");
     expect(said.find((f) => f.q === "What is ODUMODUBLVCK's latest album?")!.a).toContain("“INDUSTRY MACHINE”");
   });
 

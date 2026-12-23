@@ -650,11 +650,11 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // none shared.
     // 1,276 since 21 Dec 2026: "One Dance" in Finland (Wizkid, IFPI Finland's own
     // certificate), a record no other artist holds.
-    // 1,338 since 23 Dec 2026: 58 records the five new artists bring (43 Nigerian, and
-    // 15 abroad: four in the United States, three in New Zealand, two in France and
-    // one each in Canada, the UK, Denmark, Greece, Spain and Australia), and four
-    // Nigerian albums from TurnTable's own articles of 2024 (the ledger's comments).
-    expect(hub).toBe(1_276 + 58 + 4);
+    // 1,345 since 23 Dec 2026: 47 more records in Nigeria (678 -> 725, above) and 22
+    // abroad, all the five new artists': seven in the UK, four in the United States,
+    // three in New Zealand, two in France, and one each in Canada, Denmark, Greece,
+    // Spain, Australia and Poland.
+    expect(hub).toBe(1_276 + 47 + 22);
     expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);
     expect(hub).not.toBe(1_266);
