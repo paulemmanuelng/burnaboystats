@@ -17,7 +17,7 @@ import { cardinalWord } from "../lib/plural";
 import { daiDaiNumberOnes, daiDaiChartEntryCount, CHART_COUNTRIES, weeksAtPeak, weeksOnChart } from "../data/charts";
 import { liveCharts } from "../data/liveCharts";
 import { daiDaiCertCount } from "../data/certifications";
-import { DAI_DAI_COVER, DAI_DAI_RELEASE_DATE, DAI_DAI_HALFTIME_DATE, DAI_DAI_VIDEO_ID, DAI_DAI_SPOTIFY_BODY_READ, DAI_DAI_VIDEO_VIEWS, DAI_DAI_1B_DAYS, DAI_DAI_1B_RANK_EN, DAI_DAI_SPOTIFY_STREAMS, DAI_DAI_SPOTIFY_STREAK_READ_ON_LONG, DAI_DAI_SPOTIFY_NO1_READ_ON_LONG, DAI_DAI_SPOTIFY_NO1_FIRST_LONG, DAI_DAI_SPOTIFY_NO1_LAST_LONG, DAI_DAI_SPOTIFY_TOP10_DAYS, DAI_DAI_SPOTIFY_DAYS_OFF, DAI_DAI_SPOTIFY_NO1_DAYS, DAI_DAI_ITUNES_NO1_COUNTRIES, DAI_DAI_STORY_PUBLISHED, DAI_DAI_SPOTIFY_WEEKLY_NO1_WEEKS, DAI_DAI_SPOTIFY_WEEKLY_WEEKS_ON_CHART, DAI_DAI_SPOTIFY_WEEKLY_AS_OF_LONG, DAI_DAI_APPLE_EUROPE_NO1_DAYS, DAI_DAI_ITUNES_WORLDWIDE_NO1_DAYS, DAI_DAI_APPLE_WORLDWIDE_NO1_DAYS, DAI_DAI_ITUNES_EUROPE_NO1_DAYS, DAI_DAI_APPLE_ITUNES_DAYS_AS_OF_LONG, DAI_DAI_ITUNES_NO1_COUNTRIES_AS_OF_LONG, DAI_DAI_UK_LATEST_CHART_SHORT, DAI_DAI_UK_LATEST_POS, DAI_DAI_UWC_NO1_WEEKS, DAI_DAI_DEEZER_WORLDWIDE_PEAK, DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS, BURNA_GLOBAL_DIGITAL_ARTIST_POSITION, BURNA_GLOBAL_DIGITAL_ARTIST_POINTS, daiDaiSpotifyDaysOnChart, daiDaiSpotifyStraightDays, daiDaiYouTubeDaysAtNo1 } from "../data/daiDai";
+import { DAI_DAI_NIGERIAN_VIDEO_RANK, DAI_DAI_NIGERIAN_VIDEO_VIEWS, DAI_DAI_NIGERIAN_VIDEO_PASSED, DAI_DAI_NIGERIAN_VIDEO_ON_LONG, DAI_DAI_COVER, DAI_DAI_RELEASE_DATE, DAI_DAI_HALFTIME_DATE, DAI_DAI_VIDEO_ID, DAI_DAI_SPOTIFY_BODY_READ, DAI_DAI_VIDEO_VIEWS, DAI_DAI_1B_DAYS, DAI_DAI_1B_RANK_EN, DAI_DAI_SPOTIFY_STREAMS, DAI_DAI_SPOTIFY_STREAK_READ_ON_LONG, DAI_DAI_SPOTIFY_NO1_READ_ON_LONG, DAI_DAI_SPOTIFY_NO1_FIRST_LONG, DAI_DAI_SPOTIFY_NO1_LAST_LONG, DAI_DAI_SPOTIFY_TOP10_DAYS, DAI_DAI_SPOTIFY_DAYS_OFF, DAI_DAI_SPOTIFY_NO1_DAYS, DAI_DAI_ITUNES_NO1_COUNTRIES, DAI_DAI_STORY_PUBLISHED, DAI_DAI_SPOTIFY_WEEKLY_NO1_WEEKS, DAI_DAI_SPOTIFY_WEEKLY_WEEKS_ON_CHART, DAI_DAI_SPOTIFY_WEEKLY_AS_OF_LONG, DAI_DAI_APPLE_EUROPE_NO1_DAYS, DAI_DAI_ITUNES_WORLDWIDE_NO1_DAYS, DAI_DAI_APPLE_WORLDWIDE_NO1_DAYS, DAI_DAI_ITUNES_EUROPE_NO1_DAYS, DAI_DAI_APPLE_ITUNES_DAYS_AS_OF_LONG, DAI_DAI_ITUNES_NO1_COUNTRIES_AS_OF_LONG, DAI_DAI_UK_LATEST_CHART_SHORT, DAI_DAI_UK_LATEST_POS, DAI_DAI_UWC_NO1_WEEKS, DAI_DAI_DEEZER_WORLDWIDE_PEAK, DAI_DAI_SPOTIFY_MUSIC_VIDEO_NO1_DAYS, BURNA_GLOBAL_DIGITAL_ARTIST_POSITION, BURNA_GLOBAL_DIGITAL_ARTIST_POINTS, daiDaiSpotifyDaysOnChart, daiDaiSpotifyStraightDays, daiDaiYouTubeDaysAtNo1 } from "../data/daiDai";
 import { spotifyImage, spotifySrcSet } from "../lib/spotifyImage";
 import { BURNA_PORTRAIT, SHAKIRA_PORTRAIT } from "../lib/artistImages";
 import { daiDaiOgId } from "./ogId";
@@ -64,6 +64,8 @@ const halftimeLong = halftime({ day: "numeric", month: "long", year: "numeric" }
 const peakUK = daiDaiCountries.find((e) => e.c === "UK")?.peak;
 // The Global Digital Artist row's points, grouped as this edition writes them.
 const gdaPoints = thousands(BURNA_GLOBAL_DIGITAL_ARTIST_POINTS, ",");
+const nigerianVideoViews = thousands(DAI_DAI_NIGERIAN_VIDEO_VIEWS, ",");
+const nigerianVideoPassed = thousands(DAI_DAI_NIGERIAN_VIDEO_PASSED, ",");
 // The plaques, for the fifth lead figure's caption: how many countries, and
 // the top plaque and its country in words, both read from the plaque wall.
 const certCountries = plaqueCountries();
@@ -302,6 +304,7 @@ export default function DaiDaiPage() {
       video: true,
       rows: [
         { v: DAI_DAI_VIDEO_VIEWS, l: `YouTube views for the “Dai Dai” video — one billion in ${DAI_DAI_1B_DAYS} days, ${DAI_DAI_1B_RANK_EN} fastest in YouTube history and the first 2026 video to reach it. Before that: 500 million in 59.4 days, 600 million in 67 days (the fastest of either artist's career to the mark) and 700 million in 74.8 days`, k: "Views on YouTube", live: true },
+        { v: `No. ${DAI_DAI_NIGERIAN_VIDEO_RANK}`, l: `of every music video by a Nigerian artist on YouTube: it passed “Calm Down” by Rema and Selena Gomez on ${DAI_DAI_NIGERIAN_VIDEO_ON_LONG}, ${nigerianVideoViews} views to ${nigerianVideoPassed}`, k: "Most-viewed music video by a Nigerian artist" },
         { v: `${daiDaiYouTubeDaysAtNo1} days`, l: "straight at No. 1 as the most-viewed music video on YouTube worldwide, from 9 June through the chart of 27 August. That run then broke — the video sat at No. 2 on the charts dated 5 and 6 September — and it retook the top: No. 1 again on the chart dated 7 September 2026, on its 108th day on the chart. That second spell ended too — No. 2 on the chart dated 14 September, behind a new entry. The 80 is a closed count, not a running one", k: "Straight at No. 1 on YouTube's global music-video chart" },
       ],
     },
