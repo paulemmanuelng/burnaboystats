@@ -28,7 +28,16 @@ import { cardinalWord, plural } from "../lib/plural";
 
 const total = totalAwards();
 const grammyNoms = ceremonies.find((c) => c.name === "Grammy Awards")?.noms.length ?? 0;
-const afroNationCount = festivals.filter((f) => f.name === "Afro Nation").length;
+const afroNation = festivals.filter((f) => f.name === "Afro Nation");
+/** Where those editions were, from the rows the count comes from, so the list and the count can't part: Portugal's years, then the other cities by year ("Accra in 2019, and Miami and Detroit in 2023"). */
+const afroNationPlaces = (() => {
+  const inPortugal = (f: (typeof festivals)[number]) => f.location.endsWith("Portugal");
+  const years = afroNation.filter(inPortugal).map((f) => f.year);
+  const cities = new Map<string, string[]>();
+  for (const f of afroNation) if (!inPortugal(f)) cities.set(f.year, [...(cities.get(f.year) ?? []), f.location.split(",")[0]]);
+  const others = [...cities].sort(([a], [b]) => a.localeCompare(b)).map(([year, names]) => `${andList(names)} in ${year}`);
+  return `${cardinalWord(years.length)} editions in Portugal (${andList(years)}), plus ${others.length > 1 ? `${others.slice(0, -1).join(", ")}, and ${others[others.length - 1]}` : others.join("")}`;
+})();
 
 // The four questions the site is searched for most (Search Console, three
 // months to 4 Oct 2026): "burna boy real name", "burna boy albums", "how many
@@ -185,6 +194,6 @@ export const faqs: { g: GroupId; q: string; a: string }[] = [
   {
     g: "live",
     q: "How many times has Burna Boy headlined Afro Nation?",
-    a: `Burna Boy has headlined Afro Nation ${afroNationCount} times — five editions in Portugal (2019, 2022, 2023, 2025 and 2026), plus Miami and Detroit in 2023.`,
+    a: `Burna Boy has headlined Afro Nation ${afroNation.length} times — ${afroNationPlaces}.`,
   },
 ];
