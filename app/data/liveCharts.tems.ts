@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-22";
+  export const liveChartsUpdated = "2026-12-23";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-22T23:12Z";
+  export const liveChartsBuiltAt = "2026-12-23T06:06Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -281,7 +281,7 @@
             "country": "UK",
             "name": "United Kingdom",
             "position": 88,
-            "movement": 1
+            "movement": 0
           },
           {
             "country": "TJ",
@@ -368,16 +368,10 @@
             "movement": 63
           },
           {
-            "country": "NZ",
-            "name": "New Zealand",
-            "position": 115,
-            "movement": 2
-          },
-          {
             "country": "NL",
             "name": "Netherlands",
-            "position": 116,
-            "movement": 3
+            "position": 115,
+            "movement": 7
           },
           {
             "country": "TC",
@@ -398,6 +392,12 @@
             "movement": 64
           },
           {
+            "country": "AU",
+            "name": "Australia",
+            "position": 123,
+            "movement": 5
+          },
+          {
             "country": "BZ",
             "name": "Belize",
             "position": 123,
@@ -410,10 +410,10 @@
             "movement": -6
           },
           {
-            "country": "AU",
-            "name": "Australia",
-            "position": 126,
-            "movement": -2
+            "country": "NZ",
+            "name": "New Zealand",
+            "position": 129,
+            "movement": -10
           },
           {
             "country": "EE",
@@ -823,6 +823,12 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "UZ",
+            "name": "Uzbekistan",
+            "position": 3,
+            "movement": 19
+          },
+          {
             "country": "SZ",
             "name": "Eswatini",
             "position": 7,
@@ -831,33 +837,21 @@
           {
             "country": "IN",
             "name": "India",
-            "position": 9,
-            "movement": 17
+            "position": 8,
+            "movement": 9
           },
           {
             "country": "UA",
             "name": "Ukraine",
-            "position": 17,
+            "position": 41,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "UZ",
-            "name": "Uzbekistan",
-            "position": 33,
-            "movement": -18
-          },
-          {
-            "country": "TR",
-            "name": "Turkey",
-            "position": 81,
-            "movement": 48
-          },
-          {
             "country": "TJ",
             "name": "Tajikistan",
-            "position": 92,
-            "movement": -6
+            "position": 93,
+            "movement": -4
           }
         ]
       },
@@ -931,15 +925,9 @@
             "movement": -7
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 35,
-            "movement": 52
-          },
-          {
             "country": "US",
             "name": "United States",
-            "position": 40,
+            "position": 44,
             "movement": 1
           },
           {
@@ -959,6 +947,12 @@
             "name": "Mozambique",
             "position": 60,
             "movement": 47
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 62,
+            "movement": 1
           },
           {
             "country": "MW",
@@ -1133,22 +1127,23 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "NA",
+            "name": "Namibia",
+            "position": 2,
+            "movement": null,
+            "status": "new"
+          },
+          {
             "country": "NG",
             "name": "Nigeria",
             "position": 4,
-            "movement": 2
-          },
-          {
-            "country": "MU",
-            "name": "Mauritius",
-            "position": 67,
-            "movement": -4
+            "movement": 0
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 154,
-            "movement": -18
+            "position": 174,
+            "movement": -31
           }
         ]
       },
@@ -1264,100 +1259,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/53e9db9663c87b34723c17bcf9c2a8e8/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "What You Need",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BM",
-            "name": "Bermuda",
-            "position": 16,
-            "movement": -6
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 49,
-            "movement": -31
-          },
-          {
-            "country": "BS",
-            "name": "The Bahamas",
-            "position": 91,
-            "movement": 8
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 138,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 193,
-            "movement": -13
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BS",
-            "name": "The Bahamas",
-            "position": 54,
-            "movement": -32
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 52,
-            "movement": -2
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "JM",
-            "name": "Jamaica",
-            "position": 45,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "YouTube",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 7,
-            "movement": 1
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/584f40f4d2b62b611a7ab8561b656ff3/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Born in the Wild",
     "platforms": [
       {
@@ -1433,6 +1334,94 @@
     "kind": "album",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/66c0e3ff739ce671cee90fea6eb1047c/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "What You Need",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BM",
+            "name": "Bermuda",
+            "position": 16,
+            "movement": -6
+          },
+          {
+            "country": "BS",
+            "name": "The Bahamas",
+            "position": 91,
+            "movement": 8
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 92,
+            "movement": -69
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 138,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BS",
+            "name": "The Bahamas",
+            "position": 60,
+            "movement": -33
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "US",
+            "name": "United States",
+            "position": 52,
+            "movement": -2
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "JM",
+            "name": "Jamaica",
+            "position": 45,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "YouTube",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "US",
+            "name": "United States",
+            "position": 7,
+            "movement": 1
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/584f40f4d2b62b611a7ab8561b656ff3/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "African Love Story",
@@ -1564,14 +1553,14 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 84,
-            "movement": -20
+            "position": 88,
+            "movement": -11
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 137,
-            "movement": -95
+            "position": 199,
+            "movement": -145
           }
         ]
       },
@@ -1667,25 +1656,6 @@
     "title": "Black Panther: Wakanda Forever - Music From and Inspired By",
     "platforms": [
       {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 52,
-            "movement": 0
-          },
-          {
-            "country": "CH",
-            "name": "Switzerland",
-            "position": 151,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
@@ -1695,6 +1665,18 @@
             "position": 142,
             "movement": null,
             "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 52,
+            "movement": 0
           }
         ]
       }

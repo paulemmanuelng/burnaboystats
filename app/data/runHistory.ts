@@ -2213,6 +2213,24 @@
     "release": "Korin",
     "platform": "Shazam",
     "position": 44
+  },
+  {
+    "date": "2026-12-23",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 146
+  },
+  {
+    "date": "2026-12-23",
+    "release": "Hello",
+    "platform": "Shazam",
+    "position": 91
+  },
+  {
+    "date": "2026-12-23",
+    "release": "Korin",
+    "platform": "Shazam",
+    "position": 44
   }
 ];
   
