@@ -22,14 +22,16 @@ import { updates } from "../app/data/updates";
 import { pageFaqs } from "../app/records/africas-biggest/page";
 
 /**
- * The best-selling board, re-read 12 Dec 2026: ChartMasters' Best-Selling
- * Artists of All-Time board, all 733 rows through the page's own paged table
- * (docs/sourcing/eas-board-2026-12-12.md), the board showing its top five on
- * Paul's word that day ("also update eas units top 5"). This file was written
- * for the 8 Oct 2026 read (all 1,014 rows) and keeps its name because other
- * files point at it; its pins moved to the 21 Oct read that day, to the 4 Nov
- * read on 4 Nov, and to the 12 Dec read on 12 Dec. The 8 Oct, 21 Oct and 4 Nov
- * strings as they were live are kept below as negative controls.
+ * The best-selling board, re-read 23 Dec 2026: ChartMasters' Best-Selling
+ * Artists of All-Time board, all 738 rows through the page's own paged table
+ * (docs/sourcing/eas-board-2026-12-23.md), on Paul's word that day ("also
+ * update eas from chartmaster"); the board shows its top five, on his word of
+ * 12 Dec ("also update eas units top 5"). This file was written for the 8 Oct
+ * 2026 read (all 1,014 rows) and keeps its name because other files point at
+ * it; its pins moved to the 21 Oct read that day, to the 4 Nov read on 4 Nov,
+ * to the 12 Dec read on 12 Dec and to the 23 Dec read on 23 Dec. The 8 Oct,
+ * 21 Oct, 4 Nov and 12 Dec strings as they were live are kept below as
+ * negative controls.
  *
  * The figures below are typed from that read, not from EAS_READING, so a typo
  * in the reading cannot balance against itself here. A later re-read changes
@@ -106,23 +108,43 @@ const SHIPPED_4_NOV = {
     "Burna Boy is the best-selling African artist of all time by ChartMasters' count of equivalent album sales: 15.67M to Wizkid's 15.27M, with both artists' streams counted to 2 November 2026. Artists are counted by nationality, which is why Akon, an American artist, is not in the comparison.",
 };
 
-describe("best-selling board: the 12 Dec 2026 reading", () => {
+/**
+ * The 12 Dec reading as it was live until 23 Dec: the strings the board and the
+ * answer printed from EAS_READING that day, dumped from the code before the
+ * 23 Dec edit.
+ */
+const SHIPPED_12_DEC = {
+  entries: [
+    { name: "Burna Boy", sub: "🇳🇬 Nigeria", value: "16.03M" },
+    { name: "Wizkid", sub: "🇳🇬 Nigeria", value: "15.57M" },
+    { name: "Asake", sub: "🇳🇬 Nigeria", value: "11.45M" },
+    { name: "Tems", sub: "🇳🇬 Nigeria", value: "11.36M" },
+    { name: "Rema", sub: "🇳🇬 Nigeria", value: "10.38M" },
+  ],
+  note: "Burna Boy is the best-selling African artist of all time, and his lead over Wizkid, now past 15 million equivalent album sales himself, has stretched from about 30,000 to some 463,000 across the “Dai Dai” run. Asake is the third African artist on ChartMasters' 733-name board. Read the scope with the figure: these five are the only artists from any African country on it (the board also tags Colombia's Beéle, 11.47M, as Afrobeats).",
+  source:
+    "Total equivalent album sales (EAS) on ChartMasters' daily Best-Selling Artists of All-Time board, all 733 rows read 12 December 2026: Burna Boy 16,028,000 (rank 527), Wizkid 15,565,000 (rank 537), Asake 11,445,000 (rank 662), Tems 11,357,000 (rank 664), Rema 10,381,000 (rank 717). Burna Boy's and Wizkid's streams are both stamped 10 December, a same-date pair; Asake's are stamped 18 September, so his figure trails his real total by some 83 days of streams. ChartMasters has not completed a CSPC sales study for any of the five, so all five totals are streaming-only estimates that would understate a full sales count. Artists are counted by nationality: Akon (rank 501, 17,318,000) is on the board, but he is an American artist, as ChartMasters also lists him, so he is not in this comparison.",
+  answer:
+    "Burna Boy is the best-selling African artist of all time by ChartMasters' count of equivalent album sales: 16.03M to Wizkid's 15.57M, with both artists' streams counted to 10 December 2026. Artists are counted by nationality, which is why Akon, an American artist, is not in the comparison.",
+};
+
+describe("best-selling board: the 23 Dec 2026 reading", () => {
   it("holds the read's rows, every African artist on the board in board order", () => {
-    // 12 Dec 2026 (4 Nov: 708 rows, four Nigerians; 21 Oct: 706 rows, the same
-    // four; 8 Oct: 1,014 rows, seven Nigerians down to Fireboy DML at 854). Tems
-    // arrived between the 4 Nov and 12 Dec reads. Every row is still at or above
-    // 10,000,000 (the last, Paulo Londra, 10,002,000), so Davido, Omah Lay and
-    // Fireboy DML are still off it.
-    expect(EAS_READING.readOn).toBe("2026-12-12");
-    expect(EAS_READING.boardSize).toBe(733);
+    // 23 Dec 2026 (12 Dec: 733 rows, the same five; 4 Nov: 708 rows, four
+    // Nigerians; 21 Oct: 706 rows, the same four; 8 Oct: 1,014 rows, seven
+    // Nigerians down to Fireboy DML at 854). Tems arrived between the 4 Nov and
+    // 12 Dec reads. Every row is still at or above 10,000,000 (the last, Plan B,
+    // 10,014,000), so Davido, Omah Lay and Fireboy DML are still off it.
+    expect(EAS_READING.readOn).toBe("2026-12-23");
+    expect(EAS_READING.boardSize).toBe(738);
     expect(EAS_READING.african.map((r) => [r.name, r.eas, r.rank, r.stamped])).toEqual([
-      ["Burna Boy", 16_028_000, 527, "2026-12-10"],
-      ["Wizkid", 15_565_000, 537, "2026-12-10"],
-      ["Asake", 11_445_000, 662, "2026-09-18"],
-      ["Tems", 11_357_000, 664, "2026-12-10"],
-      ["Rema", 10_381_000, 717, "2026-12-10"],
+      ["Burna Boy", 16_142_000, 527, "2026-12-21"],
+      ["Wizkid", 15_654_000, 537, "2026-12-21"],
+      ["Asake", 11_516_000, 660, "2026-12-21"],
+      ["Tems", 11_450_000, 663, "2026-12-21"],
+      ["Rema", 10_463_000, 713, "2026-12-21"],
     ]);
-    // Paul, 12 Dec: "also update eas units top 5". The board had exactly five.
+    // Paul, 12 Dec: "also update eas units top 5". The board had exactly five, and still has (23 Dec).
     expect(EAS_READING.shown).toBe(5);
     expect(EAS_READING.african).toHaveLength(EAS_READING.shown);
     // Board order is rank order is EAS order.
@@ -137,22 +159,20 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
     // Akon is above the leader, which is why the nationality line names him.
     expect(EAS_READING.akon.rank).toBeLessThan(rows[0].rank);
     expect(EAS_READING.akon.eas).toBeGreaterThan(rows[0].eas);
-    expect([EAS_READING.akon.rank, EAS_READING.akon.eas]).toEqual([501, 17_318_000]);
-    expect(EAS_READING.afrobeatsTagged).toEqual({ name: "Beéle", country: "Colombia", eas: 11_466_000 });
+    expect([EAS_READING.akon.rank, EAS_READING.akon.eas]).toEqual([502, 17_409_000]);
+    expect(EAS_READING.afrobeatsTagged).toEqual({ name: "Beéle", country: "Colombia", eas: 11_528_000 });
   });
 
-  it("moves forward from the 4 Nov reading: totals cannot fall, the lead is the difference", () => {
-    // The 4 Nov figures, from the source line as it was live. Tems was not on
-    // the 4 Nov board.
-    const was = (name: string) => Number(new RegExp(`${name} ([\\d,]+) \\(rank`).exec(SHIPPED_4_NOV.source)![1].replace(/,/g, ""));
-    expect(SHIPPED_4_NOV.source).not.toContain("Tems");
-    for (const r of EAS_READING.african.filter((x) => x.name !== "Tems")) expect(r.eas, r.name).toBeGreaterThanOrEqual(was(r.name));
+  it("moves forward from the 12 Dec reading: totals cannot fall, the lead is the difference", () => {
+    // The 12 Dec figures, from the source line as it was live.
+    const was = (name: string) => Number(new RegExp(`${name} ([\\d,]+) \\(rank`).exec(SHIPPED_12_DEC.source)![1].replace(/,/g, ""));
+    for (const r of EAS_READING.african) expect(r.eas, r.name).toBeGreaterThanOrEqual(was(r.name));
     const [first, second] = EAS_READING.african;
-    expect(first.eas - was("Burna Boy")).toBe(356_000);
-    expect(second.eas - was("Wizkid")).toBe(299_000);
+    expect(first.eas - was("Burna Boy")).toBe(114_000);
+    expect(second.eas - was("Wizkid")).toBe(89_000);
     // The lead the note states is the two totals' difference, not a typed figure.
     const lead = first.eas - second.eas;
-    expect(lead).toBe(463_000);
+    expect(lead).toBe(488_000);
     expect(board.note).toContain(`to some ${lead.toLocaleString("en-US")} across`);
     expect(lead).toBeGreaterThan(was("Burna Boy") - was("Wizkid"));
   });
@@ -160,31 +180,31 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
   it("dates both leaders by one stamp, because the answer says 'both' are counted to it", () => {
     const [first, second] = EAS_READING.african;
     expect(first.stamped).toBe(second.stamped);
-    expect(EAS_STREAMS_COUNTED_TO).toBe("2026-12-10");
-    expect(answer).toContain("counted to 10 December 2026");
+    expect(EAS_STREAMS_COUNTED_TO).toBe("2026-12-21");
+    expect(answer).toContain("counted to 21 December 2026");
   });
 
   it("prints the top five at the board's precision", () => {
     expect(board.entries).toEqual([
-      { name: "Burna Boy", sub: "🇳🇬 Nigeria", value: "16.03M" },
-      { name: "Wizkid", sub: "🇳🇬 Nigeria", value: "15.57M" },
-      { name: "Asake", sub: "🇳🇬 Nigeria", value: "11.45M" },
-      { name: "Tems", sub: "🇳🇬 Nigeria", value: "11.36M" },
-      { name: "Rema", sub: "🇳🇬 Nigeria", value: "10.38M" },
+      { name: "Burna Boy", sub: "🇳🇬 Nigeria", value: "16.14M" },
+      { name: "Wizkid", sub: "🇳🇬 Nigeria", value: "15.65M" },
+      { name: "Asake", sub: "🇳🇬 Nigeria", value: "11.52M" },
+      { name: "Tems", sub: "🇳🇬 Nigeria", value: "11.45M" },
+      { name: "Rema", sub: "🇳🇬 Nigeria", value: "10.46M" },
     ]);
-    expect(answer).toContain("16.03M to Wizkid's 15.57M");
+    expect(answer).toContain("16.14M to Wizkid's 15.65M");
   });
 
-  it("the note states the 12 Dec lead and scope", () => {
+  it("the note states the 23 Dec lead and scope", () => {
     expect(board.note).toContain("his lead over Wizkid, now past 15 million equivalent album sales himself");
-    expect(board.note).toContain("to some 463,000 across the “Dai Dai” run");
-    expect(board.note).toContain("Asake is the third African artist on ChartMasters' 733-name board");
+    expect(board.note).toContain("to some 488,000 across the “Dai Dai” run");
+    expect(board.note).toContain("Asake is the third African artist on ChartMasters' 738-name board");
     // All five African artists on the board show, so the scope line says these
     // five are all of them (false on 8 Oct, 21 Oct and 4 Nov, when the board
     // had more African artists than it showed).
     expect(board.note).toContain("these five are the only artists from any African country on it");
     expect(board.note).not.toContain("below these");
-    expect(board.note).toContain("Colombia's Beéle, 11.47M, as Afrobeats");
+    expect(board.note).toContain("Colombia's Beéle, 11.53M, as Afrobeats");
     // On the 8 Oct board, not on the 21 Oct one or since.
     for (const gone of ["Davido", "Omah Lay", "Fireboy DML"]) {
       expect(board.note).not.toContain(gone);
@@ -194,29 +214,47 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
 
   it("the source line states the read, the ranks, the stamps, the method and the nationality rule", () => {
     const s = board.source;
-    expect(s).toContain("all 733 rows read 12 December 2026");
+    expect(s).toContain("all 738 rows read 23 December 2026");
     expect(s).toContain(
-      "Burna Boy 16,028,000 (rank 527), Wizkid 15,565,000 (rank 537), Asake 11,445,000 (rank 662), Tems 11,357,000 (rank 664), Rema 10,381,000 (rank 717).",
+      "Burna Boy 16,142,000 (rank 527), Wizkid 15,654,000 (rank 537), Asake 11,516,000 (rank 660), Tems 11,450,000 (rank 663), Rema 10,463,000 (rank 713).",
     );
     expect(s).not.toContain("The board's other African artists");
-    expect(s).toContain("Burna Boy's and Wizkid's streams are both stamped 10 December, a same-date pair");
-    expect(s).toContain("Asake's are stamped 18 September, so his figure trails his real total by some 83 days of streams");
+    expect(s).toContain("Burna Boy's and Wizkid's streams are both stamped 21 December, a same-date pair");
+    // Asake's stamp moved with everyone's on 23 Dec (18 Sep until 12 Dec), so nobody trails.
+    expect(s).not.toContain("trails his real total");
     expect(s).toContain("any of the five, so all five totals are streaming-only estimates");
-    expect(s).toContain("Akon (rank 501, 17,318,000) is on the board, but he is an American artist");
+    expect(s).toContain("Akon (rank 502, 17,409,000) is on the board, but he is an American artist");
+  });
+
+  it("negative control: the 12 Dec strings as they were live fail the same checks", () => {
+    expect(board.entries).not.toEqual(SHIPPED_12_DEC.entries);
+    expect(SHIPPED_12_DEC.entries).toHaveLength(5);
+    expect(SHIPPED_12_DEC.note).not.toContain("to some 488,000");
+    expect(SHIPPED_12_DEC.note).not.toContain("738-name board");
+    expect(SHIPPED_12_DEC.source).not.toContain("all 738 rows read 23 December 2026");
+    expect(SHIPPED_12_DEC.source).not.toContain("both stamped 21 December");
+    expect(SHIPPED_12_DEC.source).toContain("Asake's are stamped 18 September, so his figure trails his real total by some 83 days of streams");
+    expect(SHIPPED_12_DEC.source).not.toContain("Akon (rank 502, 17,409,000)");
+    expect(SHIPPED_12_DEC.answer).not.toContain("counted to 21 December 2026");
+    expect(SHIPPED_12_DEC.answer).not.toContain("16.14M to Wizkid's 15.65M");
+    // And the strings the code prints now are not the 12 Dec ones.
+    expect(board.note).not.toBe(SHIPPED_12_DEC.note);
+    expect(board.source).not.toBe(SHIPPED_12_DEC.source);
+    expect(answer).not.toBe(SHIPPED_12_DEC.answer);
   });
 
   it("negative control: the 4 Nov strings as they were live fail the same checks", () => {
     expect(board.entries).not.toEqual(SHIPPED_4_NOV.entries);
     expect(SHIPPED_4_NOV.entries).toHaveLength(3);
     expect(SHIPPED_4_NOV.note).toContain("with Rema below these three");
-    expect(SHIPPED_4_NOV.note).not.toContain("to some 463,000");
-    expect(SHIPPED_4_NOV.note).not.toContain("733-name board");
+    expect(SHIPPED_4_NOV.note).not.toContain("to some 488,000");
+    expect(SHIPPED_4_NOV.note).not.toContain("738-name board");
     expect(SHIPPED_4_NOV.note).not.toContain("these five are the only artists from any African country on it");
-    expect(SHIPPED_4_NOV.source).not.toContain("all 733 rows read 12 December 2026");
-    expect(SHIPPED_4_NOV.source).not.toContain("both stamped 10 December");
-    expect(SHIPPED_4_NOV.source).not.toContain("Akon (rank 501, 17,318,000)");
-    expect(SHIPPED_4_NOV.answer).not.toContain("counted to 10 December 2026");
-    expect(SHIPPED_4_NOV.answer).not.toContain("16.03M to Wizkid's 15.57M");
+    expect(SHIPPED_4_NOV.source).not.toContain("all 738 rows read 23 December 2026");
+    expect(SHIPPED_4_NOV.source).not.toContain("both stamped 21 December");
+    expect(SHIPPED_4_NOV.source).not.toContain("Akon (rank 502, 17,409,000)");
+    expect(SHIPPED_4_NOV.answer).not.toContain("counted to 21 December 2026");
+    expect(SHIPPED_4_NOV.answer).not.toContain("16.14M to Wizkid's 15.65M");
     // And the strings the code prints now are not the 4 Nov ones.
     expect(board.note).not.toBe(SHIPPED_4_NOV.note);
     expect(board.source).not.toBe(SHIPPED_4_NOV.source);
@@ -225,13 +263,13 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
 
   it("negative control: the 21 Oct strings as they were live fail the same checks", () => {
     expect(board.entries).not.toEqual(SHIPPED_21_OCT.entries);
-    expect(SHIPPED_21_OCT.note).not.toContain("to some 463,000");
-    expect(SHIPPED_21_OCT.note).not.toContain("733-name board");
-    expect(SHIPPED_21_OCT.source).not.toContain("all 733 rows read 12 December 2026");
-    expect(SHIPPED_21_OCT.source).not.toContain("both stamped 10 December");
-    expect(SHIPPED_21_OCT.source).not.toContain("Akon (rank 501, 17,318,000)");
-    expect(SHIPPED_21_OCT.answer).not.toContain("counted to 10 December 2026");
-    expect(SHIPPED_21_OCT.answer).not.toContain("16.03M to Wizkid's 15.57M");
+    expect(SHIPPED_21_OCT.note).not.toContain("to some 488,000");
+    expect(SHIPPED_21_OCT.note).not.toContain("738-name board");
+    expect(SHIPPED_21_OCT.source).not.toContain("all 738 rows read 23 December 2026");
+    expect(SHIPPED_21_OCT.source).not.toContain("both stamped 21 December");
+    expect(SHIPPED_21_OCT.source).not.toContain("Akon (rank 502, 17,409,000)");
+    expect(SHIPPED_21_OCT.answer).not.toContain("counted to 21 December 2026");
+    expect(SHIPPED_21_OCT.answer).not.toContain("16.14M to Wizkid's 15.65M");
     // And the strings the code prints now are not the 21 Oct ones.
     expect(board.note).not.toBe(SHIPPED_21_OCT.note);
     expect(board.source).not.toBe(SHIPPED_21_OCT.source);
@@ -240,14 +278,14 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
 
   it("negative control: the 8 Oct strings as they were live fail the same checks", () => {
     expect(board.entries).not.toEqual(SHIPPED_8_OCT.entries);
-    expect(SHIPPED_8_OCT.note).not.toContain("to some 463,000");
-    expect(SHIPPED_8_OCT.note).not.toContain("733-name board");
+    expect(SHIPPED_8_OCT.note).not.toContain("to some 488,000");
+    expect(SHIPPED_8_OCT.note).not.toContain("738-name board");
     expect(SHIPPED_8_OCT.note).toContain("Fireboy DML");
-    expect(SHIPPED_8_OCT.source).not.toContain("all 733 rows read 12 December 2026");
-    expect(SHIPPED_8_OCT.source).not.toContain("both stamped 10 December");
-    expect(SHIPPED_8_OCT.source).not.toContain("Akon (rank 501, 17,318,000)");
-    expect(SHIPPED_8_OCT.answer).not.toContain("counted to 10 December 2026");
-    expect(SHIPPED_8_OCT.answer).not.toContain("16.03M to Wizkid's 15.57M");
+    expect(SHIPPED_8_OCT.source).not.toContain("all 738 rows read 23 December 2026");
+    expect(SHIPPED_8_OCT.source).not.toContain("both stamped 21 December");
+    expect(SHIPPED_8_OCT.source).not.toContain("Akon (rank 502, 17,409,000)");
+    expect(SHIPPED_8_OCT.answer).not.toContain("counted to 21 December 2026");
+    expect(SHIPPED_8_OCT.answer).not.toContain("16.14M to Wizkid's 15.65M");
     // And the strings the code prints now are not the 8 Oct ones.
     expect(board.note).not.toBe(SHIPPED_8_OCT.note);
     expect(board.source).not.toBe(SHIPPED_8_OCT.source);
@@ -255,12 +293,12 @@ describe("best-selling board: the 12 Dec 2026 reading", () => {
   });
 
   it("negative control: the 30 Sep note and source as shipped fail the same checks", () => {
-    expect(SHIPPED_30_SEP.note).not.toContain("to some 463,000");
-    expect(SHIPPED_30_SEP.note).not.toContain("733-name board");
+    expect(SHIPPED_30_SEP.note).not.toContain("to some 488,000");
+    expect(SHIPPED_30_SEP.note).not.toContain("738-name board");
     expect(SHIPPED_30_SEP.note).toContain("the only artists from any African country");
-    expect(SHIPPED_30_SEP.source).not.toContain("all 733 rows read 12 December 2026");
-    expect(SHIPPED_30_SEP.source).not.toContain("both stamped 10 December");
-    expect(SHIPPED_30_SEP.source).not.toContain("Akon (rank 501, 17,318,000)");
+    expect(SHIPPED_30_SEP.source).not.toContain("all 738 rows read 23 December 2026");
+    expect(SHIPPED_30_SEP.source).not.toContain("both stamped 21 December");
+    expect(SHIPPED_30_SEP.source).not.toContain("Akon (rank 502, 17,409,000)");
   });
 });
 
@@ -315,7 +353,8 @@ describe("the 8 Oct 2026 feed entry quotes the 8 Oct reading", () => {
 
 describe("the 12 Dec 2026 feed entry quotes the 12 Dec reading", () => {
   const entry = updates.find((x) => x.date === "2026-12-12" && /^Past 16 million/.test(x.text));
-  const [first, second] = EAS_READING.african;
+  // The 12 Dec reading, typed: the entry is a dated snapshot and keeps its own figures whatever the board says later.
+  const [first, second] = [{ eas: 16_028_000 }, { eas: 15_565_000 }];
   const n = (v: number) => v.toLocaleString("en-US");
   // Typed in the entry (a dated snapshot), checked against the reading here.
   const checks = (text: string) => [
@@ -330,6 +369,7 @@ describe("the 12 Dec 2026 feed entry quotes the 12 Dec reading", () => {
     expect(entry!.href).toBe("/records/africas-biggest");
     expect(first.eas).toBeGreaterThan(16_000_000);
     expect(SHIPPED_4_NOV.source).toContain("Burna Boy 15,672,000");
+    expect(SHIPPED_12_DEC.source).toContain(`Burna Boy ${n(first.eas)} (rank 527), Wizkid ${n(second.eas)} (rank 537)`);
     expect(checks(entry!.text)).toEqual([true, true, true, true]);
   });
 

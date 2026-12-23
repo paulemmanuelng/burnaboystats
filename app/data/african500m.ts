@@ -270,7 +270,9 @@ export interface Standing500 {
   rank: number;
 }
 
-const roleOf = (artist: Roster500Artist, song: Counted500): Pick<Song500, "role" | "roleFrom"> => {
+/** How a song is filed for an artist: the roster's filing (ChartMasters' rule), else kworb's mark.
+ *  Exported for the Africa's Biggest feed's own-song leaderboard, which reads the same filing. */
+export const roleOf = (artist: Roster500Artist, song: Counted500): Pick<Song500, "role" | "roleFrom"> => {
   // Filed under its own title, or under a copy's (oneRecording500 keeps the
   // higher row, which may not be the title the roster files).
   const filed = [song.title, ...(song.copies ?? []).map((c) => c.title)]
