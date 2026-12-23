@@ -15,6 +15,8 @@ import { FEED_SCHEMAS, schemaErrors } from "../app/lib/boardFeeds/schema";
 import { afrobeatsArtists } from "../app/data/afrobeats";
 import { SPOTIFY_TOP_ARTISTS_DAILY, statBoxes } from "../app/data/africasBiggest";
 import { FIRST_WEEK_READING, YOUTUBE_AUDIENCE_READING } from "../app/data/africasBiggestReadings";
+import { hot100Artists } from "../app/data/hot100Weeks";
+import { roleOf, roster500, snapshot500, streams500, THRESHOLD_500M } from "../app/data/african500m";
 
 const res = GET();
 const body = (await res.json()) as { endpoint: string; dataAsOf: string; data: AfricasBiggestData };
@@ -43,13 +45,13 @@ describe("Africa's Biggest feed: the envelope", () => {
 });
 
 describe("Africa's Biggest feed: the leaderboards", () => {
-  it("holds twenty in six groups, in the page's order", () => {
+  it("holds twenty-three in six groups, in the page's order", () => {
     expect(d.groups.map((g) => g.id)).toEqual(AB_GROUPS.map((g) => g.id));
     expect(d.groups.map((g) => g.name)).toEqual(["Billboard", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales"]);
-    expect(boards.length).toBe(20);
-    expect(d.figures.leaderboards).toBe(20);
-    expect(new Set(boards.map((b) => b.id)).size).toBe(20);
-    expect(d.groups.map((g) => g.boards.length)).toEqual([4, 9, 4, 1, 1, 1]);
+    expect(boards.length).toBe(23);
+    expect(d.figures.leaderboards).toBe(23);
+    expect(new Set(boards.map((b) => b.id)).size).toBe(23);
+    expect(d.groups.map((g) => g.boards.length)).toEqual([6, 10, 4, 1, 1, 1]);
   });
 
   it("leaves out the world's leaderboards and the one that counts Nigerian artists only", () => {
@@ -163,6 +165,72 @@ describe("Africa's Biggest feed: the readings of its own", () => {
     expect(b.rows.length).toBe(10);
     expect(new Set(b.rows.map((r) => r.name)).size).toBe(10);
     expect(b.rows[0].line).toMatch(/^featured on “One Dance”/);
+  });
+});
+
+describe("Africa's Biggest feed: the three added 23 Dec 2026, from rows the feed already reads", () => {
+  const hot100 = (name: string) => hot100Artists.find((a) => a.name === name)!;
+
+  it("counts top 10s on the Hot 100 off the Billboard rows of the weeks leaderboard, a song for every artist it credits", () => {
+    const b = board("most-hot-100-top-10s");
+    expect([b.group, b.title, b.source, b.date]).toEqual(["billboard", "Most top 10s on the Billboard Hot 100", board("most-hot-100-weeks").source, board("most-hot-100-weeks").date]);
+    expect(b.rows.map((r) => [r.name, r.value, r.rank])).toEqual([
+      ["Wizkid", "2", 1],
+      ["Tems", "2", 1],
+      ["Hugh Masekela", "1", 3],
+      ["Rema", "1", 3],
+      ["Tyla", "1", 3],
+    ]);
+    for (const r of b.rows) expect(r.amount, r.name).toBe(hot100(r.name).songs.filter((s) => s.peak <= 10).length);
+    // Everyone else on the Hot 100 rows has none: the five are every African artist with a top 10.
+    expect(hot100Artists.filter((a) => a.songs.some((s) => s.peak <= 10)).length).toBe(5);
+    expect(b.rows[1].line).toBe("“Essence” (with Wizkid & Justin Bieber) · “Wait for U” (with Future & Drake)");
+  });
+
+  it("gives each artist one row on the longest run: the song that stayed longest", () => {
+    const b = board("hot-100-longest-run");
+    expect(b.rows.map((r) => [r.name, r.value, r.line])).toEqual([
+      ["Rema", "57 weeks", "“Calm Down” (with Selena Gomez)"],
+      ["Tems", "41 weeks", "“Wait for U” (with Future & Drake)"],
+      ["Wizkid", "36 weeks", "“One Dance” (with Drake & Kyla)"],
+      ["CKay", "29 weeks", "“love nwantiti (ah ah ah)”"],
+      ["Tyla", "29 weeks", "“Water”"],
+    ]);
+    for (const r of b.rows) expect(r.amount, r.name).toBe(Math.max(...hot100(r.name).songs.map((s) => s.weeks)));
+    // Sixth is Burna Boy's 26 weeks: no African song outside the five has run longer.
+    const longest = hot100Artists.map((a) => Math.max(0, ...a.songs.map((s) => s.weeks))).sort((x, y) => y - x);
+    expect(longest.slice(0, 6)).toEqual([57, 41, 36, 29, 29, 26]);
+  });
+
+  it("gives each artist one row on the most streamed own song: features left out, filed as the 500M board files them", () => {
+    const b = board("most-streamed-own-song");
+    expect([b.group, b.source]).toEqual(["spotify-streams", "kworb"]);
+    // Worked out again here from the same kworb pages and the same filing.
+    const want = roster500.artists
+      .flatMap((a) => {
+        const own = (snapshot500.pages[a.spotifyId]?.songs ?? []).filter((s) => roleOf(a, s).role === "lead");
+        return own.length ? [{ name: a.name, streams: Math.max(...own.map((s) => s.streams)) }] : [];
+      })
+      .sort((x, y) => y.streams - x.streams)
+      .slice(0, 10);
+    expect(b.rows.map((r) => [r.name, r.value])).toEqual(want.map((w) => [w.name, streams500(w.streams)]));
+    // Complete: every row is past 500 million, above which the roster holds every African artist's songs.
+    expect(want.at(-1)!.streams).toBeGreaterThanOrEqual(THRESHOLD_500M);
+    expect(b.rows.slice(0, 3).map((r) => [r.name, r.line])).toEqual([
+      ["Rema", "“Calm Down” (with Selena Gomez)"],
+      ["Tyla", "“Water”"],
+      ["Tems", "“Wait for U” (with Future & Drake)"],
+    ]);
+    for (const r of b.rows) expect(r.line ?? "", r.name).not.toMatch(/^featured on|feat\./);
+    // Their biggest songs are features ("One Dance", "Waka Waka"), and nothing of their own is in the ten.
+    expect(b.rows.some((r) => r.name === "Wizkid" || r.name === "Freshlyground")).toBe(false);
+  });
+
+  it("adds Rema to the answer, for the longest run, and shows the shared top 10s in the table only", () => {
+    expect(d.answer.text).toContain("Rema has had the longest run on the Billboard Hot 100");
+    const top10s = d.measures.find((m) => m.board === "most-hot-100-top-10s")!;
+    expect([top10s.leader, top10s.figure]).toEqual(["Wizkid and Tems", "2"]);
+    expect(d.measures.find((m) => m.board === "most-streamed-own-song")?.leader).toBe("Rema");
   });
 });
 

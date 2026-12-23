@@ -598,12 +598,15 @@ describe("the board is on /records/africas-biggest and nowhere else", () => {
 
   it("only Africa's Biggest reads the data", () => {
     // Every file under app/ that imports the module. A second page importing it
-    // is a second home for the board, which Paul ruled out on 27 Sep 2026.
+    // is a second home for the board, which Paul ruled out on 27 Sep 2026. The
+    // feed FaveIQ's Africa's Biggest page reads is this same board's own: from
+    // 23 Dec 2026 its two Hot 100 leaderboards (most top 10s, longest run) are
+    // worked out from these rows.
     const importers = execSync('grep -rlE "from \\"[./]+(data/)?hot100Weeks\\"" app', { encoding: "utf8" })
       .trim()
       .split("\n")
       .sort();
-    expect(importers).toEqual(["app/data/africasBiggest.ts", "app/records/africas-biggest/page.tsx"]);
+    expect(importers).toEqual(["app/data/africasBiggest.ts", "app/lib/boardFeeds/africasBiggest.ts", "app/records/africas-biggest/page.tsx"]);
   });
 });
 

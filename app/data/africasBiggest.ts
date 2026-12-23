@@ -429,21 +429,22 @@ interface EasRow {
   streamingOnly: boolean;
 }
 export const EAS_READING = {
-  readOn: "2026-12-12",
-  boardSize: 733,
+  /** Re-read 23 Dec 2026 (Paul: "also update eas from chartmaster"); docs/sourcing/eas-board-2026-12-23.md. */
+  readOn: "2026-12-23",
+  boardSize: 738,
   /** Paul, 12 Dec 2026: "also update eas units top 5". */
   shown: 5,
   african: [
-    { name: "Burna Boy", country: "Nigeria", flag: "🇳🇬", eas: 16_028_000, rank: 527, stamped: "2026-12-10", streamingOnly: true },
-    { name: "Wizkid", country: "Nigeria", flag: "🇳🇬", eas: 15_565_000, rank: 537, stamped: "2026-12-10", streamingOnly: true },
-    { name: "Asake", country: "Nigeria", flag: "🇳🇬", eas: 11_445_000, rank: 662, stamped: "2026-09-18", streamingOnly: true },
-    { name: "Tems", country: "Nigeria", flag: "🇳🇬", eas: 11_357_000, rank: 664, stamped: "2026-12-10", streamingOnly: true },
-    { name: "Rema", country: "Nigeria", flag: "🇳🇬", eas: 10_381_000, rank: 717, stamped: "2026-12-10", streamingOnly: true },
+    { name: "Burna Boy", country: "Nigeria", flag: "🇳🇬", eas: 16_142_000, rank: 527, stamped: "2026-12-21", streamingOnly: true },
+    { name: "Wizkid", country: "Nigeria", flag: "🇳🇬", eas: 15_654_000, rank: 537, stamped: "2026-12-21", streamingOnly: true },
+    { name: "Asake", country: "Nigeria", flag: "🇳🇬", eas: 11_516_000, rank: 660, stamped: "2026-12-21", streamingOnly: true },
+    { name: "Tems", country: "Nigeria", flag: "🇳🇬", eas: 11_450_000, rank: 663, stamped: "2026-12-21", streamingOnly: true },
+    { name: "Rema", country: "Nigeria", flag: "🇳🇬", eas: 10_463_000, rank: 713, stamped: "2026-12-21", streamingOnly: true },
   ] as EasRow[],
   /** On the board above Burna Boy, and American: ChartMasters tags him United States. */
-  akon: { rank: 501, eas: 17_318_000 },
+  akon: { rank: 502, eas: 17_409_000 },
   /** Tagged Afrobeats by the board, and Colombian. */
-  afrobeatsTagged: { name: "Beéle", country: "Colombia", eas: 11_466_000 },
+  afrobeatsTagged: { name: "Beéle", country: "Colombia", eas: 11_528_000 },
 };
 
 /**
@@ -1323,20 +1324,22 @@ export const statBoxes: LeaderboardBox[] = [
     /* Re-reading this board (moved out of the public source line on 1 Oct 2026,
        live debug: these were instructions to whoever re-reads the data, and
        the dropdown printed them to visitors).
-       - How it is read (8 Oct 2026, again 21 Oct, 4 Nov and 12 Dec): the page's table is the
+       - How it is read (8 Oct 2026, again 21 Oct, 4 Nov, 12 Dec and 23 Dec): the page's table is the
          chartmasters-data-table plugin (data-table="artist_top_cspc",
          server-side, 25 rows a page). Page it the way the page's own script
          does, POST /wp-admin/admin-ajax.php with action=cm_data_table and
          table=artist_top_cspc, and read every page: on 8 Oct, 41 pages, every
          response reporting total 1014; on 21 Oct, 29 pages, every response
          reporting total 706; on 4 Nov, 29 pages, every response reporting
-         total 708; on 12 Dec, 30 pages, every response reporting total 733.
+         total 708; on 12 Dec, 30 pages, every response reporting total 733;
+         on 23 Dec, 30 pages, every response reporting total 738.
          robots.txt allows that path for "*".
          The 25 Sep Wayback snapshot carries the same table (695 rows).
          Sourcing note for the 21 Oct read:
          docs/sourcing/eas-board-2026-10-21.md; for the 4 Nov read,
          docs/sourcing/BOARD-READINGS-2026-11-04.md; for the 12 Dec read,
-         docs/sourcing/eas-board-2026-12-12.md.
+         docs/sourcing/eas-board-2026-12-12.md; for the 23 Dec read,
+         docs/sourcing/eas-board-2026-12-23.md.
        - Read the rank from the g# column, not the # column. The leading # is a
          client-side row counter that resets to 1 under any search or filter,
          so a re-read that searches for a name and copies the first number will

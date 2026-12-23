@@ -27,7 +27,8 @@ import {
   type LeaderboardBox,
   type RankEntry,
 } from "../../data/africasBiggest";
-import { roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
+import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
+import { HOT100_COUNTRIES, coCreditsOf, hot100Artists, peakReachedOn, shortTitle, type Hot100Artist, type Hot100Song } from "../../data/hot100Weeks";
 import {
   FIRST_WEEK_READING,
   ONE_DANCE_2016_DAYS_AT_NO1,
@@ -315,6 +316,20 @@ const SPECS: Readonly<Record<string, Spec>> = {
     counts: "The weeks of every song, added up",
     words: "weeks on the Billboard Hot 100",
   },
+  "most-hot-100-top-10s": {
+    group: "billboard",
+    title: "Most top 10s on the Billboard Hot 100",
+    counts: "Songs by or with the artist that reached the top ten",
+    words: "top 10s on the Billboard Hot 100",
+    note: "A song counts for every artist it credits.",
+  },
+  "hot-100-longest-run": {
+    group: "billboard",
+    title: "Longest run on the Billboard Hot 100",
+    counts: "The most weeks one song by or with the artist has spent on the chart",
+    words: "weeks on the Billboard Hot 100 with one song",
+    note: "One row for each artist: the song that stayed longest.",
+  },
   "most-streamed-every-song": {
     group: "spotify-streams",
     title: "Most streamed artists",
@@ -335,6 +350,13 @@ const SPECS: Readonly<Record<string, Spec>> = {
     counts: "The artist’s biggest song on Spotify, lead or featured",
     words: "streams on one song on Spotify",
     note: "One row for each artist: the biggest song they are on.",
+  },
+  "most-streamed-own-song": {
+    group: "spotify-streams",
+    title: "Most streamed song, own songs",
+    counts: "The artist’s biggest song on Spotify where they lead",
+    words: "streams on one song of their own on Spotify",
+    note: "A song is the artist’s own when it is on one of their own releases or they are billed first, ChartMasters’ rule.",
   },
   "most-streamed-african-artist": {
     group: "spotify-streams",
@@ -482,6 +504,9 @@ const SONG_LINES: Readonly<Record<string, string>> = {
   "3XyCSaEvFQeflTqlF8FAjL": "featured on “Waka Waka (This Time for Africa)” (Shakira)",
   "6a9Z1jUms915w4O7N1PxjY": "“Santa” (with Rvssian & Rauw Alejandro)",
   "6KFWubocLBhrLs31RpEdR9": "featured on “Location” (Dave)",
+  "0kosUz0jePvjiz4ctmR6wL": "“Dai Dai” (with Shakira)",
+  "0ABKtkw5dRWJwHH5Q3dbws": "“Sad Girlz Luv Money” remix (with Kali Uchis & Moliy)",
+  "1FwdSer9A8vAi4BV3MJutu": "“Jerusalema” (with Nomcebo Zikode)",
 };
 
 /** Each artist's biggest song on Spotify, from kworb's pages the 500M board reads. */
@@ -502,6 +527,74 @@ function songsBoard(): AbBoard {
   const rows = ranked(best.map((x) => ({ name: x.a.name, flag: x.a.flag, line: line(x), value: streams500(x.song.streams) })));
   const day = best.reduce((d, x) => (x.updated > d ? x.updated : d), "");
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: "kworb", date: readOn(day), rows, years: null };
+}
+
+/** Each artist's biggest song of their own on Spotify: the most streamed song
+ *  leaderboard with features left out, each song filed as the 500M board's
+ *  roster files it (ChartMasters' rule), else by kworb's mark. One of three
+ *  leaderboards added 23 Dec 2026 (Paul: "we need more leaderboards"), each
+ *  built from rows the feed already reads. */
+function ownSongBoard(): AbBoard {
+  const id = "most-streamed-own-song";
+  const spec = SPECS[id];
+  const best = roster500.artists
+    .map((a) => {
+      const page = snapshot500.pages[a.spotifyId];
+      const own = (page?.songs ?? []).filter((s) => roleOf(a, s).role === "lead");
+      const song = own.length ? own.reduce((x, y) => (y.streams > x.streams ? y : x)) : undefined;
+      return song && page ? { a, song, updated: page.updated } : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .sort((x, y) => y.song.streams - x.song.streams)
+    .slice(0, SHOWN.songs);
+  const rows = ranked(best.map((x) => ({ name: x.a.name, flag: x.a.flag, line: SONG_LINES[x.song.id] ?? `“${songTitle500(x.song.title)}”`, value: streams500(x.song.streams) })));
+  const day = best.reduce((d, x) => (x.updated > d ? x.updated : d), "");
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: "kworb", date: readOn(day), rows, years: null };
+}
+
+/** The acts the Hot 100 leaderboards read: every one with a readable chart history. */
+const hot100Acts = (): Hot100Artist[] => hot100Artists.filter((a) => a.read !== "unreadable" && a.songs.length > 0);
+
+/** "“Calm Down” (with Selena Gomez)": a Hot 100 song as the lines spell it,
+ *  with the other acts its Billboard credit names. */
+function hot100Line(s: Hot100Song, name: string): string {
+  const others = coCreditsOf(s, name);
+  const amp = others.length <= 1 ? others.join("") : `${others.slice(0, -1).join(", ")} & ${others[others.length - 1]}`;
+  return spelledSong(curly(`“${shortTitle(s.title)}”${others.length ? ` (with ${amp})` : ""}`));
+}
+
+/** Down to fifth place, every artist tied at fifth included. */
+const toFifth = (rows: AbRow[]): AbRow[] => rows.filter((r) => r.rank <= SHOWN.list);
+
+/** Songs by or with the artist that reached the Hot 100's top ten, from the
+ *  Billboard rows of "Most weeks on the Billboard Hot 100". Level counts are
+ *  listed in the order the artists first reached the top ten. Added 23 Dec 2026. */
+function hot100TopTensBoard(): AbBoard {
+  const id = "most-hot-100-top-10s";
+  const spec = SPECS[id];
+  const weeks = fromBox("most-hot-100-weeks");
+  const all = hot100Acts()
+    .map((a) => ({ a, songs: a.songs.filter((s) => s.peak <= 10).sort((x, y) => peakReachedOn(x).localeCompare(peakReachedOn(y))) }))
+    .filter((x) => x.songs.length > 0)
+    .sort((x, y) => y.songs.length - x.songs.length || peakReachedOn(x.songs[0]).localeCompare(peakReachedOn(y.songs[0])) || x.a.name.localeCompare(y.a.name));
+  const rows = toFifth(
+    ranked(all.map((x) => ({ name: x.a.name, flag: HOT100_COUNTRIES[x.a.country].flag, line: x.songs.map((s) => hot100Line(s, x.a.name)).join(" · "), value: `${x.songs.length}` }))),
+  );
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: weeks.source, date: weeks.date, rows, years: null };
+}
+
+/** Each artist's longest stay on the Hot 100 with one song, from the same
+ *  Billboard rows; a level run is listed by the song that debuted first.
+ *  Added 23 Dec 2026. */
+function hot100LongestRunBoard(): AbBoard {
+  const id = "hot-100-longest-run";
+  const spec = SPECS[id];
+  const weeks = fromBox("most-hot-100-weeks");
+  const all = hot100Acts()
+    .map((a) => ({ a, s: [...a.songs].sort((x, y) => y.weeks - x.weeks || x.debut.localeCompare(y.debut))[0] }))
+    .sort((x, y) => y.s.weeks - x.s.weeks || x.s.debut.localeCompare(y.s.debut) || x.a.name.localeCompare(y.a.name));
+  const rows = toFifth(ranked(all.map((x) => ({ name: x.a.name, flag: HOT100_COUNTRIES[x.a.country].flag, line: hot100Line(x.s, x.a.name), value: `${x.s.weeks} weeks` }))));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: weeks.source, date: weeks.date, rows, years: null };
 }
 
 /** The biggest first weeks, as HypeTribe reports them. */
@@ -551,16 +644,20 @@ function audienceBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
 }
 
-/** All twenty, in the page's order. An empty leaderboard is left out. */
+/** All twenty-three, in the page's order (three added 23 Dec 2026, on Paul's
+ *  word: "we need more leaderboards"). An empty leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
     fromBox("billboard-global-200-peak"),
     fromBox("billboard-hot-100-peak"),
     fromBox("most-hot-100-entries"),
     fromBox("most-hot-100-weeks"),
+    hot100TopTensBoard(),
+    hot100LongestRunBoard(),
     streamsBoard("most-streamed-every-song"),
     streamsBoard("most-streamed-own-songs"),
     songsBoard(),
+    ownSongBoard(),
     fromBox("most-streamed-african-artist"),
     fromBox("monthly-listeners-peak"),
     firstWeekBoard(),
@@ -587,9 +684,12 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "billboard-hot-100-peak", measure: "Highest on the Billboard Hot 100", phrase: "has gone highest on the Billboard Hot 100" },
   { id: "most-hot-100-entries", measure: "Most songs on the Billboard Hot 100", phrase: "has the most songs on the Billboard Hot 100" },
   { id: "most-hot-100-weeks", measure: "Most weeks on the Billboard Hot 100", phrase: "has the most weeks on the Hot 100" },
+  { id: "most-hot-100-top-10s", measure: "Most top 10s on the Billboard Hot 100", phrase: "has the most top 10s on the Billboard Hot 100" },
+  { id: "hot-100-longest-run", measure: "Longest run on the Billboard Hot 100", phrase: "has had the longest run on the Billboard Hot 100" },
   { id: "most-streamed-every-song", measure: "Most Spotify streams, every song", phrase: "has the most Spotify streams" },
   { id: "most-streamed-own-songs", measure: "Most Spotify streams, own songs", phrase: "has the most Spotify streams as a lead artist" },
   { id: "most-streamed-song", measure: "Most streamed song on Spotify", phrase: "is on the most streamed song on Spotify" },
+  { id: "most-streamed-own-song", measure: "Most streamed song of their own", phrase: "has the most streamed song of their own" },
   { id: "most-streamed-african-artist", measure: "Most Spotify streams in {year}", phrase: "had the most Spotify streams in {year}" },
   { id: "monthly-listeners-peak", measure: "Most monthly listeners at their peak", phrase: "has had the most monthly listeners on Spotify" },
   { id: "biggest-spotify-debut", measure: "Biggest first week for an album", phrase: "has the biggest first week for an album" },

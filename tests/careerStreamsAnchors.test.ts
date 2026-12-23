@@ -14,9 +14,12 @@ const remaRow = { spotify: rema.spotify, total: 7_123_646_346, through: "2026-12
 // Burna Boy's Career Records joined the board the same day (Paul: "research burna boy and get his
 // career page up"), read on kworb like those 14 until his ChartMasters page is read.
 // A reading goes into careerStreamsAnchors.json, and its artist comes off this list.
+// Oxlade stays on kworb: on 23 Dec 2026 his ChartMasters page, though stamped
+// through 21 December like every other, showed no weekly figure and 0 daily
+// streams on every song, and a total 310,521,854 below kworb's: its figures
+// had not been refreshed, so they are not his total.
 const ON_KWORB_FOR_NOW = [
-  "adekunle-gold", "amaarae", "black-sherif", "bnxn", "burna-boy", "ckay", "kizz-daniel", "moliy",
-  "mr-eazi", "odumodublvck", "olamide", "oxlade", "ruger", "tiwa-savage", "victony",
+  "adekunle-gold", "amaarae", "burna-boy", "moliy", "odumodublvck", "oxlade",
 ];
 
 describe("career streams: ChartMasters' count", () => {
