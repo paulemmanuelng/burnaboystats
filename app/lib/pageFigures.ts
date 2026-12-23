@@ -15,7 +15,7 @@ import { answersFor, measuresOf, pairSideOf } from "./pairFaqs";
  * - no sentence: words are dated by app/data/pageWordsOn.ts;
  * - no date: a register read that finds nothing changes no page;
  * - no count of the whole board ("the other eighteen", "30 countries checked"):
- *   one new country would date every comparison;
+ *   one new country would date all 190 comparisons;
  * - no picture and no link;
  * - NOTHING THE STATS ROBOT WRITES: streams, listeners, live chart rows. It
  *   runs this suite four times a day before it publishes, and a figure it
