@@ -1,6 +1,6 @@
 # The Board research: chart rows, 23 Dec 2026
 
-**Read:** the national charts' own pages, issue by issue, and the national chart sites of the Hung Medien group, for every artist on the Board, on 22 December 2026 (Burna Boy's own section is at the end). A row is here only where the page was opened and showed the song, the artist and the peak.
+**Read:** the national charts' own pages, issue by issue, and the national chart sites of the Hung Medien group, for every artist on the Board, on 22 December 2026 (Burna Boy's own section is at the end). The Dutch places were read again on 23 December 2026, on the Swiss site of the same group, whose song pages print every country's peak. A row is here only where the page was opened and showed the song, the artist and the peak.
 
 **Rules:** those of every sweep before it: one entry per country per release, on the country's principal national singles or albums chart; a peak is changed only where the chart shows a better one.
 

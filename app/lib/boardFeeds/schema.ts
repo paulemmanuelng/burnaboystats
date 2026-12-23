@@ -304,6 +304,8 @@ const chartsData = obj({
   stats: bb(obj({ entries: int, no1s: int, territories: int, releases: int, globalLines: int, territoryNote: str })),
   sourceClause: bb(obj({ long: str, short: str })),
   chartSweep: dated,
+  // chartsReadOn: the day of an artist who joined after that sweep (23 Dec 2026).
+  chartsReadOn: dated,
   ledes: bb(obj({ phone: str, desktop: str })),
   sourceNote: bb(str),
   liveHref: nullable(str),
@@ -311,7 +313,7 @@ const chartsData = obj({
   seo: bb(seo),
   share: bb(obj({ bestPeaks: arr(obj({ c: str, flag: str, name: str, peak: int })) })),
   lastModified: day,
-});
+}, ["chartsReadOn"]);
 
 // ── 4.5 Artist · Live ───────────────────────────────────────────────────────
 

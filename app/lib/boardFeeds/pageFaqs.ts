@@ -18,9 +18,9 @@
  * pages redirect there, and Burna Boy's own pages here ask nothing.
  */
 
-import { AFROBEATS_LAST_CHART_SWEEP, AFROBEATS_LAST_FULL_SWEEP } from "../../data/afrobeats";
+import { AFROBEATS_LAST_FULL_SWEEP } from "../../data/afrobeats";
 import { serviceOf, type LiveBoard } from "../../data/liveBoards";
-import { BOARD_FULL_SWEEP_LONG, rereadClause } from "../boardCadence";
+import { BOARD_FULL_SWEEP_LONG, chartsRead, rereadClause } from "../boardCadence";
 import type { Faq } from "../boardFaqs";
 import { rankRows, type HubRow, type HubSortKey } from "../hubTable";
 import { liveTitleRows, onWorldwideChart, reachOf } from "../liveChartMeta";
@@ -196,7 +196,7 @@ function highestPosition(a: BoardArtist, x: BoardArtist): string {
 
   return (
     `${owner(a.name)} highest official chart position is No. ${best}, reached ${reached}.${releases}${travelled}` +
-    ` The Afrobeats Board's charts were last re-read in its chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}.`
+    ` ${chartsRead(a)}`
   );
 }
 

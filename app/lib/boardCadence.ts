@@ -1,5 +1,11 @@
 import { CERTS_LAST_FULL_SWEEP, CERTS_VERIFIED_ON, TARGETED_REGISTER_READS } from "../data/certifications";
-import { AFROBEATS_JOINED_SINCE_SWEEP, AFROBEATS_LAST_FULL_SWEEP, lastVerifiedOn, registersReadOn } from "../data/afrobeats";
+import {
+  AFROBEATS_JOINED_SINCE_SWEEP,
+  AFROBEATS_LAST_CHART_SWEEP,
+  AFROBEATS_LAST_FULL_SWEEP,
+  lastVerifiedOn,
+  registersReadOn,
+} from "../data/afrobeats";
 import { owner } from "./plural";
 
 const longDay = (iso: string) =>
@@ -79,6 +85,22 @@ const FULL_SWEEP = `the last full board sweep re-read every register on ${longDa
  *  Burna Boy's own day in the head-to-head note. */
 export const everyRegisterRead = (a: Read) =>
   joinedOn(a) ? `every register was read for ${a.name} on ${longDay(joinedOn(a))}` : FULL_SWEEP;
+
+/** The day the chart rows of an artist who joined after the board's chart sweep
+ *  were read, or nothing: the sweep's day is true of everyone else only. */
+export const chartsJoinedOn = (a: { slug: string }): string | undefined => {
+  const day = AFROBEATS_JOINED_SINCE_SWEEP[a.slug];
+  return day && day > AFROBEATS_LAST_CHART_SWEEP ? day : undefined;
+};
+
+/** When this artist's chart rows were read, as the sentence that closes an
+ *  answer about them (23 Dec 2026). */
+export function chartsRead(a: Read): string {
+  const day = chartsJoinedOn(a);
+  return day
+    ? `${owner(a.name)} charts were read on ${longDay(day)}.`
+    : `The Afrobeats Board's charts were last re-read in its chart sweep of ${longDay(AFROBEATS_LAST_CHART_SWEEP)}.`;
+}
 
 /** The head-to-head note of two board artists. The full sweep's day is true of
  *  the artists who were on the board that day; one who joined since has a day of
