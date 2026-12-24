@@ -28,6 +28,8 @@ import {
   type RankEntry,
 } from "../../data/africasBiggest";
 import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
+import { AWARD_SHOWS, AWARD_WINS_READ_ON, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
+import { careerFor } from "../../data/careers";
 import { HOT100_COUNTRIES, coCreditsOf, hot100Artists, peakReachedOn, shortTitle, type Hot100Artist, type Hot100Song } from "../../data/hot100Weeks";
 import {
   FIRST_WEEK_READING,
@@ -107,6 +109,7 @@ export const AB_GROUPS = [
   { id: "youtube", name: "YouTube" },
   { id: "apple-music", name: "Apple Music" },
   { id: "sales", name: "Sales" },
+  { id: "awards", name: "Awards" },
 ] as const;
 export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
 
@@ -443,6 +446,33 @@ const SPECS: Readonly<Record<string, Spec>> = {
     words: "sales",
     note: "ChartMasters turns albums, downloads and streams into one figure.",
   },
+  "most-vma-wins": {
+    group: "awards",
+    title: "Most MTV Video Music Awards",
+    counts: "Every MTV Video Music Award won, in any category",
+    words: "MTV Video Music Awards",
+    note: "A video award counts for each artist the show credits on the video.",
+  },
+  "most-ama-wins": {
+    group: "awards",
+    title: "Most American Music Awards",
+    counts: "Every American Music Award won, in any category",
+    words: "American Music Awards",
+  },
+  "most-ema-wins": {
+    group: "awards",
+    title: "Most MTV Europe Music Awards",
+    counts: "Every MTV Europe Music Award won, regional awards included",
+    words: "MTV Europe Music Awards",
+    note: "Best African Act, Best Middle East Act and the 2015–17 Best Worldwide Act winners by region count.",
+  },
+  "most-afrima-wins": {
+    group: "awards",
+    title: "Most All Africa Music Awards",
+    counts: "Every All Africa Music Award (AFRIMA) won, in any category",
+    words: "All Africa Music Awards",
+    note: "A video award counts for each artist the show credits on the video.",
+  },
 };
 
 /** How many rows a leaderboard of the page's own shows. */
@@ -644,8 +674,50 @@ function audienceBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
 }
 
-/** All twenty-three, in the page's order (three added 23 Dec 2026, on Paul's
- *  word: "we need more leaderboards"). An empty leaderboard is left out. */
+/** The leaderboards of wins at one award show, and the show they count. */
+const AWARD_BOARDS: Readonly<Record<string, AwardShowId>> = {
+  "most-vma-wins": "vmas",
+  "most-ama-wins": "amas",
+  "most-ema-wins": "emas",
+  "most-afrima-wins": "afrima",
+};
+
+/** How many places an award leaderboard shows, every artist level with the last of them included. */
+const AWARD_PLACES = 3;
+
+/** Wins at one award show: the Board's artists' from their Career pages, each
+ *  row there with its source; anyone else's from the wins the data lists for
+ *  them (app/data/awardShowWins.ts). The first three places, through ties. */
+function awardsBoard(id: string): AbBoard {
+  const spec = SPECS[id];
+  const show = AWARD_BOARDS[id];
+  const { ceremonies } = AWARD_SHOWS[show];
+  const wins = new Map<string, { n: number; flag?: string }>();
+  for (const [name, slug] of BOARD_SLUGS) {
+    const n = (careerFor(slug)?.awards ?? [])
+      .filter((a) => ceremonies.includes(a.ceremony))
+      .flatMap((a) => a.results)
+      .filter((r) => r.won).length;
+    if (n > 0) wins.set(name, { n });
+  }
+  const offBoard = OFF_BOARD_AWARD_WINS.filter((w) => w.show === show);
+  for (const w of offBoard) {
+    if (BOARD_SLUGS.has(w.name)) throw new Error(`Africa's Biggest: ${w.name} is on the Board, so their wins come from their Career page`);
+    const had = wins.get(w.name);
+    wins.set(w.name, { n: (had?.n ?? 0) + 1, flag: w.flag });
+  }
+  const sorted = [...wins.entries()].sort(([a, x], [b, y]) => y.n - x.n || a.localeCompare(b, "en"));
+  const placeOf = (n: number) => sorted.findIndex(([, w]) => w.n === n) + 1;
+  const shown = sorted.filter(([, w]) => placeOf(w.n) <= AWARD_PLACES);
+  const rows = ranked(shown.map(([name, w]) => ({ name, flag: w.flag, line: null, value: String(w.n) })));
+  const named = new Set(shown.map(([name]) => name));
+  const source = ["Career Records", ...new Set(offBoard.filter((w) => named.has(w.name)).map((w) => w.source[0]))].join(", ");
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(AWARD_WINS_READ_ON), rows, years: null };
+}
+
+/** All twenty-seven, in the page's order (three added 23 Dec 2026, on Paul's
+ *  word: "we need more leaderboards", and the four of awards that night, on
+ *  his "Yes, add them"). An empty leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
     fromBox("billboard-global-200-peak"),
@@ -671,6 +743,10 @@ export function africasBiggestBoards(): AbBoard[] {
     audienceBoard(),
     fromBox("apple-music-global-no1"),
     fromBox("best-selling-african-artist-eas"),
+    awardsBoard("most-vma-wins"),
+    awardsBoard("most-ama-wins"),
+    awardsBoard("most-ema-wins"),
+    awardsBoard("most-afrima-wins"),
   ];
   return boards.filter((b) => b.rows.length > 0 || (b.years ?? []).some((y) => y.rows.length > 0));
 }
@@ -697,6 +773,10 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-followed-spotify", measure: "Most followers on Spotify", phrase: "has the most followers on Spotify" },
   { id: "youtube-music-audience", measure: "Biggest monthly audience on YouTube", phrase: "has the biggest monthly audience on YouTube" },
   { id: "best-selling-african-artist-eas", measure: "Best-selling", phrase: "has sold the most, by ChartMasters’ count" },
+  { id: "most-vma-wins", measure: "Most MTV Video Music Awards", phrase: "has won the most MTV Video Music Awards" },
+  { id: "most-ama-wins", measure: "Most American Music Awards", phrase: "has won the most American Music Awards" },
+  { id: "most-ema-wins", measure: "Most MTV Europe Music Awards", phrase: "has won the most MTV Europe Music Awards" },
+  { id: "most-afrima-wins", measure: "Most All Africa Music Awards", phrase: "has won the most All Africa Music Awards" },
 ];
 
 export interface AbMeasure {
@@ -847,6 +927,7 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
 const HOW_COUNTED = [
   "“African” goes by nationality. That is why Akon, an American artist, isn’t here.",
   "A song counts for every artist it credits, lead or featured, unless a leaderboard says otherwise.",
+  "An award counts for every artist the show credits with the win, shared and featured credits included; nominations don’t count.",
   "Artists with the same figure share a place.",
   "Every figure is read at its source, and the date is under it.",
 ] as const;
