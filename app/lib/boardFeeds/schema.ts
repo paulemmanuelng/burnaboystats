@@ -967,7 +967,7 @@ const abRow = obj({
 });
 const abBoard = obj({
   id: str,
-  group: oneOfValues("billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "sales"),
+  group: oneOfValues("billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "sales", "awards"),
   title: str,
   counts: str,
   kind: oneOfValues("amount", "place", "years"),
