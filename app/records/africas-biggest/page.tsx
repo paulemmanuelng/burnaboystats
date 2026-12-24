@@ -173,7 +173,8 @@ const hot100No1Answer = (() => {
 
 /**
  * "Most-streamed on Spotify" is answered by lead credits first (Paul, 30 Sep
- * 2026): streams on the artist's own songs, not features on someone else's.
+ * 2026), as ChartMasters counts lead streams (Paul, 24 Dec 2026: its lead
+ * column as printed, though it files some features as lead).
  * Every name and figure comes from spotifyLeadStreams; the overall-total line
  * appears only while the overall leader is someone else, and the closing
  * sentence (2024, 2025, the listener peak) is the answer this replaced.
@@ -186,7 +187,7 @@ const leadStreamsAnswer = (() => {
       ? ` ${overall.name}'s overall Spotify total is higher, because ${streamsShort(overall.feat)} of it comes from songs where ${overall.name} is the featured artist.`
       : "";
   return (
-    `By lead credits (the artist's own songs, not features), it is ${top.name}: ${streamsShort(top.lead)} Spotify streams as a lead artist, the most of any African artist, ahead of ${second.name} (${streamsShort(second.lead)}) and ${third.name} (${streamsShort(third.lead)}) on ChartMasters' count, read ${SPOTIFY_LEAD_STREAMS_READ_ON_LONG}.` +
+    `By lead streams, as ChartMasters files them, it is ${top.name}: ${streamsShort(top.lead)} Spotify streams as a lead artist, the most of any African artist, ahead of ${second.name} (${streamsShort(second.lead)}) and ${third.name} (${streamsShort(third.lead)}) on ChartMasters' count, read ${SPOTIFY_LEAD_STREAMS_READ_ON_LONG}.` +
     overallLine +
     ` Burna Boy was also the most-streamed African artist globally in both 2024 and 2025, and holds the highest Spotify monthly-listener peak of any African artist.`
   );
