@@ -196,10 +196,10 @@ describe("Africa's Biggest: Spotify streams as a lead artist, re-read on ChartMa
   const slug = (name: string) => name.toLowerCase().replace(/ /g, "-");
   const faq = pageFaqs.find((f) => f.q === "Who is the most-streamed African artist on Spotify?")!;
 
-  it("the 21 Oct reading is the doc's, one day's figures; the list keeps its ten names and their order", () => {
-    // Read again on 4 Nov 2026 (tests/liveDebug1104Readings.test.tsx).
+  it("the 21 Oct reading is the doc's, one day's figures", () => {
+    // Read again on 4 Nov 2026 (tests/liveDebug1104Readings.test.tsx) and on
+    // 23 Dec 2026, when Seether and Soolking joined (tests/liveDebug1223Readings.test.tsx).
     expect(SPOTIFY_LEAD_STREAMS_READ_ON >= "2026-10-21").toBe(true);
-    expect(spotifyLeadStreams.map((r) => r.name)).toEqual(Object.keys(READ));
     for (const name of Object.keys(READ)) {
       expect(LEAD, name).toContain(`| ${slug(name)} | ${READ[name][0].toLowerCase()} | ${READ[name][1].toLowerCase()} |`);
     }
@@ -211,7 +211,8 @@ describe("Africa's Biggest: Spotify streams as a lead artist, re-read on ChartMa
     expect(faq.a).toContain(
       `ahead of ${second.name} (${streamsShort(second.lead)}) and ${third.name} (${streamsShort(third.lead)}) on ChartMasters' count, read ${SPOTIFY_LEAD_STREAMS_READ_ON_LONG}.`,
     );
-    expect(faq.a).toContain("Wizkid's overall Spotify total is higher, because 7.0B of it comes from songs where Wizkid is the featured artist.");
+    const wiz = spotifyLeadStreams.find((r) => r.name === "Wizkid")!;
+    expect(faq.a).toContain(`Wizkid's overall Spotify total is higher, because ${streamsShort(wiz.feat)} of it comes from songs where Wizkid is the featured artist.`);
   });
 
   it("negative control: the answer origin/main served on 21 Oct 2026 fails", () => {

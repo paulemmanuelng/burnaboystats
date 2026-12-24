@@ -9,7 +9,7 @@
  * Built from the same data as /records/africas-biggest (statBoxes), less its
  * two world leaderboards and its Nigeria-only "most streams in one day",
  * plus three of its own: the most streamed artists counting every song, the
- * same on their own songs, and each artist's most streamed song. Four
+ * same as lead artist, and each artist's most streamed song. Four
  * leaderboards rest here on readings anyone can check
  * (data/africasBiggestReadings.ts, data/africasBiggest.ts' daily artists
  * chart): the biggest first weeks, the highest song on Spotify's global
@@ -339,10 +339,10 @@ const SPECS: Readonly<Record<string, Spec>> = {
   },
   "most-streamed-own-songs": {
     group: "spotify-streams",
-    title: "Most streamed artists, own songs",
-    counts: "Only the songs where the artist leads",
+    title: "Most streamed artists, as lead",
+    counts: "The streams ChartMasters counts as the artist’s lead streams",
     words: "streams on Spotify as a lead artist",
-    note: "Features on other artists’ songs are left out.",
+    note: "As ChartMasters files them: a song where the artist is featured can count as lead.",
   },
   "most-streamed-song": {
     group: "spotify-streams",
@@ -488,9 +488,9 @@ function fromBox(id: string): AbBoard {
 function streamsBoard(id: "most-streamed-every-song" | "most-streamed-own-songs"): AbBoard {
   const spec = SPECS[id];
   const figures = spotifyLeadStreams
-    .map((r) => ({ name: r.name, n: id === "most-streamed-every-song" ? r.lead + r.feat : r.lead }))
+    .map((r) => ({ name: r.name, flag: r.flag, n: id === "most-streamed-every-song" ? r.lead + r.feat : r.lead }))
     .sort((a, b) => b.n - a.n);
-  const rows = ranked(figures.map((r) => ({ name: r.name, line: null, value: `${(r.n / 1e9).toFixed(1)}B` })));
+  const rows = ranked(figures.map((r) => ({ name: r.name, line: null, value: `${(r.n / 1e9).toFixed(1)}B`, flag: r.flag })));
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: "ChartMasters", date: readOn(SPOTIFY_LEAD_STREAMS_READ_ON), rows, years: null };
 }
 
@@ -687,7 +687,7 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-hot-100-top-10s", measure: "Most top 10s on the Billboard Hot 100", phrase: "has the most top 10s on the Billboard Hot 100" },
   { id: "hot-100-longest-run", measure: "Longest run on the Billboard Hot 100", phrase: "has had the longest run on the Billboard Hot 100" },
   { id: "most-streamed-every-song", measure: "Most Spotify streams, every song", phrase: "has the most Spotify streams" },
-  { id: "most-streamed-own-songs", measure: "Most Spotify streams, own songs", phrase: "has the most Spotify streams as a lead artist" },
+  { id: "most-streamed-own-songs", measure: "Most Spotify streams, as lead", phrase: "has the most Spotify streams as a lead artist" },
   { id: "most-streamed-song", measure: "Most streamed song on Spotify", phrase: "is on the most streamed song on Spotify" },
   { id: "most-streamed-own-song", measure: "Most streamed song of their own", phrase: "has the most streamed song of their own" },
   { id: "most-streamed-african-artist", measure: "Most Spotify streams in {year}", phrase: "had the most Spotify streams in {year}" },
@@ -804,8 +804,8 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
       q: "Who is the most streamed African artist on Spotify?",
       a:
         e.name === o.name
-          ? `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on, and ${spelled(o.figure ?? "")} on the artist’s own songs alone.`
-          : `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on. On the artist’s own songs alone it is ${o.name}, with ${spelled(o.figure ?? "")}.`,
+          ? `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on, and ${spelled(o.figure ?? "")} counting only ChartMasters’ lead streams.`
+          : `${e.name}, with ${spelled(e.figure ?? "")} streams counting every song the artist is on. Counting only ChartMasters’ lead streams, it is ${o.name}, with ${spelled(o.figure ?? "")}.`,
     });
   }
 

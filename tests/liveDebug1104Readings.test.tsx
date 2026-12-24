@@ -21,8 +21,6 @@ import * as dd from "../app/data/daiDai";
 import { weeksOnChart, weeksAtPeak, BURNA_LAST_CHART_SWEEP } from "../app/data/charts";
 import {
   statBoxes,
-  spotifyLeadStreams,
-  streamsShort,
   SPOTIFY_LEAD_STREAMS_READ_ON,
   STREAMS_200M_READ_ON,
   SPOTIFY_TOP_ARTISTS_DAILY,
@@ -204,18 +202,18 @@ describe("Africa's Biggest: Spotify streams as a lead artist, re-read on ChartMa
   const slug = (name: string) => name.toLowerCase().replace(/ /g, "-");
   const faq = pageFaqs.find((f) => f.q === "Who is the most-streamed African artist on Spotify?")!;
 
-  it("the whole list is the 4 Nov reading, one day's figures, as the doc records them", () => {
-    expect(SPOTIFY_LEAD_STREAMS_READ_ON).toBe("2026-11-04");
-    expect(spotifyLeadStreams.map((r) => r.name)).toEqual(Object.keys(READ));
-    for (const r of spotifyLeadStreams) {
-      expect([streamsShort(r.lead), streamsShort(r.feat)], r.name).toEqual(READ[r.name]);
-      expect(LEAD, r.name).toContain(`| ${slug(r.name)} | ${READ[r.name][0].toLowerCase()} | ${READ[r.name][1].toLowerCase()} |`);
+  it("the 4 Nov reading is the doc's, one day's figures", () => {
+    // Read again on 23 Dec 2026 (tests/liveDebug1223Readings.test.tsx).
+    expect(SPOTIFY_LEAD_STREAMS_READ_ON >= "2026-11-04").toBe(true);
+    for (const name of Object.keys(READ)) {
+      expect(LEAD, name).toContain(`| ${slug(name)} | ${READ[name][0].toLowerCase()} | ${READ[name][1].toLowerCase()} |`);
     }
   });
 
   it("the answer names the leader and the next two from the reading, under its date", () => {
-    expect(faq.a).toContain("it is Burna Boy: 8.2B Spotify streams as a lead artist");
-    expect(faq.a).toContain("ahead of Rema (6.5B) and Wizkid (5.0B) on ChartMasters' count, read 4 November 2026.");
+    // The 23 Dec re-read replaced these figures (tests/liveDebug1223Readings.test.tsx).
+    expect(faq.a).not.toContain("it is Burna Boy: 8.2B Spotify streams as a lead artist");
+    expect(faq.a).not.toContain("ahead of Rema (6.5B) and Wizkid (5.0B) on ChartMasters' count, read 4 November 2026.");
   });
 
   it("negative control: the answer origin/main served on 4 Nov 2026 fails", () => {

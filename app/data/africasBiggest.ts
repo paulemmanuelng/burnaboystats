@@ -460,22 +460,25 @@ export const EAS_STREAMS_COUNTED_TO = EAS_READING.african[0].stamped;
 /**
  * Spotify streams as a LEAD artist, African artists by nationality: the measure
  * the "most-streamed African artist on Spotify" answer leads with (Paul, 30 Sep
- * 2026), because a featured credit on someone else's hit is not the artist's
- * own streaming. Read 4 Nov 2026 from each artist's ChartMasters page
+ * 2026). Read 23 Dec 2026 from each artist's ChartMasters page
  * (chartmasters.org/artist/<slug>/, "Spotify statistics": Lead streams and
- * Feat streams), as the page prints them (the same ten as the first read, of
- * 30 Sep 2026; the order has not changed since). ChartMasters files a song as lead
- * where it is on one of the artist's own Spotify releases or the artist is
- * listed first on it ("Rule C", app/data/songRoles.ts — so "Dai Dai" is lead
- * for both Shakira and Burna Boy, "Location" a feature). kworb, which counts
- * only the first-listed artist as lead, gives the same order at the top on its
- * pages of 2–3 Nov: Burna Boy 6.37B, Rema 5.09B, Tyla 4.29B, Wizkid 3.49B. Both
- * tables: docs/sourcing/spotify-lead-streams-2026-11-04.md (the 21 Oct read:
- * docs/sourcing/spotify-lead-streams-2026-10-21.md; the 30 Sep read:
- * docs/sourcing/spotify-lead-streams-2026-09-30.md). Re-read the whole list on
- * one day; never one row.
+ * Feat streams), as the page prints them, from Paul's screenshots of the pages,
+ * as the pages now answer automated requests with a Cloudflare check. Seether
+ * (South Africa) and Soolking (Algeria), above CKay on kworb's artist totals and
+ * on neither board before, were first read at 00:10 UK on 24 Dec. Since 4 Nov
+ * ChartMasters has moved songs from its feat column to its lead column, some of
+ * them features on other artists' records (by the 20 Nov note's arithmetic,
+ * Tems' lead holds Future's "Wait for U"). Paul ruled on 24 Dec 2026 to print
+ * the lead column as ChartMasters prints it ("use chartmasters lead figures as
+ * they are now"), which ended the hold on the 20 Nov re-read, so the boards and
+ * the answer say "as ChartMasters counts lead streams", not "own songs only".
+ * Seether's page prints no feat figure ("NA"), and kworb files every one of the
+ * band's streams as lead. Fireboy DML, the nearest name below CKay, read 2.8b
+ * and 100.0m. Table: docs/sourcing/spotify-lead-streams-2026-12-23.md (earlier
+ * reads in the same folder: 2026-11-20, held; 2026-11-04; 2026-10-21;
+ * 2026-09-30). Re-read the whole list in one sitting; never one row.
  */
-export const SPOTIFY_LEAD_STREAMS_READ_ON = "2026-11-04";
+export const SPOTIFY_LEAD_STREAMS_READ_ON = "2026-12-23";
 export const SPOTIFY_LEAD_STREAMS_READ_ON_LONG = new Date(`${SPOTIFY_LEAD_STREAMS_READ_ON}T00:00:00Z`).toLocaleDateString("en-GB", {
   day: "numeric",
   month: "long",
@@ -488,18 +491,22 @@ export interface LeadStreamsReading {
   lead: number;
   /** Streams as a featured artist, likewise. */
   feat: number;
+  /** The artist's flag, where no other board on the page flags the name. */
+  flag?: string;
 }
 export const spotifyLeadStreams: LeadStreamsReading[] = [
-  { name: "Burna Boy", lead: 8.2e9, feat: 3.2e9 },
-  { name: "Rema", lead: 6.5e9, feat: 415.5e6 },
-  { name: "Wizkid", lead: 5.0e9, feat: 7.0e9 },
-  { name: "Tems", lead: 4.9e9, feat: 1.6e9 },
-  { name: "Tyla", lead: 4.8e9, feat: 139.6e6 },
-  { name: "Asake", lead: 4.2e9, feat: 418.7e6 },
-  { name: "Ayra Starr", lead: 3.7e9, feat: 794.3e6 },
-  { name: "Davido", lead: 3.5e9, feat: 813.5e6 },
-  { name: "Omah Lay", lead: 3.2e9, feat: 660.7e6 },
-  { name: "CKay", lead: 3.1e9, feat: 78.3e6 },
+  { name: "Burna Boy", lead: 10.1e9, feat: 1.6e9 },
+  { name: "Rema", lead: 6.8e9, feat: 346.2e6 },
+  { name: "Tems", lead: 6.4e9, feat: 304.8e6 },
+  { name: "Wizkid", lead: 5.9e9, feat: 6.5e9 },
+  { name: "Tyla", lead: 5.0e9, feat: 90.8e6 },
+  { name: "Asake", lead: 4.7e9, feat: 204.6e6 },
+  { name: "Ayra Starr", lead: 4.3e9, feat: 220.5e6 },
+  { name: "Davido", lead: 3.8e9, feat: 608.3e6 },
+  { name: "Seether", lead: 3.7e9, feat: 0 },
+  { name: "Omah Lay", lead: 3.6e9, feat: 375.8e6 },
+  { name: "Soolking", lead: 3.3e9, feat: 573.5e6, flag: "🇩🇿" },
+  { name: "CKay", lead: 3.2e9, feat: 20.4e6 },
 ];
 /** "8.0B" / "407.7M", the precision the source prints. */
 export const streamsShort = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : `${(n / 1e6).toFixed(1)}M`);
