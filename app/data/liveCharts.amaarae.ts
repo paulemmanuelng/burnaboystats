@@ -45,75 +45,35 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-23";
+  export const liveChartsUpdated = "2026-12-26";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-23T23:02Z";
+  export const liveChartsBuiltAt = "2026-12-26T13:13Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music"];
+  export const livePlatforms: string[] = ["iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
-    "title": "SAD GIRLZ LUV MONEY",
+    "title": "Amp It Up",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "MV",
-            "name": "Maldives",
-            "position": 92,
-            "movement": -40
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ae46a40f0a8504752fdc324ed0161012/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Bling",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 149,
-            "movement": -107
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/63f256a1ff7b04288344dfc834070211/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "THE ANGEL YOU DON'T KNOW",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "MR",
-            "name": "Mauritania",
-            "position": 165,
+            "country": "BE",
+            "name": "Belgium",
+            "position": 68,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/5f4f017541e1ad2f182ef103672c0bbe/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-26",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d2170d3c6b2fb1c06c4032476534bfb7/500x500-000000-80-0-0.jpg"
   }
 ];
   

@@ -2231,6 +2231,12 @@
     "release": "Korin",
     "platform": "Shazam",
     "position": 36
+  },
+  {
+    "date": "2026-12-26",
+    "release": "Korin",
+    "platform": "Shazam",
+    "position": 49
   }
 ];
   
