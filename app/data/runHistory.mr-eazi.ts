@@ -29,6 +29,12 @@
     "release": "Sugar Daddy",
     "platform": "Shazam",
     "position": 109
+  },
+  {
+    "date": "2026-12-27",
+    "release": "Sugar Daddy",
+    "platform": "Shazam",
+    "position": 122
   }
 ];
   

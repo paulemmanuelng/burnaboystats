@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-26";
+  export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-26T13:13Z";
+  export const liveChartsBuiltAt = "2026-12-27T13:25Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -64,14 +64,21 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 6,
+            "position": 7,
             "movement": -1
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 55,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 97,
-            "movement": 23
+            "position": 123,
+            "movement": -26
           }
         ]
       },
@@ -82,9 +89,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 9,
-            "movement": null,
-            "status": "new"
+            "position": 32,
+            "movement": -22
           }
         ]
       },
@@ -95,8 +101,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 15,
-            "movement": 0
+            "position": 16,
+            "movement": -1
           }
         ]
       }
@@ -109,34 +115,26 @@
     "title": "Loketo II",
     "platforms": [
       {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 18,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 129,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 16,
-            "movement": 66
+            "position": 6,
+            "movement": 10
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 21,
+            "movement": -2
           }
         ]
       },
@@ -147,8 +145,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 33,
-            "movement": 78
+            "position": 17,
+            "movement": 16
           }
         ]
       }
@@ -168,7 +166,7 @@
             "country": "UG",
             "name": "Uganda",
             "position": 16,
-            "movement": 5
+            "movement": 0
           }
         ]
       }
@@ -187,8 +185,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 23,
-            "movement": -18
+            "position": 51,
+            "movement": -28
           }
         ]
       }
@@ -207,8 +205,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 3,
-            "movement": 4
+            "position": 38,
+            "movement": -35
           }
         ]
       }
@@ -227,8 +225,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 12,
-            "movement": 1
+            "position": 10,
+            "movement": 2
           }
         ]
       }
@@ -238,16 +236,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Energy",
+    "title": "NSV",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 182,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 157,
             "movement": null,
             "status": "new"
           }
@@ -255,8 +253,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d810fadc02c818d3ed7d6af2d6c8d2de/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f7226f06935bb3669b305af50f8411c1/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Somebody's Son",
@@ -268,8 +266,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 135,
-            "movement": -14
+            "position": 166,
+            "movement": -31
           }
         ]
       }
@@ -288,8 +286,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 174,
-            "movement": -12
+            "position": 187,
+            "movement": -13
           }
         ]
       }
@@ -297,48 +295,6 @@
     "kind": "song",
     "firstSeen": "2026-12-26",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bb3bf375aeed10455d2ce25b8411a7e8/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "All Over",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 199,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/865e15e3e05800818e1e0fa8be510c9b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Celia",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 109,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d1bc7cce23666bf5bfb91d95768c0b3e/500x500-000000-80-0-0.jpg"
   }
 ];
   

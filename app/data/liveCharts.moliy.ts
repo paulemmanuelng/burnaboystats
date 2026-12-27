@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-26";
+  export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-26T13:13Z";
+  export const liveChartsBuiltAt = "2026-12-27T13:26Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -64,33 +64,32 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 21,
-            "movement": -4
+            "position": 20,
+            "movement": 1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 45,
-            "movement": -9
+            "position": 49,
+            "movement": -4
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 147,
-            "movement": -56
+            "position": 91,
+            "movement": 56
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 187,
-            "movement": -29
+            "position": 181,
+            "movement": 6
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 191,
-            "movement": null,
-            "status": "new"
+            "position": 186,
+            "movement": 5
           }
         ]
       },
@@ -102,13 +101,13 @@
             "country": "UG",
             "name": "Uganda",
             "position": 22,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 39,
-            "movement": 0
+            "position": 32,
+            "movement": 7
           }
         ]
       },
@@ -139,8 +138,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 118,
-            "movement": 10
+            "position": 119,
+            "movement": -1
           }
         ]
       },
@@ -151,9 +150,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 4,
-            "movement": null,
-            "status": "new"
+            "position": 37,
+            "movement": -33
           }
         ]
       }
@@ -163,7 +161,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "SHAKE IT TO THE MAX",
+    "title": "Shake It To The Max",
     "platforms": [
       {
         "platform": "iTunes",
@@ -172,22 +170,14 @@
           {
             "country": "VE",
             "name": "Venezuela",
-            "position": 2,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 76,
-            "movement": null,
-            "status": "new"
+            "position": 4,
+            "movement": -2
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-23",
+    "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg"
   },
   {
@@ -200,8 +190,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 179,
-            "movement": -13
+            "position": 197,
+            "movement": -18
           }
         ]
       }

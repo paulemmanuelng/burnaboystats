@@ -45,26 +45,54 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-26";
+  export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-26T13:13Z";
+  export const liveChartsBuiltAt = "2026-12-27T13:26Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["iTunes"];
+  export const livePlatforms: string[] = ["Apple Music"];
   
   export const liveCharts: LiveRelease[] = [
   {
-    "title": "Amp It Up",
+    "title": "Fountain Baby",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BE",
-            "name": "Belgium",
-            "position": 68,
+            "country": "BZ",
+            "name": "Belize",
+            "position": 63,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 134,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/74486065fd6889d37c33f834c40c1917/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Angels in Tibet",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 127,
             "movement": null,
             "status": "new"
           }
@@ -72,8 +100,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d2170d3c6b2fb1c06c4032476534bfb7/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/74486065fd6889d37c33f834c40c1917/500x500-000000-80-0-0.jpg"
   }
 ];
   
