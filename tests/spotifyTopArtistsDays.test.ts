@@ -27,45 +27,50 @@ import { BIGGEST_LEFT_OUT, BIGGEST_MEASURED_IDS } from "../app/records/africas-b
  * the reading's total and run. Re-read 4 Nov 2026 as of the chart dated 2 Nov
  * (every chart from 7 Oct read; docs/sourcing/BOARD-READINGS-2026-11-04.md):
  * 429 total days and a 166-day run, where the 7 Oct reading of the 6 Oct
- * chart had 402 and 139. The pins below are the 4 Nov reading's.
+ * chart had 402 and 139. Carried 27 Dec 2026 to the chart dated 23 Dec (every
+ * chart from 3 Nov to 25 Dec read; docs/sourcing/BOARD-READINGS-2026-12-27.md):
+ * 473 total days, back at No. 200 on the first day of a new run, having been
+ * off seven of the charts since 2 Nov. The pins below are the 27 Dec reading's.
  */
 
 const TA = SPOTIFY_TOP_ARTISTS_DAILY;
 const box = statBoxes.find((b) => b.id === "spotify-top-artists-days")!;
 const weekly = statBoxes.find((b) => b.id === "spotify-top-artists-peak")!;
 
-describe("the 4 Nov 2026 reading", () => {
-  it("pins Burna Boy's figures on the chart dated 2 Nov 2026", () => {
+describe("the 27 Dec 2026 reading", () => {
+  it("pins Burna Boy's figures on the chart dated 23 Dec 2026", () => {
     expect(TA).toMatchObject({
       source: "charts.spotify.com Daily Top Artists: Global",
       chartSize: 200,
       archiveStart: "2021-10-21",
-      chartDate: "2026-11-02",
-      readOn: "2026-11-04",
-      totalDays: 429,
-      streak: 166,
-      rank: 179,
+      chartDate: "2026-12-23",
+      readOn: "2026-12-27",
+      totalDays: 473,
+      streak: 1,
+      rank: 200,
       peak: 40,
       peakDate: "2022-07-08",
       firstEntry: "2022-07-08",
-      datesRead: 579,
+      datesRead: 630,
       maxGap: 3,
     });
     // Derived, not typed: 21 Oct 2021 is day 1 of the archive.
-    expect(SPOTIFY_TOP_ARTISTS_CHART_DAY).toBe(1839);
+    expect(SPOTIFY_TOP_ARTISTS_CHART_DAY).toBe(1890);
     expect(topArtistsArchiveDay(TA.archiveStart)).toBe(1);
     // The 7 Oct reading was day 1,812 (the chart dated 6 Oct), and every chart
-    // since was read: 27 of them, each adding a date read, a day and a day of
-    // the run.
+    // since was read: 78 of them, each a date read. He was off seven of them,
+    // so each of the other 71 added a day, and his run restarted after the last.
     const since = SPOTIFY_TOP_ARTISTS_CHART_DAY - topArtistsArchiveDay("2026-10-06");
-    expect(since).toBe(27);
-    expect([TA.datesRead - since, TA.totalDays - since, TA.streak - since]).toEqual([552, 402, 139]);
+    expect(since).toBe(78);
+    const OFF = ["2026-11-18", "2026-11-19", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-20", "2026-12-22"];
+    expect([TA.datesRead - since, TA.totalDays - (since - OFF.length)]).toEqual([552, 402]);
+    expect(TA.streak).toBe(SPOTIFY_TOP_ARTISTS_CHART_DAY - topArtistsArchiveDay(OFF[OFF.length - 1]));
   });
 
   it("holds the verified African field, row for row", () => {
     expect(spotifyTopArtistsDays.map((r) => [r.name, r.flag, r.days, r.lastOn, r.lastRank, r.peak, r.peakOn])).toEqual([
-      ["Burna Boy", "🇳🇬", 429, "2026-11-02", 179, 40, "2022-07-08"],
-      ["Rema", "🇳🇬", 328, "2024-07-18", 195, 110, "2023-04-29"],
+      ["Burna Boy", "🇳🇬", 473, "2026-12-23", 200, 40, "2022-07-08"],
+      ["Rema", "🇳🇬", 330, "2026-11-21", 184, 110, "2023-04-29"],
       ["Tems", "🇳🇬", 189, "2026-06-30", 180, 100, "2026-02-07"],
       ["Tyla", "🇿🇦", 126, "2026-02-02", 189, 106, "2025-12-31"],
       ["CKay", "🇳🇬", 115, "2022-02-13", 198, 53, "2021-10-23"],
@@ -73,7 +78,7 @@ describe("the 4 Nov 2026 reading", () => {
       ["Ayra Starr", "🇳🇬", 60, "2024-06-27", 197, 124, "2024-05-31"],
       ["Wizkid", "🇳🇬", 15, "2026-01-27", 191, 33, "2024-11-22"],
       ["Davido", "🇳🇬", 13, "2026-08-02", 183, 34, "2025-04-18"],
-      ["Seyi Vibez", "🇳🇬", 4, "2026-09-21", 182, 76, "2026-09-18"],
+      ["Seyi Vibez", "🇳🇬", 5, "2026-12-18", 198, 76, "2026-09-18"],
       ["Omah Lay", "🇳🇬", 3, "2026-04-05", 175, 139, "2026-04-03"],
     ]);
     expect([...TA.notFound]).toEqual(["Fireboy DML", "Black Sherif"]);
@@ -129,8 +134,8 @@ describe("the board's printed strings, all derived from the reading", () => {
     expect(box.title).toBe("Most days on Spotify's Global Daily Top Artists chart");
     expect(box.meta).toBe("Spotify Daily Top Artists Global · African artists · total days");
     expect(box.entries).toEqual([
-      { name: "Burna Boy", sub: "🇳🇬 Nigeria · best No. 40", value: "429 days" },
-      { name: "Rema", sub: "🇳🇬 Nigeria · best No. 110", value: "328 days" },
+      { name: "Burna Boy", sub: "🇳🇬 Nigeria · best No. 40", value: "473 days" },
+      { name: "Rema", sub: "🇳🇬 Nigeria · best No. 110", value: "330 days" },
       { name: "Tems", sub: "🇳🇬 Nigeria · best No. 100", value: "189 days" },
       { name: "Tyla", sub: "🇿🇦 South Africa · best No. 106", value: "126 days" },
       { name: "CKay", sub: "🇳🇬 Nigeria · best No. 53", value: "115 days" },
@@ -139,9 +144,9 @@ describe("the board's printed strings, all derived from the reading", () => {
 
   it("the note says what the number counts, and gives the run separately", () => {
     expect(box.note).toBe(
-      "Burna Boy has spent more days on Spotify's Global Daily Top Artists chart than any other African artist: 429 in all, counted across every daily chart since Spotify's archive of it began on 21 October 2021. That is a total, not one unbroken run. " +
-        "Rema is next on 328, 101 days behind, and was last on the chart on 18 July 2024. " +
-        "On the chart dated 2 November 2026 Burna Boy was No. 179, on a current run of 166 straight days, and the only African artist on it. " +
+      "Burna Boy has spent more days on Spotify's Global Daily Top Artists chart than any other African artist: 473 in all, counted across every daily chart since Spotify's archive of it began on 21 October 2021. That is a total, not one unbroken run. " +
+        "Rema is next on 330, 143 days behind, and was last on the chart on 21 November 2026. " +
+        "On the chart dated 23 December 2026 Burna Boy was No. 200, on the first day of a new run, and the only African artist on it. " +
         "His best placing is No. 40, on 8 July 2022, his first day on the chart.",
     );
   });
@@ -149,12 +154,12 @@ describe("the board's printed strings, all derived from the reading", () => {
   it("a runner-up still on the reading's chart is on it, not 'last on' it", () => {
     // The board's note is this function of the real rows.
     expect(spotifyTopArtistsDaysNote(spotifyTopArtistsDays)).toBe(box.note);
-    // A re-read that finds Rema on the chart dated 2 Nov 2026 too.
+    // A re-read that finds Rema on the chart dated 23 Dec 2026 too.
     const rows = spotifyTopArtistsDays.map((r) => (r.name === "Rema" ? { ...r, lastOn: TA.chartDate } : r));
     const note = spotifyTopArtistsDaysNote(rows);
-    expect(note).toContain("Rema is next on 328, 101 days behind, and is still on the chart. ");
+    expect(note).toContain("Rema is next on 330, 143 days behind, and is still on the chart. ");
     // Negative control: the sentence the note built before 7 Oct's fix.
-    expect(note).not.toContain("and was last on the chart on 2 November 2026");
+    expect(note).not.toContain("and was last on the chart on 23 December 2026");
     expect(note).not.toContain("the only African artist on it");
   });
 
@@ -162,12 +167,12 @@ describe("the board's printed strings, all derived from the reading", () => {
     const src = box.source;
     expect(src.startsWith("Total days on Spotify's Daily Top Artists: Global chart (the top 200 artists each day)")).toBe(true);
     expect(src).toContain("from the chart's own data on Spotify Charts (charts.spotify.com)");
-    expect(src).toContain("read 4 November 2026 as of the chart dated 2 November 2026, day 1,839 of an archive that begins on 21 October 2021");
-    expect(src).toContain("Last on the chart: Rema 18 July 2024, Tems 30 June 2026, Tyla 2 February 2026 and CKay 13 February 2022.");
-    expect(src).toContain("The ranking continues Asake (65), Ayra Starr (60), Wizkid (15), Davido (13), Seyi Vibez (4) and Omah Lay (3).");
+    expect(src).toContain("read 27 December 2026 as of the chart dated 23 December 2026, day 1,890 of an archive that begins on 21 October 2021");
+    expect(src).toContain("Last on the chart: Rema 21 November 2026, Tems 30 June 2026, Tyla 2 February 2026 and CKay 13 February 2022.");
+    expect(src).toContain("The ranking continues Asake (65), Ayra Starr (60), Wizkid (15), Davido (13), Seyi Vibez (5) and Omah Lay (3).");
     expect(src).toContain("Dave (British, 389 days), GIMS (French, 312 days), Stromae (Belgian, 32 days) and Damso (Belgian, 11 days)");
     expect(src).toContain("Fireboy DML and Black Sherif were on none of the dates read.");
-    expect(src).toContain("579 of the 1,839 chart dates were read");
+    expect(src).toContain("630 of the 1,890 chart dates were read");
     expect(src).toContain("no unread stretch is longer than three days");
     expect(src).toContain("CKay was already on the archive's first chart, so CKay's count starts there, on 21 October 2021.");
   });
@@ -189,7 +194,7 @@ describe("the board's printed strings, all derived from the reading", () => {
     // for its own figure, give that one a context pattern here; do not drop it.
     const typed = (src: string, figures: string[]) =>
       figures.filter((f) => new RegExp(`(?<![\\d,.])${f}(?![\\d,])`).test(src));
-    expect(typed(code, ["429", "166", "179", "328", "579", "1,839", "1839"])).toEqual([]);
+    expect(typed(code, ["429", "166", "179", "328", "579", "1,839", "1839", "473", "630", "1,890", "1890"])).toEqual([]);
     expect(typed(code, ["64"])).toEqual([]);
     // Negative control: the weekly board's note as it shipped (origin/main,
     // 7 Oct 2026) typed its peak into the prose.
@@ -243,7 +248,10 @@ describe("the feed's typed day counts reconcile with the reading", () => {
   // 7 Oct. A day inside his current run adds one to the total, so a feed count
   // for chart date D must equal 402 - (6 Oct - D) while D is inside the run.
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const runStart = topArtistsArchiveDay(TA.chartDate) - TA.streak + 1;
+  // They sit inside the run the 7 Oct reading measured (the chart dated 6 Oct:
+  // 402 days, a 139-day run), which ended on 17 Nov, so they reconcile with it.
+  const OCT6 = { day: topArtistsArchiveDay("2026-10-06"), total: 402, streak: 139 };
+  const runStart = OCT6.day - OCT6.streak + 1;
   const anchors = updates.flatMap((u) => {
     const n = /^(\d{3}) days(?: in all)? on Spotify's Global Daily Top Artists chart/.exec(u.text);
     const d = /(?:on the (\d{1,2}) ([A-Z][a-z]+) list|chart dated (\d{1,2}) ([A-Z][a-z]+))/.exec(u.text);
@@ -266,7 +274,7 @@ describe("the feed's typed day counts reconcile with the reading", () => {
     for (const a of anchors) {
       const d = topArtistsArchiveDay(a.chartDate);
       expect(d, `${a.entry}: ${a.chartDate} is inside the run`).toBeGreaterThanOrEqual(runStart);
-      expect(a.n, `${a.entry}: ${a.chartDate}`).toBe(TA.totalDays - (topArtistsArchiveDay(TA.chartDate) - d));
+      expect(a.n, `${a.entry}: ${a.chartDate}`).toBe(OCT6.total - (OCT6.day - d));
     }
   });
 
@@ -277,7 +285,8 @@ describe("the feed's typed day counts reconcile with the reading", () => {
   it("the 400-day entry names the runner-up the board names", () => {
     const entry = anchors.find((a) => a.n === 400)!;
     const [, second] = spotifyTopArtistsDays;
-    expect(entry.text).toContain(`${second.name} is next on ${second.days}.`);
+    // His total that day; 330 since his two days on the chart in Nov 2026.
+    expect(entry.text).toContain(`${second.name} is next on 328.`);
   });
 });
 

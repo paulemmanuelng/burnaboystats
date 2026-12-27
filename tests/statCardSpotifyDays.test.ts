@@ -118,40 +118,42 @@ const SHIPPED_6_OCT_DETAIL =
   "On the chart dated 6 October 2026 he was No. 172, on a current run of 139 straight days. His best placing is No. 40, on 8 July 2022, his first day on the chart. " +
   "No other African artist, counted by nationality, has spent as many days on it: Rema is next, on 328 days, last on the chart on 18 July 2024.";
 
-describe("the reading of 4 Nov 2026, and re-reads it has not seen", () => {
-  // Re-read 4 Nov 2026 as of the chart dated 2 Nov (docs/sourcing/
-  // BOARD-READINGS-2026-11-04.md): 429 days, No. 179, a 166-day run. It was
-  // the 7 Oct reading of the 6 Oct chart: 402, No. 172, 139.
-  it("the chart dated 2 Nov 2026: 429 days, alone at the top", () => {
+describe("the reading of 27 Dec 2026, and re-reads it has not seen", () => {
+  // Re-read 27 Dec 2026 as of the chart dated 23 Dec (docs/sourcing/
+  // BOARD-READINGS-2026-12-27.md): 473 days, No. 200, the first day of a new
+  // run. It was 429, No. 179 and a 166-day run on the chart dated 2 Nov (the
+  // 4 Nov reading), and 402, No. 172 and 139 on 6 Oct (the 7 Oct reading).
+  it("the chart dated 23 Dec 2026: 473 days, alone at the top", () => {
     expect(spotifyDaysCard(spotifyTopArtistsDays)).toEqual({
       id: "spotify-days",
       source: "Spotify Charts",
       watermark: "DAYS",
       href: "https://faveiq.com/africas-biggest",
       detail:
-        "429 days on Spotify's Global Daily Top Artists chart, counted across every daily chart since Spotify's archive of it began on 21 October 2021, " +
-        "as of the chart dated 2 November 2026 — a total, not one unbroken run. " +
-        "On the chart dated 2 November 2026 he was No. 179, on a current run of 166 straight days. His best placing is No. 40, on 8 July 2022, his first day on the chart. " +
-        "No other African artist, counted by nationality, has spent as many days on it: Rema is next, on 328 days, last on the chart on 18 July 2024.",
-      value: "429",
+        "473 days on Spotify's Global Daily Top Artists chart, counted across every daily chart since Spotify's archive of it began on 21 October 2021, " +
+        "as of the chart dated 23 December 2026 — a total, not one unbroken run. " +
+        "On the chart dated 23 December 2026 he was No. 200, on the first day of a new run. His best placing is No. 40, on 8 July 2022, his first day on the chart. " +
+        "No other African artist, counted by nationality, has spent as many days on it: Rema is next, on 330 days, last on the chart on 21 November 2026.",
+      value: "473",
       label: "total days on Spotify's Global Daily Top Artists chart",
       kicker: "The most of any African artist — best placing No. 40, on 8 July 2022",
       chip: "Chart days",
-      asOf: "2026-11-02",
+      asOf: "2026-12-23",
     });
-    // The re-read moved the total and the run by exactly the charts since the
-    // 6 Oct one, every one with him on it: one day each.
+    // The re-read moved the total by the charts since the 6 Oct one that had
+    // him on: 78 charts, seven of them without him; his run restarted on the
+    // chart after the last of those.
     const chartsSince = (Date.parse(`${TA.chartDate}T00:00:00Z`) - Date.parse("2026-10-06T00:00:00Z")) / 86_400_000;
-    expect(chartsSince).toBe(27);
-    expect(TA.totalDays - 402).toBe(chartsSince);
-    expect(TA.streak - 139).toBe(chartsSince);
+    expect(chartsSince).toBe(78);
+    expect(TA.totalDays - 402).toBe(chartsSince - 7);
+    expect(TA.streak).toBe(1);
     expect(card.detail).not.toBe(SHIPPED_6_OCT_DETAIL);
   });
 
   it("negative control: level at the top, the “most” goes", () => {
-    const rows = withDays("Rema", 429);
+    const rows = withDays("Rema", 473);
     const c = spotifyDaysCard(rows);
-    expect(c.value).toBe("429");
+    expect(c.value).toBe("473");
     expect(c.kicker).toBe("Joint first among African artists — best placing No. 40, on 8 July 2022");
     expect(MOST.test(`${c.label} ${c.kicker}`)).toBe(false);
     expect(c.detail.endsWith(" Rema has as many days as Burna Boy.")).toBe(true);
@@ -160,22 +162,22 @@ describe("the reading of 4 Nov 2026, and re-reads it has not seen", () => {
   });
 
   it("negative control: passed, the card gives his rank and the note names the leader", () => {
-    const rows = withDays("Rema", 450);
+    const rows = withDays("Rema", 500);
     const c = spotifyDaysCard(rows);
-    expect(c.value).toBe("429");
+    expect(c.value).toBe("473");
     expect(c.kicker).toBe("No. 2 among African artists — best placing No. 40, on 8 July 2022");
     expect(MOST.test(`${c.label} ${c.kicker}`)).toBe(false);
-    expect(c.detail.endsWith(" Rema has more: 450 days.")).toBe(true);
+    expect(c.detail.endsWith(" Rema has more: 500 days.")).toBe(true);
     expect(c.detail).not.toContain("No other African artist");
     expect(hisFactsFirst(c.detail, rows)).toBe(true);
   });
 
   it("negative control: passed and level with the next, the rank says joint and names who is level", () => {
-    const rows = withDays("Rema", 450).map((r) => (r.name === "Tems" ? { ...r, days: 429 } : r)).sort((a, b) => b.days - a.days);
+    const rows = withDays("Rema", 500).map((r) => (r.name === "Tems" ? { ...r, days: 473 } : r)).sort((a, b) => b.days - a.days);
     const c = spotifyDaysCard(rows);
     expect(c.kicker).toBe("Joint No. 2 among African artists — best placing No. 40, on 8 July 2022");
     expect(MOST.test(`${c.label} ${c.kicker}`)).toBe(false);
-    expect(c.detail.endsWith(" Rema has more: 450 days. Tems has as many days as Burna Boy.")).toBe(true);
+    expect(c.detail.endsWith(" Rema has more: 500 days. Tems has as many days as Burna Boy.")).toBe(true);
     expect(hisFactsFirst(c.detail, rows)).toBe(true);
   });
 
