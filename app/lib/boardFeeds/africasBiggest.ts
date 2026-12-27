@@ -20,6 +20,9 @@
 
 import { afrobeatsArtists } from "../../data/afrobeats";
 import {
+  BURNA_YT_AUDIENCE_REPORTED_BY,
+  BURNA_YT_AUDIENCE_SET_IN,
+  BURNA_YT_AUDIENCE_WORDS,
   SPOTIFY_LEAD_STREAMS_READ_ON,
   SPOTIFY_TOP_ARTISTS_DAILY,
   spotifyLeadStreams,
@@ -671,7 +674,12 @@ function audienceBoard(): AbBoard {
   const top = [...YOUTUBE_AUDIENCE_READING.rows].sort((a, b) => b.audience - a.audience).slice(0, SHOWN.list);
   const short = (n: number) => (n >= 1e9 ? `${+(n / 1e9).toFixed(2)}B` : `${+(n / 1e6).toFixed(2)}M`);
   const rows = ranked(top.map((r) => ({ name: r.name, flag: r.flag, line: null, value: short(r.audience) })));
-  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
+  // Today's figures, then his peak as the press reported it from YouTube Music's
+  // own count (27 Dec 2026). Nobody else's peak has a source past chart-tracking
+  // and fan accounts, so the board itself stays today's figures.
+  const peak = `Burna Boy’s peak was ${BURNA_YT_AUDIENCE_WORDS}, in ${BURNA_YT_AUDIENCE_SET_IN}, as ${BURNA_YT_AUDIENCE_REPORTED_BY} reported.`;
+  const note = spec.note ? `${spec.note} ${peak}` : peak;
+  return { id, ...spec, kind: "amount", note, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
 }
 
 /** The leaderboards of wins at one award show, and the show they count. */

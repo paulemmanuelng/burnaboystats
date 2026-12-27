@@ -1,6 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { statBoxes, rankOf, STREAMS_200M_READ_ON, LISTENERS_PEAKS_READ_ON, ALBUM_PEAKS_READ_ON } from "../app/data/africasBiggest";
+import {
+  statBoxes,
+  rankOf,
+  STREAMS_200M_READ_ON,
+  LISTENERS_PEAKS_READ_ON,
+  ALBUM_PEAKS_READ_ON,
+  BURNA_YT_AUDIENCE_WORDS,
+  BURNA_YT_AUDIENCE_SET_ON,
+} from "../app/data/africasBiggest";
+import { GET } from "../app/api/v1/africas-biggest/route";
+import type { AfricasBiggestData } from "../app/lib/boardFeeds/africasBiggest";
 import { spotifyFollowersRead, SPOTIFY_FOLLOWERS_READ_ON } from "../app/data/spotify";
 
 // 27 Dec 2026: five Africa's Biggest boards re-read, each the way its last
@@ -62,5 +72,26 @@ describe("Africa's Biggest: the boards re-read on 27 Dec 2026", () => {
     const b = statBoxes.find((x) => x.id === "most-200m-stream-songs")!;
     expect(b.note).not.toContain("nine deep in it");
     expect(b.source).not.toContain("(211M)");
+  });
+});
+
+describe("the YouTube board on 27 Dec 2026: today's audiences, Burna Boy's reported peak in the note", () => {
+  it("notes the 929M peak from the data, with the press that reported it", async () => {
+    const body = (await GET().json()) as { data: AfricasBiggestData };
+    const b = body.data.groups.flatMap((g) => g.boards).find((x) => x.id === "youtube-music-audience")!;
+    expect(b.note).toBe(
+      "Today’s figure, not a peak: the audience rises and falls with each release. " +
+        "Burna Boy’s peak was 929 million, in August 2026, as HypeTribe and tooXclusive reported.",
+    );
+    expect(b.note).toContain(`peak was ${BURNA_YT_AUDIENCE_WORDS}, in`);
+    expect(BURNA_YT_AUDIENCE_SET_ON.slice(0, 7)).toBe("2026-08");
+    expect(b.rows[0]).toMatchObject({ name: "Burna Boy", value: "582M" });
+    for (const s of [
+      "https://hypetribeng.com/burna-boy-929-million-youtube-music-dai-dai-billion-streams/",
+      "https://tooxclusive.com/news/burna-boy-900m-monthly-audience-youtube-music/",
+    ])
+      expect(DOC, s).toContain(s);
+    // Negative control: no peak the press did not report, and no tracker as a source.
+    for (const s of ["654", "602", "471", "Tyla", "MOLIY", "Rema", "chart-tracking"]) expect(b.note, s).not.toContain(s);
   });
 });

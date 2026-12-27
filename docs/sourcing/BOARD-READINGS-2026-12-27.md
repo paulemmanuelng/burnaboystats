@@ -1,7 +1,8 @@
 # Africa's Biggest: five boards re-read on 27 Dec 2026
 
 Five boards on faveiq.com/africas-biggest re-read on 27 Dec 2026, each the way
-its last reading was made. Times are UTC.
+its last reading was made, and a sourced peak added to the YouTube board's note.
+Times are UTC.
 
 ## Most monthly listeners at their peak (LISTENERS_PEAKS_READ_ON)
 
@@ -117,3 +118,20 @@ first, the order of `spotifyFollowersRead`:
 | Oxlade | 1,894,417 | 1,878,076 |
 | Black Coffee | 1,806,800 | 1,771,143 |
 | MOLIY | 380,817 | 361,795 |
+
+## YouTube board: Burna Boy's peak, as a note
+
+The board keeps today's monthly audiences, read on 23 Dec 2026 from each
+artist's YouTube Music page (Burna Boy 582M). Its note now adds his peak,
+929 million in August 2026, as the press reported it from YouTube Music's own
+count (decided 27 Dec 2026). Both articles re-read on 27 Dec 2026:
+
+- HypeTribe, 12 Aug 2026: past 900 million monthly audience on YouTube Music,
+  "now sitting at 929 million".
+  https://hypetribeng.com/burna-boy-929-million-youtube-music-dai-dai-billion-streams/
+- tooXclusive, 13 Aug 2026: 929 million monthly audience on YouTube Music.
+  https://tooxclusive.com/news/burna-boy-900m-monthly-audience-youtube-music/
+
+The other peaks quoted for African artists (Tyla 654M, MOLIY 602M, Rema 471M)
+were found only on chart-tracking and fan accounts, so there is no peaks board:
+the board stays today's figures, with his reported peak in the note.

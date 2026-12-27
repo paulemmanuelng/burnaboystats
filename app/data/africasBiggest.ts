@@ -120,6 +120,13 @@ export const BURNA_YT_AUDIENCE_WORDS = "929 million";
  *  of 12 Aug 2026 is where the 929M was read. */
 export const BURNA_YT_AUDIENCE_SET_ON = "2026-08-12";
 export const BURNA_YT_AUDIENCE_SET_ON_LONG = monthYear(BURNA_YT_AUDIENCE_SET_ON);
+/** The month the peak was set, the way a board's note writes it ("August 2026"). */
+export const BURNA_YT_AUDIENCE_SET_IN = monthLong(BURNA_YT_AUDIENCE_SET_ON.slice(0, 7));
+/** Who reported the peak, from YouTube Music's own count: HypeTribe on 12 Aug
+ *  2026 and tooXclusive on 13 Aug 2026, both re-read 27 Dec 2026. Chart-tracking
+ *  accounts carried it too; a note names the press.
+ *  docs/sourcing/BOARD-READINGS-2026-12-27.md. */
+export const BURNA_YT_AUDIENCE_REPORTED_BY = "HypeTribe and tooXclusive";
 
 /** His career Billboard Hot 100 entries — the record for any African artist.
  *
