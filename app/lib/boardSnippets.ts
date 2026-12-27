@@ -182,20 +182,18 @@ export function liveSnippet(name: string, board: Pick<LiveBoard, "releases" | "u
 
 /* ── The Board ────────────────────────────────────────────────────────── */
 
-/** `rows` in the Board's own order: certifications, then name. Artists level at
- *  the top share the lead. */
-export function boardDescription(rows: readonly { name: string; certs: number; countries: number }[]): string {
-  const [first] = rows;
-  const level = rows.filter((r) => r.certs === first.certs);
-  const certs = counted(first.certs, "certification", "certifications");
-  const lead =
-    level.length > 1
-      ? `${andList(level.map((r) => r.name))} are level on ${certs}`
-      : `${first.name} leads with ${certs} in ${counted(first.countries, "country", "countries")}`;
-  const next = rows.slice(level.length, 5).map((r) => `${r.name} ${r.certs}`);
-  const end = `${counted(rows.length, "artist", "artists")}, one rule, read at source.`;
+/** The Board's description: what it holds beyond its ranking by certifications
+ *  (charts, box office, tours, festivals, awards and firsts, and Africa's
+ *  all-time biggest), and how many artists, from `rows`, the Board's own. The
+ *  Board is more than certifications and charts now, so it names no leader. */
+export function boardDescription(rows: readonly unknown[]): string {
+  const end = `${counted(rows.length, "artist", "artists")}, one rule.`;
   return firstThatFits(
-    [...next.map((_, i) => `${lead}, then ${andList(next.slice(0, next.length - i))}. ${end}`), `${lead}. ${end}`, end],
+    [
+      `The most certified Afrobeats artists, with charts, box office, tours, festivals, awards and firsts, plus Africa's all-time biggest. ${end}`,
+      `The most certified Afrobeats artists, with charts, box office, tours, awards and firsts, plus Africa's all-time biggest. ${end}`,
+      `The most certified Afrobeats artists, with charts, box office, tours and awards. ${end}`,
+    ],
     BOARD_DESCRIPTION_MAX,
   );
 }
