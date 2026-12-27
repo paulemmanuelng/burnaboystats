@@ -216,6 +216,18 @@ describe("the board feeds: neutral (spec §1.3, §8)", () => {
     expect(chips.slice(0, burna).every((c) => c.nights >= chips[burna].nights)).toBe(true);
   });
 
+  it("a career feed opens Box office on the artist's nights for exactly the artists on its chips, as their certifications feed does", () => {
+    const chips = new Set((data("/api/v1/box-office").chips as { slug: string }[]).map((c) => c.slug));
+    const withCareer = slugs.filter((s) => careerFor(s));
+    expect(withCareer.some((s) => chips.has(s))).toBe(true);
+    expect(withCareer.some((s) => !chips.has(s))).toBe(true);
+    for (const slug of withCareer) {
+      const href = data(`/api/v1/board/${slug}/career`).showsHref;
+      expect(href, slug).toBe(chips.has(slug) ? `/afrobeats/box-office?artist=${slug}` : null);
+      expect(href, slug).toBe(data(`/api/v1/board/${slug}`).showsHref);
+    }
+  });
+
   it("every rail is sorted on its own figure", () => {
     const rails = data("/api/v1/board").rails;
     for (const list of [rails.chartEntries.all, rails.chartEntries.withoutBillboard, rails.live] as { value: number }[][]) {
@@ -375,11 +387,21 @@ describe("the board feeds: one figure, one count (spec §8)", () => {
     expect(mine).toEqual(page);
   });
 
-  it("head to head is the board's order: No. 1 meets No. 2, everyone else meets No. 1", () => {
-    const order = (board.rows as Any[]).map((r) => r.artist.slug);
+  it("head to head: Burna Boy and Wizkid face each other, everyone else their nearest on the board by certifications, never Burna Boy", () => {
+    // Read off the board's own rows, in its order, so a tie goes to the artist higher on the board.
+    const rows = (board.rows as Any[]).map((r) => ({ slug: r.artist.slug as string, certs: r.certs as number }));
+    const nearest = (slug: string) => {
+      const own = rows.find((r) => r.slug === slug)!.certs;
+      const others = rows.filter((r) => r.slug !== slug && r.slug !== "burna-boy");
+      const gap = Math.min(...others.map((r) => Math.abs(r.certs - own)));
+      return others.find((r) => Math.abs(r.certs - own) === gap)!.slug;
+    };
     for (const slug of slugs) {
       const h = data(`/api/v1/board/${slug}`).headToHead;
-      expect(h.opponent.artist.slug, slug).toBe(slug === order[0] ? order[1] : order[0]);
+      const expected = slug === "burna-boy" ? "wizkid" : slug === "wizkid" ? "burna-boy" : nearest(slug);
+      expect(h.opponent.artist.slug, slug).toBe(expected);
+      const row = rows.find((r) => r.slug === expected)!;
+      expect(h.opponent.total, slug).toBe(row.certs);
     }
   });
 

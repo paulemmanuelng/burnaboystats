@@ -30,11 +30,12 @@ import { careerCovers } from "../../data/careerCovers";
 import { streamsAnchors, type StreamsAnchor } from "../../data/careerStreamsAnchors";
 import { badgeWeight } from "../certs";
 import { CONTINENT_ORDER } from "../revenueByCountry";
+import { showsHrefFor } from "../showsBoard";
 import { homeCodeFor } from "../certScope";
 import { certOut, segmentsOf, type Seo } from "./artist";
 import { careerFaqs } from "./careerFaqs";
 import { careerSnippets } from "./careerSnippets";
-import { artistRef, boardArtistBySlug, boardArtists, bodyOfPeak, careerHref, certStamp, chartStamp, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
+import { artistRef, boardArtistBySlug, boardArtists, bodyOfPeak, careerHref, certStamp, chartStamp, faveiqPath, isBillboardRow, liveBoardOf, newest, peakMeta, type BoardArtist } from "./shared";
 
 /** A date for sorting: what it leaves out reads as zero, so a month or a year
  *  sorts before every day inside it. */
@@ -435,6 +436,7 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
     "brands-honours": brandsHonours,
   };
 
+  const shows = showsHrefFor(a.slug);
   const words = careerSnippets(a.name, parts, c, today);
   // Every artist's Career Records pages are indexed, Burna Boy's too since 27
   // Dec 2026, when his own Career Records pages here moved to them (Paul, 26
@@ -451,6 +453,10 @@ export function careerFeed(slug: string, today: string = new Date().toISOString(
       artist: artistRef(a),
       segments: segmentsOf(a),
       href: careerHref(a.slug),
+      // Box office opened on the artist's nights, while they hold one there:
+      // the Career page's button to it (FaveIQ, 27 Dec 2026), on the same rule
+      // as the certifications feed's showsHref and the Box office feed's chips.
+      showsHref: shows ? faveiqPath(shows) : null,
       ...(c.born ? { born: { date: careerDate(c.born.date), place: c.born.place } } : {}),
       figures: { ...careerTotals(c), top: biggest?.top ?? null },
       parts: careerPartsOf(c).map((key) => ({ key, count: parts[key]!.count, href: careerHref(a.slug, key) })),
