@@ -22,7 +22,9 @@ describe("Africa's Biggest: the 200M-songs board recounted on kworb on 11 Nov", 
   });
 
   it("the note gives the 300M tier as read: Burna Boy nine, Tyla and Tems six each", () => {
-    expect(b.note).toContain("nine deep in it");
+    // Nine on 11 Nov; later reads only add (eleven on 27 Dec 2026).
+    const deep = ["nine", "ten", "eleven", "twelve", "thirteen"].indexOf(/(\w+) deep in it/.exec(b.note!)![1]);
+    expect(deep).toBeGreaterThanOrEqual(0);
     expect(b.note).toContain("The next-deepest are Tyla and Tems, with six each.");
     // 210M and 211M on 11 Nov, in the doc; the line quotes the current read (211M and 211M on 20 Nov).
     const quoted = (song: string) => Number(new RegExp(`“${song}” \\((\\d+)M\\)`).exec(b.source!)![1]);

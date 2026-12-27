@@ -229,11 +229,15 @@ describe("J1-9: the sources and their dates", () => {
     // 21 Oct; docs/sourcing/BOARD-READINGS-2026-10-21.md), and again on 4 Nov
     // 2026 (209M and 210M; docs/sourcing/BOARD-READINGS-2026-11-04.md), and
     // on 11 Nov 2026 (210M and 211M; docs/sourcing/BOARD-READINGS-2026-11-11.md),
-    // and on 20 Nov 2026 (211M and 211M; docs/sourcing/BOARD-READINGS-2026-11-20.md).
+    // and on 20 Nov 2026 (211M and 211M; docs/sourcing/BOARD-READINGS-2026-11-20.md),
+    // and on 27 Dec 2026 (214M and 215M; docs/sourcing/BOARD-READINGS-2026-12-27.md).
     // Held as shipped otherwise.
     const REREAD: Record<string, (t: string) => string> = {
       "most-200m-stream-songs": (t) =>
-        t.replace("read 28 September 2026", "read 20 November 2026").replace("(204M)", "(211M)").replace("(205M)", "(211M)"),
+        t.replace("read 28 September 2026", "read 27 December 2026").replace("(204M)", "(214M)").replace("(205M)", "(215M)"),
+      // The album board's, re-read on 27 Dec 2026 (every weekly chart since 18–24 Sep;
+      // docs/sourcing/BOARD-READINGS-2026-12-27.md): its six peaks stand.
+      "spotify-global-album-peak": (t) => t.replace("read on charts.spotify.com, 25 September 2026", "read on charts.spotify.com, 27 December 2026"),
     };
     for (const [id, text] of Object.entries(SHIPPED)) expect(statBoxes.find((b) => b.id === id)!.source, id).toBe((REREAD[id] ?? ((t: string) => t))(text));
     // The two built sentences keep their dated words too.

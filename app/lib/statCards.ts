@@ -13,6 +13,7 @@ import {
   BURNA_PEAK_LISTENERS_SET_ON_LONG,
   HIGHLIGHT,
   SPOTIFY_TOP_ARTISTS_DAILY,
+  currentRun,
   spotifyTopArtistsDays,
   type TopArtistsDaysRow,
 } from "../data/africasBiggest";
@@ -202,7 +203,7 @@ export function spotifyDaysCard(rows: readonly TopArtistsDaysRow[]): StatCard {
   // names him where it needs him, never "he".
   const onChart =
     him.lastOn === TA.chartDate
-      ? ` On the chart dated ${longDate(TA.chartDate)} he was No. ${him.lastRank}, on a current run of ${TA.streak} straight ${plural(TA.streak, "day", "days")}.`
+      ? ` On the chart dated ${longDate(TA.chartDate)} he was No. ${him.lastRank}, ${currentRun(TA.streak)}.`
       : "";
   const best = ` His best placing is No. ${him.peak}, on ${longDate(him.peakOn)}${him.peakOn === TA.firstEntry ? ", his first day on the chart" : ""}.`;
   const levelWith = level.length ? ` ${andList(level.map((r) => r.name))} ${level.length === 1 ? "has" : "have"} as many days as ${HIGHLIGHT}.` : "";

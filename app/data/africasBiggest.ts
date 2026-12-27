@@ -617,6 +617,21 @@ const easSource = (() => {
  * nationality is on any of the 27 charts, so the field's rows stand as read.
  * docs/sourcing/BOARD-READINGS-2026-11-04.md.
  *
+ * Carried to the chart dated 23 Dec 2026 on 27 Dec 2026, in the same pane:
+ * every chart from 3 Nov to 25 Dec read (53 dates; 630 of the 1,890 to
+ * 23 Dec), the table's own rows, one page every ten seconds (a faster pace
+ * draws a 429). Burna Boy is on 44 of the 51 to 23 Dec: off on 18 and 19 Nov,
+ * 8 to 10 Dec, 20 Dec and 22 Dec, so the 2 Nov run ended at 181 days on
+ * 17 Nov, and he was back on 23 Dec at No. 200, a re-entry. His expanded row
+ * reads "Total days on chart" 446 on 21 Nov, 470 on 18 Dec and 473 on 23 Dec,
+ * 429 plus the 44. Rema was on 20 Nov (No. 121) and 21 Nov (No. 184), 330 on
+ * his 21 Nov row; Seyi Vibez on 18 Dec (No. 198), 5 on his row. No other
+ * African artist by nationality is on any of the 53 (Alleh, new to it, is
+ * Venezuelan), and none at all is on the 24 and 25 Dec charts, the latest
+ * when read, so the totals stand to 25 Dec. Wizkid's 15 (27 Jan 2026) and
+ * Tems' 189 (30 Jun 2026) re-read on their rows the same day.
+ * docs/sourcing/BOARD-READINGS-2026-12-27.md.
+ *
  * African by nationality (17 Sep 2026): GIMS (French, born in DR Congo), Dave
  * (British), Stromae and Damso (Belgian) appeared and are not compared.
  *
@@ -644,21 +659,21 @@ export const SPOTIFY_TOP_ARTISTS_DAILY = {
   /** The first chart date in Spotify's archive of it. */
   archiveStart: "2021-10-21",
   /** The chart the reading is as of, and the day it was read. */
-  chartDate: "2026-11-02",
-  readOn: "2026-11-04",
+  chartDate: "2026-12-23",
+  readOn: "2026-12-27",
   // Burna Boy, on the chart dated `chartDate`.
-  totalDays: 429,
-  streak: 166,
-  rank: 179,
+  totalDays: 473,
+  streak: 1,
+  rank: 200,
   peak: 40,
   peakDate: "2022-07-08",
   firstEntry: "2022-07-08",
   // The method: chart dates read, and the longest unread stretch between them.
-  datesRead: 579,
+  datesRead: 630,
   maxGap: 3,
   /** Every other African artist found on the chart, as of their last day on it. */
   field: [
-    { name: "Rema", country: "Nigeria", flag: "🇳🇬", days: 328, lastOn: "2024-07-18", lastRank: 195, peak: 110, peakOn: "2023-04-29" },
+    { name: "Rema", country: "Nigeria", flag: "🇳🇬", days: 330, lastOn: "2026-11-21", lastRank: 184, peak: 110, peakOn: "2023-04-29" },
     { name: "Tems", country: "Nigeria", flag: "🇳🇬", days: 189, lastOn: "2026-06-30", lastRank: 180, peak: 100, peakOn: "2026-02-07" },
     { name: "Tyla", country: "South Africa", flag: "🇿🇦", days: 126, lastOn: "2026-02-02", lastRank: 189, peak: 106, peakOn: "2025-12-31" },
     { name: "CKay", country: "Nigeria", flag: "🇳🇬", days: 115, lastOn: "2022-02-13", lastRank: 198, peak: 53, peakOn: "2021-10-23" },
@@ -666,7 +681,7 @@ export const SPOTIFY_TOP_ARTISTS_DAILY = {
     { name: "Ayra Starr", country: "Nigeria", flag: "🇳🇬", days: 60, lastOn: "2024-06-27", lastRank: 197, peak: 124, peakOn: "2024-05-31" },
     { name: "Wizkid", country: "Nigeria", flag: "🇳🇬", days: 15, lastOn: "2026-01-27", lastRank: 191, peak: 33, peakOn: "2024-11-22" },
     { name: "Davido", country: "Nigeria", flag: "🇳🇬", days: 13, lastOn: "2026-08-02", lastRank: 183, peak: 34, peakOn: "2025-04-18" },
-    { name: "Seyi Vibez", country: "Nigeria", flag: "🇳🇬", days: 4, lastOn: "2026-09-21", lastRank: 182, peak: 76, peakOn: "2026-09-18" },
+    { name: "Seyi Vibez", country: "Nigeria", flag: "🇳🇬", days: 5, lastOn: "2026-12-18", lastRank: 198, peak: 76, peakOn: "2026-09-18" },
     { name: "Omah Lay", country: "Nigeria", flag: "🇳🇬", days: 3, lastOn: "2026-04-05", lastRank: 175, peak: 139, peakOn: "2026-04-03" },
   ],
   /** On the archive's first chart already, so their totals count from it. */
@@ -688,6 +703,10 @@ const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
 export const topArtistsArchiveDay = (iso: string) => dayNumber(iso) - dayNumber(TOP_ARTISTS.archiveStart) + 1;
 /** The reading's chart as a day of the archive: "day 1,812". */
 export const SPOTIFY_TOP_ARTISTS_CHART_DAY = topArtistsArchiveDay(TOP_ARTISTS.chartDate);
+/** His run on the reading's chart, in words. A run of one is a re-entry: the
+ *  first day of a new run, not "a current run of 1 straight day". */
+export const currentRun = (streak: number): string =>
+  streak === 1 ? "on the first day of a new run" : `on a current run of ${withCommas(streak)} straight days`;
 
 /** The African field ranked by total days, his row built from the constant. */
 export const spotifyTopArtistsDays: TopArtistsDaysRow[] = [
@@ -743,7 +762,7 @@ export function spotifyTopArtistsDaysNote(rows: readonly TopArtistsDaysRow[]): s
   return (
     lead +
     next +
-    `On the chart dated ${monthYear(TOP_ARTISTS.chartDate)} ${HIGHLIGHT} was No. ${TOP_ARTISTS.rank}, on a current run of ${TOP_ARTISTS.streak} straight ${plural(TOP_ARTISTS.streak, "day", "days")}` +
+    `On the chart dated ${monthYear(TOP_ARTISTS.chartDate)} ${HIGHLIGHT} was No. ${TOP_ARTISTS.rank}, ${currentRun(TOP_ARTISTS.streak)}` +
     (alone ? ", and the only African artist on it" : "") +
     `. His best placing is No. ${TOP_ARTISTS.peak}, on ${monthYear(TOP_ARTISTS.peakDate)}${firstDay}.`
   );
@@ -841,8 +860,10 @@ export const GLOBAL_200_REREAD = "2026-09";
 /** Monthly-listener peaks: Burna Boy's, Tyla's, Tems' and Rema's re-read on
  *  kworb.net/spotify/listeners.html (the PkListeners column) on this day, at
  *  60,131,126, 46,584,665, 45,584,120 and 40,010,586: the board's figures.
- *  21 Oct 2026: the same four, to the digit (14 Oct before that). */
-export const LISTENERS_PEAKS_READ_ON = "2026-10-21";
+ *  21 Oct 2026: the same four, to the digit (14 Oct before that). 27 Dec
+ *  2026: the same four again, to the digit; Ayra Starr's peak there (32.19M)
+ *  is below CKay's, so the five stand. docs/sourcing/BOARD-READINGS-2026-12-27.md. */
+export const LISTENERS_PEAKS_READ_ON = "2026-12-27";
 /** The month the board's source line dates its peaks to, which CKay's keeps:
  *  his is a Spotify peak from before kworb watched him (kworb's column shows
  *  15.50M), so it cannot be re-read there. */
@@ -862,15 +883,24 @@ export const LISTENERS_PEAKS_AS_OF = "2026-08";
  *  Recounted 20 Nov 2026 off the same pages (the board's six stamped 16 to
  *  19 Nov): every count stood, and of the two near-the-line songs the source
  *  line quotes, CKay's North African remix now reads 211M.
- *  docs/sourcing/BOARD-READINGS-2026-11-20.md. */
-export const STREAMS_200M_READ_ON = "2026-11-20";
+ *  docs/sourcing/BOARD-READINGS-2026-11-20.md. Recounted 27 Dec 2026 off the
+ *  same pages (the board's six stamped 25 to 26 Dec): every count on the board
+ *  stood; Burna Boy's "City Boys" (301,731,673) and "Gbona" (300,220,271) took
+ *  him to eleven past 300M; Davido reached two ("KANTE", 204,229,919); and the
+ *  two near-the-line songs the source line quotes read 214M and 215M.
+ *  docs/sourcing/BOARD-READINGS-2026-12-27.md. */
+export const STREAMS_200M_READ_ON = "2026-12-27";
 /** Spotify Global song peaks, as the chart-tracking accounts published them.
  *  kworb's global totals (14 Oct 2026) agree on six of the seven, but its
  *  mirror starts in 2014, before Spotify's own chart, so it cannot re-read
  *  "One Dance"'s peak on that chart (Paul, 24 Sep 2026). */
 export const SPOTIFY_SONG_PEAKS_AS_OF = "2026-08";
-/** Spotify Global album peaks: read on charts.spotify.com on this day. */
-export const ALBUM_PEAKS_READ_ON = "2026-09-25";
+/** Spotify Global album peaks: read on charts.spotify.com on this day. 27 Dec
+ *  2026: every weekly chart from 18–24 Sep to 18–24 Dec read; the only African
+ *  album on any is Seyi Vibez's SWAGUU (No. 40 on 18–24 Sep, back at No. 143
+ *  as the deluxe on 18–24 Dec), so the six stand.
+ *  docs/sourcing/BOARD-READINGS-2026-12-27.md. */
+export const ALBUM_PEAKS_READ_ON = "2026-12-27";
 /** Biggest single day: the chart-tracking accounts' figures, as of this day. */
 export const DAILY_PEAK_NG_ON = "2026-08-22";
 /** YouTube monthly-audience peaks, Africa and worldwide: all-time highs a live
@@ -1127,9 +1157,9 @@ export const statBoxes: LeaderboardBox[] = [
       { name: "Tyla", sub: "🇿🇦 South Africa", value: "6" },
       { name: "CKay & Seether", sub: "🇳🇬 Nigeria · 🇿🇦 South Africa · tied", value: "4" },
     ],
-    note: "Burna Boy has the most songs past 200 million Spotify streams of any African artist — 15, well clear of the field. He owns the 300M tier too, and is now nine deep in it: “Dai Dai” crossed in August 2026 as his eighth, and Gunna’s “WGFT” became the ninth on 1 September. The next-deepest are Tyla and Tems, with six each. Counts include lead and featured credits, and separate song versions are counted individually (as trackers list them).",
+    note: "Burna Boy has the most songs past 200 million Spotify streams of any African artist — 15, well clear of the field. He owns the 300M tier too, and is now eleven deep in it: “Dai Dai” crossed in August 2026 as his eighth, Gunna’s “WGFT” became the ninth on 1 September, and “City Boys” and “Gbona” have crossed since. The next-deepest are Tyla and Tems, with six each. Counts include lead and featured credits, and separate song versions are counted individually (as trackers list them).",
     source:
-      `Songs with 200M+ Spotify streams (all credits), counted from kworb.net stream totals, read ${monthYear(STREAMS_200M_READ_ON)} — figures shift as songs cross the threshold. CKay’s fourth is the North African remix of “love nwantiti” (211M), a separate version the rule above counts on its own; Tyla’s sixth is WizTheMc’s “Show Me Love (with Tyla)”. Seether’s four are “Fake It”, “Remedy”, “Fine Again” and their “Careless Whisper” (211M).`,
+      `Songs with 200M+ Spotify streams (all credits), counted from kworb.net stream totals, read ${monthYear(STREAMS_200M_READ_ON)} — figures shift as songs cross the threshold. CKay’s fourth is the North African remix of “love nwantiti” (214M), a separate version the rule above counts on its own; Tyla’s sixth is WizTheMc’s “Show Me Love (with Tyla)”. Seether’s four are “Fake It”, “Remedy”, “Fine Again” and their “Careless Whisper” (215M).`,
   },
   {
     // Paul, 7 Oct 2026: "build a leaderboard for the 500m, tie others, put

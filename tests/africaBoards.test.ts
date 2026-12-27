@@ -225,7 +225,9 @@ describe("the Spotify Global album board", () => {
   });
 
   it("names its read date, and the feed entry quotes the same peak", () => {
-    expect(box.source).toContain("read on charts.spotify.com, 25 September 2026");
+    // Read 25 Sep 2026; re-read 27 Dec 2026, every weekly chart since, and the six
+    // stand (docs/sourcing/BOARD-READINGS-2026-12-27.md).
+    expect(box.source).toContain("read on charts.spotify.com, 27 December 2026");
     const entry = updates.find((u) => u.date === "2026-09-25" && u.href === "/records/africas-biggest");
     expect(entry?.text).toContain(`Love, Damini's No. ${place(box.entries![0].value)}`);
   });
