@@ -112,6 +112,9 @@ const PICTURE = /^(.*)\/opengraph-image(?:\/[^/]+)?$/;
  */
 export function movedPicture(path: string): string | null {
   const page = PICTURE.exec(path)?.[1];
+  // Burna Boy's pages moved by their exact address (27 Dec 2026), so each one's
+  // own picture, beneath it, is still served here.
+  if (page !== undefined && BURNA_MOVED[page] !== undefined) return null;
   const twin = page ? movedTo(page) : null;
   if (!twin?.startsWith(`${FAVEIQ_ORIGIN}/afrobeats`) && twin !== `${FAVEIQ_ORIGIN}/africas-biggest`) return null;
   return `${FAVEIQ_ORIGIN}/api/og${twin.slice(FAVEIQ_ORIGIN.length)}/og.png`;

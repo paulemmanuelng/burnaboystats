@@ -33,8 +33,8 @@ export const config = {
   // share cards, icons, and any path with a file extension (robots.txt,
   // sitemap.xml, rss.xml, favicon.ico, sw.js, images, fonts). The same list
   // is EXEMPT_PATH in app/lib/botBlock.ts; the tests hold the two together.
-  // The other three let the moved pages' pictures in. Burna Boy's own pairs
-  // match the second as well; their pictures stay here and pass untouched.
+  // The other three let the moved pages' pictures in, Burna Boy's pairs'
+  // among them since 27 Dec 2026. His other moved pages keep their pictures.
   matcher: [
     "/((?!api(?:/|$)|_next/|.*(?:opengraph|twitter)-image|(?:apple-)?icon(?:$|[-/])|.*\\.[^/]*$).*)",
     "/afrobeats/:page*/opengraph-image/:id*",
