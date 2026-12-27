@@ -174,25 +174,22 @@ describe("the live charts page", () => {
 });
 
 describe("the Board", () => {
-  const rows = (...xs: [name: string, certs: number, countries: number][]) => xs.map(([name, certs, countries]) => ({ name, certs, countries }));
+  const rows = (count: number) => range(count).map((i) => ({ name: `A${i}`, certs: 100 - i, countries: 3 }));
 
-  it("one leader, then the next four, and a tie at the top shared", () => {
-    expect(boardDescription(rows(["A", 9, 3], ["B", 7, 2], ["C", 5, 2], ["D", 4, 1], ["E", 3, 1], ["F", 1, 1]))).toBe("A leads with 9 certifications in 3 countries, then B 7, C 5, D 4 and E 3. 6 artists, one rule, read at source.");
-    expect(boardDescription(rows(["A", 9, 3], ["B", 9, 2], ["C", 5, 2]))).toBe("A and B are level on 9 certifications, then C 5. 3 artists, one rule, read at source.");
-    expect(boardDescription(rows(["A", 1, 1], ["B", 1, 1]))).toBe("A and B are level on 1 certification. 2 artists, one rule, read at source.");
-    expect(boardDescription(rows(["A", 2, 1]))).toBe("A leads with 2 certifications in 1 country. 1 artist, one rule, read at source.");
+  it("says what the Board holds beyond its ranking by certifications, and how many artists, naming no leader", () => {
+    expect(boardDescription(rows(25))).toBe("The most certified Afrobeats artists, with charts, box office, tours, festivals, awards and firsts, plus Africa's all-time biggest. 25 artists, one rule.");
+    expect(boardDescription(rows(1))).toBe("The most certified Afrobeats artists, with charts, box office, tours, festivals, awards and firsts, plus Africa's all-time biggest. 1 artist, one rule.");
+    expect(boardDescription(rows(25))).not.toMatch(/A\d/);
   });
 
-  it("fits whoever leads, in any order of the names on it", () => {
-    const names = boardArtists.map((a) => a.name);
-    for (const shift of range(names.length)) {
-      const order = [...names.slice(shift), ...names.slice(0, shift)];
-      for (const step of [0, 1]) {
-        const d = boardDescription(order.map((name, i) => ({ name, certs: 2_600 - i * step, countries: 100 })));
-        expect(d.length, d).toBeLessThanOrEqual(155);
-        expect(d).toMatch(new RegExp(`(?:^|\\. )${names.length} artists, one rule, read at source\\.$`));
-      }
+  it("fits in 155 however many artists it has, falling back to a shorter list", () => {
+    for (const count of [1, 9, 25, 99, 100, 999, 1_000, 99_999]) {
+      const d = boardDescription(rows(count));
+      expect(d.length, d).toBeLessThanOrEqual(155);
+      expect(d).toMatch(new RegExp(`^The most certified Afrobeats artists, with charts, box office, tours.* ${count.toLocaleString("en-US")} artists?, one rule\\.$`));
     }
+    expect(boardDescription(rows(99_999))).toBe("The most certified Afrobeats artists, with charts, box office, tours, awards and firsts, plus Africa's all-time biggest. 99,999 artists, one rule.");
+    expect(boardDescription(rows(boardArtists.length))).toContain(`${boardArtists.length} artists, one rule.`);
   });
 });
 
