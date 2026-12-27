@@ -158,7 +158,7 @@ const countryPages: Page[] = boards.map((b) => {
 
 const boardPage = (): Page => {
   const d = boardFeed().data;
-  return { kind: "the Board", page: "board", title: d.seo.title, description: d.seo.description, subject: "Afrobeats", leads: d.rows[0].artist.name, numbers: [d.rows.length, ...d.rows.map((r) => r.certs), ...d.rows.map((r) => r.countries)] };
+  return { kind: "the Board", page: "board", title: d.seo.title, description: d.seo.description, subject: "Afrobeats", numbers: [d.rows.length, ...d.rows.map((r) => r.certs), ...d.rows.map((r) => r.countries)] };
 };
 const indexPage = (): Page => {
   const v = compareView({ mode: "country" }, { path: "/compare/in" });
