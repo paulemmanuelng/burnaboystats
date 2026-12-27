@@ -37,7 +37,7 @@ import { livePlacementCount as burnaLivePlacements } from "../data/liveCharts";
 const boardNames = [BURNA.name, ...[...sweptArtists].sort((a, b) => certCount(b) - certCount(a)).map((a) => a.name)];
 
 export const metadata = pageMetadata({
-  title: "Most Certified Afrobeats Artists — The Afrobeats Board",
+  title: "Afrobeats Facts: Certifications, Charts, Tours & Awards",
   description: boardDescription(hubRows),
   path: "/afrobeats",
   shareTitle: "The Afrobeats Board",
@@ -130,7 +130,7 @@ const jsonLd = {
   name: "The Afrobeats Board",
   url: `${CANONICAL_ORIGIN}/afrobeats`,
   description:
-    "Certification and chart records for Afrobeats' biggest artists, each read in the issuing body's own register or, where it holds no row or only a lower tier, the body's own announcement or the label's own award.",
+    "Records of Afrobeats' biggest artists: certifications, charts, box office, tours, festivals, awards and firsts, every figure read at its source. A certification is read in the issuing body's own register or, where it holds no row or only a lower tier, the body's own announcement or the label's own award.",
   // An ItemList, not hasPart: hasPart takes CreativeWork parts of this page,
   // while what the board actually publishes is a ranked list of artists.
   //

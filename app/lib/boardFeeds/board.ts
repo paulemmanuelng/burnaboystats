@@ -221,9 +221,10 @@ export function boardIndex() {
 export const LIVE_CADENCE_NOTE =
   "Live placements across Spotify, Apple Music, iTunes, Deezer, Shazam and YouTube country charts — platform charts, not official ones.";
 
-export const BOARD_TITLE = "Most Certified Afrobeats Artists — The Afrobeats Board";
+/** The Board's title: what people search for, then what it holds beyond certifications (its description names the rest). */
+export const BOARD_TITLE = "Afrobeats Facts: Certifications, Charts, Tours & Awards";
 export const BOARD_COLLECTION_DESCRIPTION =
-  "Certification and chart records for Afrobeats' biggest artists, each read in the issuing body's own register or, where it holds no row or only a lower tier, the body's own announcement or the label's own award.";
+  "Records of Afrobeats' biggest artists: certifications, charts, box office, tours, festivals, awards and firsts, every figure read at its source. A certification is read in the issuing body's own register or, where it holds no row or only a lower tier, the body's own announcement or the label's own award.";
 
 type BoardRowOut = {
   artist: ArtistRef;
