@@ -2,10 +2,13 @@
  * Launch day (S2, handoff §8): the Afrobeats Board's pages moved to
  * faveiq.com/afrobeats. This file is the one statement of what moved and
  * where to. Three things answer from it:
- * - next.config.mjs's 308s: its FAVEIQ_REDIRECTS block, and the reverse-order
- *   pair list scripts/build-compare-redirects.mjs writes from `pairStays`;
+ * - next.config.mjs's 308s: its FAVEIQ_REDIRECTS and BURNA_MOVED blocks, and the
+ *   reverse-order pair list scripts/build-compare-redirects.mjs writes;
  * - every link a page that stays here draws into the moved section
- *   (`siteHref`);
+ *   (`siteHref`): the board's on launch day, and Burna Boy's pages that moved
+ *   on 27 Dec 2026 from the nav, the phone menu and tab bar, the footer and
+ *   llms.txt; a link in a page's own text, or an embed's credit, reaches
+ *   those through the 308;
  * - tests/faveiqMove.test.ts, which holds Next's own reading of those
  *   redirects to it, address by address.
  *
@@ -13,12 +16,16 @@
  * - /afrobeats and everything under it → https://faveiq.com/afrobeats/…;
  * - /compare, the tool, with any query → https://faveiq.com/afrobeats/compare;
  * - /compare/in and /compare/in/<country> → https://faveiq.com/afrobeats/compare/in/…;
- * - /compare/<a>-vs-<b>, unless Burna Boy is one of the two → FaveIQ's twin.
+ * - /compare/<a>-vs-<b> → FaveIQ's twin (Burna Boy's 24 since 27 Dec 2026).
  *   The reverse order goes straight to the pair's canonical order there
  *   (pairSlug, which FaveIQ's pages use too), never through a second hop;
  * - /records/tours/revenue/countries → https://faveiq.com/afrobeats/box-office/countries;
  * - /records/africas-biggest → https://faveiq.com/africas-biggest (23 Dec 2026): every African
  *   artist alike there, read from this site's /api/v1/africas-biggest.
+ * - Burna Boy's pages whose records FaveIQ has (27 Dec 2026, BURNA_MOVED), each to
+ *   its FaveIQ page, and his 24 pairs, either way round, to FaveIQ's order. Paul,
+ *   26 Dec: everything about Burna Boy that FaveIQ has goes to FaveIQ, the rest
+ *   stays here.
  *
  * A moved page's share picture goes to the card FaveIQ draws for the same
  * page, with the query dropped (`movedPicture`; proxy.ts answers it):
@@ -30,13 +37,9 @@
  * "burnaboystats.com/faveiq" and linked it, a 404 (Paul: "Fix that should be
  * faveiq.com").
  *
- * What stays: everything else. That covers:
- * - Burna Boy's 24 pairs, asked either way round (the reverse order still
- *   redirects here, to /compare/burna-boy-vs-<artist>), where the canonicals
- *   of FaveIQ's copies point;
- * - his own pages;
- * - /records/tours/revenue, reshaped to his own shows;
- * - /methodology.
+ * What stays: everything else. That covers his music, song and album pages,
+ * By the Numbers, the cars, Visualized, the analysis, On This Day, Dai Dai,
+ * the updates, the open API and /methodology.
  *
  * Kept free of the data (no comparePairs import), so the nav and footer lists
  * can call it without pulling the units engine into a client bundle. A pair
@@ -51,13 +54,40 @@ export type FaveiqAddress = `${typeof FAVEIQ_ORIGIN}/${string}`;
 /** FaveIQ's full box-office list, which the reshaped /records/tours/revenue links to. */
 export const FAVEIQ_BOX_OFFICE = `${FAVEIQ_ORIGIN}/afrobeats/box-office`;
 
-const BURNA = "burna-boy";
-
-/** A /compare/<pair> segment that stays here: Burna Boy is one of the two. */
-export const pairStays = (pair: string) => pair.startsWith(`${BURNA}-vs-`) || pair.endsWith(`-vs-${BURNA}`);
+/**
+ * Burna Boy's pages whose records FaveIQ has, each with its FaveIQ page (27 Dec
+ * 2026). next.config.mjs's BURNA_MOVED is the same list, and
+ * tests/faveiqMove.test.ts holds the two together. What has no FaveIQ page
+ * stays: By the Numbers, the cars and Visualized, under /records, among them.
+ */
+export const BURNA_MOVED: Readonly<Record<string, `/${string}`>> = {
+  "/certifications": "/afrobeats/burna-boy",
+  "/records/charts": "/afrobeats/burna-boy/charts",
+  "/live-charts": "/afrobeats/burna-boy/live",
+  "/records": "/afrobeats/burna-boy/career",
+  "/records/awards": "/afrobeats/burna-boy/career/awards",
+  "/records/firsts": "/afrobeats/burna-boy/career/firsts",
+  "/records/tours": "/afrobeats/burna-boy/career/tours",
+  "/records/tours/festivals": "/afrobeats/burna-boy/career/festivals",
+  "/records/tours/map": "/afrobeats/burna-boy/career/places",
+  "/records/tours/revenue": "/afrobeats/burna-boy/career/biggest-shows",
+  "/records/film-tv-brands": "/afrobeats/burna-boy/career/film-tv",
+  "/timeline": "/afrobeats/burna-boy/career/timeline",
+};
 
 /** The FaveIQ address a burnaboystats path moved to, query and fragment
  *  kept, or null where the page stays. */
+/**
+ * Whether a path is one of Burna Boy's pages that moved to FaveIQ on 27 Dec
+ * 2026: BURNA_MOVED, or one of his pairs either way round. A page's own text
+ * reaches them through their 308; the nav, the phone menu and tab bar, the
+ * footer and llms.txt link them at FaveIQ.
+ */
+export function movedOn27Dec(path: string): boolean {
+  const page = path.split(/[?#]/)[0];
+  return BURNA_MOVED[page] !== undefined || /^\/compare\/(?:burna-boy-vs-[a-z0-9-]+|[a-z0-9-]+-vs-burna-boy)$/.test(page);
+}
+
 export function movedTo(href: string): FaveiqAddress | null {
   if (!href.startsWith("/") || href.startsWith("//")) return null;
   const cut = href.search(/[?#]/);
@@ -67,10 +97,10 @@ export function movedTo(href: string): FaveiqAddress | null {
   const to = (p: string) => `${FAVEIQ_ORIGIN}${p}${rest}` as FaveiqAddress;
   if (path === "/afrobeats" || path.startsWith("/afrobeats/")) return to(path);
   if (path === "/compare") return to("/afrobeats/compare");
-  if (path.startsWith("/compare/")) {
-    const pair = path.slice("/compare/".length).split("/")[0];
-    return pairStays(pair) ? null : to(`/afrobeats${path}`);
-  }
+  if (path.startsWith("/compare/")) return to(`/afrobeats${path}`);
+  // Every key starts with "/", so no key of Object's own can answer here.
+  const burna = BURNA_MOVED[path];
+  if (burna) return to(burna);
   const countries = "/records/tours/revenue/countries";
   if (path === countries || path.startsWith(`${countries}/`)) return to(`/afrobeats/box-office${path.slice("/records/tours/revenue".length)}`);
   if (path === "/records/africas-biggest") return to("/africas-biggest");
@@ -96,6 +126,9 @@ const PICTURE = /^(.*)\/opengraph-image(?:\/[^/]+)?$/;
  */
 export function movedPicture(path: string): string | null {
   const page = PICTURE.exec(path)?.[1];
+  // Burna Boy's pages moved by their exact address (27 Dec 2026), so each one's
+  // own picture, beneath it, is still served here.
+  if (page !== undefined && BURNA_MOVED[page] !== undefined) return null;
   const twin = page ? movedTo(page) : null;
   if (!twin?.startsWith(`${FAVEIQ_ORIGIN}/afrobeats`) && twin !== `${FAVEIQ_ORIGIN}/africas-biggest`) return null;
   return `${FAVEIQ_ORIGIN}/api/og${twin.slice(FAVEIQ_ORIGIN.length)}/og.png`;

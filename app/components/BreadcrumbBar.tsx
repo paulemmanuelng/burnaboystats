@@ -2,7 +2,7 @@ import Link from "./SiteLink";
 import type { ReactNode } from "react";
 import styles from "./breadcrumbBar.module.css";
 import { SEGMENT_LABELS } from "../lib/seo";
-import { movedTo, siteHref } from "../lib/faveiqMove";
+import { movedTo } from "../lib/faveiqMove";
 
 /**
  * The visible breadcrumb bar the design puts under the nav on every deep page.
@@ -36,10 +36,13 @@ export default function BreadcrumbBar({
   let acc = "";
   for (const seg of segments) {
     acc += `/${seg}`;
-    // Launch day (S2): a page that stays here (Burna Boy's pairs, under
-    // /compare) points a crumb that moved straight at FaveIQ; a moved page,
-    // never served now, keeps its trail as it was (app/lib/faveiqMove.ts).
-    crumbs.push({ label: SEGMENT_LABELS[seg] ?? seg, href: stays ? siteHref(acc) : acc });
+    // A page that stays here leaves out a crumb that moved to FaveIQ: since 27
+    // Dec 2026 Career Records, above By the Numbers, the cars and Visualized,
+    // whose trail now runs from Home. A moved page, never served now, keeps its
+    // trail as it was (app/lib/faveiqMove.ts). breadcrumbList in app/lib/seo.ts,
+    // the JSON-LD twin, does the same.
+    if (stays && acc !== path && movedTo(acc) !== null) continue;
+    crumbs.push({ label: SEGMENT_LABELS[seg] ?? seg, href: acc });
   }
   const last = crumbs.pop()!;
   // A leaf the slug cannot spell ("Burna Boy vs Wizkid"); the page that knows

@@ -307,7 +307,8 @@ describe("SEO B: the calendar is in the footer sitemap and the phone nav sheet",
   it("footer: The story, beside the career timeline", () => {
     const story = footerColumns.find((c) => c.label === "The story")!.links.map((l) => l.href);
     expect(story).toContain("/on-this-day");
-    expect(story.indexOf("/on-this-day")).toBe(story.indexOf("/timeline") + 1);
+    // The timeline leads to FaveIQ since 27 Dec 2026 (siteHref).
+    expect(story.indexOf("/on-this-day")).toBe(story.indexOf("https://faveiq.com/afrobeats/burna-boy/career/timeline") + 1);
   });
 
   it("nav sheet: The site, beside the career timeline, counting the dated days", () => {

@@ -83,13 +83,13 @@ export const footerColumns: { label: string; links: { href: string; label: strin
   {
     label: "The data",
     links: [
-      { href: "/certifications", label: "Certifications" },
+      { href: siteHref("/certifications"), label: "Certifications" },
       // Beside the plaques it prices. The home page's only /compare link was
       // a row in the phone menu sheet, hidden at 1240+, so a desktop reader
       // could not reach Compare from the home page (SH-07, 8 Oct 2026).
       { href: siteHref("/compare"), label: "Compare" },
-      { href: "/live-charts", label: "Live Charts" },
-      { href: "/records/charts", label: "Chart records" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
+      { href: siteHref("/records/charts"), label: "Chart records" },
       { href: "/music", label: "Discography" },
       { href: "/music/listeners", label: "Where the world listens" },
       { href: "/records/by-the-numbers", label: "By the numbers" },
@@ -100,16 +100,16 @@ export const footerColumns: { label: string; links: { href: string; label: strin
   {
     label: "Records",
     links: [
-      { href: "/records", label: "All career records" },
-      { href: "/records/awards", label: "Awards" },
-      { href: "/records/tours", label: "Tours" },
-      { href: "/records/tours/revenue", label: "Highest-grossing shows" },
-      { href: "/records/tours/festivals", label: "Festivals" },
-      { href: "/records/tours/map", label: "Tour map" },
-      { href: "/records/firsts", label: "Firsts" },
+      { href: siteHref("/records"), label: "All career records" },
+      { href: siteHref("/records/awards"), label: "Awards" },
+      { href: siteHref("/records/tours"), label: "Tours" },
+      { href: siteHref("/records/tours/revenue"), label: "Highest-grossing shows" },
+      { href: siteHref("/records/tours/festivals"), label: "Festivals" },
+      { href: siteHref("/records/tours/map"), label: "Tour map" },
+      { href: siteHref("/records/firsts"), label: "Firsts" },
       { href: siteHref("/records/africas-biggest"), label: "Africa's Biggest" },
       { href: siteHref("/afrobeats"), label: "The Afrobeats Board" },
-      { href: "/records/film-tv-brands", label: "Film, TV & brands" },
+      { href: siteHref("/records/film-tv-brands"), label: "Film, TV & brands" },
       { href: "/records/cars", label: "Car collection" },
     ],
   },
@@ -120,7 +120,7 @@ export const footerColumns: { label: string; links: { href: string; label: strin
       // Labelled in Spanish so a Spanish reader recognises it at a glance.
       { href: "/dai-dai/es", label: "Dai Dai en español" },
       { href: "/updates", label: "Updates" },
-      { href: "/timeline", label: "Career timeline" },
+      { href: siteHref("/timeline"), label: "Career timeline" },
       // Beside the timeline: the same story, filed by calendar date.
       { href: "/on-this-day", label: "On this day" },
       { href: "/about", label: "About Burna Boy" },
@@ -214,8 +214,8 @@ export interface FooterVariant {
 export const DEFAULT_FOOTER: FooterVariant = {
   links: [
     { href: "/music", label: "Music" },
-    { href: "/records", label: "Records" },
-    { href: "/live-charts", label: "Live Charts" },
+    { href: siteHref("/records"), label: "Records" },
+    { href: siteHref("/live-charts"), label: "Live Charts" },
     { href: "/api", label: "Open data API" },
     { href: "/press", label: "Press kit" },
   ],
@@ -227,8 +227,8 @@ export const footerFor: Record<string, FooterVariant> = {
   "/press": {
     links: [
       { href: "/music", label: "Music" },
-      { href: "/records", label: "Records" },
-      { href: "/live-charts", label: "Live Charts" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
       { href: "/api", label: "Open data API" },
       { href: "/embed", label: "Embed stats" },
     ],
@@ -245,17 +245,17 @@ export const footerFor: Record<string, FooterVariant> = {
     note: "Certification data is read from each issuing body.",
     links: [
       { href: "/music", label: "Music" },
-      { href: "/records", label: "Records" },
-      { href: "/live-charts", label: "Live Charts" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
       { href: "/api", label: "Open data API" },
     ],
   },
   "/music": {
     note: "Album artwork is provided by Spotify and remains the property of its owners.",
     links: [
-      { href: "/certifications", label: "Certifications" },
-      { href: "/records", label: "Records" },
-      { href: "/live-charts", label: "Live Charts" },
+      { href: siteHref("/certifications"), label: "Certifications" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
@@ -263,16 +263,16 @@ export const footerFor: Record<string, FooterVariant> = {
     note: REVENUE_FOOTER_NOTE,
     links: [
       { href: "/music", label: "Music" },
-      { href: "/certifications", label: "Certifications" },
-      { href: "/live-charts", label: "Live Charts" },
+      { href: siteHref("/certifications"), label: "Certifications" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
   "/live-charts": {
     note: "Platform chart positions via kworb.",
     links: [
-      { href: "/records/charts", label: "Chart records" },
-      { href: "/certifications", label: "Certifications" },
+      { href: siteHref("/records/charts"), label: "Chart records" },
+      { href: siteHref("/certifications"), label: "Certifications" },
       { href: "/dai-dai", label: "Dai Dai" },
       { href: "/methodology", label: "Methodology" },
     ],
@@ -287,16 +287,16 @@ export const footerFor: Record<string, FooterVariant> = {
     links: [
       { href: "/music", label: "Music" },
       { href: "/updates", label: "Updates" },
-      { href: "/records", label: "Records" },
-      { href: "/certifications", label: "Certifications" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/certifications"), label: "Certifications" },
     ],
   },
   "/contact": {
     note: "Built by Paul Emmanuel.",
     links: [
       { href: "/updates", label: "Updates" },
-      { href: "/records", label: "Records" },
-      { href: "/certifications", label: "Certifications" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/certifications"), label: "Certifications" },
       { href: "/methodology", label: "Methodology" },
       { href: "/api", label: "Open data API" },
     ],
@@ -305,50 +305,50 @@ export const footerFor: Record<string, FooterVariant> = {
     links: [
       { href: "/methodology", label: "Methodology" },
       { href: "/updates", label: "Updates" },
-      { href: "/records", label: "Records" },
-      { href: "/certifications", label: "Certifications" },
+      { href: siteHref("/records"), label: "Records" },
+      { href: siteHref("/certifications"), label: "Certifications" },
       { href: "/api", label: "Open data API" },
     ],
   },
   "/updates": {
     links: [
       { href: "/rss.xml", label: "RSS" },
-      { href: "/certifications", label: "Certifications" },
-      { href: "/live-charts", label: "Live Charts" },
+      { href: siteHref("/certifications"), label: "Certifications" },
+      { href: siteHref("/live-charts"), label: "Live Charts" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
   "/records/awards": {
     links: [
-      { href: "/records/firsts", label: "Firsts" },
-      { href: "/certifications", label: "Certifications" },
-      { href: "/records/charts", label: "Chart records" },
+      { href: siteHref("/records/firsts"), label: "Firsts" },
+      { href: siteHref("/certifications"), label: "Certifications" },
+      { href: siteHref("/records/charts"), label: "Chart records" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
   "/records/firsts": {
     links: [
-      { href: "/records/charts", label: "Chart records" },
-      { href: "/records/tours", label: "Tours" },
+      { href: siteHref("/records/charts"), label: "Chart records" },
+      { href: siteHref("/records/tours"), label: "Tours" },
       { href: "/dai-dai", label: "Dai Dai" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
   "/records/tours": {
     links: [
-      { href: "/records/tours/revenue", label: "Highest-grossing shows" },
+      { href: siteHref("/records/tours/revenue"), label: "Highest-grossing shows" },
       { href: siteHref("/records/tours/revenue/countries"), label: "Highest-grossing artists by country" },
-      { href: "/records/tours/festivals", label: "Festivals" },
-      { href: "/records/tours/map", label: "Tour map" },
-      { href: "/records/firsts", label: "Firsts" },
+      { href: siteHref("/records/tours/festivals"), label: "Festivals" },
+      { href: siteHref("/records/tours/map"), label: "Tour map" },
+      { href: siteHref("/records/firsts"), label: "Firsts" },
     ],
   },
   "/records/tours/revenue": {
     note: REVENUE_FOOTER_NOTE,
     links: [
       { href: siteHref("/records/tours/revenue/countries"), label: "Highest-grossing artists by country" },
-      { href: "/records/tours", label: "Tours" },
-      { href: "/records/tours/festivals", label: "Festivals" },
+      { href: siteHref("/records/tours"), label: "Tours" },
+      { href: siteHref("/records/tours/festivals"), label: "Festivals" },
       { href: siteHref("/records/africas-biggest"), label: "Africa's Biggest" },
       { href: siteHref("/afrobeats"), label: "The Afrobeats Board" },
       { href: "/methodology", label: "Methodology" },
@@ -357,19 +357,19 @@ export const footerFor: Record<string, FooterVariant> = {
   "/records/tours/revenue/countries": {
     note: REVENUE_FOOTER_NOTE,
     links: [
-      { href: "/records/tours/revenue", label: "Highest-grossing shows" },
-      { href: "/records/tours", label: "Tours" },
-      { href: "/records/tours/map", label: "Tour map" },
+      { href: siteHref("/records/tours/revenue"), label: "Highest-grossing shows" },
+      { href: siteHref("/records/tours"), label: "Tours" },
+      { href: siteHref("/records/tours/map"), label: "Tour map" },
       { href: siteHref("/records/africas-biggest"), label: "Africa's Biggest" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
   "/records/tours/festivals": {
     links: [
-      { href: "/records/tours", label: "Tours" },
-      { href: "/records/tours/revenue", label: "Highest-grossing shows" },
-      { href: "/records/tours/map", label: "Tour map" },
-      { href: "/records/firsts", label: "Firsts" },
+      { href: siteHref("/records/tours"), label: "Tours" },
+      { href: siteHref("/records/tours/revenue"), label: "Highest-grossing shows" },
+      { href: siteHref("/records/tours/map"), label: "Tour map" },
+      { href: siteHref("/records/firsts"), label: "Firsts" },
     ],
   },
 };

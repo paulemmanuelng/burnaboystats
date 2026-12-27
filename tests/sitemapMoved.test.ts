@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import { AsyncLocalStorage } from "node:async_hooks";
 import nextConfig from "../next.config.mjs";
 import movedAddresses from "../app/data/movedAddresses.json";
+import burnaMovedAddresses from "../app/data/burnaMovedAddresses.json";
 import { GET, dynamic } from "../app/sitemap-moved.xml/route";
 import { GET as llms } from "../app/llms.txt/route";
 import robots from "../app/robots";
@@ -70,19 +71,47 @@ describe("the list: every page that moved on launch day, at the address it had",
   });
 });
 
+describe("the second list: Burna Boy's pages and pairs that moved on 27 Dec 2026", () => {
+  const burna: string[] = burnaMovedAddresses;
+
+  it("36 of them: his 12 pages whose records FaveIQ has, and his 24 pairs at their canonical order", () => {
+    const pairs = burna.filter((p) => p.startsWith("/compare/"));
+    expect(pairs).toHaveLength(24);
+    expect(pairs.every((p) => /^\/compare\/burna-boy-vs-[a-z0-9-]+$/.test(p))).toBe(true);
+    expect(burna.filter((p) => !p.startsWith("/compare/")).sort()).toEqual(
+      ["/certifications", "/live-charts", "/records", "/records/awards", "/records/charts", "/records/film-tv-brands", "/records/firsts", "/records/tours", "/records/tours/festivals", "/records/tours/map", "/records/tours/revenue", "/timeline"],
+    );
+    expect(new Set([...paths, ...burna]).size).toBe(paths.length + burna.length);
+  });
+
+  it("each answers one 308, to a page FaveIQ has today, and none is still in the sitemap", async () => {
+    const index = boardIndex().data;
+    const pages = new Set([...index.pages, ...index.careerPages].map((p) => `https://faveiq.com${p.path}`));
+    for (const path of burna) {
+      const { status, location } = await answer(path);
+      expect(status, path).toBe(308);
+      expect(pages.has(location!), `${path} goes to ${location}`).toBe(true);
+      expect(movedTo(path), path).toBe(location);
+    }
+    const live = new Set(sitemap().map((r) => r.url));
+    expect(burna.filter((p) => live.has(`${siteUrl}${p}`))).toEqual([]);
+  });
+});
+
 describe("the file", () => {
   it("is a plain sitemap: XML, one row an address, each dated the day it moved", async () => {
     const res = GET();
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/xml");
-    const rows = paths.map((p) => `  <url><loc>https://burnaboystats.com${p}</loc><lastmod>2026-12-12</lastmod></url>\n`).join("");
+    const row = (on: string) => (p: string) => `  <url><loc>https://burnaboystats.com${p}</loc><lastmod>${on}</lastmod></url>\n`;
+    const rows = [...paths.map(row("2026-12-12")), ...(burnaMovedAddresses as string[]).map(row("2026-12-27"))].join("");
     expect(await res.text()).toBe(
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}</urlset>\n`,
     );
     // Written once, at build: nothing in it changes.
     expect(dynamic).toBe("force-static");
     // No address needs escaping in XML.
-    expect(paths.filter((p) => !/^(?:\/[a-z0-9-]+)+$/.test(p))).toEqual([]);
+    expect([...paths, ...burnaMovedAddresses].filter((p) => !/^(?:\/[a-z0-9-]+)+$/.test(p))).toEqual([]);
   });
 
   it("nothing turns a crawler away from it", async () => {

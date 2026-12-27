@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { siteHref } from "../../app/lib/faveiqMove";
 import { act, fireEvent, render } from "@testing-library/react";
 import { winning } from "../fixtures/cssRules";
 
@@ -141,7 +142,8 @@ describe("sheetOneScroll: one column scrolls under a fixed head (fix 78)", () =>
     const dom = renderSheet();
     const content = dom.querySelector('[class*="content"]')!;
     const rows = [...content.querySelectorAll('a[class*="row"]')];
-    expect(rows.map((a) => a.getAttribute("href"))).toEqual(ROWS.map((r) => r.href));
+    // A row whose page moved to FaveIQ links there (siteHref; 27 Dec 2026).
+    expect(rows.map((a) => a.getAttribute("href"))).toEqual(ROWS.map((r) => siteHref(r.href)));
     expect(rows.map((a) => a.querySelector('[class*="label"]')?.textContent)).toEqual(ROWS.map((r) => r.label));
     expect(rows.map((a) => a.querySelector('[class*="meta"]')?.textContent ?? "")).toEqual(ROWS.map((r) => r.meta));
     const groups = [...content.querySelectorAll('[class*="groupName"]')].map((g) => g.textContent);
@@ -151,7 +153,7 @@ describe("sheetOneScroll: one column scrolls under a fixed head (fix 78)", () =>
   it("the foot keeps its green dot and \"Box office ↗\", as built", () => {
     const foot = renderSheet().querySelector('[class*="foot"]')!;
     expect(foot.querySelector('[class*="dot"]')).not.toBeNull();
-    const link = foot.querySelector('a[href="/records/tours/revenue"]')!;
+    const link = foot.querySelector('a[href="https://faveiq.com/afrobeats/burna-boy/career/biggest-shows"]')!; // the gross page, on FaveIQ since 27 Dec 2026
     expect(link.textContent).toBe("Box office ↗");
     expect(winning(CSS, ".dot", "background", (m) => m === null)).toMatch(/var\(--green/);
   });

@@ -23,7 +23,7 @@ import { liveMoments } from "../app/data/liveMoments";
 import { tours } from "../app/data/tours";
 import { onThisDayDays } from "../app/lib/onThisDay";
 import { proofHref } from "../app/lib/firstProof";
-import { FAVEIQ_ORIGIN, movedTo } from "../app/lib/faveiqMove";
+import { FAVEIQ_ORIGIN, movedOn27Dec, movedTo } from "../app/lib/faveiqMove";
 import desk from "../app/records/firsts/firsts.module.css";
 import phone from "../app/components/mobileSections.module.css";
 import { trees, text } from "./fixtures/phoneTrees";
@@ -109,7 +109,9 @@ describe("every in-site proof is the site's own page", () => {
     for (const f of inSite) {
       const href = proofHref(f)!;
       const path = href.split(/[?#]/)[0];
-      expect(ROUTES.has(path) || OTD_DAYS.has(path), `${f.title} → ${href}`).toBe(true);
+      // Burna Boy's pages that moved to FaveIQ on 27 Dec 2026 have no sitemap
+      // row here: the firsts moved with them, and keep their proofs as they were.
+      expect(ROUTES.has(path) || OTD_DAYS.has(path) || movedOn27Dec(path), `${f.title} → ${href}`).toBe(true);
     }
   });
 

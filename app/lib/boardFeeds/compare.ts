@@ -9,9 +9,9 @@
  *
  * The move's differences (round 14): links are FaveIQ paths; the breadcrumb
  * starts at the Afrobeats Board and the tool's back link is the Board (its
- * /certifications stays here); the tool's title is neutral; a Burna Boy pair
- * canonicals straight to its burnaboystats page; and no field marks any
- * artist's row.
+ * /certifications moved there too on 27 Dec 2026); the tool's title is
+ * neutral; every pair, Burna Boy's among them since 27 Dec 2026, is its own
+ * canonical there; and no field marks any artist's row.
  */
 
 import { countryMeta, pageStamp } from "../../data/afrobeats";
@@ -65,7 +65,7 @@ import { plaqueMarker } from "../issuerMarker";
 import { jointRankLabels } from "../jointRanks";
 import { monogramFor } from "../monogram";
 import { aboutOf, type Seo } from "./artist";
-import { abs, artistRef, boardArtistBySlug, faveiqPath, isBurna, longDay } from "./shared";
+import { artistRef, boardArtistBySlug, faveiqPath, longDay } from "./shared";
 
 // ── The page's constants, derived as it derives them ────────────────────────
 
@@ -626,9 +626,7 @@ export function compareView(sp: SP, served: ServedAt = { path: "/compare" }) {
   const canonical = countryMode
     ? to(countryCode ? `/compare/in/${countrySlug(countryCode)}` : "/compare/in")
     : pairPath
-      ? pair!.some((x) => isBurna(x))
-        ? abs(pairPath)
-        : to(pairPath)
+      ? to(pairPath)
       : to("/compare");
 
   // The two questions a comparison answers, and the title and description that

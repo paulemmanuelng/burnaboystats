@@ -55,9 +55,10 @@ describe("fix 79: the compact footer's About · FAQ · Contact line", () => {
   it("the page's own links are unchanged: /records' variant and the default, as main shipped them", () => {
     const quick = (p: string) => [...footer(p).querySelectorAll("nav.footerQuick a")].map((a) => a.getAttribute("href"));
     expect(quick("/records")).toEqual(footerFor["/records"].links.map((l) => l.href));
-    expect(quick("/records")).toEqual(["/music", "/certifications", "/live-charts", "/methodology"]);
+    // Burna Boy's pages that moved to FaveIQ on 27 Dec 2026 are linked there.
+    expect(quick("/records")).toEqual(["/music", "https://faveiq.com/afrobeats/burna-boy", "https://faveiq.com/afrobeats/burna-boy/live", "/methodology"]);
     expect(quick("/music/last-last")).toEqual(DEFAULT_FOOTER.links.map((l) => l.href));
-    expect(quick("/music/last-last")).toEqual(["/music", "/records", "/live-charts", "/api", "/press"]);
+    expect(quick("/music/last-last")).toEqual(["/music", "https://faveiq.com/afrobeats/burna-boy/career", "https://faveiq.com/afrobeats/burna-boy/live", "/api", "/press"]);
   });
 
   it("home keeps its five columns, which already carry About, FAQ and Contact, and gets no extra line", () => {

@@ -28,7 +28,6 @@ import { certCountryCodes, countrySlug } from "../../app/lib/certCountry";
 import { comparableArtists } from "../../app/lib/certUnits";
 import { numberWord } from "../../app/lib/homeData";
 import styles from "../../app/compare/compare.module.css";
-import { pairStays } from "../../app/lib/faveiqMove";
 
 /**
  * V-compareIn-01, the full-site debug of 5 Oct 2026. Every country board ends
@@ -204,8 +203,9 @@ describe("J2-13: Next carries the board link when the fixed bar goes", () => {
     const next = exits[0];
     expect(next.closest("main"), `${label}: inside <main>`).not.toBeNull();
     const links = [...next.querySelectorAll("a")];
-    // The board moved to FaveIQ on launch day (S2): a page that stays (Burna
-    // Boy's pairs) links it there; a moved page keeps the link it had.
+    // The board moved to FaveIQ on launch day (S2): a page that stays links it
+    // there; a moved page keeps the link it had, and every pair page has moved
+    // (Burna Boy's on 27 Dec 2026).
     const board = stays ? "https://faveiq.com/afrobeats" : "/afrobeats";
     expect(links.map((a) => [a.getAttribute("href"), a.className])).toEqual([[board, "btn btnPrimary"]]);
     expect(next.querySelector(`.${styles.exitLead}`)?.textContent).toBe(derivedLead);
@@ -213,7 +213,7 @@ describe("J2-13: Next carries the board link when the fixed bar goes", () => {
   };
 
   it.each(["burna-boy-vs-wizkid", "seyi-vibez-vs-asake"])("/compare/%s", async (slug) => {
-    check(await pair(slug), slug, pairStays(slug));
+    check(await pair(slug), slug);
   });
 
   it("a song pair the same", async () => {

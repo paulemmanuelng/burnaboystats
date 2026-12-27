@@ -93,7 +93,9 @@ describe("sitemap lastmod", () => {
       .sort()
       .at(-1);
     const expected = [liveChartsUpdated, feed].filter(Boolean).sort().at(-1);
-    expect(dayOf(`${siteUrl}/live-charts`)).toBe(expected);
+    // /live-charts moved to FaveIQ on 27 Dec 2026 and has no sitemap row here;
+    // its stamp (lastModFor) still dates FaveIQ's feed of it.
+    expect(lastModFor("/live-charts")!.toISOString().slice(0, 10)).toBe(expected);
   });
 
   it("does not backdate the rest of the sitemap to do it", () => {

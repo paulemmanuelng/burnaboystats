@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeAll } from "vitest";
+import { siteHref } from "../app/lib/faveiqMove";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -418,8 +419,9 @@ describe("/music/bigger", () => {
     // bandEntry says it should, to that week's headliners ("Bank On It" 🇳🇿 Gold
     // and "Dai Dai" 🇧🇪 Platinum, both `big`).
     expect(bandEntry(updates.filter((x) => x.date <= "2026-11-21"))).toBe(u);
-    // The band prints what bandEntry picks.
-    expect(bandFact()?.href).toBe(bandEntry()!.href);
+    // The band prints what bandEntry picks, linked straight to FaveIQ where
+    // the page moved there (siteHref; /records/firsts on 27 Dec 2026).
+    expect(bandFact()?.href).toBe(siteHref(bandEntry()!.href));
     const { headliners, rest } = splitDigest(selectDigest(updates, new Date("2026-11-21T12:00:00Z")));
     expect(headliners.map((h) => `${h.date} ${h.category}`)).toEqual(["2026-11-18 Certifications", "2026-11-16 Awards"]);
     expect(rest[0]).toBe(u);

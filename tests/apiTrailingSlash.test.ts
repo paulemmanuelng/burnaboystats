@@ -109,7 +109,8 @@ describe("F-07: every other page keeps Next's trailing-slash redirect", () => {
   });
 
   it("the site's own redirects still fire", async () => {
-    expect(await answer(nextConfig, "/tour")).toEqual({ status: 308, location: "/records/tours", rewrite: null });
+    // To FaveIQ's tours since 27 Dec 2026, when /records/tours moved there.
+    expect(await answer(nextConfig, "/tour")).toEqual({ status: 308, location: "https://faveiq.com/afrobeats/burna-boy/career/tours", rewrite: null });
     expect(await answer(nextConfig, "/tour/")).toEqual({ status: 308, location: "/tour", rewrite: null });
   });
 });

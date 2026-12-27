@@ -101,7 +101,7 @@ const rendered = (stamp: string) => {
   const { container } = render(<MobileNavSheet groups={navGroups} updated={stamp} searchHint={navSearchHint} />);
   const foot = container.querySelector('[class*="foot"]')!;
   const status = foot.querySelector('[class*="status"]')!;
-  const pill = foot.querySelector('a[href="/records/tours/revenue"]')!;
+  const pill = foot.querySelector('a[href="https://faveiq.com/afrobeats/burna-boy/career/biggest-shows"]')!; // the gross page, on FaveIQ since 27 Dec 2026
   return { status: (status.textContent ?? "").trim(), label: (pill.textContent ?? "").trim() };
 };
 

@@ -7,6 +7,7 @@ import { hasOwnActionBar } from "../lib/mobileScreens";
 import { SPANISH_PATH } from "../lib/documentLang";
 import { sectionOf } from "../lib/navSection";
 import styles from "./mobileTabBar.module.css";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * The fixed bottom tab bar, on every mobile screen but Certifications.
@@ -83,11 +84,13 @@ export default function MobileTabBar() {
         // "/" only matches exactly; the rest match their whole section, so a
         // song page still shows Music as the active tab, and the routes filed
         // with a tab but not under it light it too (lib/navSection.ts).
+        // A tab whose page moved to FaveIQ (27 Dec 2026) links there, and
+        // still lights on the pages filed with it here.
         const active = t.href === lit;
         return (
           <Link
             key={t.href}
-            href={t.href}
+            href={siteHref(t.href)}
             className={`${styles.tab} ${active ? styles.tabOn : ""}`}
             aria-current={active ? "page" : undefined}
           >

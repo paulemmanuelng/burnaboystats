@@ -1,6 +1,4 @@
 import type { MetadataRoute } from "next";
-import { allPairs, pairSlug } from "./lib/comparePairs";
-import { pairStays } from "./lib/faveiqMove";
 import { siteUrl } from "./site";
 import { songs } from "./data/songs";
 import { albumPages } from "./data/albumPages";
@@ -45,24 +43,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/dai-dai", priority: 0.9, changeFrequency: "weekly" },
     { path: "/dai-dai/es", priority: 0.7, changeFrequency: "weekly" },
     { path: "/updates", priority: 0.8, changeFrequency: "daily" },
-    { path: "/records", priority: 0.9, changeFrequency: "weekly" },
     { path: "/records/by-the-numbers", priority: 0.9, changeFrequency: "weekly" },
     { path: "/records/visualized", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/records/charts", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/live-charts", priority: 0.9, changeFrequency: "daily" },
-    { path: "/certifications", priority: 0.8, changeFrequency: "weekly" },
-    // Burna Boy's 24 pairs, canonical order only. The compare tool, every
-    // other pair and the country boards moved to FaveIQ on launch day (S2,
-    // app/lib/faveiqMove.ts), and a sitemap lists only this site's own pages.
-    ...allPairs()
-      .map(([a, b]) => pairSlug(a, b))
-      .filter(pairStays)
-      .map((pair) => ({ path: `/compare/${pair}`, priority: 0.6, changeFrequency: "weekly" as const })),
+    // A sitemap lists only this site's own pages. The Afrobeats Board, the
+    // compare tool and every pair moved to FaveIQ (S2, then Burna Boy's 24 pairs
+    // on 27 Dec 2026), and so did his pages whose records FaveIQ has: the
+    // certifications, the charts, the live charts, Career Records with its
+    // awards, firsts, tours, festivals, map, box office and film, and the
+    // timeline (app/lib/faveiqMove.ts). /sitemap-moved.xml lists those.
     { path: "/music", priority: 0.8, changeFrequency: "weekly" },
     { path: "/music/listeners", priority: 0.6, changeFrequency: "monthly" },
     ...songs.map((sg) => ({ path: `/music/${sg.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
     ...albumPages.map((al) => ({ path: `/music/albums/${al.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
-    { path: "/timeline", priority: 0.8, changeFrequency: "weekly" },
     // The calendar, and the day pages a search engine is asked to index: two
     // or more milestones (isIndexableDay). A one-milestone day is noindex, and
     // a sitemap entry for a noindexed page is a contradiction.
@@ -75,16 +67,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // found and cited years from now, so it is indexed at the same weight as
     // the analysis page it sits under.
     { path: "/analysis/spotify-unmerge", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/records/awards", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/records/tours", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/records/firsts", priority: 0.7, changeFrequency: "monthly" },
     { path: "/share", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/records/tours/festivals", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/records/tours/revenue", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/records/film-tv-brands", priority: 0.7, changeFrequency: "monthly" },
     { path: "/records/cars", priority: 0.6, changeFrequency: "monthly" },
     ...carSlugs.map((slug) => ({ path: `/records/cars/${slug}`, priority: 0.5, changeFrequency: "monthly" as const })),
-    { path: "/records/tours/map", priority: 0.6, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/api", priority: 0.7, changeFrequency: "monthly" },
     { path: "/methodology", priority: 0.6, changeFrequency: "monthly" },

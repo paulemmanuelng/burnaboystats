@@ -10,6 +10,7 @@ import ThemeToggle from "./ThemeToggle";
 import SearchPalette from "./SearchPalette";
 import type { SuggestedDoc } from "../lib/searchSuggested";
 import { hasOwnMobileChrome } from "../lib/mobileScreens";
+import { siteHref } from "../lib/faveiqMove";
 
 const NAV_HREFS = navItems.map((item) => item.href);
 
@@ -80,12 +81,14 @@ export default function Nav({
               // The section lights on every page in it, by the phone tab
               // bar's rule (lib/navSection.ts): MUSIC on a song page, RECORDS
               // on a car page. Only the section's own page is the current
-              // page; /dai-dai belongs to no section and lights nothing.
+              // page; /dai-dai belongs to no section and lights nothing. A
+              // section whose page moved to FaveIQ (27 Dec 2026) links there,
+              // and still lights on the pages filed with it here.
               const lit = item.href === section;
               return (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    href={siteHref(item.href)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={lit ? "navActive" : undefined}
                   >
@@ -122,7 +125,7 @@ export default function Nav({
               mobile screens end at the tab bar and have no room for it beside
               the wordmark; the sheet's foot carries the same link. */}
           <Link
-            href="/records/tours/revenue"
+            href={siteHref("/records/tours/revenue")}
             className="btn btnPrimary navBoxOffice"
             aria-current={pathname === "/records/tours/revenue" ? "page" : undefined}
           >

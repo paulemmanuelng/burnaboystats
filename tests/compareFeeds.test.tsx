@@ -193,9 +193,9 @@ describe("the static compare feeds equal the pages (spec 4.6, 5.4)", () => {
     const meta = await pairMeta({ params: Promise.resolve({ pair }) });
     expect(view.seo.title).toBe(meta.title);
     expect(view.seo.description).toBe(meta.description);
-    // A Burna Boy pair canonicals to its burnaboystats page; every other to
-    // its FaveIQ twin.
-    expect(view.canonical).toBe(pair.includes("burna-boy") ? `https://burnaboystats.com/compare/${pair}` : `/afrobeats/compare/${pair}`);
+    // Every pair canonicals to its FaveIQ twin: Burna Boy's to theirs too since
+    // 27 Dec 2026, when his pages here moved there.
+    expect(view.canonical).toBe(`/afrobeats/compare/${pair}`);
     // The line under the name and the verdict say so when Nigeria is out of
     // their counts, and only then (23 Dec 2026).
     expect(view.words.pairLine.startsWith("Outside Nigeria, "), view.words.pairLine).toBe(!view.state.includeNigeria);

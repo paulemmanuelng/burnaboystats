@@ -10,7 +10,9 @@ import { renderToStaticMarkup } from "react-dom/server";
  * is read off the markup.
  *
  * /records/africas-biggest is no longer one of them: it moved to FaveIQ on 23 Dec
- * 2026, its page kept behind the 308.
+ * 2026, its page kept behind the 308. Nor are Burna Boy's pages whose records
+ * FaveIQ has, and his pairs, which moved on 27 Dec 2026: the pages that stay
+ * are his music, By the Numbers, the cars, Visualized and the rest.
  *
  * /methodology is left out on purpose: the brief leaves it as it is, so its
  * one link to /compare still reaches FaveIQ through the move's single 308.
@@ -40,15 +42,21 @@ vi.mock("next/link", () => ({
   },
 }));
 
-import { FAVEIQ_BOX_OFFICE, FAVEIQ_ORIGIN, movedTo } from "../app/lib/faveiqMove";
+import { FAVEIQ_BOX_OFFICE, FAVEIQ_ORIGIN, movedOn27Dec, movedTo } from "../app/lib/faveiqMove";
 import HomePage from "../app/page";
-import CertificationsPage from "../app/certifications/page";
 import PressPage from "../app/press/page";
 import UpdatesPage from "../app/updates/page";
-import RecordsPage from "../app/records/page";
-import ToursPage from "../app/records/tours/page";
+import MusicPage from "../app/music/page";
+import SongPage from "../app/music/[song]/page";
+import ByTheNumbersPage from "../app/records/by-the-numbers/page";
+import CarsPage from "../app/records/cars/page";
+import VisualizedPage from "../app/records/visualized/page";
+import AnalysisPage from "../app/analysis/page";
+import OnThisDayPage from "../app/on-this-day/page";
+import DaiDaiPage from "../app/dai-dai/page";
+import AboutPage from "../app/about/page";
+import FaqPage from "../app/faq/page";
 import RevenuePage from "../app/records/tours/revenue/page";
-import PairPage from "../app/compare/[pair]/page";
 import Nav from "../app/components/Nav";
 import MobileNavSheet from "../app/components/MobileNavSheet";
 import MobileTabBar from "../app/components/MobileTabBar";
@@ -69,15 +77,21 @@ const chrome = () => (
 type Page = { path: string; render: () => unknown };
 const PAGES: Page[] = [
   { path: "/", render: () => HomePage() },
-  { path: "/certifications", render: () => CertificationsPage() },
   { path: "/press", render: () => PressPage() },
   { path: "/updates", render: () => UpdatesPage() },
-  { path: "/records", render: () => RecordsPage() },
-  { path: "/records/tours", render: () => ToursPage() },
-  { path: "/records/tours/revenue", render: () => RevenuePage() },
-  { path: "/compare/burna-boy-vs-wizkid", render: () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-wizkid" }) }) },
-  { path: "/compare/burna-boy-vs-tems", render: () => PairPage({ params: Promise.resolve({ pair: "burna-boy-vs-tems" }) }) },
+  { path: "/music", render: () => MusicPage() },
+  { path: "/music/last-last", render: () => SongPage({ params: Promise.resolve({ song: "last-last" }) }) },
+  { path: "/records/by-the-numbers", render: () => ByTheNumbersPage() },
+  { path: "/records/cars", render: () => CarsPage() },
+  { path: "/records/visualized", render: () => VisualizedPage() },
+  { path: "/analysis", render: () => AnalysisPage() },
+  { path: "/on-this-day", render: () => OnThisDayPage() },
+  { path: "/dai-dai", render: () => DaiDaiPage() },
+  { path: "/about", render: () => AboutPage() },
+  { path: "/faq", render: () => FaqPage() },
 ];
+/** Moved on 27 Dec 2026, its page kept behind the 308: the box office below is held as it was. */
+const REVENUE: Page = { path: "/records/tours/revenue", render: () => RevenuePage() };
 
 async function markupOf(page: Page): Promise<string> {
   const u = new URL(page.path, ORIGIN);
@@ -97,9 +111,10 @@ const targetsIn = (html: string) =>
   [...html.matchAll(/\s(?:href|action)="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 
 /** A target that points at a page of this site that moved: a 308 waiting to happen. */
+/** A link into what moved on launch day (S2). Burna Boy's pages that moved on 27 Dec 2026 are not counted: a page's own text reaches them through their 308, and the chrome links them at FaveIQ (checked below). */
 const intoMoved = (target: string, page: string) => {
   const u = new URL(target, ORIGIN + page);
-  return u.origin === ORIGIN && movedTo(`${u.pathname}${u.search}`) !== null;
+  return u.origin === ORIGIN && movedTo(`${u.pathname}${u.search}`) !== null && !movedOn27Dec(u.pathname);
 };
 
 describe("launch day: no page that stays links into the moved section", () => {
@@ -115,10 +130,12 @@ describe("launch day: no page that stays links into the moved section", () => {
     expect(targets).toContain(`${FAVEIQ_ORIGIN}/afrobeats/compare`);
   });
 
-  it("Burna Boy's pair page keeps his other pairs here and sends the rest to FaveIQ", async () => {
-    const targets = targetsIn(await markupOf(PAGES.find((p) => p.path === "/compare/burna-boy-vs-wizkid")!));
-    expect(targets.some((t) => t.startsWith("/compare/burna-boy-vs-"))).toBe(true);
-    expect(targets.filter((t) => t.startsWith(`${FAVEIQ_ORIGIN}/afrobeats/compare`)).length).toBeGreaterThan(3);
+  it("the nav, the phone menu and the footer send Burna Boy's moved pages to FaveIQ", async () => {
+    const targets = targetsIn(renderToStaticMarkup(chrome()));
+    // None at its old address here (27 Dec 2026).
+    expect(targets.filter((t) => { const u = new URL(t, ORIGIN); return u.origin === ORIGIN && movedOn27Dec(u.pathname); })).toEqual([]);
+    for (const page of ["/afrobeats/burna-boy", "/afrobeats/burna-boy/live", "/afrobeats/burna-boy/career", "/afrobeats/burna-boy/career/awards"])
+      expect(targets, page).toContain(`${FAVEIQ_ORIGIN}${page}`);
   });
 
   it("negative control: the check catches a link the move left behind", () => {
@@ -126,7 +143,11 @@ describe("launch day: no page that stays links into the moved section", () => {
       "/afrobeats/wizkid",
       "/compare#pick-a",
     ]);
+    expect(intoMoved("/compare/wizkid-vs-davido", "/")).toBe(true);
+    // Burna Boy's pages that moved on 27 Dec 2026 are reached through their 308.
     expect(intoMoved("/compare/burna-boy-vs-wizkid", "/")).toBe(false);
+    expect(intoMoved("/records/awards", "/")).toBe(false);
+    expect(intoMoved("/records/by-the-numbers", "/")).toBe(false);
   });
 });
 
@@ -134,7 +155,7 @@ describe("launch day: /records/tours/revenue is his own box office", () => {
   const his = revenueShows.filter((s) => s.artist === "Burna Boy");
 
   it("lists his shows only, links to FaveIQ's full list on both layouts, and keeps the overview", async () => {
-    const html = await markupOf(PAGES.find((p) => p.path === "/records/tours/revenue")!);
+    const html = await markupOf(REVENUE);
     const list = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((m) => JSON.parse(m[1]) as { "@type": string; numberOfItems?: number; itemListElement?: { name: string }[] })
       .find((n) => n["@type"] === "ItemList")!;

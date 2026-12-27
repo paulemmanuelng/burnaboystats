@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { lastModFor } from "../app/lib/routeStamps";
 import { readFileSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -169,8 +170,11 @@ describe("DATA-3: the pages that print his Rule C roles are dated by them", () =
   const behind = (said: string | undefined, stamp: string) => said === undefined || said < stamp;
 
   it("/records/firsts is no older than the roles or the plaques it prints", () => {
-    expect(behind(day("/records/firsts"), SONG_ROLES_READ_ON)).toBe(false);
-    expect(behind(day("/records/firsts"), CERTS_STAMP)).toBe(false);
+    // It moved to FaveIQ on 27 Dec 2026 and has no sitemap row here; its stamp
+    // (lastModFor) still dates FaveIQ's feed of it.
+    const firsts = lastModFor("/records/firsts")?.toISOString().slice(0, 10);
+    expect(behind(firsts, SONG_ROLES_READ_ON)).toBe(false);
+    expect(behind(firsts, CERTS_STAMP)).toBe(false);
   });
 
   it("every song page, and both Dai Dai editions, are no older than the role their kicker prints", () => {

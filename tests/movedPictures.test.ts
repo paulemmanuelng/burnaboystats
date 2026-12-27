@@ -70,19 +70,19 @@ describe("a moved page's share picture goes to FaveIQ's card for the same page",
   });
 
   it("every moved page has one", async () => {
-    const burna = (slug: string) => slug.startsWith("burna-boy-vs-");
     const pages = [
       "/afrobeats",
       ...afrobeatsArtists.map((a) => `/afrobeats/${a.slug}`),
       ...afrobeatsArtists.filter((a) => a.charts.length > 0).map((a) => `/afrobeats/${a.slug}/charts`),
       ...LIVE_BOARDS.map((b) => `/afrobeats/${b.slug}/live`),
       "/compare",
-      ...allPairs().map(([a, b]) => pairSlug(a, b)).filter((slug) => !burna(slug)).map((slug) => `/compare/${slug}`),
+      ...allPairs().map(([a, b]) => pairSlug(a, b)).map((slug) => `/compare/${slug}`),
       "/compare/in",
       ...certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
       "/records/tours/revenue/countries",
     ];
-    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it").toBe(410 - 27 - 1);
+    // Burna Boy's 24 pairs since 27 Dec 2026; his other moved pages keep their pictures (below).
+    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it, less his 12 pages").toBe(410 - 3 - 1);
     for (const page of pages) {
       const twin = new URL(movedTo(page) ?? "").pathname;
       expect(await ask(`${page}/opengraph-image/x1?y2`), page).toEqual({ by: "proxy", status: 308, location: `${FAVEIQ}/api/og${twin}/og.png` });
@@ -95,8 +95,8 @@ describe("a moved page's share picture goes to FaveIQ's card for the same page",
 });
 
 describe("what stays here keeps its own picture", () => {
-  it("Burna Boy's pages and his 24 pairs", async () => {
-    const pages = ["", "/certifications", "/dai-dai", "/records/tours/revenue", "/records/cars/mclaren-senna", "/api", "/compare/burna-boy-vs-wizkid", "/compare/burna-boy-vs-tyla"];
+  it("the pages that stay, and Burna Boy's pages that moved by their exact address", async () => {
+    const pages = ["", "/certifications", "/dai-dai", "/records", "/records/tours/revenue", "/timeline", "/records/cars/mclaren-senna", "/api"];
     for (const page of pages) {
       expect(await ask(`${page}/opengraph-image/x1?y2`), page).toEqual(STAYS);
       expect(movedPicture(`${page}/opengraph-image/x1`), page).toBeNull();

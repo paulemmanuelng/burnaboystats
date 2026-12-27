@@ -33,12 +33,10 @@ import { careerPartsOf, type CareerPart } from "../careerRecords";
 import { careerDay } from "../pageDates";
 import { boardPageFaqs } from "./pageFaqs";
 import {
-  abs,
   artistHref,
   artistRef,
   boardArtists,
   boardTwin,
-  BURNA_SLUG,
   careerHref,
   certStamp,
   chartsHref,
@@ -125,8 +123,9 @@ export type IndexPage = {
   slug?: string;
   pair?: string;
   country?: string;
-  /** null: the page is its own canonical. Burna Boy's 22 name his
-   *  burnaboystats originals (handoff §5). */
+  /** null: the page is its own canonical. Every page's is, Burna Boy's 27
+   *  too since his burnaboystats originals moved to them on 27 Dec 2026; a
+   *  FaveIQ build reads a name here as the page's canonical (handoff §5). */
   canonical: string | null;
   noindex: boolean;
   lastModified: string;
@@ -144,31 +143,19 @@ const careerPages = (): CareerPage[] =>
   boardArtists.flatMap((a) => {
     const c = careerFor(a.slug);
     if (!c) return [];
-    // Burna Boy's are noindex: this site's own pages keep the search ranking (Paul, 23 Dec; career.ts).
-    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: a.slug === BURNA_SLUG, lastModified: careerDay(c.readOn, part) });
+    // Every artist's are indexed, Burna Boy's too since his Career Records pages here moved to them (27 Dec 2026; career.ts).
+    const page = (part: CareerPart | null): CareerPage => ({ path: careerHref(a.slug, part ?? undefined), slug: a.slug, part, canonical: null, noindex: false, lastModified: careerDay(c.readOn, part) });
     return [page(null), ...careerPartsOf(c).map(page)];
   });
-
-/** Burna Boy's FaveIQ pages and the burnaboystats original each points to. */
-const BURNA_CANONICAL: Readonly<Record<string, string>> = {
-  [`/afrobeats/${BURNA_SLUG}`]: abs("/certifications"),
-  [`/afrobeats/${BURNA_SLUG}/charts`]: abs("/records/charts"),
-  [`/afrobeats/${BURNA_SLUG}/live`]: abs("/live-charts"),
-};
-
-/** A pair with Burna Boy on either side: its canonical is his own
- *  head-to-head here (the slug follows plaque counts, so either order). */
-const isBurnaPair = (p: { a: string; b: string }) => p.a === BURNA_SLUG || p.b === BURNA_SLUG;
 
 export function boardIndex() {
   const pages: Omit<IndexPage, "lastModified">[] = [{ path: "/afrobeats", kind: "board", canonical: null, noindex: false }];
   const artists = boardArtists.map((a) => {
     const charts = a.charts.length > 0;
     const live = Boolean(liveBoardOf(a.slug));
-    const own = (path: string) => BURNA_CANONICAL[path] ?? null;
-    pages.push({ path: artistHref(a.slug), kind: "artist", slug: a.slug, canonical: own(artistHref(a.slug)), noindex: !a.swept });
-    if (charts) pages.push({ path: chartsHref(a.slug), kind: "artist-charts", slug: a.slug, canonical: own(chartsHref(a.slug)), noindex: false });
-    if (live) pages.push({ path: liveHref(a.slug), kind: "artist-live", slug: a.slug, canonical: own(liveHref(a.slug)), noindex: false });
+    pages.push({ path: artistHref(a.slug), kind: "artist", slug: a.slug, canonical: null, noindex: !a.swept });
+    if (charts) pages.push({ path: chartsHref(a.slug), kind: "artist-charts", slug: a.slug, canonical: null, noindex: false });
+    if (live) pages.push({ path: liveHref(a.slug), kind: "artist-live", slug: a.slug, canonical: null, noindex: false });
     return { slug: a.slug, name: a.name, swept: a.swept, pages: { certs: true as const, charts, live, career: Boolean(careerFor(a.slug)) } };
   });
   pages.push({ path: "/afrobeats/compare", kind: "compare", canonical: null, noindex: false });
@@ -177,7 +164,7 @@ export function boardIndex() {
       path: pairHref(p.slug),
       kind: "pair",
       pair: p.slug,
-      canonical: isBurnaPair(p) ? abs(`/compare/${p.slug}`) : null,
+      canonical: null,
       noindex: false,
     });
   pages.push({ path: "/afrobeats/compare/in", kind: "country-index", canonical: null, noindex: false });
