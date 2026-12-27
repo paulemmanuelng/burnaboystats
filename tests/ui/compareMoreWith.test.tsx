@@ -26,7 +26,7 @@ import { comparableArtists } from "../../app/lib/certUnits";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
 import { pickerArtists } from "../../app/lib/comparePicker";
 import { rules, winning } from "../fixtures/cssRules";
-import { pairStays, siteHref } from "../../app/lib/faveiqMove";
+import { burnaHref } from "../../app/lib/faveiqMove";
 
 /**
  * J2-7 with fixes 51 and 55f (design review 8 Oct 2026): above Next, one row
@@ -87,8 +87,11 @@ describe("More with {A} and More with {B}, above Next", () => {
     expect(chips).toEqual([sixFor("burna-boy", "wizkid"), sixFor("wizkid", "burna-boy")].map((six) => six.map((slug) => `vs ${name(slug)}`)));
     const all = rows.map(allPairsLink);
     expect(all.map((a) => norm(a.textContent))).toEqual([`All ${comparableArtists.length - 1} pairs ↗`, `All ${comparableArtists.length - 1} pairs ↗`]);
-    // Wizkid's board page moved to FaveIQ on launch day (S2); his stays here.
-    expect(all.map((a) => a.getAttribute("href"))).toEqual(["/certifications", "https://faveiq.com/afrobeats/wizkid"]);
+    // The pair moved to FaveIQ on 27 Dec 2026, so its page keeps its links as
+    // they were: Wizkid's board page, which moved on launch day (S2), as its
+    // old path. His certifications moved that day too, and every link to them
+    // goes to FaveIQ (burnaHref, which SiteLink applies).
+    expect(all.map((a) => a.getAttribute("href"))).toEqual(["https://faveiq.com/afrobeats/burna-boy", "/afrobeats/wizkid"]);
     // After "How this is counted", before Next.
     const how = page.querySelector(`section.${styles.how}`)!;
     const next = page.querySelector('section[aria-label="Next"]')!;
@@ -109,9 +112,9 @@ describe("More with {A} and More with {B}, above Next", () => {
         const six = sixFor(x.slug, other.slug);
         const want = six
           .map((y) => comparableArtists.find((z) => z.slug === y)!)
-          // A page that stays (Burna Boy's pairs) links the moved pairs on
-          // FaveIQ since launch day (S2); a moved page keeps its links.
-          .map((y) => (pairStays(slug) ? siteHref : (h: string) => h)(`/compare/${pairSlug(x, y)}`));
+          // Every pair page has moved (Burna Boy's on 27 Dec 2026), so each
+          // keeps its links, but a link to one of his pairs goes to FaveIQ.
+          .map((y) => burnaHref(`/compare/${pairSlug(x, y)}`));
         const got = [...row.querySelectorAll("li a")].map((l) => l.getAttribute("href"));
         expect(got, `${slug} · ${x.name}`).toEqual(want);
         expect(got, slug).not.toContain(`/compare/${slug}`);
@@ -122,32 +125,34 @@ describe("More with {A} and More with {B}, above Next", () => {
         expect(sent.links.map((l) => l.slug).sort(), `${slug} · ${x.name}`).toEqual(pickerArtists(x.slug).map((y) => y.slug).filter((y) => y !== other.slug).sort());
         expect(sent.total, slug).toBe(comparableArtists.length - 1);
         const allLink = allPairsLink(row);
-        expect(allLink.getAttribute("href"), slug).toBe((pairStays(slug) ? siteHref : (h: string) => h)(x.href));
+        expect(allLink.getAttribute("href"), slug).toBe(burnaHref(x.href));
         expect(norm(allLink.textContent), slug).toBe(`All ${pickerArtists(x.slug).length} pairs ↗`);
         expect(pickerArtists(x.slug).length).toBe(comparableArtists.length - 1);
       }
     }
   }, 60000);
 
-  it("each of Burna Boy's pairs links the other artist's certifications, by name, before All {n} pairs ↗", async () => {
+  it("each of Burna Boy's pairs, moved to FaveIQ on 27 Dec 2026, keeps the one link a moved pair has: All {n} pairs ↗", async () => {
     const his = allPairs().filter((p) => p.some((x) => x.slug === "burna-boy"));
     expect(his.length).toBe(comparableArtists.length - 1);
     for (const [a, b] of his) {
       const slug = pairSlug(a, b);
-      const rows = [...(await pairPage(slug)).querySelectorAll(`nav.${styles.moreWith}`)];
+      const page = await pairPage(slug);
+      const rows = [...page.querySelectorAll(`nav.${styles.moreWith}`)];
       for (const [x, row] of [[a, rows[0]], [b, rows[1]]] as const) {
         const drawn = [...row.querySelectorAll(`a.${styles.allPairs}`)];
         // One box holds them, so on a narrow laptop both go to the next line, never the last one alone under the label.
         for (const link of drawn) expect(link.parentElement!.className, `${slug} · ${x.name}`).toBe(styles.moreLinks);
-        const links = drawn.map((l) => [norm(l.textContent), l.getAttribute("href")]);
-        const pairs = [`All ${comparableArtists.length - 1} pairs ↗`, siteHref(x.href)];
-        // His own certifications are on this site, one press away in every menu.
-        expect(links, `${slug} · ${x.name}`).toEqual(
-          x.slug === "burna-boy" ? [pairs] : [[`All ${x.name} certifications ↗`, `https://faveiq.com/afrobeats/${x.slug}`], pairs],
-        );
+        // Its page is FaveIQ's: the other artist's certifications link, which a
+        // page that stayed here drew, is gone. His own page is on FaveIQ too.
+        expect(
+          drawn.map((l) => [norm(l.textContent), l.getAttribute("href")]),
+          `${slug} · ${x.name}`,
+        ).toEqual([[`All ${comparableArtists.length - 1} pairs ↗`, burnaHref(x.href)]]);
       }
+      expect(page.textContent, slug).not.toMatch(/All \S.* certifications/);
     }
-    // A pair that moved keeps the one link: its page is FaveIQ's.
+    // The same as a pair that moved on launch day.
     const moved = await pairPage("wizkid-vs-davido");
     expect(moved.querySelectorAll(`nav.${styles.moreWith} a.${styles.allPairs}`).length).toBe(2);
     expect(moved.textContent).not.toMatch(/All \S.* certifications/);

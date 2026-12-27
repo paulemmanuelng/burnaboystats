@@ -33,11 +33,13 @@ const joinNames = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(
 const byName = (a: string, b: string) => a.replace(/^the /, "").localeCompare(b.replace(/^the /, ""));
 
 /** A link as the page drawing it prints it. Launch day (S2): the tool, the
- *  country boards and every pair but Burna Boy's moved to FaveIQ, so a page
- *  that stays here (his 24 pairs) points its links straight at FaveIQ
- *  (siteHref, app/lib/faveiqMove.ts). A moved page keeps its links as they
- *  were: it is never served now, and it stays the reference FaveIQ's feeds
- *  are tested against. */
+ *  country boards and every pair but Burna Boy's moved to FaveIQ, and his 24
+ *  pairs followed on 27 Dec 2026, so no page this tree draws stays here now.
+ *  A page that stayed pointed its links straight at FaveIQ (siteHref,
+ *  app/lib/faveiqMove.ts). A moved page keeps its links as they were: it is
+ *  never served now, and it stays the reference FaveIQ's feeds are tested
+ *  against. A link to one of his pages that moved on 27 Dec goes to FaveIQ
+ *  wherever it is drawn (burnaHref, which SiteLink applies). */
 type Go = (href: string) => string;
 const keep: Go = (h) => h;
 /** Bodies whose song levels are streams with no download-equivalence — priced at an assumed ratio, marked §. */
@@ -1722,7 +1724,8 @@ export async function CompareView({ sp, path, leaf, pairTitle }: { sp: SP; path:
             {n} pairs ↗" to the artist's page, which carries the whole list (n =
             the roster less one). Nothing folds. On a pair page that stays here,
             the other artist's certifications, which moved to FaveIQ, get a link
-            that says so. */}
+            that says so: none since 27 Dec 2026, when Burna Boy's pairs moved
+            too. */}
         {pairView &&
           [a!, b!].map((x) => {
             const other = x.slug === a!.slug ? b! : a!;
