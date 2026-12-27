@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { GET as artistRoute } from "../app/api/v1/board/[artist]/route";
 import { boardArtists } from "../app/lib/boardFeeds/shared";
-import { boardOrderSlugs } from "../app/lib/boardFeeds/board";
 
 /**
  * The board's artist FAQs: who "Is X more certified than Y?" asks about.
@@ -108,8 +107,12 @@ describe("the board's artist FAQs ask about a peer, and about Burna Boy on Wizki
     }
   });
 
-  it("the head-to-head panel keeps the board's order: the No. 1 meets No. 2", () => {
-    const order = boardOrderSlugs();
-    for (const a of boardArtists) expect(feeds[a.slug].headToHead?.opponent.artist.slug, a.slug).toBe(order.find((s) => s !== a.slug));
+  it("the head-to-head panel keeps its own pairing: Burna Boy and Wizkid face each other, and nobody else faces Burna Boy", () => {
+    for (const a of boardArtists) {
+      const opponent = feeds[a.slug].headToHead?.opponent.artist.slug;
+      if (a.slug === "burna-boy") expect(opponent).toBe("wizkid");
+      else if (a.slug === "wizkid") expect(opponent).toBe("burna-boy");
+      else expect(opponent, a.slug).not.toBe("burna-boy");
+    }
   });
 });

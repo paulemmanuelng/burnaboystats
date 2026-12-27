@@ -7,11 +7,12 @@
  * same way, word for word; tests/boardFeeds.test.tsx renders the page and holds
  * the two equal, so neither can move alone.
  *
- * Differences the move asks for (round 14): the head-to-head is the board's
- * order (the No. 1 meets No. 2), not lib/headToHead's curated pairing; links
- * are FaveIQ paths; chart figures come in their Billboard twins. The FAQ's
- * "Is X more certified than Y?" follows neither: it asks about lib/headToHead's
- * FAQ_PEER (Paul, 12 Dec 2026), the same peer the page's FAQ asks about.
+ * Differences the move asks for (round 14): the head-to-head is read off the
+ * board (Burna Boy and Wizkid each other, everyone else their nearest on the
+ * board), not lib/headToHead's curated pairing; links are FaveIQ paths; chart
+ * figures come in their Billboard twins. The FAQ's "Is X more certified than
+ * Y?" follows neither: it asks about lib/headToHead's FAQ_PEER (Paul, 12 Dec
+ * 2026), the same peer the page's FAQ asks about.
  */
 
 import {
@@ -190,11 +191,28 @@ export function segmentsOf(a: BoardArtist): Segment[] {
   return out;
 }
 
-/** The board's other artists in its order: round 14's head-to-head is the
- *  first of them, so the No. 1 meets No. 2. */
+/** Burna Boy and Wizkid, the one head-to-head that stays as round 14 drew it. */
+const FIXED_PAIR: Readonly<Record<string, string>> = { "burna-boy": "wizkid", wizkid: "burna-boy" };
+
+/** Who the head-to-head sets an artist against (Paul, 25 Dec 2026: "only one
+ *  that's ok everywhere is burna boy vs wizkid, other artists should compare
+ *  with others"). Burna Boy and Wizkid face each other. Every other artist
+ *  faces the artist nearest them on the board by certifications, Burna Boy
+ *  aside: the board's own order and the figure the panel prints, so the pair
+ *  is the closest contest it can show. On a tie, the one higher on the board.
+ *  It was the first artist in the board's order, so every page but his own
+ *  faced Burna Boy. */
 export function opponentByBoard(a: BoardArtist): BoardArtist | null {
-  const slug = boardOrderSlugs().find((s) => s !== a.slug);
-  return slug ? (boardArtistBySlug(slug) ?? null) : null;
+  const fixed = FIXED_PAIR[a.slug];
+  if (fixed !== undefined) return boardArtistBySlug(fixed) ?? null;
+  const own = certCount(a);
+  let best: BoardArtist | null = null;
+  for (const slug of boardOrderSlugs()) {
+    if (slug === a.slug || slug === "burna-boy") continue;
+    const other = boardArtistBySlug(slug);
+    if (other && (best === null || Math.abs(certCount(other) - own) < Math.abs(certCount(best) - own))) best = other;
+  }
+  return best;
 }
 
 /** Who the FAQ's comparison asks about: lib/headToHead's FAQ_PEER, read from
