@@ -24,7 +24,7 @@ const listed = new Set(
 // Every route that exists under /records/, from the filesystem — the same
 // source the sitemap is built from.
 import { readdirSync, existsSync } from "node:fs";
-import { movedTo } from "../app/lib/faveiqMove";
+import { movedOn27Dec, movedTo } from "../app/lib/faveiqMove";
 const walk = (dir: string, base = ""): string[] =>
   existsSync(dir)
     ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -36,8 +36,10 @@ const walk = (dir: string, base = ""): string[] =>
     : [];
 
 // A route launch day (S2) answers with a 308 to FaveIQ (box office by
-// country) is not this site's page, so the index owes it no card.
-const routes = walk(join(process.cwd(), "app/records"), "/records").filter((r) => movedTo(r) === null);
+// country) is not this site's page, so the index owes it no card. Burna Boy's
+// record pages that moved on 27 Dec 2026 keep theirs: the index moved with
+// them, and a moved page keeps its links as they were.
+const routes = walk(join(process.cwd(), "app/records"), "/records").filter((r) => movedTo(r) === null || movedOn27Dec(r));
 
 describe("the /records index lists every record page", () => {
   it("finds the record routes on disk", () => {

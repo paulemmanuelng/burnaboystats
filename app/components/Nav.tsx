@@ -81,12 +81,14 @@ export default function Nav({
               // The section lights on every page in it, by the phone tab
               // bar's rule (lib/navSection.ts): MUSIC on a song page, RECORDS
               // on a car page. Only the section's own page is the current
-              // page; /dai-dai belongs to no section and lights nothing.
+              // page; /dai-dai belongs to no section and lights nothing. A
+              // section whose page moved to FaveIQ (27 Dec 2026) links there,
+              // and still lights on the pages filed with it here.
               const lit = item.href === section;
               return (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    href={siteHref(item.href)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={lit ? "navActive" : undefined}
                   >

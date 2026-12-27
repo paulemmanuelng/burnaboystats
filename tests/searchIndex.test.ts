@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { searchDocs, searchIndex } from "../app/lib/searchIndex";
-import { movedTo } from "../app/lib/faveiqMove";
+import { movedOn27Dec, movedTo } from "../app/lib/faveiqMove";
 import { generatedDocs } from "../app/lib/searchIndex.generated";
 import { buildSearchDocs } from "../app/lib/buildSearchDocs";
 import { allItems, COUNTRIES } from "../app/data/certifications";
@@ -138,11 +138,19 @@ describe("every live-board row in the curated index names the same platforms", (
 // Launch day (S2, handoff §8): the board's pages, the compare tool, every pair
 // but Burna Boy's and the country boards moved to faveiq.com/afrobeats, and
 // the site search finds this site's own pages only (app/lib/faveiqMove.ts).
+// His own pages that FaveIQ has followed on 27 Dec 2026 (BURNA_MOVED, and his
+// pairs: movedOn27Dec) and keep their rows: a result reaches his FaveIQ page
+// through its 308.
+
 describe("launch day: the search lists no moved address", () => {
-  it("no doc, typed or generated, points at a page that moved", () => {
+  it("no doc, typed or generated, points at a page that moved, but Burna Boy's pages that moved on 27 Dec 2026", () => {
     const docs = [...searchIndex, ...generatedDocs];
     expect(docs.length).toBeGreaterThan(400);
-    expect(docs.filter((d) => movedTo(d.path) !== null).map((d) => d.path)).toEqual([]);
+    expect(docs.filter((d) => movedTo(d.path) !== null && !movedOn27Dec(d.path)).map((d) => d.path)).toEqual([]);
+    // His keep theirs, each of them moved.
+    const his = docs.filter((d) => movedOn27Dec(d.path));
+    expect(his.length).toBeGreaterThan(24);
+    for (const d of his) expect(movedTo(d.path), d.path).not.toBeNull();
   });
 
   it("negative control: the rule catches the board, a pair and the tool", () => {
@@ -150,7 +158,7 @@ describe("launch day: the search lists no moved address", () => {
       expect(movedTo(path), path).not.toBeNull();
   });
 
-  it("still finds each of Burna Boy's 24 pairs, which stay", () => {
+  it("still finds each of Burna Boy's 24 pairs, which moved on 27 Dec 2026 and keep their rows", () => {
     const pairs = generatedDocs.filter((d) => d.path.startsWith("/compare/"));
     // 19 until 23 Dec 2026, when five artists joined the board.
     expect(pairs.length).toBe(24);

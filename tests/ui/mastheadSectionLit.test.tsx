@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { siteHref } from "../../app/lib/faveiqMove";
 
 let pathname = "/";
 vi.mock("next/navigation", () => ({
@@ -54,7 +55,8 @@ function tab(path: string) {
   return d.querySelector('a[aria-current="page"]')?.getAttribute("href") ?? null;
 }
 
-const label = (href: string) => navItems.find((i) => i.href === href)!.label;
+// A tab whose page moved to FaveIQ (27 Dec 2026) links there: read it back to its item.
+const label = (href: string) => navItems.find((i) => i.href === href || siteHref(i.href) === href)!.label;
 const paths = [...new Set(sitemap().map((e) => new URL(e.url).pathname.replace(/\/$/, "") || "/"))];
 
 describe("question 5: the masthead lights the section on its sub-pages", () => {
@@ -78,9 +80,11 @@ describe("question 5: the masthead lights the section on its sub-pages", () => {
   });
 
   // Launch day (S2): the board and the tool moved to FaveIQ, so their masthead
-  // links lead there and light no page of this site. Burna Boy's pairs stay,
-  // filed under Certifications, as their trail files them.
-  it("a pair page that stays lights Certifications, where its trail files it", () => {
+  // links lead there and light no page of this site. Burna Boy's pairs are
+  // filed under Certifications, as their trail files them (they and his
+  // certifications moved to FaveIQ on 27 Dec 2026; the link leads there, and
+  // the section still lights on the pages filed with it).
+  it("a Burna Boy pair page lights Certifications, where its trail files it", () => {
     expect(masthead("/compare/burna-boy-vs-wizkid").lit).toEqual(["Certifications"]);
   });
 
@@ -100,7 +104,7 @@ describe("question 5: the masthead lights the section on its sub-pages", () => {
       // Where the page has a masthead link of its own (Afrobeats, Compare),
       // that one; otherwise the phone's tab, when the masthead carries it.
       const own = navItems.find((i) => p === i.href || p.startsWith(`${i.href}/`));
-      const want = own ? own.label : t && navItems.some((i) => i.href === t) ? label(t) : null;
+      const want = own ? own.label : t && navItems.some((i) => i.href === t || siteHref(i.href) === t) ? label(t) : null;
       if ((lit[0] ?? null) !== want) wrong.push(`${p}: ${lit[0] ?? "none"} (want ${want ?? "none"})`);
     }
     expect(wrong).toEqual([]);

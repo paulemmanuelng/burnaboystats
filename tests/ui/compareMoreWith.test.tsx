@@ -26,7 +26,6 @@ import { comparableArtists } from "../../app/lib/certUnits";
 import { allPairs, pairSlug } from "../../app/lib/comparePairs";
 import { pickerArtists } from "../../app/lib/comparePicker";
 import { rules, winning } from "../fixtures/cssRules";
-import { burnaHref } from "../../app/lib/faveiqMove";
 
 /**
  * J2-7 with fixes 51 and 55f (design review 8 Oct 2026): above Next, one row
@@ -88,10 +87,9 @@ describe("More with {A} and More with {B}, above Next", () => {
     const all = rows.map(allPairsLink);
     expect(all.map((a) => norm(a.textContent))).toEqual([`All ${comparableArtists.length - 1} pairs ↗`, `All ${comparableArtists.length - 1} pairs ↗`]);
     // The pair moved to FaveIQ on 27 Dec 2026, so its page keeps its links as
-    // they were: Wizkid's board page, which moved on launch day (S2), as its
-    // old path. His certifications moved that day too, and every link to them
-    // goes to FaveIQ (burnaHref, which SiteLink applies).
-    expect(all.map((a) => a.getAttribute("href"))).toEqual(["https://faveiq.com/afrobeats/burna-boy", "/afrobeats/wizkid"]);
+    // they were: his certifications, which moved the same day, and Wizkid's
+    // board page, which moved on launch day (S2), as their old paths.
+    expect(all.map((a) => a.getAttribute("href"))).toEqual(["/certifications", "/afrobeats/wizkid"]);
     // After "How this is counted", before Next.
     const how = page.querySelector(`section.${styles.how}`)!;
     const next = page.querySelector('section[aria-label="Next"]')!;
@@ -114,7 +112,7 @@ describe("More with {A} and More with {B}, above Next", () => {
           .map((y) => comparableArtists.find((z) => z.slug === y)!)
           // Every pair page has moved (Burna Boy's on 27 Dec 2026), so each
           // keeps its links, but a link to one of his pairs goes to FaveIQ.
-          .map((y) => burnaHref(`/compare/${pairSlug(x, y)}`));
+          .map((y) => `/compare/${pairSlug(x, y)}`);
         const got = [...row.querySelectorAll("li a")].map((l) => l.getAttribute("href"));
         expect(got, `${slug} · ${x.name}`).toEqual(want);
         expect(got, slug).not.toContain(`/compare/${slug}`);
@@ -125,7 +123,7 @@ describe("More with {A} and More with {B}, above Next", () => {
         expect(sent.links.map((l) => l.slug).sort(), `${slug} · ${x.name}`).toEqual(pickerArtists(x.slug).map((y) => y.slug).filter((y) => y !== other.slug).sort());
         expect(sent.total, slug).toBe(comparableArtists.length - 1);
         const allLink = allPairsLink(row);
-        expect(allLink.getAttribute("href"), slug).toBe(burnaHref(x.href));
+        expect(allLink.getAttribute("href"), slug).toBe(x.href);
         expect(norm(allLink.textContent), slug).toBe(`All ${pickerArtists(x.slug).length} pairs ↗`);
         expect(pickerArtists(x.slug).length).toBe(comparableArtists.length - 1);
       }
@@ -148,7 +146,7 @@ describe("More with {A} and More with {B}, above Next", () => {
         expect(
           drawn.map((l) => [norm(l.textContent), l.getAttribute("href")]),
           `${slug} · ${x.name}`,
-        ).toEqual([[`All ${comparableArtists.length - 1} pairs ↗`, burnaHref(x.href)]]);
+        ).toEqual([[`All ${comparableArtists.length - 1} pairs ↗`, x.href]]);
       }
       expect(page.textContent, slug).not.toMatch(/All \S.* certifications/);
     }

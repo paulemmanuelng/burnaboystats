@@ -22,7 +22,6 @@ import { esc } from "./emailChrome";
 import { CANONICAL_ORIGIN } from "./seo";
 import { embedTokenDeclarations } from "./embedTheme";
 import type { EmbedMeta } from "./embedSnippet";
-import { movedTo } from "./faveiqMove";
 
 /** The routes besides a register row that Burna Boy's plaques rest on. */
 const otherRoutes = [
@@ -361,9 +360,8 @@ export function renderEmbed(slug: string): string | null {
   );
 
   // A normal followed link — no nofollow, no noreferrer — on the canonical
-  // domain, in a new tab so the reader keeps the page they were on. Where the
-  // page moved to FaveIQ (the certifications, 27 Dec 2026), straight there.
-  const href = movedTo(c.href) ?? `${CANONICAL_ORIGIN}${c.href}`;
+  // domain, in a new tab so the reader keeps the page they were on.
+  const href = `${CANONICAL_ORIGIN}${c.href}`;
   return `<!doctype html>
 <html lang="en">
 <head>

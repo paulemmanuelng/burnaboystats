@@ -204,8 +204,9 @@ describe("sitemap lastmod is evidence-backed", () => {
     const undated = rows.filter((r) => !r.lastModified);
     expect(rows.length).toBeGreaterThanOrEqual(110);
     // Most of the site can still date itself; the point was never to strip the
-    // signal, only to stop issuing it uncovered.
-    expect(dated.length).toBeGreaterThanOrEqual(60);
+    // signal, only to stop issuing it uncovered. (60 or more until 27 Dec 2026,
+    // when Burna Boy's pages that FaveIQ has left for sitemap-moved.xml.)
+    expect(dated.length).toBeGreaterThanOrEqual(30);
     expect(undated.length).toBeGreaterThan(0);
   });
 

@@ -269,24 +269,13 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     expect(index.pairs.map((p: { slug: string }) => p.slug)).toEqual(allPairs().map(([a, b]) => pairSlug(a, b)));
   });
 
-  it("gives Burna Boy's 27 the canonicals handoff §5 lists, and no other page one", () => {
-    // Typed as the handoff gives them: a real-string control, not the code's
-    // own map read back.
-    const expected: Record<string, string> = {
-      "/afrobeats/burna-boy": "https://burnaboystats.com/certifications",
-      "/afrobeats/burna-boy/charts": "https://burnaboystats.com/records/charts",
-      "/afrobeats/burna-boy/live": "https://burnaboystats.com/live-charts",
-    };
-    for (const a of afrobeatsArtists) {
-      const pair = pages.find(
-        (p) => p.kind === "pair" && (p.path.endsWith(`/burna-boy-vs-${a.slug}`) || p.path.endsWith(`/${a.slug}-vs-burna-boy`)),
-      );
-      expect(pair, a.slug).toBeTruthy();
-      expected[pair!.path] = `https://burnaboystats.com/compare/${pair!.path.split("/").at(-1)}`;
-    }
-    const withCanonical = Object.fromEntries(pages.filter((p) => p.canonical).map((p) => [p.path, p.canonical]));
-    expect(Object.keys(withCanonical).length).toBe(27); // 22 until 23 Dec 2026: five more comparisons
-    expect(withCanonical).toEqual(expected);
+  it("gives no page a canonical: Burna Boy's 27 are FaveIQ's own since 27 Dec 2026", () => {
+    // Until then his three pages and his pairs named their originals here
+    // (handoff §5). Paul, 26 Dec: everything about him that FaveIQ has goes to
+    // FaveIQ, and those addresses now 308 there (app/lib/faveiqMove.ts).
+    expect(pages.filter((p) => p.canonical !== null).map((p) => p.path)).toEqual([]);
+    for (const path of ["/afrobeats/burna-boy", "/afrobeats/burna-boy/charts", "/afrobeats/burna-boy/live", "/afrobeats/compare/burna-boy-vs-wizkid"])
+      expect(pages.find((p) => p.path === path), path).toMatchObject({ canonical: null, noindex: false });
   });
 
   // Beside `pages`, never in it: a page kind the live FaveIQ doesn't know
@@ -342,8 +331,10 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
     expect(withCareer).toEqual(["burna-boy", "olamide", "black-sherif", "bnxn", "wizkid", "davido", "rema", "tems", "tyla", "ayra-starr", "asake", "omah-lay", "seyi-vibez", "victony", "fireboy-dml", "ckay", "kizz-daniel", "ruger", "oxlade", "tiwa-savage", "mr-eazi", "moliy", "amaarae", "odumodublvck", "adekunle-gold"]);
     const listed = new Set(pages.map((p) => p.path));
     for (const p of career) expect(listed.has(p.path), p.path).toBe(false);
-    // Burna Boy's, and only his, are marked noindex: this site's own pages hold his records for search.
-    expect(career.filter((p) => p.noindex).map((p) => p.path)).toEqual(hub("burna-boy").map(([path]) => path));
+    // None is marked noindex: Burna Boy's were until 27 Dec 2026, when his
+    // records pages here moved to them.
+    expect(career.filter((p) => p.noindex).map((p) => p.path)).toEqual([]);
+    expect(career.filter((p) => p.slug === "burna-boy").map((p) => p.path)).toEqual(hub("burna-boy").map(([path]) => path));
   });
 
   it("marks no page noindex today (every artist is swept)", () => {

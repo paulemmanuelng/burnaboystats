@@ -57,13 +57,13 @@ const releaseCount = albums.length + eps.length + compilations.length;
 
 /** Declared first so the "Records" row can advertise its own length. */
 const deepData: NavRow[] = [
-  { label: "Official charts", href: siteHref("/records/charts"), meta: String(chartEntryCount) },
-  { label: "Awards", href: siteHref("/records/awards"), meta: `${totalWins} wins` },
-  { label: "Tours & live", href: siteHref("/records/tours"), meta: `${tours.length} tours` },
-  { label: "Firsts", href: siteHref("/records/firsts"), meta: String(firstsCount) },
+  { label: "Official charts", href: "/records/charts", meta: String(chartEntryCount) },
+  { label: "Awards", href: "/records/awards", meta: `${totalWins} wins` },
+  { label: "Tours & live", href: "/records/tours", meta: `${tours.length} tours` },
+  { label: "Firsts", href: "/records/firsts", meta: String(firstsCount) },
   { label: "Africa's biggest", href: siteHref("/records/africas-biggest"), meta: String(africaBoards.length) },
   { label: "By the numbers", href: "/records/by-the-numbers", meta: String(byTheNumbers.length) },
-  { label: "Film, TV & brands", href: siteHref("/records/film-tv-brands"), meta: String(screenCount) },
+  { label: "Film, TV & brands", href: "/records/film-tv-brands", meta: String(screenCount) },
   { label: "Cars", href: "/records/cars", meta: `${carCount} cars` },
   { label: "Visualized", href: "/records/visualized", meta: `${visualizedCharts.length} charts` },
 ];
@@ -74,12 +74,12 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: "Home", href: "/", meta: "" },
       { label: "Music", href: "/music", meta: `${releaseCount} releases` },
-      { label: "Certifications", href: siteHref("/certifications"), meta: String(totalAwards()) },
+      { label: "Certifications", href: "/certifications", meta: String(totalAwards()) },
       // "Books" is the hub's own word for the record pages it lists — the
       // same array the hub renders (app/lib/recordBooks.ts), so this row and
       // the hub can never disagree (they did: 8 here, 14 there).
-      { label: "Records", href: siteHref("/records"), meta: `${recordBooks.length} books` },
-      { label: "Live charts", href: siteHref("/live-charts"), meta: `${liveNumberOnes} No. 1s` },
+      { label: "Records", href: "/records", meta: `${recordBooks.length} books` },
+      { label: "Live charts", href: "/live-charts", meta: `${liveNumberOnes} No. 1s` },
       // The board's own count: the swept artists plus Burna Boy, as /afrobeats
       // prints "One rule, <N> verified artists". This read 15 beside Compare's
       // "16 artists" until 24 Sep 2026.
@@ -104,7 +104,7 @@ export const navGroups: NavGroup[] = [
       // footer's "The site" column — the footer is hidden on phones, and this
       // group is its phone counterpart.
       { label: "Embed stats", href: "/embed", meta: "" },
-      { label: "Career timeline", href: siteHref("/timeline"), meta: String(timelineEntryCount) },
+      { label: "Career timeline", href: "/timeline", meta: String(timelineEntryCount) },
       // 26 Sep 2026: +/on-this-day, beside the timeline it re-files by date;
       // the row counts the calendar's dated days, as the calendar does.
       { label: "On this day", href: "/on-this-day", meta: `${onThisDayDays.length} dates` },

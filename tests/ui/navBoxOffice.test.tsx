@@ -36,6 +36,8 @@ import { suggestedSearchDocs } from "../../app/lib/searchSuggested";
  */
 
 const GROSS = "/records/tours/revenue";
+/** Where the pill goes since 27 Dec 2026, when the gross page moved to FaveIQ (siteHref). */
+const GROSS_HOME = "https://faveiq.com/afrobeats/burna-boy/career/biggest-shows";
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const text = (el: Element) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
 
@@ -45,7 +47,7 @@ function barProblems(root: HTMLElement): string[] {
   const pills = [...root.querySelectorAll<HTMLAnchorElement>("a.btn")];
   if (pills.length !== 1) return [`${pills.length} pills in the bar`];
   const [pill] = pills;
-  if (pill.getAttribute("href") !== GROSS) p.push(`the pill goes to ${pill.getAttribute("href")}`);
+  if (pill.getAttribute("href") !== GROSS_HOME) p.push(`the pill goes to ${pill.getAttribute("href")}`);
   if (text(pill) !== "Box office") p.push(`the pill reads "${text(pill)}"`);
   if (!pill.classList.contains("navBoxOffice")) p.push(`the pill is .${[...pill.classList].join(".")}`);
   if (!pill.classList.contains("btnPrimary")) p.push("the pill lost .btnPrimary's shape and type");
@@ -61,7 +63,7 @@ function footProblems(foot: HTMLElement): string[] {
   const links = [...foot.querySelectorAll("a")];
   const p: string[] = [];
   const hrefs = links.map((a) => a.getAttribute("href"));
-  if (JSON.stringify(hrefs) !== JSON.stringify([GROSS])) p.push(`the foot links to ${hrefs.join(", ")}`);
+  if (JSON.stringify(hrefs) !== JSON.stringify([GROSS_HOME])) p.push(`the foot links to ${hrefs.join(", ")}`);
   const labels = links.map(text);
   if (JSON.stringify(labels) !== JSON.stringify(["Box office ↗"])) p.push(`the foot reads ${labels.join(", ")}`);
   return p;

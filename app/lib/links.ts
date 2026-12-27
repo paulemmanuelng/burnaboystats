@@ -15,9 +15,9 @@ import { siteHref } from "./faveiqMove";
  */
 export const navItems = [
   { href: "/music", label: "Music" },
-  { href: siteHref("/certifications"), label: "Certifications" },
-  { href: siteHref("/records"), label: "Records" },
-  { href: siteHref("/live-charts"), label: "Live Charts" },
+  { href: "/certifications", label: "Certifications" },
+  { href: "/records", label: "Records" },
+  { href: "/live-charts", label: "Live Charts" },
   { href: siteHref("/afrobeats"), label: "Afrobeats" },
   { href: "/updates", label: "Updates" },
   { href: siteHref("/compare"), label: "Compare" },

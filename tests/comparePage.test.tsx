@@ -461,12 +461,12 @@ describe("the pair pages", () => {
   it("the checked-in reverse-order redirects match the data", async () => {
     const { allPairs } = await import("../app/lib/comparePairs");
     const rows = JSON.parse(readFileSync(join(process.cwd(), "app/data/comparePairRedirects.json"), "utf8")) as { source: string; destination: string; permanent: boolean }[];
-    // Launch day (S2): a Burna Boy pair's reverse order still redirects here;
-    // every other pair's goes straight to its canonical order on FaveIQ.
-    const burna = (x: { slug: string }) => x.slug === "burna-boy";
+    // Launch day (S2): every pair but Burna Boy's moved to FaveIQ, and his
+    // followed on 27 Dec 2026: each reverse order goes straight to its
+    // canonical order there, in one hop.
     const expected = allPairs().map(([a, b]) => ({
       source: `/compare/${b.slug}-vs-${a.slug}`,
-      destination: `${burna(a) || burna(b) ? "" : "https://faveiq.com/afrobeats"}/compare/${a.slug}-vs-${b.slug}`,
+      destination: `https://faveiq.com/afrobeats/compare/${a.slug}-vs-${b.slug}`,
       permanent: true,
     }));
     expect(rows, "run: npx tsx scripts/build-compare-redirects.mjs").toEqual(expected);

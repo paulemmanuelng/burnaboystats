@@ -30,18 +30,22 @@ const body = () => GET().text();
 const KEY_PAGES = [
   "/faq",
   "/about",
-  "/certifications",
-  "/records/charts",
-  "/live-charts",
   "/music",
   "/dai-dai",
   "/records/by-the-numbers",
-  "/records",
   "/methodology",
   "/analysis",
-  // The two box-office boards (sw-6, debug pass 3 Oct 2026: neither was listed).
-  "/records/tours/revenue",
 ];
+
+/** Burna Boy's key pages that moved to FaveIQ on 27 Dec 2026, linked at their home there. */
+const KEY_PAGES_ON_FAVEIQ: Record<string, string> = {
+  "/certifications": "https://faveiq.com/afrobeats/burna-boy",
+  "/records/charts": "https://faveiq.com/afrobeats/burna-boy/charts",
+  "/live-charts": "https://faveiq.com/afrobeats/burna-boy/live",
+  "/records": "https://faveiq.com/afrobeats/burna-boy/career",
+  // The box-office board (sw-6, debug pass 3 Oct 2026: it wasn't listed).
+  "/records/tours/revenue": "https://faveiq.com/afrobeats/burna-boy/career/biggest-shows",
+};
 
 /** The "## Key pages" section only, so a mention elsewhere doesn't count. */
 async function keyPagesSection() {
@@ -62,6 +66,8 @@ describe("llms.txt key pages", () => {
       (p) => !section.includes(`(https://burnaboystats.com${p})`)
     );
     expect(missing, `llms.txt Key pages no longer links: ${missing.join(", ")}`).toEqual([]);
+    const moved = Object.entries(KEY_PAGES_ON_FAVEIQ).filter(([old, home]) => !section.includes(`(${home})`) || section.includes(`(https://burnaboystats.com${old})`));
+    expect(moved.map(([old]) => old), "llms.txt links these at their old address, or not at all").toEqual([]);
   });
   it("links Africa's Biggest at its home on FaveIQ, never its old address here (23 Dec 2026)", async () => {
     const section = await keyPagesSection();

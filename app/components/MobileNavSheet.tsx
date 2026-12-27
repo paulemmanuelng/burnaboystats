@@ -177,7 +177,7 @@ export default function MobileNavSheet({
                   return (
                     <Link
                       key={item.href}
-                      href={item.href}
+                      href={siteHref(item.href)}
                       aria-current={active ? "page" : undefined}
                       className={`${styles.row} ${active ? styles.rowActive : ""}`}
                       onClick={() => setOpen(false)}

@@ -31,7 +31,10 @@ const footer = (p: string) => {
 };
 const hrefs = (d: Document, sel: string) => [...d.querySelectorAll(`${sel} a`)].map((a) => a.getAttribute("href"));
 const SITE = footerSiteLinks.map((l) => l.href);
-const TRIO = ["/updates", "/records", "/certifications"];
+// Records and Certifications lead to FaveIQ since 27 Dec 2026 (siteHref).
+const RECORDS = "https://faveiq.com/afrobeats/burna-boy/career";
+const CERTS = "https://faveiq.com/afrobeats/burna-boy";
+const TRIO = ["/updates", RECORDS, CERTS];
 
 describe("#16: /about, /faq and /contact name each page once", () => {
   for (const p of ["/about", "/faq", "/contact"]) {
@@ -53,19 +56,19 @@ describe("#16: /about, /faq and /contact name each page once", () => {
 
   it("each list as ruled: the repeats replaced in place, the page's other links kept", () => {
     const list = (p: string) => footerFor[p].links.map((l) => `${l.label} ${l.href}`);
-    expect(list("/about")).toEqual(["Music /music", "Updates /updates", "Records /records", "Certifications /certifications"]);
+    expect(list("/about")).toEqual(["Music /music", "Updates /updates", `Records ${RECORDS}`, `Certifications ${CERTS}`]);
     expect(list("/contact")).toEqual([
       "Updates /updates",
-      "Records /records",
-      "Certifications /certifications",
+      `Records ${RECORDS}`,
+      `Certifications ${CERTS}`,
       "Methodology /methodology",
       "Open data API /api",
     ]);
     expect(list("/faq")).toEqual([
       "Methodology /methodology",
       "Updates /updates",
-      "Records /records",
-      "Certifications /certifications",
+      `Records ${RECORDS}`,
+      `Certifications ${CERTS}`,
       "Open data API /api",
     ]);
   });

@@ -38,8 +38,7 @@ const byName = (a: string, b: string) => a.replace(/^the /, "").localeCompare(b.
  *  A page that stayed pointed its links straight at FaveIQ (siteHref,
  *  app/lib/faveiqMove.ts). A moved page keeps its links as they were: it is
  *  never served now, and it stays the reference FaveIQ's feeds are tested
- *  against. A link to one of his pages that moved on 27 Dec goes to FaveIQ
- *  wherever it is drawn (burnaHref, which SiteLink applies). */
+ *  against. */
 type Go = (href: string) => string;
 const keep: Go = (h) => h;
 /** Bodies whose song levels are streams with no download-equivalence — priced at an assumed ratio, marked §. */

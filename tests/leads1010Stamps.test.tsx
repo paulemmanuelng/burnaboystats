@@ -134,8 +134,8 @@ describe("sitemap: the routes the 10 Oct changes touched are dated at least by t
   const floors: Record<string, string[]> = {
     // The "Dai Dai" units row's wording; the award-body count, 48 to 49.
     "/methodology": [REJECTED_CLAIMS_EDITED_ON, AWARDS_EDITED_ON],
-    // The Kids' Choice nomination and the source note's month.
-    "/records/awards": [AWARDS_EDITED_ON],
+    // /records/awards (the Kids' Choice nomination and the source note's
+    // month) moved to FaveIQ on 27 Dec 2026 and has no sitemap row here.
     // The Germany row, 18 to 19 weeks on chart, read at the chart bodies.
     "/dai-dai": [BURNA_LAST_CHART_SWEEP, CHARTS_STAMP],
     "/dai-dai/es": [BURNA_LAST_CHART_SWEEP, CHARTS_STAMP],
@@ -153,8 +153,5 @@ describe("sitemap: the routes the 10 Oct changes touched are dated at least by t
     expect(behind("2026-10-07", "/methodology")).toBe(true);
     expect(behind("2026-10-08", "/dai-dai")).toBe(true);
     expect(behind("2026-10-08", "/dai-dai/es")).toBe(true);
-    // /records/awards took the feed's 8 Oct, the day the nomination was
-    // announced, not the 10th it was added.
-    expect(behind("2026-10-08", "/records/awards")).toBe(true);
   });
 });

@@ -103,7 +103,6 @@ import AfrobeatsPage from "../app/afrobeats/page";
 import CertificationsPage from "../app/certifications/page";
 import HomePage from "../app/page";
 import MethodologyPage from "../app/methodology/page";
-import UpdatesPage from "../app/updates/page";
 import SearchPage from "../app/search/page";
 import Nav from "../app/components/Nav";
 import MobileNavSheet from "../app/components/MobileNavSheet";
@@ -225,7 +224,8 @@ const PAGES: Page[] = [
   { path: "/afrobeats", render: () => AfrobeatsPage() },
   { path: "/certifications", render: () => CertificationsPage() },
   { path: "/methodology", render: () => MethodologyPage() },
-  { path: "/updates", render: () => UpdatesPage() },
+  // /updates left on 27 Dec 2026: its last compare links, Burna Boy's pairs,
+  // are drawn as FaveIQ's addresses now.
   { path: "/search?q=compare", render: () => SearchPage(sp({ q: "compare" })) },
 ];
 
@@ -313,8 +313,12 @@ describe("the home page's LIVE band: an updates entry that links into /compare d
       }
     });
 
-  it("the log has such entries", () => {
-    expect(compareEntries.map((u) => u.href)).toEqual(expect.arrayContaining(["/compare/burna-boy-vs-wizkid"]));
+  it("the log has such entries, every one drawn as FaveIQ's address since 27 Dec 2026", () => {
+    // Burna Boy's pairs followed the rest to FaveIQ on 27 Dec 2026, so no
+    // entry's compare link stays here: each is drawn as FaveIQ's address.
+    expect(compareEntries).toEqual([]);
+    expect(log.some((u) => u.href === "/compare/burna-boy-vs-wizkid")).toBe(true);
+    expect(siteHref("/compare/burna-boy-vs-wizkid")).toBe("https://faveiq.com/afrobeats/compare/burna-boy-vs-wizkid");
     // The country boards' entries are still in the log, drawn as FaveIQ's.
     for (const href of ["/compare/in", "/compare/in/poland"]) {
       expect(log.some((u) => u.href === href), href).toBe(true);

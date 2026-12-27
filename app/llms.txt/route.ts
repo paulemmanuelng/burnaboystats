@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revenueShows, revenueStands } from "../data/tourRevenue";
 import { totalAwards, countryCount } from "../data/certifications";
 import { chartEntryCount, numberOnes } from "../data/charts";
 // The COUNTRY-only No. 1 set. charts.ts exports a same-named count that
@@ -101,7 +102,8 @@ how most published figures about this artist go wrong.
 - [Discography](${CANONICAL_ORIGIN}/music): ${albums.length} studio albums, the EPs, and a page per song at /music/{slug}.
 - [Dai Dai](${CANONICAL_ORIGIN}/dai-dai): the 2026 FIFA World Cup song with Shakira. Spanish edition at /dai-dai/es.
 - [By the numbers](${CANONICAL_ORIGIN}/records/by-the-numbers): the headline career figures on one page, each linked to the page that documents it.
-- [Career records](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/career): tours, awards, firsts, festivals, the timeline and his biggest shows by box office, on FaveIQ since 27 Dec 2026.
+- [Career records](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/career): tours, awards and firsts, his festivals, the timeline and his biggest shows by box office, on FaveIQ since 27 Dec 2026.
+- [Highest-grossing shows](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/career/biggest-shows): his verified single-show box-office grosses — ${revenueShows.filter((s) => s.artist === "Burna Boy").length} shows ranked by gross, with his share of every verified African show — and ${revenueStands.filter((s) => s.artist === "Burna Boy").length} multi-night runs reported as one figure, listed apart. On FaveIQ since 27 Dec 2026.
 - [Africa's Biggest](https://faveiq.com/africas-biggest): the leaderboards of every African artist alike, on FaveIQ since 23 Dec 2026, read from this site's /api/v1/africas-biggest.
 - [Methodology](${CANONICAL_ORIGIN}/methodology): sourcing rules, and what is deliberately excluded.
 - [Analysis](${CANONICAL_ORIGIN}/analysis): findings drawn from the dataset, each one test-guarded.

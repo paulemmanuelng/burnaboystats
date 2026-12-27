@@ -1,4 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { lastModFor } from "../app/lib/routeStamps";
+import { movedOn27Dec } from "../app/lib/faveiqMove";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), prefetch: vi.fn(), replace: vi.fn(), back: vi.fn() }),
@@ -107,7 +109,9 @@ const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace
  *  or nothing at all for a route the sitemap cannot date. */
 function dateViolations(card: Element, href: string, dateClass: string): string[] {
   const out: string[] = [];
-  const day = sitemapDay.get(href);
+  // Burna Boy's record pages that moved to FaveIQ on 27 Dec 2026 have no
+  // sitemap row here; their stamp (lastModFor) still dates FaveIQ's feed.
+  const day = sitemapDay.get(href) ?? (movedOn27Dec(href) ? lastModFor(href)?.toISOString().slice(0, 10) : undefined);
   const time = card.querySelector("time");
   if (day === undefined) {
     if (!DATELESS.includes(href)) out.push(`${href}: the sitemap has no date and the route is not in DATELESS`);

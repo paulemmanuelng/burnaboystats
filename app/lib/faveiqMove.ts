@@ -5,8 +5,10 @@
  * - next.config.mjs's 308s: its FAVEIQ_REDIRECTS and BURNA_MOVED blocks, and the
  *   reverse-order pair list scripts/build-compare-redirects.mjs writes;
  * - every link a page that stays here draws into the moved section
- *   (`siteHref`), and every link anywhere into Burna Boy's pages that moved on
- *   27 Dec 2026 (`burnaHref`, which SiteLink applies);
+ *   (`siteHref`): the board's on launch day, and Burna Boy's pages that moved
+ *   on 27 Dec 2026 from the nav, the phone menu and tab bar, the footer and
+ *   llms.txt; a link in a page's own text, or an embed's credit, reaches
+ *   those through the 308;
  * - tests/faveiqMove.test.ts, which holds Next's own reading of those
  *   redirects to it, address by address.
  *
@@ -75,6 +77,17 @@ export const BURNA_MOVED: Readonly<Record<string, `/${string}`>> = {
 
 /** The FaveIQ address a burnaboystats path moved to, query and fragment
  *  kept, or null where the page stays. */
+/**
+ * Whether a path is one of Burna Boy's pages that moved to FaveIQ on 27 Dec
+ * 2026: BURNA_MOVED, or one of his pairs either way round. A page's own text
+ * reaches them through their 308; the nav, the phone menu and tab bar, the
+ * footer and llms.txt link them at FaveIQ.
+ */
+export function movedOn27Dec(path: string): boolean {
+  const page = path.split(/[?#]/)[0];
+  return BURNA_MOVED[page] !== undefined || /^\/compare\/(?:burna-boy-vs-[a-z0-9-]+|[a-z0-9-]+-vs-burna-boy)$/.test(page);
+}
+
 export function movedTo(href: string): FaveiqAddress | null {
   if (!href.startsWith("/") || href.startsWith("//")) return null;
   const cut = href.search(/[?#]/);
@@ -124,23 +137,3 @@ export function movedPicture(path: string): string | null {
 /** A link's href on a page that stays here: the FaveIQ address where it
  *  points into the moved section, otherwise as given. */
 export const siteHref = <T extends string>(href: T): T | FaveiqAddress => movedTo(href) ?? href;
-
-/** One of Burna Boy's pairs, either way round. */
-const BURNA_PAIR = /^\/compare\/(?:burna-boy-vs-[a-z0-9-]+|[a-z0-9-]+-vs-burna-boy)$/;
-
-/**
- * A link's href wherever it is drawn: the FaveIQ address where it points at
- * one of Burna Boy's pages that moved on 27 Dec 2026 (BURNA_MOVED, and his
- * pairs), otherwise as given. SiteLink applies it to every link, because
- * hundreds of links name those pages, from data lists as well as literals.
- *
- * Links into what moved on launch day are wrapped where a page that stays
- * draws them (`siteHref`), so a page that moved then keeps those as they were.
- */
-export function burnaHref<T extends string>(href: T): T | FaveiqAddress {
-  const twin = movedTo(href);
-  if (twin === null) return href;
-  const cut = href.search(/[?#]/);
-  const path = cut < 0 ? href : href.slice(0, cut);
-  return BURNA_MOVED[path] !== undefined || BURNA_PAIR.test(path) ? twin : href;
-}

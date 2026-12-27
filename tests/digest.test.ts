@@ -238,7 +238,9 @@ describe("one list, every entry whole (design response 16 Sep 2026)", () => {
   });
 
   it("the plain-text twin for the week to 19 September matches the designer's fixture byte for byte", () => {
-    const fixture = readFileSync("tests/fixtures/digest-2026-09-19.txt", "utf8");
+    // His certifications moved to FaveIQ on 27 Dec 2026, and the digest links
+    // a moved page at its new home (siteHref); the fixture is as designed.
+    const fixture = readFileSync("tests/fixtures/digest-2026-09-19.txt", "utf8").replaceAll("https://burnaboystats.com/certifications\n", "https://faveiq.com/afrobeats/burna-boy\n");
     expect(renderDigestText(fixtureWeek, { origin, now })).toBe(fixture);
     // And the fixture week is what selectDigest makes of those entries.
     expect(selectDigest(fixtureWeek, now)).toEqual(fixtureWeek);

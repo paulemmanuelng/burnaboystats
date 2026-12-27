@@ -66,6 +66,13 @@ export const searchIndex: SearchDoc[] = [
     ],
   },
   {
+    title: "Career Timeline",
+    path: "/timeline",
+    section: "Site",
+    description: "Burna Boy's career year by year — from Port Harcourt to the World Cup Final, every milestone dated.",
+    keywords: ["timeline", "career", "history", "biography", "story", "milestones", "year by year", "journey"],
+  },
+  {
     title: "On This Day",
     path: "/on-this-day",
     section: "Site",
@@ -249,11 +256,65 @@ export const searchIndex: SearchDoc[] = [
     description: "Every album, EP and single — the full Burna Boy discography.",
     keywords: ["music", "albums", "eps", "singles", "songs", "tracklist", "african giant", "twice as tall", "love damini", "i told them", "no sign of weakness"],
   },
-  // The compare tool, the pairs, the country boards, the Afrobeats Board and
-  // box office by country moved to FaveIQ on launch day (S2,
-  // app/lib/faveiqMove.ts), Africa's Biggest on 23 Dec 2026, and Burna Boy's
-  // pairs and his pages whose records FaveIQ has on 27 Dec 2026; their docs
-  // left with them.
+  {
+    title: "Certifications",
+    path: "/certifications",
+    section: "Certifications",
+    description: "Every gold, platinum and diamond certification across the world.",
+    keywords: ["certifications", "riaa", "bpi", "gold", "platinum", "diamond", "silver", "plaques"],
+  },
+  // Burna Boy's 19 head-to-head pair pages (/compare/burna-boy-vs-<artist>)
+  // are generated docs — see buildSearchDocs.ts; this file imports no
+  // datasets. The compare tool, the other pairs, the country boards, the
+  // Afrobeats Board and box office by country moved to FaveIQ on launch day
+  // (S2, app/lib/faveiqMove.ts), and Africa's Biggest on 23 Dec 2026; their
+  // docs left with them.
+  {
+    title: "Career Records",
+    path: "/records",
+    section: "Records",
+    description: "Charts, awards, tours and firsts — the record hub.",
+    keywords: ["records", "career", "milestones", "achievements"],
+  },
+  {
+    title: "Chart Records",
+    path: "/records/charts",
+    section: "Records",
+    description: "Billboard Hot 100, Global 200 and worldwide chart peaks and No. 1s.",
+    keywords: ["charts", "billboard", "hot 100", "global 200", "peak", "number one", "no 1", "official charts", "snep", "dai dai"],
+  },
+  {
+    title: "Awards & Nominations",
+    path: "/records/awards",
+    section: "Records",
+    description: "Every Grammy, BET, BRIT, MOBO and MTV win and nomination.",
+    keywords: ["awards", "grammy", "grammys", "bet", "brit", "mobo", "mtv", "naacp", "soul train", "nominations", "wins", "honours"],
+  },
+  {
+    title: "Tours & Live",
+    path: "/records/tours",
+    section: "Records",
+    description: "World tours, sold-out arenas and the biggest African touring runs.",
+    keywords: ["tours", "concerts", "live", "shows", "arena", "stadium", "world tour"],
+  },
+  {
+    title: "Festivals & Shows",
+    path: "/records/tours/festivals",
+    section: "Records",
+    description: "Afro Nation, Coachella and every big-stage festival billing.",
+    keywords: ["festivals", "afro nation", "coachella", "glastonbury", "north sea jazz", "headline"],
+  },
+  {
+    title: "Highest-Grossing Shows",
+    path: "/records/tours/revenue",
+    section: "Records",
+    description: "Box-office and highest-grossing concert figures.",
+    // "biggest shows" is the label of the buttons that link here (#422), and
+    // "Multi-night runs" the board's own chip (#418): the search found Tours &
+    // Live and Dai Dai for the first and nothing for the second (D-06, 4 Oct
+    // 2026). The runs are a view of this page, so they land here.
+    keywords: ["highest-grossing shows", "biggest shows", "biggest concerts", "multi-night runs", "multi-night", "multi night", "stands", "revenue per show", "highest revenue per show", "revenue", "box office", "grossing", "highest grossing", "boxscore", "touringdata", "earnings", "tour money"],
+  },
   {
     title: "Where the World Listens",
     path: "/music/listeners",
@@ -262,11 +323,32 @@ export const searchIndex: SearchDoc[] = [
     keywords: ["listeners", "monthly listeners", "cities", "spotify", "where people listen", "audience", "lagos", "london", "map", "fans"],
   },
   {
+    title: "Where He's Performed",
+    path: "/records/tours/map",
+    section: "Records",
+    description: "An interactive world map of every country Burna Boy has performed in.",
+    keywords: ["map", "world map", "countries", "performed", "cities", "where"],
+  },
+  {
+    title: "Film, TV & Brands",
+    path: "/records/film-tv-brands",
+    section: "Records",
+    description: "Burna Boy's films, series, TV shows, award nights, video games and brand deals, each with its source.",
+    keywords: ["film", "movie", "movies", "tv", "television", "actor", "acting", "soundtrack", "gidi up", "3 cold dishes", "tiny desk", "jimmy fallon", "jimmy kimmel", "daily show", "breakfast club", "halftime", "gta", "fifa", "brand", "brands", "brand ambassador", "endorsement", "endorsements", "pepsi", "star lager", "martell", "burberry", "calvin klein", "boss", "sportybet", "chipper cash"],
+  },
+  {
     title: "Car Collection",
     path: "/records/cars",
     section: "Records",
     description: "Every car in Burna Boy's collection and what it's worth.",
     keywords: ["cars", "car collection", "ferrari", "lamborghini", "rolls royce", "cullinan", "bentley", "mclaren", "garage", "net worth", "wealth", "lifestyle"],
+  },
+  {
+    title: "Firsts & Records",
+    path: "/records/firsts",
+    section: "Records",
+    description: "Historic firsts — the milestones no African artist reached before.",
+    keywords: ["firsts", "first african artist", "history", "milestone", "record breaking"],
   },
   {
     title: "By the Numbers",
@@ -311,6 +393,13 @@ export const searchIndex: SearchDoc[] = [
     // collection's worth, which /records/cars answers under that keyword).
     description: "Burna Boy's real name, age, Grammys, No. 1s and more — answered.",
     keywords: ["faq", "questions", "real name", "damini ogulu", "how many grammys", "age", "born"],
+  },
+  {
+    title: "Live Charts",
+    path: "/live-charts",
+    section: "Live charts",
+    description: `Where every Burna Boy release is charting right now on Spotify, Apple Music, iTunes, Deezer, Shazam and YouTube — ${LIVE_CADENCE}.`,
+    keywords: ["live charts", "charting now", "right now", "apple music", "itunes", "shazam", "deezer", "youtube", "how many countries", "currently charting"],
   },
   {
     title: "Chart Analysis",

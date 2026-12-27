@@ -39,9 +39,9 @@ const TABS = [
   // `mark: true` renders the crown instead of a glyph — see the note above.
   { icon: "◆", label: "Home", es: "Inicio", href: "/", mark: true },
   { icon: "♪", label: "Music", es: "Música", href: "/music" },
-  { icon: "★", label: "Certs", es: "Certs", href: siteHref("/certifications") },
-  { icon: "▲", label: "Charts", es: "Listas", href: siteHref("/live-charts") },
-  { icon: "⌗", label: "Records", es: "Récords", href: siteHref("/records") },
+  { icon: "★", label: "Certs", es: "Certs", href: "/certifications" },
+  { icon: "▲", label: "Charts", es: "Listas", href: "/live-charts" },
+  { icon: "⌗", label: "Records", es: "Récords", href: "/records" },
 ] as const;
 const TAB_HREFS = TABS.map((t) => t.href);
 
@@ -84,11 +84,13 @@ export default function MobileTabBar() {
         // "/" only matches exactly; the rest match their whole section, so a
         // song page still shows Music as the active tab, and the routes filed
         // with a tab but not under it light it too (lib/navSection.ts).
+        // A tab whose page moved to FaveIQ (27 Dec 2026) links there, and
+        // still lights on the pages filed with it here.
         const active = t.href === lit;
         return (
           <Link
             key={t.href}
-            href={t.href}
+            href={siteHref(t.href)}
             className={`${styles.tab} ${active ? styles.tabOn : ""}`}
             aria-current={active ? "page" : undefined}
           >

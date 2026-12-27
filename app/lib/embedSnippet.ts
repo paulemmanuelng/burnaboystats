@@ -1,6 +1,5 @@
 import { CANONICAL_ORIGIN } from "./seo";
 import { creditLineHtml } from "./credit";
-import { movedTo } from "./faveiqMove";
 
 /**
  * The embed widgets' copy-ready snippet, and the pieces of a widget the
@@ -70,7 +69,7 @@ export function embedSnippet(w: EmbedMeta, theme: EmbedTheme): string {
   return (
     `<iframe src="${attr(src)}" title="${attr(w.iframeTitle)}" width="${w.width}" height="${w.height}" ` +
     `style="border:0;max-width:100%" loading="lazy"></iframe>\n` +
-    `<p>${creditLineHtml(movedTo(w.creditHref) ?? `${CANONICAL_ORIGIN}${w.creditHref}`, attr)}</p>`
+    `<p>${creditLineHtml(`${CANONICAL_ORIGIN}${w.creditHref}`, attr)}</p>`
   );
 }
 

@@ -48,7 +48,8 @@ describe("SH-07: the home footer's sitemap carries Compare and the press kit", (
 
   it("each in its column: Compare beside Certifications, the press kit beside the API", () => {
     const data = footerColumns.find((c) => c.label === "The data")!.links.map((l) => l.href);
-    expect(data.indexOf("https://faveiq.com/afrobeats/compare")).toBe(data.indexOf("/certifications") + 1);
+    // Certifications leads to FaveIQ since 27 Dec 2026 (siteHref).
+    expect(data.indexOf("https://faveiq.com/afrobeats/compare")).toBe(data.indexOf("https://faveiq.com/afrobeats/burna-boy") + 1);
     const site = footerColumns.find((c) => c.label === "The site")!.links;
     const i = site.findIndex((l) => l.href === "/press");
     expect(site[i - 1].href).toBe("/api");

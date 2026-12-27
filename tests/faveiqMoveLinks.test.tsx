@@ -42,7 +42,7 @@ vi.mock("next/link", () => ({
   },
 }));
 
-import { FAVEIQ_BOX_OFFICE, FAVEIQ_ORIGIN, movedTo } from "../app/lib/faveiqMove";
+import { FAVEIQ_BOX_OFFICE, FAVEIQ_ORIGIN, movedOn27Dec, movedTo } from "../app/lib/faveiqMove";
 import HomePage from "../app/page";
 import PressPage from "../app/press/page";
 import UpdatesPage from "../app/updates/page";
@@ -111,9 +111,10 @@ const targetsIn = (html: string) =>
   [...html.matchAll(/\s(?:href|action)="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 
 /** A target that points at a page of this site that moved: a 308 waiting to happen. */
+/** A link into what moved on launch day (S2). Burna Boy's pages that moved on 27 Dec 2026 are not counted: a page's own text reaches them through their 308, and the chrome links them at FaveIQ (checked below). */
 const intoMoved = (target: string, page: string) => {
   const u = new URL(target, ORIGIN + page);
-  return u.origin === ORIGIN && movedTo(`${u.pathname}${u.search}`) !== null;
+  return u.origin === ORIGIN && movedTo(`${u.pathname}${u.search}`) !== null && !movedOn27Dec(u.pathname);
 };
 
 describe("launch day: no page that stays links into the moved section", () => {
@@ -131,6 +132,8 @@ describe("launch day: no page that stays links into the moved section", () => {
 
   it("the nav, the phone menu and the footer send Burna Boy's moved pages to FaveIQ", async () => {
     const targets = targetsIn(renderToStaticMarkup(chrome()));
+    // None at its old address here (27 Dec 2026).
+    expect(targets.filter((t) => { const u = new URL(t, ORIGIN); return u.origin === ORIGIN && movedOn27Dec(u.pathname); })).toEqual([]);
     for (const page of ["/afrobeats/burna-boy", "/afrobeats/burna-boy/live", "/afrobeats/burna-boy/career", "/afrobeats/burna-boy/career/awards"])
       expect(targets, page).toContain(`${FAVEIQ_ORIGIN}${page}`);
   });
@@ -140,8 +143,10 @@ describe("launch day: no page that stays links into the moved section", () => {
       "/afrobeats/wizkid",
       "/compare#pick-a",
     ]);
-    expect(intoMoved("/compare/burna-boy-vs-wizkid", "/")).toBe(true);
-    expect(intoMoved("/records/awards", "/")).toBe(true);
+    expect(intoMoved("/compare/wizkid-vs-davido", "/")).toBe(true);
+    // Burna Boy's pages that moved on 27 Dec 2026 are reached through their 308.
+    expect(intoMoved("/compare/burna-boy-vs-wizkid", "/")).toBe(false);
+    expect(intoMoved("/records/awards", "/")).toBe(false);
     expect(intoMoved("/records/by-the-numbers", "/")).toBe(false);
   });
 });
