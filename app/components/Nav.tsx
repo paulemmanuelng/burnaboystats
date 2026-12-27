@@ -10,6 +10,7 @@ import ThemeToggle from "./ThemeToggle";
 import SearchPalette from "./SearchPalette";
 import type { SuggestedDoc } from "../lib/searchSuggested";
 import { hasOwnMobileChrome } from "../lib/mobileScreens";
+import { siteHref } from "../lib/faveiqMove";
 
 const NAV_HREFS = navItems.map((item) => item.href);
 
@@ -122,7 +123,7 @@ export default function Nav({
               mobile screens end at the tab bar and have no room for it beside
               the wordmark; the sheet's foot carries the same link. */}
           <Link
-            href="/records/tours/revenue"
+            href={siteHref("/records/tours/revenue")}
             className="btn btnPrimary navBoxOffice"
             aria-current={pathname === "/records/tours/revenue" ? "page" : undefined}
           >

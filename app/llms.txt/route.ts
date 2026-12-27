@@ -14,9 +14,8 @@ import { CREDIT_LINE } from "../lib/credit";
 // nav badge.
 import { faqs } from "../data/faqs";
 import { albums } from "../data/albums";
-import { LIVE_CADENCE_REBUILT } from "../lib/liveChartMeta";
 import { DATA_DOWNLOADS } from "../lib/dataDownloads";
-import { revenueShows, revenueStands } from "../data/tourRevenue";
+import { FAVEIQ_ORIGIN } from "../lib/faveiqMove";
 
 /**
  * /llms.txt — a plain-text map of the site for answer engines.
@@ -75,7 +74,7 @@ how most published figures about this artist go wrong.
 - Chart entries (${chartEntryCount}): appearances on official national singles
   and albums charts, plus Billboard's two worldwide charts. Platform charts
   (Spotify, Apple Music, iTunes, Deezer, Shazam, YouTube) are NEVER counted here
-  — they live separately on /live-charts.
+  — they live separately on his live charts page on FaveIQ.
 - No. 1s (${numberOnes}): the number of TIMES a release reached the top of a
   chart, not the number of releases that have done so — ${countryNumberOnes} on
   national charts across ${numberOneCountryCount} countries, plus
@@ -96,14 +95,13 @@ how most published figures about this artist go wrong.
 
 - [FAQ](${CANONICAL_ORIGIN}/faq): ${faqs.length} questions, each answered in a self-contained paragraph that can be quoted on its own.
 - [About](${CANONICAL_ORIGIN}/about): real name, birth date, birthplace, family and career history.
-- [Certifications](${CANONICAL_ORIGIN}/certifications): every plaque, by country and tier.
-- [Official charts](${CANONICAL_ORIGIN}/records/charts): peak positions, country by country.
-- [Live charts](${CANONICAL_ORIGIN}/live-charts): current platform positions, ${LIVE_CADENCE_REBUILT}.
+- [Certifications](${FAVEIQ_ORIGIN}/afrobeats/burna-boy): every plaque, by country and tier, on FaveIQ since 27 Dec 2026, read from this site's open API.
+- [Official charts](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/charts): peak positions, country by country, on FaveIQ.
+- [Live charts](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/live): current platform positions, on FaveIQ.
 - [Discography](${CANONICAL_ORIGIN}/music): ${albums.length} studio albums, the EPs, and a page per song at /music/{slug}.
 - [Dai Dai](${CANONICAL_ORIGIN}/dai-dai): the 2026 FIFA World Cup song with Shakira. Spanish edition at /dai-dai/es.
 - [By the numbers](${CANONICAL_ORIGIN}/records/by-the-numbers): the headline career figures on one page, each linked to the page that documents it.
-- [Career records](${CANONICAL_ORIGIN}/records): tours, awards and firsts.
-- [Highest-grossing shows](${CANONICAL_ORIGIN}/records/tours/revenue): his verified single-show box-office grosses — ${revenueShows.filter((s) => s.artist === "Burna Boy").length} shows ranked by gross, with his share of every verified African show — and ${revenueStands.filter((s) => s.artist === "Burna Boy").length} multi-night runs reported as one figure, listed apart.
+- [Career records](${FAVEIQ_ORIGIN}/afrobeats/burna-boy/career): tours, awards, firsts, festivals, the timeline and his biggest shows by box office, on FaveIQ since 27 Dec 2026.
 - [Africa's Biggest](https://faveiq.com/africas-biggest): the leaderboards of every African artist alike, on FaveIQ since 23 Dec 2026, read from this site's /api/v1/africas-biggest.
 - [Methodology](${CANONICAL_ORIGIN}/methodology): sourcing rules, and what is deliberately excluded.
 - [Analysis](${CANONICAL_ORIGIN}/analysis): findings drawn from the dataset, each one test-guarded.

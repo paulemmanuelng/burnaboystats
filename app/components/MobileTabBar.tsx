@@ -7,6 +7,7 @@ import { hasOwnActionBar } from "../lib/mobileScreens";
 import { SPANISH_PATH } from "../lib/documentLang";
 import { sectionOf } from "../lib/navSection";
 import styles from "./mobileTabBar.module.css";
+import { siteHref } from "../lib/faveiqMove";
 
 /**
  * The fixed bottom tab bar, on every mobile screen but Certifications.
@@ -38,9 +39,9 @@ const TABS = [
   // `mark: true` renders the crown instead of a glyph — see the note above.
   { icon: "◆", label: "Home", es: "Inicio", href: "/", mark: true },
   { icon: "♪", label: "Music", es: "Música", href: "/music" },
-  { icon: "★", label: "Certs", es: "Certs", href: "/certifications" },
-  { icon: "▲", label: "Charts", es: "Listas", href: "/live-charts" },
-  { icon: "⌗", label: "Records", es: "Récords", href: "/records" },
+  { icon: "★", label: "Certs", es: "Certs", href: siteHref("/certifications") },
+  { icon: "▲", label: "Charts", es: "Listas", href: siteHref("/live-charts") },
+  { icon: "⌗", label: "Records", es: "Récords", href: siteHref("/records") },
 ] as const;
 const TAB_HREFS = TABS.map((t) => t.href);
 

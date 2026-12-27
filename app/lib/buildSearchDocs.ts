@@ -24,8 +24,7 @@ import { songs } from "../data/songs";
 import { albumPages } from "../data/albumPages";
 import { garage } from "../data/cars";
 import { titleKey } from "./titleKey";
-import { allPairs, pairSlug } from "./comparePairs";
-import { pairStays } from "./faveiqMove";
+import { movedTo } from "./faveiqMove";
 import { onThisDayDays, MONTHS } from "./onThisDay";
 import { tours } from "../data/tours";
 import type { SearchDoc } from "./searchIndex";
@@ -47,6 +46,9 @@ export function buildSearchDocs(): SearchDoc[] {
   const docs: SearchDoc[] = [];
   const seen = new Set<string>();
   const add = (doc: Omit<SearchDoc, "generated">) => {
+    // The search finds this site's pages only: a record on a page that moved to
+    // FaveIQ (app/lib/faveiqMove.ts) left with it.
+    if (movedTo(doc.path) !== null) return;
     // Every doc from here is generated, by definition.
     (doc as SearchDoc).generated = true;
     const key = `${doc.title}|${doc.path}`;
@@ -222,22 +224,5 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
-  // ── Head to head ────────────────────────────────────────────────────────
-  // Every pairing that has a page under /compare here — not only the curated
-  // nine, which left "burna boy vs davido" returning nothing (17 Sep 2026).
-  // Since launch day (S2) that is Burna Boy's 19: every other pair, and the
-  // country boards that followed this loop, moved to FaveIQ
-  // (app/lib/faveiqMove.ts), and the search finds this site's pages only.
-  for (const [x, y] of allPairs().filter(([a, b]) => pairStays(pairSlug(a, b)))) {
-    add({
-      title: `${x.name} vs ${y.name}`,
-      path: `/compare/${pairSlug(x, y)}`,
-      section: "Compare",
-      description: `${x.name} against ${y.name} by certified units — every plaque priced at its own body's threshold, country by country.`,
-      keywords: [x.name.toLowerCase(), y.name.toLowerCase(), "vs", "versus", "compare", "certified units", "head to head", "who has more"],
-    });
-  }
-
-  docs.sort((a, b) => a.section.localeCompare(b.section) || a.title.localeCompare(b.title));
   return docs;
 }

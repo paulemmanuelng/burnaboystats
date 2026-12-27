@@ -13,6 +13,7 @@ import { pageMetadata, datasetJsonLd } from "../../lib/seo";
 import { carsDescription } from "../../lib/searchSnippets";
 import { carFaqs } from "../../lib/carFaqs";
 import { faqJsonLd } from "../../lib/boardFaqs";
+import { siteHref } from "../../lib/faveiqMove";
 
 // The year is the list's own (data/cars.ts — the last re-verification or the
 // newest addition), for the "car collection 2026" searches. The SEO gate caps
@@ -354,9 +355,9 @@ export default function CarsPage() {
         {/* ── Onward ───────────────────────────────────────────── */}
         <section className={styles.actionWrap}>
           <div className={styles.actions}>
-            <Link href="/records" className="btn btnSecondary">← Career records</Link>
+            <Link href="/" className="btn btnSecondary">← Home</Link>
             <Link href="/records/by-the-numbers" className="btn btnPrimary">By the numbers ↗</Link>
-            <Link href="/records/tours" className="btn btnSecondary">Tours &amp; live ↗</Link>
+            <Link href={siteHref("/records/tours")} className="btn btnSecondary">Tours &amp; live ↗</Link>
           </div>
         </section>
 

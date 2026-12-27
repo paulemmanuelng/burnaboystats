@@ -1,6 +1,7 @@
 // Shared SEO helpers — keeps every page's metadata complete and consistent
 // (canonical + Open Graph + Twitter card), and builds breadcrumb structured data.
 import type { Metadata } from "next";
+import { movedTo } from "./faveiqMove";
 
 export const SITE_NAME = "Burna Boy Stats";
 
@@ -378,9 +379,13 @@ export function breadcrumbList(path: string) {
   if (segments.length === 0) return null;
 
   const items = [{ name: "Home", url: CANONICAL_ORIGIN }];
+  const stays = movedTo(path) === null;
   let acc = "";
   for (const seg of segments) {
     acc += `/${seg}`;
+    // As the visible bar (BreadcrumbBar): a page that stays here leaves out an
+    // ancestor that moved to FaveIQ (Career Records, since 27 Dec 2026).
+    if (stays && acc !== path && movedTo(acc) !== null) continue;
     items.push({ name: SEGMENT_LABELS[seg] ?? seg, url: `${CANONICAL_ORIGIN}${acc}` });
   }
 

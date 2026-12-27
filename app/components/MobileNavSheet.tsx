@@ -6,6 +6,7 @@ import { usePagePath } from "../lib/pagePath";
 import styles from "./mobileNavSheet.module.css";
 import ThemeToggle from "./ThemeToggle";
 import { useFocusTrap } from "../lib/useFocusTrap";
+import { siteHref } from "../lib/faveiqMove";
 import type { NavGroup } from "../lib/navGroups";
 
 /**
@@ -211,7 +212,7 @@ export default function MobileNavSheet({
                 card ↗" sat until 7 Oct 2026. Stat cards keep their row in the
                 list above. */}
             <Link
-              href="/records/tours/revenue"
+              href={siteHref("/records/tours/revenue")}
               className={styles.boxOffice}
               aria-current={pathname === "/records/tours/revenue" ? "page" : undefined}
               onClick={() => setOpen(false)}

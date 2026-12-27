@@ -194,7 +194,7 @@ export default function ByTheNumbersPage() {
 
         {/* ── Onward ─────────────────────────────────────────── */}
         <section className={`${styles.wrap} ${styles.pills}`}>
-          <Link href="/records" className="btn btnSecondary">← Career records</Link>
+          <Link href="/" className="btn btnSecondary">← Home</Link>
           <Link href={siteHref("/records/africas-biggest")} className="btn btnPrimary">
             Africa&apos;s biggest ↗
           </Link>

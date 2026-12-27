@@ -890,7 +890,7 @@ export default function VisualizedPage() {
 
         {/* ── Onward ─────────────────────────────────────────── */}
         <section className={`${styles.wrap} ${styles.pills}`}>
-          <Link href="/records" className="btn btnSecondary">← Career records</Link>
+          <Link href="/" className="btn btnSecondary">← Home</Link>
           <Link href="/records/by-the-numbers" className="btn btnPrimary">By the numbers ↗</Link>
           <Link href={siteHref("/records/africas-biggest")} className="btn btnSecondary">
             Africa&apos;s biggest ↗

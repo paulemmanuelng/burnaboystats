@@ -28,11 +28,9 @@ const EMBED_SLUG_PATTERN = embedSlugs.join("|");
 // why each address goes where it does, is app/lib/faveiqMove.ts. Next can't
 // import that file here, so tests/faveiqMove.test.ts runs Next's own reading
 // of these rules and holds every moved address to faveiqMove.ts's answer.
-// Burna Boy's pairs stay, so the /compare rule's lookaheads leave
-// /compare/burna-boy-vs-<artist> and the reverse order alone. The reverse
-// order of every other pair is answered before these rules, by the generated
-// list, which sends it straight to the canonical order on FaveIQ.
-// /records/tours/revenue stays (reshaped); only its by-country page moved.
+// The reverse order of every pair, Burna Boy's 24 among them since 27 Dec
+// 2026, is answered before these rules, by the generated list, which sends it
+// straight to the canonical order on FaveIQ.
 // Each bare address has its own exact rule, and the rules below them take
 // :path+, never :path*. Vercel's production routing writes an empty :path* out
 // as a trailing slash: on 12 Dec, just after S2 merged, /afrobeats answered
@@ -44,16 +42,26 @@ const EMBED_SLUG_PATTERN = embedSlugs.join("|");
 // runs next, sends it to FaveIQ's card with no query (movedPicture in
 // app/lib/faveiqMove.ts).
 const FAVEIQ = "https://faveiq.com";
+const BURNA_MOVED = [
+  ["/certifications", "/afrobeats/burna-boy"],
+  ["/records/charts", "/afrobeats/burna-boy/charts"],
+  ["/live-charts", "/afrobeats/burna-boy/live"],
+  ["/records", "/afrobeats/burna-boy/career"],
+  ["/records/awards", "/afrobeats/burna-boy/career/awards"],
+  ["/records/firsts", "/afrobeats/burna-boy/career/firsts"],
+  ["/records/tours", "/afrobeats/burna-boy/career/tours"],
+  ["/records/tours/festivals", "/afrobeats/burna-boy/career/festivals"],
+  ["/records/tours/map", "/afrobeats/burna-boy/career/places"],
+  ["/records/tours/revenue", "/afrobeats/burna-boy/career/biggest-shows"],
+  ["/records/film-tv-brands", "/afrobeats/burna-boy/career/film-tv"],
+  ["/timeline", "/afrobeats/burna-boy/career/timeline"],
+];
 const NOT_A_PICTURE = "(?!(?:.*/)?opengraph-image(?:/|$))";
 const FAVEIQ_REDIRECTS = [
   { source: "/afrobeats", destination: `${FAVEIQ}/afrobeats`, permanent: true },
   { source: `/afrobeats/:path(${NOT_A_PICTURE}.+)`, destination: `${FAVEIQ}/afrobeats/:path`, permanent: true },
   { source: "/compare", destination: `${FAVEIQ}/afrobeats/compare`, permanent: true },
-  {
-    source: `/compare/:path(${NOT_A_PICTURE}(?!burna-boy-vs-)(?![^/]*-vs-burna-boy(?:/|$)).+)`,
-    destination: `${FAVEIQ}/afrobeats/compare/:path`,
-    permanent: true,
-  },
+  { source: `/compare/:path(${NOT_A_PICTURE}.+)`, destination: `${FAVEIQ}/afrobeats/compare/:path`, permanent: true },
   { source: "/records/tours/revenue/countries", destination: `${FAVEIQ}/afrobeats/box-office/countries`, permanent: true },
   {
     source: `/records/tours/revenue/countries/:path(${NOT_A_PICTURE}.+)`,
@@ -69,6 +77,12 @@ const FAVEIQ_REDIRECTS = [
   // FaveIQ's home page, anything under it to the same path there.
   { source: "/faveiq", destination: `${FAVEIQ}/`, permanent: true },
   { source: "/faveiq/:path+", destination: `${FAVEIQ}/:path+`, permanent: true },
+  // Burna Boy's pages whose records FaveIQ has, moved on 27 Dec 2026 (Paul, 26
+  // Dec: everything about Burna Boy that FaveIQ has goes to FaveIQ, the rest
+  // stays here). Each is an exact address, so what stays under /records (By the
+  // Numbers, the cars, Visualized) and each page's own share picture are left
+  // alone. The same list is BURNA_MOVED in app/lib/faveiqMove.ts.
+  ...BURNA_MOVED.map(([source, page]) => ({ source, destination: `${FAVEIQ}${page}`, permanent: true })),
 ];
 
 // /<file>.csv → the path that file is published at, one per download in
@@ -321,18 +335,19 @@ const nextConfig = {
         destination: "https://burnaboystats.com/:path*",
         permanent: true,
       },
-      // The old Tour page now lives under Career Records. This has to be a
+      // The old Tour page lived under Career Records; its tours page moved to
+      // FaveIQ on 27 Dec 2026, so this goes there in one hop. This has to be a
       // routing-layer redirect: as a page calling permanentRedirect() it got
       // statically prerendered, so Next couldn't emit an HTTP status and fell
       // back to a meta-refresh served with 200 — which left /tour looking like
       // a live page carrying the *homepage's* canonical.
-      { source: "/tour", destination: "/records/tours", permanent: true },
+      { source: "/tour", destination: `${FAVEIQ}/afrobeats/burna-boy/career/tours`, permanent: true },
       // Three pages that were live for under two hours in June and July 2026,
       // each in the sitemap while they stood, and 404s since (the 23 Sep 2026
       // Search Console check). Each goes to the page that replaced it.
       { source: "/music/gbona", destination: "/music/albums/african-giant", permanent: true },
       { source: "/music/kilometre", destination: "/music/albums/love-damini", permanent: true },
-      { source: "/records/tours/shows", destination: "/records/tours", permanent: true },
+      { source: "/records/tours/shows", destination: `${FAVEIQ}/afrobeats/burna-boy/career/tours`, permanent: true },
       // Four URLs among Search Console's 404s on 18 Nov 2026 that no page on
       // the site links to (docs/ops/seo-review-2026-11-18.md). Each goes to the
       // page that holds what it names.

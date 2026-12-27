@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
+import { siteHref } from "../lib/faveiqMove";
 import { noPrefetch } from "../lib/noPrefetch";
 
 /**
@@ -20,7 +21,13 @@ import { noPrefetch } from "../lib/noPrefetch";
  * tests/compareNoPrefetch.test.tsx renders the pages and states that carry
  * compare links and fails any other module that loads next/link;
  * eslint.config.mjs refuses the import too.
+ *
+ * The same holds for a link into a page that moved to FaveIQ: it goes straight
+ * to the FaveIQ page (siteHref, app/lib/faveiqMove.ts), never through a 308.
+ * Since 27 Dec 2026 that covers Burna Boy's pages whose records FaveIQ has,
+ * which hundreds of links name, from data lists as well as literals.
  */
 export default function SiteLink(props: ComponentProps<typeof NextLink>) {
-  return noPrefetch(props.href) ? <NextLink {...props} prefetch={false} /> : <NextLink {...props} />;
+  const href = typeof props.href === "string" ? siteHref(props.href) : props.href;
+  return noPrefetch(href) ? <NextLink {...props} href={href} prefetch={false} /> : <NextLink {...props} href={href} />;
 }

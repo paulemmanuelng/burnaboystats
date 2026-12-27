@@ -130,9 +130,8 @@ export default async function CarPage({ params }: { params: Promise<{ car: strin
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: CANONICAL_ORIGIN },
-      { "@type": "ListItem", position: 2, name: "Career Records", item: `${CANONICAL_ORIGIN}/records` },
-      { "@type": "ListItem", position: 3, name: "Car Collection", item: `${CANONICAL_ORIGIN}/records/cars` },
-      { "@type": "ListItem", position: 4, name: name, item: `${CANONICAL_ORIGIN}/records/cars/${car.slug}` },
+      { "@type": "ListItem", position: 2, name: "Car Collection", item: `${CANONICAL_ORIGIN}/records/cars` },
+      { "@type": "ListItem", position: 3, name: name, item: `${CANONICAL_ORIGIN}/records/cars/${car.slug}` },
     ],
   };
 
@@ -165,7 +164,7 @@ export default async function CarPage({ params }: { params: Promise<{ car: strin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <nav className={styles.crumbs} aria-label="Breadcrumb">
-        <Link href="/records">Career records</Link>
+        <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
         <Link href="/records/cars">Car collection</Link>
         <span aria-hidden="true">/</span>
