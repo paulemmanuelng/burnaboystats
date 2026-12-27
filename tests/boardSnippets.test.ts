@@ -186,9 +186,9 @@ describe("the Board", () => {
     for (const count of [1, 9, 25, 99, 100, 999, 1_000, 99_999]) {
       const d = boardDescription(rows(count));
       expect(d.length, d).toBeLessThanOrEqual(155);
-      expect(d).toMatch(new RegExp(`^The most certified Afrobeats artists, with charts, box office, tours.* ${count} artists?, one rule\\.$`));
+      expect(d).toMatch(new RegExp(`^The most certified Afrobeats artists, with charts, box office, tours.* ${count.toLocaleString("en-US")} artists?, one rule\\.$`));
     }
-    expect(boardDescription(rows(99_999))).toBe("The most certified Afrobeats artists, with charts, box office, tours, awards and firsts, plus Africa's all-time biggest. 99999 artists, one rule.");
+    expect(boardDescription(rows(99_999))).toBe("The most certified Afrobeats artists, with charts, box office, tours, awards and firsts, plus Africa's all-time biggest. 99,999 artists, one rule.");
     expect(boardDescription(rows(boardArtists.length))).toContain(`${boardArtists.length} artists, one rule.`);
   });
 });
