@@ -381,6 +381,7 @@ const careerData = obj({
   artist: artistRef,
   segments: arr(segment),
   href: str,
+  showsHref: nullable(str),
   born: obj({ date: careerDate, place: str }),
   figures: obj({ awardsWon: int, awardsNominated: int, countries: int, firsts: int, top: nullable(obj({ tickets: str, shows: int, venue: str, city: str, year: int })) }),
   parts: arr(obj({ key: careerPart, count: int, href: str })),
