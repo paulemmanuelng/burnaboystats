@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T13:26Z";
+  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -64,32 +64,33 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 20,
-            "movement": 1
+            "position": 21,
+            "movement": -1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 49,
-            "movement": -4
+            "position": 52,
+            "movement": -3
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 91,
-            "movement": 56
+            "position": 77,
+            "movement": 14
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 120,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 181,
-            "movement": 6
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 186,
-            "movement": 5
+            "position": 168,
+            "movement": 13
           }
         ]
       },
@@ -138,8 +139,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 119,
-            "movement": -1
+            "position": 158,
+            "movement": -39
           }
         ]
       },
@@ -150,8 +151,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 37,
-            "movement": -33
+            "position": 42,
+            "movement": -24
           }
         ]
       }
@@ -161,7 +162,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Shake It To The Max",
+    "title": "SHAKE IT TO THE MAX",
     "platforms": [
       {
         "platform": "iTunes",
@@ -172,6 +173,26 @@
             "name": "Venezuela",
             "position": 4,
             "movement": -2
+          },
+          {
+            "country": "EE",
+            "name": "Estonia",
+            "position": 14,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SR",
+            "name": "Suriname",
+            "position": 136,
+            "movement": null,
+            "status": "new"
           }
         ]
       }

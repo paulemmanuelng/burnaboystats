@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T13:25Z";
+  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -65,20 +65,19 @@
             "country": "TZ",
             "name": "Tanzania",
             "position": 7,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "GW",
             "name": "Guinea-Bissau",
-            "position": 55,
-            "movement": null,
-            "status": "new"
+            "position": 31,
+            "movement": 24
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 123,
-            "movement": -26
+            "position": 145,
+            "movement": -22
           }
         ]
       },
@@ -89,8 +88,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 32,
-            "movement": -22
+            "position": 84,
+            "movement": -80
           }
         ]
       },
@@ -121,8 +120,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 6,
-            "movement": 10
+            "position": 5,
+            "movement": 1
           }
         ]
       },
@@ -133,8 +132,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 21,
-            "movement": -2
+            "position": 36,
+            "movement": -15
           }
         ]
       },
@@ -165,8 +164,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 16,
-            "movement": 0
+            "position": 15,
+            "movement": 1
           }
         ]
       }
@@ -185,8 +184,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 51,
-            "movement": -28
+            "position": 144,
+            "movement": -93
           }
         ]
       }
@@ -194,26 +193,6 @@
     "kind": "album",
     "firstSeen": "2026-12-22",
     "cover": "https://cdn-images.dzcdn.net/images/cover/556df097d6c975617e593855e293e4e7/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "African Baddie",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 38,
-            "movement": -35
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Dorobucci",
@@ -225,8 +204,8 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 10,
-            "movement": 2
+            "position": 11,
+            "movement": 1
           }
         ]
       }
@@ -236,16 +215,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "NSV",
+    "title": "No Wahala",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 157,
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 84,
             "movement": null,
             "status": "new"
           }
@@ -254,7 +233,27 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f7226f06935bb3669b305af50f8411c1/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e28445f0249267e236d98f23aee68947/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "African Baddie",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 89,
+            "movement": -82
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-26",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3f666c83abff872d4a16b8abb39bf857/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Somebody's Son",
@@ -266,8 +265,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 166,
-            "movement": -31
+            "position": 171,
+            "movement": -25
           }
         ]
       }
@@ -295,6 +294,27 @@
     "kind": "song",
     "firstSeen": "2026-12-26",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bb3bf375aeed10455d2ce25b8411a7e8/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Celia",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 172,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d1bc7cce23666bf5bfb91d95768c0b3e/500x500-000000-80-0-0.jpg"
   }
 ];
   

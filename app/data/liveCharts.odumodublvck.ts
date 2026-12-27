@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-27";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T13:26Z";
+  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","iTunes"];
@@ -62,28 +62,29 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 86,
-            "movement": 5
+            "country": "UG",
+            "name": "Uganda",
+            "position": 80,
+            "movement": null,
+            "status": "new"
           },
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 163,
-            "movement": 3
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 81,
+            "movement": 5
           },
           {
             "country": "ML",
             "name": "Mali",
-            "position": 167,
-            "movement": -43
+            "position": 151,
+            "movement": 16
           },
           {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 170,
-            "movement": -128
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 165,
+            "movement": -2
           }
         ]
       },
@@ -103,38 +104,6 @@
     "kind": "album",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/0af8d1b7ecebd4fec1dbb6c048f2105f/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Cast",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 127,
-            "movement": 48
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 146,
-            "movement": -27
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 196,
-            "movement": 0
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/abf4b201091e7c98fb1f08989215f69a/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "EZIOKWU",
@@ -159,7 +128,7 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 79,
-            "movement": 4
+            "movement": 0
           }
         ]
       },
@@ -170,8 +139,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 97,
-            "movement": -12
+            "position": 102,
+            "movement": -9
           }
         ]
       }
@@ -190,8 +159,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 72,
-            "movement": -11
+            "position": 67,
+            "movement": 5
           }
         ]
       },
@@ -222,8 +191,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 140,
-            "movement": 38
+            "position": 177,
+            "movement": -37
           }
         ]
       },
@@ -234,8 +203,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 73,
-            "movement": 2
+            "position": 74,
+            "movement": -1
           }
         ]
       }
@@ -245,36 +214,30 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/9cf0066719970c1fc97a61dd4fc8aaac/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Funds",
+    "title": "Cast",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 187,
-            "movement": -102
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
+            "country": "LR",
+            "name": "Liberia",
+            "position": 103,
+            "movement": 43
+          },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 93,
-            "movement": -76
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 112,
+            "movement": 15
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/28cbbe0064bd5b7494523e75b6ebeb95/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/abf4b201091e7c98fb1f08989215f69a/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "THE MACHINE IS COMING",
@@ -298,8 +261,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 130,
-            "movement": -9
+            "position": 123,
+            "movement": 7
           }
         ]
       }
@@ -360,8 +323,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 96,
-            "movement": 66
+            "position": 89,
+            "movement": 7
           }
         ]
       }
@@ -380,8 +343,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 156,
-            "movement": 15
+            "position": 127,
+            "movement": 29
           }
         ]
       }
@@ -400,8 +363,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 159,
-            "movement": -8
+            "position": 148,
+            "movement": 11
           }
         ]
       }
@@ -409,6 +372,27 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/03475cdded0e0c32d475553fca52d397/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Al-Jannah",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 45,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/7f5dd177b9c16d06857bf6e30c74e558/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "ANGELS",
@@ -420,7 +404,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 11,
+            "position": 15,
             "movement": null,
             "status": "new"
           }
@@ -441,8 +425,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 61,
-            "movement": -54
+            "position": 102,
+            "movement": -81
           }
         ]
       }
@@ -450,6 +434,26 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/0af8d1b7ecebd4fec1dbb6c048f2105f/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Funds",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 134,
+            "movement": -86
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/28cbbe0064bd5b7494523e75b6ebeb95/500x500-000000-80-0-0.jpg"
   }
 ];
   

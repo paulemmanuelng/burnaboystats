@@ -158,7 +158,7 @@
       "extractor": "youtubeViews",
       "kind": "peak",
       "threshold": 0.001,
-      "baseline": 1583622670,
+      "baseline": 1591432917,
       "live": true,
       "sanity": {
         "maxJump": 0.1,
@@ -176,9 +176,9 @@
           "template": "\"%s\""
         }
       ],
-      "lastChanged": "2026-12-26",
-      "lastSeenValue": 1583622670,
-      "lastSeenAt": "2026-12-26",
+      "lastChanged": "2026-12-27",
+      "lastSeenValue": 1591432917,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -209,8 +209,8 @@
         }
       ],
       "lastChanged": "2026-12-26",
-      "lastSeenValue": 377034892,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 377335964,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -241,8 +241,8 @@
         }
       ],
       "lastChanged": "2026-12-18",
-      "lastSeenValue": 317284085,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 317424308,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -273,8 +273,8 @@
         }
       ],
       "lastChanged": "2026-12-26",
-      "lastSeenValue": 500527165,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 500924990,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -305,8 +305,8 @@
         }
       ],
       "lastChanged": "2026-12-20",
-      "lastSeenValue": 124018437,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 124146020,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -337,8 +337,8 @@
         }
       ],
       "lastChanged": "2026-12-16",
-      "lastSeenValue": 53929661,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 53988956,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -369,8 +369,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 13181756,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 13188163,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -401,8 +401,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1830177,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 1830348,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -433,8 +433,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1053704,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 1053848,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -465,8 +465,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1260218,
-      "lastSeenAt": "2026-12-26",
+      "lastSeenValue": 1260323,
+      "lastSeenAt": "2026-12-27",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
