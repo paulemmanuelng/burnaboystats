@@ -196,53 +196,53 @@
  },
  "tyla": {
   "spotify": "3SozjO3Lat463tQICI9LcE",
-  "updated": "2026-12-26",
-  "total": 5115413143,
+  "updated": "2026-12-27",
+  "total": 5117603412,
   "songs": [
    {
     "id": "0wYwXrgGrrU1idueX5A1wJ",
     "title": "Water",
-    "streams": 1526789992
+    "streams": 1527202759
    },
    {
     "id": "6XODwIPXQmVJS1tRabXDiS",
     "title": "PUSH 2 START",
-    "streams": 548849011
+    "streams": 549038921
    },
    {
     "id": "2QWAvedowH2qaiQmqIuxWV",
     "title": "CHANEL",
-    "streams": 441477276
+    "streams": 441762502
    },
    {
     "id": "7axl6v0Yv4ksLVMt6XItpc",
     "title": "Truth or Dare",
-    "streams": 379097102
+    "streams": 379271184
    },
    {
     "id": "22YkP95GjCfXkWKyU5k1zZ",
     "title": "Show Me Love (with Tyla)",
-    "streams": 373208452
+    "streams": 373416457
    },
    {
     "id": "6XpEm7VJ7TZxZTawH8BCSW",
     "title": "Jump",
-    "streams": 328047941
+    "streams": 328107425
    },
    {
     "id": "40ds3xedbMkWhszkGnZwxi",
     "title": "ART",
-    "streams": 189749317
+    "streams": 189800427
    },
    {
     "id": "6NiiHhJPTeSaJR2TfDzpPz",
     "title": "IS IT",
-    "streams": 113628717
+    "streams": 113697456
    },
    {
     "id": "6oa1NzHb7APzhIdxEtme3y",
     "title": "SHE DID IT AGAIN (feat. Zara Larsson)",
-    "streams": 109391772
+    "streams": 109554298
    }
   ],
   "totals": {
@@ -253,7 +253,8 @@
    "2026-12-21": 5103743161,
    "2026-12-22": 5106108981,
    "2026-12-25": 5113505329,
-   "2026-12-26": 5115413143
+   "2026-12-26": 5115413143,
+   "2026-12-27": 5117603412
   }
  },
  "ayra-starr": {
@@ -528,64 +529,65 @@
  },
  "omah-lay": {
   "spotify": "5yOvAmpIR7hVxiS6Ls5DPO",
-  "updated": "2026-12-23",
-  "total": 3974360575,
+  "updated": "2026-12-27",
+  "total": 3987031825,
   "songs": [
    {
     "id": "1wADwLSkYhrSmy4vdy6BRn",
     "title": "soso",
-    "streams": 446631772
+    "streams": 447449770
    },
    {
     "id": "6oOCGD2Sp9UTcDsuDz8Hdu",
     "title": "understand",
-    "streams": 246841059
+    "streams": 247289934
    },
    {
     "id": "5beMc2eYiJfKowqq6GIFWV",
     "title": "HOLY GHOST",
-    "streams": 224159025
+    "streams": 224619704
    },
    {
     "id": "5DS9LiyEdw2zY8bM6kjjgM",
     "title": "Infinity (feat. Omah Lay)",
-    "streams": 193765544
+    "streams": 194064017
    },
    {
     "id": "4AxG1T6UJJ4xCX4Wz6JDLG",
     "title": "People (feat. Ayra Starr & Omah Lay)",
-    "streams": 179388898
+    "streams": 179791317
    },
    {
     "id": "0ectw8g5yRkC7GNsh6gP4h",
     "title": "reason",
-    "streams": 162015178
+    "streams": 162320026
    },
    {
     "id": "65v99AWZyNz3aRmfrT2I7N",
     "title": "i'm a mess",
-    "streams": 154199067
+    "streams": 154569671
    },
    {
     "id": "5GyaXqMfcIGHfmTUITFacS",
     "title": "With You (feat. Omah Lay)",
-    "streams": 144524310
+    "streams": 145044889
    },
    {
     "id": "2IhARxCm5lBKHgQvGw8RPo",
     "title": "attention (with Justin Bieber)",
-    "streams": 134647455
+    "streams": 134730401
    },
    {
     "id": "7MzPNlEPwAir9GXwhZsHSH",
     "title": "Bad Influence",
-    "streams": 122492755
+    "streams": 122838179
    }
   ],
   "totals": {
    "2026-12-15": 3950231089,
    "2026-12-19": 3961307890,
-   "2026-12-23": 3974360575
+   "2026-12-23": 3974360575,
+   "2026-12-27": 3987031825
   }
  },
  "fireboy-dml": {
@@ -706,35 +708,36 @@
  },
  "ckay": {
   "spotify": "048LktY5zMnakWq7PTtFrz",
-  "updated": "2026-12-26",
-  "total": 3165224092,
+  "updated": "2026-12-27",
+  "total": 3166234884,
   "songs": [
    {
     "id": "2Xr1dTzJee307rmrkt8c0g",
     "title": "love nwantiti (ah ah ah)",
-    "streams": 1101966690
+    "streams": 1102290643
    },
    {
     "id": "4gvrJnKCKIPiacNsWVQwEU",
     "title": "love nwantiti (feat. Dj Yo! & AX'EL) - Remix",
-    "streams": 754599950
+    "streams": 754781432
    },
    {
     "id": "6bW7YnPQQffit1iwule5Vv",
     "title": "emiliana",
-    "streams": 330264508
+    "streams": 330345810
    },
    {
     "id": "1EYeZGTMCjV7uVey5fNWXM",
     "title": "love nwantiti (feat. ElGrande Toto) - North African Remix",
-    "streams": 213595893
+    "streams": 213673537
    }
   ],
   "totals": {
    "2026-12-21": 3159809710,
    "2026-12-22": 3160899194,
    "2026-12-25": 3164245313,
-   "2026-12-26": 3165224092
+   "2026-12-26": 3165224092,
+   "2026-12-27": 3166234884
   },
   "paired": {
    "day": "2026-12-22",
@@ -824,27 +827,28 @@
  },
  "mr-eazi": {
   "spotify": "4TAoP0f9OuWZUesao43xUW",
-  "updated": "2026-12-16",
-  "total": 1638780411,
+  "updated": "2026-12-27",
+  "total": 1646730256,
   "songs": [
    {
     "id": "7knLcYCOSaURD0d7HUULFM",
     "title": "COMO UN BEBÉ",
-    "streams": 341095564
+    "streams": 342411875
    },
    {
     "id": "4Kqtd1P1RSGlLx2mjGIdf1",
     "title": "Let Me Live",
-    "streams": 130452439
+    "streams": 130514195
    },
    {
     "id": "70eehEqNug7oAhozjhG21t",
     "title": "Bad Vibe",
-    "streams": 130342320
+    "streams": 130511125
    }
   ],
   "totals": {
-   "2026-12-16": 1638780411
+   "2026-12-16": 1638780411,
+   "2026-12-27": 1646730256
   }
  },
  "moliy": {

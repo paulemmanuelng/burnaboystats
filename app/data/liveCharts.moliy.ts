@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
+  export const liveChartsBuiltAt = "2026-12-28T22:33Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","YouTube","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -64,33 +64,26 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 21,
-            "movement": -1
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 52,
+            "position": 24,
             "movement": -3
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 77,
-            "movement": 14
+            "position": 50,
+            "movement": 27
           },
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 120,
-            "movement": null,
-            "status": "new"
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 58,
+            "movement": -6
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 168,
-            "movement": 13
+            "position": 176,
+            "movement": -8
           }
         ]
       },
@@ -101,14 +94,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 22,
-            "movement": 0
+            "position": 21,
+            "movement": 1
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 32,
-            "movement": 7
+            "position": 31,
+            "movement": 1
           }
         ]
       },
@@ -139,8 +132,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 158,
-            "movement": -39
+            "position": 149,
+            "movement": 9
           }
         ]
       },
@@ -151,8 +144,21 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 54,
-            "movement": -30
+            "position": 68,
+            "movement": -26
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 99,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -177,9 +183,8 @@
           {
             "country": "EE",
             "name": "Estonia",
-            "position": 24,
-            "movement": null,
-            "status": "new"
+            "position": 49,
+            "movement": -35
           }
         ]
       },
@@ -188,9 +193,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 136,
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 196,
             "movement": null,
             "status": "new"
           }
@@ -200,26 +205,6 @@
     "kind": "song",
     "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "What I Like",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 197,
-            "movement": -18
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f7a10f312a003331d412d7089c3a81be/500x500-000000-80-0-0.jpg"
   }
 ];
   
