@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-27";
+  export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
+  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -125,8 +125,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 2,
-            "movement": 0
+            "position": 4,
+            "movement": -2
           }
         ]
       }
@@ -202,8 +202,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 118,
-            "movement": 3
+            "position": 120,
+            "movement": -2
           }
         ]
       }
@@ -234,8 +234,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 22,
-            "movement": -19
+            "position": 34,
+            "movement": -30
           }
         ]
       },
@@ -296,8 +296,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 48,
-            "movement": -24
+            "position": 60,
+            "movement": -30
           }
         ]
       }
@@ -328,8 +328,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 158,
-            "movement": -22
+            "position": 173,
+            "movement": -32
           }
         ]
       },
@@ -436,9 +436,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 30,
-            "movement": null,
-            "status": "new"
+            "position": 42,
+            "movement": -30
           }
         ]
       }
@@ -495,8 +494,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 100,
-            "movement": -23
+            "position": 113,
+            "movement": -30
           }
         ]
       }
@@ -527,8 +526,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 93,
-            "movement": -23
+            "position": 105,
+            "movement": -29
           }
         ]
       }
@@ -559,8 +558,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 119,
-            "movement": -23
+            "position": 130,
+            "movement": -28
           }
         ]
       }
@@ -990,26 +989,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/b2293fec5dd0786bef0c480cde3222bc/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Outside",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 102,
-            "movement": -23
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-22",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ff0af89993ed3eb05eb36210fa9c21ad/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Iron Boy",
     "platforms": [
       {
@@ -1028,6 +1007,26 @@
     "kind": "song",
     "firstSeen": "2026-12-19",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf0264a44cc4848e4e538d52a0b6fc83/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Outside",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 114,
+            "movement": -30
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-22",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ff0af89993ed3eb05eb36210fa9c21ad/500x500-000000-80-0-0.jpg"
   }
 ];
   

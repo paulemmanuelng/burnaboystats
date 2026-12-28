@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-27";
+  export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
+  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -533,8 +533,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 87,
-            "movement": -23
+            "position": 99,
+            "movement": -29
           }
         ]
       },
@@ -1238,7 +1238,7 @@
             "country": "GD",
             "name": "Grenada",
             "position": 49,
-            "movement": -6
+            "movement": -4
           }
         ]
       },
@@ -1692,13 +1692,13 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 2,
-            "movement": 4
+            "movement": 9
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 188,
-            "movement": -12
+            "position": 187,
+            "movement": -16
           }
         ]
       },
@@ -1754,6 +1754,37 @@
     "title": "Fall",
     "platforms": [
       {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SZ",
+            "name": "Eswatini",
+            "position": 21,
+            "movement": 0
+          },
+          {
+            "country": "AE",
+            "name": "United Arab Emirates",
+            "position": 34,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 61,
+            "movement": -4
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 197,
+            "movement": -16
+          }
+        ]
+      },
+      {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
@@ -1774,30 +1805,6 @@
             "name": "Malawi",
             "position": 118,
             "movement": -49
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SZ",
-            "name": "Eswatini",
-            "position": 22,
-            "movement": 0
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 59,
-            "movement": -8
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 197,
-            "movement": -7
           }
         ]
       }
@@ -1924,33 +1931,32 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 20,
+            "position": 19,
             "movement": 0
           },
           {
             "country": "NE",
             "name": "Niger",
             "position": 27,
-            "movement": 1
+            "movement": -1
           },
           {
             "country": "MZ",
             "name": "Mozambique",
-            "position": 62,
-            "movement": -8
+            "position": 64,
+            "movement": -4
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 93,
-            "movement": null,
-            "status": "new"
+            "position": 91,
+            "movement": 1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 186,
-            "movement": -8
+            "position": 185,
+            "movement": -16
           }
         ]
       }
@@ -2189,8 +2195,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 71,
-            "movement": -16
+            "position": 79,
+            "movement": -1
           },
           {
             "country": "TD",
@@ -2249,8 +2255,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 192,
-            "movement": -7
+            "position": 191,
+            "movement": -16
           }
         ]
       }
@@ -2377,7 +2383,7 @@
             "country": "NE",
             "name": "Niger",
             "position": 51,
-            "movement": 1
+            "movement": -1
           }
         ]
       }
@@ -2487,26 +2493,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/89d5885fe38a406504224ed98c1ab605/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Funds",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 134,
-            "movement": -86
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-17",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/28cbbe0064bd5b7494523e75b6ebeb95/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Activate",
     "platforms": [
       {
@@ -2546,7 +2532,7 @@
     "firstSeen": "2026-12-27"
   },
   {
-    "title": "Be There Still",
+    "title": "Funds",
     "platforms": [
       {
         "platform": "iTunes",
@@ -2555,15 +2541,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 151,
-            "movement": -87
+            "position": 192,
+            "movement": -133
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-26",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/08304eb172098540c635de98530d4929/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-17",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/28cbbe0064bd5b7494523e75b6ebeb95/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Doe",
@@ -2575,8 +2561,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 100,
-            "movement": -81
+            "position": 161,
+            "movement": -136
           }
         ]
       }
@@ -2584,26 +2570,6 @@
     "kind": "song",
     "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/ad799330e6b536a01e1c30f5d2d98971/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "On The Road",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 184,
-            "movement": -92
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/c1eb4ca22f60cab34fec32e24d805b0f/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tire You",
@@ -2615,8 +2581,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 137,
-            "movement": -86
+            "position": 197,
+            "movement": -135
           }
         ]
       }

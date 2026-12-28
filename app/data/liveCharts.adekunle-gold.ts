@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-27";
+  export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
+  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","iTunes"];
@@ -115,8 +115,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 133,
-            "movement": 11
+            "position": 105,
+            "movement": 28
           }
         ]
       }
@@ -170,51 +170,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Fast Fast",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 58,
-            "movement": 42
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 96,
-            "movement": 0
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 179,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 178,
-            "movement": -11
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Fuji Xtra",
     "platforms": [
       {
@@ -224,7 +179,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 51,
+            "position": 91,
             "movement": null,
             "status": "new"
           },
@@ -242,37 +197,31 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/0c0246810b0600a5ded873645d975b48/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "PAMI",
+    "title": "Fast Fast",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 78,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 174,
-            "movement": 4
+            "position": 96,
+            "movement": 0
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 179,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tequila Ever After",
@@ -375,8 +324,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 31,
-            "movement": -1
+            "position": 38,
+            "movement": -8
           }
         ]
       }
@@ -435,8 +384,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 116,
-            "movement": -80
+            "position": 177,
+            "movement": -135
           }
         ]
       }
@@ -444,6 +393,26 @@
     "kind": "song",
     "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/716f8b297e9b03d6e687ca455b24789d/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "PAMI",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 174,
+            "movement": 4
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Gold",

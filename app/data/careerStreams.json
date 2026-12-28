@@ -318,68 +318,68 @@
  },
  "asake": {
   "spotify": "3a1tBryiczPAZpgoZN9Rzg",
-  "updated": "2026-12-26",
-  "total": 4906228113,
+  "updated": "2026-12-27",
+  "total": 5026090025,
   "songs": [
    {
     "id": "2qWwuCVeMjF9mUT0S5Iqvl",
     "title": "Bandana",
-    "streams": 233533965
+    "streams": 233662591
    },
    {
     "id": "5ZtK8XAVnoaGdBXZWCEVCY",
     "title": "Lonely At The Top",
-    "streams": 212608613
+    "streams": 212733891
    },
    {
     "id": "5ycsqezujKrwviU3VFhci1",
     "title": "Terminator",
-    "streams": 160381512
+    "streams": 160471724
    },
    {
     "id": "0Q1bMs3xLQiDEeaneehdxv",
     "title": "Remember",
-    "streams": 151267810
+    "streams": 151441269
    },
    {
     "id": "1YgIvHDTvi1vosins1jyAC",
     "title": "Amapiano",
-    "streams": 132338184
+    "streams": 132384540
    },
    {
     "id": "13VXuHw3O8Yt7VwRIDqSo4",
     "title": "MMS",
-    "streams": 117654544
+    "streams": 117747203
    },
    {
     "id": "46gfN72BxmLvACx6Pve4XU",
     "title": "Dull",
-    "streams": 116325122
+    "streams": 116365069
    },
    {
     "id": "3Y1hrPPs0FFtXodEE7HkrN",
     "title": "Happiness (feat. Asake, Gunna)",
-    "streams": 114039091
+    "streams": 114112004
    },
    {
     "id": "0VjzaXw81JQJM61pzWwP8b",
     "title": "Nzaza",
-    "streams": 112454515
+    "streams": 112565269
    },
    {
     "id": "5UwxpuGHkwiojKDaPC5ZNu",
     "title": "Joha",
-    "streams": 111255414
+    "streams": 111320647
    },
    {
     "id": "2wgvxtggKVzPkl0smF2UzI",
     "title": "Organise",
-    "streams": 105843845
+    "streams": 105877217
    },
    {
     "id": "4k4pdUWX8632g7yByxC3rS",
     "title": "Sungba (feat. Burna Boy) - Remix",
-    "streams": 105436850
+    "streams": 105485988
    }
   ],
   "totals": {
@@ -390,58 +390,59 @@
    "2026-12-21": 4875142665,
    "2026-12-22": 4881056097,
    "2026-12-25": 4899824143,
-   "2026-12-26": 4906228113
+   "2026-12-26": 4906228113,
+   "2026-12-27": 5026090025
   }
  },
  "rema": {
   "spotify": "46pWGuE3dSwY3bMMXGBvVS",
-  "updated": "2026-12-26",
-  "total": 7079598307,
+  "updated": "2026-12-27",
+  "total": 7084168290,
   "songs": [
    {
     "id": "1s7oOCT8vauUh01PbJD6ps",
     "title": "Calm Down (with Selena Gomez)",
-    "streams": 2009969046
+    "streams": 2010369616
    },
    {
     "id": "64B8ewx0cEcn6UHwDm33Gm",
     "title": "Calm Down",
-    "streams": 775310789
+    "streams": 775473776
    },
    {
     "id": "1lZI1Dt20u4EsIwLmwiTII",
     "title": "Soweto - Sped Up",
-    "streams": 309561434
+    "streams": 309749049
    },
    {
     "id": "62xla8336vUnmxTWNzCfRt",
     "title": "BUBALU",
-    "streams": 270225582
+    "streams": 270276179
    },
    {
     "id": "0h1bZv4IoNi4Fx7zu6XM7b",
     "title": "Soundgasm",
-    "streams": 254079790
+    "streams": 254220052
    },
    {
     "id": "4Z5KKoBGxpJo8YbDcGQXd5",
     "title": "Secondhand (feat. Rema)",
-    "streams": 238757083
+    "streams": 239385253
    },
    {
     "id": "1iBWjQ9af9NnUd5xnQDB3k",
     "title": "Charm",
-    "streams": 222970336
+    "streams": 223089767
    },
    {
     "id": "0SjQBdIddPvKSWxr8vk6QX",
     "title": "Dumebi",
-    "streams": 204974011
+    "streams": 205038242
    },
    {
     "id": "6NOrpcicPUh2eaj8bAD44u",
     "title": "Baby (Is it a Crime)",
-    "streams": 128037872
+    "streams": 128144896
    }
   ],
   "totals": {
@@ -452,7 +453,8 @@
    "2026-12-21": 7055999607,
    "2026-12-22": 7060809001,
    "2026-12-25": 7075024382,
-   "2026-12-26": 7079598307
+   "2026-12-26": 7079598307,
+   "2026-12-27": 7084168290
   }
  },
  "seyi-vibez": {
@@ -630,23 +632,24 @@
  },
  "bnxn": {
   "spotify": "3zaDigUwjHvjOkSn0NDf9x",
-  "updated": "2026-12-23",
-  "total": 2353741819,
+  "updated": "2026-12-27",
+  "total": 2365391061,
   "songs": [
    {
     "id": "4Gasn91fsCefnN8zM5GjA8",
     "title": "Finesse",
-    "streams": 236736887
+    "streams": 237085600
    },
    {
     "id": "0YeUYYOh25Cn57DKTC8uS4",
     "title": "GWAGWALADA",
-    "streams": 111514759
+    "streams": 111822117
    }
   ],
   "totals": {
    "2026-12-19": 2340959149,
-   "2026-12-23": 2353741819
+   "2026-12-23": 2353741819,
+   "2026-12-27": 2365391061
   }
  },
  "olamide": {
@@ -912,28 +915,28 @@
  },
  "burna-boy": {
   "spotify": "3wcj11K77LjEY1PkEazffa",
-  "updated": "2026-12-26",
-  "total": 11526419261,
+  "updated": "2026-12-27",
+  "total": 11532385733,
   "songs": [
    {
     "id": "6KFWubocLBhrLs31RpEdR9",
     "title": "Location (feat. Burna Boy)",
-    "streams": 754045425
+    "streams": 754207545
    },
    {
     "id": "0kosUz0jePvjiz4ctmR6wL",
     "title": "Dai Dai",
-    "streams": 640760260
+    "streams": 642162289
    },
    {
     "id": "4LPNkxES0zCGn6S2Y1vmJN",
     "title": "Last Last",
-    "streams": 633013665
+    "streams": 633218666
    },
    {
     "id": "1zIk8RJEKGvoH4FioFnGyJ",
     "title": "On the Low",
-    "streams": 451899352
+    "streams": 452148016
    },
    {
     "id": "4QPEwDdOMhY7rNS05mTyMR",
@@ -948,93 +951,94 @@
    {
     "id": "4N7AXHRMQYh9GHQd5hE6NP",
     "title": "For My Hand (feat. Ed Sheeran)",
-    "streams": 393894685
+    "streams": 393978795
    },
    {
     "id": "0WsC4ETIXyiHDMXRaPMvKe",
     "title": "wgft (feat. Burna Boy)",
-    "streams": 358386034
+    "streams": 358764444
    },
    {
     "id": "2lEl1iNGpz9r2B7R5BqXSD",
     "title": "Ye",
-    "streams": 351249017
+    "streams": 351396144
    },
    {
     "id": "4RoKNqyZ9622tcAeNPNv5k",
     "title": "City Boys",
-    "streams": 301731673
+    "streams": 301849110
    },
    {
     "id": "1PlYxNrefqOBvk52umixt9",
     "title": "Gbona",
-    "streams": 300220271
+    "streams": 300314119
    },
    {
     "id": "6xX6zmaXeKzB4u9TiM1XgU",
     "title": "WE PRAY",
-    "streams": 268896636
+    "streams": 269007322
    },
    {
     "id": "3PEkfP69a7aMMb8yI7PD88",
     "title": "It's Plenty",
-    "streams": 227087103
+    "streams": 227199465
    },
    {
     "id": "0AoBY2Y3qs6dtGgOD6c91N",
     "title": "Alone",
-    "streams": 225510649
+    "streams": 225618236
    },
    {
     "id": "2KoHxhRyWxJzA0VafWd5Nk",
     "title": "My Oasis (feat. Burna Boy)",
-    "streams": 214750916
+    "streams": 214777692
    },
    {
     "id": "2tB9OFgAHjAds3cqquLlvp",
     "title": "Loved By You (feat. Burna Boy)",
-    "streams": 160742728
+    "streams": 160785271
    },
    {
     "id": "51mLQ3w7yR7vjdSTFLWaY5",
     "title": "Ginger (feat. Burna Boy)",
-    "streams": 143230946
+    "streams": 143293199
    },
    {
     "id": "0JoEdvXnroF2eVAaErd945",
     "title": "Anybody",
-    "streams": 129541863
+    "streams": 129602217
    },
    {
     "id": "3qvZW1bLvAsJIUhYcuvf4F",
     "title": "Real Life (feat. Stormzy)",
-    "streams": 123856535
+    "streams": 123913300
    },
    {
     "id": "6RvYoPlvBr8aevCvzjRpoa",
     "title": "Gum Body (feat. Jorja Smith)",
-    "streams": 112279626
+    "streams": 112310597
    },
    {
     "id": "4Lk9PYDhAucTZMyccvt66Z",
     "title": "Tested, Approved & Trusted",
-    "streams": 107949872
+    "streams": 108011404
    },
    {
     "id": "0gEWqO7DPGx1DXNSfk6te3",
     "title": "Play Play (feat. Burna Boy)",
-    "streams": 106245930
+    "streams": 106265665
    },
    {
     "id": "4k4pdUWX8632g7yByxC3rS",
     "title": "Sungba (feat. Burna Boy) - Remix",
-    "streams": 105436850
+    "streams": 105485988
    }
   ],
   "totals": {
    "2026-12-22": 11502045387,
    "2026-12-25": 11518340802,
-   "2026-12-26": 11526419261
+   "2026-12-26": 11526419261,
+   "2026-12-27": 11532385733
   }
  }
 }

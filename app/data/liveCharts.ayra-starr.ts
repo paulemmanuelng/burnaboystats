@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-27";
+  export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
+  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -361,34 +361,34 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 4,
+            "position": 7,
             "movement": null,
             "status": "new"
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 13,
+            "position": 26,
             "movement": null,
             "status": "new"
           },
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 15,
-            "movement": -6
+            "position": 27,
+            "movement": -17
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 23,
-            "movement": -1
+            "position": 30,
+            "movement": -8
           },
           {
             "country": "BB",
             "name": "Barbados",
-            "position": 41,
-            "movement": -1
+            "position": 48,
+            "movement": -7
           },
           {
             "country": "BF",
@@ -447,12 +447,6 @@
             "movement": -7
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 44,
-            "movement": 13
-          },
-          {
             "country": "MW",
             "name": "Malawi",
             "position": 50,
@@ -463,6 +457,12 @@
             "name": "Gambia",
             "position": 52,
             "movement": -39
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 60,
+            "movement": 8
           },
           {
             "country": "GW",
@@ -684,32 +684,26 @@
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 23,
+            "position": 22,
             "movement": 0
           },
           {
             "country": "AG",
             "name": "Antigua and Barbuda",
-            "position": 57,
-            "movement": 0
-          },
-          {
-            "country": "NI",
-            "name": "Nicaragua",
-            "position": 60,
-            "movement": -18
+            "position": 56,
+            "movement": 1
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 80,
-            "movement": 10
+            "position": 78,
+            "movement": 1
           },
           {
             "country": "GH",
             "name": "Ghana",
             "position": 199,
-            "movement": -6
+            "movement": -17
           }
         ]
       },
@@ -886,8 +880,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 53,
-            "movement": -16
+            "position": 57,
+            "movement": -22
           },
           {
             "country": "BJ",
@@ -1359,9 +1353,8 @@
           {
             "country": "FJ",
             "name": "Fiji",
-            "position": 4,
-            "movement": null,
-            "status": "new"
+            "position": 7,
+            "movement": -3
           }
         ]
       }
@@ -1544,7 +1537,7 @@
             "country": "NE",
             "name": "Niger",
             "position": 48,
-            "movement": 1
+            "movement": -1
           }
         ]
       }

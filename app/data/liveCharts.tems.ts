@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-27";
+  export const liveChartsUpdated = "2026-12-28";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-27T22:22Z";
+  export const liveChartsBuiltAt = "2026-12-28T06:44Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -250,6 +250,12 @@
             "movement": 34
           },
           {
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 67,
+            "movement": 66
+          },
+          {
             "country": "KW",
             "name": "Kuwait",
             "position": 69,
@@ -299,28 +305,22 @@
             "movement": 4
           },
           {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 84,
-            "movement": 70
-          },
-          {
             "country": "BE",
             "name": "Belgium",
             "position": 86,
             "movement": 22
           },
           {
+            "country": "NZ",
+            "name": "New Zealand",
+            "position": 90,
+            "movement": 40
+          },
+          {
             "country": "NP",
             "name": "Nepal",
             "position": 97,
             "movement": -36
-          },
-          {
-            "country": "NZ",
-            "name": "New Zealand",
-            "position": 98,
-            "movement": 42
           },
           {
             "country": "LY",
@@ -334,6 +334,12 @@
             "name": "Zimbabwe",
             "position": 100,
             "movement": -1
+          },
+          {
+            "country": "AU",
+            "name": "Australia",
+            "position": 101,
+            "movement": 52
           },
           {
             "country": "BT",
@@ -353,12 +359,6 @@
             "position": 106,
             "movement": null,
             "status": "new"
-          },
-          {
-            "country": "AU",
-            "name": "Australia",
-            "position": 111,
-            "movement": 73
           },
           {
             "country": "NA",
@@ -434,17 +434,17 @@
             "movement": 2
           },
           {
+            "country": "NL",
+            "name": "Netherlands",
+            "position": 132,
+            "movement": null,
+            "status": "new"
+          },
+          {
             "country": "TM",
             "name": "Turkmenistan",
             "position": 134,
             "movement": -109
-          },
-          {
-            "country": "NL",
-            "name": "Netherlands",
-            "position": 142,
-            "movement": null,
-            "status": "new"
           },
           {
             "country": "PG",
@@ -853,18 +853,10 @@
             "movement": 0
           },
           {
-            "country": "BG",
-            "name": "Bulgaria",
-            "position": 7,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "UA",
-            "name": "Ukraine",
-            "position": 8,
-            "movement": null,
-            "status": "new"
+            "country": "IN",
+            "name": "India",
+            "position": 13,
+            "movement": 8
           },
           {
             "country": "SZ",
@@ -873,35 +865,58 @@
             "movement": -1
           },
           {
-            "country": "HU",
-            "name": "Hungary",
-            "position": 14,
+            "country": "BG",
+            "name": "Bulgaria",
+            "position": 20,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "IN",
-            "name": "India",
-            "position": 31,
-            "movement": -10
+            "country": "HU",
+            "name": "Hungary",
+            "position": 27,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "UA",
+            "name": "Ukraine",
+            "position": 30,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "RO",
+            "name": "Romania",
+            "position": 32,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 46,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "UZ",
             "name": "Uzbekistan",
-            "position": 39,
-            "movement": -19
+            "position": 46,
+            "movement": -18
           },
           {
             "country": "KG",
             "name": "Kyrgyzstan",
-            "position": 52,
-            "movement": -35
+            "position": 57,
+            "movement": -34
           },
           {
             "country": "BE",
             "name": "Belgium",
-            "position": 64,
-            "movement": 83
+            "position": 173,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -950,16 +965,16 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "US",
+            "name": "United States",
+            "position": 17,
+            "movement": 30
+          },
+          {
             "country": "BM",
             "name": "Bermuda",
             "position": 19,
             "movement": 68
-          },
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 22,
-            "movement": 48
           },
           {
             "country": "BS",
@@ -1067,6 +1082,19 @@
             "name": "Guyana",
             "position": 191,
             "movement": -69
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 6,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -1297,16 +1325,16 @@
             "movement": 66
           },
           {
+            "country": "US",
+            "name": "United States",
+            "position": 141,
+            "movement": 22
+          },
+          {
             "country": "LR",
             "name": "Liberia",
             "position": 149,
             "movement": 0
-          },
-          {
-            "country": "US",
-            "name": "United States",
-            "position": 149,
-            "movement": 49
           },
           {
             "country": "UG",
@@ -1324,8 +1352,8 @@
           {
             "country": "BM",
             "name": "Bermuda",
-            "position": 13,
-            "movement": -9
+            "position": 15,
+            "movement": -7
           }
         ]
       },
@@ -1362,37 +1390,6 @@
     "title": "Me & U",
     "platforms": [
       {
-        "platform": "iTunes",
-        "numberOnes": 1,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 1,
-            "movement": 1
-          },
-          {
-            "country": "MU",
-            "name": "Mauritius",
-            "position": 32,
-            "movement": -11
-          },
-          {
-            "country": "PT",
-            "name": "Portugal",
-            "position": 74,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 88,
-            "movement": -14
-          }
-        ]
-      },
-      {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
@@ -1415,6 +1412,30 @@
             "position": 192,
             "movement": null,
             "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 1,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 1,
+            "movement": 1
+          },
+          {
+            "country": "MU",
+            "name": "Mauritius",
+            "position": 34,
+            "movement": -13
+          },
+          {
+            "country": "NA",
+            "name": "Namibia",
+            "position": 95,
+            "movement": -12
           }
         ]
       },
@@ -1517,10 +1538,17 @@
             "movement": -1
           },
           {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 94,
+            "movement": null,
+            "status": "new"
+          },
+          {
             "country": "GH",
             "name": "Ghana",
-            "position": 194,
-            "movement": -7
+            "position": 193,
+            "movement": -16
           }
         ]
       },
@@ -1673,7 +1701,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 77,
-            "movement": -22
+            "movement": 0
           }
         ]
       }
@@ -1702,6 +1730,48 @@
     "kind": "song",
     "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/aeeee8ad4c59f8b6440d19006f0f06e7/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "I THINK YOU'RE SPECIAL",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 29,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-28",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/67541e55a567744d91f140a7d5bc1727/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Looku Looku",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 58,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-28",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/8bdc17b8c3975562fbbb659adbfb1fac/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Damages",
