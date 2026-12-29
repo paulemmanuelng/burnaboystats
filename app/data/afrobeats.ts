@@ -908,8 +908,8 @@ export const AFROBEATS_VERIFIED_ON_42 = "2026-12-23";
 /** Rema, re-read 29 Dec 2026 against AFP/Audiogest's November 2026 monthly award
  *  card (Audiogest's own Instagram post of 29 Dec 2026, "Galardões de Ouro de
  *  Novembro", slide 7 of 14, read from Paul's screenshot): "Charm / Rema /
- *  Universal" at Gold, one new Portuguese plaque (89 -> 90). The other thirteen
- *  slides were not read. docs/sweeps/rema-certifications-v1.md, "29 Dec 2026". */
+ *  Universal" at Gold, one new Portuguese plaque (89 -> 90). Paul read the other
+ *  thirteen slides the same day: no other Board artist is on them. docs/sweeps/rema-certifications-v1.md, "29 Dec 2026". */
 export const AFROBEATS_VERIFIED_ON_43 = "2026-12-29";
 
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
