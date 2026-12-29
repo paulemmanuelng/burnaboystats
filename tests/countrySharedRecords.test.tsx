@@ -480,7 +480,7 @@ describe("every board: one record, counted once — and only one", () => {
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
       // PT, 18 Dec 2026: + one Platinum and one Gold, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026: on both, none shared.
-      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle), shared: 1, plaques: 27 + 3 + 3 + 2 },
+      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle, units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle, shared: 1, plaques: 27 + 3 + 3 + 2 + 1 }, // 29 Dec 2026: + Rema's "Charm" Gold (AFP's November 2026 card)
       // Poland joins with its first shared record: "SAD GIRLZ LUV MONEY" Gold (ZPAV, 5 July 2023), read on 23 Dec 2026.
       PL: { lines: 1_905_000 + 2 * sadGirlz.PL, units: 1_905_000 + sadGirlz.PL, shared: 1, plaques: 9 + 1 },
     });
@@ -666,7 +666,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // abroad, all the five new artists': seven in the UK, four in the United States,
     // three in New Zealand, two in France, and one each in Canada, Denmark, Greece,
     // Spain, Australia and Poland; and one of Burna Boy's, "Dai Dai" in South Africa.
-    expect(hub).toBe(1_276 + 47 + 22 + 1);
+    // 1,347 since 29 Dec 2026: + Rema's "Charm" in Portugal, Gold (AFP's November 2026 card).
+    expect(hub).toBe(1_276 + 47 + 22 + 1 + 1);
+    expect(hub).not.toBe(1_346);
     expect(hub).not.toBe(1_345);
     expect(hub).not.toBe(1_272);
     expect(hub).not.toBe(1_270);

@@ -289,8 +289,11 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // Nigerian ones on five boards that were here (BNXN two; Ruger, Kizz Daniel,
     // Seyi Vibez and Victony one each).
     const ADDED_23_DEC = 89 + 6;
+    // + 1 on 29 Dec 2026: Rema's "Charm" 🇵🇹 Gold, on AFP's November 2026 monthly
+    // award card (docs/sweeps/rema-certifications-v1.md).
+    const ADDED_29_DEC = 1;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC + ADDED_29_DEC,
     );
   });
 

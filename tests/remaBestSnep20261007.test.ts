@@ -88,11 +88,13 @@ describe("Rema: \"Best\" FR 30 (SNEP week 40, read 7 Oct 2026)", () => {
     // AFROBEATS_VERIFIED_ON_33), again; and IFPI Danmark's register, read 25
     // Nov 2026 ("Calm Down" 🇩🇰 2× Platinum, AFROBEATS_VERIFIED_ON_34); and
     // CFC's list for Central America, read 17 Dec 2026 ("Bubalu" Platinum,
-    // AFROBEATS_VERIFIED_ON_39), past the 16 Dec edit too.
+    // AFROBEATS_VERIFIED_ON_39), past the 16 Dec edit too; and AFP's November 2026
+    // card, read 29 Dec 2026 ("Charm" 🇵🇹 Gold, AFROBEATS_VERIFIED_ON_43).
     expect(chartPageStamp({ slug: "rema", verifiedOn: "2026-09-25" })).toBe("2026-12-23");
-    expect(rema.verifiedOn).toBe("2026-12-17");
-    // The TurnTable refresh of 18 Dec 2026 (his "Best" NG No. 80) dated it past that, and the Board research of 23 Dec 2026 again.
-    expect(chartPageStamp(rema)).toBe("2026-12-23");
+    expect(rema.verifiedOn).toBe("2026-12-29");
+    // The TurnTable refresh of 18 Dec 2026 (his "Best" NG No. 80) dated it past that, and the Board research of 23 Dec 2026 again;
+    // AFP's November 2026 card, read 29 Dec 2026, moved verifiedOn past the edit, so the pages take that read's day.
+    expect(chartPageStamp(rema)).toBe("2026-12-29");
   });
 
   it("negative control: the lines that shipped before the read are gone", () => {

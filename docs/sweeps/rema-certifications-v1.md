@@ -2,7 +2,10 @@
 
 **Method:** identical to burnaboystats.com — a certification counts when it appears in the issuing body's own records; **one plaque per title per country at its current tier** (a 5× Platinum is one plaque, not five); lead **and** featured artist credits both count, writer/producer-only credits do not. Registers that publish every tier step (Music Canada, BVMI, IFPI Switzerland, IFPI Danmark, FIMI, Promusicae, Ultratop, Pro-Música Brasil, AMPROFON, SNEP, NVPI, ZPAV, IFPI Norge, IFPI Greece) were collapsed to the highest tier per title per country. Wikipedia and fan lists were used only as candidate hints — the register is the truth. First body-side sweep **15 Aug 2026**; **gap sweep 16 Aug 2026** adding the national registers never queried in pass one plus a full TurnTable archive read. ✓ = personally read in the issuing body's own database; **⚠** = the register row was read but its credit line names only the lead artist (see verification notes); **▲** = read in an archived capture of the register itself, not in its currently-displayed rows (see the TurnTable note).
 
-## Total: **89 certifications** across **25 countries**
+## Total: **90 certifications** across **25 countries**
+
+> **29 Dec 2026 — AFP/Audiogest (Portugal) — one new plaque** (89 → **90**; Portugal was already his, so countries stay **25**).
+> ***Charm* — 🇵🇹 Gold ✓.** AFP's November 2026 monthly award card, on Audiogest's own Instagram account ("A AUDIOGEST apresenta os Galardões de Ouro de Novembro!", posted 29 Dec 2026, slide 7 of 14), read from Paul's screenshot: `Charm / Rema / Universal` under a gold disc. Lead single; Charm 3 → 4 plaques.
 
 > **17 Dec 2026 — CFC (Central America) — one new plaque, a new market** (88 → **89**, 24 → **25** countries; `docs/sweeps/targeted-sweep-2026-12-17.md`).
 > ***Bubalu* (Feid & Rema) — 🌎 Platinum ✓.** CFC's own list, "CFC a mayo 2026.pdf" on cfc-musica.com/certificaciones-1, read in full on 17 Dec 2026: `Feid & Rema | Bubalu | UNIVERSAL MUSIC GROUP | SINGLE TRACK | USUM72312321 | PLATINO | 14/08/2024`. CFC certifies Central America as one territory (Costa Rica, El Salvador, Guatemala, Panama, Honduras, Nicaragua and Belize), so it is one market here and counts once. **This file had struck the plaque** on the ground that no certifying body exists for the territory. That was wrong: the body exists and publishes its awards. Paul sent the list. Levels are in streams, with no ratio published, and are converted at 100 streams to a unit (§), as Mexico's and Sweden's are: 70,000 units on /compare.
@@ -91,7 +94,7 @@
 |---|---|
 | Calm Down (2022) | 🇵🇹 9× Platinum ✓ · 🇦🇺 8× Platinum ✓ · 🇺🇸 5× Platinum ✓ · 🇳🇿 5× Platinum ✓ *(4× → 5×, 18 Nov 2026: RMNZ `Plat x5`, 2026-10-29)* · 🇨🇭 4× Platinum ✓ · 🇪🇸 4× Platinum ✓ · 🇮🇹 3× Platinum ✓ · 🇬🇧 3× Platinum ✓ · 🇧🇪 2× Platinum ✓ · 🇳🇬 2× Platinum ✓ · 🇩🇰 2× Platinum ✓ *(Platinum → 2×, 25 Nov 2026: IFPI Danmark `2xPlatin`, 19.11.2026)* · 🇫🇷 Diamond ✓ · 🇨🇦 Diamond ✓ · 🇧🇷 Diamond ✓ · 🇵🇱 Diamond ✓ *(now verified)* · 🇩🇪 Platinum ✓ · 🇬🇷 Platinum ✓ · 🇳🇴 Platinum ✓ *(now verified)* · 🇸🇰 Platinový ✓ *(new, 23 Sep — wk 31/2023)* · 🇦🇹 Gold ✓ · 🇳🇱 Gold ✓ · 🇨🇿 Zlatý ✓ *(new, 23 Sep — wk 31/2023)* — **22** |
 | Soundgasm (2021) | 🇫🇷 Platinum ✓ · 🇨🇭 Gold ✓ · 🇳🇱 Gold ✓ · 🇳🇬 Gold ✓▲ *(reinstated)* · 🇬🇧 Silver ✓ · 🇵🇹 Gold ✓ᴱ *(new, 23 Nov 2026: Audiogest's emailed reply to a fan, "Soundgasm" – Gold (June 20, 2021), the date as printed)* — **6** |
-| Charm (2023) | 🇳🇬 3× Platinum ✓ *(Wikipedia says 2×)* · 🇫🇷 Platinum ✓ · 🇬🇧 Silver ✓ — **3** |
+| Charm (2023) | 🇳🇬 3× Platinum ✓ *(Wikipedia says 2×)* · 🇫🇷 Platinum ✓ · 🇬🇧 Silver ✓ · 🇵🇹 Gold ✓ *(new, 29 Dec 2026: AFP's November 2026 card)* — **4** |
 | Dumebi (2019) | 🇫🇷 Platinum ✓ · 🇨🇭 Gold ✓ · 🇬🇧 Silver ✓ — **3** |
 | Soweto (w/ Victony, Tempoe & Don Toliver) (2023) | 🇳🇬 3× Platinum ✓ · 🇬🇧 Gold ✓ — **2** *(the 🇪🇸 Gold was REMOVED — see removals)* |
 | Bubalu (w/ Feid) (2023) | 🇨🇴 **Diamante** ✓ *(new, 27 Aug)* · 🇺🇸 2× Platinum (Latin) ✓ · 🇪🇸 Platinum ✓ · 🌎 Central America Platinum ✓ *(14.08.2024; CFC's own list, read 17 Dec 2026)* — **4** |
@@ -124,7 +127,7 @@
 | Now I Know (2022) *(new)* | 🇳🇬 Silver ✓▲ — **1** |
 | Time N Affection (w/ Chris Brown) (2023) *(new)* | 🇳🇬 Silver ✓▲ — **1** |
 
-*Lead singles subtotal: 22 + 6 + 3 + 3 + 2 + 3 + 2 = 41, plus 27 single-entry rows = **68*** ✓ (Soundgasm 5 → 6 on 23 Nov 2026)
+*Lead singles subtotal: 22 + 6 + 4 + 3 + 2 + 3 + 2 = 42, plus 27 single-entry rows = **69*** ✓ (Soundgasm 5 → 6 on 23 Nov 2026; Charm 3 → 4 on 29 Dec 2026)
 
 ### Featured appearances — 13
 | song | certifications |
@@ -146,10 +149,10 @@
 ### Tier split (arithmetic check)
 - **Diamond 5** — Calm Down 🇫🇷 🇨🇦 🇧🇷 🇵🇱 · Bubalu 🇨🇴
 - **Platinum tiers 44** — Calm Down ×15 (PT, AU, US, CH, ES, NZ, IT, UK, BE, NG, DE, DK, GR, NO, **SK**) · Rave & Roses ×4 (CA, CH, FR, PL) · Rave & Roses Ultra ×1 (BR) · Charm ×2 (NG, FR) · Bubalu ×3 (US, ES, Central America) · one each for Soundgasm (FR), Dumebi (FR), Soweto (NG) = 3 · **15** single-country platinum rows: Ozeba, Fun, Benin Boys, HeHeHe, Baby (Is It a Crime), DND, Holiday, 44, Bout U, Azaman, Yayo (11 lead) + Fi Kan We Kan, Favourite Girl, Who's Dat Girl, Won Da Mo (4 featured) · Secondhand 🇨🇦 (featured, 25 Sep 2026) 1 → 15+4+1+2+3+3+15+1 = **44**
-- **Gold 27** — Calm Down (AT, NL, **CZ**) 3 · Rave & Roses Ultra (US) 1 · Soundgasm (CH, NL, **NG**, and PT since 23 Nov 2026) 4 · Dumebi (CH) 1 · Soweto (UK) 1 · **Baby (Is It a Crime) (ZA) 1** · lead single-country golds: Trouble Maker 🇳🇬, Corny 🇫🇷, Fame – A COLORS ENCORE 🇧🇷, **Ginger Me 🇳🇬, HEIS 🇳🇬, War Machine 🇳🇬, Kelebu 🇳🇬, March Am 🇳🇬, Reason You 🇳🇬, Red Potion 🇳🇬, Smooth Criminal 🇳🇬** = 11 · featured golds: **Secondhand 🇵🇹 🇦🇺**, Toxic 🇫🇷, **Compromise 🇳🇬, Lalala 🇳🇬** = 5 → 3+1+4+1+1+1+11+5 = **27**
+- **Gold 28** — Calm Down (AT, NL, **CZ**) 3 · Rave & Roses Ultra (US) 1 · Soundgasm (CH, NL, **NG**, and PT since 23 Nov 2026) 4 · Charm (PT, since 29 Dec 2026) 1 · Dumebi (CH) 1 · Soweto (UK) 1 · **Baby (Is It a Crime) (ZA) 1** · lead single-country golds: Trouble Maker 🇳🇬, Corny 🇫🇷, Fame – A COLORS ENCORE 🇧🇷, **Ginger Me 🇳🇬, HEIS 🇳🇬, War Machine 🇳🇬, Kelebu 🇳🇬, March Am 🇳🇬, Reason You 🇳🇬, Red Potion 🇳🇬, Smooth Criminal 🇳🇬** = 11 · featured golds: **Secondhand 🇵🇹 🇦🇺**, Toxic 🇫🇷, **Compromise 🇳🇬, Lalala 🇳🇬** = 5 → 3+1+4+1+1+1+11+5 = **27**
 - **Silver 13** — 🇬🇧 ×4: Rave & Roses, Soundgasm, Charm, Dumebi · 🇳🇬 ×9: Bounce, Don't Leave, Egungun, Hov, Now I Know, Time N Affection (lead, 6) + Dimension, Mukulu, Too Correct (featured, 3) → **13**
 
-5 + 44 + 27 + 13 = **89** ✓ · Sections: 7 albums + 69 lead + 13 featured = **89** ✓
+5 + 44 + 28 + 13 = **90** ✓ · Sections: 7 albums + 70 lead + 13 featured = **90** ✓
 
 > Two rows landed after this decomposition was first written and are included
 > above: **Colombia — Diamond** (added 26 Aug, taking Diamond 4 → 5 and lead
@@ -184,7 +187,7 @@
 
 This section exists because fan trackers and the site count different things, and the difference is arithmetic rather than disagreement about facts.
 
-- **Plaque convention (this file, and burnaboystats.com):** one plaque per title per country, at its **current highest tier**. Rema = **89**.
+- **Plaque convention (this file, and burnaboystats.com):** one plaque per title per country, at its **current highest tier**. Rema = **90**.
 - **Award-event convention (most fan trackers):** every separate dated announcement the register published — Gold, then Platinum, then 2×, then Diamond all count individually. Rema = **at least 132**.
 
 ### Where the events are documented
@@ -215,12 +218,12 @@ This section exists because fan trackers and the site count different things, an
 ```
  45 plaques with events counted this pass ....................  70 announcements
   5 plaques with pass-one ladders described ..................  ≥23 announcements
- 39 remaining plaques, no step history recorded (≥1 each) ....  ≥39 announcements
+ 40 remaining plaques, no step history recorded (≥1 each) ....  ≥40 announcements
  ---                                                            ---
- 89 plaques                                                     ≥132 announcements
+ 90 plaques                                                     ≥133 announcements
 ```
 
-45 + 5 + 39 = **89** ✓ · 70 + 23 + 39 = **132** ✓ *(87 and 129 until 23 Nov 2026, when Audiogest's emailed reply added Soundgasm's Portuguese Gold, a single step with no ladder shown; 130 until 25 Nov 2026, when IFPI Danmark's 2xPlatin added a step to Calm Down's Danish ladder; 88 and 131 until 17 Dec 2026, when CFC's list added Bubalu's Central American Platinum, a single row.)*
+45 + 5 + 40 = **90** ✓ · 70 + 23 + 40 = **133** ✓ *(87 and 129 until 23 Nov 2026, when Audiogest's emailed reply added Soundgasm's Portuguese Gold, a single step with no ladder shown; 130 until 25 Nov 2026, when IFPI Danmark's 2xPlatin added a step to Calm Down's Danish ladder; 88 and 131 until 17 Dec 2026, when CFC's list added Bubalu's Central American Platinum, a single row; 89 and 132 until 29 Dec 2026, when AFP's November 2026 card added Charm's Portuguese Gold, a single step.)*
 
 > The Colombian Diamond and the reinstated *Secondhand* 🇵🇹 Gold both sit in the
 > no-step-history bucket: neither register publishes the ladder behind them, so
