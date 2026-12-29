@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-28";
+  export const liveChartsUpdated = "2026-12-29";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-28T22:33Z";
+  export const liveChartsBuiltAt = "2026-12-29T07:14Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -118,8 +118,8 @@
           {
             "country": "UK",
             "name": "United Kingdom",
-            "position": 82,
-            "movement": 7
+            "position": 84,
+            "movement": -4
           },
           {
             "country": "CI",
@@ -198,8 +198,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 78,
-            "movement": -6
+            "position": 95,
+            "movement": -23
           }
         ]
       }
@@ -308,8 +308,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 90,
-            "movement": -87
+            "position": 152,
+            "movement": -141
           }
         ]
       }
@@ -344,16 +344,16 @@
             "movement": 16
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 24,
-            "movement": 6
-          },
-          {
             "country": "LR",
             "name": "Liberia",
             "position": 28,
             "movement": 0
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 33,
+            "movement": -14
           },
           {
             "country": "GM",
@@ -400,8 +400,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 177,
-            "movement": -26
+            "position": 185,
+            "movement": -19
           }
         ]
       },
@@ -584,8 +584,8 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 40,
-            "movement": -18
+            "position": 50,
+            "movement": -20
           }
         ]
       },
@@ -1635,6 +1635,38 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/c8ebad7f5af3f521ca579199d9e05150/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "99",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 108,
+            "movement": 61
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 162,
+            "movement": -138
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "SHAOLIN",
     "platforms": [
       {
@@ -1657,7 +1689,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 43,
+            "position": 86,
             "movement": null,
             "status": "new"
           }
@@ -1667,39 +1699,6 @@
     "kind": "song",
     "firstSeen": "2026-12-28",
     "cover": "https://cdn-images.dzcdn.net/images/cover/f578b642911f7e27defd3bf63d37d9cb/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "99",
-    "platforms": [
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 108,
-            "movement": 61
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 103,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "NSNV",
@@ -1755,8 +1754,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 20,
-            "movement": -5
+            "position": 35,
+            "movement": -21
           }
         ]
       }
@@ -1856,8 +1855,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 61,
-            "movement": -26
+            "position": 68,
+            "movement": -21
           }
         ]
       }
@@ -1876,8 +1875,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 62,
-            "movement": -26
+            "position": 69,
+            "movement": -21
           }
         ]
       }
@@ -1984,26 +1983,6 @@
     ],
     "kind": "album",
     "firstSeen": "2026-01-01"
-  },
-  {
-    "title": "Children of Africa - EP",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 134,
-            "movement": -8
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-22",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f578b642911f7e27defd3bf63d37d9cb/500x500-000000-80-0-0.jpg"
   }
 ];
   

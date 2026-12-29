@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-28";
+  export const liveChartsUpdated = "2026-12-29";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-28T22:32Z";
+  export const liveChartsBuiltAt = "2026-12-29T07:14Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -142,6 +142,13 @@
             "name": "Saudi Arabia",
             "position": 181,
             "movement": -32
+          },
+          {
+            "country": "CA",
+            "name": "Canada",
+            "position": 186,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "MG",
@@ -250,8 +257,15 @@
           {
             "country": "BH",
             "name": "Bahrain",
-            "position": 9,
-            "movement": -1
+            "position": 11,
+            "movement": -3
+          },
+          {
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 148,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -268,12 +282,6 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 4,
-            "movement": 0
-          },
-          {
             "country": "KE",
             "name": "Kenya",
             "position": 4,
@@ -284,6 +292,12 @@
             "name": "Uganda",
             "position": 7,
             "movement": -2
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 8,
+            "movement": -5
           },
           {
             "country": "NE",
@@ -608,13 +622,6 @@
             "movement": 1
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 46,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "SL",
             "name": "Sierra Leone",
             "position": 52,
@@ -643,6 +650,13 @@
             "name": "Oman",
             "position": 73,
             "movement": 15
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 74,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "TZ",
@@ -809,20 +823,20 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 68,
-            "movement": -1
+            "position": 67,
+            "movement": 0
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 78,
+            "position": 77,
             "movement": 1
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 118,
-            "movement": -5
+            "position": 106,
+            "movement": 6
           }
         ]
       },
@@ -875,16 +889,16 @@
             "movement": 22
           },
           {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 43,
+            "movement": -23
+          },
+          {
             "country": "TZ",
             "name": "Tanzania",
             "position": 51,
             "movement": 13
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 54,
-            "movement": -43
           },
           {
             "country": "MW",
@@ -1086,8 +1100,8 @@
           {
             "country": "KY",
             "name": "Cayman Islands",
-            "position": 26,
-            "movement": -2
+            "position": 29,
+            "movement": -3
           }
         ]
       }
@@ -1287,8 +1301,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 77,
-            "movement": -4
+            "position": 92,
+            "movement": -21
           }
         ]
       }
@@ -1311,16 +1325,16 @@
             "movement": 0
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 29,
-            "movement": -11
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 32,
             "movement": 0
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 34,
+            "movement": -4
           },
           {
             "country": "GM",
@@ -1412,8 +1426,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 67,
-            "movement": -44
+            "position": 68,
+            "movement": -32
           },
           {
             "country": "GH",
@@ -1466,8 +1480,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 127,
-            "movement": -8
+            "position": 197,
+            "movement": -76
           }
         ]
       }
@@ -1647,8 +1661,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 7,
-            "movement": -6
+            "position": 22,
+            "movement": -21
           }
         ]
       }
@@ -1745,6 +1759,76 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/9be0538ebbb9c6fd3dcb74844e7e2e2a/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Essence",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 8,
+            "movement": 0
+          },
+          {
+            "country": "DM",
+            "name": "Dominica",
+            "position": 17,
+            "movement": 0
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 89,
+            "movement": 2
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 199,
+            "movement": -6
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 34,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 170,
+            "movement": -12
+          }
+        ]
+      },
+      {
+        "platform": "YouTube",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 84,
+            "movement": null,
+            "status": "re"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Feel Alright",
     "platforms": [
       {
@@ -1804,7 +1888,7 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 7,
+            "position": 13,
             "movement": null,
             "status": "new"
           }
@@ -1866,64 +1950,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/f830d11dfb6ee3025b93e60a0e15f075/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Essence",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SB",
-            "name": "Solomon Islands",
-            "position": 34,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 170,
-            "movement": -12
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 8,
-            "movement": 0
-          },
-          {
-            "country": "DM",
-            "name": "Dominica",
-            "position": 17,
-            "movement": 0
-          }
-        ]
-      },
-      {
-        "platform": "YouTube",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 84,
-            "movement": null,
-            "status": "re"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Jam",
     "platforms": [
       {
@@ -1933,7 +1959,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 28,
+            "position": 37,
             "movement": 6
           },
           {
@@ -1984,8 +2010,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 56,
-            "movement": -46
+            "position": 72,
+            "movement": -56
           },
           {
             "country": "NG",
@@ -2085,8 +2111,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 50,
-            "movement": -1
+            "position": 49,
+            "movement": 0
           },
           {
             "country": "GD",
@@ -2098,13 +2124,13 @@
             "country": "UG",
             "name": "Uganda",
             "position": 96,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 147,
-            "movement": 0
+            "position": 139,
+            "movement": 2
           }
         ]
       },
@@ -2165,7 +2191,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 11,
+            "position": 31,
             "movement": null,
             "status": "new"
           }
@@ -2216,8 +2242,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 76,
-            "movement": -5
+            "position": 91,
+            "movement": -21
           }
         ]
       }
@@ -2326,9 +2352,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 77,
-            "movement": null,
-            "status": "new"
+            "position": 93,
+            "movement": -78
           },
           {
             "country": "NG",
@@ -2395,27 +2420,6 @@
     "kind": "song",
     "firstSeen": "2026-12-09",
     "cover": "https://cdn-images.dzcdn.net/images/cover/a3e5df13a8fa9f76a2125b8c27dc164f/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Après Minuit",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 74,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-28",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/abc1e9a3c70d9ee2784cdefc48a3ae3b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "BROWN SKIN GIRL",
@@ -2507,8 +2511,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 102,
-            "movement": -28
+            "position": 109,
+            "movement": -21
           }
         ]
       }
@@ -2516,47 +2520,6 @@
     "kind": "song",
     "firstSeen": "2026-12-26",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cc0a536102c1afd9f9d1b4a6305af90f/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Piece of My Heart",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 138,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-28",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/23dec0c82a7bb91327d048b0019004bd/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Frames",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 142,
-            "movement": -100
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-28",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Soco",
@@ -2639,6 +2602,46 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/23b8a10d5e4139b677723fe9886b163d/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Piece of My Heart",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 195,
+            "movement": -135
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-28",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/23dec0c82a7bb91327d048b0019004bd/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Frames",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 199,
+            "movement": -135
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-28",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e4286ac8a38829b6cf5d225c311bccf7/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "SoundMan, Vol. 1",

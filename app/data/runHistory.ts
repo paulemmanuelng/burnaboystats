@@ -2261,6 +2261,18 @@
     "release": "Korin",
     "platform": "Shazam",
     "position": 91
+  },
+  {
+    "date": "2026-12-29",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 93
+  },
+  {
+    "date": "2026-12-29",
+    "release": "Korin",
+    "platform": "Shazam",
+    "position": 91
   }
 ];
   
