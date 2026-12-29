@@ -905,6 +905,13 @@ export const AFROBEATS_VERIFIED_ON_41 = "2026-12-21";
  *  BNXN's *Bling*, a register row whose credit is misprinted. */
 export const AFROBEATS_VERIFIED_ON_42 = "2026-12-23";
 
+/** Rema, re-read 29 Dec 2026 against AFP/Audiogest's November 2026 monthly award
+ *  card (Audiogest's own Instagram post of 29 Dec 2026, "Galardões de Ouro de
+ *  Novembro", slide 7 of 14, read from Paul's screenshot): "Charm / Rema /
+ *  Universal" at Gold, one new Portuguese plaque (89 -> 90). Paul read the other
+ *  thirteen slides the same day: no other Board artist is on them. docs/sweeps/rema-certifications-v1.md, "29 Dec 2026". */
+export const AFROBEATS_VERIFIED_ON_43 = "2026-12-29";
+
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
  *  Burna Boy and all nineteen board artists, every issuing body the site
@@ -2128,7 +2135,7 @@ export const afrobeatsArtists: AfroArtist[] = [
     spotifyId: "46pWGuE3dSwY3bMMXGBvVS",
     wikipedia: "https://en.wikipedia.org/wiki/Rema_(musician)",
     image: "https://i.scdn.co/image/ab6761610000e5ebe3b85a0f16eaab80965c6ef3",
-    verifiedOn: AFROBEATS_VERIFIED_ON_39,
+    verifiedOn: AFROBEATS_VERIFIED_ON_43,
     swept: true,
     // 160 → 161 on 7 Oct 2026: "Best" (Tiakola, Rema) FR 30, SNEP week 40.
     // France was already his, and it is not a No. 1, so only entries moves.
@@ -2165,7 +2172,7 @@ export const afrobeatsArtists: AfroArtist[] = [
       // new plaque; Portugal was his already. Priced at AFP's current single
       // Gold, 12,000 units.
       { title: "Soundgasm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/813c9474be279f125aba17ccd6e2cea0/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "NL", level: "Gold" }, { c: "NG", level: "Gold" }, { c: "UK", level: "Silver" }, { c: "PT", level: "Gold" }] },
-      { title: "Charm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "FR", level: "Platinum" }, { c: "UK", level: "Silver" }] },
+      { title: "Charm", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/1d4942d3e1817e9b723eceb6dae28636/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "FR", level: "Platinum" }, { c: "UK", level: "Silver" }, { c: "PT", level: "Gold" }] }, // PT: AFP's November 2026 monthly card (Audiogest's Instagram post of 29 Dec 2026, slide 7 of 14, read from Paul's screenshot) prints "Charm / Rema / Universal" at Ouro
       { title: "Dumebi", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/e01c854fc22ac6a5c685a89bd686d36d/500x500-000000-80-0-0.jpg", certs: [{ c: "FR", level: "Platinum" }, { c: "CH", level: "Gold" }, { c: "UK", level: "Silver" }] },
       { title: "Soweto", kind: "Lead singles", cover: "https://cdn-images.dzcdn.net/images/cover/a21fb655cf3e2fc8b05db68fc6eb34b1/500x500-000000-80-0-0.jpg", certs: [{ c: "NG", level: "Platinum", x: 3 }, { c: "UK", level: "Gold" }] },
       // Central America Platinum, 14 Aug 2024 — CFC's own list ("CFC a mayo
