@@ -364,6 +364,7 @@ export const temsCareer: Career = {
     bellanaij3: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
     notjustok6: ["NotJustOk", "https://notjustok.com/news/list-of-nominees-for-the-2026-headies-awards/"],
     thebeatza2: ["The Beatz Awards", "https://thebeatzawards.com/nominees-2026"],
+    net23b: ["The Net", "https://thenetng.com/burna-boy-and-davido-lead-nominations-as-net-honours-returns-for-its-7th-edition/"],
   },
   awards: [
     {
@@ -558,6 +559,7 @@ export const temsCareer: Career = {
       ceremony: "Net Honours",
       results: [
         { year: 2023, category: "Most Popular Musician (Female)", won: false, from: ["musicinaf14", "thenetng"] },
+        { year: 2023, category: "Most Searched Musician (Female)", won: false, from: ["net23b", "thenetng"] },
         { year: 2021, category: "Most Played Alternative Song", work: "Damages", won: true, from: ["thenet", "list"] },
         { year: 2022, category: "Most Popular Musician (Female)", won: false, from: ["thenet2", "list"] },
         { year: 2022, category: "Most Searched Musician (Female)", won: false, from: ["thenet2", "list"] },

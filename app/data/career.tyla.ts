@@ -304,6 +304,8 @@ export const tylaCareer: Career = {
     maj26: ["Music Awards Japan", "https://www.musicawardsjapan.com/2026/en/awards/"],
     nxt23n: ["NXT Honors (archived)", "https://web.archive.org/web/20240625204544id_/https://topchartsafrica.com/nxthonors/"],
     nxt23s: ["NXT Honors (archived)", "https://web.archive.org/web/20250624012010id_/https://topchartsafrica.com/nxt-honors-2023-statistical-report/"],
+    bima26n: ["Basadi in Music Awards", "https://basadiinmusicawards.co.za/nominees-2026/"],
+    bima26w: ["Basadi in Music Awards", "https://basadiinmusicawards.co.za/awards/bima-2026/"],
   },
   awards: [
     {
@@ -356,6 +358,7 @@ export const tylaCareer: Career = {
         { year: 2024, category: "Song with the Highest Airplay", work: "Water", won: true, from: ["sunday", "list"] },
         { year: 2026, category: "Artist of the Year", won: false, from: ["musicinaf4", "musicinaf5"] },
         { year: 2026, category: "Song of the Year", work: "Chanel", won: false, from: ["list"] },
+        { year: 2026, category: "Music Video of the Year", work: "Chanel", won: false, from: ["bima26n", "bima26w"] },
       ],
     },
     {

@@ -120,7 +120,14 @@
  *  (IRAWMA 2024 and 2025, AAEA 2025, Caribbean 2024, 4Syte 2019, GEA USA 2023);
  *  the Urban Music Awards South Africa 2025 result read in (won, on the body's
  *  own list); and the body's own pages for the AFRIMA 2026 collaboration and
- *  the Edison, and a readable copy of the NEA 2018 list. */
+ *  the Edison, and a readable copy of the NEA 2018 list.
+ *  30 Dec 2026, later: the sweep's ceremony rows. Wins at HiPipo 2022 and the
+ *  Urban Music Awards 2020, and AFRIMMA 2021's Best Live Act turned to won;
+ *  nominations at BET Hip Hop 2024, HiPipo 2023 and the Urban Music Awards
+ *  2013, 2014, 2020 and 2026; the pages for eleven nominations that had none;
+ *  GMAA 2021's award named "Global Artist of the Year" and GMA UK 2021's
+ *  "African Artiste of the Year"; and the 2025 International Artist of the Year
+ *  row moved to Urban Music Awards South Africa. */
 export const AWARDS_EDITED_ON = "2026-12-30";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
@@ -299,6 +306,12 @@ export const ceremonies: Ceremony[] = [
       { year: 2023, category: "Lyricist of the Year", won: false },
       { year: 2023, category: "Best Live Performer", won: false },
       { year: 2023, category: "Hustler of the Year", won: false },
+      // 2024, a nomination of its own at the 2024 show: OkayAfrica's report of the nominees (19 Sep
+      // 2024),
+      // https://www.okayafrica.com/burna-boy-maglera-doe-boy-odumodublvck-blxckie-nominated-for-bet-hip-hop-awards-2024/134266;
+      // Uproxx's list of the winners (15 Oct 2024; Missy Elliott won),
+      // https://uproxx.com/music/bet-hip-hop-awards-2024-winners-list/. Read 30 Dec 2026.
+      { year: 2024, category: "Best Live Performer", won: false },
     ],
   },
   {
@@ -589,7 +602,11 @@ export const ceremonies: Ceremony[] = [
       // https://musicinafrica.net/magazine/afrima-2026-all-winners/ (he "shared the Best African
       // Collaboration award" with Shallipopi). Read 30 Dec 2026.
       { year: 2026, category: "Best African Collaboration", work: "Laho II (Shallipopi & Burna Boy)", won: true },
-      // His other nominations of the same night.
+      // His other nominations of the same night: AFRIMA's own release of the winners,
+      // https://afrima.org/2026/01/21/9th-afrima-rema-beats-davido-burna-boy-tyla-dj-maphorisa-amr-diab-shallipopi-to-win-artiste-of-the-year/;
+      // NotJustOk's list of the nominees,
+      // https://notjustok.com/news/afrima-2025-burna-boy-davido-shallipopi-lead-nominees-list-full-list-of-nominees/.
+      // Read 30 Dec 2026.
       { year: 2026, category: "Artiste of the Year", won: false },
       { year: 2026, category: "Best Male Artiste in Western Africa", work: "Update", won: false },
       { year: 2026, category: "Best African Artiste, Duo or Group in African Pop", work: "Change Your Mind (ft. Shaboozey)", won: false },
@@ -757,6 +774,9 @@ export const ceremonies: Ceremony[] = [
       // Asake won it: Music In Africa and NotJustOk, both the full winners list of 19 Nov 2022.
       // It stood here as a win until 23 Dec 2026. Read 22 Dec 2026.
       { year: 2022, category: "Artist of the Year", won: false },
+      // 2020: Music In Africa,
+      // https://musicinafrica.net/magazine/african-muzik-magazine-awards-2020-all-winners/.
+      // Read 30 Dec 2026.
       { year: 2020, category: "Best Male West Africa", won: false },
       { year: 2020, category: "Artiste of the Year", won: false },
       { year: 2020, category: "Best Live Act", won: false },
@@ -769,9 +789,13 @@ export const ceremonies: Ceremony[] = [
       // 2021: Music In Africa,
       // https://musicinafrica.net/magazine/african-muzik-magazine-awards-2021-all-winners/;
       // NotJustOk, https://notjustok.com/news/wizkid-bags-three-awards-at-2021-afrimma/. Read 22 Dec
-      // 2026.
+      // 2026. Best Live Act is a win, logged as a loss until 30 Dec 2026: AFRIMMA's own list of its
+      // 2021 winners (the page is gone from the live site; saved copy,
+      // https://web.archive.org/web/20250207182301/https://afrimma.com/afrimma-2021-winners/) reads
+      // "Best Live Act – Burnaboy (Nigeria)". Music In Africa sets Fally Ipupa in bold in the category.
+      // Read 30 Dec 2026.
       { year: 2021, category: "Artist of the Year", won: false },
-      { year: 2021, category: "Best Live Act", won: false },
+      { year: 2021, category: "Best Live Act", won: true },
       { year: 2021, category: "Best Male West Africa", won: false },
       { year: 2021, category: "Crossing Boundaries with Music Award", won: false },
       { year: 2021, category: "Best Collaboration", work: "Yaba Buluku (Remix) (DJ Tárico & Burna Boy ft. Preck & Nelson Tivane)", won: false },
@@ -929,7 +953,12 @@ export const ceremonies: Ceremony[] = [
       // https://www.adomonline.com/?p=1710600; Ghana Music Awards UK (the body's own list of
       // winners), https://gmauk.co.uk/winners-2019/. Read 22 Dec 2026.
       { year: 2019, date: "2019-10-05", category: "African Artiste of the Year", won: true },
-      { year: 2021, category: "African Artist of the Year", won: false },
+      // 2021: Music In Africa's list of the nominees,
+      // https://musicinafrica.net/magazine/ghana-music-awards-uk-unveil-2021-nominees/; the body's own
+      // list of the winners, https://gmauk.co.uk/winners-2021/. The category is the body's "African
+      // Artiste of the Year" (it stood here as "African Artist of the Year" until 30 Dec 2026).
+      // Read 30 Dec 2026.
+      { year: 2021, category: "African Artiste of the Year", won: false },
       { year: 2022, category: "African Artiste of the Year", won: true },
     ],
   },
@@ -965,7 +994,11 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Global Music Awards Africa",
     noms: [
-      { year: 2021, category: "Artiste of the Year", won: true },
+      // 2021: Music In Africa's list of the winners,
+      // https://musicinafrica.net/magazine/global-music-awards-africa-2021-all-winners/. The award is
+      // "Global Artist of the Year" (it stood here as "Artiste of the Year" until 30 Dec 2026).
+      // Read 30 Dec 2026.
+      { year: 2021, category: "Global Artist of the Year", won: true },
       { year: 2021, category: "Global Reggae/Dancehall Artiste of the Year", won: false },
       // 2021: Music In Africa,
       // https://musicinafrica.net/magazine/global-music-awards-africa-2021-all-winners/. Read 22 Dec
@@ -1186,8 +1219,26 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Urban Music Awards",
     noms: [
-      // 2020's "Artist of the Year (Africa)" stood here as a win until 23 Dec 2026: no page of the body
-      // or of the press was found for it (owner's ruling of that day: off until one is).
+      // 2013: the body's own post of the nominations (saved copy),
+      // https://web.archive.org/web/20171221125503/http://www.urbanmusicawards.co/11th-annual-urban-music-awards-2013-nominations-revealed/;
+      // its own page of the winners (saved copy),
+      // https://web.archive.org/web/20161126055108/http://www.urbanmusicawards.co/uma-nominees-winners-2013/.
+      // Read 30 Dec 2026.
+      { year: 2013, category: "Best African/Afro Beats Act", won: false },
+      // 2014: the body's own page of the winners (saved copy),
+      // https://web.archive.org/web/20161126110620/http://www.urbanmusicawards.co/uma-nominees-winners-2014/;
+      // Graphic Online's report of the nominations,
+      // https://www.graphic.com.gh/entertainment/music/fuse-odg-sarkodie-nominated-for-urban-music-awards.html.
+      // Read 30 Dec 2026.
+      { year: 2014, category: "Best African/Afro Beats Act", won: false },
+      // 2020: the body's own list of the winners of its 17th awards (saved copy),
+      // https://web.archive.org/web/20200529204108/https://www.urbanmusicawards.co/2020-urban-music-awards-winners-announced/;
+      // and of the nominations (saved copy),
+      // https://web.archive.org/web/20200529211157/https://www.urbanmusicawards.co/nominations-for-the-17th-edition-of-the-annual-urban-music-awards-2020/.
+      // The win stood here until 23 Dec 2026 and came off for want of a page (owner's ruling of that
+      // day: off until one is); this is the body's own. Read 30 Dec 2026.
+      { year: 2020, category: "Artist of the Year (Africa)", won: true },
+      { year: 2020, category: "Best Single", work: "Location (Dave ft. Burna Boy)", won: false },
       // 2022: Mdundo, https://mdundo.com/news/37802. Read 22 Dec 2026.
       { year: 2022, category: "Artist of the Year (Africa)", noResult: true, won: false },
       // 2023: DESIblitz (nominees),
@@ -1196,11 +1247,14 @@ export const ceremonies: Ceremony[] = [
       // https://bangpremier.com/story/2/2753749/chris-brown-wins-big-at-2023-urban-music-awards.
       // Read 22 Dec 2026.
       { year: 2023, category: "Artist of the Year (Africa)", won: false },
-      { year: 2025, category: "International Artist of the Year", won: false },
       // 2026: Bénin Web TV,
       // https://beninwebtv.bj/en/urban-music-awards-2026-ayra-starr-wins-afrobeats-artist-award/.
       // Read 22 Dec 2026.
       { year: 2026, category: "Best Afrobeats Act", won: false },
+      // 2026, Artist of the Year (Africa): the body's own pages of its 24th awards, the nominees,
+      // https://urbanmusicawards.org/Nominees; and the winners (Abigail Chams won),
+      // https://urbanmusicawards.org/uma-2026-winners. Read 30 Dec 2026.
+      { year: 2026, category: "Artist of the Year (Africa)", won: false },
     ],
   },
   {
@@ -1281,6 +1335,19 @@ export const ceremonies: Ceremony[] = [
       // https://www.ugstandard.com/hipipo-music-awards-eddy-kenzo-retains-artist-of-the-year-as-burna-boy-is-crowned-africas-number-one/.
       // Read 22 Dec 2026.
       { year: 2022, category: "Africa Best Act", work: "For My Hand", won: false },
+      // 2022, Africa's Number One: the body's own report of its winners, 20 Nov 2022 (its site times
+      // out; saved copy),
+      // https://web.archive.org/web/20221120093303/https://hma.hipipo.com/2022/11/20/eddy-kenzo-retains-artist-of-the-year-as-burna-boy-is-crowned-africas-number-one/;
+      // UG Standard's reprint of it,
+      // https://www.ugstandard.com/hipipo-music-awards-eddy-kenzo-retains-artist-of-the-year-as-burna-boy-is-crowned-africas-number-one/.
+      // Read 30 Dec 2026.
+      { year: 2022, category: "Africa's Number One", won: true },
+      // 2023: the body's own list of the nominees, 22 Oct 2023 (saved copy),
+      // https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/.
+      // No list of the winners was found. Read 30 Dec 2026.
+      { year: 2023, category: "Africa Best Act", work: "Rollercoaster (ft. J Balvin)", noResult: true, won: false },
+      { year: 2023, category: "Africa Best Video", work: "Big 7", noResult: true, won: false },
+      { year: 2023, category: "Africa's Number One", noResult: true, won: false },
       { year: 2025, category: "Africa's Number One", won: false },
     ],
   },
@@ -1294,6 +1361,10 @@ export const ceremonies: Ceremony[] = [
       // https://www.myjoyonline.com/4syte-music-video-awards-shatta-wale-and-sarkodie-win-big-full-list/;
       // BellaNaija, https://www.bellanaija.com/2019/11/4syte-music-video-awards-2019/. Read 30 Dec 2026.
       { year: 2019, category: "African Act", won: true },
+      // 2021: Music In Africa's list of the winners,
+      // https://musicinafrica.net/magazine/mtn-4syte-tv-music-video-awards-2021-all-winners/; and of the
+      // nominees, https://musicinafrica.net/magazine/mtn-4syte-tv-music-video-awards-ghana-all-nominees/.
+      // Read 30 Dec 2026.
       { year: 2021, category: "Best African Act", won: false },
     ],
   },
@@ -1323,7 +1394,17 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Channel O Africa Music Video Awards",
     noms: [
+      // 2013: BellaNaija's list of the nominees,
+      // https://www.bellanaija.com/2013/09/2013-channel-o-music-video-awards-first-photos-from-the-nominees-announcement-complete-list-of-nominees/;
+      // and of the winners,
+      // https://www.bellanaija.com/2013/12/wizkid-p-square-mafikizolo-khaya-mthethwa-banky-w-win-big-at-the-2013-channel-o-africa-music-video-awards/.
+      // Read 30 Dec 2026.
       { year: 2013, category: "Most Gifted Newcomer Video", work: "Tonight", won: false },
+      // 2014: BellaNaija's list of the nominees,
+      // https://www.bellanaija.com/2014/09/channel-o-music-video-awards-2014-nominees-announced-davido-5-mavins-4-see-more/;
+      // Mail & Guardian's report of the winners,
+      // https://mg.co.za/article/2014-12-01-boom-shaka-cassper-nyovest-among-channel-o-winners/.
+      // Read 30 Dec 2026.
       { year: 2014, category: "Most Gifted Video of the Year", work: "Run My Race", won: false },
       { year: 2014, category: "Most Gifted West", work: "Won Da Mo (with D'banj)", won: false },
     ],
@@ -1589,6 +1670,13 @@ export const ceremonies: Ceremony[] = [
       // with TitoM and Yuppe. Music In Africa gives the category to "No.1" (Tyla and Tems) against the
       // body's own list, so it is not cited.
       { year: 2025, category: "Best International Collaboration", work: "Tshwala Bam (Remix)", won: true },
+      // 2025, International Artist of the Year: Music In Africa's list of the winners, with the
+      // nominees, https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/; HYPE
+      // Magazine's list of the nominees,
+      // https://hypemagazine.co.za/2025/03/25/urban-music-awards-celebrates-20th-anniversary-with-historic-expansion-to-south-africa/.
+      // The row stood under the Urban Music Awards (the London body) until 30 Dec 2026.
+      // Read 30 Dec 2026.
+      { year: 2025, category: "International Artist of the Year", won: false },
     ],
   },
   {

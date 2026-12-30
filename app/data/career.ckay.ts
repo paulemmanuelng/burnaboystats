@@ -132,6 +132,7 @@ export const ckayCareer: Career = {
     notjustok5: ["NotJustOk", "https://notjustok.com/news/see-the-full-list-of-winners-mobo-awards-2021/"],
     citypeopl: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     citypeopl2: ["City People", "https://citypeopleonline.com/cpma2018-city-people-music-awards-nominees-list-out/"],
+    muma21: ["Muzikol Music Awards (archived)", "https://web.archive.org/web/20221206184942/https://www.muzikolmusicawards.com/winners?target=2021"],
   },
   awards: [
     {
@@ -264,7 +265,7 @@ export const ckayCareer: Career = {
     {
       ceremony: "Muzikol Music Awards",
       results: [
-        { year: 2021, category: "Best African Song", work: "Love Nwantiti", won: false, from: ["musicinaf8"] },
+        { year: 2021, category: "Best African Song", work: "Love Nwantiti", won: true, from: ["muma21", "musicinaf8"] },
         { year: 2021, category: "Biggest African Music Exporter", won: false, from: ["musicinaf8"] },
       ],
     },

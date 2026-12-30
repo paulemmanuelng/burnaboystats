@@ -31,7 +31,7 @@ export interface RejectedClaim {
  *  /methodology's lastmod said 7 Oct (review of data/leads-1010). Move it with
  *  every edit to the lists; tests/leads1010Stamps.test.tsx holds it to the
  *  newest dated note in this file. */
-export const REJECTED_CLAIMS_EDITED_ON = "2026-12-23";
+export const REJECTED_CLAIMS_EDITED_ON = "2026-12-30";
 
 /** Bodies named in circulating tallies that no primary source ties to him. */
 import { artistBySlug, priceRelease } from "../lib/certUnits";
@@ -123,7 +123,11 @@ export const unsourcedBodies: RejectedClaim[] = [
 
 /** Counts that circulate higher than the site's, where the site's is sourced. */
 export const disputedCounts: RejectedClaim[] = [
-  { claim: "AFRIMMA — 10 wins", reason: "Eight. The 2019 and 2020 winners lists match this site exactly." },
+  // 30 Dec 2026: eight became nine, AFRIMMA's own list of its 2021 winners giving him Best Live Act.
+  {
+    claim: "AFRIMMA — 10 wins",
+    reason: "Nine. The 2019 and 2020 winners lists match this site exactly, and AFRIMMA's own list of its 2021 winners gives him Best Live Act.",
+  },
   { claim: "BMI Awards — 2 wins", reason: "One, for “Last Last” in 2023." },
   { claim: "Galaxy Music Awards — 5 wins", reason: "One. No breakdown of the other four exists anywhere." },
   {

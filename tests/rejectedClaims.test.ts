@@ -37,8 +37,10 @@ describe("rejected claims are still rejected", () => {
   });
 
   it("quotes the site's real figure in every disputed count", () => {
-    // "AFRIMMA — 10 wins" is only a useful rejection while the site says 8.
-    expect(winsFor("AFRIMMA")).toBe(8);
+    // "AFRIMMA — 10 wins" is only a useful rejection while the site says fewer.
+    // 8 -> 9 on 30 Dec 2026: 2021's Best Live Act, held as a loss, is a win on
+    // AFRIMMA's own list of its 2021 winners (docs/sweeps/awards-ceremonies-2026-12-30.md).
+    expect(winsFor("AFRIMMA")).toBe(9);
     expect(winsFor("BMI")).toBe(1);
     expect(winsFor("Galaxy")).toBe(1);
     // Four award-wins disputes above, plus one chart-position dispute added

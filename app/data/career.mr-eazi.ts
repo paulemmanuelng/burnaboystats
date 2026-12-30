@@ -246,6 +246,10 @@ export const mrEaziCareer: Career = {
     bellanaij12: ["BellaNaija", "https://www.bellanaija.com/2016/12/wizkid-tekno-yemi-alade-sauti-sol-olamide-more-win-at-the-soundcitymvp2016/"],
     soundcity4: ["Soundcity", "https://soundcity.tv/meet-the-soundcitymvp2016-nominees-voting-begins-now/"],
     tooxclusi3: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2016-nominees-list/"],
+    hma19w: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20190714025502/https://hma.hipipo.com/winners-2/"],
+    hma19n: ["NotJustOk", "https://notjustok.com/songs/the-hipipo-music-awards-2019-complete-list-of-nominees-2/"],
+    uma20n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529211157/https://www.urbanmusicawards.co/nominations-for-the-17th-edition-of-the-annual-urban-music-awards-2020/"],
+    uma20w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529204108/https://www.urbanmusicawards.co/2020-urban-music-awards-winners-announced/"],
   },
   awards: [
     {
@@ -287,6 +291,7 @@ export const mrEaziCareer: Career = {
         { year: 2026, category: "Best Single", work: "Comfort", won: false, from: ["musicinaf"] },
         { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["musicinaf", "beninwebt"] },
         { year: 2026, category: "Best Afrobeats Act", won: false, from: ["musicinaf"] },
+        { year: 2020, category: "Artist of the Year (Africa)", won: false, from: ["uma20n", "uma20w"] },
         { year: 2017, category: "Artist of the Year (Africa)", won: false, from: ["musicweek"] },
         { year: 2017, category: "Best International Act", won: false, from: ["musicweek"] },
       ],
@@ -449,6 +454,7 @@ export const mrEaziCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2019, category: "Best Song from Western Africa", work: "Pour Me Water", won: false, from: ["hma19w", "hma19n"] },
         { year: 2018, category: "Africa Video of the Year", work: "Leg Over", won: false, from: ["notjustok2"] },
       ],
     },

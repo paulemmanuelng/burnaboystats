@@ -168,6 +168,8 @@ export const bnxnCareer: Career = {
     citypeopl2: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     notjustok7: ["NotJustOk", "https://notjustok.com/news/naira-marley-rexxie-missing-as-headies-announces-2019-nominees-list/"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    hd23w: ["The Headies", "https://theheadies.com/check-out-the-full-16th-headies-winners-list/"],
+    hd23n: ["NotJustOk", "https://notjustok.com/news/nominees-headies-awards-2023/"],
   },
   awards: [
     {
@@ -192,6 +194,7 @@ export const bnxnCareer: Career = {
         { year: 2023, category: "Best Collaboration", work: "Gwagwalada", won: false, from: ["theheadie2"] },
         { year: 2023, category: "Song of the Year", work: "Finesse", won: false, from: ["theheadie2"] },
         { year: 2023, category: "Songwriter of the Year", work: "In My Mind", won: false, from: ["theheadie2"] },
+        { year: 2023, category: "Best Rap Single", work: "Hustle", won: false, from: ["hd23w", "hd23n"] },
         { year: 2022, category: "Best Collaboration", work: "Bling", won: false, from: ["theheadie3", "theheadie4"] },
         { year: 2022, category: "Best Collaboration", work: "Feeling", won: false, from: ["theheadie3", "theheadie4"] },
         { year: 2022, category: "Best Rap Single", work: "Feeling", won: true, from: ["theheadie4", "theheadie3"] },

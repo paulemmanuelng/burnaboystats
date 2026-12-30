@@ -218,6 +218,7 @@ export const fireboyDmlCareer: Career = {
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
     uma23: ["Urban Music Awards (archived)", "https://web.archive.org/web/20230330175012id_/https://www.urbanmusicawards.co/urban-music-awards-celebrates-19th-anniversary-with-a-star-studded-event/"],
     bang23: ["BANG Premier", "https://bangpremier.com/story/2/2753749/chris-brown-wins-big-at-2023-urban-music-awards"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
   },
   awards: [
     {
@@ -436,6 +437,7 @@ export const fireboyDmlCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
         { year: 2022, category: "Africa Best Act", work: "Peru", won: false, from: ["musicinaf15"] },
         { year: 2022, category: "Africa’s Number One", won: false, from: ["musicinaf15"] },
       ],

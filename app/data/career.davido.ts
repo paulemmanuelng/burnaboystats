@@ -789,6 +789,20 @@ export const davidoCareer: Career = {
     nea18t: ["tooXclusive", "https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/"],
     nea18p: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20181120130104/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-burna-boy-emerge-winners-at-2018-nea-awards-id9117914.html"],
     uma18: ["Urban Music Awards (archived)", "https://web.archive.org/web/20190716065351/https://www.urbanmusicawards.co/winners-of-the-16th-annual-urban-music-awards-2018/"],
+    hma19w: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20190714025502/https://hma.hipipo.com/winners-2/"],
+    hma18: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20180322173303/http://hma.hipipo.com/17/03/2018/6th-hipipomusicawards-winners-2018"],
+    gea18: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2018/"],
+    gea18n: ["3News", "https://3news.com/showbiz/full-list-tv3s-natalie-johnnie-oti-adjei-nominated-in-2018-ghana-entertainment-awards-usa"],
+    net23b: ["The Net", "https://thenetng.com/burna-boy-and-davido-lead-nominations-as-net-honours-returns-for-its-7th-edition/"],
+    nea18m: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-2018-complete-list-nominees/"],
+    nea18pl: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20241107100019/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-and-burna-boy-win-at-2018-nigerian-entertainment-awards-see-full/77zs365"],
+    kora16m: ["Music In Africa", "https://musicinafrica.net/magazine/nominees-revealed-2016-kora-awards/"],
+    kora16p: ["Pulse Ghana", "https://www.pulse.com.gh/story/kora-2016-davidotiwa-savageflavourkorede-bello-and-others-nominated-for-awards-2024080420422268131"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
+    uma20n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529211157/https://www.urbanmusicawards.co/nominations-for-the-17th-edition-of-the-annual-urban-music-awards-2020/"],
+    uma20w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529204108/https://www.urbanmusicawards.co/2020-urban-music-awards-winners-announced/"],
+    gea17: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2017/"],
+    gea17n: ["Starr FM", "https://starrfm.com.gh/starr-fms-anita-erskine-up-for-best-radio-personality-award/"],
   },
   awards: [
     {
@@ -872,12 +886,14 @@ export const davidoCareer: Career = {
         { year: 2025, category: "Best Collaboration", work: "Twe Twe (Remix)", won: false, from: ["thehea13", "en9"] },
         { year: 2025, category: "Digital Artiste of the Year", won: true, from: ["thehea13", "notjus4", "pulse3"] },
         { year: 2025, category: "Headies’ Viewers’ Choice", work: "Ogechi (Remix)", won: false, from: ["thehea13", "en9"] },
+        { year: 2025, category: "Afrobeats Single of the Year", work: "Twe Twe (Remix)", won: false, from: ["thehea13", "notjus4"] },
       ],
     },
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
         { year: 2018, category: "AfroPop Male Artist of the Year", won: true, from: ["nea18t", "nea18p"] },
+        { year: 2018, category: "Hottest Single of the Year", work: "Assurance", won: false, from: ["nea18m", "nea18pl"] },
         { year: 2017, category: "Album of the Year", work: "Son of Mercy", won: false, from: ["musicinaf30", "okayafric5"] },
         { year: 2017, category: "Best Collabo of the Year", work: "Ko Funny", won: false, from: ["musicinaf30", "okayafric5"] },
         { year: 2017, category: "AfroPop Male Artist of the Year", won: true, from: ["okayafric5", "musicinaf31"] },
@@ -906,6 +922,7 @@ export const davidoCareer: Career = {
       results: [
         { year: 2023, category: "Most Popular Fandom (Music)", work: "30 BG", won: true, from: ["thenet4", "thenetng2"] },
         { year: 2023, category: "Most Popular Musician (Male)", won: true, from: ["thenet4", "thenetng2"] },
+        { year: 2023, category: "Most Searched Musician (Male)", won: false, from: ["net23b", "thenetng2"] },
         { year: 2020, category: "Most Searched Musician (Male)", won: false, from: ["thenet5"] },
         { year: 2020, category: "Most Popular Musician (Male)", won: true, from: ["thenet5", "thenetng3"] },
         { year: 2018, category: "Most Popular Event", work: "30 Billion Concert", won: false, from: ["dailytrus2", "thenetng4"] },
@@ -1140,6 +1157,7 @@ export const davidoCareer: Career = {
     {
       ceremony: "Kora Awards",
       results: [
+        { year: 2016, category: "Best Male Artist – West Africa", won: false, from: ["kora16m", "kora16p"] },
         { year: 2012, category: "Best Newcomer", won: true, from: ["vangua2", "list"] },
       ],
     },
@@ -1203,6 +1221,7 @@ export const davidoCareer: Career = {
         { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
         { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
         { year: 2018, category: "African Artist of the Year", work: "Fia", won: true, from: ["uma18"] },
+        { year: 2020, category: "Artist of the Year (Africa)", won: false, from: ["uma20n", "uma20w"] },
       ],
     },
     {
@@ -1361,14 +1380,17 @@ export const davidoCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Unavailable (ft. Musa Keys)", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
         { year: 2020, category: "Africa Song of the Year", work: "Blow My Mind", won: false, from: ["musicinaf50"] },
         { year: 2020, category: "Best Song from Western Africa", work: "Risky", won: false, from: ["musicinaf50"] },
         { year: 2019, category: "Africa Best Male Artist", won: false, from: ["musicinaf51"] },
         { year: 2019, category: "Africa’s Number One", won: false, from: ["musicinaf51"] },
         { year: 2019, category: "Africa Song of the Year", work: "Assurance", won: false, from: ["musicinaf51"] },
-        { year: 2019, category: "Best Song from Western Africa", work: "Assurance", won: false, from: ["notjustok16"] },
+        { year: 2019, category: "Best Song from Western Africa", work: "Assurance", won: true, from: ["hma19w", "notjustok16"] },
         { year: 2018, category: "Africa Song of the Year", work: "IF", won: false, from: ["notjustok17"] },
         { year: 2018, category: "Africa Video of the Year", work: "Fall", won: false, from: ["notjustok17"] },
+        { year: 2018, category: "Best Song from Western Africa", work: "IF", won: true, from: ["hma18"] },
       ],
     },
     {
@@ -1413,6 +1435,8 @@ export const davidoCareer: Career = {
         { year: 2023, category: "Best African Entertainer", won: false, from: ["ghentawar2"] },
         { year: 2022, category: "Best African Entertainer", won: true, from: ["musicinaf58", "ghentawar3"] },
         { year: 2019, category: "Best Male Artist (African)", won: false, from: ["musicinaf59"] },
+        { year: 2018, category: "Best Male Artist (African)", won: true, from: ["gea18", "gea18n"] },
+        { year: 2017, category: "Best Male Artist (Africa)", won: false, from: ["gea17", "gea17n"] },
       ],
     },
     {

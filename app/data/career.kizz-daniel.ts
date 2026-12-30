@@ -261,6 +261,10 @@ export const kizzDanielCareer: Career = {
     ynaija: ["YNaija", "https://ynaija.com/vector-wins-video-of-the-year-as-nmva-announces-2015-winners/"],
     pulse3: ["Pulse Nigeria", "https://www.pulse.ng/story/nmva-2015-vectors-king-kong-remix-wins-video-of-the-year-2024080419260639051"],
     tooxclusi8: ["tooXclusive", "https://tooxclusive.com/news/tooxclusive-awards-2014-winners/"],
+    nea18m: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-2018-complete-list-nominees/"],
+    nea18pl: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20241107100019/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-and-burna-boy-win-at-2018-nigerian-entertainment-awards-see-full/77zs365"],
+    lib22m: ["Music In Africa", "https://musicinafrica.net/magazine/mtn-liberia-music-awards-2022-all-winners/"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
   },
   awards: [
     {
@@ -414,6 +418,9 @@ export const kizzDanielCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Cough", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa Best Video", work: "Cough", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
         { year: 2022, category: "Africa Best Act", work: "Buga", won: false, from: ["musicinaf8"] },
         { year: 2022, category: "Africa’s Number One", won: false, from: ["musicinaf8"] },
       ],
@@ -427,6 +434,12 @@ export const kizzDanielCareer: Career = {
         { year: 2018, category: "Best Male West Africa", won: false, from: ["notjustok8"] },
         { year: 2016, category: "Song of the Year", work: "Mama", won: false, from: ["bellanaij6"] },
         { year: 2015, category: "Best Newcomer", won: false, from: ["musicinaf21"] },
+      ],
+    },
+    {
+      ceremony: "MTN Liberia Music Awards",
+      results: [
+        { year: 2022, category: "International Artist of the Year", won: false, from: ["lib22m"] },
       ],
     },
     {
@@ -472,6 +485,8 @@ export const kizzDanielCareer: Career = {
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
+        { year: 2018, category: "Afropop Male Artist of the Year", won: false, from: ["nea18m", "nea18pl"] },
+        { year: 2018, category: "Hottest Single of the Year", work: "Baba", won: false, from: ["nea18m", "nea18pl"] },
         { year: 2017, category: "AfroPop Male Artist of the Year", won: false, from: ["musicinaf16"] },
         { year: 2017, category: "Album of the Year", work: "New Era", won: false, from: ["musicinaf16"] },
         { year: 2016, category: "Disc Jockey Collabo of the Year", work: "Raba", won: false, from: ["bellanaij5", "graphic"] },

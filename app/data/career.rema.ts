@@ -398,6 +398,10 @@ export const remaCareer: Career = {
     arise: ["Arise News", "https://www.arise.tv/davido-wins-best-international-act-at-2026-liberian-entertainment-awards/"],
     legit: ["Legit.ng", "https://www.legit.ng/entertainment/music/1707414-davido-beats-tyla-rema-win-international-act-award-liberian-entertainment-award/"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    hma22: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20221120093303/https://hma.hipipo.com/2022/11/20/eddy-kenzo-retains-artist-of-the-year-as-burna-boy-is-crowned-africas-number-one/"],
+    muma20: ["Muzikol Music Awards (archived)", "https://web.archive.org/web/20221206184557/https://www.muzikolmusicawards.com/winners?target=2020"],
+    uma20n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529211157/https://www.urbanmusicawards.co/nominations-for-the-17th-edition-of-the-annual-urban-music-awards-2020/"],
+    uma20w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529204108/https://www.urbanmusicawards.co/2020-urban-music-awards-winners-announced/"],
   },
   awards: [
     {
@@ -701,6 +705,7 @@ export const remaCareer: Career = {
         { year: 2022, category: "Artist of the Year (Africa)", won: false, from: ["mdundo"] },
         { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
         { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
+        { year: 2020, category: "Artist of the Year (Africa)", won: false, from: ["uma20n", "uma20w"] },
       ],
     },
     {
@@ -714,6 +719,7 @@ export const remaCareer: Career = {
       ceremony: "Muzikol Music Awards",
       results: [
         { year: 2020, category: "Best African Song", work: "Dumebi", won: false, from: ["musicinaf9"] },
+        { year: 2020, category: "Biggest African Music Exporter", won: true, from: ["muma20", "musicinaf9"] },
       ],
     },
     {
@@ -727,6 +733,7 @@ export const remaCareer: Career = {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
         { year: 2022, category: "Africa’s Number One", won: false, from: ["musicinaf15", "ugstandar"] },
+        { year: 2022, category: "Africa Best Act", work: "Calm Down", won: true, from: ["hma22", "ugstandar"] },
       ],
     },
     {

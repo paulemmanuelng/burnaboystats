@@ -345,6 +345,12 @@ export const olamideCareer: Career = {
     ynaija3: ["YNaija", "https://www.ynaija.com/2011-nigerian-entertainment-awards-winners-list/"],
     bellanaij30: ["BellaNaija", "https://www.bellanaija.com/2011/08/dr-sid-asa-sound-sultan-m-i-2face-for-album-of-the-year-find-out-who-else-was-nominated-for-the-2011-headies/"],
     bellanaij31: ["BellaNaija", "https://www.bellanaija.com/2011/10/the-2011-headies-2face-idibia-wizkid-dr-sid-m-i-darey-ice-prince-shina-peters-rule-the-winners-list/"],
+    afrimma21: ["AFRIMMA (archived)", "https://web.archive.org/web/20250207182301/https://afrimma.com/afrimma-2021-winners/"],
+    afrimma21m: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2021-all-winners/"],
+    nea18m: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-2018-complete-list-nominees/"],
+    nea18pl: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20241107100019/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-and-burna-boy-win-at-2018-nigerian-entertainment-awards-see-full/77zs365"],
+    uma16n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20161026165307/http://www.urbanmusicawards.co/solange-knowles-craig-david-skepta-beyonce-wstrn-giggs-mo-kanye-west/"],
+    uma16w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20180320043313/http://www.urbanmusicawards.co/winners-for-the-2016-urban-music-awards-announced/"],
   },
   awards: [
     {
@@ -537,6 +543,7 @@ export const olamideCareer: Career = {
     {
       ceremony: "African Muzik Magazine Awards",
       results: [
+        { year: 2021, category: "Best Male Rapper", won: true, from: ["afrimma21", "afrimma21m"] },
         { year: 2019, category: "Best Rap Act", won: false, from: ["musicinaf7"] },
         { year: 2018, category: "Best Rap Act", won: false, from: ["notjustok8"] },
         { year: 2017, category: "Best Rap Act", won: false, from: ["musicinaf14"] },
@@ -631,6 +638,8 @@ export const olamideCareer: Career = {
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
+        { year: 2018, category: "Afropop Male Artist of the Year", won: false, from: ["nea18m", "nea18pl"] },
+        { year: 2018, category: "Hottest Single of the Year", work: "Science Student", won: false, from: ["nea18m", "nea18pl"] },
         { year: 2017, category: "Hottest Single of the Year", work: "Fada Fada", won: false, from: ["musicinaf15", "okayafric2"] },
         { year: 2017, category: "Hottest Single of the Year", work: "Who You Epp?", won: false, from: ["musicinaf15", "okayafric2"] },
         { year: 2017, category: "Indigenous Artist of the Year", won: false, from: ["musicinaf15", "okayafric2"] },
@@ -711,6 +720,12 @@ export const olamideCareer: Career = {
         { year: 2013, category: "Video of the Year", work: "Durosoke", won: false, from: ["tooxclusi10", "informati2"] },
         { year: 2013, category: "Best Afro Hip Hop Video", work: "Durosoke", won: true, from: ["tooxclusi10", "informati2"] },
         { year: 2012, category: "Best Hip Hop Video", work: "Ilefo Illuminati", won: false, from: ["tooxclusi14"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2016, category: "Best African Act", won: false, from: ["uma16n", "uma16w"] },
       ],
     },
     {

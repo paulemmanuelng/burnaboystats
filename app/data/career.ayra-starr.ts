@@ -352,6 +352,10 @@ export const ayraStarrCareer: Career = {
     vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
     duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-female-artist"],
+    net23b: ["The Net", "https://thenetng.com/burna-boy-and-davido-lead-nominations-as-net-honours-returns-for-its-7th-edition/"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
+    bima26n: ["Basadi in Music Awards", "https://basadiinmusicawards.co.za/nominees-2026/"],
+    bima26w: ["Basadi in Music Awards", "https://basadiinmusicawards.co.za/awards/bima-2026/"],
   },
   awards: [
     {
@@ -483,6 +487,7 @@ export const ayraStarrCareer: Career = {
       ceremony: "Net Honours",
       results: [
         { year: 2023, category: "Most Popular Musician (Female)", won: false, from: ["musicinaf5", "thenetng"] },
+        { year: 2023, category: "Most Searched Musician (Female)", won: false, from: ["net23b", "thenetng"] },
         { year: 2022, category: "Most Popular Musician (Female)", won: false, from: ["thenet3", "thenetng2"] },
         { year: 2021, category: "Most Played R&B Song", work: "Away", won: false, from: ["thenet2"] },
         { year: 2022, category: "Breakout Artiste of the Year (Female)", won: true, from: ["musici9", "thenet", "list"] },
@@ -649,6 +654,8 @@ export const ayraStarrCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Sability", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
         { year: 2022, category: "Africa’s Number One", won: false, from: ["musicinaf6"] },
       ],
     },
@@ -752,6 +759,8 @@ export const ayraStarrCareer: Career = {
       ceremony: "Basadi in Music Awards",
       results: [
         { year: 2026, category: "Artist of the Year", won: false, from: ["musicinaf15"] },
+        { year: 2026, category: "Music Video of the Year", work: "Hot Body", won: false, from: ["bima26n", "bima26w"] },
+        { year: 2026, category: "Song of the Year", work: "Hot Body", won: false, from: ["bima26n", "bima26w"] },
       ],
     },
     {
