@@ -1,10 +1,79 @@
-# The 2026 running Spotify totals — what happened, what they are now (12 Sep 2026; last re-anchored 12 Dec)
+# The 2026 running Spotify totals — what happened, what they are now (12 Sep 2026; last re-anchored 30 Dec)
 
 The "Most-streamed African artist · 2026" row on Africa's Biggest is five live
 figures. This file records what went wrong with them, what they are anchored
 to, how every number was measured, and the question left open.
 
-## The anchor now: ChartMasters through 10 Dec 2026 (re-anchored 12 Dec)
+## The anchor now: ChartMasters through 28 Dec 2026 (re-anchored 30 Dec)
+
+The board had been held at its 22 Dec checkpoint since the 23 Dec run. The bot banked no
+daily for Wizkid's 23 and 24 Dec (kworb built no pages for those days, and his 25 Dec page
+fell 51,195,069 below his 22 Dec page) or for Tems' 27 Dec (her 28 Dec page moved
+3,131,873, under its own daily of 4,374,778), so no later day could be published for all
+five. kworb's raw sum for Burna Boy had fallen too, on its 28 Dec page
+(docs/sourcing/CAREER-STREAMS-OFFSET.md). Paul asked for the ChartMasters links on 30 Dec
+("give me the chartmasters links for the 8 artists", then "give other links to opens as
+well") and opened each page. On his standing rule of 14 Oct ("use chartmasters for all
+5"), all five rows were re-anchored **together, on one read**, with the career offset. The
+read is ChartMasters' **Playcounts Tool**, signed in on Paul's own account, in the site's
+own browser. Paul opened the `?`-URLs himself at `valid_as_of=20261228`, one tab per
+artist: robots.txt bars those URLs for automated visitors, so the agent read the pages he
+opened. Every page printed "Streams updated through December 28, 2026"; the agent read each
+tab's URL (artist name, `valid_as_of`) and its Total row's total, and Burna Boy's and
+Wizkid's tabs again for their label and daily columns. Reading file:
+docs/sourcing/chartmasters/reads/2026-12-30.json.
+
+Why 28 Dec and not the Tool's latest day (29 Dec): kworb's newest pages at the read were
+stamped 2026/12/29 (Tems' 2026/12/28), and ChartMasters' day N pairs with kworb's page N+1.
+
+| artist | ChartMasters total | 2025 close | **2026, through 28 Dec** | board before (22 Dec checkpoint) | difference |
+|---|---|---|---|---|---|
+| Burna Boy | 11,739,572,264 | 9,199,552,674 (corrected) | **2,540,019,590** | 2,478,556,797 | +61,462,793 |
+| Wizkid | 12,400,311,503 | 9,956,972,028 | **2,443,339,475** | 2,397,244,789 | +46,094,686 |
+| Tems | 6,777,866,770 | 4,441,224,978 | **2,336,641,792** | 2,303,328,127 | +33,313,665 |
+| Asake | 4,939,595,386 | 2,904,149,809 | **2,035,445,577** | 1,992,631,592 | +42,813,985 |
+| Tyla | 5,129,642,127 | 3,616,238,389 | **1,513,403,738** | 1,497,179,565 | +16,224,173 |
+
+The differences are seven of ChartMasters' days (22–28 Dec), since the 22 Dec checkpoint
+is kworb's 22 Dec page, ChartMasters' 21 Dec. The rows are dated by kworb's 29 Dec pages
+(N+1). The board reads 2.540B / 2.443B / 2.337B / 2.035B / 1.513B, in the same order as
+before: Burna Boy leads Wizkid by 96,680,115 and Tems by 203,377,798.
+
+- **The pairs.** kworb's pages as the anchor script read them: Burna Boy, Wizkid, Asake and
+  Tyla on 2026/12/29, same-date pairs; Tems on 2026/12/28, as at 22:16 and 22:32 UTC. So
+  the run used `--kworb-frozen`, which changes her ledger only: it is anchored on 29 Dec
+  with no kworb 29 Dec page, its anchor source says so, and her dailies resume from her
+  first page stamped after 2026/12/29. kworb's 29 Dec-page dailies against the Tool's
+  28 Dec dailies, where the Tool's were read: Burna Boy 7,158,788 against 7,188,564
+  (−0.4%), Wizkid 5,421,096 against 5,819,110 (−6.8%).
+- **How far kworb's dailies had drifted from ChartMasters since 12 Dec.** Summed from the
+  12 Dec anchor through their 29 Dec pages, the ledgers read: Burna Boy 2,522,968,277,
+  17,051,313 under ChartMasters (his 23 and 24 Dec are equal halves of his 25 Dec page's
+  movement above its daily); Wizkid 2,424,077,798, 19,261,677 under, with his 23 and 24 Dec
+  never banked; Asake 2,035,048,378, 397,199 under; Tyla 1,513,313,410, 90,328 under. Tems'
+  ledger, through her 28 Dec page, read 2,326,471,258, 10,170,534 under ChartMasters'
+  28 Dec less the close: one day of that is 28 Dec itself (her next page was not built yet)
+  and one her 27 Dec, never banked.
+- **Ledger rules kept.** One read, one date, all five; checkpoint, baseline and anchor
+  moved together; the banked 23–29 Dec dailies were absorbed. Four `lastStamp`s are on
+  their 29 Dec pages; Tems' stays on her 28 Dec page. The five ledgers' `lastSeenValue`,
+  `lastSeenAt` and `lastChanged` were set to the new values and 30 Dec by hand, as a
+  publish sets them (the script stamps only the career total). The career offset was
+  re-measured on Burna Boy's same-date pair (217,212,210, +38,013,358, with `--force`; see
+  docs/sourcing/CAREER-STREAMS-OFFSET.md). tests/statsGuards.test.ts and
+  tests/streams2026CmAnchor.test.ts pin the anchor by relation to the read and the
+  closes. The negative controls are the 12 Dec anchors, the board as shipped and a run
+  without `--kworb-frozen`.
+- **Watch Tems' first post-anchor day.** Her 28 Dec streams are inside the anchor. The
+  bot's first daily for her after 29 Dec should sit near one day of ChartMasters', not
+  near two.
+- **Marks.** Two new. Asake's 2.035B passes two billion (1.993B on the 22 Dec board),
+  beside Burna Boy, Wizkid and Tems. Tyla's 1.513B passes a billion and a half (1.497B), so
+  all five rows are past it (four before). The same four rows are past 2025's 1.986B
+  before and after. The board's note follows the rows. No /updates entry: the feed carries
+  Burna Boy stories only, and his 2.540B crosses no new mark.
+
+## The 12 Dec anchor: ChartMasters through 10 Dec 2026
 
 The board had been held at its 27 Nov checkpoint since the 28 Nov run. kworb never built
 Burna Boy's 1 Dec page, or Tems' 28 and 29 Nov pages, so no later day could be published
