@@ -572,7 +572,7 @@ export const davidoCareer: Career = {
     musicinaf11: ["Music In Africa", "https://musicinafrica.net/magazine/nominees-revealed-afrimma-usa/"],
     bellanaij24: ["BellaNaija", "https://www.bellanaija.com/?p=654147"],
     bellanaij25: ["BellaNaija", "https://www.bellanaija.com/2015/10/yemi-alade-yvonne-chaka-chaka-aka-kcee-more-celebrate-african-music-at-afrimma-2015/"],
-    web: ["Wireless Festival", "https://web.archive.org/web/20160401032125id_/http://bentvawards.com/winners/2014-winners-list/"],
+    web: ["BEN TV Awards (archived)", "https://web.archive.org/web/20160401032125id_/http://bentvawards.com/winners/2014-winners-list/"],
     afrima: ["AFRIMA", "https://afrima.org/2026/01/21/9th-afrima-rema-beats-davido-burna-boy-tyla-dj-maphorisa-amr-diab-shallipopi-to-win-artiste-of-the-year/"],
     okayafric2: ["OkayAfrica", "https://www.okayafrica.com/here-are-all-the-winners-at-the-afrima-awards/269408"],
     notjustok9: ["NotJustOk", "https://notjustok.com/news/the-full-list-of-winners-at-the-afrima-awards-2023/"],
@@ -606,7 +606,7 @@ export const davidoCareer: Career = {
     musicinaf27: ["Music In Africa", "https://musicinafrica.net/magazine/uganda-2021-mtv-africa-music-awards-postponed/"],
     okayafric4: ["OkayAfrica", "https://www.okayafrica.com/heres-the-full-list-of-nominees-at-the-2016-mtv-africa-music-awards-in-johannesburg/147479"],
     musicinaf28: ["Music In Africa", "https://musicinafrica.net/magazine/wizkid-cassper-and-sauti-sol-top-2016-mamas-nominations/"],
-    web2: ["Wireless Festival", "https://web.archive.org/web/20150614004855/http://mama.mtv.com/news/nominations-are-revealed-for-18-july-showstopper/"],
+    web2: ["MTV Africa Music Awards (archived)", "https://web.archive.org/web/20150614004855/http://mama.mtv.com/news/nominations-are-revealed-for-18-july-showstopper/"],
     musicinaf29: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-and-south-africa-dominate-2015-mtv-africa-music-awards/"],
     musicinaf30: ["Music In Africa", "https://musicinafrica.net/magazine/nea-awards-wizkid-and-davido-go-head-head/"],
     okayafric5: ["OkayAfrica", "https://www.okayafrica.com/nigeria-entertainment-awards-winners"],
@@ -675,8 +675,8 @@ export const davidoCareer: Career = {
     citypeopl2: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     citypeopl3: ["City People", "https://citypeopleonline.com/list-nominees-2017-city-people-music-awards/"],
     citypeopl4: ["City People", "https://citypeopleonline.com/cpma2017-full-list-winners-city-people-music-awards/"],
-    web3: ["Wireless Festival", "https://web.archive.org/web/20180215023355/https://www.mayaawardsafrica.com/mayaawardsafrica5-full-list-of-winners/"],
-    web4: ["Wireless Festival", "https://web.archive.org/web/20180330212849/https://www.mayaawardsafrica.com/nomination-list/"],
+    web3: ["MAYA Awards (archived)", "https://web.archive.org/web/20180215023355/https://www.mayaawardsafrica.com/mayaawardsafrica5-full-list-of-winners/"],
+    web4: ["MAYA Awards (archived)", "https://web.archive.org/web/20180330212849/https://www.mayaawardsafrica.com/nomination-list/"],
     musicinaf50: ["Music In Africa", "https://musicinafrica.net/magazine/hipipo-music-awards-2020-all-winners/"],
     musicinaf51: ["Music In Africa", "https://musicinafrica.net/magazine/2019-hipipo-music-awards-uganda-all-winners/"],
     notjustok16: ["NotJustOk", "https://notjustok.com/songs/the-hipipo-music-awards-2019-complete-list-of-nominees-2/"],
@@ -782,6 +782,13 @@ export const davidoCareer: Career = {
     legit: ["Legit.ng", "https://www.legit.ng/entertainment/music/1707414-davido-beats-tyla-rema-win-international-act-award-liberian-entertainment-award/"],
     thewillduma: ["THEWILL", "https://thewillnews.com/davido-wins-top-award-at-first-ever-dubai-urban-music-awards/"],
     sundiata: ["Sundiata Post", "https://sundiatapost.com/davido-named-best-male-artist-at-dubai-music-awards/"],
+    lib18m: ["Music In Africa", "https://www.musicinafrica.net/magazine/liberia-music-awards-2018-full-list-winners"],
+    lib18j: ["MyJoyOnline", "https://www.myjoyonline.com/video-liberian-acts-snubbed-as-kuami-eugene-steals-show-at-liberia-music-awards/"],
+    legit24: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1599608-davido-tiwa-savage-taaooma-wins-big-legit-entertainment-awards-2024/"],
+    legit24n: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1594351-legitng-announces-entertainment-awards-2024-declares-voting-lines-open/"],
+    nea18t: ["tooXclusive", "https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/"],
+    nea18p: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20181120130104/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-burna-boy-emerge-winners-at-2018-nea-awards-id9117914.html"],
+    uma18: ["Urban Music Awards (archived)", "https://web.archive.org/web/20190716065351/https://www.urbanmusicawards.co/winners-of-the-16th-annual-urban-music-awards-2018/"],
   },
   awards: [
     {
@@ -870,6 +877,7 @@ export const davidoCareer: Career = {
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
+        { year: 2018, category: "AfroPop Male Artist of the Year", won: true, from: ["nea18t", "nea18p"] },
         { year: 2017, category: "Album of the Year", work: "Son of Mercy", won: false, from: ["musicinaf30", "okayafric5"] },
         { year: 2017, category: "Best Collabo of the Year", work: "Ko Funny", won: false, from: ["musicinaf30", "okayafric5"] },
         { year: 2017, category: "AfroPop Male Artist of the Year", won: true, from: ["okayafric5", "musicinaf31"] },
@@ -1114,7 +1122,7 @@ export const davidoCareer: Career = {
         { year: 2014, category: "Best Collaboration", work: "Daddy", won: false, from: ["sundiatap"] },
         { year: 2014, category: "Best International Collaboration", work: "Number One", won: false, from: ["list"] },
         { year: 2014, category: "Best Male Artist", won: false, from: ["sundiatap"] },
-        { year: 2014, category: "Music Video of the Year", work: "Aye", won: false, from: ["sundiatap"] },
+        { year: 2014, category: "Music Video of the Year", work: "Aye", won: true, from: ["web", "sundiatap"] },
       ],
     },
     {
@@ -1194,6 +1202,7 @@ export const davidoCareer: Career = {
         { year: 2022, category: "Artist of the Year (Africa)", won: false, from: ["mdundo2"] },
         { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["uma26", "uma26n"] },
         { year: 2026, category: "Best Afrobeats Act", won: false, from: ["uma26", "uma26n"] },
+        { year: 2018, category: "African Artist of the Year", work: "Fia", won: true, from: ["uma18"] },
       ],
     },
     {
@@ -1419,6 +1428,7 @@ export const davidoCareer: Career = {
         { year: 2020, category: "International Artist of the Year", won: false, from: ["musicinaf61"] },
         { year: 2019, category: "Afropop Song of the Year", work: "Bounce (Remix)", won: false, from: ["musicinaf62"] },
         { year: 2019, category: "Collaboration of the Year", work: "Bounce (Remix)", won: false, from: ["musicinaf62"] },
+        { year: 2018, category: "International/African Artist of the Year", won: true, from: ["lib18m", "lib18j"] },
       ],
     },
     {
@@ -1590,6 +1600,13 @@ export const davidoCareer: Career = {
       ceremony: "Dubai Urban Music Awards",
       results: [
         { year: 2026, category: "Best International Male Artist", won: true, from: ["thewillduma", "sundiata"] },
+      ],
+    },
+    {
+      ceremony: "Legit Entertainment Awards",
+      results: [
+        { year: 2024, category: "Best Male Artiste", won: true, from: ["legit24", "legit24n"] },
+        { year: 2024, category: "Global Afrobeat Artist", won: true, from: ["legit24", "legit24n"] },
       ],
     },
   ],

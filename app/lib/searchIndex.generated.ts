@@ -951,7 +951,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Urban Music Awards South Africa",
     "path": "/records/awards#body=Urban%20Music%20Awards%20South%20Africa",
     "section": "Awards",
-    "description": "0 wins from 1 nomination.",
+    "description": "1 win from 1 nomination.",
     "keywords": [
       "award",
       "awards",

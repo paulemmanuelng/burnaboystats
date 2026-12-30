@@ -1,0 +1,67 @@
+# The awards sweep: Career Records, 30 Dec 2026
+
+**Read:** each artist's Career awards, checked line by line against fans' published lists of their awards and against the ceremonies' own winners and nominees pages, on 30 December 2026. The fans' lists are pointers only: their totals are never copied, and a line from them is added only where the awarding body's own page, or a reliable report that names the artist, was opened and read. Every row below names that page. Each line was found by one reader and checked by a second, who read the pages again.
+
+**Rules:** those of every sweep before it. An award is listed when the ceremony or a press report gives the result, and the ceremony's own page wins where they differ. The year is the ceremony's own edition label. A win the body's own page doesn't show needs two independent reports (two outlets carrying one release count as one), and a nominees page never proves a win. An award to someone else (a director, a stylist, a co-writer) is not the artist's. Each award is counted once. A saved copy (web.archive.org) is read only where the site is gone or no longer shows the page and its robots.txt never barred readers, never for a site that refuses them.
+
+## Wins added
+
+| Artist | Ceremony | Year | Category | Work | Pages |
+|---|---|---|---|---|---|
+| Davido | MTN Liberia Music Awards | 2018 | International/African Artist of the Year | | <https://www.musicinafrica.net/magazine/liberia-music-awards-2018-full-list-winners>; <https://www.myjoyonline.com/video-liberian-acts-snubbed-as-kuami-eugene-steals-show-at-liberia-music-awards/> |
+| Davido | Legit Entertainment Awards | 2024 | Best Male Artiste | | the awards' own winners, <https://www.legit.ng/entertainment/celebrities/1599608-davido-tiwa-savage-taaooma-wins-big-legit-entertainment-awards-2024/>, and nominees, <https://www.legit.ng/entertainment/celebrities/1594351-legitng-announces-entertainment-awards-2024-declares-voting-lines-open/> |
+| Davido | Legit Entertainment Awards | 2024 | Global Afrobeat Artist | | the same two pages |
+| Davido | Nigeria Entertainment Awards | 2018 | AfroPop Male Artist of the Year | | <https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/>; Pulse Nigeria, saved copy |
+| Davido | Urban Music Awards | 2018 | African Artist of the Year | *Fia* | the awards' own 2018 winners, saved copy |
+| Tyla | Gold Derby Music Awards | 2025 | Best R&B Album | *Tyla* | <https://www.goldderby.com/music/2024/charli-xcx-wins-gold-derby-music-awards/>; nominees, <https://www.goldderby.com/feature/2025-gold-derby-music-awards-nominations-list-charli-xcx-1206004907/> |
+| Fireboy DML | Urban Music Awards | 2023 | Best Collaboration | *Peru* (with Ed Sheeran) | the awards' own release, saved copy; <https://bangpremier.com/story/2/2753749/chris-brown-wins-big-at-2023-urban-music-awards> |
+
+Gold Derby's 2025 awards were announced on 13 Dec 2024: five named nominees a category, chosen by readers and decided by its registered users.
+
+**Burna Boy, six wins on his Career page for the first time.** burnaboystats' own awards data already held them, with no outside page, so the Career page left them out. Each now has one: IRAWMA 2024 and 2025 Best African Entertainer (The Gleaner and NotJustOk; IRAWMA's own 42nd winners page), the 2025 AAEA's Overall Male Artist in Africa (Pulse Nigeria and Nigerian NewsDirect), the 2024 Caribbean Music Awards' Collaboration of the Year (Dancehall) for *Talibans II* (South Florida Caribbean News and WIC News), the 2019 4Syte TV Music Video Awards' African Act (MyJoyOnline and BellaNaija), and the 2023 Ghana Entertainment Awards USA's Best African Entertainer (the awards' own 2023 winners).
+
+## Results corrected
+
+| Artist | Ceremony | Year | Category | Work | Was | Now | Page |
+|---|---|---|---|---|---|---|---|
+| Wizkid | tooXclusive Awards | 2016 | Artiste of the Year | | nominated | won | <https://tooxclusive.com/news/2016-tooxclusive-awards-winners/> |
+| Wizkid | tooXclusive Awards | 2016 | Male Artiste of the Year | | nominated | won | <https://tooxclusive.com/news/2016-tooxclusive-awards-winners/> |
+| Davido | BEN TV Awards | 2014 | Music Video of the Year | *Aye* | nominated | won | the awards' own 2014 winners, saved copy |
+| Burna Boy | Urban Music Awards South Africa | 2025 | Best International Collaboration | *Tshwala Bam (Remix)* | nominated | won | the awards' own 2025 winners, saved copy; Briefly News |
+
+The same tooXclusive post gives 2016's Collaboration of the Year and Best Street-Hop Track to other songs, so Wizkid's two other nominations that year stay as they were, now with their result's page. BEN TV's list credits *Aye* to Davido; its director, Clarence Peters, won a separate prize. The Urban Music Awards' list names TitoM & Yuppe & Burna Boy for the remix. Music In Africa gives the category to *No.1* (Tyla and Tems), against the awards' own list, so Tyla's and Tems's nominations stay.
+
+## Nominations added
+
+- **Tyla, Gold Derby Music Awards 2025, Best R&B Artist** (SZA won), on the same two pages as her win.
+- **Tyla, NXT Honors 2023, Best Female Artiste and Breakout Star**, on the awards' own nominees page and statistical report (saved copies). Khosi Twala won Breakout Star.
+
+## Sources added or corrected
+
+- **Wizkid, MUMA Awards 2021** (Biggest African Music Exporter; Best African Album/EP, *Made in Lagos*): the awards' own winners page for 2021, <https://web.archive.org/web/20221206184942/https://www.muzikolmusicawards.com/winners?target=2021>, beside the report that stood alone. The site still serves the same page, but under a certificate issued for another name, so browsers warn; the saved copy is cited.
+- **Sources named "Wireless Festival"**: saved copies of other sites, renamed to what they are (the BEN TV Awards, the MAYA Awards, TheNET, MTV Africa Music Awards, Pulse Nigeria): Wizkid 4, Davido 4, Adekunle Gold 3, Kizz Daniel 6, Olamide 6, Tiwa Savage 2. No award row changes.
+- **Tyla, Music Awards Japan 2026, Best International R&B/Contemporary Song in Japan (*Chanel*)**: the awards' own winners page, <https://www.musicawardsjapan.com/2026/en/awards/>, in place of Wikipedia.
+- **Burna Boy, AFRIMA 2026, Best African Collaboration (*Laho II*)**: AFRIMA's own release of the winners and Music In Africa, in place of Wikipedia.
+- **Burna Boy, Edison 2020, World (*African Giant*)**: the Edison's own 2020 edition and artist pages, in place of Wikipedia.
+- **Burna Boy, Nigeria Entertainment Awards 2018, Album of the Year (*Outside*)**: tooXclusive's copy of the winners list, ahead of Wikipedia.
+
+## Looked at and not added
+
+- **Davido, MTN Liberia Music Awards 2019, International Artist of the Year**: one report (Music In Africa; another site copies it word for word), and the awards' own site has no 2019 results.
+- **Davido, Berlin Fashion Film Festival 2024, Best Costume/Styling**: the festival credits the film's makers, not him.
+- **Tyla, AAEA 2024 (four wins), AAEA 2025 Showstopper, NXT Honors 2025 and 2026, South African Social Media Awards 2025**: no page of the awards and no report could be found.
+- **Tyla, Urban Music Awards South Africa 2025, Best International Collaboration (*No.1*)**: the awards' own list gives it to the *Tshwala Bam* remix.
+- **Burna Boy, BMI London Awards 2023 (*Last Last*)**, and **Rema, ASCAP Rhythm & Soul Awards 2024 (*Calm Down*)**: no readable page shows that the society named the artist.
+- **Honours** (songwriter plaques and citations, honour rolls) are not part of this change.
+
+## Totals this moves
+
+| Artist | Wins | Nominations |
+|---|---|---|
+| Wizkid | 176 → 178 | 421 → 419 |
+| Davido | 117 → 123 | 368 → 367 |
+| Burna Boy | 91 → 98 | 321 → 320 |
+| Tyla | 53 → 54 | 128 → 131 |
+| Fireboy DML | 13 → 14 | 78 |
+
+burnaboystats' own awards data for Burna Boy goes from 102 wins to 103 (the Urban Music Awards South Africa result). The Career page's 98 and that 103 now differ by five rows: four songwriting citations and one 2013 win with no page found.

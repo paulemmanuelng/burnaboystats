@@ -299,6 +299,11 @@ export const tylaCareer: Career = {
     complex: ["Complex", "https://complex.com/pop-culture/a/tracewilliamcowen/streamer-awards-2026-winners-roundup"],
     upstream: ["Upstream", "https://upstream.so/blog/streamer-awards-2026-winners/"],
     duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-female-artist"],
+    gd25: ["Gold Derby", "https://www.goldderby.com/music/2024/charli-xcx-wins-gold-derby-music-awards/"],
+    gd25n: ["Gold Derby", "https://www.goldderby.com/feature/2025-gold-derby-music-awards-nominations-list-charli-xcx-1206004907/"],
+    maj26: ["Music Awards Japan", "https://www.musicawardsjapan.com/2026/en/awards/"],
+    nxt23n: ["NXT Honors (archived)", "https://web.archive.org/web/20240625204544id_/https://topchartsafrica.com/nxthonors/"],
+    nxt23s: ["NXT Honors (archived)", "https://web.archive.org/web/20250624012010id_/https://topchartsafrica.com/nxt-honors-2023-statistical-report/"],
   },
   awards: [
     {
@@ -494,7 +499,7 @@ export const tylaCareer: Career = {
     {
       ceremony: "Music Awards Japan",
       results: [
-        { year: 2026, category: "Best International R&B/Contemporary Song in Japan", work: "Chanel", won: true, from: ["sonymu", "list"] },
+        { year: 2026, category: "Best International R&B/Contemporary Song in Japan", work: "Chanel", won: true, from: ["maj26", "sonymu"] },
         { year: 2026, category: "Best of Listeners’ Choice: International Song", work: "Chanel", won: false, from: ["sonymu", "list"] },
       ],
     },
@@ -736,6 +741,20 @@ export const tylaCareer: Career = {
       ceremony: "Dubai Urban Music Awards",
       results: [
         { year: 2026, category: "Best International Female Artist", won: false, from: ["duma"] },
+      ],
+    },
+    {
+      ceremony: "Gold Derby Music Awards",
+      results: [
+        { year: 2025, category: "Best R&B Album", work: "Tyla", won: true, from: ["gd25", "gd25n"] },
+        { year: 2025, category: "Best R&B Artist", won: false, from: ["gd25n", "gd25"] },
+      ],
+    },
+    {
+      ceremony: "NXT Honors",
+      results: [
+        { year: 2023, category: "Best Female Artiste", won: false, from: ["nxt23n"] },
+        { year: 2023, category: "Breakout Star", won: false, from: ["nxt23n", "nxt23s"] },
       ],
     },
   ],
