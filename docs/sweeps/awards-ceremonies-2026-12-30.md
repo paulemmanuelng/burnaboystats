@@ -40,7 +40,7 @@ Burna Boy's Urban Music Awards 2020 win stood in burnaboystats' own awards data 
 | Davido | Uganda HiPipo Music Awards | 2019 | Best Song from Western Africa | *Assurance* | nominated | won | the awards' own 2019 winners, saved copy |
 | Wizkid | Urban Music Awards | 2022 | Artist of the Year (Africa) | | nominated | won | the awards' own 2022 winners, saved copy |
 
-AFRIMMA's own list of its 2021 winners, gone from its live site, reads "Best Live Act – Burnaboy (Nigeria)". Music In Africa sets Fally Ipupa in bold in that category, but it also sets him in bold for Best Male Central Africa, the award the body's list gives him; the body's page decides. Muzikol's page gives Best African Song to *Love Nwantiti*, so Davido, Tems and Wizkid stay nominees in that category. Music In Africa's list of HiPipo's 2019 winners has no winner for Best Song from Western Africa, which is why the win was missed; Olamide, Tiwa Savage, Wizkid and Mr Eazi stay nominees. The Urban Music Awards' 2022 post names Wizkid once, in its list, and nothing on the page goes against it; Burna Boy, Davido, Rema and Tiwa Savage stay nominees.
+AFRIMMA's own list of its 2021 winners, gone from its live site, reads "Best Live Act – Burnaboy (Nigeria)". Music In Africa sets Fally Ipupa in bold in that category, but it also sets him in bold for Best Male Central Africa, the award the body's list gives him; the body's page decides. Muzikol's page gives Best African Song to *Love Nwantiti*, so Davido, Tems and Wizkid stay nominees in that category. Music In Africa's list of HiPipo's 2019 winners has no winner for Best Song from Western Africa, which is why the win was missed; Olamide, Tiwa Savage and Wizkid stay nominees, and Mr Eazi goes in as one. The Urban Music Awards' 2022 post names Wizkid once, in its list, and nothing on the page goes against it; Burna Boy, Davido, Rema and Tiwa Savage stay nominees.
 
 ## Nominations added
 
@@ -78,7 +78,7 @@ These count as nominations. In burnaboystats' own awards data Burna Boy's three 
 
 ## Names and ceremonies corrected
 
-- **Burna Boy, Global Music Awards Africa 2021**: the win is "Global Artist of the Year", the body's name on Music In Africa's list, <https://musicinafrica.net/magazine/global-music-awards-africa-2021-all-winners/>, and the name Davido's and Wizkid's rows carry. It stood as "Artiste of the Year". The win stands.
+- **Burna Boy, Global Music Awards Africa 2021**: the win is "Global Artist of the Year", the category's name on Music In Africa's list of the winners, <https://musicinafrica.net/magazine/global-music-awards-africa-2021-all-winners/>, and the name Davido's and Wizkid's rows carry. It stood as "Artiste of the Year". The win stands.
 - **Burna Boy, International Artist of the Year 2025**: the nomination stood under the Urban Music Awards in London. It belongs to the Urban Music Awards South Africa (Pretoria, 3 May 2025), whose nominees and winners are on Music In Africa's list, <https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/>, and HYPE Magazine's, <https://hypemagazine.co.za/2025/03/25/urban-music-awards-celebrates-20th-anniversary-with-historic-expansion-to-south-africa/>. No London edition of 2025 was found. Davido won. Moved, not added, so the count of bodies holds; with these pages it is on his Career page for the first time.
 - **Burna Boy, Ghana Music Awards UK 2021**: "African Artiste of the Year", as the body spells it and as his 2019 and 2022 rows read. It stood as "African Artist of the Year".
 
