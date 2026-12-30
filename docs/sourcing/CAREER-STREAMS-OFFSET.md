@@ -836,3 +836,58 @@ published 11,623,945,565 -> 11,605,032,592
   pages to the unit.
 
 Reading file: docs/sourcing/chartmasters/reads/2026-12-12.json.
+
+## 30 Dec 2026 — re-measured on the Playcounts Tool after kworb's raw sum fell
+
+kworb's raw sum for Burna Boy fell 10,049,458 on its 28 Dec page, against a daily of
+6,681,580, and moved 23,779 on its 29 Dec page, against 7,158,788. The published total
+stayed at 11,711,584,585 (the 27 Dec page's raw plus 179,198,852), and the Stats live run
+flagged the fall. Paul asked for the ChartMasters links on 30 Dec and opened each page.
+Re-measured on a DIRECT read of ChartMasters' Playcounts Tool, signed in on Paul's own
+account, in the site's own browser. Paul opened the `?`-URLs at `valid_as_of=20261228`
+himself, because robots.txt bars them for automated visitors. Burna Boy's page printed
+"Streams updated through December 28, 2026" and "Audio streams for Burna Boy". His kworb
+page was on 2026/12/29, so this is a true day-N ↔ page-N+1 pair. The Tool's latest day was
+29 Dec, but kworb had built no 30 Dec page to pair it with.
+
+```
+ChartMasters through 28 Dec   11,739,572,264   (Playcounts Tool, Total row)
+kworb raw, page 2026/12/29    11,522,360,054
+offset   179,198,852  ->  217,212,210   (+38,013,358)
+published 11,711,584,585 -> 11,739,572,264
+```
+
+- **The pair is one day.** Burna Boy's Latest page on the Tool (through 29 Dec,
+  11,746,917,419) is 7,345,155 above the 28 Dec page, about one of the Tool's dailies
+  (7,188,564 on 28 Dec). kworb's 29 Dec page carries 7,158,788 for its daily, 29,776 under
+  the Tool's 28 Dec daily.
+- **The step, page by page.** Since the 12 Dec pair (ChartMasters through 10 Dec,
+  11,605,032,592; kworb's 11 Dec page, 11,425,833,740), ChartMasters gained 134,539,672
+  and kworb's raw sum 96,526,314. kworb's own dailies on its 16 pages 12/12–12/29 (each
+  banked in the bot's commits) summed 109,052,693. It built no page for 23 or 24 Dec;
+  their streams show only in the 25 Dec page's movement:
+
+  | kworb page | raw sum moved | daily | raw against the day |
+  |---|---|---|---|
+  | 2026/12/17 | +9,369,213 | 6,550,811 | 2,818,402 over |
+  | 2026/12/25 (carries 23 and 24 Dec) | +16,295,415 | 7,859,749 | 8,435,666 over |
+  | 2026/12/26 | +8,078,459 | 7,085,820 | 992,639 over |
+  | 2026/12/27 | +5,966,472 | 7,189,877 | 1,223,405 short |
+  | 2026/12/28 | −10,049,458 | 6,681,580 | 16,731,038 short |
+  | 2026/12/29 | +23,779 | 7,158,788 | 7,135,009 short |
+  | the other 10 pages | | | 316,366 over, net |
+
+  ChartMasters ran 25,486,979 above kworb's 16 dailies; the two days without a page come
+  to 14,444,743 at their neighbours' dailies (6,584,994 and 7,859,749). The 28 and 29 Dec
+  pages are titles leaving kworb's counted set, not streams: every Burna Boy song past
+  100 million was still on his page and none lower, and ChartMasters, which kept rising,
+  took none of the fall. Net, +38,013,358, over the script's 25M guard: `--force`.
+- **What the published figure said meanwhile.** It stayed at 11,711,584,585 from 28 Dec,
+  27,987,679 under ChartMasters' 28 Dec total; raw plus the old offset would have read
+  11,701,558,906 on the 29 Dec page.
+- **Flags.** `--kworb-frozen`, because kworb's Tems page was on 2026/12/28 at the read
+  (22:16 and 22:32 UTC) and at the run; it changes her 2026 ledger only. `--force` for the
+  step. Two `--dry-run`s first (without `--force`, refused at the guard, done by
+  22:39:51 UTC; with it, done by 22:40:21 UTC), then the run, done by 22:40:39 UTC.
+
+Reading file: docs/sourcing/chartmasters/reads/2026-12-30.json.

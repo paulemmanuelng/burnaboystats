@@ -27,6 +27,16 @@ import rows from "./careerStreamsAnchors.json";
  * were made (Paul, 23 Dec 2026: "just use kworb for now"). A comparison never
  * sets one count beside the other (lib/pairFaqs.ts). They are listed in
  * tests/careerStreamsAnchors.test.ts, and each leaves the list with its reading.
+ * Read again on 30 Dec 2026 for Burna Boy, Wizkid, Asake, Rema, Davido, Fireboy DML, Victony
+ * and Tiwa Savage: kworb's own totals for them had fallen on later pages while ChartMasters'
+ * kept rising, so the Stats live run held each one's last reading. Every song past 100
+ * million was still listed, none lower, so the fall was in the songs below it. Asake's held
+ * page, stamped 27 December, read 5,026,090,025: 119,861,912 above the day before and
+ * 103,048,404 above kworb's page of 29 December. Each row is ChartMasters through the day
+ * before kworb's newest page (28 December for the first five, 27 December for the other
+ * three), with kworb typed: that page's total, which is also the artist's careerStreams.json
+ * total, rebuilt from kworb's newest pages the same evening. The reading:
+ * docs/sourcing/chartmasters/reads/2026-12-30.json.
  * The record of each reading and pairing: ~/burnaboy-work/career-next/
  * streams-offset-2026-12-18/README.md. A new reading replaces the row.
  */

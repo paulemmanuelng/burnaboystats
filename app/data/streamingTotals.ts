@@ -19,7 +19,26 @@
 // to kworb's raw sum before writing this string. Never hand-edit either string —
 // the next bot run overwrites it. To move the figure, move the offset.
 //
-// CURRENT ANCHOR — 12 Dec 2026, ChartMasters' Playcounts Tool read directly
+// CURRENT ANCHOR — 30 Dec 2026, ChartMasters' Playcounts Tool read directly
+// (Paul's own account, the site's own browser, on the page he opened at
+// valid_as_of=20261228: "Streams updated through December 28, 2026"), after
+// kworb's raw sum fell on its 28 Dec page (10,049,458 below its 27 Dec page,
+// against a daily of 6,681,580) and moved 23,779 on its 29 Dec page (against a
+// daily of 7,158,788), while ChartMasters kept rising:
+//
+//     ChartMasters through 28 Dec   11,739,572,264
+//     kworb raw, page 2026/12/29    11,522,360,054
+//     offset                           217,212,210
+//
+// A same-date pair for Burna Boy on a printed through-date, so nothing is
+// inferred. The +38,013,358 step is over the script's 25M guard, so the run
+// took --force, and --kworb-frozen changed Tems' 2026 ledger only (her kworb
+// page was on 28 Dec). Since the 12 Dec pair ChartMasters gained 134,539,672
+// and kworb's raw sum 96,526,314, against its own dailies of 109,052,693 on its
+// 16 pages 12/12–12/29 (it built none for 23 or 24 Dec).
+// docs/sourcing/chartmasters/reads/2026-12-30.json.
+//
+// The 12 Dec anchor, ChartMasters' Playcounts Tool read directly
 // (Paul's own account, the site's own browser: "Streams updated through
 // December 10, 2026"), on Paul's request of 12 Dec to update every number that
 // needs ChartMasters. kworb's raw sum had not fallen, but its 30 Nov page moved
@@ -185,7 +204,7 @@
 // published figure.
 //
 // Method and full evidence: docs/sourcing/CAREER-STREAMS-OFFSET.md.
-export const spotifyTotalStreams = "11.71B";
+export const spotifyTotalStreams = "11.74B";
 
 /**
  * The day ChartMasters (its Playcounts Tool, or its public artist page) was last read to anchor the offset —
@@ -213,12 +232,18 @@ export const spotifyTotalStreams = "11.71B";
  * the same read. 18 Nov 2026: the Playcounts Tool again (the membership was
  * renewed that day), after kworb's raw sum fell on its 15 and 16 Nov pages; the
  * ChartMasters-16 Nov ↔ kworb-17 Nov pair re-measured it at 198,111,825, with
- * all five 2026 rows on the same read.
+ * all five 2026 rows on the same read. 12 Dec 2026: the Playcounts Tool again,
+ * on Paul's request to update every number that needs ChartMasters; the
+ * ChartMasters-10 Dec ↔ kworb-11 Dec pair re-measured it at 179,198,852, with
+ * all five 2026 rows on the same read. 30 Dec 2026: the Playcounts Tool again,
+ * after kworb's raw sum fell on its 28 Dec page and barely moved on its 29 Dec
+ * page; the ChartMasters-28 Dec ↔ kworb-29 Dec pair re-measured it at
+ * 217,212,210 (--force), with all five 2026 rows on the same read.
  * /methodology prints this date; it still said "17 September"
  * after four newer reads. Move it with every anchor read, and
  * tests/siteDebugWording.test.ts holds it to the newest read on file.
  */
-export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-12-12";
+export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-12-30";
 
 /**
  * The day the career total above was last published: the UTC day of the
@@ -229,7 +254,7 @@ export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-12-12";
  * (design review 8 Oct 2026, fix 23). Its first value is the metric's own
  * `lastChanged`, the day the bot last wrote the figure.
  */
-export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-28";
+export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-30";
 
 // The same daily figure, unrounded.
 //
@@ -239,7 +264,7 @@ export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-28";
 // and rounding the one live input forced its derived figures to be rounded too.
 // Both are written by the SAME metric on the same daily run, so they cannot
 // disagree with each other.
-export const spotifyTotalStreamsExact = "11,711,584,585";
+export const spotifyTotalStreamsExact = "11,739,572,264";
 
 // Every video on Burna Boy's own YouTube channel — the total its about page
 // prints for that channel alone, not his videos on other artists' channels.

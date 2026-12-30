@@ -1,0 +1,204 @@
+{
+  "$comment": "DIRECT TOOL READS WITH A PRINTED THROUGH-DATE. Read 30 Dec 2026 on ChartMasters' PLAYCOUNTS TOOL, signed in on Paul's own account, in the site's own browser. Paul opened every ?-URL himself, one tab per artist (robots.txt bars them for automated visitors; the agent did not navigate there): valid_as_of=20261228 for Burna Boy, Wizkid, Tems, Asake, Tyla, Rema and Davido, and valid_as_of=20261227 for Fireboy DML, Tiwa Savage and Victony. The agent read each tab's URL (artist_name, valid_as_of), its 'Streams updated through' day and its Total row's Spotify total. Why those days: kworb's newest pages at 22:16 and 22:32 UTC were stamped 2026/12/29 for Burna Boy, Wizkid, Asake, Tyla, Rema and Davido and 2026/12/28 for Tems, Fireboy DML, Victony and Tiwa Savage, and ChartMasters' day N pairs with kworb's page stamped N+1. Used for Burna Boy's career total, the five 2026 ledgers (Tems with --kworb-frozen) and the eight Career Records anchors (app/data/careerStreamsAnchors.json).",
+  "readOn": "2026-12-30",
+  "source": "ChartMasters Playcounts Tool",
+  "run": "node scripts/chartmasters-anchor.mjs --kworb-frozen --force docs/sourcing/chartmasters/reads/2026-12-30.json, done by 22:40:39 UTC. Two dry runs first: without --force, done by 22:39:51 UTC, refused at the 25,000,000 guard (offset step +38,013,358); with --force, done by 22:40:21 UTC. The run read the reading with ISO day keys (2026-12-28, 2026-12-27) and no per-artist source; the keys and sources here were then written in the file's usual form, and each 2026 ledger's anchor source opened with its artist's source line, as the script writes it when the reading carries one. Same days, same totals: nothing the script computed changes.",
+  "toolRead": {
+    "readOn": "2026-12-30",
+    "validAsOf": "20261228",
+    "through": "December 28, 2026",
+    "how": "Paul signed in to his own ChartMasters account in the site's own browser and opened the seven ?-URLs at valid_as_of=20261228, each in its own tab.",
+    "totals": {
+      "burna-boy": 11739572264,
+      "wizkid": 12400311503,
+      "tems": 6777866770,
+      "asake": 4939595386,
+      "tyla": 5129642127,
+      "rema": 7184340702,
+      "davido": 4451230510
+    },
+    "$comment": "Every tab's total was read with its URL and through-day. Burna Boy's and Wizkid's tabs were read again later the same evening, while still open, for the label and the Total row's weekly and daily columns; Paul had closed the other five by then, so only their totals are on file.",
+    "labels": {
+      "burna-boy": "Audio streams for Burna Boy",
+      "wizkid": "Audio streams for Wizkid"
+    },
+    "last7Days": {
+      "burna-boy": 51876684,
+      "wizkid": 41646676
+    },
+    "daily": {
+      "burna-boy": 7188564,
+      "wizkid": 5819110
+    }
+  },
+  "toolRead1227": {
+    "readOn": "2026-12-30",
+    "validAsOf": "20261227",
+    "through": "December 27, 2026",
+    "how": "Paul opened the three ?-URLs at valid_as_of=20261227 the same evening, each in its own tab; Victony's last, after the anchor run (his is a Career Records anchor only).",
+    "totals": {
+      "fireboy-dml": 2884023239,
+      "tiwa-savage": 985846441,
+      "victony": 1722514661
+    },
+    "labels": {
+      "victony": "Audio streams for Victony"
+    },
+    "$comment": "Victony's Total row printed 0 in the weekly column and N/A against 7 days ago; only its total is used."
+  },
+  "latestReads": {
+    "$comment": "Not used as data. The Tool's Latest pages, read first the same evening (each printed 'Streams updated through December 29, 2026'): a day past the dated reads, with no kworb page to pair with until kworb builds its 30 Dec pages.",
+    "through": "December 29, 2026",
+    "totals": {
+      "burna-boy": 11746917419,
+      "wizkid": 12406224321,
+      "asake": 4945513289,
+      "rema": 7189565242,
+      "davido": 4454327837,
+      "fireboy-dml": 2886984641,
+      "victony": 1726505845,
+      "tiwa-savage": 986874099
+    }
+  },
+  "kworbStamps": {
+    "burna-boy": {
+      "lastUpdated": "2026-12-29",
+      "total": 11522360054,
+      "daily": 7158788
+    },
+    "wizkid": {
+      "lastUpdated": "2026-12-29",
+      "total": 11698429203,
+      "daily": 5421096
+    },
+    "tems": {
+      "lastUpdated": "2026-12-28",
+      "total": 6653541929,
+      "daily": 4374778
+    },
+    "asake": {
+      "lastUpdated": "2026-12-29",
+      "total": 4923041621,
+      "daily": 5776107
+    },
+    "tyla": {
+      "lastUpdated": "2026-12-29",
+      "total": 5122345579,
+      "daily": 2434340
+    }
+  },
+  "careerPair": {
+    "chartmasters": "December 28, 2026",
+    "kworbPage": "2026-12-29",
+    "kworbRaw": 11522360054
+  },
+  "offsetStep": {
+    "$comment": "The career offset's step from the 12 Dec pair, each side from its own read file, and kworb's pages between the two pairs as the stats bot banked them (each page's lastStamp in its commits). Days with no kworb page carry no daily: their streams show only in the next page's raw movement. The step is over the script's 25,000,000 guard, so the run took --force: kworb's raw sum fell on its 28 Dec page and barely moved on its 29 Dec page, 23,866,047 short of their two dailies, while ChartMasters kept rising.",
+    "previousPair": {
+      "chartmasters": 11605032592,
+      "kworbPage": "2026-12-11",
+      "kworbRaw": 11425833740,
+      "offset": 179198852
+    },
+    "chartmastersGain": 134539672,
+    "kworbRawGain": 96526314,
+    "kworbPages": 16,
+    "daysWithoutAPage": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "kworbDailies": 109052693,
+    "rawAboveDailies": -12526379,
+    "pagesOffByMoreThanHalfAMillion": {
+      "2026-12-17": 2818402,
+      "2026-12-25": 8435666,
+      "2026-12-26": 992639,
+      "2026-12-27": -1223405,
+      "2026-12-28": -16731038,
+      "2026-12-29": -7135009
+    },
+    "force": true
+  },
+  "artists": {
+    "burna-boy": {
+      "spotifyId": "3wcj11K77LjEY1PkEazffa",
+      "name": "Burna Boy",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', 'Audio streams for Burna Boy', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 11739572264
+      }
+    },
+    "wizkid": {
+      "spotifyId": "3tVQdUvClmAT7URs9V3rsp",
+      "name": "Wizkid",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', 'Audio streams for Wizkid', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 12400311503
+      }
+    },
+    "tems": {
+      "spotifyId": "687cZJR45JO7jhk1LHIbgq",
+      "name": "Tems",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 6777866770
+      }
+    },
+    "asake": {
+      "spotifyId": "3a1tBryiczPAZpgoZN9Rzg",
+      "name": "Asake",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 4939595386
+      }
+    },
+    "tyla": {
+      "spotifyId": "3SozjO3Lat463tQICI9LcE",
+      "name": "Tyla",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 5129642127
+      }
+    },
+    "rema": {
+      "spotifyId": "46pWGuE3dSwY3bMMXGBvVS",
+      "name": "Rema",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 7184340702
+      }
+    },
+    "davido": {
+      "spotifyId": "0Y3agQaa6g2r0YmHPOO9rh",
+      "name": "Davido",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261228: 'Streams updated through December 28, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 28, 2026": 4451230510
+      }
+    },
+    "fireboy-dml": {
+      "spotifyId": "75VKfyoBlkmrJFDqo1o2VY",
+      "name": "Fireboy DML",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261227: 'Streams updated through December 27, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 27, 2026": 2884023239
+      }
+    },
+    "tiwa-savage": {
+      "spotifyId": "1hNaHKp2Za5YdOAG0WnRbc",
+      "name": "Tiwa Savage",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261227: 'Streams updated through December 27, 2026', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 27, 2026": 985846441
+      }
+    },
+    "victony": {
+      "spotifyId": "1E5hfn5BduN2nnoZCJmUVG",
+      "name": "Victony",
+      "source": "ChartMasters Playcounts Tool (Paul's own account, read 30 Dec 2026 on the page Paul opened at valid_as_of=20261227: 'Streams updated through December 27, 2026', 'Audio streams for Victony', the Total row; see reads/2026-12-30.json)",
+      "days": {
+        "December 27, 2026": 1722514661
+      }
+    }
+  }
+}
