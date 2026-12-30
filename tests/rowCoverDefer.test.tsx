@@ -24,7 +24,7 @@ import ChartsPage from "../app/records/charts/page";
 import LiveChartsPage from "../app/live-charts/page";
 import CertificationsPage from "../app/certifications/page";
 import { afrobeatsArtists } from "../app/data/afrobeats";
-import { hasLiveBoard } from "../app/data/liveBoards";
+import { liveBoardFor } from "../app/data/liveBoards";
 import mobileCharts from "../app/components/mobileOfficialCharts.module.css";
 import mobileLive from "../app/components/mobileLiveCharts.module.css";
 import mobileCerts from "../app/components/mobileCerts.module.css";
@@ -166,7 +166,10 @@ describe("each screen's slot defers the art and keeps the tile's place", () => {
 
 const boardArtists = afrobeatsArtists;
 const withCharts = boardArtists.filter((a) => a.charts.length > 0);
-const withLive = boardArtists.filter((a) => hasLiveBoard(a.slug));
+// Only boards with a release today: a board artist can be off every live chart on
+// a given day (Amaarae, swept 29 Dec 2026: 0 releases), and an empty board has no
+// cover to check. Its page still renders, with Live at 0 (artistSwitcher.test.tsx).
+const withLive = boardArtists.filter((a) => (liveBoardFor(a.slug)?.releases.length ?? 0) > 0);
 
 describe("Burna Boy's phone lists hold every cover in a slot", () => {
   it("/records/charts", () => check(<ChartsPage />, SCREENS.charts));

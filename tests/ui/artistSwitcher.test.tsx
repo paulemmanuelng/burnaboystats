@@ -88,7 +88,13 @@ describe("Wizkid: one switcher per layout on each of the three pages", () => {
       for (const k of KEYS) {
         const segs = artistPageSegments(a, k);
         expect(segs.filter((s) => s.current).map((s) => s.key), a.slug).toEqual([k]);
-        if (a.swept) for (const s of segs) expect(s.count, `${a.slug} ${s.key}`).toBeGreaterThan(0);
+        // Live counts today's placements, and a swept artist can be off every live
+        // chart on a given day (Amaarae, swept 29 Dec 2026): its tab stays, at 0.
+        if (a.swept)
+          for (const s of segs) {
+            if (s.key === "live" && liveBoardFor(a.slug)!.releases.length === 0) expect(s.count, `${a.slug} live`).toBe(0);
+            else expect(s.count, `${a.slug} ${s.key}`).toBeGreaterThan(0);
+          }
       }
   });
 });
