@@ -45,56 +45,42 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-29";
+  export const liveChartsUpdated = "2026-12-30";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-29T07:15Z";
+  export const liveChartsBuiltAt = "2026-12-30T21:35Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
-    "title": "Okay",
+    "title": "Party No Dey Stop",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 43,
-            "movement": 5
+            "country": "GM",
+            "name": "Gambia",
+            "position": 69,
+            "movement": 0
           },
           {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 72,
-            "movement": -4
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 141,
-            "movement": -19
+            "country": "LR",
+            "name": "Liberia",
+            "position": 159,
+            "movement": 0
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 141,
-            "movement": -39
+            "position": 175,
+            "movement": 0
           }
         ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Party No Dey Stop",
-    "platforms": [
+      },
       {
         "platform": "Shazam",
         "numberOnes": 0,
@@ -102,14 +88,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 102,
-            "movement": 8
+            "position": 91,
+            "movement": 2
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 137,
-            "movement": -9
+            "position": 138,
+            "movement": 0
           }
         ]
       },
@@ -120,20 +106,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 127,
-            "movement": -22
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 183,
-            "movement": -46
+            "position": 114,
+            "movement": -18
           }
         ]
       }
@@ -143,7 +117,83 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e86ab7166b57a8cdbf56258f4a2c8ecb/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Okay",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 58,
+            "movement": 0
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 60,
+            "movement": 0
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 139,
+            "movement": 0
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 151,
+            "movement": 0
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Fuji Xtra",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 81,
+            "movement": 8
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 104,
+            "movement": 0
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 126,
+            "movement": 0
+          },
+          {
+            "country": "KW",
+            "name": "Kuwait",
+            "position": 185,
+            "movement": 0
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/0c0246810b0600a5ded873645d975b48/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Fast Fast",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -152,22 +202,28 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 103,
-            "movement": -2
-          },
+            "position": 97,
+            "movement": 0
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 121,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 78,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
+    "kind": "song",
     "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/0c0246810b0600a5ded873645d975b48/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Afro Pop, Vol. 1",
@@ -179,14 +235,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 130,
-            "movement": -35
+            "position": 132,
+            "movement": 0
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 139,
-            "movement": 7
+            "position": 173,
+            "movement": 0
           }
         ]
       }
@@ -205,8 +261,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 39,
-            "movement": -4
+            "position": 48,
+            "movement": -10
           }
         ]
       }
@@ -214,47 +270,6 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/f46a74caa65e77425ce587e5cfa480b4/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Done For Me",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZW",
-            "name": "Zimbabwe",
-            "position": 7,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-28",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/01426cbb4f0a651665ea7d8ac6c9d613/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Fast Fast",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 93,
-            "movement": 3
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "High",
@@ -266,8 +281,8 @@
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 156,
-            "movement": 44
+            "position": 138,
+            "movement": 0
           }
         ]
       }
@@ -286,9 +301,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 196,
-            "movement": null,
-            "status": "new"
+            "position": 143,
+            "movement": 0
           }
         ]
       }
@@ -296,6 +310,26 @@
     "kind": "song",
     "firstSeen": "2026-12-28",
     "cover": "https://cdn-images.dzcdn.net/images/cover/c14112fdf1105bbbd47a466989467149/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Done For Me",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "ZW",
+            "name": "Zimbabwe",
+            "position": 33,
+            "movement": -23
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-28",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/01426cbb4f0a651665ea7d8ac6c9d613/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "PAMI",
@@ -307,8 +341,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 163,
-            "movement": 11
+            "position": 177,
+            "movement": -13
           }
         ]
       }
@@ -367,8 +401,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 185,
-            "movement": 14
+            "position": 138,
+            "movement": 0
           }
         ]
       }

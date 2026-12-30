@@ -197,53 +197,53 @@
  },
  "tyla": {
   "spotify": "3SozjO3Lat463tQICI9LcE",
-  "updated": "2026-12-28",
-  "total": 5119794278,
+  "updated": "2026-12-29",
+  "total": 5122345579,
   "songs": [
    {
     "id": "0wYwXrgGrrU1idueX5A1wJ",
     "title": "Water",
-    "streams": 1527609567
+    "streams": 1528074920
    },
    {
     "id": "6XODwIPXQmVJS1tRabXDiS",
     "title": "PUSH 2 START",
-    "streams": 549226513
+    "streams": 549434700
    },
    {
     "id": "2QWAvedowH2qaiQmqIuxWV",
     "title": "CHANEL",
-    "streams": 442044866
+    "streams": 442352536
    },
    {
     "id": "7axl6v0Yv4ksLVMt6XItpc",
     "title": "Truth or Dare",
-    "streams": 379446305
+    "streams": 379640312
    },
    {
     "id": "22YkP95GjCfXkWKyU5k1zZ",
     "title": "Show Me Love (with Tyla)",
-    "streams": 373617234
+    "streams": 373837157
    },
    {
     "id": "6XpEm7VJ7TZxZTawH8BCSW",
     "title": "Jump",
-    "streams": 328166210
+    "streams": 328231907
    },
    {
     "id": "40ds3xedbMkWhszkGnZwxi",
     "title": "ART",
-    "streams": 189850759
+    "streams": 189906200
    },
    {
     "id": "6NiiHhJPTeSaJR2TfDzpPz",
     "title": "IS IT",
-    "streams": 113768574
+    "streams": 113844436
    },
    {
     "id": "6oa1NzHb7APzhIdxEtme3y",
     "title": "SHE DID IT AGAIN (feat. Zara Larsson)",
-    "streams": 109718373
+    "streams": 109901124
    }
   ],
   "totals": {
@@ -256,7 +256,8 @@
    "2026-12-25": 5113505329,
    "2026-12-26": 5115413143,
    "2026-12-27": 5117603412,
-   "2026-12-28": 5119794278
+   "2026-12-28": 5119794278,
+   "2026-12-29": 5122345579
   }
  },
  "ayra-starr": {
@@ -712,28 +713,28 @@
  },
  "ckay": {
   "spotify": "048LktY5zMnakWq7PTtFrz",
-  "updated": "2026-12-27",
-  "total": 3166234884,
+  "updated": "2026-12-29",
+  "total": 3168253413,
   "songs": [
    {
     "id": "2Xr1dTzJee307rmrkt8c0g",
     "title": "love nwantiti (ah ah ah)",
-    "streams": 1102290643
+    "streams": 1102939171
    },
    {
     "id": "4gvrJnKCKIPiacNsWVQwEU",
     "title": "love nwantiti (feat. Dj Yo! & AX'EL) - Remix",
-    "streams": 754781432
+    "streams": 755147415
    },
    {
     "id": "6bW7YnPQQffit1iwule5Vv",
     "title": "emiliana",
-    "streams": 330345810
+    "streams": 330511709
    },
    {
     "id": "1EYeZGTMCjV7uVey5fNWXM",
     "title": "love nwantiti (feat. ElGrande Toto) - North African Remix",
-    "streams": 213673537
+    "streams": 213822156
    }
   ],
   "totals": {
@@ -741,7 +742,8 @@
    "2026-12-22": 3160899194,
    "2026-12-25": 3164245313,
    "2026-12-26": 3165224092,
-   "2026-12-27": 3166234884
+   "2026-12-27": 3166234884,
+   "2026-12-29": 3168253413
   },
   "paired": {
    "day": "2026-12-22",
@@ -781,22 +783,23 @@
  },
  "ruger": {
   "spotify": "0a1SidMjD8D6EHvJph4n2H",
-  "updated": "2026-12-21",
-  "total": 1276919992,
+  "updated": "2026-12-28",
+  "total": 1277874926,
   "songs": [
    {
     "id": "6z5y2kdxF4XrEVRFVqdGVL",
     "title": "Asiwaju",
-    "streams": 246576962
+    "streams": 247492174
    },
    {
     "id": "57jUCJelGAISFxuea34lrr",
     "title": "Girlfriend",
-    "streams": 122226770
+    "streams": 122843133
    }
   ],
   "totals": {
-   "2026-12-21": 1276919992
+   "2026-12-21": 1276919992,
+   "2026-12-28": 1277874926
   }
  },
  "oxlade": {

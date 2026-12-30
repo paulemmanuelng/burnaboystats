@@ -68,7 +68,7 @@
       "field": "rank",
       "kind": "rank",
       "threshold": 1,
-      "baseline": 145,
+      "baseline": 144,
       "note": "Global rank by Spotify monthly listeners (lower is better) — the CURRENT rank, not his best. Auto-published hourly; displayed on /records/by-the-numbers, whose label used to read \"his highest position among all artists worldwide\" while this metric fed it a current figure. His best in the log is No. 36, so that label was wrong at any rank above it; it now describes where he currently sits.",
       "live": true,
       "sanity": {
@@ -94,9 +94,9 @@
           "describes": "the day the rank was read and published, its date line on /records/by-the-numbers"
         }
       ],
-      "lastChanged": "2026-12-29",
-      "lastSeenValue": 145,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 144,
+      "lastSeenAt": "2026-12-30",
       "$comment": "sanity.maxJump was 10, but withinSanity reads maxJump as a FRACTION of the baseline — |live-46|/46 > 10 needs live > 506, and max:500 already rejected that, so the jump guard was unreachable and the rank published unguarded. It is now maxDelta: 10, an absolute bound of ten chart places, which is what the 10 meant."
     },
     {
@@ -143,8 +143,8 @@
       },
       "lastChanged": "2026-12-28",
       "offset": 179198852,
-      "lastSeenValue": 11701535127,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 11701558906,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B.",
       "lastRawValue": 11532385733,
@@ -177,8 +177,8 @@
         }
       ],
       "lastChanged": "2026-12-28",
-      "lastSeenValue": 1597035877,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 1604489973,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -209,8 +209,8 @@
         }
       ],
       "lastChanged": "2026-12-28",
-      "lastSeenValue": 377553568,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 377842804,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -241,8 +241,8 @@
         }
       ],
       "lastChanged": "2026-12-28",
-      "lastSeenValue": 317525163,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 317662299,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -254,7 +254,7 @@
       "extractor": "youtubeViews",
       "kind": "peak",
       "threshold": 0.005,
-      "baseline": 500527165,
+      "baseline": 501577862,
       "live": true,
       "sanity": {
         "maxJump": 0.2,
@@ -272,9 +272,9 @@
           "describes": "displayed YouTube views on /music/on-the-low"
         }
       ],
-      "lastChanged": "2026-12-26",
-      "lastSeenValue": 501192444,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 501577862,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -305,8 +305,8 @@
         }
       ],
       "lastChanged": "2026-12-20",
-      "lastSeenValue": 124249292,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 124378488,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. Source moved off kworb on 28 Aug 2026: kworb.net/youtube/artist/burnaboy.html froze on 25 Aug, serving byte-identical totals for three days while still printing a ~105k/day view rate. The staleness alarm caught it. YouTube itself was 105k-309k views ahead on every one of the four."
     },
@@ -337,8 +337,8 @@
         }
       ],
       "lastChanged": "2026-12-16",
-      "lastSeenValue": 54036953,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 54099124,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -369,8 +369,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 13193223,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 13200200,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -401,8 +401,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1830465,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 1830638,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -433,8 +433,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1053974,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 1054159,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -465,8 +465,8 @@
         }
       ],
       "lastChanged": "2026-09-17",
-      "lastSeenValue": 1260431,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 1260578,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total."
     },
@@ -499,7 +499,7 @@
       "match": "Last Last",
       "kind": "peak",
       "threshold": 0.005,
-      "baseline": 632812611,
+      "baseline": 633630964,
       "live": true,
       "sanity": {
         "maxJump": 0.25,
@@ -517,9 +517,9 @@
           "describes": "Spotify streams on /music/last-last"
         }
       ],
-      "lastChanged": "2026-12-26",
-      "lastSeenValue": 633421620,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 633630964,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -532,7 +532,7 @@
       "match": "On the Low",
       "kind": "peak",
       "threshold": 0.005,
-      "baseline": 451653846,
+      "baseline": 452630782,
       "live": true,
       "sanity": {
         "maxJump": 0.25,
@@ -550,9 +550,9 @@
           "describes": "Spotify streams on /music/on-the-low"
         }
       ],
-      "lastChanged": "2026-12-26",
-      "lastSeenValue": 452374802,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 452630782,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -584,8 +584,8 @@
         }
       ],
       "lastChanged": "2026-12-29",
-      "lastSeenValue": 351535940,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 351680551,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -617,8 +617,8 @@
         }
       ],
       "lastChanged": "2026-12-26",
-      "lastSeenValue": 301966997,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 302101748,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -631,7 +631,7 @@
       "match": "wgft (feat. Burna Boy)",
       "kind": "peak",
       "threshold": 0.005,
-      "baseline": 358764444,
+      "baseline": 359567263,
       "live": true,
       "sanity": {
         "maxJump": 0.25,
@@ -649,9 +649,9 @@
           "describes": "Spotify streams on /music/wgft"
         }
       ],
-      "lastChanged": "2026-12-28",
-      "lastSeenValue": 359162061,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 359567263,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -683,8 +683,8 @@
         }
       ],
       "lastChanged": "2026-12-27",
-      "lastSeenValue": 225716742,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 225827365,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -716,8 +716,8 @@
         }
       ],
       "lastChanged": "2026-12-28",
-      "lastSeenValue": 83660340,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 83808721,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -749,8 +749,8 @@
         }
       ],
       "lastChanged": "2026-09-03",
-      "lastSeenValue": 11297457,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 11303575,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -782,8 +782,8 @@
         }
       ],
       "lastChanged": "2026-12-20",
-      "lastSeenValue": 3963072,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 3964310,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -815,8 +815,8 @@
         }
       ],
       "lastChanged": "2026-12-29",
-      "lastSeenValue": 3950267,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 3952155,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -848,8 +848,8 @@
         }
       ],
       "lastChanged": "2026-12-14",
-      "lastSeenValue": 993230,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 993260,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -861,7 +861,7 @@
       "extractor": "kworbSongStreams",
       "match": "Dai Dai",
       "kind": "peak",
-      "baseline": 643524296,
+      "baseline": 645022373,
       "live": true,
       "sanity": {
         "maxJump": 0.25,
@@ -879,9 +879,9 @@
           "describes": "Spotify streams for Dai Dai"
         }
       ],
-      "lastChanged": "2026-12-29",
-      "lastSeenValue": 643524296,
-      "lastSeenAt": "2026-12-29",
+      "lastChanged": "2026-12-30",
+      "lastSeenValue": 645022373,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -913,8 +913,8 @@
         }
       ],
       "lastChanged": "2026-12-15",
-      "lastSeenValue": 71982623,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 72015032,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -946,8 +946,8 @@
         }
       ],
       "lastChanged": "2026-12-12",
-      "lastSeenValue": 4125328,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenValue": 4129250,
+      "lastSeenAt": "2026-12-30",
       "stalenessDays": 3,
       "$comment": "Cumulative and therefore monotonic: kind is \"peak\" so a dip in the source can never be published as a fall in an all-time total. It was \"drift\" until 25 Aug 2026, which let 10.80B be rewritten to 10.78B."
     },
@@ -1071,7 +1071,8 @@
         "2026-12-25": 5759540,
         "2026-12-26": 5297308,
         "2026-12-27": 5293316,
-        "2026-12-28": 5061749
+        "2026-12-28": 5061749,
+        "2026-12-29": 5421096
       },
       "dailyMax": 25000000,
       "live": true,
@@ -1101,12 +1102,12 @@
         }
       ],
       "lastSeenValue": 2397244789,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenAt": "2026-12-30",
       "lastChanged": "2026-12-23",
       "lastStamp": {
-        "date": "2026-12-28",
-        "total": 11692629230,
-        "daily": 5061749
+        "date": "2026-12-29",
+        "total": 11698429203,
+        "daily": 5421096
       },
       "derived": []
     },
@@ -1134,7 +1135,8 @@
         "2026-12-24": 4217833,
         "2026-12-26": 7085820,
         "2026-12-27": 7189877,
-        "2026-12-28": 6681580
+        "2026-12-28": 6681580,
+        "2026-12-29": 7158788
       },
       "dailyMax": 25000000,
       "live": true,
@@ -1164,12 +1166,12 @@
         }
       ],
       "lastSeenValue": 2478556797,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenAt": "2026-12-30",
       "lastChanged": "2026-12-23",
       "lastStamp": {
-        "date": "2026-12-28",
-        "total": 11522336275,
-        "daily": 6681580
+        "date": "2026-12-29",
+        "total": 11522360054,
+        "daily": 7158788
       },
       "derived": [
         "2026-12-23",
@@ -1200,7 +1202,8 @@
         "2026-12-24": 6104434,
         "2026-12-26": 6530018,
         "2026-12-27": 5947750,
-        "2026-12-28": 5394864
+        "2026-12-28": 5394864,
+        "2026-12-29": 5776107
       },
       "dailyMax": 25000000,
       "live": true,
@@ -1230,12 +1233,12 @@
         }
       ],
       "lastSeenValue": 1992631592,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenAt": "2026-12-30",
       "lastChanged": "2026-12-23",
       "lastStamp": {
-        "date": "2026-12-28",
-        "total": 4917333318,
-        "daily": 5394864
+        "date": "2026-12-29",
+        "total": 4923041621,
+        "daily": 5776107
       },
       "derived": [
         "2026-12-23",
@@ -1266,7 +1269,8 @@
         "2026-12-24": 2504674,
         "2026-12-26": 1904411,
         "2026-12-27": 2203241,
-        "2026-12-28": 2195504
+        "2026-12-28": 2195504,
+        "2026-12-29": 2434340
       },
       "dailyMax": 25000000,
       "live": true,
@@ -1296,12 +1300,12 @@
         }
       ],
       "lastSeenValue": 1497179565,
-      "lastSeenAt": "2026-12-29",
+      "lastSeenAt": "2026-12-30",
       "lastChanged": "2026-12-23",
       "lastStamp": {
-        "date": "2026-12-28",
-        "total": 5119794278,
-        "daily": 2195504
+        "date": "2026-12-29",
+        "total": 5122345579,
+        "daily": 2434340
       },
       "derived": [
         "2026-12-23",
