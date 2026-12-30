@@ -313,6 +313,25 @@ describe("the career pages", () => {
     won(1_170, 2_335, ["Grammy Awards", 12], ["BET Awards", 14], ["MOBO Awards", 15], ["The Headies", 117], ["Local Awards", 1_012]);
   });
 
+  it("awards with the honours of Brands and honours: the wins and the honours in all where the words fit, its deals left out; with no honour, as before (Paul, 30 Dec 2026)", () => {
+    type Won = [name: string, won: number][];
+    const awards = (won: number, nominated: number, ceremonies: Won) => ({ won, nominated, ceremonies: ceremonies.map(([name, w]) => ({ name, won: w })) });
+    const brands = (deals: number, honours: number) => ({ count: deals + honours, deals: range(deals).map((i) => moment(`Deal ${i}`)), honours: range(honours).map((i) => moment(`Honour ${i}`)) });
+    const withHonours = (won: number, nominated: number, [deals, honours]: [number, number], ...ceremonies: Won) =>
+      forEveryName((a) => careerSnippets(a.name, { ...none, awards: awards(won, nominated, ceremonies), "brands-honours": brands(deals, honours) } as CareerBodies, {}, TODAY).awards!);
+    const alone = (won: number, nominated: number, ...ceremonies: Won) => words("awards", awards(won, nominated, ceremonies));
+    expect(withHonours(2, 1, [9, 3], ["Grammy Awards", 1], ["Local Awards", 1])).toEqual({
+      title: alone(2, 1, ["Grammy Awards", 1], ["Local Awards", 1]).title,
+      description: "Tems has won 2 awards, 1 Grammy among them, and has 3 honours: 5 awards and honours in all.",
+    });
+    expect(withHonours(2, 0, [0, 1], ["Grammy Awards", 1], ["BET Awards", 1]).description).toBe("Tems has won 1 Grammy and 1 BET Award, and has 1 honour: 3 awards and honours in all.");
+    expect(withHonours(3, 5, [2, 4], ["Local Awards", 3]).description).toBe("Tems has won 3 awards in total, with 5 more nominations, across 1 ceremony, and has 4 honours: 7 awards and honours in all.");
+    // Deals and no honour: as with no Brands and honours at all.
+    expect(withHonours(3, 5, [6, 0], ["Local Awards", 3])).toEqual(alone(3, 5, ["Local Awards", 3]));
+    // A great many: the fullest wording that fits, for every name.
+    withHonours(1_170, 2_335, [900, 1_400], ["Grammy Awards", 12], ["BET Awards", 14], ["MOBO Awards", 15], ["The Headies", 117], ["Local Awards", 1_012]);
+  });
+
   it("firsts: a single one is quoted, its year said once", () => {
     const one = (claim: string) => words("firsts", { count: 1, history: [], career: [moment(claim)] });
     expect(one("First sold-out arena")).toEqual({

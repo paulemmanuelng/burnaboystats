@@ -106,11 +106,13 @@ const careerNumbers: Record<"hub" | CareerPart, (d: Career) => (string | number)
     new Set(f!.rows.map((r) => r.country.name)).size,
     festivalsIn(f!.rows.filter((r) => r.tag === "headlined")).size,
   ],
-  awards: ({ awards: a }) => [
+  // The honours of Brands and honours, and those with the wins: the awards and honours in all.
+  awards: ({ awards: a, brandsHonours: b }) => [
     a!.ceremonies.reduce((n, c) => n + c.results.filter((r) => r.won).length, 0),
     a!.ceremonies.reduce((n, c) => n + c.results.filter((r) => !r.won).length, 0),
     a!.ceremonies.length,
     ...a!.ceremonies.filter((c) => ["Grammy Awards", "BET Awards", "MOBO Awards", "The Headies"].includes(c.name)).map((c) => c.won),
+    ...(b && b.honours.length > 0 ? [b.honours.length, a!.ceremonies.reduce((n, c) => n + c.results.filter((r) => r.won).length, 0) + b.honours.length] : []),
   ],
   // A page with a single row gives its year.
   firsts: ({ firsts: f }) => {
