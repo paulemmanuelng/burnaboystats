@@ -31,9 +31,10 @@ import {
   type RankEntry,
 } from "../../data/africasBiggest";
 import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
-import { AWARD_SHOWS, AWARD_WINS_READ_ON, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
+import { AWARD_SHOWS, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
 import { careerFor } from "../../data/careers";
 import { revenueShows, revenueStands } from "../../data/tourRevenue";
+import { UK_CHART_READ_ON, UK_CHART_SOURCE, UK_SINGLES_CHART_WEEKS } from "../../data/ukSinglesChartWeeks";
 import { compactGross, shortGross } from "../grossLabel";
 import { REVENUE_BODY, REVENUE_READ_ON, REVENUE_REPORTS } from "../revenueSource";
 import { HOT100_COUNTRIES, coCreditsOf, hot100Artists, peakReachedOn, shortTitle, type Hot100Artist, type Hot100Song } from "../../data/hot100Weeks";
@@ -109,7 +110,8 @@ export interface AbBoard {
 }
 
 export const AB_GROUPS = [
-  { id: "billboard", name: "Billboard" },
+  // The UK singles chart joins Billboard (30 Dec 2026): a group of its own would be an id FaveIQ doesn't know.
+  { id: "billboard", name: "Billboard and UK charts" },
   { id: "spotify-streams", name: "Spotify streams" },
   { id: "spotify-charts", name: "Spotify charts" },
   { id: "youtube", name: "YouTube" },
@@ -346,6 +348,12 @@ const SPECS: Readonly<Record<string, Spec>> = {
     words: "weeks on the Billboard Hot 100 with one song",
     note: "One row for each artist: the song that stayed longest.",
   },
+  "most-uk-singles-weeks": {
+    group: "billboard",
+    title: "Most weeks on the UK singles chart",
+    counts: "The weeks of every song on the Official Singles Chart, lead or featured, added up",
+    words: "weeks on the UK singles chart",
+  },
   "most-streamed-every-song": {
     group: "spotify-streams",
     title: "Most streamed artists",
@@ -472,6 +480,20 @@ const SPECS: Readonly<Record<string, Spec>> = {
     counts: "Each artist’s highest reported gross for one night: Billboard Boxscore and Pollstar figures, as TouringData publishes them",
     words: "biggest single show",
     note: "One night only: a multi-night run reported as one figure is left out.",
+  },
+  "most-grammy-wins": {
+    group: "awards",
+    title: "Most Grammy Awards",
+    counts: "Every competitive Grammy Award won, as the Recording Academy credits it",
+    words: "Grammy Awards",
+    note: "A group counts as itself. Producer, engineer and songwriter credits don’t count, and neither do honours like the Lifetime Achievement Award.",
+  },
+  "most-bet-wins": {
+    group: "awards",
+    title: "Most BET Awards",
+    counts: "Every BET Award won, in any category, the international awards included",
+    words: "BET Awards",
+    note: "The BET Hip Hop Awards are a separate show and don’t count.",
   },
   "most-vma-wins": {
     group: "awards",
@@ -654,6 +676,22 @@ function hot100LongestRunBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: weeks.source, date: weeks.date, rows, years: null };
 }
 
+/** Weeks on the UK's Official Singles Chart: each artist's entries added up,
+ *  from the Official Charts Company's pages (app/data/ukSinglesChartWeeks.ts).
+ *  Added 30 Dec 2026. */
+function ukWeeksBoard(): AbBoard {
+  const id = "most-uk-singles-weeks";
+  const spec = SPECS[id];
+  // "Songs", unless an artist has two entries of one title (a version that charted on its own).
+  const repeats = UK_SINGLES_CHART_WEEKS.some((a) => new Set(a.entries.map(([title]) => title)).size !== a.entries.length);
+  const [one, many] = repeats ? ["chart entry", "chart entries"] : ["song", "songs"];
+  const all = UK_SINGLES_CHART_WEEKS.map((a) => ({ a, weeks: a.entries.reduce((n, [, w]) => n + w, 0) })).sort(
+    (x, y) => y.weeks - x.weeks || x.a.name.localeCompare(y.a.name, "en"),
+  );
+  const rows = toFifth(ranked(all.map(({ a, weeks }) => ({ name: a.name, flag: a.flag, line: `${a.entries.length} ${a.entries.length === 1 ? one : many}`, value: `${weeks} weeks` }))));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: UK_CHART_SOURCE, date: readOn(UK_CHART_READ_ON), rows, years: null };
+}
+
 /** The biggest first weeks, as HypeTribe reports them. */
 function firstWeekBoard(): AbBoard {
   const id = "biggest-spotify-debut";
@@ -752,6 +790,8 @@ function bestShowBoard(): AbBoard {
 
 /** The leaderboards of wins at one award show, and the show they count. */
 const AWARD_BOARDS: Readonly<Record<string, AwardShowId>> = {
+  "most-grammy-wins": "grammys",
+  "most-bet-wins": "bet",
   "most-vma-wins": "vmas",
   "most-ama-wins": "amas",
   "most-ema-wins": "emas",
@@ -767,7 +807,7 @@ const AWARD_PLACES = 3;
 function awardsBoard(id: string): AbBoard {
   const spec = SPECS[id];
   const show = AWARD_BOARDS[id];
-  const { ceremonies } = AWARD_SHOWS[show];
+  const { ceremonies, readOn: readDay } = AWARD_SHOWS[show];
   const wins = new Map<string, { n: number; flag?: string }>();
   for (const [name, slug] of BOARD_SLUGS) {
     const n = (careerFor(slug)?.awards ?? [])
@@ -788,12 +828,13 @@ function awardsBoard(id: string): AbBoard {
   const rows = ranked(shown.map(([name, w]) => ({ name, flag: w.flag, line: null, value: String(w.n) })));
   const named = new Set(shown.map(([name]) => name));
   const source = ["Career Records", ...new Set(offBoard.filter((w) => named.has(w.name)).map((w) => w.source[0]))].join(", ");
-  return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(AWARD_WINS_READ_ON), rows, years: null };
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(readDay), rows, years: null };
 }
 
-/** All twenty-nine, in the page's order (three added 23 Dec 2026, on Paul's
+/** All thirty-two, in the page's order (three added 23 Dec 2026, on Paul's
  *  word: "we need more leaderboards", the four of awards that night, on his
- *  "Yes, add them", and the two of the box office on 30 Dec 2026). An empty
+ *  "Yes, add them", the two of the box office on 30 Dec 2026, and that day
+ *  the UK singles chart's weeks and the Grammy and BET Awards). An empty
  *  leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
@@ -803,6 +844,7 @@ export function africasBiggestBoards(): AbBoard[] {
     fromBox("most-hot-100-weeks"),
     hot100TopTensBoard(),
     hot100LongestRunBoard(),
+    ukWeeksBoard(),
     streamsBoard("most-streamed-every-song"),
     streamsBoard("most-streamed-own-songs"),
     songsBoard(),
@@ -822,6 +864,8 @@ export function africasBiggestBoards(): AbBoard[] {
     fromBox("best-selling-african-artist-eas"),
     grossBoard(),
     bestShowBoard(),
+    awardsBoard("most-grammy-wins"),
+    awardsBoard("most-bet-wins"),
     awardsBoard("most-vma-wins"),
     awardsBoard("most-ama-wins"),
     awardsBoard("most-ema-wins"),
@@ -841,6 +885,7 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-hot-100-weeks", measure: "Most weeks on the Billboard Hot 100", phrase: "has the most weeks on the Hot 100" },
   { id: "most-hot-100-top-10s", measure: "Most top 10s on the Billboard Hot 100", phrase: "has the most top 10s on the Billboard Hot 100" },
   { id: "hot-100-longest-run", measure: "Longest run on the Billboard Hot 100", phrase: "has had the longest run on the Billboard Hot 100" },
+  { id: "most-uk-singles-weeks", measure: "Most weeks on the UK singles chart", phrase: "has the most weeks on the UK singles chart" },
   { id: "most-streamed-every-song", measure: "Most Spotify streams, every song", phrase: "has the most Spotify streams" },
   { id: "most-streamed-own-songs", measure: "Most Spotify streams, as lead", phrase: "has the most Spotify streams as a lead artist" },
   { id: "most-streamed-song", measure: "Most streamed song on Spotify", phrase: "is on the most streamed song on Spotify" },
@@ -854,6 +899,8 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "best-selling-african-artist-eas", measure: "Best-selling", phrase: "has sold the most, by ChartMasters’ count" },
   { id: "most-reported-box-office", measure: "Biggest reported box office", phrase: "has the biggest reported box office" },
   { id: "biggest-reported-show", measure: "Biggest single show", phrase: "has the biggest reported single show" },
+  { id: "most-grammy-wins", measure: "Most Grammy Awards", phrase: "has won the most Grammy Awards" },
+  { id: "most-bet-wins", measure: "Most BET Awards", phrase: "has won the most BET Awards" },
   { id: "most-vma-wins", measure: "Most MTV Video Music Awards", phrase: "has won the most MTV Video Music Awards" },
   { id: "most-ama-wins", measure: "Most American Music Awards", phrase: "has won the most American Music Awards" },
   { id: "most-ema-wins", measure: "Most MTV Europe Music Awards", phrase: "has won the most MTV Europe Music Awards" },
@@ -951,6 +998,22 @@ const HOT100_NO1_YEAR: Readonly<Record<string, number>> = {
   "“Wait for U” (with Future & Drake)": 2022,
 };
 
+/** An award leaderboard's answer, from its shown rows: "Burna Boy, Tems and
+ *  Wizkid, with four BET Awards each." Then the next place, where it shows
+ *  one: "Ali Farka Touré, Soweto Gospel Choir and Wouter Kellerman have three
+ *  each." */
+function winsAnswer(rows: readonly AbRow[], award: string): string {
+  const words = (n: number) => countWord(n).toLowerCase();
+  const firsts = rows.filter((r) => r.rank === 1);
+  const n = Number(firsts[0].figure);
+  const lead = `${andList(firsts.map((r) => r.name))}, with ${words(n)} ${award}${n === 1 ? "" : "s"}${firsts.length > 1 ? " each" : ""}.`;
+  const nextRank = rows.find((r) => r.rank > 1)?.rank;
+  const nexts = rows.filter((r) => r.rank === nextRank);
+  if (!nexts.length) return lead;
+  const m = Number(nexts[0].figure);
+  return nexts.length > 1 ? `${lead} ${andList(nexts.map((r) => r.name))} have ${words(m)} each.` : `${lead} ${nexts[0].name} is next with ${words(m)}.`;
+}
+
 function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a: string }[] {
   const of = (id: string) => boards.find((b) => b.id === id);
   const lead = (id: string) => of(id)?.rows.filter((r) => r.rank === 1) ?? [];
@@ -1038,6 +1101,12 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
       a: `${andList(gross.filter((r) => r.rank === 1).map((r) => r.name))}, with ${spelled(g1.figure ?? "")} in reported show grosses${shows ? ` from ${shows} ${shows === "1" ? "show" : "shows"}` : ""}.${g2 ? ` ${g2.name} is next with ${spelled(g2.figure ?? "")}.` : ""}`,
     });
   }
+
+  const grammys = of("most-grammy-wins")?.rows ?? [];
+  if (grammys.length) out.push({ q: "Which African artist has won the most Grammy Awards?", a: winsAnswer(grammys, "Grammy Award") });
+
+  const bet = of("most-bet-wins")?.rows ?? [];
+  if (bet.length) out.push({ q: "Which African artist has won the most BET Awards?", a: winsAnswer(bet, "BET Award") });
 
   out.push({
     q: "Who counts as an African artist here?",

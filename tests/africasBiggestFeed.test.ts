@@ -46,13 +46,13 @@ describe("Africa's Biggest feed: the envelope", () => {
 });
 
 describe("Africa's Biggest feed: the leaderboards", () => {
-  it("holds twenty-nine in seven groups, in the page's order", () => {
+  it("holds thirty-two in seven groups, in the page's order", () => {
     expect(d.groups.map((g) => g.id)).toEqual(AB_GROUPS.map((g) => g.id));
-    expect(d.groups.map((g) => g.name)).toEqual(["Billboard", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales and box office", "Awards"]);
-    expect(boards.length).toBe(29);
-    expect(d.figures.leaderboards).toBe(29);
-    expect(new Set(boards.map((b) => b.id)).size).toBe(29);
-    expect(d.groups.map((g) => g.boards.length)).toEqual([6, 10, 4, 1, 1, 3, 4]);
+    expect(d.groups.map((g) => g.name)).toEqual(["Billboard and UK charts", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales and box office", "Awards"]);
+    expect(boards.length).toBe(32);
+    expect(d.figures.leaderboards).toBe(32);
+    expect(new Set(boards.map((b) => b.id)).size).toBe(32);
+    expect(d.groups.map((g) => g.boards.length)).toEqual([7, 10, 4, 1, 1, 3, 6]);
   });
 
   it("leaves out the world's leaderboards and the one that counts Nigerian artists only", () => {
@@ -292,9 +292,10 @@ describe("Africa's Biggest feed: the answer and its measures", () => {
     expect(d.measures.find((m) => m.board === "most-500m-stream-songs")?.next).toMatch(/^[A-Z][a-z]+ artists, \d+$/);
   });
 
-  it("asks the page's ten questions, the first answered in the answer's own words", () => {
-    // Ten from 30 Dec 2026: the highest-grossing African artist joined.
-    expect(d.questions.length).toBe(10);
+  it("asks the page's twelve questions, the first answered in the answer's own words", () => {
+    // Ten from 30 Dec 2026, when the highest-grossing African artist joined;
+    // twelve that day, with the most Grammy and the most BET Awards.
+    expect(d.questions.length).toBe(12);
     expect(d.questions[0]).toEqual({ q: d.answer.question, a: d.answer.text });
     for (const q of d.questions) expect(q.a, q.q).not.toMatch(/undefined|null|NaN/);
   });
