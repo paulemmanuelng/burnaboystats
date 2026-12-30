@@ -33,6 +33,9 @@ import {
 import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
 import { AWARD_SHOWS, AWARD_WINS_READ_ON, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
 import { careerFor } from "../../data/careers";
+import { revenueShows, revenueStands } from "../../data/tourRevenue";
+import { compactGross, shortGross } from "../grossLabel";
+import { REVENUE_BODY, REVENUE_READ_ON, REVENUE_REPORTS } from "../revenueSource";
 import { HOT100_COUNTRIES, coCreditsOf, hot100Artists, peakReachedOn, shortTitle, type Hot100Artist, type Hot100Song } from "../../data/hot100Weeks";
 import {
   FIRST_WEEK_READING,
@@ -111,7 +114,9 @@ export const AB_GROUPS = [
   { id: "spotify-charts", name: "Spotify charts" },
   { id: "youtube", name: "YouTube" },
   { id: "apple-music", name: "Apple Music" },
-  { id: "sales", name: "Sales" },
+  // The box office joins sales (30 Dec 2026) rather than a group of its own:
+  // FaveIQ checks every board's group against its own list of these ids.
+  { id: "sales", name: "Sales and box office" },
   { id: "awards", name: "Awards" },
 ] as const;
 export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
@@ -121,10 +126,13 @@ export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
 const FLAG = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
-/** "🇳🇬" → "Nigeria". */
+/** Where the page names a country otherwise than Intl does ("Congo - Kinshasa"). */
+const COUNTRY_NAMES: Readonly<Record<string, string>> = { CD: "DR Congo" };
+
+/** "🇳🇬" → "Nigeria", "🇨🇩" → "DR Congo". */
 export function countryOfFlag(flag: string): string {
   const code = [...flag].map((c) => String.fromCharCode((c.codePointAt(0) ?? 0) - 0x1f1e6 + 65)).join("");
-  return regionNames.of(code) ?? code;
+  return COUNTRY_NAMES[code] ?? regionNames.of(code) ?? code;
 }
 
 /** Straight quotes and apostrophes set curly, as the page sets every word. */
@@ -158,10 +166,10 @@ const dateOf = (d: ProvDate | undefined): AbDate | null => {
 };
 const readOn = (day: string): AbDate => ({ label: "Read", iso: day, long: longDate(day) });
 
-/** "12.0B" → 12e9, "60.13M" → 60.13e6, "162 weeks" → 162; a chart place → null. */
+/** "12.0B" → 12e9, "60.13M" → 60.13e6, "$50.95M" → 50.95e6, "162 weeks" → 162; a chart place → null. */
 export function amountOf(value: string): number | null {
   if (/^No\. /.test(value)) return null;
-  const m = value.replace(/,/g, "").match(/^(\d+(?:\.\d+)?)\s*([KMB])?/);
+  const m = value.replace(/,/g, "").replace(/^\$/, "").match(/^(\d+(?:\.\d+)?)\s*([KMB])?/);
   if (!m) return null;
   const scale = { K: 1e3, M: 1e6, B: 1e9 }[m[2] as "K" | "M" | "B"] ?? 1;
   return Number(m[1]) * scale;
@@ -173,9 +181,9 @@ function splitValue(value: string): [string, string | null] {
   return m ? [m[1], m[2]] : [value, null];
 }
 
-/** "1.986B" → "1.986 billion", "55.98M" → "55.98 million", "162" → "162". */
+/** "1.986B" → "1.986 billion", "55.98M" → "55.98 million", "$50.95M" → "$50.95 million", "162" → "162". */
 export function spelled(figure: string): string {
-  return figure.replace(/^([\d.]+)B$/, "$1 billion").replace(/^([\d.]+)M$/, "$1 million").replace(/^([\d.]+)K$/, "$1 thousand");
+  return figure.replace(/^(\$?[\d.]+)B$/, "$1 billion").replace(/^(\$?[\d.]+)M$/, "$1 million").replace(/^(\$?[\d.]+)K$/, "$1 thousand");
 }
 
 /** "A", "A and B", "A, B and C": the measures table's lists. */
@@ -198,9 +206,11 @@ const BOARD_SLUGS: ReadonlyMap<string, string> = new Map([
 const boardOf = (name: string): string | null => BOARD_SLUGS.get(name) ?? null;
 
 /** Each artist's flag: one flag on a single-artist entry anywhere in the
- *  data, the 500M roster's, and two the entries print only beside others. */
+ *  data, the 500M roster's, two the entries print only beside others, and
+ *  one only the box office names (Fally Ipupa, of DR Congo: the flag beside
+ *  his show is the venue's, France). */
 const HOME: Readonly<Record<string, string>> = (() => {
-  const home: Record<string, string> = { Seether: "🇿🇦", "Hugh Masekela": "🇿🇦" };
+  const home: Record<string, string> = { Seether: "🇿🇦", "Hugh Masekela": "🇿🇦", "Fally Ipupa": "🇨🇩" };
   for (const a of roster500.artists) home[a.name] ??= a.flag;
   for (const box of statBoxes) {
     const entries = [...(box.entries ?? []), ...(box.rows ?? []).flatMap((r) => r.entries)];
@@ -449,6 +459,20 @@ const SPECS: Readonly<Record<string, Spec>> = {
     words: "sales",
     note: "ChartMasters turns albums, downloads and streams into one figure.",
   },
+  "most-reported-box-office": {
+    group: "sales",
+    title: "Biggest reported box office",
+    counts: "Every reported gross added up, single nights and multi-night runs alike: Billboard Boxscore and Pollstar figures, as TouringData publishes them",
+    words: "reported box office",
+    note: "Only shows with a reported gross count, and many shows never report one.",
+  },
+  "biggest-reported-show": {
+    group: "sales",
+    title: "Biggest single show",
+    counts: "Each artist’s highest reported gross for one night: Billboard Boxscore and Pollstar figures, as TouringData publishes them",
+    words: "biggest single show",
+    note: "One night only: a multi-night run reported as one figure is left out.",
+  },
   "most-vma-wins": {
     group: "awards",
     title: "Most MTV Video Music Awards",
@@ -682,6 +706,50 @@ function audienceBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
 }
 
+/** Every reported show gross by an African artist, added up per artist: the
+ *  single nights and the multi-night stands of the Box office page's data
+ *  (app/data/tourRevenue.ts), each read at TouringData, which republishes
+ *  Billboard Boxscore and Pollstar. A stand is one reported figure for every
+ *  night in it. Added 30 Dec 2026 on Paul's word: a top five of each
+ *  artist's total reported gross. */
+function grossBoard(): AbBoard {
+  const id = "most-reported-box-office";
+  const spec = SPECS[id];
+  const totals = new Map<string, { usd: number; shows: number }>();
+  const add = (artist: string, usd: number, shows: number) => {
+    const t = totals.get(artist) ?? { usd: 0, shows: 0 };
+    totals.set(artist, { usd: t.usd + usd, shows: t.shows + shows });
+  };
+  for (const s of revenueShows) add(s.artist, s.revenue, 1);
+  for (const s of revenueStands) add(s.artist, s.revenue, s.shows);
+  const top = [...totals.entries()].sort(([a, x], [b, y]) => y.usd - x.usd || a.localeCompare(b, "en")).slice(0, SHOWN.list);
+  const values = grossValues(top.map(([, t]) => t.usd));
+  const rows = ranked(top.map(([name, t], i) => ({ name, line: `${t.shows} reported ${t.shows === 1 ? "show" : "shows"}`, value: values[i] })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: `${REVENUE_BODY}, from ${REVENUE_REPORTS}`, date: readOn(REVENUE_READ_ON), rows, years: null };
+}
+
+/** Grosses as the rows print them: two places ("$5.92M", "$917K"), or the
+ *  Box office page's three ("$5.915M") where two would read the same and
+ *  make a tie that isn't one. */
+export function grossValues(usd: readonly number[]): string[] {
+  const falseTie = usd.some((a, i) => usd.some((b, j) => j > i && a !== b && shortGross(a) === shortGross(b)));
+  return usd.map(falseTie ? compactGross : shortGross);
+}
+
+/** Each artist's biggest single reported night, from the Box office page's
+ *  single shows; a multi-night run, reported as one figure, is no one night.
+ *  Added with the box-office total on 30 Dec 2026. */
+function bestShowBoard(): AbBoard {
+  const id = "biggest-reported-show";
+  const spec = SPECS[id];
+  const best = new Map<string, (typeof revenueShows)[number]>();
+  for (const s of revenueShows) if (s.revenue > (best.get(s.artist)?.revenue ?? 0)) best.set(s.artist, s);
+  const top = [...best.values()].sort((a, b) => b.revenue - a.revenue || a.artist.localeCompare(b.artist, "en")).slice(0, SHOWN.list);
+  const values = grossValues(top.map((s) => s.revenue));
+  const rows = ranked(top.map((s, i) => ({ name: s.artist, line: `${s.venue}, ${s.city}, ${s.year}`, value: values[i] })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: `${REVENUE_BODY}, from ${REVENUE_REPORTS}`, date: readOn(REVENUE_READ_ON), rows, years: null };
+}
+
 /** The leaderboards of wins at one award show, and the show they count. */
 const AWARD_BOARDS: Readonly<Record<string, AwardShowId>> = {
   "most-vma-wins": "vmas",
@@ -723,9 +791,10 @@ function awardsBoard(id: string): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(AWARD_WINS_READ_ON), rows, years: null };
 }
 
-/** All twenty-seven, in the page's order (three added 23 Dec 2026, on Paul's
- *  word: "we need more leaderboards", and the four of awards that night, on
- *  his "Yes, add them"). An empty leaderboard is left out. */
+/** All twenty-nine, in the page's order (three added 23 Dec 2026, on Paul's
+ *  word: "we need more leaderboards", the four of awards that night, on his
+ *  "Yes, add them", and the two of the box office on 30 Dec 2026). An empty
+ *  leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
     fromBox("billboard-global-200-peak"),
@@ -751,6 +820,8 @@ export function africasBiggestBoards(): AbBoard[] {
     audienceBoard(),
     fromBox("apple-music-global-no1"),
     fromBox("best-selling-african-artist-eas"),
+    grossBoard(),
+    bestShowBoard(),
     awardsBoard("most-vma-wins"),
     awardsBoard("most-ama-wins"),
     awardsBoard("most-ema-wins"),
@@ -781,6 +852,8 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-followed-spotify", measure: "Most followers on Spotify", phrase: "has the most followers on Spotify" },
   { id: "youtube-music-audience", measure: "Biggest monthly audience on YouTube", phrase: "has the biggest monthly audience on YouTube" },
   { id: "best-selling-african-artist-eas", measure: "Best-selling", phrase: "has sold the most, by ChartMasters’ count" },
+  { id: "most-reported-box-office", measure: "Biggest reported box office", phrase: "has the biggest reported box office" },
+  { id: "biggest-reported-show", measure: "Biggest single show", phrase: "has the biggest reported single show" },
   { id: "most-vma-wins", measure: "Most MTV Video Music Awards", phrase: "has won the most MTV Video Music Awards" },
   { id: "most-ama-wins", measure: "Most American Music Awards", phrase: "has won the most American Music Awards" },
   { id: "most-ema-wins", measure: "Most MTV Europe Music Awards", phrase: "has won the most MTV Europe Music Awards" },
@@ -925,6 +998,17 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
     });
   }
 
+  const gross = of("most-reported-box-office")?.rows ?? [];
+  if (gross.length) {
+    const [g1] = gross;
+    const g2 = gross.find((r) => r.rank > 1);
+    const shows = g1.line?.match(/^(\d+) reported shows?$/)?.[1];
+    out.push({
+      q: "Who is the highest-grossing African artist?",
+      a: `${andList(gross.filter((r) => r.rank === 1).map((r) => r.name))}, with ${spelled(g1.figure ?? "")} in reported show grosses${shows ? ` from ${shows} ${shows === "1" ? "show" : "shows"}` : ""}.${g2 ? ` ${g2.name} is next with ${spelled(g2.figure ?? "")}.` : ""}`,
+    });
+  }
+
   out.push({
     q: "Who counts as an African artist here?",
     a: "An artist who is a national of an African country, whichever kind of music they make and wherever they live.",
@@ -936,6 +1020,7 @@ const HOW_COUNTED = [
   "“African” goes by nationality. That is why Akon, an American artist, isn’t here.",
   "A song counts for every artist it credits, lead or featured, unless a leaderboard says otherwise.",
   "An award counts for every artist the show credits with the win, shared and featured credits included; nominations don’t count.",
+  "A box-office total adds up only the shows whose gross was reported.",
   "Artists with the same figure share a place.",
   "Every figure is read at its source, and the date is under it.",
 ] as const;
