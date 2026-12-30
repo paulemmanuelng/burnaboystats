@@ -11,7 +11,7 @@ import { revenueShows, revenueStands } from "../../data/tourRevenue";
 import { showsBoard } from "../showsBoard";
 import { nightCounts, pct } from "../showsChips";
 import { artistSlug } from "../showsDeepLink";
-import { showsBoardTitle } from "../showsTitle";
+import { SHOWS_BOARD_TITLE, showsBoardDescription, showsBoardField } from "../showsTitle";
 import { compactGross } from "../grossLabel";
 import { numberWord } from "../homeData";
 import { runRankCeiling, runsBasis } from "../multiNightRuns";
@@ -60,22 +60,24 @@ export function boxOfficeFeed() {
     revenueStands.map((s) => s.revenue),
     revenueShows.map((s) => s.revenue),
   );
-  const topLead = `${top.artist}${top.artist.endsWith("s") ? "'" : "'s"} $${(top.revenue / 1e6).toFixed(2)}M ${top.venue} concert`;
-  const title = showsBoardTitle(top.artist);
+  // No artist in the words that describe the page (Paul, 30 Dec 2026): the
+  // field's counts, the same for whoever holds No. 1 (../showsTitle).
+  const title = SHOWS_BOARD_TITLE;
+  const field = showsBoardField(b.count, b.artists.length);
 
   const seo: Seo & { itemList: { name: string }[] } = {
     title,
-    description: `Every verified single-show gross by an African artist — ${b.count} shows, ranked by box-office gross and led by ${topLead}.`,
+    description: showsBoardDescription(b.count, b.artists.length),
     shareTitle: title,
     shareDescription: `Every verified single-show gross by an African artist — ${b.count} shows, ranked.`,
     noindex: false,
     dataset: {
       name: "Highest-grossing shows by African artists",
       // Round 14 drops "I have verified" from the page's intro, and so here.
-      description: `Every reported single-show gross by an African artist — ${b.count} shows, ranked by box-office gross, led by ${topLead}.`,
-      // The page's keywords lead with Burna Boy, the site's subject; here the
-      // board's leader by gross, whoever that is.
-      keywords: [leader.artist, "box office", "highest-grossing shows", "highest-grossing concert", "African artist revenue", "touring revenue"],
+      description: `Every reported single-show gross by an African artist — ${field}, ranked by box-office gross, with their venues, tours and tickets.`,
+      // No artist first either: the keywords led with the board's leader by
+      // gross until 30 Dec 2026; the board's own name leads them now.
+      keywords: ["Afrobeats box office", "box office", "highest-grossing shows", "highest-grossing concert", "African artist revenue", "touring revenue"],
       variableMeasured: ["Artist", "Venue", "Tour", "Year", "Tickets sold", "Gross"],
       dateModified: REVENUE_STAMP,
       // No artist: a list of many artists' shows is about none of them.

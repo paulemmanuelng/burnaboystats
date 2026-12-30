@@ -32,7 +32,7 @@ import { songs } from "../app/data/songs";
 import { searchIndex } from "../app/lib/searchIndex";
 import { revenueShows } from "../app/data/tourRevenue";
 import { showsBoard } from "../app/lib/showsBoard";
-import { showsBoardTitle } from "../app/lib/showsTitle";
+import { SHOWS_BOARD_TITLE, showsBoardDescription } from "../app/lib/showsTitle";
 import { metadata as revenueMeta } from "../app/records/tours/revenue/FullBoard";
 import { alt as revenueAlt } from "../app/records/tours/revenue/FullBoardCard";
 import MethodologyPage from "../app/methodology/page";
@@ -280,30 +280,38 @@ describe("records-15: every firsts category opens with its headline, then runs n
 });
 
 // ── seo-11 ─────────────────────────────────────────────────────────────────
-describe("seo-11: the box-office board's title names its No. 1 night's artist, derived", () => {
+describe("seo-11: the box-office board's title names no artist (Paul, 30 Dec 2026)", () => {
+  // It named the No. 1 night's artist, derived, from 6 Oct 2026, until Paul's
+  // "yes do what's best for the page" for a neutral title (30 Dec 2026).
+  const artists = [...new Set(revenueShows.map((s) => s.artist))];
+  const namesAnArtist = (t: string) => artists.some((a) => t.includes(a));
+
   it("the title, the share title and the card's alt are one string", () => {
-    const t = `Highest-Grossing African Shows — ${showsBoard().top.artist} Leads`;
-    expect(showsBoardTitle(showsBoard().top.artist)).toBe(t);
-    expect(revenueMeta.title).toBe(t);
-    expect(revenueMeta.openGraph?.title).toBe(t);
-    expect(revenueAlt).toBe(t);
+    expect(revenueMeta.title).toBe(SHOWS_BOARD_TITLE);
+    expect(revenueMeta.openGraph?.title).toBe(SHOWS_BOARD_TITLE);
+    expect(revenueAlt).toBe(SHOWS_BOARD_TITLE);
   });
 
-  it("is at most 60 characters for every artist on the board", () => {
-    const artists = [...new Set(revenueShows.map((s) => s.artist))];
+  it("is at most 60 characters, what Google shows", () => {
+    expect(SHOWS_BOARD_TITLE.length).toBeLessThanOrEqual(60);
+  });
+
+  it("names no artist on the board, nor does the description, whoever holds No. 1", () => {
     expect(artists.length).toBeGreaterThan(5);
-    expect(artists.map(showsBoardTitle).filter((t) => t.length > 60)).toEqual([]);
+    expect(namesAnArtist(SHOWS_BOARD_TITLE)).toBe(false);
+    expect(revenueMeta.description).toBe(showsBoardDescription(showsBoard().count, showsBoard().artists.length));
+    expect(namesAnArtist(String(revenueMeta.description))).toBe(false);
   });
 
-  it("follows the No. 1: a bigger night by another artist would retitle the board", () => {
-    const rival = { ...revenueShows.find((s) => s.artist !== showsBoard().top.artist)!, revenue: showsBoard().top.revenue + 1 };
-    expect(showsBoardTitle(showsBoard([rival, ...revenueShows]).top.artist)).toBe(`Highest-Grossing African Shows — ${rival.artist} Leads`);
-  });
-
-  it("negative control: the titles that shipped typed Burna Boy's name over an all-African board", () => {
-    for (const shipped of ["Burna Boy Box Office — Highest-Grossing Shows", "Burna Boy — Highest-Grossing Shows"]) {
-      expect(shipped).not.toBe(showsBoardTitle(showsBoard().top.artist));
-      expect(shipped).not.toMatch(/African/);
+  it("negative control: the titles and the description that shipped named an artist", () => {
+    for (const shipped of [
+      "Highest-Grossing African Shows — Burna Boy Leads",
+      "Burna Boy Box Office — Highest-Grossing Shows",
+      "Burna Boy — Highest-Grossing Shows",
+      // The description until 30 Dec 2026, as it printed.
+      "Every verified single-show gross by an African artist — 93 shows, ranked by box-office gross and led by Burna Boy's $6.15M London Stadium concert.",
+    ]) {
+      expect(namesAnArtist(shipped), shipped).toBe(true);
     }
   });
 });

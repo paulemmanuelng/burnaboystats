@@ -80,7 +80,7 @@ const SOURCE = `${REVENUE_SOURCE}, as of ${REVENUE_AS_OF}.`;
 const FIRST_PAINT_CSS = showsPrePaintCss(Object.keys(nightCounts(hisShows.map((s) => s.artist))));
 
 // His page since launch day (S2): the board's own title, "Highest-Grossing
-// African Shows — <No. 1> Leads" (showsBoardTitle), is FaveIQ's now.
+// African Shows — Afrobeats Box Office" (SHOWS_BOARD_TITLE), is FaveIQ's now.
 const TITLE = "Burna Boy's Highest-Grossing Shows — Every Verified Gross";
 
 export const metadata = pageMetadata({
