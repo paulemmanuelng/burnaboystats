@@ -15,7 +15,7 @@ const best = all.find((x) => x.id === "biggest-reported-show")!;
 
 describe("Africa's Biggest: the biggest reported box office", () => {
   it("joins Sales, renamed Sales and box office: no new group id, which FaveIQ's schema would refuse", () => {
-    expect(groups.map((g) => g.id)).toEqual(["billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "sales", "awards"]);
+    expect(groups.map((g) => g.id)).toEqual(["sales", "billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "awards"]);
     const sales = groups.find((g) => g.id === "sales")!;
     expect([sales.name, sales.boards.map((x) => x.id)]).toEqual(["Sales and box office", ["best-selling-african-artist-eas", "most-reported-box-office", "biggest-reported-show"]]);
     expect(b.group).toBe("sales");

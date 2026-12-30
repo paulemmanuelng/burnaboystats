@@ -149,10 +149,12 @@ describe("Africa's Biggest: most BET Awards", () => {
 
 describe("Africa's Biggest: the feed around the three", () => {
   it("keeps the group ids FaveIQ knows: the UK chart joins Billboard, renamed", () => {
-    expect(d.groups.map((g) => g.id)).toEqual(["billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "sales", "awards"]);
+    // Sales and box office lead since 30 Dec 2026 (tests/africasBiggestOrder.test.ts).
+    expect(d.groups.map((g) => g.id)).toEqual(["sales", "billboard", "spotify-streams", "spotify-charts", "youtube", "apple-music", "awards"]);
     expect(AB_GROUPS.map((g) => g.id)).toEqual(d.groups.map((g) => g.id));
-    expect(d.groups[0].name).toBe("Billboard and UK charts");
-    expect(d.groups[0].boards.at(-1)!.id).toBe("most-uk-singles-weeks");
+    const billboard = d.groups.find((g) => g.id === "billboard")!;
+    expect(billboard.name).toBe("Billboard and UK charts");
+    expect(billboard.boards.at(-1)!.id).toBe("most-uk-singles-weeks");
     expect(d.groups.at(-1)!.boards.slice(0, 2).map((b) => b.id)).toEqual(["most-grammy-wins", "most-bet-wins"]);
   });
 
@@ -178,7 +180,10 @@ describe("Africa's Biggest: the feed around the three", () => {
     );
     expect(a("Which African artist has won the most BET Awards?")).toBe("Burna Boy, Tems and Wizkid, with four BET Awards each.");
     const qs = d.questions.map((x) => x.q);
-    expect(qs.indexOf("Which African artist has won the most Grammy Awards?")).toBe(qs.indexOf("Who is the highest-grossing African artist?") + 1);
+    // The award questions close the page's groups, as the Awards group does;
+    // sales and box office lead since 30 Dec 2026 (tests/africasBiggestOrder.test.ts).
+    expect(qs.indexOf("Which African artist has won the most Grammy Awards?")).toBe(qs.indexOf("Which African album had the biggest first week on Spotify?") + 1);
+    expect(qs.indexOf("Which African artist has won the most BET Awards?")).toBe(qs.indexOf("Which African artist has won the most Grammy Awards?") + 1);
     expect(qs.at(-1)).toBe("Who counts as an African artist here?");
   });
 });

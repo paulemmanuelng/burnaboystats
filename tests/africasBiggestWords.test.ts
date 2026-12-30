@@ -98,10 +98,11 @@ describe("Africa's Biggest's words name what it ranks", () => {
       lead: "Who leads Africa on Billboard, Spotify, YouTube and Apple Music. Every leaderboard says what it counts, where it was read and when.",
       share: `${n} leaderboards: Billboard, Spotify, YouTube, Apple Music`,
     };
-    expect(missing(before.title, "title")).toEqual(["Streams", "Sales", "Box Office", "Awards"]);
-    expect(missing(before.description, "description")).toEqual(["UK charts", "album sales", "box office", "Grammys", "BET Awards"]);
-    expect(missing(before.lead, "lead")).toEqual(["UK charts", "album sales", "box office", "Grammys", "BET Awards"]);
-    expect(missing(before.share, "share")).toEqual(["charts", "streams", "sales", "box office", "awards"]);
+    // In the page's group order: sales and box office first since 30 Dec 2026.
+    expect(missing(before.title, "title")).toEqual(["Sales", "Box Office", "Streams", "Awards"]);
+    expect(missing(before.description, "description")).toEqual(["album sales", "box office", "UK charts", "Grammys", "BET Awards"]);
+    expect(missing(before.lead, "lead")).toEqual(["album sales", "box office", "UK charts", "Grammys", "BET Awards"]);
+    expect(missing(before.share, "share")).toEqual(["sales", "box office", "charts", "streams", "awards"]);
   });
 
   it("a name whose leaderboards leave the page fails (negative control)", () => {
