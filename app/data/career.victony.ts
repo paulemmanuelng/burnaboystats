@@ -159,6 +159,7 @@ export const victonyCareer: Career = {
     culturecu: ["Culture Custodian", "https://culturecustodian.com/meet-the-winners-of-the-clout-africa-awards-2022/"],
     thenet: ["The NET", "https://thenet.ng/net-honours-full-list-of-class-of-2022-winners/"],
     thenetng: ["The Net", "https://thenetng.com/net-honours-full-list-of-class-of-2022-winners/"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
   },
   awards: [
     {
@@ -202,6 +203,12 @@ export const victonyCareer: Career = {
       ceremony: "Billboard Music Awards",
       results: [
         { year: 2023, category: "Top Afrobeats Song", work: "Soweto (with Rema & Tempoe, feat. Don Toliver)", won: false, from: ["musicinaf2", "okayafric"] },
+      ],
+    },
+    {
+      ceremony: "Uganda HiPipo Music Awards",
+      results: [
+        { year: 2023, category: "Africa Best Act", work: "Soweto (Victony & Tempoe)", won: false, from: ["hma23n"] },
       ],
     },
     {

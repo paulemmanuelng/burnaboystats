@@ -783,9 +783,14 @@ describe("career records: the feed", () => {
   });
 
   it("Wizkid's figures, typed as they were read on 30 Dec 2026", () => {
+    // 178 -> 181 wins and 419 -> 423 nominations (awards 605 -> 612) later on 30 Dec 2026:
+    // the awards sweep's ceremony rows. Ghana Entertainment Awards USA 2017 (Best Male
+    // Artist, Best Collaboration) won, and the Urban Music Awards 2022 Artist of the Year
+    // (Africa) read as won on the body's own list; six nominations joined and the NEA
+    // 2017 Best Music Video row came off (docs/sweeps/awards-ceremonies-2026-12-30.md).
     expect(feed.figures).toEqual({
-      awardsWon: 178,
-      awardsNominated: 419,
+      awardsWon: 181,
+      awardsNominated: 423,
       countries: 39,
       firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -796,7 +801,7 @@ describe("career records: the feed", () => {
       ["biggest-shows", 13],
       ["places", 39],
       ["festivals", 74],
-      ["awards", 605],
+      ["awards", 612],
       ["firsts", 61],
       ["albums", 6],
       ["collaborations", 86],

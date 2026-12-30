@@ -663,7 +663,6 @@ export const wizkidCareer: Career = {
     sec24: ["NotJustOk", "https://notjustok.com/news/wizkid-earns-nomination-at-sec-awards-2024/"],
     sr16: ["Style Rave", "https://www.stylerave.com/tekno-wizkid-others-win-big-soundcity-mvp-awards-2016-full-winners-list-photos/"],
     syte13: ["Graphic Online", "https://www.graphic.com.gh/entertainment/showbiz-news/sarkodie-tops-4syte-music-video-awards-nominations.html"],
-    syte13w: ["GhanaWeb (archived)", "https://web.archive.org/web/20131119003523/http://www.ghanaweb.com:80/GhanaHomePage/NewsArchive/artikel.php?ID=292256"],
     syte15n: ["Music In Africa", "https://musicinafrica.net/magazine/r2bees-4syte-awards"],
     syte15w: ["Music In Africa", "https://musicinafrica.net/magazine/stonebwoy-dominates-4syte-awards/"],
     syte21: ["NotJustOk", "https://notjustok.com/news/wizkid-best-african-4syte-music-video-awards/"],
@@ -875,6 +874,23 @@ export const wizkidCareer: Career = {
     turntable: ["TurnTable", "https://turntablecharts.com/news/2250"],
     elimparci: ["El Imparcial", "https://www.elimparcial.com/espectaculos/2026/09/04/premios-juventud-2026-estos-son-todos-los-ganadores-de-la-noche/"],
     vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
+    uma22w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20220309174146/https://www.urbanmusicawards.co/beyonce-dave-soulja-boy-drake-ghetts-make-the-list-of-winners-at-this-years-18th-annual-urban-music-awards/"],
+    gnadoe21: ["Gnadoe", "https://gnadoemedia.com/gnadoe-magazine-awards-laureats-de-cette-edition/"],
+    gnadoe21n: ["Gnadoe", "https://gnadoemedia.com/nominees-aux-gnadoe-magazine-awards-2021/"],
+    syte13j: ["MyJoyOnline", "https://www.myjoyonline.com/all-hail-shatta-wale-saves-mtn-4syte-music-video-awards/"],
+    gea17: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2017/"],
+    gea17n: ["Starr FM", "https://starrfm.com.gh/starr-fms-anita-erskine-up-for-best-radio-personality-award/"],
+    net23b: ["The Net", "https://thenetng.com/burna-boy-and-davido-lead-nominations-as-net-honours-returns-for-its-7th-edition/"],
+    net23w: ["The Net", "https://thenetng.com/funke-akindele-sabinus-tobi-bakre-net-honours-2023-winners-revealed/"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
+    uma13n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20171221125503/http://www.urbanmusicawards.co/11th-annual-urban-music-awards-2013-nominations-revealed/"],
+    uma13w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20161126055108/http://www.urbanmusicawards.co/uma-nominees-winners-2013/"],
+    uma14w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20161126110620/http://www.urbanmusicawards.co/uma-nominees-winners-2014/"],
+    uma14n: ["Graphic Online", "https://www.graphic.com.gh/entertainment/music/fuse-odg-sarkodie-nominated-for-urban-music-awards.html"],
+    uma16n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20161026165307/http://www.urbanmusicawards.co/solange-knowles-craig-david-skepta-beyonce-wstrn-giggs-mo-kanye-west/"],
+    uma16w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20180320043313/http://www.urbanmusicawards.co/winners-for-the-2016-urban-music-awards-announced/"],
+    gea18: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2018/"],
+    gea18n: ["3News", "https://3news.com/showbiz/full-list-tv3s-natalie-johnnie-oti-adjei-nominated-in-2018-ghana-entertainment-awards-usa"],
   },
 
   // By ceremony; the year is the ceremony's own label for its edition.
@@ -1191,7 +1207,6 @@ export const wizkidCareer: Career = {
         { year: 2016, category: "Hottest Single of the Year", work: "Final (Baba Nla)", won: false, from: ["bellanaij7"] },
         { year: 2016, category: "Disc Jockey Collaboration of the Year", work: "Feeling the Beat", won: false, from: ["bellanaij7"] },
         { year: 2017, category: "Hottest Single of the Year", work: "Come Closer", won: false, from: ["nea17n", "nea17w"] },
-        { year: 2017, category: "Best Music Video of the Year", work: "Come Closer", won: false, from: ["nea17n", "nea17w"] },
         { year: 2017, category: "Best Collabo of the Year", work: "Come Closer", won: false, from: ["nea17n", "nea17w"] },
         { year: 2017, category: "Afropop Male Artist of the Year", won: false, from: ["nea17n", "nea17w"] },
         { year: 2018, category: "Afropop Male Artist of the Year", won: false, from: ["mia18n", "bn18n"] },
@@ -1429,6 +1444,7 @@ export const wizkidCareer: Career = {
         { year: 2022, category: "Most Popular Fandom (Music)", work: "Starboy FC", won: false, from: ["net22n", "net22w"] },
         { year: 2023, category: "Most Popular Musician (Male)", won: false, from: ["net23n"] },
         { year: 2023, category: "Most Popular Fandom (Music)", work: "Starboy FC", won: false, from: ["net23n"] },
+        { year: 2023, category: "Most Searched Musician (Male)", won: false, from: ["net23b", "net23w"] },
       ],
     },
     {
@@ -1560,6 +1576,9 @@ export const wizkidCareer: Career = {
         { year: 2019, category: "Best Male Artist (African)", won: false, from: ["musicinaf23"] },
         { year: 2019, category: "Best Music Video", work: "Tokyo", won: false, from: ["musicinaf23"] },
         { year: 2022, category: "Best African Entertainer", won: false, from: ["geausa22"] },
+        { year: 2017, category: "Best Male Artist (Africa)", won: true, from: ["gea17", "gea17n"] },
+        { year: 2017, category: "Best Collaboration", work: "Tonight (R2Bees feat. Wizkid)", won: true, from: ["gea17", "gea17n"] },
+        { year: 2018, category: "Best Male Artist (African)", won: false, from: ["gea18", "gea18n"] },
       ],
     },
     {
@@ -1584,7 +1603,7 @@ export const wizkidCareer: Career = {
       results: [
         { year: 2016, category: "Best African Act", work: "Final (Baba Nla)", won: false, from: ["musicinaf8"] },
         { year: 2013, category: "Best African Act Video", work: "Azonto", won: false, from: ["syte13"] },
-        { year: 2013, category: "Best Group Video", work: "Slow Down", won: true, from: ["syte13w"] },
+        { year: 2013, category: "Best Group Video", work: "Slow Down", won: true, from: ["syte13j", "syte13"] },
         { year: 2013, category: "Most Popular Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2013, category: "Overall Best Video", work: "Slow Down", won: false, from: ["syte13"] },
         { year: 2015, category: "Best African Act Video", work: "Ojuelegba", won: false, from: ["syte15n", "syte15w"] },
@@ -1747,7 +1766,7 @@ export const wizkidCareer: Career = {
     {
       ceremony: "Gnadoe Magazine Awards",
       results: [
-        { year: 2021, category: "International Personality of the Year", won: true, from: ["tx21"] },
+        { year: 2021, category: "International Personality of the Year", won: true, from: ["gnadoe21", "gnadoe21n"] },
       ],
     },
     {
@@ -1775,10 +1794,13 @@ export const wizkidCareer: Career = {
       results: [
         { year: 2023, category: "Best Collaboration", work: "Call Me Every Day", won: false, from: ["desiblitz"] },
         { year: 2023, category: "Artist of the Year (Africa)", won: false, from: ["desiblitz"] },
-        { year: 2022, category: "Artist of the Year (Africa)", won: false, from: ["mdundo"] },
+        { year: 2022, category: "Artist of the Year (Africa)", won: true, from: ["uma22w", "mdundo"] },
         { year: 2017, category: "Artist of the Year (Africa)", won: false, from: ["musicweek"] },
         { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["umauk26", "umauk26n"] },
         { year: 2026, category: "Best Afrobeats Act", won: false, from: ["umauk26", "umauk26n"] },
+        { year: 2013, category: "Best African/Afro Beats Act", won: false, from: ["uma13n", "uma13w"] },
+        { year: 2014, category: "Best African/Afro Beats Act", won: false, from: ["uma14w", "uma14n"] },
+        { year: 2016, category: "Best African Act", won: false, from: ["uma16n", "uma16w"] },
       ],
     },
     {
@@ -1801,6 +1823,7 @@ export const wizkidCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Abracadabra (Remix) (Rexxie, Naira Marley & Skiibii ft. Wizkid)", won: false, from: ["hma23n"] },
         { year: 2020, category: "Africa Song of the Year", work: "Joro", won: false, from: ["musicinaf9"] },
         { year: 2020, category: "Best Song from Western Africa", work: "Joro", won: false, from: ["musicinaf9"] },
         { year: 2019, category: "Best Song from Western Africa", work: "Ma Lo", won: false, from: ["notjustok7"] },

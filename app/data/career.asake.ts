@@ -239,6 +239,8 @@ export const asakeCareer: Career = {
     vistacoma: ["Vistanaij", "https://www.vistanaij.com/news/don-jazzy-takes-icon-award-at-cool-fms-first-music-awards/"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
     duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-male-artist"],
+    afrima26n: ["NotJustOk", "https://notjustok.com/news/afrima-2025-burna-boy-davido-shallipopi-lead-nominees-list-full-list-of-nominees/"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
   },
   awards: [
     {
@@ -477,6 +479,7 @@ export const asakeCareer: Career = {
       ceremony: "All Africa Music Awards",
       results: [
         { year: 2026, category: "Best Male Artiste in Western Africa", won: false, from: ["afrima"] },
+        { year: 2026, category: "Best African Artiste, Duo or Group in African EDM, House, Techno", work: "Uhh Yeah", won: false, from: ["afrima26n"] },
         { year: 2023, category: "Best Artist, Duo or Group in African Electro", work: "Peace Be Unto You (PBUY)", won: false, from: ["okayafric", "notjustok3"] },
         { year: 2023, category: "Breakout Artist of the Year", work: "Peace Be Unto You (PBUY)", won: true, from: ["okayafric", "notjustok3"] },
       ],
@@ -567,6 +570,13 @@ export const asakeCareer: Career = {
       ceremony: "Dubai Urban Music Awards",
       results: [
         { year: 2026, category: "Best International Male Artist", won: false, from: ["duma"] },
+      ],
+    },
+    {
+      ceremony: "Uganda HiPipo Music Awards",
+      results: [
+        { year: 2023, category: "Africa Best Video", work: "Organise", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
       ],
     },
   ],

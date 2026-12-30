@@ -483,6 +483,24 @@ export const tiwaSavageCareer: Career = {
     bellanaij39: ["BellaNaija", "https://www.bellanaija.com/2011/11/the-channel-o-music-video-awards-2011-winners-where-was-dbanj/"],
     tooxclusi12: ["tooXclusive", "https://tooxclusive.com/songs/nmva-nigerian-music-video-awards-nominees/"],
     bellanaij40: ["BellaNaija", "https://www.bellanaija.com/2011/11/goldie-uti-muna-more-all-the-wild-wonderful-photos-from-the-nigerian-music-video-awards-nmva-2011/"],
+    nea18t: ["tooXclusive", "https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/"],
+    nea18pl: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20241107100019/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-and-burna-boy-win-at-2018-nigerian-entertainment-awards-see-full/77zs365"],
+    hma19w: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20190714025502/https://hma.hipipo.com/winners-2/"],
+    hma18: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20180322173303/http://hma.hipipo.com/17/03/2018/6th-hipipomusicawards-winners-2018"],
+    gea18: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2018/"],
+    gea18n: ["3News", "https://3news.com/showbiz/full-list-tv3s-natalie-johnnie-oti-adjei-nominated-in-2018-ghana-entertainment-awards-usa"],
+    gea17: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2017/"],
+    gea17n: ["Starr FM", "https://starrfm.com.gh/starr-fms-anita-erskine-up-for-best-radio-personality-award/"],
+    nea18m: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-2018-complete-list-nominees/"],
+    kora16m: ["Music In Africa", "https://musicinafrica.net/magazine/nominees-revealed-2016-kora-awards/"],
+    kora16p: ["Pulse Ghana", "https://www.pulse.com.gh/story/kora-2016-davidotiwa-savageflavourkorede-bello-and-others-nominated-for-awards-2024080420422268131"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
+    umauk26n: ["Urban Music Awards", "https://urbanmusicawards.org/Nominees"],
+    umauk26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    uma20n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529211157/https://www.urbanmusicawards.co/nominations-for-the-17th-edition-of-the-annual-urban-music-awards-2020/"],
+    uma20w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20200529204108/https://www.urbanmusicawards.co/2020-urban-music-awards-winners-announced/"],
+    uma16n: ["Urban Music Awards (archived)", "https://web.archive.org/web/20161026165307/http://www.urbanmusicawards.co/solange-knowles-craig-david-skepta-beyonce-wstrn-giggs-mo-kanye-west/"],
+    uma16w: ["Urban Music Awards (archived)", "https://web.archive.org/web/20180320043313/http://www.urbanmusicawards.co/winners-for-the-2016-urban-music-awards-announced/"],
   },
   awards: [
     {
@@ -677,6 +695,8 @@ export const tiwaSavageCareer: Career = {
       results: [
         { year: 2023, category: "Best African Entertainer", won: false, from: ["ghentawar"] },
         { year: 2019, category: "Best Female Artist (African)", won: true, from: ["yen", "myjoyonli2"] },
+        { year: 2018, category: "Best Female Artist (African)", won: true, from: ["gea18", "gea18n"] },
+        { year: 2017, category: "Best Female Artist (Africa)", won: true, from: ["gea17", "gea17n"] },
       ],
     },
     {
@@ -723,8 +743,11 @@ export const tiwaSavageCareer: Career = {
     {
       ceremony: "Urban Music Awards",
       results: [
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["umauk26n", "umauk26"] },
         { year: 2022, category: "Artist of the Year (Africa)", won: false, from: ["mdundo"] },
+        { year: 2020, category: "Artist of the Year (Africa)", won: false, from: ["uma20n", "uma20w"] },
         { year: 2017, category: "Artist of the Year (Africa)", won: false, from: ["musicweek"] },
+        { year: 2016, category: "Best African Act", won: false, from: ["uma16n", "uma16w"] },
       ],
     },
     {
@@ -778,11 +801,15 @@ export const tiwaSavageCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Who Is Your Guy? (Remix) (Spyro ft. Tiwa Savage)", won: false, from: ["hma23n"] },
+        { year: 2023, category: "Africa’s Number One", won: false, from: ["hma23n"] },
         { year: 2020, category: "Best Song from Western Africa", work: "49-99", won: false, from: ["musicinaf19"] },
         { year: 2019, category: "Africa’s Number One", won: false, from: ["musicinaf24"] },
         { year: 2019, category: "Best Song from Western Africa", work: "Ma Lo", won: false, from: ["notjustok11"] },
+        { year: 2019, category: "Africa Best Female Artist", won: true, from: ["hma19w", "musicinaf24"] },
         { year: 2018, category: "Africa Video of the Year", work: "All Over", won: false, from: ["notjustok13"] },
         { year: 2018, category: "Best Francophone Africa Act", work: "Esopi Yo", won: false, from: ["notjustok13"] },
+        { year: 2018, category: "Africa Best Female Artist", won: true, from: ["hma18"] },
       ],
     },
     {
@@ -869,6 +896,8 @@ export const tiwaSavageCareer: Career = {
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
+        { year: 2018, category: "Afropop Female Artist of the Year", won: true, from: ["nea18t", "nea18pl"] },
+        { year: 2018, category: "Album of the Year", work: "Sugarcane", won: false, from: ["nea18m", "nea18pl"] },
         { year: 2017, category: "AfroPop Female Artist of the Year", won: false, from: ["musicinaf39"] },
         { year: 2016, category: "AfroPop Artist of the Year", won: false, from: ["bellanaij8"] },
         { year: 2016, category: "Album of the Year", work: "R.E.D", won: false, from: ["bellanaij8"] },
@@ -907,6 +936,13 @@ export const tiwaSavageCareer: Career = {
         { year: 2012, category: "Video of the Year", work: "Ife Wa Gbona", won: false, from: ["tooxclusi11", "informati"] },
         { year: 2012, category: "Best Highlife Video", work: "Ife Wa Gbona", won: true, from: ["tooxclusi11", "informati"] },
         { year: 2011, category: "Best Use of Choreography", work: "Kele Kele Love", won: false, from: ["tooxclusi12", "bellanaij40"] },
+      ],
+    },
+    {
+      ceremony: "Kora Awards",
+      results: [
+        { year: 2016, category: "Best Female Artist – West Africa", won: false, from: ["kora16m", "kora16p"] },
+        { year: 2016, category: "Best Video of the Year", work: "My Darlin", won: false, from: ["kora16m", "kora16p"] },
       ],
     },
     {

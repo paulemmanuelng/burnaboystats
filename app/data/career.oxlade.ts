@@ -131,6 +131,8 @@ export const oxladeCareer: Career = {
     musicinaf9: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2020-all-winners/"],
     citypeopl: ["City People", "https://citypeopleonline.com/cpma2020-citypeople-releases-nominations-for-2020-music-awards/"],
     notjustok4: ["NotJustOk", "https://notjustok.com/news/naira-marley-rexxie-missing-as-headies-announces-2019-nominees-list/"],
+    beatz23n: ["The Beatz Awards", "https://thebeatzawards.com/nominees-2023/"],
+    beatz23w: ["The Beatz Awards", "https://thebeatzawards.com/winners-2023/"],
   },
   awards: [
     {
@@ -189,6 +191,12 @@ export const oxladeCareer: Career = {
       ceremony: "Billboard Music Awards",
       results: [
         { year: 2023, category: "Top Afrobeats Song", work: "Ku Lo Sa", won: false, from: ["musicinaf3", "okayafric2"] },
+      ],
+    },
+    {
+      ceremony: "The Beatz Awards",
+      results: [
+        { year: 2023, category: "Afro Dancehall Producer of the Year", work: "Ovami", won: false, from: ["beatz23n", "beatz23w"] },
       ],
     },
     {

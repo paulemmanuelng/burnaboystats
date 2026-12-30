@@ -153,6 +153,7 @@ export const rugerCareer: Career = {
     notjustok5: ["NotJustOk", "https://notjustok.com/news/see-full-list-of-winners-at-the-afrimma-2021/"],
     aeausa5: ["African Entertainment Awards USA", "https://aeausa.net/press-release/7th-annual-african-entertainment-awards-usa-aeausa-2021-nomination-list/"],
     duma: ["Dubai Urban Music Awards", "https://www.duma-awards.com/category/cat-best-international-male-artist"],
+    hma23n: ["HiPipo Music Awards (archived)", "https://web.archive.org/web/20231203132024/https://hma.hipipo.com/2023/10/22/2023-nominees/"],
   },
   awards: [
     {
@@ -264,6 +265,7 @@ export const rugerCareer: Career = {
     {
       ceremony: "Uganda HiPipo Music Awards",
       results: [
+        { year: 2023, category: "Africa Best Act", work: "Asiwaju", won: false, from: ["hma23n"] },
         { year: 2022, category: "Africa Best Act", work: "Girlfriend", won: false, from: ["musicinaf6"] },
       ],
     },

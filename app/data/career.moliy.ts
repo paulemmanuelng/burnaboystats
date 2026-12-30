@@ -89,6 +89,9 @@ export const moliyCareer: Career = {
     musicinaf7: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-france-2022-all-nominees/"],
     musicinaf8: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-uk-2022-all-winners/"],
     gmauk: ["Ghana Music Awards UK", "https://gmauk.co.uk/wp-content/uploads/2025/02/ALTERNATIVE-SONG.jpg"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
+    umauk26n: ["Urban Music Awards", "https://urbanmusicawards.org/Nominees"],
+    umauk26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
   },
   awards: [
     {
@@ -184,6 +187,10 @@ export const moliyCareer: Career = {
       ceremony: "Urban Music Awards",
       results: [
         { year: 2026, category: "Best Single", work: "Comfort (Mr Eazi ft. MOLIY)", won: false, from: ["musicinaf"] },
+        { year: 2026, category: "Best Afrobeats Act", won: false, from: ["umauk26n", "umauk26"] },
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["umauk26n", "umauk26"] },
+        { year: 2026, category: "Best Single", work: "Do You Mind (Remix) (Kyla x Moliy)", won: false, from: ["umauk26n", "umauk26"] },
+        { year: 2026, category: "Best Collaboration", work: "Do You Mind (Remix) (Kyla x Moliy)", won: false, from: ["umauk26n", "umauk26"] },
       ],
     },
     {
@@ -226,6 +233,14 @@ export const moliyCareer: Career = {
       ceremony: "BreakTudo Awards",
       results: [
         { year: 2025, category: "International Collaboration of the Year", work: "Shake It to the Max (Fly) (Remix) (with Silent Addy, Skillibeng & Shenseea)", won: false, from: ["jornaldeb"] },
+      ],
+    },
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2025, category: "Single of the Year", work: "Shake It to the Max (Fly) (Remix)", won: true, from: ["tgj25"] },
+        { year: 2025, category: "Viral Song of the Year", work: "Shake It to the Max", won: true, from: ["tgj25"] },
+        { year: 2025, category: "Best Collaboration", work: "Body Go Down", won: false, from: ["tgj25"] },
       ],
     },
     {

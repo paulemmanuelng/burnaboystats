@@ -224,6 +224,11 @@ export const blackSherifCareer: Career = {
     musicinaf36: ["Music In Africa", "https://musicinafrica.net/magazine/afrimas-2021-all-winners/"],
     musicinaf37: ["Music In Africa", "https://musicinafrica.net/magazine/african-muzik-magazine-awards-2021-all-winners/"],
     musicinaf38: ["Music In Africa", "https://musicinafrica.net/magazine/ghanas-ashanti-region-music-awards-2020-all-winners/"],
+    gea26: ["Ghana Entertainment Awards USA", "https://ghentawards.com/archive-2026/"],
+    gmausa23: ["Graphic Online", "https://www.graphic.com.gh/entertainment/showbiz-news/shatta-wale-stonebowy-black-sherif-nominated-in-2023gma-usa.html"],
+    umauk26n: ["Urban Music Awards", "https://urbanmusicawards.org/Nominees"],
+    umauk26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
+    gma25n: ["YEN.com.gh", "https://yen.com.gh/entertainment/279507-ghana-music-awards-nominees-list-2025-finally/"],
   },
   awards: [
     {
@@ -300,6 +305,7 @@ export const blackSherifCareer: Career = {
         { year: 2025, category: "Best Afrobeats Song", work: "Lomo Lomo", won: false, from: ["gna", "ghanamusi2"] },
         { year: 2025, category: "Telecel Most Popular Song of the Year", work: "Lomo Lomo", won: false, from: ["gna", "ghanamusi2"] },
         { year: 2025, category: "Collaboration of the Year", work: "Lomo Lomo", won: true, from: ["gna", "ghanamusi2"] },
+        { year: 2025, category: "Record of the Year", work: "Fallen Angel (Smallgod ft. Black Sherif)", won: false, from: ["ghanamusi2", "gma25n"] },
         { year: 2024, category: "Artiste of the Year", won: false, from: ["musicinaf3", "ghanamusi2"] },
         { year: 2024, category: "Best Hip-Hop Song", work: "YAYA", won: false, from: ["musicinaf3", "ghanamusi2"] },
         { year: 2024, category: "Best Music Video", work: "Oh Paradise", won: false, from: ["musicinaf3", "ghanamusi2"] },
@@ -348,6 +354,9 @@ export const blackSherifCareer: Career = {
         { year: 2024, category: "Artist of the Year (GH)", won: false, from: ["musicinaf5"] },
         { year: 2024, category: "Hiplife/Hip-Hop Artist of the Year (GH)", won: false, from: ["musicinaf5"] },
         { year: 2023, category: "Hiplife/Hip-Hop Artist of the Year", won: true, from: ["musicinaf13"] },
+        { year: 2023, category: "Artiste of the Year", won: false, from: ["gmausa23"] },
+        { year: 2023, category: "Most Popular Song of the Year", work: "Kwaku the Traveller", won: false, from: ["gmausa23"] },
+        { year: 2023, category: "Most Popular Song of the Year", work: "Country Side (Sarkodie ft. Black Sherif)", won: false, from: ["gmausa23"] },
         { year: 2022, category: "Artist of the Year", won: false, from: ["musicinaf27"] },
         { year: 2022, category: "Best Male Vocalist of the Year", work: "Second Sermon", won: false, from: ["musicinaf27"] },
         { year: 2022, category: "Most Popular Song of the Year", work: "Second Sermon", won: false, from: ["musicinaf27"] },
@@ -475,6 +484,7 @@ export const blackSherifCareer: Career = {
     {
       ceremony: "Ghana Entertainment Awards USA",
       results: [
+        { year: 2026, category: "Artiste of the Year (Male)", won: true, from: ["gea26"] },
         { year: 2024, category: "Best Music Act (Male)", won: false, from: ["musicinaf4"] },
         { year: 2024, category: "Entertainer of the Year", won: false, from: ["musicinaf4"] },
         { year: 2023, category: "Best Music Act (Male)", won: false, from: ["musicinaf12"] },
@@ -483,6 +493,12 @@ export const blackSherifCareer: Career = {
         { year: 2022, category: "Best Music Act (Male)", won: false, from: ["musicinaf24"] },
         { year: 2022, category: "Entertainer of the Year", won: false, from: ["musicinaf25", "ghentawar2"] },
         { year: 2022, category: "Discovery of the Year (Male)", won: true, from: ["musicinaf24", "unorthodo"] },
+      ],
+    },
+    {
+      ceremony: "Urban Music Awards",
+      results: [
+        { year: 2026, category: "Artist of the Year (Africa)", won: false, from: ["umauk26n", "umauk26"] },
       ],
     },
     {

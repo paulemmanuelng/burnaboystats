@@ -69,7 +69,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "African Muzik Magazine Awards (AFRIMMA)",
     "path": "/records/awards#body=African%20Muzik%20Magazine%20Awards%20(AFRIMMA)",
     "section": "Awards",
-    "description": "8 wins from 40 nominations.",
+    "description": "9 wins from 40 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -139,7 +139,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "BET Hip Hop Awards",
     "path": "/records/awards#body=BET%20Hip%20Hop%20Awards",
     "section": "Awards",
-    "description": "0 wins from 8 nominations.",
+    "description": "0 wins from 9 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -923,7 +923,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Uganda HiPipo Music Awards",
     "path": "/records/awards#body=Uganda%20HiPipo%20Music%20Awards",
     "section": "Awards",
-    "description": "0 wins from 5 nominations.",
+    "description": "1 win from 9 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -937,7 +937,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Urban Music Awards",
     "path": "/records/awards#body=Urban%20Music%20Awards",
     "section": "Awards",
-    "description": "0 wins from 4 nominations.",
+    "description": "1 win from 8 nominations.",
     "keywords": [
       "award",
       "awards",
@@ -951,7 +951,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "Urban Music Awards South Africa",
     "path": "/records/awards#body=Urban%20Music%20Awards%20South%20Africa",
     "section": "Awards",
-    "description": "1 win from 1 nomination.",
+    "description": "1 win from 2 nominations.",
     "keywords": [
       "award",
       "awards",

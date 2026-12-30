@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 103 award wins from 446 nominations across 69 bodies", () => {
+  it("counts 106 award wins from 456 nominations across 69 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -246,7 +246,12 @@ describe("handoff checklist — data integrity", () => {
     // 102 -> 103 on 30 Dec 2026: the Urban Music Awards South Africa 2025 result read
     // in, Best International Collaboration for "Tshwala Bam (Remix)" won, on the
     // body's own winners list. No entry added or removed.
-    expect(wins).toBe(103);
+    // 103 -> 106 later on 30 Dec 2026: the awards sweep's ceremony rows. The HiPipo
+    // 2022 Africa's Number One and the Urban Music Awards 2020 Artist of the Year
+    // (Africa), each on the body's own page, and AFRIMMA 2021's Best Live Act, held as
+    // a loss, on the body's own list of its winners
+    // (docs/sweeps/awards-ceremonies-2026-12-30.md).
+    expect(wins).toBe(106);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -272,7 +277,13 @@ describe("handoff checklist — data integrity", () => {
     // Performance for "Dai Dai" (with Shakira), on the Recording Academy's own
     // artist page (announced 16 Nov). Ceremony 7 Feb 2027, Crypto.com Arena —
     // pending. The Grammys are already a body, so the count of bodies holds.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1);
+    // 446 -> 456 on 30 Dec 2026: the awards sweep's ceremony rows. Ten rows joined:
+    // the HiPipo 2022 and Urban Music Awards 2020 wins above, BET Hip Hop 2024, three
+    // HiPipo 2023 nominations (no list of the winners found) and four more at the Urban
+    // Music Awards (2013, 2014, 2020, 2026).
+    // The Urban Music Awards 2025 row moved to Urban Music Awards South Africa, a body
+    // already here, so the count of bodies holds.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
     expect(ceremonyCount).toBe(69);

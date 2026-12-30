@@ -165,6 +165,7 @@ export const amaaraeCareer: Career = {
     myjoyonli6: ["MyJoyOnline", "https://www.myjoyonline.com/3music-awards-2020-see-the-full-list-of-winners/"],
     yen2: ["Yen", "https://yen.com.gh/155495-3music-awards-sarkodie-tops-5-awards.html"],
     myjoyonli7: ["MyJoyOnline", "https://www.myjoyonline.com/glitz-style-awards-nathaniel-attoh-is-media-personality-of-the-year/"],
+    tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
   },
   awards: [
     {
@@ -207,6 +208,13 @@ export const amaaraeCareer: Career = {
       ceremony: "YEN Entertainment Awards",
       results: [
         { year: 2025, category: "Female Artiste of the Year", won: false, from: ["yen"] },
+      ],
+    },
+    {
+      ceremony: "That Grape Juice End of Year Awards",
+      results: [
+        { year: 2025, category: "Best International Act", won: false, from: ["tgj25"] },
+        { year: 2025, category: "Should Have Been A Hit Award", work: "ms60", won: false, from: ["tgj25"] },
       ],
     },
     {

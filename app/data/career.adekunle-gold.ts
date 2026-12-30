@@ -289,6 +289,11 @@ export const adekunleGoldCareer: Career = {
     tooxclusi7: ["tooXclusive", "https://tooxclusive.com/news/nigerian-music-video-awards-nmva-2015-nominees-list/"],
     ynaija2: ["YNaija", "https://ynaija.com/vector-wins-video-of-the-year-as-nmva-announces-2015-winners/"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    nea18t: ["tooXclusive", "https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/"],
+    nea18pl: ["Pulse Nigeria (archived)", "https://web.archive.org/web/20241107100019/https://www.pulse.ng/entertainment/music/davido-tiwa-savage-and-burna-boy-win-at-2018-nigerian-entertainment-awards-see-full/77zs365"],
+    nea18m: ["Music In Africa", "https://musicinafrica.net/magazine/nigerian-entertainment-awards-2018-complete-list-nominees/"],
+    cpma19n: ["City People", "https://citypeopleonline.com/citypeoplemusicawards-nominees-list-out/"],
+    cpma19w: ["City People", "https://citypeopleonline.com/winners-emerge-city-people-music-awards/"],
   },
   awards: [
     {
@@ -449,6 +454,7 @@ export const adekunleGoldCareer: Career = {
         { year: 2018, category: "Album of the Year", work: "About 30", won: false, from: ["tooxclusi"] },
         { year: 2018, category: "Alternative Song of the Year", work: "Ire", won: true, from: ["tooxclusi"] },
         { year: 2018, category: "Live Performance of the Year", won: false, from: ["tooxclusi"] },
+        { year: 2018, category: "Video Wonder of the Year", work: "Ire", won: false, from: ["tooxclusi"] },
         { year: 2016, category: "Album of the Year", work: "Gold", won: false, from: ["tooxclusi4"] },
         { year: 2016, category: "Best R&B Track", work: "Love Me", won: false, from: ["tooxclusi4"] },
         { year: 2015, category: "Best R&B Track", work: "Sade", won: true, from: ["tooxclusi6"] },
@@ -471,6 +477,7 @@ export const adekunleGoldCareer: Career = {
     {
       ceremony: "City People Music Awards",
       results: [
+        { year: 2019, category: "Album of the Year", won: false, from: ["cpma19n", "cpma19w"] },
         { year: 2018, category: "Album of the Year", work: "About 30", won: false, from: ["citypeopl"] },
         { year: 2017, category: "Best Collabo of the Year", work: "No Forget", won: true, from: ["citypeopl2"] },
         { year: 2017, category: "Most Enterprising Artiste of the Year", won: false, from: ["citypeopl3", "citypeopl2"] },
@@ -487,6 +494,8 @@ export const adekunleGoldCareer: Career = {
     {
       ceremony: "Nigeria Entertainment Awards",
       results: [
+        { year: 2018, category: "Alternative Artist of the Year", won: true, from: ["nea18t", "nea18pl"] },
+        { year: 2018, category: "Album of the Year", work: "About 30", won: false, from: ["nea18m", "nea18pl"] },
         { year: 2017, category: "Album of the Year", work: "Gold", won: false, from: ["musicinaf13"] },
         { year: 2017, category: "Best Collabo of the Year", work: "Only Girl", won: false, from: ["musicinaf13"] },
         { year: 2017, category: "Indigenous Artist of the Year", won: false, from: ["musicinaf13"] },
