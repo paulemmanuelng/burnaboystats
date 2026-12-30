@@ -216,6 +216,8 @@ export const fireboyDmlCareer: Career = {
     musicinaf17: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2025-all-nominees/"],
     bizcommun: ["Bizcommunity", "https://www.bizcommunity.com/article/tyla-kabza-de-small-and-zee-nxumalo-lead-2026-urban-music-awards-nominations-417189a"],
     vistanom: ["Vistanaij", "https://www.vistanaij.com/news/asake-ayra-starr-and-ef-moon-feature-in-cool-fm-awards-nominations/"],
+    uma23: ["Urban Music Awards (archived)", "https://web.archive.org/web/20230330175012id_/https://www.urbanmusicawards.co/urban-music-awards-celebrates-19th-anniversary-with-a-star-studded-event/"],
+    bang23: ["BANG Premier", "https://bangpremier.com/story/2/2753749/chris-brown-wins-big-at-2023-urban-music-awards"],
   },
   awards: [
     {
@@ -448,6 +450,7 @@ export const fireboyDmlCareer: Career = {
     {
       ceremony: "Urban Music Awards",
       results: [
+        { year: 2023, category: "Best Collaboration", work: "Peru", won: true, from: ["uma23", "bang23"] },
         { year: 2023, category: "Artist of the Year (Africa)", won: false, from: ["desiblitz", "bangpremi"] },
       ],
     },

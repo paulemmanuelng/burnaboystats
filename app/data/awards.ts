@@ -115,8 +115,13 @@
  *  in EFE's report via Infobae and in RTVC's) and its row taken off
  *  `pendingResults`.
  *  25 Nov 2026: the BreakTudo result read in (neither nomination won; Read 25
- *  Nov 2026 on Paul's word) and its row taken off `pendingResults`. */
-export const AWARDS_EDITED_ON = "2026-12-23";
+ *  Nov 2026 on Paul's word) and its row taken off `pendingResults`.
+ *  30 Dec 2026: the awards sweep. Outside sources for six wins that had none
+ *  (IRAWMA 2024 and 2025, AAEA 2025, Caribbean 2024, 4Syte 2019, GEA USA 2023);
+ *  the Urban Music Awards South Africa 2025 result read in (won, on the body's
+ *  own list); and the body's own pages for the AFRIMA 2026 collaboration and
+ *  the Edison, and a readable copy of the NEA 2018 list. */
+export const AWARDS_EDITED_ON = "2026-12-30";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
 export const AWARDS_EDITED_MONTH = new Date(`${AWARDS_EDITED_ON}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -578,7 +583,13 @@ export const ceremonies: Ceremony[] = [
       // The 9th AFRIMA, the 2025 edition, was held in Lagos in January 2026: the year is the ceremony's, as on
       // every row (it stood under 2025 until 23 Dec 2026). afrima.org, 21 Jan 2026.
       { year: 2026, category: "Album of the Year", work: "No Sign of Weakness", won: true },
+      // AFRIMA's own release of the winners, 21 Jan 2026,
+      // https://afrima.org/2026/01/21/9th-afrima-rema-beats-davido-burna-boy-tyla-dj-maphorisa-amr-diab-shallipopi-to-win-artiste-of-the-year/;
+      // "Shallipopi ft. Burna Boy – “Laho” (Nigeria) – Winner", the remix he is on. Music In Africa,
+      // https://musicinafrica.net/magazine/afrima-2026-all-winners/ (he "shared the Best African
+      // Collaboration award" with Shallipopi). Read 30 Dec 2026.
       { year: 2026, category: "Best African Collaboration", work: "Laho II (Shallipopi & Burna Boy)", won: true },
+      // His other nominations of the same night.
       { year: 2026, category: "Artiste of the Year", won: false },
       { year: 2026, category: "Best Male Artiste in Western Africa", work: "Update", won: false },
       { year: 2026, category: "Best African Artiste, Duo or Group in African Pop", work: "Change Your Mind (ft. Shaboozey)", won: false },
@@ -878,7 +889,10 @@ export const ceremonies: Ceremony[] = [
       // Body publishes no list: neaawards.com was already parked (302 to
       // HugeDomains) by 7 Aug 2018 and is for sale today. Rests on the press
       // winners list for the 10 Nov 2018 Washington DC ceremony (ameyawdebrah.com,
-      // 18 Nov 2018: "Album of the Year: Outside (Burna Boy)"). Read 18 Sep 2026.
+      // 18 Nov 2018: "Album of the Year: Outside (Burna Boy)"). Read 18 Sep 2026. The same
+      // winners list on tooXclusive, 17 Nov 2018,
+      // https://tooxclusive.com/news/davido-tiwa-savage-duncan-mighty-peruzzi-emerge-winners-at-nea-awards-winners-full-list/.
+      // Read 30 Dec 2026.
       { year: 2018, date: "2018-11-10", category: "Album of the Year", work: "Outside", won: true },
     ],
   },
@@ -928,6 +942,11 @@ export const ceremonies: Ceremony[] = [
       // and the body's own list of awardees (irawma.com, LIST-OF-AWARDEES, May 2023). Read 22 Dec 2026.
       { year: 2023, date: "2023-05-07", category: "Best Crossover Song", work: "Toni-Ann Singh (ft. Popcaan)", won: true },
       { year: 2023, category: "Best Afrobeats Entertainer", won: true },
+      // 2024: The Gleaner (Jamaica), the 41st awards' winners,
+      // https://jamaica-gleaner.com/article/entertainment/20240325/teejay-byron-messia-lead-irawma-winners-circle;
+      // NotJustOk,
+      // https://notjustok.com/news/davido-burna-boy-win-big-at-41st-international-reggae-world-music-awards/.
+      // Read 30 Dec 2026.
       { year: 2024, category: "Best African Entertainer", won: true },
       // 2024: The Gleaner (Jamaica),
       // https://past.jamaica-gleaner.com/article/entertainment/20240325/teejay-byron-messia-lead-irawma-winners-circle?qt-article_image_video=0;
@@ -938,6 +957,8 @@ export const ceremonies: Ceremony[] = [
       // Read 22 Dec 2026.
       { year: 2024, date: "2024-03-22", category: "Best Music Video", work: "Talibans II (Byron Messia ft. Burna Boy)", won: true },
       { year: 2024, date: "2024-03-22", category: "Best Crossover Song", work: "Talibans II (Byron Messia ft. Burna Boy)", won: true },
+      // 2025: IRAWMA's own list of the 42nd awards' winners, https://irawma.com/42ndAchievers/.
+      // Read 30 Dec 2026.
       { year: 2025, category: "Best African Entertainer", won: true },
     ],
   },
@@ -1039,6 +1060,9 @@ export const ceremonies: Ceremony[] = [
     // read 18 Sep 2026), not "Best World Album".
     name: "Edison Awards",
     noms: [
+      // 2020: the body's own pages. The 2020 edition, https://www.edisons.nl/jazz/edities/2020/ (World:
+      // Burna Boy's African Giant the winner, over Souad Massi and Maite Hontelé); his artist page,
+      // https://www.edisons.nl/jazz/artiesten/burna-boy/. Read 30 Dec 2026.
       { year: 2020, category: "World", work: "African Giant", won: true },
     ],
   },
@@ -1146,6 +1170,11 @@ export const ceremonies: Ceremony[] = [
   {
     name: "Caribbean Music Awards",
     noms: [
+      // 2024: South Florida Caribbean News,
+      // https://sflcn.com/experience-the-euphoria-of-caribbean-music-awards-2024/;
+      // WIC News,
+      // https://wicnews.com/saint-kitts-nevis/global-star-byron-messia-makes-st-kitts-and-nevis-proud-wins-2-caribbean-music-awards.
+      // Read 30 Dec 2026.
       { year: 2024, category: "Collaboration of the Year (Dancehall)", work: "Talibans II (Byron Messia ft. Burna Boy)", won: true },
       // Resolved 27 Sep 2026 from the body's own "Official Winners" cards
       // (caribmusicawards.com/2026winners/, published 26 Sep): Konpa Song of
@@ -1182,6 +1211,11 @@ export const ceremonies: Ceremony[] = [
       // Read 22 Dec 2026.
       { year: 2024, category: "Best Continental Male Artist", noResult: true, won: false },
       { year: 2024, category: "Continental Artist of the Year", noResult: true, won: false },
+      // 2025: Pulse Nigeria,
+      // https://www.pulse.ng/story/burna-boy-wins-best-overall-male-artist-at-2025-aaea-awards-2025041010133904741;
+      // Nigerian NewsDirect,
+      // https://nigeriannewsdirect.com/wizkid-burna-davido-tems-sweep-the-board-at-2025-aaea-awards/.
+      // Read 30 Dec 2026.
       { year: 2025, category: "Overall Male Artist in Africa", won: true },
     ],
   },
@@ -1208,6 +1242,8 @@ export const ceremonies: Ceremony[] = [
       // Ghana Entertainment Awards USA, https://ghentawards.com/archive-2019/. Read 22 Dec 2026.
       { year: 2019, date: "2019-06-29", category: "Best Male Artist (African)", won: true },
       { year: 2022, category: "Best African Entertainer", won: false },
+      // 2023: the body's own 2023 winners, https://ghentawards.com/archive-2023/ (his card reads
+      // "Burna Boy, Best African Entertainer, winner"). Read 30 Dec 2026.
       { year: 2023, category: "Best African Entertainer", won: true },
       // 2024: Music In Africa,
       // https://musicinafrica.net/magazine/ghana-entertainment-awards-usa-2024-all-nominees/; West
@@ -1254,6 +1290,9 @@ export const ceremonies: Ceremony[] = [
       // 2015: Music In Africa, https://musicinafrica.net/magazine/stonebwoy-dominates-4syte-awards/;
       // Music In Africa, https://musicinafrica.net/magazine/r2bees-4syte-awards/. Read 22 Dec 2026.
       { year: 2015, date: "2015-11-14", category: "Best Collaboration Video", work: "Special Someone (Sarkodie ft. Burna Boy)", won: true },
+      // 2019: MyJoyOnline,
+      // https://www.myjoyonline.com/4syte-music-video-awards-shatta-wale-and-sarkodie-win-big-full-list/;
+      // BellaNaija, https://www.bellanaija.com/2019/11/4syte-music-video-awards-2019/. Read 30 Dec 2026.
       { year: 2019, category: "African Act", won: true },
       { year: 2021, category: "Best African Act", won: false },
     ],
@@ -1543,8 +1582,13 @@ export const ceremonies: Ceremony[] = [
       // https://hypemagazine.co.za/2025/03/25/urban-music-awards-celebrates-20th-anniversary-with-historic-expansion-to-south-africa/;
       // Briefly News,
       // https://briefly.co.za/entertainment/celebrities/215334-urban-music-awards-winners-announced-kamo-mphela-priddy-ugly-dlala-thukzin-shine.
-      // Read 22 Dec 2026.
-      { year: 2025, category: "Best International Collaboration", work: "Tshwala Bam (Remix)", noResult: true, won: false },
+      // Read 22 Dec 2026. Won, read 30 Dec 2026 in the body's own "UMA 2025 Winners List" (posted 5 May
+      // 2025; the old site is gone, so its saved copy,
+      // https://web.archive.org/web/20250514091330id_/https://www.urbanmusicawards.co/urban-music-awards-south-africa-2025-celebrates-two-decades-of-musical-excellence-with-star-studded-night-in-pretoria/),
+      // which names "TitoM & Yuppe & Burna Boy" for the remix. Briefly News calls him the joint winner
+      // with TitoM and Yuppe. Music In Africa gives the category to "No.1" (Tyla and Tems) against the
+      // body's own list, so it is not cited.
+      { year: 2025, category: "Best International Collaboration", work: "Tshwala Bam (Remix)", won: true },
     ],
   },
   {

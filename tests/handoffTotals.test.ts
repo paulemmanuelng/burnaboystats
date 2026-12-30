@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 102 award wins from 446 nominations across 69 bodies", () => {
+  it("counts 103 award wins from 446 nominations across 69 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -243,7 +243,10 @@ describe("handoff checklist — data integrity", () => {
     // Headies 2023 named two songs of his for Song of the Year) and two came off (Trace
     // 2025: the body's list has "Higher", which stays, and not "Active"; and the Urban
     // Music Awards 2020 win, which no page could be found for).
-    expect(wins).toBe(102);
+    // 102 -> 103 on 30 Dec 2026: the Urban Music Awards South Africa 2025 result read
+    // in, Best International Collaboration for "Tshwala Bam (Remix)" won, on the
+    // body's own winners list. No entry added or removed.
+    expect(wins).toBe(103);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
