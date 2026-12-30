@@ -127,7 +127,14 @@
  *  2013, 2014, 2020 and 2026; the pages for eleven nominations that had none;
  *  GMAA 2021's award named "Global Artist of the Year" and GMA UK 2021's
  *  "African Artiste of the Year"; and the 2025 International Artist of the Year
- *  row moved to Urban Music Awards South Africa. */
+ *  row moved to Urban Music Awards South Africa.
+ *  30 Dec 2026, later still: the owner's ruling on wins and honours. The four
+ *  songwriter citations (BMI London 2023 for "Last Last"; SESAC 2021, 2024 and
+ *  2026) and the TurnTable Music Awards' 2025 Outstanding Achievement in Music
+ *  in Film ("F1 The Album", a jury's pick) come off: none had nominees, so none
+ *  is a win. The three SESAC citations and the TurnTable prize are honours on
+ *  his Career page. And the Urban Music Awards 2022 Artist of the Year (Africa)
+ *  is read in as lost: the body's own list of its winners names Wizkid. */
 export const AWARDS_EDITED_ON = "2026-12-30";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
@@ -1182,25 +1189,6 @@ export const ceremonies: Ceremony[] = [
     ],
   },
   {
-    name: "BMI Awards",
-    noms: [
-      { year: 2023, category: "Most Performed Work of the Year (BMI London)", work: "Last Last", won: true },
-    ],
-  },
-  {
-    name: "SESAC Awards",
-    noms: [
-      { year: 2021, category: "Pop Music Award", work: "Enjoy Yourself (Remix)", won: true },
-      { year: 2024, category: "Music Award", work: "Sittin' on Top of the World", won: true },
-      // SESAC's dinner for the songwriters and publishers of the past year's top
-      // songs, Malibu, 22 Sep 2026 — "Burna Boy (“WGFT” recorded by Gunna feat.
-      // Burna Boy)" among the honorees (Billboard Pro, Paul Grein, 23 Sep 2026,
-      // with SESAC's chief creative officer quoted and SESAC's Mario Prins
-      // pictured). SESAC's own news page had not posted it on 23 Sep.
-      { year: 2026, date: "2026-09-22", category: "Top Songs honoree", work: "WGFT (Gunna ft. Burna Boy)", won: true },
-    ],
-  },
-  {
     name: "Caribbean Music Awards",
     noms: [
       // 2024: South Florida Caribbean News,
@@ -1239,8 +1227,11 @@ export const ceremonies: Ceremony[] = [
       // day: off until one is); this is the body's own. Read 30 Dec 2026.
       { year: 2020, category: "Artist of the Year (Africa)", won: true },
       { year: 2020, category: "Best Single", work: "Location (Dave ft. Burna Boy)", won: false },
-      // 2022: Mdundo, https://mdundo.com/news/37802. Read 22 Dec 2026.
-      { year: 2022, category: "Artist of the Year (Africa)", noResult: true, won: false },
+      // 2022: Mdundo, https://mdundo.com/news/37802. Read 22 Dec 2026. Not won: the body's own post
+      // of the winners of its 18th awards (saved copy),
+      // https://web.archive.org/web/20220309174146/https://www.urbanmusicawards.co/beyonce-dave-soulja-boy-drake-ghetts-make-the-list-of-winners-at-this-years-18th-annual-urban-music-awards/,
+      // gives the category to Wizkid. Read 30 Dec 2026.
+      { year: 2022, category: "Artist of the Year (Africa)", won: false },
       // 2023: DESIblitz (nominees),
       // https://www.desiblitz.com/content/the-urban-music-awards-2023-nominees; BANG Premier
       // (winners),
@@ -1646,14 +1637,6 @@ export const ceremonies: Ceremony[] = [
       // 2025: The Beatz Awards, https://thebeatzawards.com/nominees-2025/;
       // https://thebeatzawards.com/winners-2025/. Read 22 Dec 2026.
       { year: 2025, category: "Songwriter of the Year", work: "Update", noResult: true, won: false },
-    ],
-  },
-  {
-    name: "TurnTable Music Awards",
-    noms: [
-      // 2025: TurnTable Charts (the awards' own list of winners),
-      // https://turntablecharts.com/news/2250. Read 22 Dec 2026.
-      { year: 2025, category: "Outstanding Achievement in Music in Film", work: "F1 The Album", won: true },
     ],
   },
   {
@@ -2203,10 +2186,8 @@ export const AWARD_BODY_TIERS: readonly { tier: string; bodies: readonly string[
     tier: "International fan polls",
     bodies: ["Premios Juventud", "Nickelodeon Kids' Choice Awards", "HEAT Latin Music Awards"],
   },
-  {
-    tier: "Songwriter awards",
-    bodies: ["BMI Awards", "SESAC Awards"],
-  },
+  // "Songwriter awards" (BMI, SESAC) stood here until 30 Dec 2026: a songwriter's citation has
+  // no nominees, so under the owner's ruling of that day it is an honour, not a win.
   {
     tier: "Regional and fan awards",
     byWins: true,
@@ -2244,7 +2225,6 @@ export const AWARD_BODY_TIERS: readonly { tier: string; bodies: readonly string[
       "Tanzania Music Awards",
       "That Grape Juice End of Year Awards",
       "The Beatz Awards",
-      "TurnTable Music Awards",
       "Urban Music Awards South Africa",
       "Xtreem Awards (Kenya)",
       "tooXclusive Awards",

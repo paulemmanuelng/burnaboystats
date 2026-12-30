@@ -154,9 +154,6 @@ export const mrEaziCareer: Career = {
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2026/08/2026-headies-nominations-full-list/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-mr-eazi-and-moliys-comfort-earns-urban-music-awards-nomination/"],
     beninwebt: ["Benin Web TV", "https://beninwebtv.bj/en/urban-music-awards-2026-ayra-starr-wins-afrobeats-artist-award/"],
-    turntable2: ["TurnTable", "https://www.turntablecharts.com/news/2250"],
-    musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/black-sherif-and-mr-eazi-triumph-emy-africa-awards-ghana"],
-    citinewsr: ["Citi Newsroom", "https://www.citinewsroom.com/2023/10/8th-emy-africa-awards-asamoah-gyan-kudus-black-sherif-others-take-home-top-honours/"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2023/10/winners-of-trace-awards-2023/"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/trace-awards-all-winners"],
     musicinaf4: ["Music In Africa", "https://musicinafrica.net/magazine/mtv-africa-music-awards-2021-all-nominees"],
@@ -297,15 +294,8 @@ export const mrEaziCareer: Career = {
       ],
     },
     {
-      ceremony: "TurnTable Music Awards",
-      results: [
-        { year: 2025, category: "Outstanding Achievement in Music in Film", work: "F1 The Album", won: true, from: ["turntable2"] },
-      ],
-    },
-    {
       ceremony: "EMY Africa Awards",
       results: [
-        { year: 2023, category: "Young Achiever (Male)", won: true, from: ["musicinaf2", "citinewsr"] },
         { year: 2021, category: "Young Achiever (Male)", won: false, from: ["musicinaf5"] },
       ],
     },
@@ -625,10 +615,12 @@ export const mrEaziCareer: Career = {
     { date: "2017", brand: "betPawa", claim: "He became a brand ambassador of the betting company betPawa in 2017, and later its partner in some countries", source: ["MyJoyOnline", "https://www.myjoyonline.com/mr-eazi-launches-sports-betting-brand/"] },
   ],
   honours: [
+    { date: "2026-08-29", claim: "TurnTable Music Awards’ Outstanding Achievement in Music in Film, for “F1 The Album”, shared with Burna Boy and Obongjayar", source: ["TurnTable", "https://turntablecharts.com/news/2250"] },
     { date: "2025-08", claim: "Billboard: 50 best Afrobeats songs of all time, No. 26 (Skin Tight)", source: ["NotJustOk", "https://notjustok.com/news/billboard-announce-the-best-50-afrobeats-songs-of-all-time/"] },
     { date: "2024-03", claim: "Avance Media: 100 most influential young Africans of 2023", source: ["Realnews", "https://realnewsmagazine.net/avance-media-announces-2023-100-most-influential-young-africans-list/"] },
     { date: "2024-01-26", claim: "Honoured at the Africa Prosperity Champions Awards", source: ["Citi Newsroom", "https://www.citinewsroom.com/2024/01/mr-eazi-honoured-at-africa-prosperity-champions-awards/"] },
     { date: "2023-11", claim: "Rolling Stone: best albums of 2023, No. 63 (The Evil Genius)", source: ["NotJustOk", "https://notjustok.com/news/asakes-work-of-art-best-nigerian-album-of-2023/"] },
+    { date: "2023-10-14", claim: "EMY Africa Awards’ Young Achiever Award (Male)", source: ["Music In Africa", "https://musicinafrica.net/magazine/black-sherif-and-mr-eazi-triumph-emy-africa-awards-ghana"] },
     { date: "2023-03", claim: "Four Latin Grammy participation certificates", source: ["THISDAY", "https://www.thisdaylive.com/2023/03/31/mr-eazis-latin-grammy-sweep-sets-nigerian-music-milestone/"] },
     { date: "2023-02", claim: "100 Most Influential Young Africans, 2022", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
     { date: "2022-08", claim: "Two Grammy participation certificates", source: ["NotJustOk", "https://notjustok.com/news/mr-eazi-becomes-double-grammy-certified-see-details/"] },

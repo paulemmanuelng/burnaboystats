@@ -287,7 +287,6 @@ export const asakeCareer: Career = {
     {
       ceremony: "TurnTable Music Awards",
       results: [
-        { year: 2025, category: "Outstanding Achievement in Live Performance", work: "Red Bull Symphony", won: true, from: ["turntable2"] },
         { year: 2025, category: "No. 1 Artiste", won: true, from: ["turntable2"] },
         { year: 2023, category: "No. 1 Artiste", won: true, from: ["turntable3", "notjustok6"] },
         { year: 2023, category: "No. 1 Song", work: "Lonely at the Top", won: true, from: ["notjustok6", "pulse4"] },
@@ -725,6 +724,7 @@ export const asakeCareer: Career = {
   ],
   honours: [
     { date: "2026-12-09", claim: "Barack Obama’s favourite music of 2026", source: ["NotJustOk", "https://notjustok.com/news/check-out-the-african-artists-who-made-obamas-2026-favourite-songs-list/"] },
+    { date: "2026-08-29", claim: "TurnTable Music Awards’ Outstanding Achievement in Live Performance, for the Red Bull Symphony, shared with Adekunle Gold", source: ["TurnTable", "https://turntablecharts.com/news/2250"] },
     { date: "2026-02", claim: "Nigeria’s most streamed artist since Spotify launched there in 2021", source: ["Arise News", "https://www.arise.tv/asake-reigns-over-nigerias-streaming-era-with-three-albums-in-all-time-top-10/"] },
     { date: "2025-12-18", claim: "Barack Obama’s favourite music of 2025", source: ["BellaNaija", "https://www.bellanaija.com/2025/12/barack-obama-2025-favourite-songs/"] },
     { date: "2024-12-20", claim: "Barack Obama’s favourite music of 2024", source: ["BellaNaija", "https://www.bellanaija.com/2024/12/barack-obama-2024-playlist-rema-asake/"] },

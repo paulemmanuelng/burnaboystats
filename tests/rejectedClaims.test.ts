@@ -41,7 +41,9 @@ describe("rejected claims are still rejected", () => {
     // 8 -> 9 on 30 Dec 2026: 2021's Best Live Act, held as a loss, is a win on
     // AFRIMMA's own list of its 2021 winners (docs/sweeps/awards-ceremonies-2026-12-30.md).
     expect(winsFor("AFRIMMA")).toBe(9);
-    expect(winsFor("BMI")).toBe(1);
+    // 1 -> 0 on 30 Dec 2026: BMI London 2023's citation for "Last Last" came off under the
+    // ruling on wins and honours; the reason now quotes the site's none.
+    expect(winsFor("BMI")).toBe(0);
     expect(winsFor("Galaxy")).toBe(1);
     // Four award-wins disputes above, plus one chart-position dispute added
     // 28 Aug 2026: "Dai Dai — No. 2 on US Rhythmic radio". Mediabase's own

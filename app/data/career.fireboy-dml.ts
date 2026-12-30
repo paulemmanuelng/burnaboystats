@@ -171,7 +171,6 @@ export const fireboyDmlCareer: Career = {
     bellan12: ["BellaNaija", "https://www.bellanaija.com/2022/11/2022-mobo-awards-nomination/"],
     notjus6: ["notJustOK", "https://notjustok.com/news/tems-ckay-fireboy-nominated-for-2022-soul-train-awards-see-full-list/"],
     en10: ["Wikipedia", "https://en.wikipedia.org/wiki/2022_Soul_Train_Music_Awards"],
-    notjus7: ["notJustOK", "https://notjustok.com/news/burna-boy-and-fireboy-win-big-at-2023-bmi-awards-in-london/"],
     pulse: ["The Headies", "https://www.pulse.ng/story/headies-2019-here-are-all-the-winners-at-13th-edition-of-music-award-2024081414293574468"],
     notjus8: ["notJustOK", "https://notjustok.com/news/full-list-of-nominees-for-the-headies-award-2022/"],
     en11: ["Wikipedia", "https://en.wikipedia.org/wiki/15th_Headies_Awards"],
@@ -279,12 +278,6 @@ export const fireboyDmlCareer: Career = {
         { year: 2019, category: "Best New Act of the Year", won: false, from: ["citype2", "list"] },
         { year: 2019, category: "Most Promising Act of the Year", won: true, from: ["citype", "list"] },
         { year: 2019, category: "Revelation of the Year", won: false, from: ["citype2", "list"] },
-      ],
-    },
-    {
-      ceremony: "BMI London Awards",
-      results: [
-        { year: 2023, category: "Most Performed Song of the Year", work: "Peru", won: true, from: ["notjus7", "en4"] },
       ],
     },
     {
@@ -615,6 +608,7 @@ export const fireboyDmlCareer: Career = {
   ],
   honours: [
     { date: "2024-04-16", claim: "30 Under 30, Forbes Africa", source: ["Music In Africa", "https://musicinafrica.net/magazine/fireboy-dml-and-tyla-make-forbes-africa-30-under-30-class-2024/"] },
+    { date: "2023-10", claim: "BMI London Awards’ Most Performed Work citation: “Peru”, with Ed Sheeran", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-and-fireboy-win-big-at-2023-bmi-awards-in-london/"] },
     { date: "2023-02", claim: "Commendation from the State of California", source: ["tooXclusive", "https://tooxclusive.com/news/olamide-asake-and-fireboy-dml-gets-special-recognition-from-california/"] },
     { date: "2023-02", claim: "100 Most Influential Young Africans of 2022, Africa Youth Awards and Avance Media", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
     { date: "2022-07-28", claim: "Cover of ThisDay Style", source: ["BellaNaija", "https://www.bellanaija.com/2022/07/fireboy-dml-thisday-style-magazine/"] },

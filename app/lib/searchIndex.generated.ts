@@ -178,20 +178,6 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
-    "title": "BMI Awards",
-    "path": "/records/awards#body=BMI%20Awards",
-    "section": "Awards",
-    "description": "1 win from 1 nomination.",
-    "keywords": [
-      "award",
-      "awards",
-      "ceremony",
-      "won",
-      "nomination"
-    ],
-    "generated": true
-  },
-  {
     "title": "BreakTudo Awards",
     "path": "/records/awards#body=BreakTudo%20Awards",
     "section": "Awards",
@@ -738,20 +724,6 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
-    "title": "SESAC Awards",
-    "path": "/records/awards#body=SESAC%20Awards",
-    "section": "Awards",
-    "description": "3 wins from 3 nominations.",
-    "keywords": [
-      "award",
-      "awards",
-      "ceremony",
-      "won",
-      "nomination"
-    ],
-    "generated": true
-  },
-  {
     "title": "Soul Train Awards",
     "path": "/records/awards#body=Soul%20Train%20Awards",
     "section": "Awards",
@@ -896,20 +868,6 @@ export const generatedDocs: SearchDoc[] = [
     "path": "/records/awards#body=Trace%20Awards",
     "section": "Awards",
     "description": "1 win from 11 nominations.",
-    "keywords": [
-      "award",
-      "awards",
-      "ceremony",
-      "won",
-      "nomination"
-    ],
-    "generated": true
-  },
-  {
-    "title": "TurnTable Music Awards",
-    "path": "/records/awards#body=TurnTable%20Music%20Awards",
-    "section": "Awards",
-    "description": "1 win from 1 nomination.",
     "keywords": [
       "award",
       "awards",
@@ -3780,16 +3738,6 @@ export const generatedDocs: SearchDoc[] = [
     "description": "3 Burna Boy milestones dated 22 October, 2016–2026.",
     "keywords": [
       "october 22"
-    ],
-    "generated": true
-  },
-  {
-    "title": "On this day: 22 September",
-    "path": "/on-this-day/22-september",
-    "section": "On this day",
-    "description": "1 Burna Boy milestone dated 22 September, 2026.",
-    "keywords": [
-      "september 22"
     ],
     "generated": true
   },

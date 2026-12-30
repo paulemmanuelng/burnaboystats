@@ -124,7 +124,10 @@ describe("a detail that repeats its source prints once", () => {
     // 23 October (tests/nrjAwards.test.ts).
     // 23 Dec 2026: ten more joined with the Board's research, nine
     // award days and a hall's plaque, each headline naming its own publisher.
-    expect(dropped).toEqual(["28-february", "22-march", "7-may", "30-june", "7-september", "22-september", "5-october", "7-october", "10-october", "22-october", "23-october", "10-november", "14-november", "15-november", "19-december"]);
+    // 30 Dec 2026: 22 September left the calendar. Its one event was SESAC AWARDS:
+    // TOP SONGS HONOREE, and under the ruling on wins and honours that citation is no
+    // longer a win in data/awards.ts (tests/handoffTotals.test.ts).
+    expect(dropped).toEqual(["28-february", "22-march", "7-may", "30-june", "7-september", "5-october", "7-october", "10-october", "22-october", "23-october", "10-november", "14-november", "15-november", "19-december"]);
   });
 
   it("a negative control: 10 November's card as the branch set it fails the same read", () => {

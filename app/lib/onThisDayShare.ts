@@ -110,11 +110,12 @@ export function sharePublisher(e: OnThisDayEvent): string | null {
 /**
  * The source as the post card prints it: the publisher in capitals, printed
  * once. Where the headline already names it — 10 November's NIGERIA
- * ENTERTAINMENT AWARDS: ALBUM OF THE YEAR, 22 September's SESAC AWARDS: TOP
- * SONGS HONOREE, 30 June's … ON SPOTIFY'S GLOBAL CHART — the foot would say it
- * a second time, so it prints no source (change list 22: a repeated source
- * prints once). The name is matched whole, ignoring case: as a phrase of its
- * own, not the inside of a longer word.
+ * ENTERTAINMENT AWARDS: ALBUM OF THE YEAR, 22 October's BILLBOARD LATIN MUSIC
+ * AWARDS: CROSSOVER ARTIST OF THE YEAR, 30 June's … ON SPOTIFY'S GLOBAL
+ * CHART — the foot would say it a second time, so it prints no source
+ * (change list 22: a repeated source prints once). The name is matched
+ * whole, ignoring case: as a phrase of its own, not the inside of a longer
+ * word.
  */
 export function cardSource(headline: string, publisher: string | null): string | null {
   if (!publisher) return null;

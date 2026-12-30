@@ -206,12 +206,9 @@ export const adekunleGoldCareer: Career = {
     notjustok3: ["NotJustOk", "https://notjustok.com/news/winners-trace-awards-2025/"],
     musicinaf: ["Music In Africa", "https://www.musicinafrica.net/magazine/trace-awards-2025-all-winners/"],
     vote: ["AEAUSA", "https://vote.aeausa.net/wp-content/uploads/2025/12/AEAUSA-2025-Winners.pdf"],
-    turntable: ["TurnTable", "https://turntablecharts.com/news/2250"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2023/12/burna-boy-wizkid-davido-mobo-awards/"],
     aeausa2: ["African Entertainment Awards USA", "https://aeausa.net/wp-content/uploads/2024/10/Full-List-of-Nominees_AEAUSA-2024b.pdf"],
     thebeatza2: ["The Beatz Awards", "https://thebeatzawards.com/nominees2024/"],
-    turntable2: ["TurnTable", "https://turntablecharts.com/magazine/6th/134"],
-    pulse: ["Pulse Nigeria", "https://www.pulse.ng/story/asake-makes-history-as-hes-declared-the-biggest-artist-of-2024-in-nigeria-2025040210135803979"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-europe-all-nominees/"],
     bellanaij3: ["BellaNaija", "https://www.bellanaija.com/2023/01/8th-afrima-winners-list/"],
     okayafric: ["OkayAfrica", "https://www.okayafrica.com/here-are-all-the-winners-at-the-afrima-awards/269408"],
@@ -367,14 +364,6 @@ export const adekunleGoldCareer: Career = {
       ceremony: "Trace Awards",
       results: [
         { year: 2025, category: "Best Artist (Western Africa Anglophone)", won: false, from: ["notjustok3", "musicinaf"] },
-      ],
-    },
-    {
-      ceremony: "TurnTable Music Awards",
-      results: [
-        { year: 2025, category: "Outstanding Achievement in Creative Direction in Music", work: "Many People", won: true, from: ["turntable"] },
-        { year: 2025, category: "Outstanding Achievement in Live Performance", work: "Fuji Live Concert at the National Theatre", won: true, from: ["turntable"] },
-        { year: 2024, category: "Outstanding Achievement in Music in Film", won: true, from: ["turntable2", "pulse"] },
       ],
     },
     {
@@ -631,12 +620,15 @@ export const adekunleGoldCareer: Career = {
     { date: "2017-05-18", brand: "KLM", claim: "The airline KLM chose him for its Celebs Around Town campaign of 2017 and sent him to Manchester", source: ["BellaNaija", "https://www.bellanaija.com/2017/05/klm-celebs-about-town/"] },
   ],
   honours: [
+    { date: "2026-08-29", claim: "TurnTable Music Awards’ Outstanding Achievement in Creative Direction in Music, for the “Many People” video, with Perliks Definition", source: ["TurnTable", "https://turntablecharts.com/news/2250"] },
+    { date: "2026-08-29", claim: "TurnTable Music Awards’ Outstanding Achievement in Live Performance, for the Fuji Live Concert at the National Theatre, shared with Asake", source: ["TurnTable", "https://turntablecharts.com/news/2250"] },
     { date: "2026-01-02", claim: "Plaque for the first sold-out concert at the renovated National Theatre, Lagos", source: ["BellaNaija", "https://www.bellanaija.com/2026/01/adekunle-gold-plaque-national-theatre-history/"] },
     { date: "2025-12-30", claim: "Pulse Nigeria’s top ten albums of 2025, no. 1 (Fuji)", source: ["Pulse Nigeria", "https://www.pulse.ng/story/pulse-list-top-albums-2025123010582778577"] },
     { date: "2025-12-30", claim: "The NATIVE’s best albums of 2025, no. 20 (Fuji)", source: ["The NATIVE", "https://thenativemag.com/native-mags-best-albums-of-2025/"] },
     { date: "2025-12-27", claim: "Rolling Stone: Best Afropop Songs of 2025 (Many People)", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-lists/best-afropop-songs-of-2025-1235487623/"] },
     { date: "2025-11-21", claim: "Music Ally: Music Marketing Campaigns of the Year 2025 (Fuji)", source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-adekunle-golds-fuji-campaign-strengthens-global-positioning/"] },
     { date: "2025-10-06", claim: "A street in Lagos named Adekunle Kosoko Street", source: ["NotJustOk", "https://notjustok.com/news/lagos-street-renamed-in-honour-of-adekunle-gold/"] },
+    { date: "2025-03-31", claim: "TurnTable Music Awards’ Outstanding Achievement in Music in Film, for “Book of Clarence” and “Christmas in Lagos”", source: ["TurnTable", "https://turntablecharts.com/magazine/6th/134"] },
     { date: "2023-12-26", claim: "Rolling Stone: 40 Best Afropop Songs of 2023 (Party No Dey Stop)", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-lists/the-40-best-afropop-songs-of-2023-1234929225/"] },
     { date: "2023-12-21", claim: "Culture Custodian’s best albums of 2023, no. 3 (Tequila Ever After)", source: ["Culture Custodian", "https://culturecustodian.com/in-house-best-albums-of-2023/"] },
     { date: "2023-12-12", claim: "UPROXX’s ten best Afrobeats albums of 2023 (Tequila Ever After)", source: ["UPROXX", "https://uproxx.com/music/best-afrobeats-albums-2023-list"] },

@@ -537,7 +537,6 @@ export const burnaBoyCareer: Career = {
     nigeriann: ["Nigerian News Direct", "https://nigeriannewsdirect.com/wizkid-burna-davido-tems-sweep-the-board-at-2025-aaea-awards/"],
     thebeatza: ["The Beatz Awards", "https://thebeatzawards.com/nominees-2025/"],
     thebeatza2: ["The Beatz Awards", "https://thebeatzawards.com/winners-2025/"],
-    turntable: ["TurnTable", "https://turntablecharts.com/news/2250"],
     briefly: ["Briefly News", "https://briefly.co.za/entertainment/celebrities/215334-urban-music-awards-winners-announced-kamo-mphela-priddy-ugly-dlala-thukzin-shine"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/"],
     hypemagaz: ["The Hype Magazine", "https://hypemagazine.co.za/2025/03/25/urban-music-awards-celebrates-20th-anniversary-with-historic-expansion-to-south-africa/"],
@@ -1165,12 +1164,6 @@ export const burnaBoyCareer: Career = {
       ],
     },
     {
-      ceremony: "TurnTable Music Awards",
-      results: [
-        { year: 2025, category: "Outstanding Achievement in Music in Film", work: "F1 The Album", won: true, from: ["turntable"] },
-      ],
-    },
-    {
       ceremony: "Urban Music Awards South Africa",
       results: [
         { year: 2025, category: "Best International Collaboration", work: "Tshwala Bam (Remix)", won: true, from: ["briefly"] },
@@ -1795,9 +1788,13 @@ export const burnaBoyCareer: Career = {
   ],
   honours: [
     { date: "2026-10", claim: "Forbes Africa’s Icons: 15 for 15 years", source: ["Blueprint", "https://blueprint.ng/forbes-name-nigerian-afrobeat-star-burna-boy-among-africas-influential-icons/"] },
+    { date: "2026-09-22", claim: "SESAC’s Top Songs honoree, at its dinner for the writers of the year’s top songs: “WGFT”, Gunna’s", source: ["SESAC", "https://www.sesac.com/press-release/sesac-hosts-exclusive-dinner-to-honor-top-songs-of-2026/"] },
+    { date: "2026-08-29", claim: "TurnTable Music Awards’ Outstanding Achievement in Music in Film, for “F1 The Album”, shared with Mr Eazi and Obongjayar", source: ["TurnTable", "https://turntablecharts.com/news/2250"] },
     { date: "2025-12-18", claim: "Barack Obama’s favourite music of 2025", source: ["BellaNaija", "https://www.bellanaija.com/2025/12/barack-obama-2025-favourite-songs/"] },
     { date: "2025-10", claim: "250 Greatest Songs of the 21st Century: Last Last, No. 95, Rolling Stone", source: ["Legit.ng", "https://www.legit.ng/entertainment/music/1677701-wizkid-burna-boy-tems-obo-rema-rolling-stones-250-greatest-songs-21st-century-list/"] },
+    { date: "2025-09-17", claim: "SESAC LA Music Awards citation: “We Pray”, Coldplay’s", source: ["SESAC", "https://www.sesac.com/2025-sesac-la-music-awards/"] },
     { date: "2025-02", claim: "First cover of Billboard France", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-makes-history-as-first-cover-star-of-billboard-france/"] },
+    { date: "2024-09-17", claim: "SESAC Music Awards citation: “Sittin’ on Top of the World”, shared with Traci Hale", source: ["SESAC", "https://www.sesac.com/sesacmusicawards24/"] },
     { date: "2024-07-15", claim: "BRIT Billion plaque, 2 billion UK streams", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-awarded-reacts-to-2-billion-uk-streams-plaque/"] },
     { date: "2024-06-29", claim: "BRIT Billion plaque, 1 billion UK streams", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-receives-plaque-for-1-billion-uk-streams/"] },
     { date: "2024-04-17", claim: "TIME100", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-named-among-times-magazines-100-most-influential-people-of-2024/"] },
@@ -1806,6 +1803,7 @@ export const burnaBoyCareer: Career = {
     { date: "2024-01", claim: "100 Most Influential Africans of 2023", source: ["Music In Africa", "https://musicinafrica.net/node/308608"] },
     { date: "2023-12-31", claim: "500 Greatest Albums of All Time, Rolling Stone", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-sunny-ade-and-fela-kuti-in-rolling-stones-500-greatest-albums/"] },
     { date: "2023-12-29", claim: "Barack Obama’s favourite music of 2023", source: ["BellaNaija", "https://www.bellanaija.com/2023/12/barack-obama-favorite-songs-of-2023/"] },
+    { date: "2023-09-19", claim: "SESAC Music Awards citation: “Last Last”", source: ["SESAC", "https://www.sesac.com/2023-sesac-music-awards/"] },
     { date: "2023-09", claim: "The BoF 500, the people shaping the global fashion industry", source: ["The Business of Fashion", "https://www.businessoffashion.com/people/burna-boy/"] },
     { date: "2023-07-20", claim: "Barack Obama’s 2023 summer playlist", source: ["OkayAfrica", "https://www.okayafrica.com/burna-boy-and-ayra-starr-earn-spots-on-barack-obamas-2023-summer-playlist/118000"] },
     { date: "2023-02", claim: "100 Most Influential Young Africans of 2022, Avance Media", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
@@ -1818,6 +1816,8 @@ export const burnaBoyCareer: Career = {
     { date: "2022-03-24", claim: "Cover of Rolling Stone UK", source: ["NotJustOk", "https://notjustok.com/article/nigerian-acts-who-have-graced-the-cover-of-rolling-stone/"] },
     { date: "2022-01", claim: "100 Most Influential Young Africans of 2021, Avance Media", source: ["MyJoyOnline", "https://www.myjoyonline.com/kidi-burna-boy-and-sam-george-among-list-of-100-most-influential-young-africans/"] },
     { date: "2021-10", claim: "MIPAD’s Most Influential People of African Descent, 2021", source: ["TheCable", "https://www.thecable.ng/olu-of-warri-ty-bello-burna-boy-named-among-most-influential-people-of-african-descent"] },
+    { date: "2021-08-26", claim: "SESAC Pop Music Awards citation: “Enjoy Yourself (Remix)”, Pop Smoke’s", source: ["SESAC", "https://www.sesac.com/press-release/jack-harlow-honored-as-songwriter-of-the-year-at-sesac-2021-pop-music-awards/"] },
+    { date: "2021-06-30", claim: "NMPA songwriter awards: “Ye”, Gold, then Platinum in 2023", source: ["NMPA", "https://www.nmpa.org/nmpa-songwriter-awards/?nmpa_search=Ogulu&nmpa_search_fields%5B%5D=songwriter__r_name"] },
     { date: "2021-04-30", claim: "Cover of British GQ", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-british-gq-magazine-cover/"] },
     { date: "2021-04", claim: "100 Innovations, Inventions and Icons, Forbes Africa", source: ["BellaNaija", "https://www.bellanaija.com/2021/04/forbes-africa-innovations-inventions-icons/"] },
     { date: "2021-03-27", claim: "Distinguished Service Star of Rivers State (DSSRS)", source: ["NotJustOk", "https://notjustok.com/news/wike-honours-burna-boy-with-the-tittle-of-dssrs/"] },

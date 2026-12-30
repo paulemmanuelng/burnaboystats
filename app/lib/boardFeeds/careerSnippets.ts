@@ -28,9 +28,17 @@ const when = (has: unknown, ...wordings: string[]): string[] => (has ? wordings 
 const yearOf = (iso: string): number => Number(iso.slice(0, 4));
 const distinct = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
 
+/** Wins and the nominations beyond them, and never a count of nought: an artist yet to win is said to have
+ *  nominations only. */
+const awardsHeld = (won: number, nominated: number): string[] => {
+  if (won === 0) return nominated > 0 ? [counted(nominated, "award nomination", "award nominations")] : [];
+  const wins = counted(won, "award win", "award wins");
+  return [nominated > 0 ? `${wins} and ${counted(nominated, "more nomination", "more nominations")}` : wins];
+};
+
 const hub = (name: string, { tours, awards, places, albums, firsts }: CareerBodies): Snippet => {
   const held = [
-    ...(awards ? [`${counted(awards.won, "award win", "award wins")} and ${counted(awards.nominated, "more nomination", "more nominations")}`] : []),
+    ...(awards ? awardsHeld(awards.won, awards.nominated) : []),
     ...(places ? [`${counted(places.shows, "show", "shows")} in ${counted(places.count, "country", "countries")}`] : []),
     ...(albums && albums.count > 0 ? [counted(albums.count, "album", "albums")] : []),
     ...(firsts ? [counted(firsts.count, "first or record", "firsts and records")] : []),

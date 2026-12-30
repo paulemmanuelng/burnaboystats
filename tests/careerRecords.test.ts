@@ -788,9 +788,20 @@ describe("career records: the feed", () => {
     // Artist, Best Collaboration) won, and the Urban Music Awards 2022 Artist of the Year
     // (Africa) read as won on the body's own list; six nominations joined and the NEA
     // 2017 Best Music Video row came off (docs/sweeps/awards-ceremonies-2026-12-30.md).
+    // 181 -> 170 wins and 423 -> 420 nominations (awards 612 -> 598), 61 -> 68 honours
+    // (brands and honours 78 -> 85), later still on 30 Dec 2026: the ruling on wins and
+    // honours. Seven wins move to his honours: the songwriter citations (ASCAP 2017, BMI
+    // London 2022 for "Essence" and its remix), Apple Music's 2021 pick, AEAUSA 2023's Best
+    // Dressed, and the Daily Californian's 2019 pick and West Africa On Point's 2025 honour,
+    // each cited from a page that can be read. Four wins come off: BMI London and BMI
+    // R&B/Hip-Hop 2017 and African Pride UK 2016, whose only source was a saved copy of a
+    // site that refuses readers, and Amazon Music 2021, which no readable page shows; so
+    // does the Ghana Music Awards 2012 nomination, for the same reason as the first three.
+    // MUMA Awards 2021 is the Muzikol Music Awards under another name, so its two wins
+    // replace the two Muzikol nominations for the same categories.
     expect(feed.figures).toEqual({
-      awardsWon: 181,
-      awardsNominated: 423,
+      awardsWon: 170,
+      awardsNominated: 420,
       countries: 39,
       firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -801,13 +812,13 @@ describe("career records: the feed", () => {
       ["biggest-shows", 13],
       ["places", 39],
       ["festivals", 74],
-      ["awards", 612],
+      ["awards", 598],
       ["firsts", 61],
       ["albums", 6],
       ["collaborations", 86],
       ["timeline", 116],
       ["film-tv", 29],
-      ["brands-honours", 78],
+      ["brands-honours", 85],
     ]);
     const tour = (name: string) => {
       const t = feed.tours!.tours.find((x) => x.name === name)!;
