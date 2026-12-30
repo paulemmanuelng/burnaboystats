@@ -22,7 +22,7 @@ import { REVENUE_AS_OF, REVENUE_SOURCE, REVENUE_STAMP } from "../../../lib/reven
 import { usdFull } from "../../../lib/revenueByCountry";
 import { pct, showsBoard } from "../../../lib/showsBoard";
 import { pageMetadata, datasetJsonLd } from "../../../lib/seo";
-import { showsBoardTitle } from "../../../lib/showsTitle";
+import { SHOWS_BOARD_TITLE, showsBoardDescription, showsBoardField } from "../../../lib/showsTitle";
 import { nightCounts } from "../../../lib/showsChips";
 import { SHOWS_PRE_PAINT, showsPrePaintCss } from "../../../lib/showsDeepLink";
 
@@ -52,11 +52,6 @@ const boardRuns = revenueStands.map(({ artist, venue, city, flag, tour, dates, s
 // The dash note is printed only while a dash is on the board: since 3 Oct 2026
 // every row carries a headcount, and a note for nothing reads as a bug.
 const anyDash = revenueShows.some((s) => !s.tickets);
-const topM = `$${(top.revenue / 1e6).toFixed(2)}M`;
-// Who and where the No. 1 is, from the row itself: the meta and the Dataset
-// once typed "Burna Boy's … London Stadium concert", which would name the wrong
-// artist and venue the day another night took No. 1 (N6, "anywhere it prints").
-const TOP_LEAD = `${top.artist}${top.artist.endsWith("s") ? "'" : "'s"} ${topM} ${top.venue} concert`;
 // The place the weakest-placed run would take among single nights — "top N" in
 // the runs' head, never typed.
 const runCeiling = runRankCeiling(revenueStands.map((s) => s.revenue), revenueShows.map((s) => s.revenue));
@@ -70,14 +65,13 @@ const SOURCE = `${REVENUE_SOURCE}, as of ${REVENUE_AS_OF}.`;
  *  that artist's nights only, so hydrating changes no row (lib/showsDeepLink). */
 const FIRST_PAINT_CSS = showsPrePaintCss(Object.keys(nightCounts(revenueShows.map((s) => s.artist))));
 
-// The No. 1 night's artist, derived (seo-11): the board is every African
-// artist's, and a typed "Burna Boy" would go stale the day another night leads.
-const TITLE = showsBoardTitle(top.artist);
+// No artist named (seo-11, Paul, 30 Dec 2026): the board is every African
+// artist's. The feed's words too (lib/showsTitle).
+const TITLE = SHOWS_BOARD_TITLE;
 
 export const metadata = pageMetadata({
   title: TITLE,
-  description:
-    `Every verified single-show gross by an African artist — ${showCount} shows, ranked by box-office gross and led by ${TOP_LEAD}.`,
+  description: showsBoardDescription(showCount, b.artists.length),
   path: "/records/tours/revenue",
   shareTitle: TITLE,
   shareDescription: `Every verified single-show gross by an African artist — ${showCount} shows, ranked.`,
@@ -99,9 +93,9 @@ const revenueJsonLd = {
 const revenueDataset = datasetJsonLd({
   name: "Highest-grossing shows by African artists",
   description:
-    `Every reported single-show gross by an African artist I have verified — ${showCount} shows, ranked by box-office gross, led by ${TOP_LEAD}.`,
+    `Every reported single-show gross by an African artist I have verified — ${showsBoardField(showCount, b.artists.length)}, ranked by box-office gross, with their venues, tours and tickets.`,
   path: "/records/tours/revenue",
-  keywords: ["Burna Boy", "box office", "highest-grossing shows", "highest-grossing concert", "African artist revenue", "touring revenue"],
+  keywords: ["Afrobeats box office", "box office", "highest-grossing shows", "highest-grossing concert", "African artist revenue", "touring revenue"],
   variableMeasured: ["Artist", "Venue", "Tour", "Year", "Tickets sold", "Gross"],
   // The sitemap's stamp for this route (app/sitemap.ts), so the two agree.
   dateModified: REVENUE_STAMP,

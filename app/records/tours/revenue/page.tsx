@@ -79,8 +79,8 @@ const SOURCE = `${REVENUE_SOURCE}, as of ${REVENUE_AS_OF}.`;
  *  that artist's nights only, so hydrating changes no row (lib/showsDeepLink). */
 const FIRST_PAINT_CSS = showsPrePaintCss(Object.keys(nightCounts(hisShows.map((s) => s.artist))));
 
-// His page since launch day (S2): the board's own title, "Highest-Grossing
-// African Shows — <No. 1> Leads" (showsBoardTitle), is FaveIQ's now.
+// His page since launch day (S2): the board's own title (SHOWS_BOARD_TITLE,
+// app/lib/showsTitle.ts) is FaveIQ's now.
 const TITLE = "Burna Boy's Highest-Grossing Shows — Every Verified Gross";
 
 export const metadata = pageMetadata({

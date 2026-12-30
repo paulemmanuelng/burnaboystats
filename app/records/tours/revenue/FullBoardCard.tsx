@@ -6,11 +6,11 @@ import { ogLadder, ogId, cardUrl, size, contentType, type OgLadderCard } from ".
 import { usdFull } from "../../../lib/revenueByCountry";
 import { showsBoard } from "../../../lib/showsBoard";
 import { revenueShows } from "../../../data/tourRevenue";
-import { showsBoardTitle } from "../../../lib/showsTitle";
+import { SHOWS_BOARD_TITLE } from "../../../lib/showsTitle";
 
 export { size, contentType };
-/** The page's own title, its No. 1 night's artist derived (seo-11). */
-export const alt = showsBoardTitle(showsBoard().top.artist);
+/** The page's own title, no artist named (seo-11, 30 Dec 2026). */
+export const alt = SHOWS_BOARD_TITLE;
 
 // Claude Design round 1 (4 Oct 2026), GXOG.dc.html, page "shows": the record
 // night at the left, the top twelve nights as scale bars at the right, each
