@@ -11,6 +11,7 @@ import { revenueShows, revenueStands } from "../../data/tourRevenue";
 import { showsBoard } from "../showsBoard";
 import { nightCounts, pct } from "../showsChips";
 import { artistSlug } from "../showsDeepLink";
+import { showsBoardFaqs } from "../showsFaqs";
 import { SHOWS_BOARD_TITLE, showsBoardDescription, showsBoardField } from "../showsTitle";
 import { compactGross } from "../grossLabel";
 import { numberWord } from "../homeData";
@@ -181,6 +182,9 @@ export function boxOfficeFeed() {
       anyDash: revenueShows.some((s) => !s.tickets),
       dataLine: absoluteDataLine(dataLineFor("tours", "tours")),
       seo,
+      // The questions people search the board's money with, each answered
+      // from the rows (../showsFaqs): FaveIQ's "Common questions" and FAQPage.
+      faqs: showsBoardFaqs(),
       share: {
         top: { artist: top.artist, venue: top.venue, city: top.city, year: top.year, revenue: top.revenue, compact: compactGross(top.revenue) },
         leader: { artist: leader.artist, share: pct(leader.share) },

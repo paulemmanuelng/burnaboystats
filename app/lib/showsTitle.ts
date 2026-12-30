@@ -8,13 +8,16 @@
  * Boy's site), and the description the No. 1 night itself. The board is every
  * African artist's, on a general site, and Paul, 30 Dec 2026, asked for a
  * neutral title: "yes do what's best for the page". So neither names an
- * artist. The title is the page's own heading and the board's name; the
- * description describes the whole field, every figure counted from the data.
- * The board ranks single nights, not tours, so "tours" is only in the
- * description, where every night's tour is. The title is at most 60
- * characters, what Google shows (tests/debug1005Rulings.test.tsx).
+ * artist. The title says "Concerts", the word people search with
+ * ("highest-grossing concert"), where the page's heading says shows, so the
+ * page carries both, and ends on the board's name; the description describes
+ * the whole field in searchers' words too ("concert gross", "tickets sold"),
+ * every figure counted from the data. The board ranks single nights, not
+ * tours, so "tours" is only in the description, where every night's tour is.
+ * The title is at most 60 characters, what Google shows
+ * (tests/debug1005Rulings.test.tsx).
  */
-export const SHOWS_BOARD_TITLE = "Highest-Grossing African Shows — Afrobeats Box Office";
+export const SHOWS_BOARD_TITLE = "Highest-Grossing African Concerts — Afrobeats Box Office";
 
 const counted = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -24,4 +27,4 @@ export const showsBoardField = (shows: number, artists: number): string =>
 
 /** The meta description: the field's counts, no artist. */
 export const showsBoardDescription = (shows: number, artists: number): string =>
-  `Every verified single-show gross by an African artist — ${showsBoardField(shows, artists)}, ranked by box-office gross, with their venues, tours and tickets.`;
+  `Every verified concert gross by an African artist — ${showsBoardField(shows, artists)}, ranked, with their venues, tours and tickets sold.`;

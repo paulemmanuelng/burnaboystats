@@ -542,6 +542,7 @@ const boxOfficeData = obj({
   anyDash: bool,
   dataLine,
   seo: seoWithItems,
+  faqs: arr(obj({ q: str, a: str })),
   share: obj({
     top: obj({ artist: str, venue: str, city: str, year: str, revenue: num, compact: str }),
     leader: obj({ artist: str, share: str }),
