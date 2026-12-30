@@ -640,20 +640,6 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
-    "title": "Nigeria South South Music Awards",
-    "path": "/records/awards#body=Nigeria%20South%20South%20Music%20Awards",
-    "section": "Awards",
-    "description": "1 win from 1 nomination.",
-    "keywords": [
-      "award",
-      "awards",
-      "ceremony",
-      "won",
-      "nomination"
-    ],
-    "generated": true
-  },
-  {
     "title": "NME Awards",
     "path": "/records/awards#body=NME%20Awards",
     "section": "Awards",

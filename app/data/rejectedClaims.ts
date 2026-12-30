@@ -114,6 +114,11 @@ export const unsourcedBodies: RejectedClaim[] = [
   { claim: "That Grape Juice Awards", reason: "No primary source names him at all." },
   { claim: "Africa Golden Awards", reason: "No primary source names him at all." },
   { claim: "Odudu PH City Awards", reason: "No primary source names him — four claimed wins, none traceable." },
+  // 30 Dec 2026: counted as a win until that day, with no source behind it.
+  {
+    claim: "Nigeria South South Music Awards",
+    reason: "No primary source names him — one claimed win, Best African Act in 2013, not traceable. This site counted it until 30 December 2026.",
+  },
   // 30 Dec 2026: NMPA's own database lists his Gold and Platinum songwriter plaques. A plaque has
   // no nominees, so they are honours on his Career page, not award wins.
   {

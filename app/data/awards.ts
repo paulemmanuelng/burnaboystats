@@ -138,7 +138,11 @@
  *  the end of `honours` below and on his Career page; BMI's is left out, as no
  *  page we can read names him for it. And the Urban Music Awards 2022 Artist of
  *  the Year (Africa) is read in as lost: the body's own list of its winners
- *  names Wizkid. */
+ *  names Wizkid.
+ *  30 Dec 2026, last: the Nigeria South South Music Awards’ 2013 Best African
+ *  Act comes off, and the body with it. No source names him for it, so his
+ *  Career page never counted it; /methodology lists the body with those no
+ *  source ties to him. */
 export const AWARDS_EDITED_ON = "2026-12-30";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
@@ -1186,12 +1190,8 @@ export const ceremonies: Ceremony[] = [
       { year: 2026, category: "International Hit of the Year", work: "Dai Dai (with Shakira)", won: false },
     ],
   },
-  {
-    name: "Nigeria South South Music Awards",
-    noms: [
-      { year: 2013, category: "Best African Act", won: true },
-    ],
-  },
+  // 30 Dec 2026: the Nigeria South South Music Awards’ 2013 Best African Act came off,
+  // and the body with it. No source names him for it (data/rejectedClaims.ts).
   {
     name: "Caribbean Music Awards",
     noms: [
@@ -2242,7 +2242,6 @@ export const AWARD_BODY_TIERS: readonly { tier: string; bodies: readonly string[
       "MTN Liberia Music Awards",
       "4Syte TV Music Video Awards",
       "Africa Arts and Entertainment Awards (AAEA)",
-      "Nigeria South South Music Awards",
       "Planet Rap Awards",
       "Galaxy Music Awards",
       "Rocklan One Radio Music Awards",

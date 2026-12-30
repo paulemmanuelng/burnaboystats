@@ -284,6 +284,7 @@ export const ayraStarrCareer: Career = {
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
     nxt23: ["The News Chronicle", "https://thenews-chronicle.com/don-jazzy-ayra-starr-khosi-twala-shine-at-2023-nxt-honors/"],
+    nxt23w: ["NXT Honors", "https://nxthonors.com/2023-2/"],
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
     odeon25: ["La Higuera", "https://www.lahiguera.net/musicalia/noticias/30770.html"],
     galaxy25: ["Galaxy Music Awards", "https://galaxymusicawards.com/award-winners/"],
@@ -392,7 +393,7 @@ export const ayraStarrCareer: Career = {
     {
       ceremony: "NXT Honors",
       results: [
-        { year: 2023, category: "Best Female Artiste", won: true, from: ["nxt23"] },
+        { year: 2023, category: "Best Female Artiste", won: true, from: ["nxt23w", "nxt23"] },
       ],
     },
     {

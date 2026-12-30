@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 101 award wins from 451 nominations across 66 bodies", () => {
+  it("counts 100 award wins from 450 nominations across 65 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -257,7 +257,10 @@ describe("handoff checklist — data integrity", () => {
     // and 2026, the last the top-songs honour above) and the TurnTable Music Awards'
     // 2025 Outstanding Achievement in Music in Film ("F1 The Album", a jury's pick)
     // come off. The SESAC citations and the TurnTable prize are honours on his Career page.
-    expect(wins).toBe(101);
+    // 101 -> 100 last of all on 30 Dec 2026: the Nigeria South South Music Awards’ 2013
+    // Best African Act comes off. No source names him for it, and his Career page never
+    // counted it, so the two now agree on 100.
+    expect(wins).toBe(100);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -292,10 +295,12 @@ describe("handoff checklist — data integrity", () => {
     // 456 -> 451 and 69 -> 66 bodies later still on 30 Dec 2026: the five wins above
     // come off, and with them the BMI Awards, the SESAC Awards and the TurnTable Music
     // Awards, which held nothing else.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5);
+    // 451 -> 450 and 66 -> 65 bodies last of all on 30 Dec 2026: the South South win
+    // above comes off, and its body held nothing else.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5 - 1);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
-    expect(ceremonyCount).toBe(66);
+    expect(ceremonyCount).toBe(65);
   });
 
   it("counts 58 countries performed in and 65 firsts", () => {
