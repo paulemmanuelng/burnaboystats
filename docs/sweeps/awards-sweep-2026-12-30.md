@@ -49,7 +49,7 @@ The same tooXclusive post gives 2016's Collaboration of the Year and Best Street
 
 - **Davido, MTN Liberia Music Awards 2019, International Artist of the Year**: one report (Music In Africa; another site copies it word for word), and the awards' own site has no 2019 results.
 - **Davido, Berlin Fashion Film Festival 2024, Best Costume/Styling**: the festival credits the film's makers, not him.
-- **Tyla, AAEA 2024 (four wins), AAEA 2025 Showstopper, NXT Honors 2025 and 2026, South African Social Media Awards 2025**: no page of the awards and no report could be found.
+- **Tyla, AAEA 2024 (four wins), and the Entertainment Arts Excellence Awards' 2025 Showstopper**: no page of the awards and no report could be found. Her NXT Honors and South African Social Media Awards wins were found afterwards (below).
 - **Tyla, Urban Music Awards South Africa 2025, Best International Collaboration (*No.1*)**: the awards' own list gives it to the *Tshwala Bam* remix.
 - **Burna Boy, BMI London Awards 2023 (*Last Last*)**, and **Rema, ASCAP Rhythm & Soul Awards 2024 (*Calm Down*)**: no readable page shows that the society named the artist.
 - **Honours** (songwriter plaques and citations, honour rolls) are not part of this change.
@@ -65,3 +65,15 @@ The same tooXclusive post gives 2016's Collaboration of the Year and Best Street
 | Fireboy DML | 13 → 14 | 78 |
 
 burnaboystats' own awards data for Burna Boy goes from 102 wins to 103 (the Urban Music Awards South Africa result). The Career page's 98 and that 103 now differ by five rows: four songwriting citations and one 2013 win with no page found.
+
+## Changed afterwards
+
+Later the same day, after the rows above went live.
+
+- **Taken off: Burna Boy, Nigeria South South Music Awards 2013, Best African Act (won)**: no page of the awards and no report names him for it, so his Career page never counted it. burnaboystats' own awards data drops it too: 101 wins to 100, 451 rows to 450 and 66 award bodies to 65. Both now count the same 100 wins.
+- **Added: Tyla, NXT Honors 2024 and 2025, Best African Artiste (won both)**: the awards' own page for each edition, <https://nxthonors.com/2024-2/> and <https://nxthonors.com/2025-2/>, presented in February 2025 and February 2026. Its rules and its account of how winners are chosen describe public nominations, shortlists and a committee that names the nominees, so these are wins, not honours.
+- **Added: Tyla, South African Social Media Awards 2025, African Social Media Star of the Year (won)**: Youth Village, <https://youthvillage.co.za/2025/11/check-out-the-full-list-of-south-african-social-media-awards-winners/>, and Bizcommunity, <https://www.bizcommunity.com/article/all-the-south-african-social-media-award-winners-841333a>, both report it (24 Nov 2025), and Youth Village's nominees list names ten for the category, <https://youthvillage.co.za/2025/08/ashley-ogle-and-lasizwe-lead-the-2025-south-african-social-media-awards-nominees-pack/>. The awards' own site sits behind a bot check, so it wasn't read.
+- **Page added: Ayra Starr, NXT Honors 2023, Best Female Artiste (won)**: the awards' own 2023 page, <https://nxthonors.com/2023-2/>, beside the one report it stood on.
+- **Pages corrected: Tyla and Tems, Urban Music Awards South Africa 2025, Best International Collaboration (*No.1*)**: the awards' own report of the night, <https://urbanmusicawards.org/newsroom/6ab067958aea0cab9611cf91>, gives the category to TitoM & Yuppe & Burna Boy's *Tshwala Bam (Remix)*, so both stay nominations, now with that report and the nominees list beside them. Tems's row had cited Music In Africa, which marks *No.1* the winner.
+
+Tyla's Career page goes from 44 wins to 47, and from 79 awards and honours to 82.
