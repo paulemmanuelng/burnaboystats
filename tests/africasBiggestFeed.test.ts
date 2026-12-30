@@ -46,13 +46,13 @@ describe("Africa's Biggest feed: the envelope", () => {
 });
 
 describe("Africa's Biggest feed: the leaderboards", () => {
-  it("holds thirty-two in seven groups, in the page's order", () => {
+  it("holds thirty-three in seven groups, in the page's order", () => {
     expect(d.groups.map((g) => g.id)).toEqual(AB_GROUPS.map((g) => g.id));
     expect(d.groups.map((g) => g.name)).toEqual(["Sales and box office", "Billboard and UK charts", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Awards"]);
-    expect(boards.length).toBe(32);
-    expect(d.figures.leaderboards).toBe(32);
-    expect(new Set(boards.map((b) => b.id)).size).toBe(32);
-    expect(d.groups.map((g) => g.boards.length)).toEqual([3, 7, 10, 4, 1, 1, 6]);
+    expect(boards.length).toBe(33);
+    expect(d.figures.leaderboards).toBe(33);
+    expect(new Set(boards.map((b) => b.id)).size).toBe(33);
+    expect(d.groups.map((g) => g.boards.length)).toEqual([3, 8, 10, 4, 1, 1, 6]);
   });
 
   it("leaves out the world's leaderboards and the one that counts Nigerian artists only", () => {
