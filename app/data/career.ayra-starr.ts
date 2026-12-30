@@ -252,7 +252,6 @@ export const ayraStarrCareer: Career = {
     briefl: ["Briefly", "https://briefly.co.za/entertainment/music/231195-sama31-winners-announced-25k-thandiswa-mazwai-kelvin-momo-shine-samas"],
     musici9: ["Music In Africa", "https://www.musicinafrica.net/magazine/net-honours-peoples-choice-awards-all-winners"],
     thenet: ["The NET", "https://thenet.ng/net-honours-class-of-2022/"],
-    turnta: ["TurnTable", "https://www.turntablecharts.com/magazine/6th/134"],
     musici10: ["Music In Africa", "https://www.musicinafrica.net/node/345440"],
     senego: ["Senego", "https://senego.com/ayra-starr-recompensee-aux-aeausa-decouvrez-son-prix-prestigieux_1768906.html"],
     musici11: ["Music In Africa", "https://www.musicinafrica.net/node/255238"],
@@ -527,12 +526,6 @@ export const ayraStarrCareer: Career = {
       ceremony: "South African Music Awards",
       results: [
         { year: 2025, category: "Rest of Africa Award", work: "The Year I Turned 21", won: true, from: ["lamag", "briefl", "list"] },
-      ],
-    },
-    {
-      ceremony: "TurnTable Music Awards",
-      results: [
-        { year: 2024, category: "Outstanding Achievement in Live Performance", won: true, from: ["turnta", "list"] },
       ],
     },
     {
@@ -929,6 +922,7 @@ export const ayraStarrCareer: Career = {
     { date: "2026-05-21", claim: "France’s export award, Platinum: “Hypé”, with Aya Nakamura, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
     { date: "2026-05-21", claim: "France’s export award, Gold: “No Love”, with Ninho, for streams outside France", source: ["Centre national de la musique", "https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf"] },
     { date: "2025-10", claim: "The BoF 500, the people shaping the global fashion industry", source: ["The Business of Fashion", "https://www.businessoffashion.com/people/ayra-starr/"] },
+    { date: "2025-03-31", claim: "TurnTable Music Awards’ Outstanding Achievement in Live Performance, for opening on Coldplay’s tour", source: ["TurnTable", "https://turntablecharts.com/magazine/6th/134"] },
     { date: "2024-12-27", claim: "100 Most Influential Africans of 2024, New African magazine", source: ["QED", "https://www.qed.ng/aigboje-aig-imoukhuede-dangote-ademola-lookman-ayra-starr-make-100-most-influential-africans-in-2024/"] },
     { date: "2024-12-03", claim: "100 Best Albums of 2024: The Year I Turned 21, No. 53, Rolling Stone", source: ["Music In Africa", "https://musicinafrica.net/node/349651"] },
     { date: "2024-09-07", claim: "Cover of Dazed", source: ["BellaNaija", "https://www.bellanaija.com/2024/09/ayra-starr-covers-dazed-magazine/"] },
@@ -937,6 +931,7 @@ export const ayraStarrCareer: Career = {
     { date: "2023-07-19", claim: "Cover of Teen Vogue", source: ["BellaNaija", "https://www.bellanaija.com/2023/07/ayra-starr-bnxn-victony-on-teen-vogue/"] },
     { date: "2023-07", claim: "Sability on Barack Obama’s summer playlist", source: ["OkayAfrica", "https://www.okayafrica.com/burna-boy-and-ayra-starr-earn-spots-on-barack-obamas-2023-summer-playlist/118000"] },
     { date: "2023-04", claim: "Forbes Africa 30 Under 30", source: ["Music In Africa", "https://www.musicinafrica.net/node/266360"] },
+    { date: "2023", claim: "Basadi in Music Awards’ Mosadi in Music In Africa Award", source: ["Basadi in Music Awards", "https://basadiinmusicawards.co.za/awards/bima-2023/"] },
     { date: "2022-12-28", claim: "No. 4 of the 40 Best Afropop Songs of 2022: Rush, Rolling Stone", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-lists/best-afropop-songs-of-2022-1234650065/"] },
     { date: "2022-11", claim: "Vevo DSCVR Artist to Watch", source: ["Music Week", "https://www.musicweek.com/talent/read/flo-lauren-spencer-smith-k-trap-more-on-vevo-s-dscvr-tips-list-for-2023/086848"] },
     { date: "2022-04-12", claim: "12 female African artists to watch in 2022, OkayAfrica", source: ["OkayAfrica", "https://www.okayafrica.com/12-female-artists-to-watch-in-2022/238749"] },

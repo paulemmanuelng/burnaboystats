@@ -113,8 +113,6 @@ export const ckayCareer: Career = {
     musicinaf5: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2022-all-winners/"],
     theheadie2: ["The Headies", "https://theheadies.com/check-out-the-15th-headies-nominees-list/"],
     theheadie3: ["The Headies", "https://theheadies.com/the-three-new-categories-added-to-the-15th-headies/"],
-    thisdayli: ["THISDAY", "https://www.thisdaylive.com/2022/10/03/tempoe-wins-big-at-the-bmi-londons-awards/"],
-    bellanaij4: ["BellaNaija", "https://www.bellanaija.com/2022/10/tems-wizkid-ckay-bmi-london-awards/"],
     musicinaf6: ["Music In Africa", "https://musicinafrica.net/magazine/ghana-music-awards-uk-2022-all-winners/"],
     musicinaf7: ["Music In Africa", "https://musicinafrica.net/fr/magazine/hipipo-music-awards-2022-voici-la-liste-complete-des-nomines/"],
     ozap: ["Puremédias", "https://www.ozap.com/actu/orelsan-aya-nakamura-david-guetta-la-liste-complete-des-nommes-pour-les-nrj-music-awards-2022/622307"],
@@ -210,12 +208,6 @@ export const ckayCareer: Career = {
       ceremony: "Ghana Music Awards",
       results: [
         { year: 2022, category: "Best African Artiste", won: false, from: ["musicinaf4"] },
-      ],
-    },
-    {
-      ceremony: "BMI London Awards",
-      results: [
-        { year: 2022, category: "Most Performed Songs", work: "Love Nwantiti (Remix)", won: true, from: ["thisdayli", "bellanaij4"] },
       ],
     },
     {
@@ -368,6 +360,7 @@ export const ckayCareer: Career = {
     { date: "2024-04-10", claim: "Cover of Deeds", source: ["NotJustOk", "https://notjustok.com/news/ckay-chats-with-deeds-magazine-about-his-next-album/"] },
     { date: "2023-02", claim: "100 Most Influential Young Africans of 2022, Avance Media", source: ["The Star (Kenya)", "https://www.the-star.co.ke/news/kenya/2023-02-14-larry-sakaja-omanyala-among-100-most-influential-young-africans-full-list"] },
     { date: "2022-10-10", claim: "Cover of Moziak", source: ["BellaNaija", "https://www.bellanaija.com/2022/10/ckay-moziak-magazine/"] },
+    { date: "2022-10-03", claim: "BMI London Awards’ Most Performed Songs citation: “Love Nwantiti (Remix)”", source: ["THISDAY", "https://www.thisdaylive.com/2022/10/03/tempoe-wins-big-at-the-bmi-londons-awards/"] },
     { date: "2022-08", claim: "Boomplay’s Golden Club", source: ["Cool FM", "https://www.coolfm.ng/news/editorial/ckay-hits-100-million-streams-on-boomplay"] },
     { date: "2022-05-11", claim: "TIME Next Generation Leader", source: ["TIME", "https://time.com/6175735/next-generation-leaders-2022"] },
     { date: "2022-01-12", claim: "Wonderland’s Ones to Watch for 2022", source: ["Wonderland", "https://www.wonderlandmagazine.com/2022/01/12/one-to-watch-ckay/"] },

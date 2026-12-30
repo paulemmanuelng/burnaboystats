@@ -114,7 +114,8 @@ export const unsourcedBodies: RejectedClaim[] = [
   { claim: "That Grape Juice Awards", reason: "No primary source names him at all." },
   { claim: "Africa Golden Awards", reason: "No primary source names him at all." },
   { claim: "Odudu PH City Awards", reason: "No primary source names him — four claimed wins, none traceable." },
-  { claim: "NMPA Songwriter Awards", reason: "No evidence of any kind." },
+  // 30 Dec 2026: NMPA's own database lists his Gold and Platinum songwriter plaques. A plaque has
+  // no nominees, so they are honours on his Career page, not award wins.
   {
     claim: "The Nation Newspaper Awards",
     reason: "Editorial praise, not a competitive award. Recognition is not a trophy.",
@@ -128,7 +129,9 @@ export const disputedCounts: RejectedClaim[] = [
     claim: "AFRIMMA — 10 wins",
     reason: "Nine. The 2019 and 2020 winners lists match this site exactly, and AFRIMMA's own list of its 2021 winners gives him Best Live Act.",
   },
-  { claim: "BMI Awards — 2 wins", reason: "One, for “Last Last” in 2023." },
+  // 30 Dec 2026: one became none, under the ruling on wins and honours (a songwriter's
+  // citation has no nominees, so it is not a win).
+  { claim: "BMI Awards — 2 wins", reason: "None. A songwriter's citation has no nominees, so this site counts none as a win." },
   { claim: "Galaxy Music Awards — 5 wins", reason: "One. No breakdown of the other four exists anywhere." },
   {
     claim: "African Giant — “the first ever certified Nigerian album” (Silver, UK, 22 September 2020)",

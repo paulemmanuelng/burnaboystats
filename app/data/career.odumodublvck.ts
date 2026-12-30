@@ -153,8 +153,6 @@ export const odumodublvckCareer: Career = {
     thewillne2: ["THEWILL", "https://thewillnews.com/burna-boy-odumodublvck-fail-to-clinch-awards-at-2024-edition-of-bet/"],
     bellanaij3: ["BellaNaija", "https://www.bellanaija.com/2024/09/bet-hiphop-awards-2024-nominees/"],
     musicinaf6: ["Music In Africa", "https://musicinafrica.net/magazine/african-entertainment-awards-usa-all-winners/"],
-    notjustok6: ["NotJustOk", "https://notjustok.com/news/odumodublvck-named-artist-of-the-year-by-leadership-newspaper/"],
-    dailytrus: ["Daily Trust", "https://dailytrust.com/from-abuja-streets-to-global-stages-the-odumodublvck-story/"],
     bellanaij4: ["BellaNaija", "https://www.bellanaija.com/2023/02/smvp-2023-all-the-winners/"],
     soundcity: ["Soundcity", "https://soundcity.tv/tingo-mobile-soundcity-mvp-awards-nominees-announced/"],
     theheadie2: ["The Headies", "https://theheadies.com/check-out-the-full-16th-headies-winners-list/"],
@@ -267,12 +265,6 @@ export const odumodublvckCareer: Career = {
         { year: 2024, category: "Best Hip Hop/Rap Artist", won: false, from: ["musicinaf6"] },
         { year: 2023, category: "Best Hip Hop/Rap Artist", won: false, from: ["aeausa", "musicinaf8"] },
         { year: 2023, category: "Best New Artist", won: false, from: ["aeausa"] },
-      ],
-    },
-    {
-      ceremony: "Leadership Conference and Awards",
-      results: [
-        { year: 2024, category: "Artiste of the Year", won: true, from: ["notjustok6", "dailytrus"] },
       ],
     },
     {
@@ -423,6 +415,7 @@ export const odumodublvckCareer: Career = {
     { date: "2025-12-04", claim: "Spotify Wrapped 2025: Nigeria’s most-streamed artists, No. 5", source: ["Music In Africa", "https://musicinafrica.net/magazine/spotify-wrapped-2025-wizkid-most-streamed-artist-nigeria/"] },
     { date: "2025-10-10", claim: "Apple Music: Rap Life Radio, a second time (INDUSTRY MACHINE)", source: ["Music In Africa", "https://musicinafrica.net/magazine/nigeria-apple-music-features-odumodublvck-rap-life-radio/"] },
     { date: "2025-04-10", claim: "Cover star on Apple Music 1", source: ["Music In Africa", "https://musicinafrica.net/magazine/cover-star-interview-nigerian-rapper-and-singer-odumodublvck/"] },
+    { date: "2025-04-08", claim: "Leadership Newspaper’s Artiste of the Year 2024", source: ["NotJustOk", "https://notjustok.com/news/odumodublvck-named-artist-of-the-year-by-leadership-newspaper/"] },
     { date: "2025-03-19", claim: "Rolling Stone’s Future 25, 2025", source: ["Rolling Stone", "https://www.rollingstone.com/music/music-features/odumodublvck-afrobeats-new-music-interview-1235288853/"] },
     { date: "2024-12-28", claim: "Boomplay: top 100 songs of 2024 (Blood On The Dance Floor and Cast)", source: ["THEWILL", "https://thewillnews.com/odumodublvck-chike-kizz-daniel-others-make-boomplay-top-100-songs-of-2024/"] },
     { date: "2024-12-17", claim: "Spotify Wrapped 2024: top five in Sub-Saharan Africa (EZIOKWU and Wotowoto Seasoning)", source: ["TurnTable", "https://www.turntablecharts.com/news/1510"] },

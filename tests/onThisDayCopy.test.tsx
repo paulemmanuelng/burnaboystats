@@ -124,6 +124,9 @@ describe("a detail that repeats its source prints once", () => {
     // 23 October (tests/nrjAwards.test.ts).
     // 23 Dec 2026: ten more joined with the Board's research, nine
     // award days and a hall's plaque, each headline naming its own publisher.
+    // 30 Dec 2026: 22 September's one event, SESAC's Top Songs citation, is no longer a
+    // win in data/awards.ts but one of its honours (the ruling on wins and honours), so
+    // its headline is now SESAC TOP SONGS HONOREE: WGFT, which still names its publisher.
     expect(dropped).toEqual(["28-february", "22-march", "7-may", "30-june", "7-september", "22-september", "5-october", "7-october", "10-october", "22-october", "23-october", "10-november", "14-november", "15-november", "19-december"]);
   });
 

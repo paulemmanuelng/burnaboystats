@@ -285,8 +285,6 @@ export const tiwaSavageCareer: Career = {
     notjustok3: ["NotJustOk", "https://notjustok.com/news/2026-afrimma-awards-full-list-of-nominees/"],
     aeausa: ["African Entertainment Awards USA", "https://aeausa.net/wp-content/uploads/2026/12/AEAUSA-2026-Winners.pdf"],
     musicinaf4: ["Music In Africa", "https://musicinafrica.net/magazine/urban-music-awards-2025-sa-all-winners/"],
-    bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2025/03/forbes-women-africa-awards-2025/"],
-    citizen: ["The Citizen", "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/minnie-dlamini-wins-big-at-the-forbes-women-africa-awards/"],
     theheadie: ["The Headies", "https://theheadies.com/17th-headies-nominees-winners/"],
     vote: ["AEAUSA", "https://vote.aeausa.net/wp-content/uploads/2025/12/AEAUSA-2025-Winners.pdf"],
     aeausa2: ["African Entertainment Awards USA", "https://aeausa.net/wp-content/uploads/2024/10/Full-List-of-Nominees_AEAUSA-2024b.pdf"],
@@ -662,12 +660,6 @@ export const tiwaSavageCareer: Career = {
       ],
     },
     {
-      ceremony: "Forbes Woman Africa Awards",
-      results: [
-        { year: 2025, category: "Media Icon Award", won: true, from: ["bellanaij2", "citizen"] },
-      ],
-    },
-    {
       ceremony: "Soundcity MVP Awards",
       results: [
         { year: 2023, category: "Female MVP", won: false, from: ["bellanaij3", "soundcity"] },
@@ -736,7 +728,6 @@ export const tiwaSavageCareer: Career = {
     {
       ceremony: "TurnTable Music Awards",
       results: [
-        { year: 2023, category: "Outstanding Achievement in Live Performance", won: true, from: ["notjustok5", "turntable"] },
         { year: 2023, category: "No. 1 Music Video", work: "Who Is Your Guy? (Remix)", won: true, from: ["notjustok5", "turntable"] },
       ],
     },
@@ -1104,6 +1095,8 @@ export const tiwaSavageCareer: Career = {
     { date: "2011-08-26", brand: "Hennessy Artistry", claim: "She fronted Hennessy Artistry 2011 in Nigeria with Banky W and eLDee", source: ["BellaNaija", "https://www.bellanaija.com/2011/09/toast-to-that-with-tiwa-banky-w-eldee-photos-from-the-hennessy-artistry-2011-media-launch/"] },
   ],
   honours: [
+    { date: "2025-03", claim: "Forbes Woman Africa Awards’ Media Icon Award", source: ["BellaNaija", "https://www.bellanaija.com/2025/03/forbes-women-africa-awards-2025/"] },
+    { date: "2024-02-02", claim: "TurnTable Music Awards’ Outstanding Achievement in Live Performance, for her performance at the coronation of Charles III", source: ["TurnTable", "https://turntablecharts.com/news/1206"] },
     { date: "2023-05-28", claim: "Officer of the Order of the Niger (OON), Federal Government of Nigeria", source: ["BellaNaija", "https://www.bellanaija.com/2023/05/davido-tiwa-savage-ay-victor-osimhen-among-national-honours-2023-recipients-full-list/"] },
     { date: "2022-07-15", claim: "Honorary Doctor of Music, University of Kent", source: ["University of Kent", "https://www.kent.ac.uk/news/kentlife/32062/tiwa-savage-celebrates-honorary-degree"] },
     { date: "2022-03", claim: "Top 50 Women in African Music, 3Music Awards", source: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-shares-list-top-50-women-african-music/"] },

@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 106 award wins from 456 nominations across 69 bodies", () => {
+  it("counts 101 award wins from 451 nominations across 66 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -251,7 +251,13 @@ describe("handoff checklist — data integrity", () => {
     // (Africa), each on the body's own page, and AFRIMMA 2021's Best Live Act, held as
     // a loss, on the body's own list of its winners
     // (docs/sweeps/awards-ceremonies-2026-12-30.md).
-    expect(wins).toBe(106);
+    // 106 -> 101 later still on 30 Dec 2026: the ruling on wins and honours. A win
+    // counts only when he beat named nominees or took a top prize decided by numbers:
+    // the four songwriter citations (BMI London 2023 for "Last Last"; SESAC 2021, 2024
+    // and 2026, the last the top-songs honour above) and the TurnTable Music Awards'
+    // 2025 Outstanding Achievement in Music in Film ("F1 The Album", a jury's pick)
+    // come off. The SESAC citations and the TurnTable prize are honours on his Career page.
+    expect(wins).toBe(101);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -283,10 +289,13 @@ describe("handoff checklist — data integrity", () => {
     // Music Awards (2013, 2014, 2020, 2026).
     // The Urban Music Awards 2025 row moved to Urban Music Awards South Africa, a body
     // already here, so the count of bodies holds.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10);
+    // 456 -> 451 and 69 -> 66 bodies later still on 30 Dec 2026: the five wins above
+    // come off, and with them the BMI Awards, the SESAC Awards and the TurnTable Music
+    // Awards, which held nothing else.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
-    expect(ceremonyCount).toBe(69);
+    expect(ceremonyCount).toBe(66);
   });
 
   it("counts 58 countries performed in and 65 firsts", () => {

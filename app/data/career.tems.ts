@@ -252,10 +252,6 @@ export const temsCareer: Career = {
     thenet: ["The NET", "https://thenet.ng/net-honours-2021-damages-by-tems-named-most-played-alternative-song/"],
     thenet2: ["The NET", "https://thenet.ng/net-honours-full-list-of-class-of-2022-winners/"],
     bellan8: ["BellaNaija", "https://www.bellanaija.com/2020/12/mtv-africa-music-awards-nominee/"],
-    themov: ["Moveee Magazine", "https://themoveee.com/tems-receives-breakthrough-award-at-the-2024-billboard-women-in-music-awards/"],
-    bellan9: ["BellaNaija", "https://www.bellanaija.com/2024/01/tems-honoured-at-billboard-women-in-music/"],
-    en15: ["Wikipedia", "https://en.wikipedia.org/wiki/Tems"],
-    bellan10: ["BellaNaija", "https://www.bellanaija.com/2022/07/tems-o2-silver-clef-awards/"],
     danceh2: ["DancehallMag", "https://www.dancehallmag.com/2026/10/10/news/tems-earns-two-nominations-at-the-2026-soul-train-awards.html"],
     thatgr: ["That Grape Juice", "https://thatgrapejuice.net/2026/10/soul-train-awards-2026-nominations-bruno-mars-kehlani-tems-more-land-nods-full-list/"],
     vangua3: ["Vanguard", "https://www.vanguardngr.com/2022/10/full-list-of-winners-tems-wins-best-collaboration-at-2022-bet-hip-hop-awards/"],
@@ -285,13 +281,10 @@ export const temsCareer: Career = {
     en22: ["Wikipedia", "https://en.wikipedia.org/wiki/54th_NAACP_Image_Awards"],
     bellan17: ["BellaNaija", "https://www.bellanaija.com/2022/07/tems-nominated-mtv-vmas-2022/"],
     en23: ["Wikipedia", "https://en.wikipedia.org/wiki/2022_MTV_Video_Music_Awards"],
-    bellan18: ["BellaNaija", "https://www.bellanaija.com/2022/10/tems-wizkid-ckay-bmi-london-awards/"],
     bellan19: ["BellaNaija", "https://www.bellanaija.com/2023/09/tems-wins-songwriter-of-the-year-bmirbhiphop-awards/"],
     afrocr4: ["Afrocritik", "https://afrocritik.com/tems-bags-songwriter-of-the-year-accolade-at-the-2023-bmi-rb-hip-hop-awards/"],
     bellan20: ["BellaNaija", "https://www.bellanaija.com/2022/04/wizkid-tems-billboard-music-awards-nomination/"],
     en24: ["Wikipedia", "https://en.wikipedia.org/wiki/2022_Billboard_Music_Awards"],
-    notjus7: ["notJustOk", "https://notjustok.com/news/tems-receives-diamond-award-at-billboard-global-power-players-event/"],
-    tooxcl2: ["tooXclusive", "https://tooxclusive.com/news/tems-diamond-billboard-global-power-players/"],
     bellan21: ["BellaNaija", "https://www.bellanaija.com/2022/09/winners-at-the-15th-headies/"],
     pulse3: ["The Headies", "https://www.pulse.ng/story/here-is-the-full-nominations-list-for-the-17th-headies-awards-2025021215214372549"],
     en25: ["Wikipedia", "https://en.wikipedia.org/wiki/MOBO_Awards_2022"],
@@ -321,7 +314,6 @@ export const temsCareer: Career = {
     yen: ["Yen", "https://yen.com.gh/entertainment/music/204455-3music-awards22-kidi-fameye-others-win-big-list-winners-emerge/"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2022/02/tfaa16-red-carpet-looks-and-winner/"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2025-all-nominees/"],
-    pulse6: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"],
     awardswat: ["AwardsWatch", "https://awardswatch.com/23rd-black-reel-award-winners-the-woman-king-black-panther-wakanda-forever-the-inspection/"],
     web: ["Afro X Digital (archived)", "https://web.archive.org/web/20220316155255/https://www.afroxdigital.com/winners.php"],
     hollywood: ["The Hollywood Reporter", "https://www.hollywoodreporter.com/news/music-news/naacp-image-awards-2023-night-one-winners-1235330363/"],
@@ -485,14 +477,6 @@ export const temsCareer: Career = {
       ],
     },
     {
-      ceremony: "BMI London Awards",
-      results: [
-        { year: 2022, category: "Impact Award", won: true, from: ["bellan18", "list"] },
-        { year: 2022, category: "Most Performed Songs", work: "Essence", won: true, from: ["pulse6"] },
-        { year: 2022, category: "Most Performed Songs", work: "Essence (Remix)", won: true, from: ["pulse6"] },
-      ],
-    },
-    {
       ceremony: "Soul Train Music Awards",
       results: [
         { year: 2021, category: "Best Collaboration", work: "Essence", won: true, from: ["bellan4", "notjus3", "list"] },
@@ -623,27 +607,9 @@ export const temsCareer: Career = {
       ],
     },
     {
-      ceremony: "Billboard Global Power Players",
-      results: [
-        { year: 2025, category: "Diamond Award", won: true, from: ["notjus7", "tooxcl2"] },
-      ],
-    },
-    {
-      ceremony: "Billboard Women in Music",
-      results: [
-        { year: 2024, category: "Breakthrough Award", won: true, from: ["themov", "bellan9", "en15"] },
-      ],
-    },
-    {
       ceremony: "Black Reel Awards",
       results: [
         { year: 2023, category: "Outstanding Original Song", work: "Lift Me Up", won: true, from: ["awardswat"] },
-      ],
-    },
-    {
-      ceremony: "O2 Silver Clef Awards",
-      results: [
-        { year: 2022, category: "International Award", won: true, from: ["bellan10", "list"] },
       ],
     },
     {
@@ -974,9 +940,11 @@ export const temsCareer: Career = {
     { date: "2025-10", claim: "250 Greatest Songs of the 21st Century: Essence, No. 22, Rolling Stone", source: ["Legit.ng", "https://www.legit.ng/entertainment/music/1677701-wizkid-burna-boy-tems-obo-rema-rolling-stones-250-greatest-songs-21st-century-list/"] },
     { date: "2025-10", claim: "250 Greatest Songs of the 21st Century: Free Mind, No. 232, Rolling Stone", source: ["Legit.ng", "https://www.legit.ng/entertainment/music/1677701-wizkid-burna-boy-tems-obo-rema-rolling-stones-250-greatest-songs-21st-century-list/"] },
     { date: "2025-10", claim: "The BoF 500, the people shaping the global fashion industry", source: ["The Business of Fashion", "https://www.businessoffashion.com/people/tems/"] },
+    { date: "2025-06-04", claim: "Billboard Global Power Players’ Diamond Award", source: ["NotJustOk", "https://notjustok.com/news/tems-receives-diamond-award-at-billboard-global-power-players-event/"] },
     { date: "2024-12-03", claim: "100 Best Albums of 2024: Born in the Wild, No. 37, Rolling Stone", source: ["Music In Africa", "https://musicinafrica.net/node/349651"] },
     { date: "2024-08-21", claim: "Cover of ESSENCE", source: ["BellaNaija", "https://www.bellanaija.com/2024/08/tems-covers-essence/"] },
     { date: "2024-08", claim: "Love Me JeJe on Barack Obama’s 2024 summer playlist", source: ["BellaNaija", "https://www.bellanaija.com/2024/08/barack-obama-summer-playlist-2024/"] },
+    { date: "2024-03-06", claim: "Billboard Women in Music Breakthrough Award", source: ["Moveee Magazine", "https://www.themoveee.com/magazine/tems-receives-breakthrough-award-at-the-2024-billboard-women-in-music-awards"] },
     { date: "2024-03", claim: "100 Most Influential Young Africans of 2023, Avance Media", source: ["Realnews", "https://realnewsmagazine.net/avance-media-announces-2023-100-most-influential-young-africans-list/"] },
     { date: "2024-03", claim: "Cover of Billboard, the Women in Music issue", source: ["NotJustOk", "https://notjustok.com/news/tems-graces-the-cover-of-billboards-women-in-music-issue/"] },
     { date: "2024-01", claim: "100 Most Influential Africans of 2023, New African magazine", source: ["Music In Africa", "https://musicinafrica.net/node/308608"] },
@@ -988,8 +956,12 @@ export const temsCareer: Career = {
     { date: "2023", claim: "TIME100 Next tribute by Mary J. Blige", source: ["TIME", "https://time.com/collection/time100-next-2023/6308477/tems/"] },
     { date: "2023", claim: "iHeartRadio Titanium Award for “Essence”", source: ["iHeartMedia", "https://www.iheartmedia.com/press/doja-cat-ed-sheeran-jack-harlow-latto-wizkid-and-tems-receive-iheartradio-titanium-award"] },
     { date: "2022-11-30", claim: "Cover of Dazed", source: ["BellaNaija", "https://www.bellanaija.com/2022/11/tems-talks-about-her-authenticity-music-why-she-always-knew-she-wasnt-born-to-follow-as-she-covers-dazed-magazines-winter-2022-issue/"] },
+    { date: "2022-10-03", claim: "BMI London Awards’ Impact Award", source: ["BellaNaija", "https://www.bellanaija.com/2022/10/tems-wizkid-ckay-bmi-london-awards/"] },
+    { date: "2022-10", claim: "BMI London Awards’ Most Performed Songs citation: “Essence”, with Wizkid", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"] },
+    { date: "2022-10", claim: "BMI London Awards’ Most Performed Songs citation: “Essence (Remix)”, with Wizkid and Justin Bieber", source: ["Pulse Nigeria", "https://www.pulse.ng/story/wizkid-tems-ckay-win-bmi-london-awards-2024072523161073346"] },
     { date: "2022-09-23", claim: "Cover of GQ Hype", source: ["BellaNaija", "https://www.bellanaija.com/2022/09/tems-gq-hype-cover/"] },
     { date: "2022-07-26", claim: "Barack Obama’s 2022 summer playlist", source: ["NotJustOk", "https://notjustok.com/news/burna-boy-tems-and-pheelz-makes-obamas-2022-summer-playlist/"] },
+    { date: "2022-07-01", claim: "Nordoff Robbins O2 Silver Clef Awards’ International Award", source: ["BellaNaija", "https://www.bellanaija.com/2022/07/tems-o2-silver-clef-awards/"] },
     { date: "2022-03", claim: "Top 50 Women in African Music, 3Music Awards", source: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-shares-list-top-50-women-african-music/"] },
     { date: "2022-01-07", claim: "NME 100: essential emerging artists for 2022", source: ["NotJustOk", "https://notjustok.com/news/tems-ayra-starr-make-nme-magazine-emerging-artists-list/"] },
     { date: "2022-01", claim: "100 Most Influential Young Africans of 2021, Avance Media", source: ["BellaNaija", "https://www.bellanaija.com/2022/01/avance-media-100-most-influential-young-africans-2021/"] },
