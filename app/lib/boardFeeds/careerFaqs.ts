@@ -202,7 +202,11 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
   const soldOutVenues = [...soldOutHalls].map(([hall, nights]) => `${hall} (${listed([...new Set(nights.map((d) => d.slice(0, 4)))])})`);
   const [fullest, fullNights] = [...soldOutHalls].sort(([, x], [, y]) => y.length - x.length)[0] ?? ["", []];
 
-  // The awards: a ceremony's wins and the rest of its nominations.
+  // The awards: a ceremony's wins and the rest of its nominations, and the
+  // honours under Brands and honours with them (Paul, 30 Dec 2026: "a total of
+  // his awards and honors"). Brand deals and nominations aren't among them.
+  const honours = brands?.honours.length ?? 0;
+  const honoursToo = (won: number) => `With ${honours > 0 ? `${count(honours, "honour", "honours")} as well` : "no honours listed"}, ${name} has ${count(won + honours, "award or honour", "awards and honours")} in all.`;
   const byWins = [...(awards?.ceremonies ?? [])].sort((x, y) => y.won - x.won || x.name.localeCompare(y.name)).filter((x) => x.won > 0);
   const mostWins = leading(byWins, (x) => x.won);
   const asked = Object.entries(ASKED).flatMap(([ceremony, { one, many }]) => {
@@ -399,7 +403,7 @@ export function careerFaqs(a: Pick<BoardArtist, "name" | "fullName" | "releases"
     awards: [
       ...ask(
         `How many awards has ${name} won?`,
-        awards && awards.won > 0 && `As of ${fullDate(c.readOn)}, ${name} has won ${count(awards.won, "award", "awards")} and has ${count(awards.nominated, "more nomination", "more nominations")}, across ${count(awards.ceremonies.length, "ceremony", "ceremonies")}. ${
+        awards && awards.won > 0 && `As of ${fullDate(c.readOn)}, ${name} has won ${count(awards.won, "award", "awards")} and has ${count(awards.nominated, "more nomination", "more nominations")}, across ${count(awards.ceremonies.length, "ceremony", "ceremonies")}. ${honoursToo(awards.won)} ${
             mostWins.length > 0
               ? `The most wins are from ${listed(mostWins.map((x) => `${x.name} (${x.won})`))}.`
               : awards.won === 1

@@ -114,19 +114,6 @@ describe("the answers stand alone", () => {
     for (const [name, a] of live) for (const f of liveOf.get(a.slug)!.faqs) expect(`${f.q} ${f.a}`.split(name).length, f.q).toBeGreaterThan(2);
   });
 
-  it("the awards answer leads with the most award wins on the artists' Career pages, as those pages count them", () => {
-    const wins = boardArtists
-      .map((a) => ({ name: a.name, n: careerFor(a.slug) ? careerTotals(careerFor(a.slug)!).awardsWon : 0 }))
-      .filter((a) => a.n > 0)
-      .sort((x, y) => y.n - x.n);
-    const top = wins.filter((w) => w.n === wins[0].n);
-    const answer = boardAnswer(/won the most awards\?$/);
-    expect(answer.withoutBillboard).toBe(answer.all);
-    expect(answer.all.startsWith(`${listed(top.map((w) => w.name))}, with ${wins[0].n.toLocaleString("en-US")} award wins`)).toBe(true);
-    expect(answer.all).toContain(`${wins[top.length].name} (${wins[top.length].n.toLocaleString("en-US")})`);
-    expect(answer.all).toMatch(/nominations are left out\.$/);
-  });
-
   it("FaveIQ is named once on the Board, in its first answer, and on no charts or live page", () => {
     for (const v of both) expect(board.faqs.map((f) => (f.a[v].match(/FaveIQ/g) ?? []).length)).toEqual([1, 0, 0, 0]);
     expect(said.filter((f) => !f.page.startsWith("the Board")).filter((f) => /FaveIQ/.test(`${f.q} ${f.a}`))).toEqual([]);
@@ -179,6 +166,31 @@ describe("the Board's answers", () => {
     expect(next.map((r) => r.n)).toEqual([...next.map((r) => r.n)].sort((x, y) => y - x));
     expect(rest.filter((r) => r.n >= next.at(-1)!.n)).toHaveLength(next.length);
   };
+
+  it("the most awarded: everyone's awards and honours, counted from their Career rows, the leader's split after the total, and the deals and the nominations left out (Paul, 30 Dec 2026)", () => {
+    // A result marked won, and a row of honours, each once. Deals are a list of their own, and a nomination isn't a win.
+    const tallyOf = (a: BoardArtist) => {
+      const c = careerFor(a.slug);
+      return { won: c ? c.awards.flatMap((x) => x.results).filter((r) => r.won).length : 0, honours: c?.honours?.length ?? 0, deals: c?.deals?.length ?? 0 };
+    };
+    const tallies = new Map(counted.map((a) => [a.name, tallyOf(a)]));
+    const ranked = figures((a) => tallyOf(a).won + tallyOf(a).honours);
+    const { all, withoutBillboard } = boardAnswer(/^Who is the most awarded Afrobeats artist\?$/);
+    expect(withoutBillboard).toBe(all);
+    checkStandings(all, ranked);
+    const top = ranked.filter((r) => r.n === ranked[0].n);
+    const split = (name: string) => {
+      const { won, honours } = tallies.get(name)!;
+      return `${won > 0 ? some(won, "win", "wins") : "no wins"} and ${honours > 0 ? some(honours, "honour", "honours") : "no honours"}`;
+    };
+    const total = some(top[0].n, "award or honour", "awards and honours");
+    expect(all.split(of)[0]).toBe(top.length === 1 ? `${top[0].name}, with ${total} (${split(top[0].name)}),` : `${listed(top.map((r) => `${r.name} (${split(r.name)})`))}, with ${total} each,`);
+    expect(all).toContain(" artists on the Afrobeats Board. ");
+    expect(all).toMatch(/ Every award an artist has won and every honour they have been given counts once, as their Career page lists them; nominations and brand deals are left out\.$/);
+    // The wins are the Career page's own count, and the deals were there to leave out: counted in, they move the figures.
+    for (const r of top) expect(tallies.get(r.name)!.won).toBe(careerTotals(careerFor(counted.find((a) => a.name === r.name)!.slug)!).awardsWon);
+    expect(counted.some((a) => tallyOf(a).deals > 0 && tallyOf(a).won + tallyOf(a).honours > 0)).toBe(true);
+  });
 
   it("the most certified artist: everyone's count, out of the artists on the Board and nobody else", () => {
     const { all, withoutBillboard } = boardAnswer(/^Who is the most certified Afrobeats artist\?$/);

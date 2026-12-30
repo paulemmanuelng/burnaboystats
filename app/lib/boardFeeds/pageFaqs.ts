@@ -22,7 +22,7 @@ import { AFROBEATS_LAST_FULL_SWEEP } from "../../data/afrobeats";
 import { careerFor } from "../../data/careers";
 import { serviceOf, type LiveBoard } from "../../data/liveBoards";
 import { BOARD_FULL_SWEEP_LONG, chartsRead, rereadClause } from "../boardCadence";
-import { careerTotals } from "../careerRecords";
+import { awardsAndHonours } from "../careerRecords";
 import type { Faq } from "../boardFaqs";
 import { rankRows, type HubRow, type HubSortKey } from "../hubTable";
 import { liveTitleRows, onWorldwideChart, reachOf } from "../liveChartMeta";
@@ -82,12 +82,20 @@ function standingsOn(rows: readonly HubRow[], value: (r: HubRow) => number): { l
   };
 }
 
-/** The awards an artist has won, as their Career page lists them (Paul, 23 Dec
- *  2026: "add one more question here, should be about award, total"). */
-const awardWins = (r: HubRow): number => {
+/** The awards an artist has won and the honours they have been given, as their
+ *  Career page lists them (Paul, 23 Dec 2026: "add one more question here,
+ *  should be about award, total"; 30 Dec: "a number like the most awarded ...
+ *  that tallies for awards and honors"). None for an artist with no Career
+ *  page. */
+const tallyOf = (r: HubRow): { won: number; honours: number; total: number } => {
   const career = careerFor(r.slug);
-  return career ? careerTotals(career).awardsWon : 0;
+  return career ? awardsAndHonours(career) : { won: 0, honours: 0, total: 0 };
 };
+const awardsAndHonoursOf = (r: HubRow): number => tallyOf(r).total;
+
+/** "176 wins and 61 honours", "1 win and no honours". */
+const split = ({ won, honours }: { won: number; honours: number }): string =>
+  `${won > 0 ? counted(won, "win", "wins") : "no wins"} and ${honours > 0 ? counted(honours, "honour", "honours") : "no honours"}`;
 
 /** "Registers read 2 October 2026, then re-read on each register's publishing
  *  day (latest 16 December 2026)." The Board's own line as a sentence, so its
@@ -108,7 +116,14 @@ export function boardPageFaqs(rows: BB<HubRow[]>): TwinFaq[] {
   const countries = standings(rows.all, "countries");
   const mostCertified = certs.leaders;
   const widest = countries.leaders;
-  const awards = standingsOn(rows.all, awardWins);
+  const awards = standingsOn(rows.all, awardsAndHonoursOf);
+  // One who leads has their split after the total; artists level at the top
+  // each have theirs after their name, since the same total can be made up
+  // differently.
+  const awardsLead = (xs: readonly HubRow[]): string => {
+    const total = counted(awardsAndHonoursOf(xs[0]), "award or honour", "awards and honours");
+    return xs.length === 1 ? `${xs[0].name}, with ${total} (${split(tallyOf(xs[0]))})` : `${listed(xs.map((r) => `${r.name} (${split(tallyOf(r))})`))}, with ${total} each`;
+  };
 
   const no1s = (list: readonly HubRow[]): string => {
     const { leaders, next } = standings(list, "no1s");
@@ -141,10 +156,10 @@ export function boardPageFaqs(rows: BB<HubRow[]>): TwinFaq[] {
     ...(awards.leaders.length > 0
       ? [
           {
-            q: "Which Afrobeats artist has won the most awards?",
+            q: "Who is the most awarded Afrobeats artist?",
             a: both(
-              `${names(awards.leaders)}, with ${counted(awardWins(awards.leaders[0]), "award win", "award wins")}${each(awards.leaders)}, ${field} the Afrobeats Board.${awards.next} ` +
-                `Every award an artist has won counts once, as their Career page lists it; nominations are left out.`,
+              `${awardsLead(awards.leaders)}, ${field} the Afrobeats Board.${awards.next} ` +
+                `Every award an artist has won and every honour they have been given counts once, as their Career page lists them; nominations and brand deals are left out.`,
             ),
           },
         ]

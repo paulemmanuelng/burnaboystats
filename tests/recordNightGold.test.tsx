@@ -48,6 +48,7 @@ import { trees } from "./fixtures/phoneTrees";
 import * as og from "../app/records/tours/revenue/FullBoardCard";
 import { ogLadder } from "../app/lib/og-image";
 import { metadata } from "../app/records/tours/revenue/FullBoard";
+import { showsBoardDescription } from "../app/lib/showsTitle";
 
 type El = { props?: { style?: Record<string, unknown>; children?: unknown } };
 /** Every element in a tree whose style matches, depth first. */
@@ -68,8 +69,14 @@ const bigFigure = (res: unknown) => {
   return hits[0].props!;
 };
 
+/** Every JSON-LD object a page prints. */
+const ldOf = (html: string): Record<string, unknown>[] =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
 describe("N6: another artist at No. 1 — the record figure prints in ink", () => {
   const b = showsBoard();
+  /** Whether a line names an artist with a night on the board. */
+  const named = (line: string) => b.artists.some((a) => line.includes(a.artist));
   const page = trees(renderToStaticMarkup(<RevenuePage />));
 
   it("the board's No. 1 is not his here, so the rule is exercised", () => {
@@ -118,12 +125,13 @@ describe("N6: another artist at No. 1 — the record figure prints in ink", () =
     expect(shipped.flexShrink).not.toBe(0);
   });
 
-  it("the meta description and the Dataset name the No. 1's artist and venue, never a typed one", () => {
-    expect(metadata.description).toMatch(/led by Fally Ipupa's \$\d+\.\d{2}M La Défense Arena concert\./);
-    expect(metadata.description).not.toMatch(/Burna Boy's/);
-    const html = renderToStaticMarkup(<RevenuePage />);
-    expect(html).toMatch(/led by Fally Ipupa's \$\d+\.\d{2}M La Défense Arena concert\./);
-    expect(html).not.toMatch(/London Stadium concert/);
+  it("the meta description and the Dataset name no artist, whoever holds No. 1 (30 Dec 2026)", () => {
+    expect(metadata.description).toBe(showsBoardDescription(b.count, b.artists.length));
+    expect(named(String(metadata.description))).toBe(false);
+    const dataset = ldOf(renderToStaticMarkup(<RevenuePage />)).find((ld) => ld["@type"] === "Dataset");
+    expect(dataset, "the page's Dataset").toBeTruthy();
+    expect(named(String(dataset!.description))).toBe(false);
+    expect(named((dataset!.keywords as string[]).join(" "))).toBe(false);
   });
 
   it("negative control: the share card's walker sees the gold when the figure is his", () => {
@@ -134,12 +142,15 @@ describe("N6: another artist at No. 1 — the record figure prints in ink", () =
     expect(bigFigure(res).style!.color).toBe(GOLD);
   });
 
-  it("negative control: the meta line as it shipped on main (0ec4cbe2) is caught", () => {
-    // page.tsx at 0ec4cbe2, with the figure filled in as it printed.
-    const shipped =
-      "Every verified single-show gross by an African artist — 82 shows, ranked by box-office gross and led by Burna Boy's $6.15M London Stadium concert.";
-    expect(shipped).toMatch(/Burna Boy's/);
-    expect(shipped).not.toMatch(/led by Fally Ipupa's/);
+  it("negative control: the meta lines that shipped name an artist, so the check catches them", () => {
+    for (const shipped of [
+      // page.tsx at 0ec4cbe2, with the figure filled in as it printed.
+      "Every verified single-show gross by an African artist — 82 shows, ranked by box-office gross and led by Burna Boy's $6.15M London Stadium concert.",
+      // The feed's until 30 Dec 2026, the No. 1 derived, as it printed.
+      "Every verified single-show gross by an African artist — 93 shows, ranked by box-office gross and led by Burna Boy's $6.15M London Stadium concert.",
+    ]) {
+      expect(named(shipped), shipped).toBe(true);
+    }
   });
 
   it("negative control: with his night back on top the gold returns (the live board)", async () => {

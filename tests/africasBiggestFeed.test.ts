@@ -46,13 +46,13 @@ describe("Africa's Biggest feed: the envelope", () => {
 });
 
 describe("Africa's Biggest feed: the leaderboards", () => {
-  it("holds twenty-seven in seven groups, in the page's order", () => {
+  it("holds thirty-two in seven groups, in the page's order", () => {
     expect(d.groups.map((g) => g.id)).toEqual(AB_GROUPS.map((g) => g.id));
-    expect(d.groups.map((g) => g.name)).toEqual(["Billboard", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Sales", "Awards"]);
-    expect(boards.length).toBe(27);
-    expect(d.figures.leaderboards).toBe(27);
-    expect(new Set(boards.map((b) => b.id)).size).toBe(27);
-    expect(d.groups.map((g) => g.boards.length)).toEqual([6, 10, 4, 1, 1, 1, 4]);
+    expect(d.groups.map((g) => g.name)).toEqual(["Sales and box office", "Billboard and UK charts", "Spotify streams", "Spotify charts", "YouTube", "Apple Music", "Awards"]);
+    expect(boards.length).toBe(32);
+    expect(d.figures.leaderboards).toBe(32);
+    expect(new Set(boards.map((b) => b.id)).size).toBe(32);
+    expect(d.groups.map((g) => g.boards.length)).toEqual([3, 7, 10, 4, 1, 1, 6]);
   });
 
   it("leaves out the world's leaderboards and the one that counts Nigerian artists only", () => {
@@ -292,8 +292,10 @@ describe("Africa's Biggest feed: the answer and its measures", () => {
     expect(d.measures.find((m) => m.board === "most-500m-stream-songs")?.next).toMatch(/^[A-Z][a-z]+ artists, \d+$/);
   });
 
-  it("asks the page's nine questions, the first answered in the answer's own words", () => {
-    expect(d.questions.length).toBe(9);
+  it("asks the page's twelve questions, the first answered in the answer's own words", () => {
+    // Ten from 30 Dec 2026, when the highest-grossing African artist joined;
+    // twelve that day, with the most Grammy and the most BET Awards.
+    expect(d.questions.length).toBe(12);
     expect(d.questions[0]).toEqual({ q: d.answer.question, a: d.answer.text });
     for (const q of d.questions) expect(q.a, q.q).not.toMatch(/undefined|null|NaN/);
   });
@@ -301,6 +303,9 @@ describe("Africa's Biggest feed: the answer and its measures", () => {
   it("spells figures out in a sentence", () => {
     expect(spelled("12.0B")).toBe("12.0 billion");
     expect(spelled("55.98M")).toBe("55.98 million");
+    expect(spelled("$50.95M")).toBe("$50.95 million");
+    expect(amountOf("$50.95M")).toBe(50.95e6);
+    expect(amountOf("$917K")).toBe(917e3);
     expect(amountOf("162 weeks")).toBe(162);
     expect(amountOf("No. 1")).toBeNull();
   });

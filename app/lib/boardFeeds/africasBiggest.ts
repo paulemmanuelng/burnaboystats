@@ -31,8 +31,12 @@ import {
   type RankEntry,
 } from "../../data/africasBiggest";
 import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
-import { AWARD_SHOWS, AWARD_WINS_READ_ON, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
+import { AWARD_SHOWS, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
 import { careerFor } from "../../data/careers";
+import { revenueShows, revenueStands } from "../../data/tourRevenue";
+import { UK_CHART_READ_ON, UK_CHART_SOURCE, UK_SINGLES_CHART_WEEKS } from "../../data/ukSinglesChartWeeks";
+import { compactGross, shortGross } from "../grossLabel";
+import { REVENUE_BODY, REVENUE_READ_ON, REVENUE_REPORTS } from "../revenueSource";
 import { HOT100_COUNTRIES, coCreditsOf, hot100Artists, peakReachedOn, shortTitle, type Hot100Artist, type Hot100Song } from "../../data/hot100Weeks";
 import {
   FIRST_WEEK_READING,
@@ -106,12 +110,19 @@ export interface AbBoard {
 }
 
 export const AB_GROUPS = [
-  { id: "billboard", name: "Billboard" },
+  // Sales and box office lead the page (Paul, 30 Dec 2026: "in the africa
+  // biggest, the sales and box office should come first, now it is like second
+  // to last"). FaveIQ draws the groups and their rail in this order, and the
+  // measures table follows it too (inPageOrder).
+  // The box office joins sales (30 Dec 2026) rather than a group of its own:
+  // FaveIQ checks every board's group against its own list of these ids.
+  { id: "sales", name: "Sales and box office" },
+  // The UK singles chart joins Billboard (30 Dec 2026): a group of its own would be an id FaveIQ doesn't know.
+  { id: "billboard", name: "Billboard and UK charts" },
   { id: "spotify-streams", name: "Spotify streams" },
   { id: "spotify-charts", name: "Spotify charts" },
   { id: "youtube", name: "YouTube" },
   { id: "apple-music", name: "Apple Music" },
-  { id: "sales", name: "Sales" },
   { id: "awards", name: "Awards" },
 ] as const;
 export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
@@ -121,10 +132,13 @@ export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
 const FLAG = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
-/** "🇳🇬" → "Nigeria". */
+/** Where the page names a country otherwise than Intl does ("Congo - Kinshasa"). */
+const COUNTRY_NAMES: Readonly<Record<string, string>> = { CD: "DR Congo" };
+
+/** "🇳🇬" → "Nigeria", "🇨🇩" → "DR Congo". */
 export function countryOfFlag(flag: string): string {
   const code = [...flag].map((c) => String.fromCharCode((c.codePointAt(0) ?? 0) - 0x1f1e6 + 65)).join("");
-  return regionNames.of(code) ?? code;
+  return COUNTRY_NAMES[code] ?? regionNames.of(code) ?? code;
 }
 
 /** Straight quotes and apostrophes set curly, as the page sets every word. */
@@ -158,10 +172,10 @@ const dateOf = (d: ProvDate | undefined): AbDate | null => {
 };
 const readOn = (day: string): AbDate => ({ label: "Read", iso: day, long: longDate(day) });
 
-/** "12.0B" → 12e9, "60.13M" → 60.13e6, "162 weeks" → 162; a chart place → null. */
+/** "12.0B" → 12e9, "60.13M" → 60.13e6, "$50.95M" → 50.95e6, "162 weeks" → 162; a chart place → null. */
 export function amountOf(value: string): number | null {
   if (/^No\. /.test(value)) return null;
-  const m = value.replace(/,/g, "").match(/^(\d+(?:\.\d+)?)\s*([KMB])?/);
+  const m = value.replace(/,/g, "").replace(/^\$/, "").match(/^(\d+(?:\.\d+)?)\s*([KMB])?/);
   if (!m) return null;
   const scale = { K: 1e3, M: 1e6, B: 1e9 }[m[2] as "K" | "M" | "B"] ?? 1;
   return Number(m[1]) * scale;
@@ -173,9 +187,9 @@ function splitValue(value: string): [string, string | null] {
   return m ? [m[1], m[2]] : [value, null];
 }
 
-/** "1.986B" → "1.986 billion", "55.98M" → "55.98 million", "162" → "162". */
+/** "1.986B" → "1.986 billion", "55.98M" → "55.98 million", "$50.95M" → "$50.95 million", "162" → "162". */
 export function spelled(figure: string): string {
-  return figure.replace(/^([\d.]+)B$/, "$1 billion").replace(/^([\d.]+)M$/, "$1 million").replace(/^([\d.]+)K$/, "$1 thousand");
+  return figure.replace(/^(\$?[\d.]+)B$/, "$1 billion").replace(/^(\$?[\d.]+)M$/, "$1 million").replace(/^(\$?[\d.]+)K$/, "$1 thousand");
 }
 
 /** "A", "A and B", "A, B and C": the measures table's lists. */
@@ -198,9 +212,11 @@ const BOARD_SLUGS: ReadonlyMap<string, string> = new Map([
 const boardOf = (name: string): string | null => BOARD_SLUGS.get(name) ?? null;
 
 /** Each artist's flag: one flag on a single-artist entry anywhere in the
- *  data, the 500M roster's, and two the entries print only beside others. */
+ *  data, the 500M roster's, two the entries print only beside others, and
+ *  one only the box office names (Fally Ipupa, of DR Congo: the flag beside
+ *  his show is the venue's, France). */
 const HOME: Readonly<Record<string, string>> = (() => {
-  const home: Record<string, string> = { Seether: "🇿🇦", "Hugh Masekela": "🇿🇦" };
+  const home: Record<string, string> = { Seether: "🇿🇦", "Hugh Masekela": "🇿🇦", "Fally Ipupa": "🇨🇩" };
   for (const a of roster500.artists) home[a.name] ??= a.flag;
   for (const box of statBoxes) {
     const entries = [...(box.entries ?? []), ...(box.rows ?? []).flatMap((r) => r.entries)];
@@ -336,6 +352,12 @@ const SPECS: Readonly<Record<string, Spec>> = {
     words: "weeks on the Billboard Hot 100 with one song",
     note: "One row for each artist: the song that stayed longest.",
   },
+  "most-uk-singles-weeks": {
+    group: "billboard",
+    title: "Most weeks on the UK singles chart",
+    counts: "The weeks of every song on the Official Singles Chart, lead or featured, added up",
+    words: "weeks on the UK singles chart",
+  },
   "most-streamed-every-song": {
     group: "spotify-streams",
     title: "Most streamed artists",
@@ -448,6 +470,34 @@ const SPECS: Readonly<Record<string, Spec>> = {
     counts: "Albums, downloads and streams turned into one figure by ChartMasters",
     words: "sales",
     note: "ChartMasters turns albums, downloads and streams into one figure.",
+  },
+  "most-reported-box-office": {
+    group: "sales",
+    title: "Biggest reported box office",
+    counts: "Every reported gross added up, single nights and multi-night runs alike: Billboard Boxscore and Pollstar figures, as TouringData publishes them",
+    words: "reported box office",
+    note: "Only shows with a reported gross count, and many shows never report one.",
+  },
+  "biggest-reported-show": {
+    group: "sales",
+    title: "Biggest single show",
+    counts: "Each artist’s highest reported gross for one night: Billboard Boxscore and Pollstar figures, as TouringData publishes them",
+    words: "biggest single show",
+    note: "One night only: a multi-night run reported as one figure is left out.",
+  },
+  "most-grammy-wins": {
+    group: "awards",
+    title: "Most Grammy Awards",
+    counts: "Every competitive Grammy Award won, as the Recording Academy credits it",
+    words: "Grammy Awards",
+    note: "A group counts as itself. Producer, engineer and songwriter credits don’t count, and neither do honours like the Lifetime Achievement Award.",
+  },
+  "most-bet-wins": {
+    group: "awards",
+    title: "Most BET Awards",
+    counts: "Every BET Award won, in any category, the international awards included",
+    words: "BET Awards",
+    note: "The BET Hip Hop Awards are a separate show and don’t count.",
   },
   "most-vma-wins": {
     group: "awards",
@@ -630,6 +680,22 @@ function hot100LongestRunBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: weeks.source, date: weeks.date, rows, years: null };
 }
 
+/** Weeks on the UK's Official Singles Chart: each artist's entries added up,
+ *  from the Official Charts Company's pages (app/data/ukSinglesChartWeeks.ts).
+ *  Added 30 Dec 2026. */
+function ukWeeksBoard(): AbBoard {
+  const id = "most-uk-singles-weeks";
+  const spec = SPECS[id];
+  // "Songs", unless an artist has two entries of one title (a version that charted on its own).
+  const repeats = UK_SINGLES_CHART_WEEKS.some((a) => new Set(a.entries.map(([title]) => title)).size !== a.entries.length);
+  const [one, many] = repeats ? ["chart entry", "chart entries"] : ["song", "songs"];
+  const all = UK_SINGLES_CHART_WEEKS.map((a) => ({ a, weeks: a.entries.reduce((n, [, w]) => n + w, 0) })).sort(
+    (x, y) => y.weeks - x.weeks || x.a.name.localeCompare(y.a.name, "en"),
+  );
+  const rows = toFifth(ranked(all.map(({ a, weeks }) => ({ name: a.name, flag: a.flag, line: `${a.entries.length} ${a.entries.length === 1 ? one : many}`, value: `${weeks} weeks` }))));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: UK_CHART_SOURCE, date: readOn(UK_CHART_READ_ON), rows, years: null };
+}
+
 /** The biggest first weeks, as HypeTribe reports them. */
 function firstWeekBoard(): AbBoard {
   const id = "biggest-spotify-debut";
@@ -682,8 +748,54 @@ function audienceBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note, source: YOUTUBE_AUDIENCE_READING.source, date: readOn(YOUTUBE_AUDIENCE_READING.readOn), rows, years: null };
 }
 
+/** Every reported show gross by an African artist, added up per artist: the
+ *  single nights and the multi-night stands of the Box office page's data
+ *  (app/data/tourRevenue.ts), each read at TouringData, which republishes
+ *  Billboard Boxscore and Pollstar. A stand is one reported figure for every
+ *  night in it. Added 30 Dec 2026 on Paul's word: a top five of each
+ *  artist's total reported gross. */
+function grossBoard(): AbBoard {
+  const id = "most-reported-box-office";
+  const spec = SPECS[id];
+  const totals = new Map<string, { usd: number; shows: number }>();
+  const add = (artist: string, usd: number, shows: number) => {
+    const t = totals.get(artist) ?? { usd: 0, shows: 0 };
+    totals.set(artist, { usd: t.usd + usd, shows: t.shows + shows });
+  };
+  for (const s of revenueShows) add(s.artist, s.revenue, 1);
+  for (const s of revenueStands) add(s.artist, s.revenue, s.shows);
+  const top = [...totals.entries()].sort(([a, x], [b, y]) => y.usd - x.usd || a.localeCompare(b, "en")).slice(0, SHOWN.list);
+  const values = grossValues(top.map(([, t]) => t.usd));
+  const rows = ranked(top.map(([name, t], i) => ({ name, line: `${t.shows} reported ${t.shows === 1 ? "show" : "shows"}`, value: values[i] })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: `${REVENUE_BODY}, from ${REVENUE_REPORTS}`, date: readOn(REVENUE_READ_ON), rows, years: null };
+}
+
+/** Grosses as the rows print them: two places ("$5.92M", "$917K"), or the
+ *  Box office page's three ("$5.915M") where two would read the same and
+ *  make a tie that isn't one. */
+export function grossValues(usd: readonly number[]): string[] {
+  const falseTie = usd.some((a, i) => usd.some((b, j) => j > i && a !== b && shortGross(a) === shortGross(b)));
+  return usd.map(falseTie ? compactGross : shortGross);
+}
+
+/** Each artist's biggest single reported night, from the Box office page's
+ *  single shows; a multi-night run, reported as one figure, is no one night.
+ *  Added with the box-office total on 30 Dec 2026. */
+function bestShowBoard(): AbBoard {
+  const id = "biggest-reported-show";
+  const spec = SPECS[id];
+  const best = new Map<string, (typeof revenueShows)[number]>();
+  for (const s of revenueShows) if (s.revenue > (best.get(s.artist)?.revenue ?? 0)) best.set(s.artist, s);
+  const top = [...best.values()].sort((a, b) => b.revenue - a.revenue || a.artist.localeCompare(b.artist, "en")).slice(0, SHOWN.list);
+  const values = grossValues(top.map((s) => s.revenue));
+  const rows = ranked(top.map((s, i) => ({ name: s.artist, line: `${s.venue}, ${s.city}, ${s.year}`, value: values[i] })));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: `${REVENUE_BODY}, from ${REVENUE_REPORTS}`, date: readOn(REVENUE_READ_ON), rows, years: null };
+}
+
 /** The leaderboards of wins at one award show, and the show they count. */
 const AWARD_BOARDS: Readonly<Record<string, AwardShowId>> = {
+  "most-grammy-wins": "grammys",
+  "most-bet-wins": "bet",
   "most-vma-wins": "vmas",
   "most-ama-wins": "amas",
   "most-ema-wins": "emas",
@@ -699,7 +811,7 @@ const AWARD_PLACES = 3;
 function awardsBoard(id: string): AbBoard {
   const spec = SPECS[id];
   const show = AWARD_BOARDS[id];
-  const { ceremonies } = AWARD_SHOWS[show];
+  const { ceremonies, readOn: readDay } = AWARD_SHOWS[show];
   const wins = new Map<string, { n: number; flag?: string }>();
   for (const [name, slug] of BOARD_SLUGS) {
     const n = (careerFor(slug)?.awards ?? [])
@@ -720,12 +832,14 @@ function awardsBoard(id: string): AbBoard {
   const rows = ranked(shown.map(([name, w]) => ({ name, flag: w.flag, line: null, value: String(w.n) })));
   const named = new Set(shown.map(([name]) => name));
   const source = ["Career Records", ...new Set(offBoard.filter((w) => named.has(w.name)).map((w) => w.source[0]))].join(", ");
-  return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(AWARD_WINS_READ_ON), rows, years: null };
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(readDay), rows, years: null };
 }
 
-/** All twenty-seven, in the page's order (three added 23 Dec 2026, on Paul's
- *  word: "we need more leaderboards", and the four of awards that night, on
- *  his "Yes, add them"). An empty leaderboard is left out. */
+/** All thirty-two, in the page's order (three added 23 Dec 2026, on Paul's
+ *  word: "we need more leaderboards", the four of awards that night, on his
+ *  "Yes, add them", the two of the box office on 30 Dec 2026, and that day
+ *  the UK singles chart's weeks and the Grammy and BET Awards). An empty
+ *  leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
     fromBox("billboard-global-200-peak"),
@@ -734,6 +848,7 @@ export function africasBiggestBoards(): AbBoard[] {
     fromBox("most-hot-100-weeks"),
     hot100TopTensBoard(),
     hot100LongestRunBoard(),
+    ukWeeksBoard(),
     streamsBoard("most-streamed-every-song"),
     streamsBoard("most-streamed-own-songs"),
     songsBoard(),
@@ -751,6 +866,10 @@ export function africasBiggestBoards(): AbBoard[] {
     audienceBoard(),
     fromBox("apple-music-global-no1"),
     fromBox("best-selling-african-artist-eas"),
+    grossBoard(),
+    bestShowBoard(),
+    awardsBoard("most-grammy-wins"),
+    awardsBoard("most-bet-wins"),
     awardsBoard("most-vma-wins"),
     awardsBoard("most-ama-wins"),
     awardsBoard("most-ema-wins"),
@@ -761,8 +880,10 @@ export function africasBiggestBoards(): AbBoard[] {
 
 // ── The answer and its measures ─────────────────────────────────────────────
 
-/** The measures under the answer, in the page's order, whoever leads them:
- *  the table's words and the answer's phrase for a sole leader. */
+/** The measures under the answer, whoever leads them: the table's words and
+ *  the answer's phrase for a sole leader. The answer reads them in this order,
+ *  sales and box office late, as its closing sentence names those leaders
+ *  anyway; the table shows them in the page's order (inPageOrder). */
 const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "billboard-global-200-peak", measure: "Highest on the Billboard Global 200", phrase: "has gone highest on the Billboard Global 200" },
   { id: "billboard-hot-100-peak", measure: "Highest on the Billboard Hot 100", phrase: "has gone highest on the Billboard Hot 100" },
@@ -770,6 +891,7 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-hot-100-weeks", measure: "Most weeks on the Billboard Hot 100", phrase: "has the most weeks on the Hot 100" },
   { id: "most-hot-100-top-10s", measure: "Most top 10s on the Billboard Hot 100", phrase: "has the most top 10s on the Billboard Hot 100" },
   { id: "hot-100-longest-run", measure: "Longest run on the Billboard Hot 100", phrase: "has had the longest run on the Billboard Hot 100" },
+  { id: "most-uk-singles-weeks", measure: "Most weeks on the UK singles chart", phrase: "has the most weeks on the UK singles chart" },
   { id: "most-streamed-every-song", measure: "Most Spotify streams, every song", phrase: "has the most Spotify streams" },
   { id: "most-streamed-own-songs", measure: "Most Spotify streams, as lead", phrase: "has the most Spotify streams as a lead artist" },
   { id: "most-streamed-song", measure: "Most streamed song on Spotify", phrase: "is on the most streamed song on Spotify" },
@@ -781,6 +903,10 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "most-followed-spotify", measure: "Most followers on Spotify", phrase: "has the most followers on Spotify" },
   { id: "youtube-music-audience", measure: "Biggest monthly audience on YouTube", phrase: "has the biggest monthly audience on YouTube" },
   { id: "best-selling-african-artist-eas", measure: "Best-selling", phrase: "has sold the most, by ChartMasters’ count" },
+  { id: "most-reported-box-office", measure: "Biggest reported box office", phrase: "has the biggest reported box office" },
+  { id: "biggest-reported-show", measure: "Biggest single show", phrase: "has the biggest reported single show" },
+  { id: "most-grammy-wins", measure: "Most Grammy Awards", phrase: "has won the most Grammy Awards" },
+  { id: "most-bet-wins", measure: "Most BET Awards", phrase: "has won the most BET Awards" },
   { id: "most-vma-wins", measure: "Most MTV Video Music Awards", phrase: "has won the most MTV Video Music Awards" },
   { id: "most-ama-wins", measure: "Most American Music Awards", phrase: "has won the most American Music Awards" },
   { id: "most-ema-wins", measure: "Most MTV Europe Music Awards", phrase: "has won the most MTV Europe Music Awards" },
@@ -828,15 +954,56 @@ function measuresOf(boards: readonly AbBoard[]) {
   return out;
 }
 
+/** The measures table in the page's order: each measure under its board's
+ *  group, the groups in AB_GROUPS's order, and within a group MEASURES's. */
+function inPageOrder<T extends { board: string }>(ms: readonly T[], boards: readonly AbBoard[]): T[] {
+  const groupOf = new Map<string, string>(boards.map((b): [string, string] => [b.id, b.group]));
+  const place = new Map<string, number>(AB_GROUPS.map((g, i): [string, number] => [g.id, i]));
+  const at = (m: T) => place.get(groupOf.get(m.board) ?? "") ?? AB_GROUPS.length;
+  return [...ms].sort((a, b) => at(a) - at(b));
+}
+
 /** "It depends on what you count. Asake has …, Burna Boy has …, and Wizkid
  *  has …." One line for each artist who leads a measure alone (the first
- *  such measure in the table's order), the artists in alphabetical order. */
-function answerOf(ms: ReturnType<typeof measuresOf>): string {
+ *  such measure in MEASURES's order, not the table's: sales and box office
+ *  come late there, as the closing sentence names those leaders), the artists
+ *  in alphabetical order.
+ *  Then, always, who has the highest reported show grosses and who is the
+ *  best-selling African artist, each with the figure (Paul, 30 Dec 2026:
+ *  the tour gross and the best-selling artist belong in this answer too). */
+function answerOf(ms: ReturnType<typeof measuresOf>, boards: readonly AbBoard[]): string {
   const lines = new Map<string, string>();
   for (const m of ms) if (m.sole && !lines.has(m.sole)) lines.set(m.sole, `${m.sole} ${m.phrase}`);
   const parts = [...lines.entries()].sort(([a], [b]) => a.localeCompare(b, "en")).map(([, l]) => l);
   const joined = parts.length <= 2 ? parts.join(" and ") : `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
-  return `It depends on what you count. ${joined}.`;
+  const rowsOf = (id: string) => boards.find((b) => b.id === id)?.rows ?? [];
+  const closing = grossAndSalesLine(rowsOf("most-reported-box-office"), rowsOf("best-selling-african-artist-eas"), new Set(lines.keys()));
+  return ["It depends on what you count.", joined && `${joined}.`, closing].filter(Boolean).join(" ");
+}
+
+/** The answer's closing sentence, from the first places of the box-office and
+ *  best-selling leaderboards, in their own questions' words: "Burna Boy also
+ *  has the highest reported show grosses, at $50.95 million, and is the
+ *  best-selling African artist by ChartMasters’ count of equivalent album
+ *  sales, at 16.14 million." "Also" only for artists the answer has named
+ *  already; a tie names everyone level at the top. Null with neither board. */
+export function grossAndSalesLine(
+  gross: readonly Pick<AbRow, "rank" | "name" | "figure">[],
+  sales: readonly Pick<AbRow, "rank" | "name" | "figure">[],
+  named: ReadonlySet<string>,
+): string | null {
+  const g = gross.filter((r) => r.rank === 1);
+  const s = sales.filter((r) => r.rank === 1);
+  const also = (rows: typeof g) => (rows.every((r) => named.has(r.name)) ? " also" : "");
+  const who = (rows: typeof g) => andList(rows.map((r) => r.name));
+  const at = (rows: typeof g) => `at ${spelled(rows[0].figure ?? "")}${rows.length > 1 ? " each" : ""}`;
+  const count = "by ChartMasters’ count of equivalent album sales";
+  if (g.length === 1 && s.length === 1 && g[0].name === s[0].name)
+    return `${g[0].name}${also(g)} has the highest reported show grosses, ${at(g)}, and is the best-selling African artist ${count}, ${at(s)}.`;
+  const grossPart = g.length ? `${who(g)}${also(g)} ${g.length > 1 ? "share" : "has"} the highest reported show grosses, ${at(g)}` : null;
+  const salesPart = s.length ? `${who(s)} ${s.length > 1 ? "are" : "is"}${also(s)} the best-selling African ${s.length > 1 ? "artists" : "artist"} ${count}, ${at(s)}` : null;
+  const both = [grossPart, salesPart].filter((x): x is string => x !== null);
+  return both.length ? `${both.join(", and ")}.` : null;
 }
 
 // ── Questions ───────────────────────────────────────────────────────────────
@@ -848,10 +1015,52 @@ const HOT100_NO1_YEAR: Readonly<Record<string, number>> = {
   "“Wait for U” (with Future & Drake)": 2022,
 };
 
+/** An award leaderboard's answer, from its shown rows: "Burna Boy, Tems and
+ *  Wizkid, with four BET Awards each." Then the next place, where it shows
+ *  one: "Ali Farka Touré, Soweto Gospel Choir and Wouter Kellerman have three
+ *  each." */
+function winsAnswer(rows: readonly AbRow[], award: string): string {
+  const words = (n: number) => countWord(n).toLowerCase();
+  const firsts = rows.filter((r) => r.rank === 1);
+  const n = Number(firsts[0].figure);
+  const lead = `${andList(firsts.map((r) => r.name))}, with ${words(n)} ${award}${n === 1 ? "" : "s"}${firsts.length > 1 ? " each" : ""}.`;
+  const nextRank = rows.find((r) => r.rank > 1)?.rank;
+  const nexts = rows.filter((r) => r.rank === nextRank);
+  if (!nexts.length) return lead;
+  const m = Number(nexts[0].figure);
+  return nexts.length > 1 ? `${lead} ${andList(nexts.map((r) => r.name))} have ${words(m)} each.` : `${lead} ${nexts[0].name} is next with ${words(m)}.`;
+}
+
+/** The question the page opens on; its search description starts with it too. */
+const BIGGEST_QUESTION = "Who is the biggest artist in Africa?";
+
 function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a: string }[] {
   const of = (id: string) => boards.find((b) => b.id === id);
   const lead = (id: string) => of(id)?.rows.filter((r) => r.rank === 1) ?? [];
-  const out: { q: string; a: string }[] = [{ q: "Who is the biggest artist in Africa?", a: answer }];
+  const out: { q: string; a: string }[] = [{ q: BIGGEST_QUESTION, a: answer }];
+
+  // The questions follow the page's groups: sales and box office first (Paul,
+  // 30 Dec 2026: "the sales and box office should come first").
+  const sales = of("best-selling-african-artist-eas")?.rows ?? [];
+  if (sales.length) {
+    const [a1] = sales;
+    const a2 = sales.find((r) => r.rank > 1);
+    out.push({
+      q: "Who is the best-selling African artist of all time?",
+      a: `${a1.name}, by ChartMasters’ count of equivalent album sales${a2 ? `: ${a1.figure} to ${possessive(a2.name)} ${a2.figure}` : ""}.`,
+    });
+  }
+
+  const gross = of("most-reported-box-office")?.rows ?? [];
+  if (gross.length) {
+    const [g1] = gross;
+    const g2 = gross.find((r) => r.rank > 1);
+    const shows = g1.line?.match(/^(\d+) reported shows?$/)?.[1];
+    out.push({
+      q: "Who is the highest-grossing African artist?",
+      a: `${andList(gross.filter((r) => r.rank === 1).map((r) => r.name))}, with ${spelled(g1.figure ?? "")} in reported show grosses${shows ? ` from ${shows} ${shows === "1" ? "show" : "shows"}` : ""}.${g2 ? ` ${g2.name} is next with ${spelled(g2.figure ?? "")}.` : ""}`,
+    });
+  }
 
   const no1 = of("billboard-hot-100-peak")?.rows.filter((r) => r.figure === "No. 1") ?? [];
   if (no1.length) {
@@ -915,15 +1124,11 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
       a: `${possessive(debut[0].name)} ${debut[0].line}, with ${spelled(debut[0].figure ?? "")} streams.`,
     });
 
-  const sales = of("best-selling-african-artist-eas")?.rows ?? [];
-  if (sales.length) {
-    const [a1] = sales;
-    const a2 = sales.find((r) => r.rank > 1);
-    out.push({
-      q: "Who is the best-selling African artist of all time?",
-      a: `${a1.name}, by ChartMasters’ count of equivalent album sales${a2 ? `: ${a1.figure} to ${possessive(a2.name)} ${a2.figure}` : ""}.`,
-    });
-  }
+  const grammys = of("most-grammy-wins")?.rows ?? [];
+  if (grammys.length) out.push({ q: "Which African artist has won the most Grammy Awards?", a: winsAnswer(grammys, "Grammy Award") });
+
+  const bet = of("most-bet-wins")?.rows ?? [];
+  if (bet.length) out.push({ q: "Which African artist has won the most BET Awards?", a: winsAnswer(bet, "BET Award") });
 
   out.push({
     q: "Who counts as an African artist here?",
@@ -936,6 +1141,7 @@ const HOW_COUNTED = [
   "“African” goes by nationality. That is why Akon, an American artist, isn’t here.",
   "A song counts for every artist it credits, lead or featured, unless a leaderboard says otherwise.",
   "An award counts for every artist the show credits with the win, shared and featured credits included; nominations don’t count.",
+  "A box-office total adds up only the shows whose gross was reported.",
   "Artists with the same figure share a place.",
   "Every figure is read at its source, and the date is under it.",
 ] as const;
@@ -945,29 +1151,40 @@ const HOW_COUNTED = [
 export function africasBiggestFeed() {
   const boards = africasBiggestBoards();
   const measures = measuresOf(boards);
-  const answer = answerOf(measures);
+  const answer = answerOf(measures, boards);
   const names = new Set(boards.flatMap((b) => [...b.rows, ...(b.years ?? []).flatMap((y) => y.rows)]).map((r) => r.name));
   const reads = boards.map((b) => b.date).filter((d): d is AbDate => d?.label === "Read" && d.iso.length === 10);
   const lastRead = reads.reduce((a, d) => (d.iso > a.iso ? d : a));
   const n = boards.length;
+  // The page's own words (its intro, its title and description in search, and
+  // its share card's line) name what it ranks, in the page's order: album
+  // sales and box office first, then Billboard and the UK chart, Spotify,
+  // YouTube and Apple Music, and the award shows. Paul, 30 Dec 2026, when box
+  // office and the UK chart, Grammy and BET boards had gone live under words
+  // that named only Billboard, Spotify, YouTube and Apple Music: "The
+  // description here and seo has to match all new additions like gross, eas
+  // etc"; and that day, "the sales and box office should come first".
+  // tests/africasBiggestWords.test.ts fails when a group goes unnamed, or a
+  // name has no leaderboard behind it; tests/africasBiggestOrder.test.ts when
+  // sales and box office stop leading.
   return {
     dataAsOf: lastRead.iso,
     data: {
       seo: {
-        title: "Africa’s Biggest Artists — Billboard, Spotify & YouTube",
-        description: `Who leads Africa on Billboard, Spotify, YouTube and Apple Music: ${n} leaderboards, each with what it counts, where it was read and when.`,
+        title: "Africa’s Biggest Artists: Sales, Box Office, Streams, Awards",
+        description: `${BIGGEST_QUESTION} ${n} leaderboards: album sales, box office, Billboard, UK charts, Spotify, YouTube, Grammys, BET Awards and more.`,
       },
       eyebrow: "All of Africa",
       title: "Africa’s Biggest",
-      lead: "Who leads Africa on Billboard, Spotify, YouTube and Apple Music. Every leaderboard says what it counts, where it was read and when.",
+      lead: "Who leads Africa in album sales and at the box office, on Billboard, the UK charts, Spotify, YouTube and Apple Music, and at the Grammys, the BET Awards and more. Every leaderboard says what it counts, where it was read and when.",
       figures: { leaderboards: n, artists: names.size, lastRead },
-      answer: { question: "Who is the biggest artist in Africa?", text: answer },
-      measures: measures.map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
+      answer: { question: BIGGEST_QUESTION, text: answer },
+      measures: inPageOrder(measures, boards).map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
       groups: AB_GROUPS.map((g) => ({ id: g.id, name: g.name, boards: boards.filter((b) => b.group === g.id) })).filter((g) => g.boards.length > 0),
       questions: questionsOf(boards, answer),
       howCounted: [...HOW_COUNTED],
       strip: { heading: "Beyond Afrobeats", line: `${n} leaderboards for the whole of Africa.`, button: "Africa’s biggest" },
-      share: { line: `${n} leaderboards: Billboard, Spotify, YouTube, Apple Music` },
+      share: { line: `${n} leaderboards: sales, box office, charts, streams, awards` },
     },
   };
 }

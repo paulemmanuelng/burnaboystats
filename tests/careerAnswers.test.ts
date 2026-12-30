@@ -399,3 +399,46 @@ describe("“the most” never cuts a tie short", () => {
     }
   });
 });
+
+describe("the awards answer adds the honours to the wins (Paul, 30 Dec 2026: \"a total of his awards and honors\")", () => {
+  it.each(every)("%s: the wins, then the honours of Brands and honours, and the two in all; the deals and the nominations in neither", (_, { c, name }) => {
+    const won = c.awards.flatMap((x) => x.results).filter((r) => r.won).length;
+    const honours = c.honours?.length ?? 0;
+    const said = answer(c, /^How many awards has /);
+    if (won === 0) {
+      expect(said).toBeUndefined();
+      return;
+    }
+    // The page's own lists: the Awards page's wins, and the honours under Brands and honours, apart from its deals.
+    const feed = careerFeed(c.slug, TODAY)!.data;
+    expect([feed.awards!.won, feed.brandsHonours?.honours.length ?? 0]).toEqual([won, honours]);
+    const sentences = said!.split(/(?<=\.) (?=[A-Z])/);
+    expect(sentences[0]).toMatch(new RegExp(`^As of [^,]+, ${name} has won ${count(won, "award", "awards")} and has `));
+    expect(sentences[1]).toBe(`With ${honours > 0 ? `${count(honours, "honour", "honours")} as well` : "no honours listed"}, ${name} has ${count(won + honours, "award or honour", "awards and honours")} in all.`);
+  });
+
+  /** A made-up awards page: wins and nominations at one ceremony. */
+  const awardsOf = (won: number, nominated: number) => ({
+    count: won + nominated,
+    won,
+    nominated,
+    ceremonies: [{ name: "Made-up Awards", won, nominated, results: Array.from({ length: won + nominated }, (_, i) => ({ year: 2020, category: `Category ${i + 1}`, won: i < won })) }],
+  });
+  const rows = (n: number, what: string) => Array.from({ length: n }, (_, i) => ({ date: careerDate("2020"), claim: `${what} ${i + 1}`, source: { name: SOURCE[0], url: SOURCE[1] } }));
+  const brandsOf = (deals: number, honours: number) => ({ count: deals + honours, deals: rows(deals, "Deal"), honours: rows(honours, "Honour") });
+  const said = (lists: Partial<CareerBodies>) => madeUp(lists)(/^How many awards has /)!.split(/(?<=\.) (?=[A-Z])/)[1];
+
+  it("an artist with deals and no honour, or no Brands and honours at all, has the wins alone in all, and says there are no honours", () => {
+    expect(said({ awards: awardsOf(3, 40), "brands-honours": brandsOf(9, 0) })).toBe("With no honours listed, Nobody has 3 awards and honours in all.");
+    expect(said({ awards: awardsOf(3, 40) })).toBe("With no honours listed, Nobody has 3 awards and honours in all.");
+  });
+
+  it("one of each in the singular; the deals and the nominations count in none of it", () => {
+    expect(said({ awards: awardsOf(1, 0) })).toBe("With no honours listed, Nobody has 1 award or honour in all.");
+    expect(said({ awards: awardsOf(1, 12), "brands-honours": brandsOf(7, 1) })).toBe("With 1 honour as well, Nobody has 2 awards and honours in all.");
+  });
+
+  it("asks nothing of an artist with no win, whatever the honours", () => {
+    expect(madeUp({ awards: awardsOf(0, 4), "brands-honours": brandsOf(0, 5) })(/^How many awards has /)).toBeUndefined();
+  });
+});
