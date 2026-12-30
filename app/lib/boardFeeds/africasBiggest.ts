@@ -110,15 +110,19 @@ export interface AbBoard {
 }
 
 export const AB_GROUPS = [
+  // Sales and box office lead the page (Paul, 30 Dec 2026: "in the africa
+  // biggest, the sales and box office should come first, now it is like second
+  // to last"). FaveIQ draws the groups and their rail in this order, and the
+  // measures table follows it too (inPageOrder).
+  // The box office joins sales (30 Dec 2026) rather than a group of its own:
+  // FaveIQ checks every board's group against its own list of these ids.
+  { id: "sales", name: "Sales and box office" },
   // The UK singles chart joins Billboard (30 Dec 2026): a group of its own would be an id FaveIQ doesn't know.
   { id: "billboard", name: "Billboard and UK charts" },
   { id: "spotify-streams", name: "Spotify streams" },
   { id: "spotify-charts", name: "Spotify charts" },
   { id: "youtube", name: "YouTube" },
   { id: "apple-music", name: "Apple Music" },
-  // The box office joins sales (30 Dec 2026) rather than a group of its own:
-  // FaveIQ checks every board's group against its own list of these ids.
-  { id: "sales", name: "Sales and box office" },
   { id: "awards", name: "Awards" },
 ] as const;
 export type AbGroupId = (typeof AB_GROUPS)[number]["id"];
@@ -876,8 +880,10 @@ export function africasBiggestBoards(): AbBoard[] {
 
 // ── The answer and its measures ─────────────────────────────────────────────
 
-/** The measures under the answer, in the page's order, whoever leads them:
- *  the table's words and the answer's phrase for a sole leader. */
+/** The measures under the answer, whoever leads them: the table's words and
+ *  the answer's phrase for a sole leader. The answer reads them in this order,
+ *  sales and box office late, as its closing sentence names those leaders
+ *  anyway; the table shows them in the page's order (inPageOrder). */
 const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "billboard-global-200-peak", measure: "Highest on the Billboard Global 200", phrase: "has gone highest on the Billboard Global 200" },
   { id: "billboard-hot-100-peak", measure: "Highest on the Billboard Hot 100", phrase: "has gone highest on the Billboard Hot 100" },
@@ -948,9 +954,20 @@ function measuresOf(boards: readonly AbBoard[]) {
   return out;
 }
 
+/** The measures table in the page's order: each measure under its board's
+ *  group, the groups in AB_GROUPS's order, and within a group MEASURES's. */
+function inPageOrder<T extends { board: string }>(ms: readonly T[], boards: readonly AbBoard[]): T[] {
+  const groupOf = new Map<string, string>(boards.map((b): [string, string] => [b.id, b.group]));
+  const place = new Map<string, number>(AB_GROUPS.map((g, i): [string, number] => [g.id, i]));
+  const at = (m: T) => place.get(groupOf.get(m.board) ?? "") ?? AB_GROUPS.length;
+  return [...ms].sort((a, b) => at(a) - at(b));
+}
+
 /** "It depends on what you count. Asake has …, Burna Boy has …, and Wizkid
  *  has …." One line for each artist who leads a measure alone (the first
- *  such measure in the table's order), the artists in alphabetical order.
+ *  such measure in MEASURES's order, not the table's: sales and box office
+ *  come late there, as the closing sentence names those leaders), the artists
+ *  in alphabetical order.
  *  Then, always, who has the highest reported show grosses and who is the
  *  best-selling African artist, each with the figure (Paul, 30 Dec 2026:
  *  the tour gross and the best-selling artist belong in this answer too). */
@@ -1022,6 +1039,29 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
   const lead = (id: string) => of(id)?.rows.filter((r) => r.rank === 1) ?? [];
   const out: { q: string; a: string }[] = [{ q: BIGGEST_QUESTION, a: answer }];
 
+  // The questions follow the page's groups: sales and box office first (Paul,
+  // 30 Dec 2026: "the sales and box office should come first").
+  const sales = of("best-selling-african-artist-eas")?.rows ?? [];
+  if (sales.length) {
+    const [a1] = sales;
+    const a2 = sales.find((r) => r.rank > 1);
+    out.push({
+      q: "Who is the best-selling African artist of all time?",
+      a: `${a1.name}, by ChartMasters’ count of equivalent album sales${a2 ? `: ${a1.figure} to ${possessive(a2.name)} ${a2.figure}` : ""}.`,
+    });
+  }
+
+  const gross = of("most-reported-box-office")?.rows ?? [];
+  if (gross.length) {
+    const [g1] = gross;
+    const g2 = gross.find((r) => r.rank > 1);
+    const shows = g1.line?.match(/^(\d+) reported shows?$/)?.[1];
+    out.push({
+      q: "Who is the highest-grossing African artist?",
+      a: `${andList(gross.filter((r) => r.rank === 1).map((r) => r.name))}, with ${spelled(g1.figure ?? "")} in reported show grosses${shows ? ` from ${shows} ${shows === "1" ? "show" : "shows"}` : ""}.${g2 ? ` ${g2.name} is next with ${spelled(g2.figure ?? "")}.` : ""}`,
+    });
+  }
+
   const no1 = of("billboard-hot-100-peak")?.rows.filter((r) => r.figure === "No. 1") ?? [];
   if (no1.length) {
     const each = no1.map((r) => {
@@ -1084,27 +1124,6 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
       a: `${possessive(debut[0].name)} ${debut[0].line}, with ${spelled(debut[0].figure ?? "")} streams.`,
     });
 
-  const sales = of("best-selling-african-artist-eas")?.rows ?? [];
-  if (sales.length) {
-    const [a1] = sales;
-    const a2 = sales.find((r) => r.rank > 1);
-    out.push({
-      q: "Who is the best-selling African artist of all time?",
-      a: `${a1.name}, by ChartMasters’ count of equivalent album sales${a2 ? `: ${a1.figure} to ${possessive(a2.name)} ${a2.figure}` : ""}.`,
-    });
-  }
-
-  const gross = of("most-reported-box-office")?.rows ?? [];
-  if (gross.length) {
-    const [g1] = gross;
-    const g2 = gross.find((r) => r.rank > 1);
-    const shows = g1.line?.match(/^(\d+) reported shows?$/)?.[1];
-    out.push({
-      q: "Who is the highest-grossing African artist?",
-      a: `${andList(gross.filter((r) => r.rank === 1).map((r) => r.name))}, with ${spelled(g1.figure ?? "")} in reported show grosses${shows ? ` from ${shows} ${shows === "1" ? "show" : "shows"}` : ""}.${g2 ? ` ${g2.name} is next with ${spelled(g2.figure ?? "")}.` : ""}`,
-    });
-  }
-
   const grammys = of("most-grammy-wins")?.rows ?? [];
   if (grammys.length) out.push({ q: "Which African artist has won the most Grammy Awards?", a: winsAnswer(grammys, "Grammy Award") });
 
@@ -1138,31 +1157,34 @@ export function africasBiggestFeed() {
   const lastRead = reads.reduce((a, d) => (d.iso > a.iso ? d : a));
   const n = boards.length;
   // The page's own words (its intro, its title and description in search, and
-  // its share card's line) name what it ranks: Billboard and the UK chart,
-  // Spotify, YouTube and Apple Music, album sales and box office, and the award
-  // shows. Paul, 30 Dec 2026, when box office and the UK chart, Grammy and BET
-  // boards had gone live under words that named only Billboard, Spotify,
-  // YouTube and Apple Music: "The description here and seo has to match all
-  // new additions like gross, eas etc". tests/africasBiggestWords.test.ts fails
-  // when a group goes unnamed, or a name has no leaderboard behind it.
+  // its share card's line) name what it ranks, in the page's order: album
+  // sales and box office first, then Billboard and the UK chart, Spotify,
+  // YouTube and Apple Music, and the award shows. Paul, 30 Dec 2026, when box
+  // office and the UK chart, Grammy and BET boards had gone live under words
+  // that named only Billboard, Spotify, YouTube and Apple Music: "The
+  // description here and seo has to match all new additions like gross, eas
+  // etc"; and that day, "the sales and box office should come first".
+  // tests/africasBiggestWords.test.ts fails when a group goes unnamed, or a
+  // name has no leaderboard behind it; tests/africasBiggestOrder.test.ts when
+  // sales and box office stop leading.
   return {
     dataAsOf: lastRead.iso,
     data: {
       seo: {
-        title: "Africa’s Biggest Artists: Streams, Sales, Box Office, Awards",
-        description: `${BIGGEST_QUESTION} ${n} leaderboards: Billboard, UK charts, Spotify, YouTube, album sales, box office, Grammys, BET Awards and more.`,
+        title: "Africa’s Biggest Artists: Sales, Box Office, Streams, Awards",
+        description: `${BIGGEST_QUESTION} ${n} leaderboards: album sales, box office, Billboard, UK charts, Spotify, YouTube, Grammys, BET Awards and more.`,
       },
       eyebrow: "All of Africa",
       title: "Africa’s Biggest",
-      lead: "Who leads Africa on Billboard, the UK charts, Spotify, YouTube and Apple Music, in album sales, at the box office, and at the Grammys, the BET Awards and more. Every leaderboard says what it counts, where it was read and when.",
+      lead: "Who leads Africa in album sales and at the box office, on Billboard, the UK charts, Spotify, YouTube and Apple Music, and at the Grammys, the BET Awards and more. Every leaderboard says what it counts, where it was read and when.",
       figures: { leaderboards: n, artists: names.size, lastRead },
       answer: { question: BIGGEST_QUESTION, text: answer },
-      measures: measures.map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
+      measures: inPageOrder(measures, boards).map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
       groups: AB_GROUPS.map((g) => ({ id: g.id, name: g.name, boards: boards.filter((b) => b.group === g.id) })).filter((g) => g.boards.length > 0),
       questions: questionsOf(boards, answer),
       howCounted: [...HOW_COUNTED],
       strip: { heading: "Beyond Afrobeats", line: `${n} leaderboards for the whole of Africa.`, button: "Africa’s biggest" },
-      share: { line: `${n} leaderboards: charts, streams, sales, box office, awards` },
+      share: { line: `${n} leaderboards: sales, box office, charts, streams, awards` },
     },
   };
 }
