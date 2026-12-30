@@ -3742,6 +3742,16 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "On this day: 22 September",
+    "path": "/on-this-day/22-september",
+    "section": "On this day",
+    "description": "1 Burna Boy milestone dated 22 September, 2026.",
+    "keywords": [
+      "september 22"
+    ],
+    "generated": true
+  },
+  {
     "title": "On this day: 23 December",
     "path": "/on-this-day/23-december",
     "section": "On this day",

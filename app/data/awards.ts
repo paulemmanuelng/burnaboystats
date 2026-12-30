@@ -134,9 +134,11 @@
  *  songwriter citations (BMI London 2023 for "Last Last"; SESAC 2021, 2024 and
  *  2026) and the TurnTable Music Awards' 2025 Outstanding Achievement in Music
  *  in Film ("F1 The Album", a jury's pick) come off: none had nominees, so none
- *  is a win. The three SESAC citations and the TurnTable prize are honours on
- *  his Career page. And the Urban Music Awards 2022 Artist of the Year (Africa)
- *  is read in as lost: the body's own list of its winners names Wizkid. */
+ *  is a win. The three SESAC citations and the TurnTable prize are honours, at
+ *  the end of `honours` below and on his Career page; BMI's is left out, as no
+ *  page we can read names him for it. And the Urban Music Awards 2022 Artist of
+ *  the Year (Africa) is read in as lost: the body's own list of its winners
+ *  names Wizkid. */
 export const AWARDS_EDITED_ON = "2026-12-30";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
@@ -2075,6 +2077,40 @@ export const honours: Honour[] = [
     // https://cnm.fr/wp-content/uploads/2026/04/Liste-Certifications-Export-2025-VF.pdf
     // CNM, the 2025 list. Read 22 Dec 2026.
     note: "Awarded on 21 May 2026 for 33.2 million equivalent streams outside France, on Dadju's song. Not counted with the certifications.",
+  },
+  // 30 Dec 2026: a songwriter's citation and a jury's pick have no nominees, so these four are honours, not
+  // award wins (they were wins in the list above until then). BMI London 2023's "Last Last" citation is not
+  // here: bmi.com refuses our reader and no other page we can read names him for it.
+  {
+    title: "SESAC Pop Music Awards citation: Enjoy Yourself (Remix)",
+    org: "SESAC",
+    year: 2021,
+    // https://www.sesac.com/press-release/jack-harlow-honored-as-songwriter-of-the-year-at-sesac-2021-pop-music-awards/
+    // SESAC's own release.
+    note: "For his writing on Pop Smoke's “Enjoy Yourself (Remix)”. A songwriter's citation has no nominees, so it is not counted with the award wins.",
+  },
+  {
+    title: "SESAC Music Awards citation: Sittin' on Top of the World",
+    org: "SESAC",
+    year: 2024,
+    // https://www.sesac.com/sesacmusicawards24/ SESAC's own page.
+    note: "For “Sittin' on Top of the World”, shared with Traci Hale. A songwriter's citation has no nominees, so it is not counted with the award wins.",
+  },
+  {
+    title: "TurnTable Music Awards: Outstanding Achievement in Music in Film",
+    org: "TurnTable Music Awards",
+    year: 2025,
+    // https://turntablecharts.com/news/2250, the awards' own list of winners.
+    note: "For “F1 The Album”, shared with Mr Eazi and Obongjayar. A jury's pick with no nominees, so it is not counted with the award wins.",
+  },
+  {
+    title: "SESAC Top Songs honoree: WGFT",
+    org: "SESAC",
+    year: 2026,
+    date: "2026-09-22",
+    // https://www.sesac.com/press-release/sesac-hosts-exclusive-dinner-to-honor-top-songs-of-2026/
+    // SESAC's own release; Billboard Pro reported it first, on 23 Sep 2026.
+    note: "Honoured on 22 September 2026, at SESAC's Malibu dinner for the writers of the past year's top songs, for Gunna's “WGFT”. Not counted with the award wins.",
   },
 ];
 
