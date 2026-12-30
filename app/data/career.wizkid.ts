@@ -640,6 +640,7 @@ export const wizkidCareer: Career = {
     ok22a: ["OkayAfrica", "https://www.okayafrica.com/wizkid-wins-the-inaugural-afrobeats-award-at-the-amas/206395"],
     ok23b: ["OkayAfrica", "https://www.okayafrica.com/afrobeats-stars-nominated-for-2023-billboard-music-awards/304186"],
     onk16: ["Onkweb", "https://onkweb.blogspot.com/2016/11/2016-mobo-awards-full-list-of-winners.html"],
+    peace12: ["Peace FM (archived)", "https://web.archive.org/web/20130926211345/http://showbiz.peacefmonline.com/news/201202/97600.php"],
     pt17: ["Premium Times", "https://www.premiumtimesng.com/entertainment/music/255378-olamide-davido-wizkid-tiwa-savage-win-big-2017-sound-city-mvp-awards.html"],
     pulse16e: ["Pulse Nigeria", "https://www.pulse.ng/story/mtv-ema-2016-wizkid-gets-stripped-of-best-africa-act-title-2024080306083385464"],
     pulse19: ["Pulse Nigeria", "https://www.pulse.ng/story/headies-2019-here-are-all-the-winners-at-13th-edition-of-music-award-2024081414293574468"],
@@ -1153,6 +1154,7 @@ export const wizkidCareer: Career = {
       results: [
         { year: 2018, category: "African Artiste of the Year", won: false, from: ["musicinaf7"] },
         { year: 2015, category: "Afropop Song of the Year", work: "Killing Me Softly", won: false, from: ["myjoyonli"] },
+        { year: 2012, category: "African Artiste of the Year", won: false, from: ["peace12"] },
         { year: 2013, category: "African Artiste of the Year", won: true, from: ["bn13g"] },
         { year: 2014, category: "African Artiste of the Year", won: false, from: ["joy14n", "joy14w"] },
         { year: 2014, category: "Song of the Year", work: "Slow Down", won: false, from: ["joy14n", "joy14w"] },

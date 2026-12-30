@@ -114,7 +114,8 @@ export const unsourcedBodies: RejectedClaim[] = [
   { claim: "That Grape Juice Awards", reason: "No primary source names him at all." },
   { claim: "Africa Golden Awards", reason: "No primary source names him at all." },
   { claim: "Odudu PH City Awards", reason: "No primary source names him — four claimed wins, none traceable." },
-  { claim: "NMPA Songwriter Awards", reason: "No evidence of any kind." },
+  // 30 Dec 2026: NMPA's own database lists his Gold and Platinum songwriter plaques. A plaque has
+  // no nominees, so they are honours on his Career page, not award wins.
   {
     claim: "The Nation Newspaper Awards",
     reason: "Editorial praise, not a competitive award. Recognition is not a trophy.",

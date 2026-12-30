@@ -43,8 +43,10 @@
 //  separate, London-based ceremony from the Accra-based Telecel Ghana Music
 //  Awards (confirmed via ghanamusic.com's own 2022 winners list) — split out
 //  as its own entry instead of being folded into the main Ghana Music Awards
-//  ceremony. Checked and rejected: NMPA Songwriter Awards (no evidence at
-//  all), TooXclusive Awards (real ceremony, no verifiable win), The Nation
+//  ceremony. Checked and rejected: NMPA Songwriter Awards (none then;
+//  NMPA's own database, read 30 Dec 2026, lists his Gold and Platinum
+//  plaques, now honours on his Career page, not wins), TooXclusive
+//  Awards (real ceremony, no verifiable win), The Nation
 //  Newspaper Awards (editorial praise, not a competitive award), a 10th
 //  Headies win (stays at 9 — no source breaks down what it would be), and a
 //  4th Metro FM win (stays at 3, all from 2016).
