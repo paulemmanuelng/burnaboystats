@@ -251,6 +251,7 @@ describe("Copy 2 (B-10, MU-24), finished: on the certification pages, 'award' on
     /\bAward events are not certifications\b/g,
     /\bInternational Certification Award levels\b/g,
     /\bin its Award column\b/g,
+    /\bStreams, sales, box office & awards\b/g, // the Keep exploring card for Africa's Biggest, whose award boards are the Grammys, the BET Awards and the rest
     /\bit awards for\b/g, // the verb: Colombia's body "awards for 'la música más vendida…'"
   ];
   const plaqueAwards = (t: string) => {
