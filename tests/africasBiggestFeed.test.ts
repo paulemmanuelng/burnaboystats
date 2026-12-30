@@ -292,10 +292,11 @@ describe("Africa's Biggest feed: the answer and its measures", () => {
     expect(d.measures.find((m) => m.board === "most-500m-stream-songs")?.next).toMatch(/^[A-Z][a-z]+ artists, \d+$/);
   });
 
-  it("asks the page's twelve questions, the first answered in the answer's own words", () => {
+  it("asks the page's thirteen questions, the first answered in the answer's own words", () => {
     // Ten from 30 Dec 2026, when the highest-grossing African artist joined;
-    // twelve that day, with the most Grammy and the most BET Awards.
-    expect(d.questions.length).toBe(12);
+    // twelve that day, with the most Grammy and the most BET Awards, and
+    // thirteen with the most weeks on the Billboard Global 200.
+    expect(d.questions.length).toBe(13);
     expect(d.questions[0]).toEqual({ q: d.answer.question, a: d.answer.text });
     for (const q of d.questions) expect(q.a, q.q).not.toMatch(/undefined|null|NaN/);
   });
