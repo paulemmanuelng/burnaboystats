@@ -33,6 +33,7 @@ import {
 import { roleOf, roster500, snapshot500, songTitle500, streams500 } from "../../data/african500m";
 import { AWARD_SHOWS, OFF_BOARD_AWARD_WINS, type AwardShowId } from "../../data/awardShowWins";
 import { careerFor } from "../../data/careers";
+import { GLOBAL_200_READ_ON, GLOBAL_200_SOURCE, GLOBAL_200_WEEKS } from "../../data/global200Weeks";
 import { revenueShows, revenueStands } from "../../data/tourRevenue";
 import { UK_CHART_READ_ON, UK_CHART_SOURCE, UK_SINGLES_CHART_WEEKS } from "../../data/ukSinglesChartWeeks";
 import { compactGross, shortGross } from "../grossLabel";
@@ -337,6 +338,13 @@ const SPECS: Readonly<Record<string, Spec>> = {
     title: "Most weeks on the Billboard Hot 100",
     counts: "The weeks of every song, added up",
     words: "weeks on the Billboard Hot 100",
+  },
+  "most-global-200-weeks": {
+    group: "billboard",
+    title: "Most weeks on the Billboard Global 200",
+    counts: "The weeks of every song, lead or featured, added up",
+    words: "weeks on the Billboard Global 200",
+    note: "The chart began in September 2020.",
   },
   "most-hot-100-top-10s": {
     group: "billboard",
@@ -680,6 +688,19 @@ function hot100LongestRunBoard(): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source: weeks.source, date: weeks.date, rows, years: null };
 }
 
+/** Weeks on the Billboard Global 200: each artist's songs added up, from
+ *  Billboard's chart-history pages (app/data/global200Weeks.ts). Added 30 Dec
+ *  2026, on Paul's word: "Can we track the top 5 here". */
+function global200WeeksBoard(): AbBoard {
+  const id = "most-global-200-weeks";
+  const spec = SPECS[id];
+  const all = GLOBAL_200_WEEKS.map((a) => ({ a, weeks: a.songs.reduce((n, [, w]) => n + w, 0) })).sort(
+    (x, y) => y.weeks - x.weeks || x.a.name.localeCompare(y.a.name, "en"),
+  );
+  const rows = toFifth(ranked(all.map(({ a, weeks }) => ({ name: a.name, flag: a.flag, line: `${a.songs.length} ${a.songs.length === 1 ? "song" : "songs"}`, value: `${weeks} weeks` }))));
+  return { id, ...spec, kind: "amount", note: spec.note ?? null, source: GLOBAL_200_SOURCE, date: readOn(GLOBAL_200_READ_ON), rows, years: null };
+}
+
 /** Weeks on the UK's Official Singles Chart: each artist's entries added up,
  *  from the Official Charts Company's pages (app/data/ukSinglesChartWeeks.ts).
  *  Added 30 Dec 2026. */
@@ -835,17 +856,18 @@ function awardsBoard(id: string): AbBoard {
   return { id, ...spec, kind: "amount", note: spec.note ?? null, source, date: readOn(readDay), rows, years: null };
 }
 
-/** All thirty-two, in the page's order (three added 23 Dec 2026, on Paul's
+/** All thirty-three, in the page's order (three added 23 Dec 2026, on Paul's
  *  word: "we need more leaderboards", the four of awards that night, on his
  *  "Yes, add them", the two of the box office on 30 Dec 2026, and that day
- *  the UK singles chart's weeks and the Grammy and BET Awards). An empty
- *  leaderboard is left out. */
+ *  the UK singles chart's weeks, the Grammy and BET Awards and the Billboard
+ *  Global 200's weeks). An empty leaderboard is left out. */
 export function africasBiggestBoards(): AbBoard[] {
   const boards: AbBoard[] = [
     fromBox("billboard-global-200-peak"),
     fromBox("billboard-hot-100-peak"),
     fromBox("most-hot-100-entries"),
     fromBox("most-hot-100-weeks"),
+    global200WeeksBoard(),
     hot100TopTensBoard(),
     hot100LongestRunBoard(),
     ukWeeksBoard(),
@@ -889,6 +911,7 @@ const MEASURES: readonly { id: string; measure: string; phrase: string }[] = [
   { id: "billboard-hot-100-peak", measure: "Highest on the Billboard Hot 100", phrase: "has gone highest on the Billboard Hot 100" },
   { id: "most-hot-100-entries", measure: "Most songs on the Billboard Hot 100", phrase: "has the most songs on the Billboard Hot 100" },
   { id: "most-hot-100-weeks", measure: "Most weeks on the Billboard Hot 100", phrase: "has the most weeks on the Hot 100" },
+  { id: "most-global-200-weeks", measure: "Most weeks on the Billboard Global 200", phrase: "has the most weeks on the Billboard Global 200" },
   { id: "most-hot-100-top-10s", measure: "Most top 10s on the Billboard Hot 100", phrase: "has the most top 10s on the Billboard Hot 100" },
   { id: "hot-100-longest-run", measure: "Longest run on the Billboard Hot 100", phrase: "has had the longest run on the Billboard Hot 100" },
   { id: "most-uk-singles-weeks", measure: "Most weeks on the UK singles chart", phrase: "has the most weeks on the UK singles chart" },
@@ -1074,16 +1097,19 @@ function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a
     });
   }
 
-  const weeks = of("most-hot-100-weeks")?.rows ?? [];
-  if (weeks.length) {
-    const [w1] = weeks;
+  /** "Tems, with 148 weeks over six songs. Wizkid is next with 137." */
+  const weeksAnswer = (rows: readonly AbRow[]): string => {
+    const [w1] = rows;
     const songs = w1.line?.match(/^(\d+) songs?/)?.[1];
-    const w2 = weeks.find((r) => r.rank > 1);
-    out.push({
-      q: "Which African artist has the most weeks on the Billboard Hot 100?",
-      a: `${andList(weeks.filter((r) => r.rank === 1).map((r) => r.name))}, with ${w1.value}${songs ? ` over ${countWord(Number(songs)).toLowerCase()} songs` : ""}.${w2 ? ` ${w2.name} is next with ${w2.figure}.` : ""}`,
-    });
-  }
+    const w2 = rows.find((r) => r.rank > 1);
+    return `${andList(rows.filter((r) => r.rank === 1).map((r) => r.name))}, with ${w1.value}${songs ? ` over ${countWord(Number(songs)).toLowerCase()} songs` : ""}.${w2 ? ` ${w2.name} is next with ${w2.figure}.` : ""}`;
+  };
+
+  const weeks = of("most-hot-100-weeks")?.rows ?? [];
+  if (weeks.length) out.push({ q: "Which African artist has the most weeks on the Billboard Hot 100?", a: weeksAnswer(weeks) });
+
+  const globalWeeks = of("most-global-200-weeks")?.rows ?? [];
+  if (globalWeeks.length) out.push({ q: "Which African artist has the most weeks on the Billboard Global 200?", a: weeksAnswer(globalWeeks) });
 
   const g200 = lead("billboard-global-200-peak");
   if (g200.length)
