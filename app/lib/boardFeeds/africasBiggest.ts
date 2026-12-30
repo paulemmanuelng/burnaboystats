@@ -1014,10 +1014,13 @@ function winsAnswer(rows: readonly AbRow[], award: string): string {
   return nexts.length > 1 ? `${lead} ${andList(nexts.map((r) => r.name))} have ${words(m)} each.` : `${lead} ${nexts[0].name} is next with ${words(m)}.`;
 }
 
+/** The question the page opens on; its search description starts with it too. */
+const BIGGEST_QUESTION = "Who is the biggest artist in Africa?";
+
 function questionsOf(boards: readonly AbBoard[], answer: string): { q: string; a: string }[] {
   const of = (id: string) => boards.find((b) => b.id === id);
   const lead = (id: string) => of(id)?.rows.filter((r) => r.rank === 1) ?? [];
-  const out: { q: string; a: string }[] = [{ q: "Who is the biggest artist in Africa?", a: answer }];
+  const out: { q: string; a: string }[] = [{ q: BIGGEST_QUESTION, a: answer }];
 
   const no1 = of("billboard-hot-100-peak")?.rows.filter((r) => r.figure === "No. 1") ?? [];
   if (no1.length) {
@@ -1134,24 +1137,32 @@ export function africasBiggestFeed() {
   const reads = boards.map((b) => b.date).filter((d): d is AbDate => d?.label === "Read" && d.iso.length === 10);
   const lastRead = reads.reduce((a, d) => (d.iso > a.iso ? d : a));
   const n = boards.length;
+  // The page's own words (its intro, its title and description in search, and
+  // its share card's line) name what it ranks: Billboard and the UK chart,
+  // Spotify, YouTube and Apple Music, album sales and box office, and the award
+  // shows. Paul, 30 Dec 2026, when box office and the UK chart, Grammy and BET
+  // boards had gone live under words that named only Billboard, Spotify,
+  // YouTube and Apple Music: "The description here and seo has to match all
+  // new additions like gross, eas etc". tests/africasBiggestWords.test.ts fails
+  // when a group goes unnamed, or a name has no leaderboard behind it.
   return {
     dataAsOf: lastRead.iso,
     data: {
       seo: {
-        title: "Africa’s Biggest Artists — Billboard, Spotify & YouTube",
-        description: `Who leads Africa on Billboard, Spotify, YouTube and Apple Music: ${n} leaderboards, each with what it counts, where it was read and when.`,
+        title: "Africa’s Biggest Artists: Streams, Sales, Box Office, Awards",
+        description: `${BIGGEST_QUESTION} ${n} leaderboards: Billboard, UK charts, Spotify, YouTube, album sales, box office, Grammys, BET Awards and more.`,
       },
       eyebrow: "All of Africa",
       title: "Africa’s Biggest",
-      lead: "Who leads Africa on Billboard, Spotify, YouTube and Apple Music. Every leaderboard says what it counts, where it was read and when.",
+      lead: "Who leads Africa on Billboard, the UK charts, Spotify, YouTube and Apple Music, in album sales, at the box office, and at the Grammys, the BET Awards and more. Every leaderboard says what it counts, where it was read and when.",
       figures: { leaderboards: n, artists: names.size, lastRead },
-      answer: { question: "Who is the biggest artist in Africa?", text: answer },
+      answer: { question: BIGGEST_QUESTION, text: answer },
       measures: measures.map(({ board, measure, leader, figure, next }) => ({ board, measure, leader, figure, next })),
       groups: AB_GROUPS.map((g) => ({ id: g.id, name: g.name, boards: boards.filter((b) => b.group === g.id) })).filter((g) => g.boards.length > 0),
       questions: questionsOf(boards, answer),
       howCounted: [...HOW_COUNTED],
       strip: { heading: "Beyond Afrobeats", line: `${n} leaderboards for the whole of Africa.`, button: "Africa’s biggest" },
-      share: { line: `${n} leaderboards: Billboard, Spotify, YouTube, Apple Music` },
+      share: { line: `${n} leaderboards: charts, streams, sales, box office, awards` },
     },
   };
 }
