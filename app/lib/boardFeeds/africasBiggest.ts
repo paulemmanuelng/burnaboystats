@@ -903,13 +903,43 @@ function measuresOf(boards: readonly AbBoard[]) {
 
 /** "It depends on what you count. Asake has …, Burna Boy has …, and Wizkid
  *  has …." One line for each artist who leads a measure alone (the first
- *  such measure in the table's order), the artists in alphabetical order. */
-function answerOf(ms: ReturnType<typeof measuresOf>): string {
+ *  such measure in the table's order), the artists in alphabetical order.
+ *  Then, always, who has the highest reported show grosses and who is the
+ *  best-selling African artist, each with the figure (Paul, 30 Dec 2026:
+ *  the tour gross and the best-selling artist belong in this answer too). */
+function answerOf(ms: ReturnType<typeof measuresOf>, boards: readonly AbBoard[]): string {
   const lines = new Map<string, string>();
   for (const m of ms) if (m.sole && !lines.has(m.sole)) lines.set(m.sole, `${m.sole} ${m.phrase}`);
   const parts = [...lines.entries()].sort(([a], [b]) => a.localeCompare(b, "en")).map(([, l]) => l);
   const joined = parts.length <= 2 ? parts.join(" and ") : `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
-  return `It depends on what you count. ${joined}.`;
+  const rowsOf = (id: string) => boards.find((b) => b.id === id)?.rows ?? [];
+  const closing = grossAndSalesLine(rowsOf("most-reported-box-office"), rowsOf("best-selling-african-artist-eas"), new Set(lines.keys()));
+  return ["It depends on what you count.", joined && `${joined}.`, closing].filter(Boolean).join(" ");
+}
+
+/** The answer's closing sentence, from the first places of the box-office and
+ *  best-selling leaderboards, in their own questions' words: "Burna Boy also
+ *  has the highest reported show grosses, at $50.95 million, and is the
+ *  best-selling African artist by ChartMasters’ count of equivalent album
+ *  sales, at 16.14 million." "Also" only for artists the answer has named
+ *  already; a tie names everyone level at the top. Null with neither board. */
+export function grossAndSalesLine(
+  gross: readonly Pick<AbRow, "rank" | "name" | "figure">[],
+  sales: readonly Pick<AbRow, "rank" | "name" | "figure">[],
+  named: ReadonlySet<string>,
+): string | null {
+  const g = gross.filter((r) => r.rank === 1);
+  const s = sales.filter((r) => r.rank === 1);
+  const also = (rows: typeof g) => (rows.every((r) => named.has(r.name)) ? " also" : "");
+  const who = (rows: typeof g) => andList(rows.map((r) => r.name));
+  const at = (rows: typeof g) => `at ${spelled(rows[0].figure ?? "")}${rows.length > 1 ? " each" : ""}`;
+  const count = "by ChartMasters’ count of equivalent album sales";
+  if (g.length === 1 && s.length === 1 && g[0].name === s[0].name)
+    return `${g[0].name}${also(g)} has the highest reported show grosses, ${at(g)}, and is the best-selling African artist ${count}, ${at(s)}.`;
+  const grossPart = g.length ? `${who(g)}${also(g)} ${g.length > 1 ? "share" : "has"} the highest reported show grosses, ${at(g)}` : null;
+  const salesPart = s.length ? `${who(s)} ${s.length > 1 ? "are" : "is"}${also(s)} the best-selling African ${s.length > 1 ? "artists" : "artist"} ${count}, ${at(s)}` : null;
+  const both = [grossPart, salesPart].filter((x): x is string => x !== null);
+  return both.length ? `${both.join(", and ")}.` : null;
 }
 
 // ── Questions ───────────────────────────────────────────────────────────────
@@ -1030,7 +1060,7 @@ const HOW_COUNTED = [
 export function africasBiggestFeed() {
   const boards = africasBiggestBoards();
   const measures = measuresOf(boards);
-  const answer = answerOf(measures);
+  const answer = answerOf(measures, boards);
   const names = new Set(boards.flatMap((b) => [...b.rows, ...(b.years ?? []).flatMap((y) => y.rows)]).map((r) => r.name));
   const reads = boards.map((b) => b.date).filter((d): d is AbDate => d?.label === "Read" && d.iso.length === 10);
   const lastRead = reads.reduce((a, d) => (d.iso > a.iso ? d : a));
