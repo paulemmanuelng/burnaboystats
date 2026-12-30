@@ -136,7 +136,10 @@ const KNOWN_AWARDS: readonly (readonly [ceremony: string, one: string, many: str
   ["The Headies", "Headies award", "Headies"],
 ];
 
-const awards = (name: string, { won, nominated, ceremonies }: Body<"awards">): Snippet => {
+/** `honours` is how many honours the Brands and honours page lists: with the
+ *  wins, where the words still fit, they make the awards and honours in all
+ *  (Paul, 30 Dec 2026). Brand deals aren't among them. */
+const awards = (name: string, { won, nominated, ceremonies }: Body<"awards">, honours: number): Snippet => {
   const across = `across ${counted(ceremonies.length, "ceremony", "ceremonies")}`;
   if (won === 0) {
     const open = `${name} has been nominated for ${counted(nominated, "award", "awards")} ${across} and has yet to win one`;
@@ -152,12 +155,18 @@ const awards = (name: string, { won, nominated, ceremonies }: Body<"awards">): S
   // The comma before "across": the ceremonies are the ones behind the wins too.
   const rest = nominated > 0 ? `, with ${counted(nominated, "more nomination", "more nominations")}, ${across}` : `, ${across}`;
   const wins = `${counted(won, "Win", "Wins")} in Total`;
+  const inAll = `, and has ${counted(honours, "honour", "honours")}: ${counted(won + honours, "award or honour", "awards and honours")} in all.`;
   return {
     title: titled(
       ...when(nominated > 0, `${name} Awards — ${wins}, ${counted(nominated, "More Nomination", "More Nominations")}`, `${name} Awards & Nominations — ${wins}`),
       `${name} Awards — ${wins}`,
     ),
-    description: described(...when(names, all ? `${open}: ${names}${rest}.` : `${open}, ${names} among them${rest}.`), `${open}${rest}, ${won + nominated === 1 ? "" : "each "}listed by ceremony and year.`, `${open}${rest}.`),
+    description: described(
+      ...when(honours > 0, ...when(names, all ? `${name} has won ${names}${inAll}` : `${name} has won ${counted(won, "award", "awards")}, ${names} among them${inAll}`), `${open}${rest}${inAll}`),
+      ...when(names, all ? `${open}: ${names}${rest}.` : `${open}, ${names} among them${rest}.`),
+      `${open}${rest}, ${won + nominated === 1 ? "" : "each "}listed by ceremony and year.`,
+      `${open}${rest}.`,
+    ),
   };
 };
 
@@ -304,7 +313,7 @@ export function careerSnippets(name: string, b: CareerBodies, c: Pick<Career, "a
     "biggest-shows": b["biggest-shows"] && biggestShows(name, b["biggest-shows"]),
     places: b.places && places(name, b.places),
     festivals: b.festivals && festivals(name, b.festivals),
-    awards: b.awards && awards(name, b.awards),
+    awards: b.awards && awards(name, b.awards, b["brands-honours"]?.honours.length ?? 0),
     firsts: b.firsts && firsts(name, b.firsts),
     albums: b.albums && albums(name, b.albums, studio),
     collaborations: b.collaborations && collaborations(name, b.collaborations),

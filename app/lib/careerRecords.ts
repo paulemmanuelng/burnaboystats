@@ -89,6 +89,16 @@ export function careerTotals(c: Career) {
   };
 }
 
+/** The awards an artist has won and the honours they have been given, and the
+ *  two together, each counted once as the Career page lists it: the wins on
+ *  Awards, the honours under Brands and honours. Nominations and brand deals
+ *  aren't among them (Paul, 30 Dec 2026: "a total of his awards and honors"). */
+export function awardsAndHonours(c: Career): { won: number; honours: number; total: number } {
+  const won = careerTotals(c).awardsWon;
+  const honours = c.honours?.length ?? 0;
+  return { won, honours, total: won + honours };
+}
+
 /** The rows of the timeline: the moments no other list holds, every first and
  *  record, and each album's release (but for one a first already tells, the
  *  same day and the same title). */

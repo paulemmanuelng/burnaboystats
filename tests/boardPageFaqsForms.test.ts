@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { AFROBEATS_LAST_CHART_SWEEP } from "../app/data/afrobeats";
+import type { Career } from "../app/data/careers";
 import { liveBoardFromSnapshot, type LiveBoard } from "../app/data/liveBoards";
 import { boardPageFaqs, chartsPageFaqs, liveCountryInSentence, livePageFaqs } from "../app/lib/boardFeeds/pageFaqs";
 import { boardArtists, longDay, type BoardArtist } from "../app/lib/boardFeeds/shared";
@@ -17,6 +18,13 @@ import type { HubRow } from "../app/lib/hubTable";
  */
 
 const NAME = "ODUMODUBLVCK";
+
+/** The made-up artists' Career pages, by slug ("artist-1"), for the awards question: every other slug is read as it is. */
+const MADE_UP = vi.hoisted(() => new Map<string, unknown>());
+vi.mock("../app/data/careers", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../app/data/careers")>();
+  return { ...real, careerFor: (slug: string) => (MADE_UP.get(slug) as Career | undefined) ?? real.careerFor(slug) };
+});
 
 // ── The Board ───────────────────────────────────────────────────────────────
 
@@ -68,6 +76,55 @@ describe("the Board's answers, in every form", () => {
     expect(upToCadence(without(3, 4).withoutBillboard)).toBe("Artist 2, with 4 No. 1s on official charts, of the 2 artists on the Afrobeats Board. Next is Artist 1 (3).");
     expect(without(3, 4).all).toMatch(/^Artist 1, with 5 No\. 1s /);
     expect(without(0, 0).withoutBillboard).toBe("");
+  });
+
+  describe("the most awarded (Paul, 30 Dec 2026: \"a number like the most awarded ... that tallies for awards and honors\")", () => {
+    const SOURCE = ["A source", "https://example.com/"] as const;
+    /** A made-up Career page: wins and nominations that didn't win at one ceremony, honours and deals. */
+    const careerOf = (slug: string, [won, honours, deals = 0, lost = 0]: readonly number[]): Career => ({
+      slug,
+      readOn: "2026-12-29",
+      shows: [],
+      biggest: [],
+      awardSources: {},
+      firsts: [],
+      awards: [{ ceremony: "Made-up Awards", results: Array.from({ length: won + lost }, (_, i) => ({ year: 2020, category: `Category ${i + 1}`, won: i < won, from: [] })) }],
+      honours: Array.from({ length: honours }, (_, i) => ({ date: "2020", claim: `Honour ${i + 1}`, source: SOURCE })),
+      deals: Array.from({ length: deals }, (_, i) => ({ date: "2020", claim: `Deal ${i + 1}`, source: SOURCE })),
+    });
+    /** The Board's answer for made-up artists with these wins, honours, deals and nominations that didn't win, up to its last sentence, which is checked once. */
+    const awarded = (...artists: (readonly number[])[]) => {
+      MADE_UP.clear();
+      artists.forEach((figures, i) => MADE_UP.set(`artist-${i + 1}`, careerOf(`artist-${i + 1}`, figures)));
+      const rows = boardOf(artists.map((_, i) => ({ certs: 10 - i, countries: 2, no1s: 1 })));
+      const faq = boardPageFaqs({ all: rows, withoutBillboard: rows }).find((f) => f.q === "Who is the most awarded Afrobeats artist?");
+      MADE_UP.clear();
+      if (faq === undefined) return undefined;
+      expect(faq.a.withoutBillboard).toBe(faq.a.all);
+      const [lead, rule] = faq.a.all.split(" Every award ");
+      expect(rule).toBe("an artist has won and every honour they have been given counts once, as their Career page lists them; nominations and brand deals are left out.");
+      return lead;
+    };
+
+    it("names everyone level at the top, each with their own split, and nobody first alone; the deals would have put one ahead", () => {
+      expect(awarded([5, 4, 10], [6, 3], [2, 2, 1, 30])).toBe(
+        "Artist 1 (5 wins and 4 honours) and Artist 2 (6 wins and 3 honours), with 9 awards and honours each, of the 3 artists on the Afrobeats Board. Next is Artist 3 (4).",
+      );
+      expect(awarded([5, 4], [6, 3], [9, 0])).toBe(
+        "Artist 1 (5 wins and 4 honours), Artist 2 (6 wins and 3 honours) and Artist 3 (9 wins and no honours), with 9 awards and honours each, of the 3 artists on the Afrobeats Board.",
+      );
+    });
+
+    it("one who leads has the split after the total: honours count as much as wins, and nominations count in none of it", () => {
+      expect(awarded([1, 0, 0, 50], [0, 2])).toBe("Artist 2, with 2 awards and honours (no wins and 2 honours), of the 2 artists on the Afrobeats Board. Next is Artist 1 (1).");
+      expect(awarded([176, 61, 17, 429], [117, 56, 33])).toBe("Artist 1, with 237 awards and honours (176 wins and 61 honours), of the 2 artists on the Afrobeats Board. Next is Artist 2 (173).");
+    });
+
+    it("says one of a thing as one, leaves out who has none, and asks nothing when nobody has an award or an honour", () => {
+      expect(awarded([1, 0], [0, 0, 4, 3])).toBe("Artist 1, with 1 award or honour (1 win and no honours), of the 2 artists on the Afrobeats Board.");
+      expect(awarded([0, 1], [0, 0])).toBe("Artist 1, with 1 award or honour (no wins and 1 honour), of the 2 artists on the Afrobeats Board.");
+      expect(awarded([0, 0, 6, 9], [0, 0])).toBeUndefined();
+    });
   });
 });
 
