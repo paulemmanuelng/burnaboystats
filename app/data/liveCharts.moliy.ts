@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-30";
+  export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-30T21:35Z";
+  export const liveChartsBuiltAt = "2026-12-31T07:27Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -150,8 +150,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 104,
-            "movement": -20
+            "position": 116,
+            "movement": -22
           }
         ]
       }
@@ -170,8 +170,8 @@
           {
             "country": "VE",
             "name": "Venezuela",
-            "position": 17,
-            "movement": -1
+            "position": 19,
+            "movement": -3
           }
         ]
       }
@@ -190,9 +190,8 @@
           {
             "country": "PT",
             "name": "Portugal",
-            "position": 36,
-            "movement": null,
-            "status": "new"
+            "position": 71,
+            "movement": -44
           }
         ]
       }
