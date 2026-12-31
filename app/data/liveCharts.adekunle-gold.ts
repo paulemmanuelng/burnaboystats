@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T07:27Z";
+  export const liveChartsBuiltAt = "2026-12-31T19:56Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","iTunes"];
@@ -88,14 +88,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 91,
-            "movement": 2
+            "position": 90,
+            "movement": 1
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 138,
-            "movement": 0
+            "position": 145,
+            "movement": -7
           }
         ]
       },
@@ -124,16 +124,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 58,
-            "movement": 0
-          },
-          {
             "country": "KE",
             "name": "Kenya",
-            "position": 60,
-            "movement": 0
+            "position": 44,
+            "movement": 16
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 61,
+            "movement": -3
           },
           {
             "country": "SL",
@@ -144,8 +144,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 151,
-            "movement": 0
+            "position": 161,
+            "movement": -10
           }
         ]
       },
@@ -156,7 +156,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 77,
+            "position": 180,
             "movement": null,
             "status": "new"
           }
@@ -175,28 +175,23 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "LC",
+            "name": "St. Lucia",
+            "position": 21,
+            "movement": null,
+            "status": "new"
+          },
+          {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 69,
-            "movement": -30
+            "position": 40,
+            "movement": 41
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 104,
-            "movement": 0
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 126,
-            "movement": 0
-          },
-          {
-            "country": "KW",
-            "name": "Kuwait",
-            "position": 185,
-            "movement": 0
+            "position": 128,
+            "movement": -24
           }
         ]
       }
@@ -206,38 +201,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/0c0246810b0600a5ded873645d975b48/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Fast Fast",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 97,
-            "movement": 0
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 155,
-            "movement": -143
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Afro Pop, Vol. 1",
     "platforms": [
       {
@@ -245,16 +208,23 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "TD",
+            "name": "Chad",
+            "position": 137,
+            "movement": null,
+            "status": "new"
+          },
+          {
             "country": "UG",
             "name": "Uganda",
-            "position": 132,
-            "movement": 0
+            "position": 153,
+            "movement": -21
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 173,
-            "movement": 0
+            "position": 172,
+            "movement": 1
           }
         ]
       }
@@ -262,6 +232,72 @@
     "kind": "album",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "PAMI",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 80,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 191,
+            "movement": -14
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Catch Me If You Can",
+    "platforms": [
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 158,
+            "movement": 6
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 124,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/66950eb4396b58d078631f2e15173895/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "High",
@@ -284,6 +320,26 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/05ba3ed47b0af042f38e49cb3789ec7c/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Fast Fast",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 95,
+            "movement": 2
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Toxic",
     "platforms": [
       {
@@ -293,8 +349,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 143,
-            "movement": 0
+            "position": 166,
+            "movement": -23
           }
         ]
       }
@@ -313,8 +369,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 68,
-            "movement": -22
+            "position": 88,
+            "movement": -40
           }
         ]
       }
@@ -333,8 +389,8 @@
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 56,
-            "movement": -38
+            "position": 58,
+            "movement": -25
           }
         ]
       }
@@ -342,26 +398,6 @@
     "kind": "song",
     "firstSeen": "2026-12-28",
     "cover": "https://cdn-images.dzcdn.net/images/cover/01426cbb4f0a651665ea7d8ac6c9d613/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "PAMI",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 177,
-            "movement": -13
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tequila Ever After",
@@ -384,26 +420,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e86ab7166b57a8cdbf56258f4a2c8ecb/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Catch Me If You Can",
-    "platforms": [
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 158,
-            "movement": 6
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/66950eb4396b58d078631f2e15173895/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Gold",
     "platforms": [
       {
@@ -413,8 +429,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 138,
-            "movement": 0
+            "position": 180,
+            "movement": -42
           }
         ]
       }

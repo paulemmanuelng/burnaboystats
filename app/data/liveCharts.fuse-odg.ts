@@ -48,43 +48,23 @@
   export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T07:47Z";
+  export const liveChartsBuiltAt = "2026-12-31T19:56Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Shazam"];
   
   export const liveCharts: LiveRelease[] = [
-  {
-    "title": "Antenna",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 88,
-            "movement": -15
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02b7d0e3f8553ef062175245e1"
-  },
   {
     "title": "Azonto",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "AE",
-            "name": "United Arab Emirates",
-            "position": 92,
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 118,
             "movement": null,
             "status": "new"
           }
@@ -96,23 +76,45 @@
     "cover": "https://i.scdn.co/image/ab67616d00001e020abd264babce6a1f2fe9ca09"
   },
   {
-    "title": "Antenna - EP",
+    "title": "Antenna",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 104,
+            "movement": -16
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02b7d0e3f8553ef062175245e1"
+  },
+  {
+    "title": "T.I.N.A.",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 29,
-            "movement": 0
+            "country": "FM",
+            "name": "Micronesia",
+            "position": 52,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "album",
-    "firstSeen": "2026-12-31"
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/88b56605543ec7fc7e1979f40563a82d/500x500-000000-80-0-0.jpg"
   }
 ];
   

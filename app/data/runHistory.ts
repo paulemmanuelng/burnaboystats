@@ -2289,6 +2289,18 @@
   {
     "date": "2026-12-31",
     "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 68
+  },
+  {
+    "date": "2026-12-31",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 194
+  },
+  {
+    "date": "2026-12-31",
+    "release": "Dai Dai",
     "platform": "Spotify",
     "position": 85
   },
@@ -2296,7 +2308,7 @@
     "date": "2026-12-31",
     "release": "Korin",
     "platform": "Shazam",
-    "position": 166
+    "position": 198
   }
 ];
   

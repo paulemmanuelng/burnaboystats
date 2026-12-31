@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T07:27Z";
+  export const liveChartsBuiltAt = "2026-12-31T19:55Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -57,66 +57,6 @@
   {
     "title": "Sugar Daddy",
     "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 14,
-            "movement": 0
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 30,
-            "movement": 0
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 31,
-            "movement": 0
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 86,
-            "movement": 0
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 122,
-            "movement": 0
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 130,
-            "movement": 0
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 134,
-            "movement": 0
-          },
-          {
-            "country": "MW",
-            "name": "Malawi",
-            "position": 166,
-            "movement": 0
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 185,
-            "movement": 0
-          }
-        ]
-      },
       {
         "platform": "Shazam",
         "numberOnes": 0,
@@ -130,50 +70,99 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 6,
-            "movement": 1
+            "position": 7,
+            "movement": -1
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 25,
-            "movement": -3
+            "position": 27,
+            "movement": -2
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 41,
-            "movement": -5
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 42,
-            "movement": -5
+            "position": 43,
+            "movement": -2
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 42,
-            "movement": -2
+            "position": 43,
+            "movement": -1
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 49,
+            "movement": -7
           },
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 64,
+            "position": 72,
             "movement": -8
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 154,
-            "movement": -19
+            "position": 161,
+            "movement": -7
           },
           {
             "country": "WW",
             "name": "Worldwide",
-            "position": 167,
+            "position": 185,
             "movement": -18
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 25,
+            "movement": -11
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 30,
+            "movement": 0
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 32,
+            "movement": -1
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 121,
+            "movement": -35
+          },
+          {
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 122,
+            "movement": 8
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 132,
+            "movement": -10
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 140,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -204,32 +193,20 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 25,
-            "movement": 0
+            "position": 26,
+            "movement": -1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 37,
-            "movement": 0
+            "position": 47,
+            "movement": -10
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 73,
-            "movement": 0
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 188,
-            "movement": 0
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 194,
-            "movement": 0
+            "position": 69,
+            "movement": 4
           }
         ]
       },
@@ -240,14 +217,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 22,
-            "movement": -1
+            "position": 24,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 30,
-            "movement": -3
+            "position": 32,
+            "movement": -2
           }
         ]
       },
@@ -290,8 +267,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 116,
-            "movement": -22
+            "position": 120,
+            "movement": -16
           }
         ]
       }
@@ -336,8 +313,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 78,
-            "movement": 0
+            "position": 58,
+            "movement": 20
           }
         ]
       }
@@ -347,25 +324,25 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/ef1cb84fc7b70a390d80af20768cf065/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Skin Tight",
+    "title": "See What We've Done",
     "platforms": [
       {
-        "platform": "iTunes",
+        "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 59,
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 128,
             "movement": null,
             "status": "new"
           }
         ]
       }
     ],
-    "kind": "song",
+    "kind": "album",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/698e8ebd2b3b96bc6d304c16626b866d/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/63e4c55f3f9e8fadec4a70a2fe1c1884/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Nobody",
@@ -377,8 +354,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 97,
-            "movement": 0
+            "position": 103,
+            "movement": -6
           }
         ]
       }
@@ -386,6 +363,27 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/59a498af24f3c891fc8f7ad586e0b210/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Skin Tight",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 162,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/698e8ebd2b3b96bc6d304c16626b866d/500x500-000000-80-0-0.jpg"
   }
 ];
   

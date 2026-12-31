@@ -48,10 +48,10 @@
   export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T07:47Z";
+  export const liveChartsBuiltAt = "2026-12-31T19:56Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
   {
@@ -62,24 +62,31 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "AG",
+            "name": "Antigua and Barbuda",
+            "position": 20,
+            "movement": -1
+          },
+          {
             "country": "LT",
             "name": "Lithuania",
-            "position": 6,
+            "position": 40,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CZ",
+            "name": "Czech Republic",
+            "position": 54,
             "movement": null,
             "status": "new"
           },
           {
             "country": "EE",
             "name": "Estonia",
-            "position": 12,
+            "position": 65,
             "movement": null,
             "status": "new"
-          },
-          {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 20,
-            "movement": -1
           }
         ]
       }
@@ -98,14 +105,14 @@
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 73,
+            "position": 74,
             "movement": -1
           },
           {
             "country": "MZ",
             "name": "Mozambique",
-            "position": 191,
-            "movement": 2
+            "position": 190,
+            "movement": 1
           }
         ]
       },
@@ -116,14 +123,15 @@
           {
             "country": "NA",
             "name": "Namibia",
-            "position": 12,
-            "movement": -8
+            "position": 26,
+            "movement": -16
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31"
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e96aeaaa2dd5468d555ac9020ce5865d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Ngishutheni",
@@ -135,52 +143,21 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 141,
+            "position": 143,
             "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 185,
-            "movement": 4
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SC",
-            "name": "Seychelles",
-            "position": 197,
-            "movement": 0
+            "position": 193,
+            "movement": -8
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31"
-  },
-  {
-    "title": "Jerusalema",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 127,
-            "movement": 0
-          }
-        ]
-      }
-    ],
-    "kind": "album",
     "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e025206b258d1a6f0689577fe58"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/26286e5959b28618552f901c9a024325/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tsiri Tsiri",
@@ -192,14 +169,15 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 66,
-            "movement": 6
+            "position": 59,
+            "movement": 7
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31"
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/8d4d406b9c61c34d6344ab8e6258ba07/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Ngiyamthanda",
@@ -218,7 +196,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31"
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a25a261bbf9aa8eef230d9e3a7c0ccc6/500x500-000000-80-0-0.jpg"
   }
 ];
   

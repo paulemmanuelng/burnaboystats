@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2026-12-31";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T07:27Z";
+  export const liveChartsBuiltAt = "2026-12-31T19:55Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -64,32 +64,20 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 25,
-            "movement": 0
+            "position": 26,
+            "movement": -1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 37,
-            "movement": 0
+            "position": 47,
+            "movement": -10
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 73,
-            "movement": 0
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 188,
-            "movement": 0
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 194,
-            "movement": 0
+            "position": 69,
+            "movement": 4
           }
         ]
       },
@@ -100,14 +88,14 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 22,
-            "movement": -1
+            "position": 24,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 30,
-            "movement": -3
+            "position": 32,
+            "movement": -2
           }
         ]
       },
@@ -150,8 +138,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 116,
-            "movement": -22
+            "position": 120,
+            "movement": -16
           }
         ]
       }
@@ -161,8 +149,28 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Shake It To The Max",
+    "title": "SHAKE IT TO THE MAX",
     "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 112,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "BZ",
+            "name": "Belize",
+            "position": 150,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
       {
         "platform": "iTunes",
         "numberOnes": 0,
@@ -171,18 +179,38 @@
             "country": "VE",
             "name": "Venezuela",
             "position": 19,
-            "movement": -3
+            "movement": -2
+          },
+          {
+            "country": "CO",
+            "name": "Colombia",
+            "position": 109,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-29",
+    "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "BADDIES <3 MOLIY",
     "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 16,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
       {
         "platform": "iTunes",
         "numberOnes": 0,
@@ -190,8 +218,8 @@
           {
             "country": "PT",
             "name": "Portugal",
-            "position": 71,
-            "movement": -44
+            "position": 97,
+            "movement": -61
           }
         ]
       }
