@@ -131,6 +131,28 @@ const EXTRA_COVERS: Record<string, string> = {
   // Be Honest — Jorja Smith ft. Burna Boy. Deezer only licenses karaoke
   // covers of it, so this one comes from the iTunes catalogue instead.
   "be honest": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/17/8d/a1/178da1a7-0ad5-145b-31fb-9a4c150b4a4a/194491116361.jpg/100x100bb.jpg",
+
+  // Added 31 Dec 2026: five of the seven boards' releases without art, which
+  // left the artwork floor at 39 of 46 and stopped the stats bot.
+  // 20 10 20 — his own single (29 Oct 2020), on no album we hold. Deezer
+  // track 1124029852; Burna Boy is its main artist.
+  "20 10 20": "https://cdn-images.dzcdn.net/images/cover/aaa61aa16f66b313cd8c3840e5e55d2d/100x100-000000-80-0-0.jpg",
+  // Gwarn — Juls feat. Burna Boy, the single (20 Oct 2017). Deezer track
+  // 418458192, contributors name Burna Boy.
+  gwarn: "https://cdn-images.dzcdn.net/images/cover/172d2199788fc14b04bd23b155243ded/100x100-000000-80-0-0.jpg",
+  // Korin and Aza mi — Seyi Vibez feat. Burna Boy, both first released on
+  // "SWAGUU (DELUXE)" (17 Dec 2026), not on September's "SWAGUU". Deezer
+  // tracks 4451861141 and 4451861151, contributors name Burna Boy.
+  korin: "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/100x100-000000-80-0-0.jpg",
+  "aza mi": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/100x100-000000-80-0-0.jpg",
+  // Akpan Akpari — Seyi Vibez. Burna Boy is credited only on the remix (Deezer
+  // track 4451861161), so that is the version on his boards; it first came out
+  // on "SWAGUU (DELUXE)" (17 Dec 2026). The original on "SWAGUU" (Sep 2026)
+  // credits Seyi Vibez alone and has different art.
+  "akpan akpari": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/100x100-000000-80-0-0.jpg",
+  // Not added: "Apple Music Live" and "Apple Music Live: Burna Boy", an Apple
+  // Music exclusive. Deezer does not carry it, and itunes.apple.com's robots
+  // rules close its search to automated reads, so both keep the monogram.
 };
 
 // Not every album row carries art, so drop the empties rather than mapping a
