@@ -158,9 +158,14 @@ describe("Africa's Biggest: the feed around the three", () => {
     expect(d.groups.at(-1)!.boards.slice(0, 2).map((b) => b.id)).toEqual(["most-grammy-wins", "most-bet-wins"]);
   });
 
-  it("is last read on 30 Dec 2026", () => {
-    expect(d.figures.lastRead).toEqual(READ_30_DEC);
-    expect(body.dataAsOf).toBe("2026-12-30");
+  it("is last read no earlier than the three boards' 30 Dec 2026 reading, and dated by that read", () => {
+    // lastRead is the latest read across every board in the feed, the live ones
+    // included, and the stats bot re-reads those several times a day. Pinned to
+    // 30 Dec, this stopped the bot's 31 Dec refresh at its verify step, so no
+    // live figure could be published. The three boards keep their own 30 Dec
+    // reads, checked above.
+    expect(d.figures.lastRead.iso >= READ_30_DEC.iso).toBe(true);
+    expect(body.dataAsOf).toBe(d.figures.lastRead.iso);
   });
 
   it("adds a measure for each, and the ties keep the Grammys and BET out of the answer", () => {
