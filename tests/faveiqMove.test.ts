@@ -82,11 +82,12 @@ describe("launch day: every moved address answers one 308 to its FaveIQ twin", (
   // join, with three pages each and 110 pairs, five of them Burna Boy's. 418
   // since 27 Dec 2026: Burna Boy's 24 pairs and his 12 pages join, three of
   // them at the addresses his three FaveIQ pages had here.
-  it("covers the whole moved section: 410 FaveIQ pages, less the new box-office page, and Burna Boy's 12 pages for his three", () => {
-    expect(burnaPairs.length).toBe(24);
-    expect(otherPairs.length).toBe(276);
+  it("covers the whole moved section: 528 FaveIQ pages, less the new box-office page, and Burna Boy's 12 pages for his three", () => {
+    // 24 and 276 until 31 Dec 2026, when four artists joined: 28 of Burna Boy's and 378 others.
+    expect(burnaPairs.length).toBe(28);
+    expect(otherPairs.length).toBe(378);
     expect(new Set(MOVED.map(([from]) => from)).size).toBe(MOVED.length);
-    expect(MOVED.length).toBe(410 - 1 - 3 + 12);
+    expect(MOVED.length).toBe(528 - 1 - 3 + 12);
     // The list here is typed from the brief; faveiqMove.ts's is the same, page for page.
     expect(Object.entries(BURNA_MOVED).map(([from, page]) => [from, `${FAVEIQ}${page}`])).toEqual(BURNA_PAGES);
   });

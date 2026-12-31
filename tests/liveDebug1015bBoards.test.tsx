@@ -86,7 +86,7 @@ describe("cb-1: Burna Boy's half of the board names the day his registers were r
     expect(llms).not.toContain("Re-read at each register sweep");
     const api = (await afrobeatsApi().json()) as { description: string };
     expect(api.description).toContain(
-      `Re-read at each register sweep, the last full one on ${sweep}; the five who joined since, on 23 December 2026; Burna Boy's registers were last verified ${verified}.`,
+      `Re-read at each register sweep, the last full one on ${sweep}; the five who joined since, on 23 December 2026, and the four on 31 December 2026; Burna Boy's registers were last verified ${verified}.`,
     );
     expect(llms).not.toMatch(DAILY);
     expect(api.description).not.toMatch(DAILY);

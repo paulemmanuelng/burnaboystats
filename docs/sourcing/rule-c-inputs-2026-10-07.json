@@ -36,7 +36,11 @@
   "moliy": "MOLIY",
   "amaarae": "Amaarae",
   "odumodublvck": "ODUMODUBLVCK",
-  "adekunle-gold": "Adekunle Gold"
+  "adekunle-gold": "Adekunle Gold",
+  "fuse-odg": "Fuse ODG",
+  "libianca": "Libianca",
+  "fally-ipupa": "Fally Ipupa",
+  "master-kg": "Master KG"
  },
  "burna": {
   "Dai Dai": {
@@ -4857,6 +4861,94 @@
    "Wrong Person": {
     "spotifyId": "0upnuatnbGnFV7HJgCm9Xj",
     "spotifyTitle": "Wrong Person (with ODUMODUBLVCK)",
+    "firstListed": true
+   }
+  },
+  "fuse-odg": {
+   "Light It Up (Remix)": {
+    "spotifyId": "24Hjv1QIJBj9LYQrYNUNLA",
+    "spotifyTitle": "Light It Up",
+    "firstListed": false
+   },
+   "Antenna": {
+    "spotifyId": "0jiZED4VX17hkCm2cxESjS",
+    "spotifyTitle": "Antenna - UK Radio Edit",
+    "firstListed": true
+   },
+   "Million Pound Girl (Badder Than Bad)": {
+    "spotifyId": "5nJpaL9p7rUnhQiKZZW7BP",
+    "spotifyTitle": "Million Pound Girl (Badder Than Bad)",
+    "firstListed": true
+   },
+   "Dangerous Love": {
+    "spotifyId": "3dOBB8XZNu8aqi7JstoRZO",
+    "spotifyTitle": "Dangerous Love",
+    "firstListed": true
+   },
+   "Azonto": {
+    "spotifyId": "1TeIFb2AIbExCZjInMxGha",
+    "spotifyTitle": "Azonto",
+    "firstListed": true
+   },
+   "Feels Like Home": {
+    "spotifyId": "4yHVo5lHP9Xqd7s1Ya9BzD",
+    "spotifyTitle": "Feels Like Home (feat. Kent Jones)",
+    "firstListed": false
+   },
+   "T.I.N.A.": {
+    "spotifyId": "6Ab7dnwEGmFIq7GkDIybRU",
+    "spotifyTitle": "T.I.N.A. - Radio Edit",
+    "firstListed": true
+   }
+  },
+  "libianca": {
+   "People": {
+    "spotifyId": "04NwBTRdUT5kxXgrZKK43h",
+    "spotifyTitle": "People",
+    "firstListed": true
+   }
+  },
+  "fally-ipupa": {
+   "À Kinshasa": {
+    "spotifyId": "7bLy8fxBMroDuV0zxwGSn6",
+    "spotifyTitle": "À Kinshasa (feat. Fally Ipupa)",
+    "firstListed": false
+   },
+   "Bad Boy": {
+    "spotifyId": "4FwHUD2B60DxYyhEBhhcWW",
+    "spotifyTitle": "Bad Boy (feat. Aya Nakamura)",
+    "firstListed": true
+   },
+   "Kiname": {
+    "spotifyId": "1kpzM8bWfo95RetLvMlOAk",
+    "spotifyTitle": "Kiname (feat. Booba)",
+    "firstListed": true
+   },
+   "Trouvez-la moi": {
+    "spotifyId": "4GCwwGStDEIQQWqUigg4Sa",
+    "spotifyTitle": "Trouvez-la moi",
+    "firstListed": false
+   },
+   "FAIS ÇA BIEN": {
+    "spotifyId": "2NCv6Jq8oNoWPSFL2jY25U",
+    "spotifyTitle": "FAIS ÇA BIEN",
+    "firstListed": false
+   },
+   "Likolo": {
+    "spotifyId": "7kGG67A0QDHqcrhLFvvOZX",
+    "spotifyTitle": "Likolo (feat. Ninho)",
+    "firstListed": true
+   },
+   "S U I S - M O I": {
+    "spotifyId": "6uIBMe0nBcqNREnJtljZe8",
+    "spotifyTitle": "S U I S - M O I",
+    "firstListed": false
+   }
+  },
+  "master-kg": {
+   "Jerusalema": {
+    "spotifyId": "1FwdSer9A8vAi4BV3MJutu",
+    "spotifyTitle": "Jerusalema (feat. Nomcebo Zikode)",
     "firstListed": true
    }
   }

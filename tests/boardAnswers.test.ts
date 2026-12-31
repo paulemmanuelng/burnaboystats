@@ -38,7 +38,7 @@ const madeUp = (songs: Readonly<Record<string, BoardArtist["releases"][number]["
 
 describe("the artist pages' answers stand alone", () => {
   it("covers the whole board", () => {
-    expect(boardArtists).toHaveLength(25);
+    expect(boardArtists).toHaveLength(29); // 25 until the four of 31 Dec 2026
     for (const a of boardArtists) expect(feeds.get(a.slug)!.length, a.name).toBeGreaterThanOrEqual(4);
   });
 

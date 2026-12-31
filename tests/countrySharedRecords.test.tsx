@@ -129,7 +129,8 @@ describe("South Africa counts each plaque once", () => {
     const t = text(await html({ mode: "country", country: "south-africa" }));
     expect(t).toContain("2,930,000");
     expect(t).not.toContain("2,850,000");
-    expect(t).toContain("8 of 25 artists certified · 42 of 42 certs counted 3 records shared by two or more artists, counted once");
+    // 8 of 29 since 31 Dec 2026: four artists joined, none with a plaque here.
+    expect(t).toContain("8 of 29 artists certified · 42 of 42 certs counted 3 records shared by two or more artists, counted once");
     // Its own line, never a "·"-led run-on (it wrapped that way at 1440).
     expect(t).not.toContain("· 3 records shared");
     expect(t).toContain("Shared records");
@@ -152,7 +153,7 @@ describe("South Africa counts each plaque once", () => {
     // Each holder's line still prints its own figure.
     for (const l of za.lines) expect(t, l.artist.name).toContain(l.units.toLocaleString("en-US"));
     const copy = countryCopy(za);
-    expect(copy.description).toContain("8 of the Board's 25 Afrobeats artists hold 42 certifications in South Africa, at least 2,930,000 certified units.");
+    expect(copy.description).toContain("8 of the Board's 29 Afrobeats artists hold 42 certifications in South Africa, at least 2,930,000 certified units.");
     expect(copy.sub).toBe("8 artists · 42 plaques · at least 2,930,000 units");
   });
 
@@ -467,22 +468,73 @@ describe("every board: one record, counted once — and only one", () => {
       DK: single("DK", "Gold"),
       UK: single("UK", "Platinum", { x: 2 }) + 2 * single("UK", "Platinum") + 3 * bpiSilverSingle,
     };
+    // 31 Dec 2026: four artists join (Fuse ODG, Libianca, Fally Ipupa, Master KG).
+    // Master KG's "Jerusalema" is Burna Boy's "Jerusalema (Remix)", the same plaque
+    // at the same level, in France, Italy, Belgium, Germany, Portugal and Austria:
+    // Austria, Belgium, Germany and Italy join here with their first shared record,
+    // France and Portugal gain one, and each counts once in the units and twice in
+    // the lines. Libianca's "People" Gold in Nigeria is Ayra Starr's and Omah Lay's
+    // one TurnTable plaque, shared already: the lines move and nothing else. Every
+    // other plaque of the four is a record no other artist holds, so lines and units
+    // move alike.
+    const plat = (c: string, x = 1) => single(c, "Platinum", x > 1 ? { x } : {});
+    const four = {
+      // Libianca's "People" Platinum.
+      CA: plat("CA"),
+      // Libianca's "People" 2× Platinum.
+      CH: plat("CH", 2),
+      // Fuse ODG's "Light It Up (Remix)" 3× Platinum; Libianca's "People" and Master KG's "Jerusalema" Platinum.
+      DK: plat("DK", 3) + 2 * plat("DK"),
+      // Libianca's "People" 4× Platinum and Master KG's "Jerusalema" Platinum.
+      NZ: plat("NZ", 4) + plat("NZ"),
+      // Libianca's "People" Platinum and Master KG's "Jerusalema" Diamond.
+      PL: plat("PL") + unitsForCert({ c: "PL", level: "Diamond" }, "single").units!,
+      // Fuse ODG's "Antenna", "Million Pound Girl (Badder Than Bad)" and "Dangerous Love"
+      // Platinum, "Azonto", "Feels Like Home" and "T.I.N.A." Silver and "T.I.N.A. (album)"
+      // Gold; Libianca's "People" 2× Platinum; Master KG's "Jerusalema" Platinum.
+      UK: 3 * plat("UK") + 3 * bpiSilverSingle + unitsForCert({ c: "UK", level: "Gold" }, "album").units! + plat("UK", 2) + plat("UK"),
+      // Fuse ODG's "Light It Up (Remix)" 2× Platinum, Libianca's "People" Platinum and
+      // Master KG's "Jerusalema" Gold.
+      US: 2 * riaaPlatinum + riaaPlatinum + single("US", "Gold"),
+    };
+    // France: Fally Ipupa's nine ("À Kinshasa" Diamant, "Bad Boy" and "Trouvez-la
+    // moi" Platine, four Or singles and two Or albums), Libianca's "People" Diamant,
+    // Master KG's "Jerusalema (album)" Or, and his "Jerusalema" Diamant, the plaque
+    // Burna Boy's line holds. Each of the three new lines holds one Diamond and loses
+    // its third to its own floor. The units, floored once over the board, gain one
+    // more: the two new Diamonds' thirds and the two thirds the board's figure had
+    // already lost make a whole unit.
+    const snepPlatinumSingle = unitsForCert({ c: "FR", level: "Platinum" }, "single").units!;
+    const snepGoldAlbum = unitsForCert({ c: "FR", level: "Gold" }, "album").units!;
+    const frFour = 2 * snepPlatinumSingle + 4 * snepGoldSingle! + 3 * snepGoldAlbum;
     expect(changed).toEqual({
-      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep + ng25.lines, units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep + ng25.lines - ng25.twice, shared: 71 + 19, plaques: 672 + 6 + 47 },
-      US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum + 2 * sadGirlz.US + alone.US, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum + sadGirlz.US + alone.US, shared: 4 + 1, plaques: 46 + 1 + 4 },
-      UK: { lines: 43_620_000 + 2 * bpiSilverSingle + 2 * sadGirlz.UK + alone.UK, units: 41_420_000 + 2 * bpiSilverSingle + sadGirlz.UK + alone.UK, shared: 8 + 1, plaques: 93 + 2 + 7 },
-      FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1 + 2 * sadGirlz.FR + alone.FR, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + sadGirlz.FR + alone.FR, shared: 1 + 1, plaques: 59 + 1 + 2 },
-      CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep + 2 * sadGirlz.CA, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep + sadGirlz.CA, shared: 4 + 1, plaques: 65 + 1 + 1 },
+      NG: { lines: 81_850_000 + ngNew + ngUp + 2 * withYouStep + nakupendaStep + ng25.lines + tcsn("Gold", "single"), units: 70_500_000 + ngNew + ngUp + withYouStep + nakupendaStep + ng25.lines - ng25.twice, shared: 71 + 19, plaques: 672 + 6 + 47 },
+      US: { lines: 76_720_000 + (15 - 11 + 1) * riaaPlatinum + 2 * sadGirlz.US + alone.US + four.US, units: 70_220_000 + (15 - 11 + 1) * riaaPlatinum + sadGirlz.US + alone.US + four.US, shared: 4 + 1, plaques: 46 + 1 + 4 + 3 },
+      UK: { lines: 43_620_000 + 2 * bpiSilverSingle + 2 * sadGirlz.UK + alone.UK + four.UK, units: 41_420_000 + 2 * bpiSilverSingle + sadGirlz.UK + alone.UK + four.UK, shared: 8 + 1, plaques: 93 + 2 + 7 + 9 },
+      FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1 + 2 * sadGirlz.FR + alone.FR + frFour + 3 * snepDiamondSingle, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + sadGirlz.FR + alone.FR + frFour + 2 * snepDiamondSingle + 1, shared: 1 + 1 + 1, plaques: 59 + 1 + 2 + 11 },
+      CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep + 2 * sadGirlz.CA + four.CA, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep + sadGirlz.CA + four.CA, shared: 4 + 1, plaques: 65 + 1 + 1 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8 + daiDaiZa, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8 + daiDaiZa, shared: 3, plaques: 36 + 2 - 1 + 4 + 1 },
-      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + 2 * sadGirlz.NZ + alone.NZ, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + sadGirlz.NZ + alone.NZ, shared: 3 + 1, plaques: 55 + 1 + 1 + 3 },
-      CH: { lines: 755_000, units: 710_000, shared: 2, plaques: 25 },
-      DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle + alone.DK, units: 1_885_000 + ifpiDkGoldSingle + alone.DK, shared: 1, plaques: 21 + 1 + 1 },
+      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + 2 * sadGirlz.NZ + alone.NZ + four.NZ, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + sadGirlz.NZ + alone.NZ + four.NZ, shared: 3 + 1, plaques: 55 + 1 + 1 + 3 + 2 },
+      CH: { lines: 755_000 + four.CH, units: 710_000 + four.CH, shared: 2, plaques: 25 + 1 },
+      DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle + alone.DK + four.DK, units: 1_885_000 + ifpiDkGoldSingle + alone.DK + four.DK, shared: 1, plaques: 21 + 1 + 1 + 3 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
       // (Audiogest's full list): + 3 Platinum steps - 2 Golds on both, plaques unchanged.
+      // PT, 31 Dec 2026: Libianca's "People" Platinum, a record no other artist holds, and
+      // Master KG's "Jerusalema" 2× Platinum, Burna Boy's plaque: + 3 Platinums on the lines, 1 on the units.
       // PT, 18 Dec 2026: + one Platinum and one Gold, CKay's two "love nwantiti" remixes in Portugal, each certified by AFP as its own product, own rows on Paul's ruling of 18 Dec 2026: on both, none shared.
-      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle, units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle, shared: 1, plaques: 27 + 3 + 3 + 2 + 1 }, // 29 Dec 2026: + Rema's "Charm" Gold (AFP's November 2026 card)
+      PT: { lines: 1_205_000 + 2 * afpPlatinumSingle + 2 * afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle + 3 * afpPlatinumSingle, units: 1_205_000 + 2 * afpPlatinumSingle + afpGoldSingle + (2 * afpGoldSingle + afpPlatinumSingle) + (3 * afpPlatinumSingle - 2 * afpGoldSingle) + (afpPlatinumSingle + afpGoldSingle) + afpGoldSingle + afpPlatinumSingle, shared: 1 + 1, plaques: 27 + 3 + 3 + 2 + 1 + 1 }, // 29 Dec 2026: + Rema's "Charm" Gold (AFP's November 2026 card)
       // Poland joins with its first shared record: "SAD GIRLZ LUV MONEY" Gold (ZPAV, 5 July 2023), read on 23 Dec 2026.
-      PL: { lines: 1_905_000 + 2 * sadGirlz.PL, units: 1_905_000 + sadGirlz.PL, shared: 1, plaques: 9 + 1 },
+      PL: { lines: 1_905_000 + 2 * sadGirlz.PL + four.PL, units: 1_905_000 + sadGirlz.PL + four.PL, shared: 1, plaques: 9 + 1 + 2 },
+      // Each joins on 31 Dec 2026 with Master KG's "Jerusalema", Burna Boy's plaque
+      // (above). Before, none had a shared record: Austria read 165,000 on 8 plaques,
+      // Belgium 420,000 on 7, Germany 4,800,000 on 9 and Italy 3,400,000 on 9.
+      // Fuse ODG's "Light It Up (Remix)" and Libianca's "People" are records no other
+      // artist holds: Gold and Gold in Austria, 2× Platinum and Platinum in Belgium;
+      // in Germany "People" Gold. In Italy the four hold only Master KG's.
+      AT: { lines: 165_000 + 3 * single("AT", "Gold"), units: 165_000 + 2 * single("AT", "Gold"), shared: 1, plaques: 8 + 2 },
+      BE: { lines: 420_000 + 5 * plat("BE"), units: 420_000 + 3 * plat("BE"), shared: 1, plaques: 7 + 2 },
+      DE: { lines: 4_800_000 + single("DE", "Gold") + plat("DE"), units: 4_800_000 + single("DE", "Gold"), shared: 1, plaques: 9 + 1 },
+      IT: { lines: 3_400_000 + plat("IT", 4), units: 3_400_000, shared: 1, plaques: 9 },
     });
   });
 });
@@ -605,12 +657,16 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // ruling) — six new Nigerian records and three upgrades (the test above).
     // 678 -> 725 and +3,812,500 on 23 Dec 2026: five artists join and six plaques are
     // added (the test above). Mr Eazi and MOLIY hold none in Nigeria.
-    expect(ng.description).toContain("23 of the Board's 25 Afrobeats artists hold 725 TurnTable certifications in Nigeria, at least 75,850,000 certified units.");
+    // 24 of 29 since 31 Dec 2026: Libianca's "People" Gold is Ayra Starr's and Omah
+    // Lay's one plaque, so she joins the count and the plaques and units hold.
+    expect(ng.description).toContain("24 of the Board's 29 Afrobeats artists hold 725 TurnTable certifications in Nigeria, at least 75,850,000 certified units.");
     // 93 -> 94 and +200,000 on 13 Nov 2026: "Sekkle Down" UK Silver (BPI); 94 -> 95
     // and +200,000 on 13 Dec 2026: "Playboy" UK Silver (Fireboy DML, BPI).
     // 95 -> 102 and +3,400,000 on 23 Dec 2026: "SAD GIRLZ LUV MONEY" Gold (Amaarae and
     // MOLIY), MOLIY's "Shake It To The Max (FLY)" and five of Mr Eazi's (the test above).
-    expect(uk.description).toContain("20 of the Board's 25 Afrobeats artists hold 102 BPI certifications in the United Kingdom, at least 45,220,000 units.");
+    // 102 -> 111 and +4,300,000 on 31 Dec 2026: seven of Fuse ODG's, Libianca's "People"
+    // 2× Platinum and Master KG's "Jerusalema" Platinum, none shared (the test above).
+    expect(uk.description).toContain("23 of the Board's 29 Afrobeats artists hold 111 BPI certifications in the United Kingdom, at least 49,520,000 units.");
     // Live, 5 Oct 2026 (curl; debug pass C-01/D-01): 675 plaques, 71,050,000.
     expect(ng.description).not.toMatch(/\b675\b|71,050,000/);
     // The UK's shipped figure (94 / 41,620,000 on 4 Oct) counted "Sungba" and
@@ -619,8 +675,8 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // 13 Dec 2026 it is 95 / 41,820,000 ("Playboy" UK Silver joined), so the
     // control is the same double count on today's records: one more plaque and
     // one more 200,000-unit Silver (96 and 42,020,000 until 23 Dec
-    // 2026, 103 and 45,420,000 since).
-    expect(uk.description).not.toMatch(/\b103\b|45,420,000/);
+    // 2026, 103 and 45,420,000 until 31 Dec 2026, 112 and 49,720,000 since).
+    expect(uk.description).not.toMatch(/\b112\b|49,720,000/);
     const hub = countryBoards().reduce((n, b) => n + b.plaques, 0);
     // 1,240 until "Dynamite" was one Nigerian record (5 Oct 2026, compareIn-01).
     // 1,241 since 7 Oct 2026: Turkey's two records, "Dai Dai" and "Water"
@@ -667,7 +723,13 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // three in New Zealand, two in France, and one each in Canada, Denmark, Greece,
     // Spain, Australia and Poland; and one of Burna Boy's, "Dai Dai" in South Africa.
     // 1,347 since 29 Dec 2026: + Rema's "Charm" in Portugal, Gold (AFP's November 2026 card).
-    expect(hub).toBe(1_276 + 47 + 22 + 1 + 1);
+    // 1,391 since 31 Dec 2026: 44 records abroad, all the four new artists': their 51
+    // plaques less seven that join a record already on a board, Master KG's
+    // "Jerusalema" in France, Italy, Belgium, Germany, Portugal and Austria (Burna
+    // Boy's "Jerusalema (Remix)") and Libianca's "People" in Nigeria (Ayra Starr's and
+    // Omah Lay's). 1,398 would count those seven twice.
+    expect(hub).toBe(1_276 + 47 + 22 + 1 + 1 + 44);
+    expect(hub).not.toBe(1_398);
     expect(hub).not.toBe(1_346);
     expect(hub).not.toBe(1_345);
     expect(hub).not.toBe(1_272);

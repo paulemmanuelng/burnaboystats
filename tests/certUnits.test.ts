@@ -219,7 +219,7 @@ describe("rule 3 — what cannot be priced is counted and named", () => {
 });
 
 describe("the Nigeria default", () => {
-  it("fires on 145 of the 300 pairs on the default view (every plaque), 155 with lead credits only", () => {
+  it("fires on 161 of the 406 pairs on the default view (every plaque), 175 with lead credits only", () => {
     // Re-measured 25 Sep 2026 by a separate script over the plaque arrays when
     // Kizz Daniel, Ruger, Oxlade and Tiwa Savage joined: they add 35 firing
     // pairs to the default view (57 → 92) and 43 with lead credits only
@@ -244,6 +244,12 @@ describe("the Nigeria default", () => {
     // Gold hold no plaque outside Nigeria, so every pair of theirs fires (92 → 145,
     // 99 → 155); Mr Eazi, MOLIY and Amaarae are certified mostly abroad and fire only
     // against an artist who is not.
+    // 31 Dec 2026: four more join (Fuse ODG, Libianca, Fally Ipupa, Master KG),
+    // measured again from the plaque arrays by a separate script; the twenty-five's
+    // own pairs do not move. None of the four is home-market and none is a blank
+    // column, so their pairs fire only against the artists with no plaque abroad:
+    // Black Sherif, Seyi Vibez, ODUMODUBLVCK and Adekunle Gold, and Tiwa Savage
+    // with features off (145 → 161, 155 → 175).
     const all = comparableArtists;
     const count = (includeFeatures: boolean) => {
       let n = 0;
@@ -252,9 +258,9 @@ describe("the Nigeria default", () => {
           if (nigeriaDefault(all[i], all[j], includeFeatures).on) n++;
       return n;
     };
-    expect(all).toHaveLength(25);
-    expect(count(false)).toBe(155);
-    expect(count(true)).toBe(145);
+    expect(all).toHaveLength(29);
+    expect(count(false)).toBe(175);
+    expect(count(true)).toBe(161);
   });
 
   // BNXN was the case until 7 Oct 2026, when Rule C made two of his
@@ -299,19 +305,33 @@ describe("the Nigeria default", () => {
       }
   });
 
-  it("the dropped third clause really is redundant", () => {
-    // "or the international union is under 6 rows" was tested and changes zero
-    // pairs. Pinned so nobody re-adds it believing it closes a gap.
+  it("the dropped third clause would change only Fally Ipupa's eight pairs, where neither column is blank", () => {
+    // "or the international union is under 6 rows" was tested and changed zero
+    // pairs until 31 Dec 2026. Fally Ipupa's nine plaques are all French, so beside
+    // a home-market artist with plaques in five countries abroad or fewer the
+    // union is thin, and the clause would open those eight pairs on Nigeria.
+    // Neither column is blank there, which is all the first clause is for, so the
+    // two clauses stand (app/lib/certUnits.ts). Pinned so nobody re-adds it
+    // believing it closes a gap.
     const all = comparableArtists;
     const intl = (a: ComparableArtist) =>
       new Set(a.releases.flatMap((r) => r.certs.map((c) => c.c)).filter((c) => c !== "NG"));
-    let extra = 0;
+    const extra: string[] = [];
     for (let i = 0; i < all.length; i++)
       for (let j = i + 1; j < all.length; j++) {
         const thin = new Set([...intl(all[i]), ...intl(all[j])]).size < 6;
-        if (thin && !nigeriaDefault(all[i], all[j]).on) extra++;
+        if (thin && !nigeriaDefault(all[i], all[j]).on) extra.push(`${all[i].slug}+${all[j].slug}`);
       }
-    expect(extra).toBe(0);
+    expect(extra).toEqual([
+      "olamide+fally-ipupa",
+      "bnxn+fally-ipupa",
+      "asake+fally-ipupa",
+      "victony+fally-ipupa",
+      "fireboy-dml+fally-ipupa",
+      "kizz-daniel+fally-ipupa",
+      "ruger+fally-ipupa",
+      "tiwa-savage+fally-ipupa",
+    ]);
   });
 
   it("home-market membership is derived, and Asake is near the line", () => {

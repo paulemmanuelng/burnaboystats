@@ -55,7 +55,8 @@ describe("homeCodeFor: home is read off the artist's own record", () => {
   it("the switch's name is the country in full — the map's own keys, never a code", () => {
     // Paul, 3 Oct 2026: "the full country name is perfect". The page names the
     // switch by the artist's `country`, which must be one of these keys.
-    expect(Object.keys(HOME_CODE_BY_COUNTRY).sort()).toEqual(["Ghana", "Nigeria", "South Africa"]);
+    // Cameroon (Libianca) and DR Congo (Fally Ipupa) since 31 Dec 2026.
+    expect(Object.keys(HOME_CODE_BY_COUNTRY).sort()).toEqual(["Cameroon", "DR Congo", "Ghana", "Nigeria", "South Africa"]);
     expect(artistBySlug("tyla")!.country).toBe("South Africa");
     expect(BURNA.country).toBe("Nigeria");
     expect(artistBySlug("black-sherif")!.country).toBe("Ghana");

@@ -143,7 +143,7 @@ describe("Q2: the hub's cadence line, both layouts", () => {
     const lines = [...html().getElementsByClassName(deskStyles.cadence)];
     expect(lines).toHaveLength(1);
     expect(words(lines[0])).toBe(
-      `The board's registers were read in full on ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026. Burna Boy's registers were last verified ${long(CERTS_VERIFIED_ON)}.`,
+      `The board's registers were read in full on ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026, and the four on 31 December 2026. Burna Boy's registers were last verified ${long(CERTS_VERIFIED_ON)}.`,
     );
   });
 
@@ -178,7 +178,7 @@ describe("Q2: the hub's cadence line, both layouts", () => {
     const lines = [...html().getElementsByClassName(phoneStyles.cadence)];
     expect(lines).toHaveLength(1);
     expect(words(lines[0])).toBe(
-      `Registers read in full ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026 · Burna Boy’s registers last verified ${long(CERTS_VERIFIED_ON)}`,
+      `Registers read in full ${long(AFROBEATS_LAST_FULL_SWEEP)}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026, and the four on 31 December 2026 · Burna Boy’s registers last verified ${long(CERTS_VERIFIED_ON)}`,
     );
   });
 });
@@ -192,15 +192,15 @@ describe("Q2: the hub's Provenance tile and both footers say the same", () => {
     const t = words(html().body);
     expect(t).toContain(`Read at source, read in full ${full()}`);
     expect(t).toContain(
-      `All 20 artists' registers — RIAA, BPI, SNEP, TurnTable and their equivalents — read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`,
+      `All 20 artists' registers — RIAA, BPI, SNEP, TurnTable and their equivalents — read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026, and the four on 31 December 2026.`,
     );
     expect(t).not.toContain("re-read at each sweep, last on");
   });
 
   it("desktop and phone footers", () => {
     const t = words(html().body);
-    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`);
-    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026.`);
+    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register's publishing day (latest ${latest()}); the five who joined since, on 23 December 2026, and the four on 31 December 2026.`);
+    expect(t).toContain(`Every register read in full on ${full()}, then re-read on each register’s publishing day (latest ${latest()}); the five who joined since, on 23 December 2026, and the four on 31 December 2026.`);
     expect(t).not.toContain("Every register last re-read");
   });
 });

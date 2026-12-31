@@ -624,6 +624,59 @@ export const LIVE_ARTISTS = {
     minPlacements: 10,
     staged: true,
   },
+  // The four who joined the Board on 31 Dec 2026 (Paul, 31 Dec: "Board only today"). The guest credits are songs led by
+  // someone else, by the credit line their register or Spotify prints (read 31 Dec 2026); they only steer the sleeve search.
+  "fuse-odg": {
+    slug: "fuse-odg",
+    name: "Fuse ODG",
+    source: "https://kworb.net/itunes/artist/fuseodg.html",
+    credit: /\bfuse\s*odg\b/i,
+    aliases: [
+      { artist: "Major Lazer", title: "Light It Up", release: "Light It Up" },
+    ],
+    out: "liveCharts.fuse-odg.ts",
+    runOut: "runHistory.fuse-odg.ts",
+    covers: true,
+    mayChartNowhere: true,
+  },
+  "libianca": {
+    slug: "libianca",
+    name: "Libianca",
+    source: "https://kworb.net/itunes/artist/libianca.html",
+    credit: /\blibianca\b/i,
+    aliases: [
+      { artist: "Sonny Fodera", title: "Let Me Be In Your Arms", release: "Let Me Be In Your Arms" },
+    ],
+    out: "liveCharts.libianca.ts",
+    runOut: "runHistory.libianca.ts",
+    covers: true,
+    mayChartNowhere: true,
+  },
+  "fally-ipupa": {
+    slug: "fally-ipupa",
+    name: "Fally Ipupa",
+    source: "https://kworb.net/itunes/artist/fallyipupa.html",
+    credit: /\bfally\s*ipupa\b/i,
+    aliases: [
+      { artist: "Ninho", title: "À Kinshasa", release: "À Kinshasa" },
+      { artist: "Tayc", title: "S U I S - M O I", release: "S U I S - M O I" },
+      { artist: "Dadju", title: "Trouvez-la moi", release: "Trouvez-la moi" },
+    ],
+    out: "liveCharts.fally-ipupa.ts",
+    runOut: "runHistory.fally-ipupa.ts",
+    covers: true,
+    mayChartNowhere: true,
+  },
+  "master-kg": {
+    slug: "master-kg",
+    name: "Master KG",
+    source: "https://kworb.net/itunes/artist/masterkg.html",
+    credit: /\bmaster\s*kg\b/i,
+    out: "liveCharts.master-kg.ts",
+    runOut: "runHistory.master-kg.ts",
+    covers: true,
+    mayChartNowhere: true,
+  },
 };
 
 export const liveArtist = (slug) => {

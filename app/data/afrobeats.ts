@@ -260,7 +260,12 @@ export interface AfroCert {
    *  also counts where its register lists the same batch at a lower tier: Ninho
    *  feat. Ayra Starr's "No Love" 🇫🇷 Diamant, announced by SNEP on its X account
    *  (@snep) on 23 Sep 2024, where snepmusique.com's database lists that week's
-   *  row (date de constat 19/09/2024) at Or.
+   *  row (date de constat 19/09/2024) at Or. Since 31 Dec 2026 (the owner's own
+   *  reading of the post), it also counts where the register lists the row under
+   *  a credit that leaves the artist out: Dadju feat. KeBlack & Fally Ipupa's
+   *  "Trouvez-la moi" 🇫🇷 Platine, announced by SNEP on its X account (@snep) on
+   *  27 Jan 2025 on a card printed with all three names, where snepmusique.com's
+   *  database lists the Platine (date de constat 23/01/2025) under DADJU alone.
    *
    *  A body's own CERTIFICATE counts the same way where its register does not
    *  reach the award (21 Dec 2026): Wizkid's "One Dance" 🇫🇮 2× Platinum, on
@@ -912,6 +917,15 @@ export const AFROBEATS_VERIFIED_ON_42 = "2026-12-23";
  *  thirteen slides the same day: no other Board artist is on them. docs/sweeps/rema-certifications-v1.md, "29 Dec 2026". */
 export const AFROBEATS_VERIFIED_ON_43 = "2026-12-29";
 
+/** 31 Dec 2026: the board grows from twenty-five artists to twenty-nine (Paul, 31 Dec
+ *  2026: "Board only today"; Fuse ODG counted as Ghanaian, Libianca as Cameroonian).
+ *  Fuse ODG, Libianca, Fally Ipupa and Master KG: every certificate read that
+ *  day at the register that issued it, or from the owner's own copies of ARIA's
+ *  lists, and every peak at its chart's own page, each reopened by a second
+ *  reader before it was written here. What was read, and what still waits on
+ *  a person's eyes, is in each artist's two documents under docs/sweeps. */
+export const AFROBEATS_VERIFIED_ON_44 = "2026-12-31";
+
 /** The last day EVERY register behind the board was re-read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
  *  Burna Boy and all nineteen board artists, every issuing body the site
@@ -933,6 +947,10 @@ export const AFROBEATS_JOINED_SINCE_SWEEP: Readonly<Record<string, string>> = {
   amaarae: "2026-12-23",
   odumodublvck: "2026-12-23",
   "adekunle-gold": "2026-12-23",
+  "fuse-odg": "2026-12-31",
+  libianca: "2026-12-31",
+  "fally-ipupa": "2026-12-31",
+  "master-kg": "2026-12-31",
 };
 
 /** The last day every register was read for this artist. */
@@ -4332,6 +4350,134 @@ export const afrobeatsArtists: AfroArtist[] = [
       { title: "Gold", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/c5a340518ae305efb378b995507e0b61/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 92, note: "Best rank since TurnTable's albums chart began on 2 Nov 2022: the album is older than the chart, so any earlier peak was never charted." }] },
       { title: "Afro Pop, Vol. 1", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 100, note: "Best rank since TurnTable's albums chart began on 2 Nov 2022: the album is older than the chart, so any earlier peak was never charted." }] },
       { title: "Fuji Orchestra (Live From The Royal Festival Hall, London, 2025)", kind: "Albums", cover: "https://cdn-images.dzcdn.net/images/cover/cca243ba1935f4bd6a03d7aeebdca01a/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 100 }] },
+    ],
+  },
+  {
+    slug: "fuse-odg",
+    name: "Fuse ODG",
+    fullName: "Nana Richard Abiona",
+    country: "Ghana",
+    flag: "🇬🇭",
+    hook: "“Antenna”, “Million Pound Girl (Badder Than Bad)” and “Dangerous Love” are Platinum in the UK, each a Top 10 hit there — and “Light It Up (Remix)”, with Major Lazer and Nyla, is 2× Platinum in the US.",
+    spotifyId: "374sWpAJsbZckf98df2jJJ",
+    wikipedia: "https://en.wikipedia.org/wiki/Fuse_ODG",
+    image: "https://i.scdn.co/image/ab6761610000e5eb1b1294e6c6d496095fd75ba7",
+    verifiedOn: AFROBEATS_VERIFIED_ON_44,
+    swept: true,
+    chartPublished: { entries: 29, territories: 16, no1s: 0 },
+    releases: [
+      { title: "T.I.N.A. (album)", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e0233a19be4bf502ba55dd8126d", certs: [{ c: "UK", level: "Gold" }] },
+      { title: "Antenna", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02b7d0e3f8553ef062175245e1", certs: [{ c: "UK", level: "Platinum" }] },
+      { title: "Million Pound Girl (Badder Than Bad)", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02ec0a2cc1b81f13c27f51d561", certs: [{ c: "UK", level: "Platinum" }] },
+      { title: "Dangerous Love", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02d44fa5aeb2bd22adda9bb5f3", certs: [{ c: "UK", level: "Platinum" }] },
+      { title: "Azonto", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e020abd264babce6a1f2fe9ca09", certs: [{ c: "UK", level: "Silver" }] },
+      { title: "Feels Like Home", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e0254576f37ac3d4419ffc2c6e6", certs: [{ c: "UK", level: "Silver" }] },
+      { title: "T.I.N.A.", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e020314f1146eef6db7c5fde244", certs: [{ c: "UK", level: "Silver" }] },
+      { title: "Light It Up (Remix)", kind: "Featured appearances", cover: "https://i.scdn.co/image/ab67616d00001e022236ac983588045e42fef5ed", certs: [{ c: "US", level: "Platinum", x: 2 }, { c: "ES", level: "Platinum", x: 3 }, { c: "DK", level: "Platinum", x: 3 }, { c: "AT", level: "Gold" }, { c: "BE", level: "Platinum", x: 2 }, { c: "AU", level: "Gold" }] },
+    ],
+    charts: [
+      { title: "Light It Up (Remix)", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e022236ac983588045e42fef5ed", entries: [{ c: "NL", peak: 2 }, { c: "SE", peak: 3 }, { c: "BE", peak: 4 }, { c: "DE", peak: 4 }, { c: "IT", peak: 4 }, { c: "CZ", peak: 4 }, { c: "IE", peak: 5 }, { c: "NO", peak: 5 }, { c: "FI", peak: 6 }, { c: "ES", peak: 6 }, { c: "CH", peak: 7 }, { c: "DK", peak: 10 }, { c: "FR", peak: 12 }, { c: "HU", peak: 16 }, { c: "US", peak: 73 }] },
+      { title: "Dangerous Love", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02d44fa5aeb2bd22adda9bb5f3", entries: [{ c: "UK", peak: 3 }, { c: "IE", peak: 22 }] },
+      { title: "Million Pound Girl (Badder Than Bad)", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02ec0a2cc1b81f13c27f51d561", entries: [{ c: "UK", peak: 5 }] },
+      { title: "Antenna", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02b7d0e3f8553ef062175245e1", entries: [{ c: "UK", peak: 7 }] },
+      { title: "T.I.N.A.", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e020314f1146eef6db7c5fde244", entries: [{ c: "UK", peak: 9 }, { c: "IE", peak: 91 }] },
+      { title: "Azonto", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e020abd264babce6a1f2fe9ca09", entries: [{ c: "UK", peak: 30 }, { c: "NL", peak: 91 }] },
+      { title: "Boa Me", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02a223743d006dd2ae59fab9bc", entries: [{ c: "UK", peak: 52 }, { c: "IE", peak: 99 }] },
+      { title: "Feels Like Home", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e0254576f37ac3d4419ffc2c6e6", entries: [{ c: "IE", peak: 52 }, { c: "UK", peak: 71 }] },
+      { title: "Thinking About U", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e024737270d46f00eb573794e22", entries: [{ c: "UK", peak: 74 }] },
+      { title: "T.I.N.A. (album)", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e0233a19be4bf502ba55dd8126d", entries: [{ c: "UK", peak: 25 }] },
+    ],
+  },
+  {
+    slug: "libianca",
+    name: "Libianca",
+    fullName: "Libianca Kenzonkinboum Fonji",
+    country: "Cameroon",
+    flag: "🇨🇲",
+    hook: "“People” reached No. 2 in the UK and Ireland, and is Diamond in France, 4× Platinum in New Zealand and 2× Platinum in the UK.",
+    spotifyId: "7kjSuFGKhLm8b5qXoMhRkJ",
+    wikipedia: "https://en.wikipedia.org/wiki/Libianca",
+    image: "https://i.scdn.co/image/ab6761610000e5eb75f0f71dfcd5d60fa935bb35",
+    verifiedOn: AFROBEATS_VERIFIED_ON_44,
+    swept: true,
+    chartPublished: { entries: 28, territories: 22, no1s: 2 },
+    releases: [
+      { title: "People", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02fc342f95f117d48dbdde9735", certs: [{ c: "US", level: "Platinum" }, { c: "CA", level: "Platinum" }, { c: "FR", level: "Diamond" }, { c: "NL", level: "Platinum", x: 2 }, { c: "DK", level: "Platinum" }, { c: "DE", level: "Gold" }, { c: "AT", level: "Gold" }, { c: "CH", level: "Platinum", x: 2 }, { c: "ES", level: "Gold" }, { c: "NZ", level: "Platinum", x: 4 }, { c: "AU", level: "Platinum" }, { c: "PL", level: "Platinum" }, { c: "BE", level: "Platinum" }, { c: "NG", level: "Gold" }, { c: "UK", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum" }] },
+    ],
+    charts: [
+      { title: "People", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02fc342f95f117d48dbdde9735", entries: [{ c: "SR", peak: 1 }, { c: "NL", peak: 1 }, { c: "UK", peak: 2 }, { c: "IE", peak: 2 }, { c: "NZ", peak: 2 }, { c: "LB", peak: 2 }, { c: "IN", peak: 3 }, { c: "DK", peak: 4 }, { c: "BE", peak: 5 }, { c: "NG", peak: 6 }, { c: "CH", peak: 9 }, { c: "SE", peak: 16 }, { c: "NO", peak: 16 }, { c: "FR", peak: 19 }, { c: "AE", peak: 19 }, { c: "HU", peak: 21 }, { c: "AU", peak: 22 }, { c: "GR", peak: 30 }, { c: "DE", peak: 35 }, { c: "PT", peak: 38 }, { c: "AT", peak: 39 }, { c: "US", peak: 80 }] },
+      { title: "Jah", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02df71ba53cdf7f9d0e2b8eb96", entries: [{ c: "SR", peak: 4 }] },
+      { title: "Darling", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02c47b4a331d8bbe22166a6c48", entries: [{ c: "SR", peak: 32 }] },
+      { title: "Promiscuous", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e0283dd17403adb04634bc31cb4", entries: [{ c: "NG", peak: 52 }] },
+      { title: "Let Me Be In Your Arms", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e0202f6e411905e177df834776e", entries: [{ c: "UK", peak: 64 }] },
+      { title: "I Wish", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02d833bf9ecddb107692246376", entries: [{ c: "NG", peak: 80 }] },
+      { title: "Mistaken", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/8032a3fddabf798a8f9bc0ff3bd8b1a6/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 96 }] },
+    ],
+  },
+  {
+    slug: "fally-ipupa",
+    name: "Fally Ipupa",
+    fullName: "Fally Ipupa Nsimba",
+    country: "DR Congo",
+    flag: "🇨🇩",
+    hook: "XX went to No. 1 in France — and his feature on Ninho's “À Kinshasa” is Diamond there.",
+    spotifyId: "6IflU2YrY5Cyw7YoBICosV",
+    wikipedia: "https://en.wikipedia.org/wiki/Fally_Ipupa",
+    image: "https://i.scdn.co/image/ab6761610000e5ebf7b94aee93b6ab388380a774",
+    verifiedOn: AFROBEATS_VERIFIED_ON_44,
+    swept: true,
+    chartPublished: { entries: 24, territories: 3, no1s: 1 },
+    releases: [
+      { title: "Tokooos", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02b3fe6859a8dfa45482b971b1", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "Tokooos II", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02e653503a1acad0fbbdddc1ba", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "Bad Boy", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02db3de60185c03e939569d9ee", certs: [{ c: "FR", level: "Platinum" }] },
+      { title: "Kiname", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02b0e875c3578db9c5882fcfdb", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "Likolo", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02f440c667aa267f688ad27dff", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "À Kinshasa", kind: "Featured appearances", cover: "https://i.scdn.co/image/ab67616d00001e028c7e885a89abd9500f39a1d0", certs: [{ c: "FR", level: "Diamond" }] },
+      { title: "Trouvez-la moi", kind: "Featured appearances", cover: "https://i.scdn.co/image/ab67616d00001e023cc8ceca99e45ce4984eab3b", certs: [{ c: "FR", level: "Platinum", source: "announcement", announced: { via: "its own X account", on: "2025-01-27" } }] },
+      { title: "FAIS ÇA BIEN", kind: "Featured appearances", cover: "https://i.scdn.co/image/ab67616d00001e0238198004ae6d8e6e2120f446", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "S U I S - M O I", kind: "Featured appearances", cover: "https://i.scdn.co/image/ab67616d00001e02f788f9cd52aac713e2816301", certs: [{ c: "FR", level: "Gold" }] },
+    ],
+    charts: [
+      { title: "À Kinshasa", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e028c7e885a89abd9500f39a1d0", entries: [{ c: "FR", peak: 11 }] },
+      { title: "FAIS ÇA BIEN", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e0238198004ae6d8e6e2120f446", entries: [{ c: "FR", peak: 17 }] },
+      { title: "Kiname", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02b0e875c3578db9c5882fcfdb", entries: [{ c: "FR", peak: 30 }, { c: "BE", peak: 38 }] },
+      { title: "Trouvez-la moi", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e023cc8ceca99e45ce4984eab3b", entries: [{ c: "FR", peak: 38 }] },
+      { title: "Jam", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/09422f55197ec57417a5742ce5801f13/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 40 }] },
+      { title: "IFA", kind: "Singles", cover: "https://cdn-images.dzcdn.net/images/cover/d2e68981c4ab1d665bbb449f5d9af938/500x500-000000-80-0-0.jpg", entries: [{ c: "NG", peak: 46 }] },
+      { title: "S U I S - M O I", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02f788f9cd52aac713e2816301", entries: [{ c: "FR", peak: 61 }] },
+      { title: "Bad Boy", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02db3de60185c03e939569d9ee", entries: [{ c: "FR", peak: 69 }] },
+      { title: "Likolo", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02f440c667aa267f688ad27dff", entries: [{ c: "FR", peak: 162 }] },
+      { title: "Doucement", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02ff4048cd2b32080916d46cc6", entries: [{ c: "FR", peak: 166 }] },
+      { title: "XX", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e0211776a43f15f712fdda0d6f8", entries: [{ c: "FR", peak: 1 }, { c: "BE", peak: 14 }, { c: "NG", peak: 38 }] },
+      { title: "Tokooos", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02b3fe6859a8dfa45482b971b1", entries: [{ c: "BE", peak: 21 }, { c: "FR", peak: 28 }] },
+      { title: "XX : Délirium", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e021a43d9bad13b796e8f49fee1", entries: [{ c: "FR", peak: 39 }, { c: "BE", peak: 73 }] },
+      { title: "Tokooos II", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02e653503a1acad0fbbdddc1ba", entries: [{ c: "BE", peak: 58 }, { c: "FR", peak: 80 }] },
+      { title: "Control", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02d818e52afbec6a30eb33c986", entries: [{ c: "BE", peak: 58 }, { c: "FR", peak: 74 }] },
+      { title: "Formule 7", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e02e12bb62655e72073a6fbb630", entries: [{ c: "FR", peak: 85 }, { c: "BE", peak: 134 }] },
+    ],
+  },
+  {
+    slug: "master-kg",
+    name: "Master KG",
+    fullName: "Kgaogelo Moagi",
+    country: "South Africa",
+    flag: "🇿🇦",
+    hook: "“Jerusalema” is Diamond in France and Poland, and went to No. 1 in Switzerland, Belgium, the Netherlands and Hungary.",
+    spotifyId: "523y9KSneKh6APd1hKxLuF",
+    wikipedia: "https://en.wikipedia.org/wiki/Master_KG",
+    image: "https://i.scdn.co/image/ab6761610000e5ebcab7641233163bb5d6c5d527",
+    verifiedOn: AFROBEATS_VERIFIED_ON_44,
+    swept: true,
+    chartPublished: { entries: 25, territories: 17, no1s: 4 },
+    releases: [
+      { title: "Jerusalema (album)", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e025206b258d1a6f0689577fe58", certs: [{ c: "FR", level: "Gold" }] },
+      { title: "Jerusalema", kind: "Lead singles", cover: "https://i.scdn.co/image/ab67616d00001e02c675324253a5709469ef5dfa", certs: [{ c: "FR", level: "Diamond" }, { c: "IT", level: "Platinum", x: 4 }, { c: "DE", level: "Platinum" }, { c: "AT", level: "Gold" }, { c: "ES", level: "Platinum", x: 2 }, { c: "DK", level: "Platinum" }, { c: "NZ", level: "Platinum" }, { c: "US", level: "Gold" }, { c: "PL", level: "Diamond" }, { c: "BE", level: "Platinum", x: 2 }, { c: "PT", level: "Platinum", x: 2 }, { c: "UK", level: "Platinum" }] },
+    ],
+    charts: [
+      { title: "Jerusalema", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e02c675324253a5709469ef5dfa", entries: [{ c: "CH", peak: 1 }, { c: "NL", peak: 1 }, { c: "BE", peak: 1 }, { c: "HU", peak: 1 }, { c: "FR", peak: 2 }, { c: "AT", peak: 2 }, { c: "IT", peak: 2 }, { c: "SE", peak: 3 }, { c: "DE", peak: 3 }, { c: "IE", peak: 4 }, { c: "ES", peak: 10 }, { c: "PT", peak: 15 }, { c: "NG", peak: 20 }, { c: "GLB", peak: 38 }, { c: "SK", peak: 46 }, { c: "UK", peak: 55 }, { c: "GR", peak: 98 }] },
+      { title: "Shine Your Light", kind: "Singles", cover: "https://i.scdn.co/image/ab67616d00001e0225eff5f3ad8c76e33843b473", entries: [{ c: "BE", peak: 29 }, { c: "SE", peak: 96 }] },
+      { title: "Jerusalema (album)", kind: "Albums", cover: "https://i.scdn.co/image/ab67616d00001e025206b258d1a6f0689577fe58", entries: [{ c: "NL", peak: 10 }, { c: "CH", peak: 12 }, { c: "FR", peak: 27 }, { c: "DE", peak: 32 }, { c: "BE", peak: 35 }, { c: "AT", peak: 54 }] },
     ],
   },
 ];

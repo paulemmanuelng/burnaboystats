@@ -257,27 +257,29 @@ describe("the board feeds: the index (spec 4.1, §8)", () => {
 
   // 284 and 29 markets since 17 Dec 2026: Central America (CFC). 285 and 30
   // since 21 Dec 2026: Finland (IFPI Finland's own certificate). 410 since 23
-  // Dec 2026: five artists join, with three pages each and 110 pairs.
-  it("holds 410 pages, ten types, each once", () => {
-    expect(pages.length).toBe(410);
-    expect(new Set(pages.map((p) => p.path)).size).toBe(410);
+  // Dec 2026: five artists join, with three pages each and 110 pairs. 528 since
+  // 31 Dec 2026: four artists join, with three pages each and 106 pairs.
+  it("holds 528 pages, ten types, each once", () => {
+    expect(pages.length).toBe(528);
+    expect(new Set(pages.map((p) => p.path)).size).toBe(528);
     const kinds = Object.fromEntries([...new Set(pages.map((p) => p.kind))].map((k) => [k, pages.filter((p) => p.kind === k).length]));
     expect(kinds).toEqual({
       board: 1,
-      artist: 25,
-      "artist-charts": 25,
-      "artist-live": 25,
+      artist: 29,
+      "artist-charts": 29,
+      "artist-live": 29,
       compare: 1,
-      pair: 300,
+      pair: 406,
       "country-index": 1,
       country: 30,
       "box-office": 1,
       "box-office-countries": 1,
     });
-    expect(index.pairs.length).toBe(300);
-    expect(index.pairOrder.length).toBe(300);
+    expect(index.pairs.length).toBe(406);
+    expect(index.pairOrder.length).toBe(406);
     expect(index.countries.length).toBe(30);
-    expect(index.featuredPairs.length).toBe(14);
+    // 16 since 31 Dec 2026: Libianca with Fuse ODG, Master KG with Fally Ipupa (HEAD_TO_HEAD).
+    expect(index.featuredPairs.length).toBe(16);
     expect(index.pairs.map((p: { slug: string }) => p.slug)).toEqual(allPairs().map(([a, b]) => pairSlug(a, b)));
   });
 

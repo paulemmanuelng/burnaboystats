@@ -102,6 +102,19 @@ export const HEAD_TO_HEAD: Record<string, string> = {
   // pairing above is Kizz Daniel.
   "mr-eazi": "tiwa-savage",
 
+  // Joined 31 Dec 2026. Two careers that broke through on the UK's chart: Fuse
+  // ODG's with a run of UK Top 10 singles, Libianca's with one record, "People",
+  // that went on to be certified across Europe, North America and Oceania. No
+  // figures typed here: the panel prints them from the data.
+  libianca: "fuse-odg",
+  "fuse-odg": "libianca",
+
+  // Joined 31 Dec 2026. Neither is from West Africa. Master KG's career is
+  // carried by one record, "Jerusalema", certified across Europe; Fally Ipupa's
+  // was built in France, where his albums chart and his plaques are.
+  "master-kg": "fally-ipupa",
+  "fally-ipupa": "master-kg",
+
   // The second pairing that leaves the board, and the reason is the country
   // count: 24 certifying countries against Burna Boy's 26 (South Africa joined
   // on 3 Oct 2026). Hers is the widest spread on the board, so this is the one

@@ -714,10 +714,11 @@ export interface NigeriaDefault {
  * changed ZERO pairs, because every artist who was not home-market held at least
  * 14 international countries, so a thin union already implied both sides were
  * home-market. It was redundant, not a safety net. Do not re-add it.
- * Since 23 Dec 2026 it would change seven, each a home-market artist beside
- * Amaarae or Mr Eazi, who hold most of their plaques abroad but in five countries
- * apiece. Neither column is blank there, which is all the first clause is for, so
- * the two clauses stand.
+ * Amaarae and Mr Eazi (23 Dec 2026) hold plaques in six countries abroad apiece,
+ * so they add none. Since 31 Dec 2026 it would change eight pairs, each a
+ * home-market artist beside Fally Ipupa, whose nine plaques are all French.
+ * Neither column is blank there, which is all the first clause is for, so the two
+ * clauses stand (tests/certUnits.test.ts pins the eight).
  */
 export function nigeriaDefault(
   a: ComparableArtist,

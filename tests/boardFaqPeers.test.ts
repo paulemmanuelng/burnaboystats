@@ -64,6 +64,11 @@ const EXPECTED: Record<string, string> = {
   amaarae: "Is Amaarae more certified than MOLIY?",
   odumodublvck: "Is ODUMODUBLVCK more certified than Adekunle Gold?",
   "adekunle-gold": "Is Adekunle Gold more certified than ODUMODUBLVCK?",
+  // The four who joined on 31 Dec 2026.
+  libianca: "Is Libianca more certified than Fuse ODG?",
+  "fuse-odg": "Is Fuse ODG more certified than Libianca?",
+  "master-kg": "Is Master KG more certified than Fally Ipupa?",
+  "fally-ipupa": "Is Fally Ipupa more certified than Master KG?",
 };
 const peerName = (q: string) => q.match(/ more certified than (.+)\?$/)![1];
 const slugByName = Object.fromEntries(boardArtists.map((a) => [a.name, a.slug]));

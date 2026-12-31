@@ -205,7 +205,15 @@ describe("body announcements the register omits are exactly the ruled ones", () 
   // A third since 9 Dec 2026: SNEP's own X post for Ayra Starr's "No Love"
   // Diamant (23 Sep 2024), where SNEP's register holds the row at Or (Paul's
   // ruling; docs/sweeps/targeted-sweep-2026-12-09.md).
-  const SNEP_POSTS: Record<string, string[]> = { tyla: ["Tyla · FR Gold"], "ayra-starr": ["No Love · FR Diamond"] };
+  // A fourth SNEP post since 31 Dec 2026, read by the owner: Dadju feat. KeBlack &
+  // Fally Ipupa's "Trouvez-la moi" Platine (27 Jan 2025), where SNEP's register
+  // lists the Platine row (23 Jan 2025) under DADJU alone, so not as his
+  // (docs/sweeps/fally-ipupa-certifications-v1.md).
+  const SNEP_POSTS: Record<string, string[]> = {
+    tyla: ["Tyla · FR Gold"],
+    "ayra-starr": ["No Love · FR Diamond"],
+    "fally-ipupa": ["Trouvez-la moi · FR Platinum"],
+  };
   const TCSN_ARTICLES: Record<string, string[]> = {
     tems: ["Raindance · NG 2× Platinum"],
     davido: ["With You · NG 5× Platinum", "Fem · NG Platinum", "B4 B4 · NG Silver", "Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan) · NG 2× Platinum"],
@@ -227,7 +235,7 @@ describe("body announcements the register omits are exactly the ruled ones", () 
   // "One Dance" (docs/sweeps/wizkid-certifications-v1.md).
   const CERTIFICATES: Record<string, string[]> = { wizkid: ["One Dance · FI 2× Platinum"] };
 
-  it("SNEP's own posts in France (Tyla's album, 6 Apr 2026; Ayra Starr's \"No Love\", 23 Sep 2024); TurnTable's own articles in Nigeria; IFPI Finland's one certificate; and nothing else", () => {
+  it("SNEP's own posts in France (Tyla's album, 6 Apr 2026; Ayra Starr's \"No Love\", 23 Sep 2024; Fally Ipupa's \"Trouvez-la moi\", 27 Jan 2025); TurnTable's own articles in Nigeria; IFPI Finland's one certificate; and nothing else", () => {
     for (const slug of new Set([...Object.keys(SNEP_POSTS), ...Object.keys(TCSN_ARTICLES), ...Object.keys(CERTIFICATES)]))
       expect(announced(slug), slug).toEqual([...(TCSN_ARTICLES[slug] ?? []), ...(SNEP_POSTS[slug] ?? []), ...(CERTIFICATES[slug] ?? [])]);
     const others = afrobeatsArtists.filter((a) => !(a.slug in SNEP_POSTS) && !(a.slug in TCSN_ARTICLES) && !(a.slug in CERTIFICATES));
@@ -457,7 +465,9 @@ describe("the hub tile and the methodology card name what stands without a regis
     // "One Dance" 2× Platinum.
     // 31 until 23 Dec 2026: + 8 from TurnTable's own articles (five of 2024, and
     // three of ODUMODUBLVCK's).
-    expect(swept).toBe(39); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
+    // 39 until 31 Dec 2026: + Fally Ipupa's "Trouvez-la moi" Platine in France, SNEP's
+    // own X post (the owner's reading).
+    expect(swept).toBe(40); // 29 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum, a label plaque
     // 7 Oct 2026: Colombia's Gold is Sony Music's Platinum, and Turkey's
     // Diamond is Sony Music Türkiye's (owner's ruling).
     expect(burnaLabelPlaques).toEqual([
@@ -529,6 +539,9 @@ describe("the hub tile and the methodology card name what stands without a regis
       tcsn("ODUMODUBLVCK's", "“THE MACHINE IS COMING” 2× Platinum", "15 Aug 2026"),
       tcsn("ODUMODUBLVCK's", "“INDUSTRY MACHINE (album)” Platinum", "15 Aug 2026"),
       tcsn("ODUMODUBLVCK's", "“MOTION SICKNESS” Platinum", "23 Nov 2026"),
+      // 31 Dec 2026 (the owner's reading). SNEP's register lists the Platine under
+      // DADJU alone, so his plaque is what "not in its database" says is missing.
+      "Fally Ipupa's “Trouvez-la moi” Platinum in France, announced by SNEP on its own X account, 27 Jan 2025, and not in its database",
     ]);
     for (const x of [...burnaLabelPlaques, ...burnaAnnouncements, ...boardLabelPlaques, ...boardAnnouncements]) expect(rule).toContain(x);
     // Paul's ruling of 14 Nov 2026 admits TurnTable's article where the register

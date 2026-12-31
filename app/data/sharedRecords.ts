@@ -106,4 +106,12 @@ export const SHARED_RECORDS: SharedRecord[] = [
     credit: "ODUMODUBLVCK ft. Wizkid",
     source: "TCSN, docs/sweeps/odumodublvck-certifications-v1.md",
   },
+  {
+    // Libianca's row carries her own single's sleeve; Ayra Starr's and Omah
+    // Lay's carry the remix's. TCSN has one "People" row, and it names all three.
+    title: "People",
+    artists: ["libianca", "ayra-starr", "omah-lay"],
+    credit: "Libianca ft. Omah Lay & Ayra Starr",
+    source: "TCSN, docs/sweeps/libianca-certifications-v1.md",
+  },
 ];

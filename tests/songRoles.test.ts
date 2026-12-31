@@ -68,7 +68,9 @@ describe("the generated roles are current", () => {
     // in Portugal as its own product (own rows on Paul's ruling of that day).
     // 737 -> 810 on 23 Dec 2026: the 72 certified singles of the five who joined that
     // day (Mr Eazi, MOLIY, Amaarae, ODUMODUBLVCK and Adekunle Gold), and BNXN's "Bling".
-    expect(rows.length).toBe(119 + 810);
+    // 810 -> 826 on 31 Dec 2026: the 16 certified singles of the four who joined that
+    // day (Fuse ODG 7, Fally Ipupa 7, Libianca 1 and Master KG 1).
+    expect(rows.length).toBe(119 + 826);
     for (const r of rows) expect(Object.keys(r)).not.toContain("role");
   });
 

@@ -96,7 +96,8 @@ describe("Africa's Biggest feed: the leaderboards", () => {
         if (r.board) expect(slugs.has(r.board), `${b.id} ${r.name} → ${r.board}`).toBe(true);
       }
     // Real names, typed: the artists with no page are no link.
-    for (const name of ["Hugh Masekela", "Seether", "Miriam Makeba", "Freshlyground", "Libianca"]) {
+    // Libianca was here until 31 Dec 2026, when she joined the Board.
+    for (const name of ["Hugh Masekela", "Seether", "Miriam Makeba", "Freshlyground"]) {
       const rows = boards.flatMap(rowsOf).filter((r) => r.name === name);
       for (const r of rows) expect(r.board, name).toBeNull();
     }
