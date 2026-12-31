@@ -78,6 +78,16 @@ describe("the docs-only deploy skip", () => {
     expect(cfg.ignoreCommand).toBe("bash scripts/vercel-ignore-build.sh");
   });
 
+  // Why (Paul, 31 Dec 2026): stop paying for burnaboystats' builds. Vercel
+  // bills every build, and a preview of each pull request was most of them.
+  // Nothing reads a preview: main has no required checks, and no workflow
+  // waits on one. "**" matches every branch, slashes included; a branch that
+  // matches a true rule still deploys, so main does.
+  it("deploys main only, with no preview builds", () => {
+    const cfg = JSON.parse(readFileSync(join(process.cwd(), "vercel.json"), "utf8"));
+    expect(cfg.git?.deploymentEnabled).toEqual({ "**": false, main: true });
+  });
+
   // The skip is only safe while nothing the site is built from reads the
   // excluded paths. If app code starts importing or reading from docs/,
   // tests/, .github/ or scripts/plaque-radar/, a push there changes the site —
