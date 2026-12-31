@@ -1711,6 +1711,7 @@ export const burnaBoyCareer: Career = {
   moments: [
     { date: "2026-10", claim: "School and clinic at Odiokwu, Rivers State", source: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1735389-vdm-unveils-n50m-burna-boy-project-rivers-shares-what-money-spent-on/"] },
     { date: "2026-10", claim: "Presenting the Socrates Award to Bukayo Saka", source: ["Pulse Nigeria", "https://www.pulse.ng/story/burna-boy-bukayo-saka-socrates-award-2026-2026102710522727425"] },
+    { date: "2026-08", claim: "Announces a third headline show at London Stadium, for 2027; date to come", source: ["notJustOk", "https://notjustok.com/news/burna-boy-confirms-date-for-next-london-concert/"] },
     { date: "2026-01", claim: "₦150 million to VeryDarkMan’s charity, the Martins Vincent Otse Initiative: its largest single gift", source: ["Legit.ng", "https://www.legit.ng/entertainment/celebrities/1694933-burna-boy-donates-n150m-verydarkmans-ngo-highest-single-donor-don-jazzy"] },
     { date: "2026", claim: "Radio host in Grand Theft Auto VI", source: ["The FADER", "https://www.thefader.com/2026/10/08/grand-theft-auto-iv-radio-station-hosts"] },
     { date: "2025-05-05", claim: "Second Met Gala", source: ["BellaNaija", "https://www.bellanaija.com/2025/05/nigerian-stars-met-gala-2025-style/"] },
