@@ -245,6 +245,7 @@ export const tylaCareer: Career = {
     tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
     aaea25: ["NotJustOk", "https://notjustok.com/news/nigerian-stars-shine-bright-at-2025-aaea-music-awards/"],
+    eaea25ig: ["Entertainment Arts Excellence Awards on Instagram (removed)", "https://www.instagram.com/p/DSFTRh9DG05/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/samas-2023-all-winners/"],
     musicinaf2: ["Music In Africa", "https://musicinafrica.net/magazine/feather-awards-2024-sa-all-winners/"],
     musicinaf3: ["Music In Africa", "https://musicinafrica.net/magazine/south-african-music-awards-2024-all-winners/"],
@@ -522,6 +523,15 @@ export const tylaCareer: Career = {
       results: [
         { year: 2025, category: "Overall Female Artist of the Year", won: true, from: ["aaea25"] },
         { year: 2025, category: "Best Female Artist - Southern Africa", won: true, from: ["aaea25"] },
+      ],
+    },
+    {
+      // The awards' own post of its winner card (10 Dec 2025) has been taken down and no report names
+      // the win; its picture and caption were read by hand in Google's results on 31 Dec 2026, and the
+      // owner counted it on that.
+      ceremony: "Entertainment Arts Excellence Awards",
+      results: [
+        { year: 2025, category: "Best Continental Female Showstopper Performer (Africa)", won: true, from: ["eaea25ig"] },
       ],
     },
     {

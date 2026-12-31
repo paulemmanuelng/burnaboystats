@@ -49,7 +49,7 @@ The same tooXclusive post gives 2016's Collaboration of the Year and Best Street
 
 - **Davido, MTN Liberia Music Awards 2019, International Artist of the Year**: one report (Music In Africa; another site copies it word for word), and the awards' own site has no 2019 results.
 - **Davido, Berlin Fashion Film Festival 2024, Best Costume/Styling**: the festival credits the film's makers, not him.
-- **Tyla, AAEA 2024 (four wins), and the Entertainment Arts Excellence Awards' 2025 Showstopper**: no page of the awards and no report could be found. Her NXT Honors and South African Social Media Awards wins were found afterwards (below).
+- **Tyla, AAEA 2024 (four wins)**: no page of the awards and no report could be found. Her NXT Honors and South African Social Media Awards wins, and the Entertainment Arts Excellence Awards' 2025 Showstopper, were added afterwards (below).
 - **Tyla, Urban Music Awards South Africa 2025, Best International Collaboration (*No.1*)**: the awards' own list gives it to the *Tshwala Bam* remix.
 - **Burna Boy, BMI London Awards 2023 (*Last Last*)**, and **Rema, ASCAP Rhythm & Soul Awards 2024 (*Calm Down*)**: no readable page shows that the society named the artist.
 - **Honours** (songwriter plaques and citations, honour rolls) are not part of this change.
@@ -77,3 +77,12 @@ Later the same day, after the rows above went live.
 - **Pages corrected: Tyla and Tems, Urban Music Awards South Africa 2025, Best International Collaboration (*No.1*)**: the awards' own report of the night, <https://urbanmusicawards.org/newsroom/6ab067958aea0cab9611cf91>, gives the category to TitoM & Yuppe & Burna Boy's *Tshwala Bam (Remix)*, so both stay nominations, now with that report and the nominees list beside them. Tems's row had cited Music In Africa, which marks *No.1* the winner.
 
 Tyla's Career page goes from 44 wins to 47, and from 79 awards and honours to 82.
+
+On 31 December, after those went live:
+
+- **Added: Burna Boy, Entertainment Arts Excellence Awards 2025, Overall Male Artist of the Year (won)**: NotJustOk, <https://notjustok.com/news/nigerian-stars-shine-as-davido-burna-boy-ayra-starr-sweep-top-honors-at-2025-eaea-awards/>, and Trickle Media, <https://tricklemedia.net/davido-dominates-the-2025-entertainment-arts-excellence-awards/>, both report it from the night of 30 November 2025, the night of the Davido, Ayra Starr and Wizkid wins already here. It is not the AAEA's Overall Male Artist in Africa, which stays counted: that came from the AAEA's ceremony in Nairobi in April 2025, whose categories and winners differ (Pulse Nigeria, <https://www.pulse.ng/story/burna-boy-wins-best-overall-male-artist-at-2025-aaea-awards-2025041010133904741>).
+- **Added: Tyla, Entertainment Arts Excellence Awards 2025, Best Continental Female Showstopper Performer (Africa) (won)**: the awards' own Instagram post of its winner card, <https://www.instagram.com/p/DSFTRh9DG05/>, posted on 10 December 2025 and since taken down. No report names the win. Its picture and caption ("WINNER #WINNER #WINNER #EpitomeOfExcellence @tyla") were read by hand in Google's results on 31 December, and the owner counted it on that, as an exception to the rule that a win needs a source that can still be read. The source is marked as removed.
+
+Burna Boy goes from 100 wins to 101, on burnaboystats and on his Career page alike. burnaboystats' own awards data goes from 450 rows to 451 and from 65 award bodies to 66.
+
+Tyla's Career page goes from 47 wins to 48, and from 82 awards and honours to 83.

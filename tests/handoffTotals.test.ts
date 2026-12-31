@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 100 award wins from 450 nominations across 65 bodies", () => {
+  it("counts 101 award wins from 451 nominations across 66 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -260,7 +260,10 @@ describe("handoff checklist — data integrity", () => {
     // 101 -> 100 last of all on 30 Dec 2026: the Nigeria South South Music Awards’ 2013
     // Best African Act comes off. No source names him for it, and his Career page never
     // counted it, so the two now agree on 100.
-    expect(wins).toBe(100);
+    // 100 -> 101 on 31 Dec 2026: the Entertainment Arts Excellence Awards’ 2025
+    // Overall Male Artist of the Year (NotJustOk and Trickle Media). Not the AAEA’s
+    // Overall Male Artist in Africa of April 2025, a separate ceremony.
+    expect(wins).toBe(101);
     // 242 -> 241 on 17 Sep 2026: the Headies' Music Video of the Year row for
     // "Bundle by Bundle" dropped — the body presents that award to the video's
     // director and its card names DK, the same rule that keeps producer
@@ -297,10 +300,11 @@ describe("handoff checklist — data integrity", () => {
     // Awards, which held nothing else.
     // 451 -> 450 and 66 -> 65 bodies last of all on 30 Dec 2026: the South South win
     // above comes off, and its body held nothing else.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5 - 1);
+    // 450 -> 451 and 65 -> 66 bodies on 31 Dec 2026: the EAEA win above, a new body.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5 - 1 + 1);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
-    expect(ceremonyCount).toBe(65);
+    expect(ceremonyCount).toBe(66);
   });
 
   it("counts 58 countries performed in and 65 firsts", () => {
