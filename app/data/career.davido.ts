@@ -499,6 +499,7 @@ export const davidoCareer: Career = {
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
     tgj25: ["That Grape Juice", "https://thatgrapejuice.net/2025/12/that-grape-juice-end-of-year-awards-2025-winners/"],
+    tgj26: ["That Grape Juice", "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/"],
     hypemagaz: ["The Hype Magazine", "https://www.hypemagazine.co.za/2012/09/05/channel-o-music-video-awards-2012-nominees-announced/"],
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2012/11/naija-in-the-building-dbanj-brymo-ice-prince-davido-scoop-major-awards-at-the-2012-channel-o-music-video-awards/"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2012/09/bn-exclusive-all-the-buzz-stories-arrival-backstage-inside-photos-from-the-2012-nigeria-entertainment-awards-in-new-york-city-full-list-of-winners/"],
@@ -824,6 +825,7 @@ export const davidoCareer: Career = {
         { year: 2023, category: "Best Collaboration", work: "Sensational", won: true, from: ["tgj23"] },
         { year: 2023, category: "Viral Hit of the Year", work: "Unavailable", won: false, from: ["tgj23"] },
         { year: 2025, category: "Best International Act", won: false, from: ["tgj25"] },
+        { year: 2026, category: "Best International Act", won: false, from: ["tgj26"] },
       ],
     },
     {

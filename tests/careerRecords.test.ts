@@ -798,9 +798,12 @@ describe("career records: the feed", () => {
     // site that refuses readers, and Amazon Music 2021, which no readable page shows.
     // MUMA Awards 2021 is the Muzikol Music Awards under another name, so its two wins
     // replace the two Muzikol nominations for the same categories.
+    // 170 -> 172 wins and 421 -> 422 nominations (awards 599 -> 602) on 31 Dec 2026: That
+    // Grape Juice's 2026 winners page. Best Collaboration (Jogodo) and Most Active Fanbase
+    // won; Best International Act a nomination.
     expect(feed.figures).toEqual({
-      awardsWon: 170,
-      awardsNominated: 421,
+      awardsWon: 172,
+      awardsNominated: 422,
       countries: 39,
       firsts: 61,
       top: { tickets: "50,814", shows: 3, venue: "The O2 Arena", city: "London", year: 2021 },
@@ -811,7 +814,7 @@ describe("career records: the feed", () => {
       ["biggest-shows", 13],
       ["places", 39],
       ["festivals", 74],
-      ["awards", 599],
+      ["awards", 602],
       ["firsts", 61],
       ["albums", 6],
       ["collaborations", 86],

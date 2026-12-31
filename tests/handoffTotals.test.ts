@@ -194,7 +194,7 @@ describe("handoff checklist — data integrity", () => {
     ).toBe(chartTitle);
   });
 
-  it("counts 101 award wins from 451 nominations across 66 bodies", () => {
+  it("counts 101 award wins from 453 nominations across 66 bodies", () => {
     const wins = allNoms.filter((n) => n.won).length;
 
     // 4 Aug 2026 year-by-year pass: +2 wins (Headies 2012 Rookie of the
@@ -301,7 +301,9 @@ describe("handoff checklist — data integrity", () => {
     // 451 -> 450 and 66 -> 65 bodies last of all on 30 Dec 2026: the South South win
     // above comes off, and its body held nothing else.
     // 450 -> 451 and 65 -> 66 bodies on 31 Dec 2026: the EAEA win above, a new body.
-    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5 - 1 + 1);
+    // 451 -> 453 later on 31 Dec 2026: two That Grape Juice 2026 nominations, Best
+    // Collaboration (Dai Dai, with Shakira) and Best International Act.
+    expect(allNoms.length).toBe(236 + 4 + 1 + 1 - 1 + 1 + 1 + 2 + 3 + 1 + 1 + 1 + 1 + 195 + 1 - 1 - 1 + 10 - 5 - 1 + 1 + 2);
     expect(totalWins).toBe(wins);
     expect(totalNominations).toBe(allNoms.length);
     expect(ceremonyCount).toBe(66);

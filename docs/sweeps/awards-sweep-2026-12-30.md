@@ -86,3 +86,18 @@ On 31 December, after those went live:
 Burna Boy goes from 100 wins to 101, on burnaboystats and on his Career page alike. burnaboystats' own awards data goes from 450 rows to 451 and from 65 award bodies to 66.
 
 Tyla's Career page goes from 47 wins to 48, and from 82 awards and honours to 83.
+
+Later on 31 December, from a fan's pointers:
+
+- **Added: Tyla, Gold House's A100 list of the most impactful Asian Pacific leaders, 2025 (honour)**: Variety printed the full list on 1 May 2025, with "Tyla (Music Artist)": <https://variety.com/2025/film/news/jon-m-chu-bong-joon-ho-charli-xcx-gold-house-a100-list-1236382608/>. Gold House's own press release does not name her. The list has no nominees, so it is an honour. She is not on Gold House's 2026 list, renamed the Gold100: <https://goldhouse.org/gold100/>.
+- **Added: That Grape Juice End of Year Awards 2026**: its winners page, published on 31 December 2026: <https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/>. Readers vote and every category names its nominees, so a first place is a win. Most Active Fanbase goes to Wizkid, as in each year from 2021 to 2025.
+  - Tyla: won Single of the Year (She Did It Again, with Zara Larsson), Best Female, and Tour / Residency of the Year (A*POP World Tour); nominated for Best Collaboration (She Did It Again) and Best International Act.
+  - Ayra Starr: won Best International Act, Underrated Album of the Year (Starrgirl), and the Should Have Been A Hit Award (Amazing, with kwn).
+  - Wizkid: won Best Collaboration (Jogodo, with Asake) and Most Active Fanbase (Wizkid FC); nominated for Best International Act.
+  - Asake: won Best Collaboration (Jogodo, with Wizkid).
+  - Burna Boy: nominated for Best Collaboration (Dai Dai, with Shakira) and Best International Act.
+  - Davido: nominated for Best International Act.
+  - Tems: nominated for Best Collaboration (Raindance, with Dave).
+  - No other artist with a Career page is on the winners page.
+
+Tyla's Career page goes from 48 wins to 51 and from 35 honours to 36, so from 83 awards and honours to 87. Ayra Starr's goes from 34 wins to 37 (61 awards and honours to 64), Wizkid's from 170 to 172 (238 to 240), and Asake's from 30 to 31 (45 to 46). Burna Boy stays at 101 wins; burnaboystats' own awards data goes from 451 rows to 453, still from 66 award bodies.
