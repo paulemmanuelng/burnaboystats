@@ -94,8 +94,12 @@ export interface Tour {
  *  leaves the announced list for `festivals`, as the deadline alarm asked;
  *  India joins the countries he has performed in (data/performedCountries.ts).
  *  The same day its note names Gunna, not Skepta, beside Karan Aujla at the
- *  top of the Sunday, as the festival's own page now bills that day. */
-export const TOURS_EDITED_ON = "2026-12-23";
+ *  top of the Sunday, as the festival's own page now bills that day.
+ *  31 Dec 2026: Love, Damini's gross is its reported box office, $8.11M from
+ *  95,476 tickets over 7 reported shows (TouringData's #Update of 20 Dec
+ *  2023), not a press sum of $11.8M (owner: "for the tour gross only box
+ *  office counts"). */
+export const TOURS_EDITED_ON = "2026-12-31";
 
 export const tours: Tour[] = [
   {
@@ -218,8 +222,23 @@ export const tours: Tour[] = [
   {
     name: "Love, Damini Tour",
     years: "2022–23",
-    gross: "$11.8M",
-    meta: "Stadium era",
+    gross: "$8.11M",
+    tickets: "95,476",
+    // Shows box office was reported for, not dates.length (as I Told Them…).
+    //
+    // TouringData's X posts (LOVE, DAMINI, 3 Aug 2022 to 20 Dec 2023, read
+    // from the owner's screenshots; love-damini-read.md): its #Update of
+    // 20 Dec 2023 totals $8,107,361 from 95,476 tickets, 7 of 22 shows
+    // reported — the board's seven Love, Damini rows in tourRevenue.ts to the
+    // dollar and the ticket, each TD running total (1/7 to 7/22) on the way.
+    // It read "$11.8M" from 21 Jun to 31 Dec 2026 (1795df22): BusinessDay's
+    // sum (16 Feb 2024, citing ChartsAfrica) of eight concerts over two
+    // years, not this tour's box office. A tour's gross is reported box
+    // office only (owner, 31 Dec 2026); tests/tourGrossIsBoxOffice.test.ts
+    // holds every tour's gross to its board rows. With tickets and shows set,
+    // the line under the gross derives from them, so the "Stadium era" label
+    // it carried is gone (lib/tourMeta).
+    shows: 7,
     // Confirmed dates only (C-07, 5 Oct 2026): the list below omits at least
     // his second 3Arena night, Dublin, Dec 2022 (see Space Drift below), so
     // /api/v1/tours must not publish it as complete.
@@ -228,7 +247,7 @@ export const tours: Tour[] = [
     // stock "never publicly documented" was false here).
     partial: true,
     partialNote: "Not every night of the run is listed here.",
-    note: "The stadium-era run behind the album — off the back of his Madison Square Garden debut, it made him the first African artist to headline a UK stadium (London Stadium) and to sell out a US stadium (Citi Field). The tour grossed roughly $11.8M across its dates.",
+    note: "The stadium-era run behind the album — off the back of his Madison Square Garden debut, it made him the first African artist to headline a UK stadium (London Stadium) and to sell out a US stadium (Citi Field). Box office was reported for 7 of its 22 shows, neither stadium night among them: $8.11M from 95,476 tickets.",
     dates: [
       { date: "Jul 17, 2022", venue: "Tipsy All White Beach Party", city: "Bridgetown", country: "Barbados" },
       { date: "Jul 21, 2022", venue: "Aretha Franklin Amphitheatre", city: "Detroit", country: "USA", cap: 6000 },

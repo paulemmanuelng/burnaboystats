@@ -73,6 +73,19 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    // TouringData's X posts (LOVE, DAMINI), read from the owner's screenshots:
+    // its #Update of 20 Dec 2023 reads "$8,107,361 Revenue ($1,158,194 avg.)
+    // / 95,476 Tickets Sold (13,639 avg.) / $84.92 Average Price / 7/22
+    // Reported Shows", the board's seven rows exactly (tours.ts,
+    // tourRevenue.ts). The $11.8M was BusinessDay's sum (16 Feb 2024) of eight
+    // concerts over two years. Owner, 31 Dec 2026: "for the tour gross only
+    // box office counts".
+    date: "2026-12-31",
+    category: "Tours",
+    text: "A correction to the Love, Damini Tour: TouringData reports $8,107,361 from 95,476 tickets, with 7 of its 22 shows reported — not the $11.8M the page carried, a press total for eight concerts over two years.",
+    href: "/records/tours",
+  },
+  {
     // YouTube's own counters, both videos opened four seconds apart (15:44 UTC).
     date: "2026-12-23",
     category: "Firsts & Records",
