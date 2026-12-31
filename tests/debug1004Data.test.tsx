@@ -441,7 +441,24 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // festivals, guest spots and concerts it found; the stamp moved. Re-pinned
     // again the same day: his two guest nights in Lagos, 19 and 22 December
     // 2026; the stamp was already that day.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "1e51fd3f53f54be4", stamp: "2026-12-23" });
+    // Re-pinned 31 Dec 2026: Love, Damini's gross is its reported box office,
+    // $8.11M from 95,476 tickets over 7 reported shows (TouringData's #Update
+    // of 20 Dec 2023), not the press sum of $11.8M (owner, "for the tour gross
+    // only box office counts"); the stamp moved.
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "1493c424767685cf", stamp: "2026-12-31" });
+    // Negative control for the 31 Dec edit: with Love, Damini's line as it
+    // shipped from 1795df22 to e49c589d (the $11.8M press sum, the "Stadium
+    // era" label, no tickets or shows, the note's "roughly $11.8M"), the data
+    // prints the 23 Dec fingerprint, so that edit alone moved it.
+    const LD_NOTE_SHIPPED =
+      "The stadium-era run behind the album — off the back of his Madison Square Garden debut, it made him the first African artist to headline a UK stadium (London Stadium) and to sell out a US stadium (Citi Field). The tour grossed roughly $11.8M across its dates.";
+    const toursAsShipped1223 = tours.map((t) => {
+      if (t.name !== "Love, Damini Tour") return t;
+      const { name, years, partial, partialNote, dates } = t;
+      return { name, years, gross: "$11.8M", meta: "Stadium era", partial, partialNote, note: LD_NOTE_SHIPPED, dates };
+    });
+    expect(toursAsShipped1223.filter((t, i) => t !== tours[i])).toHaveLength(1);
+    expect(print({ tours: toursAsShipped1223, festivals, otherShows, concerts, upcomingShows, performedCountries })).toBe("1e51fd3f53f54be4");
   });
 
   it("and every earlier edit alone moved it: the older controls, on the data of 13 Dec 2026", () => {
