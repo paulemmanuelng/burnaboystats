@@ -87,7 +87,10 @@ describe("a moved page's share picture goes to FaveIQ's card for the same page",
       const twin = new URL(movedTo(page) ?? "").pathname;
       expect(await ask(`${page}/opengraph-image/x1?y2`), page).toEqual({ by: "proxy", status: 308, location: `${FAVEIQ}/api/og${twin}/og.png` });
     }
-  });
+    // The whole redirect table, once per page: the 406 pages took 3.9 s on GitHub's
+    // runner (main, 31 Dec 2026), and the 524 since the four who joined that day
+    // took 6.0 s, past vitest's 5 s default.
+  }, 30_000);
 
   it("for anyone who asks, a preview fetcher or a script", async () => {
     for (const ua of ["Twitterbot/1.0", "WhatsApp/2.23.20.0 A", "curl/8.7.1", ""]) expect(await ask("/afrobeats/tems/opengraph-image/104qvv4?x", ua), ua).toEqual(toCard("/tems"));
