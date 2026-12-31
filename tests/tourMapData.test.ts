@@ -219,14 +219,16 @@ describe("the headline figures", () => {
   // spots and festival sets; every figure here is card_counts.py's own. The
   // same day his two guest nights in Lagos (19 and 22 December 2026): two
   // appearances and two shows more.
-  it("267 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
+  // 268 shows and 106 tour dates since Love, Damini listed its Dallas night
+  // (12 Apr 2023) on 31 Dec 2026.
+  it("268 documented shows, 117 cities, 2010–2026, London Stadium 58,973", () => {
     expect(tourMapTotals).toMatchObject({
       countries: 58,
       regions: 7,
       continents: 6,
-      tourDates: 105,
+      tourDates: 106,
       appearances: 162,
-      documentedShows: 267,
+      documentedShows: 268,
       milestones: 8,
       cities: 117,
       years: "2010–2026",
@@ -250,7 +252,7 @@ describe("the headline figures", () => {
 
   it("the United States card counts the World Cup Final at MetLife and files the Fillmore under Silver Spring", () => {
     const us = get("United States");
-    expect(us.documented).toBe("51 tour dates · 14 festival and one-off appearances · 3 live milestones · 34 cities · 2017–2026");
+    expect(us.documented).toBe("52 tour dates · 14 festival and one-off appearances · 3 live milestones · 34 cities · 2017–2026");
     // Negative control: the card as it read on 5 Oct 2026.
     expect(us.documented).not.toBe("50 tour dates · 7 festival and one-off appearances · 2 live milestones · 30 cities · 2018–2025");
     expect(MOMENT_PLACE["FIFA World Cup Final halftime show"]).toEqual({ country: "United States", city: "East Rutherford", repeats: false });

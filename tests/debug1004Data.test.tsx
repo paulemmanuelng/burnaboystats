@@ -360,7 +360,9 @@ describe("C-07: a map line names no more nights than the card counts; Love, Dami
     // The same 30 nights joined before the tour was part of the key; 41 since
     // No Sign of Weakness's eleven North American single nights joined the
     // board (13 Nov 2026). Toronto's two nights are a run, so they join none.
-    expect(joined).toBe(41);
+    // 42 since Love, Damini's Dallas night (12 Apr 2023) got its date (31 Dec
+    // 2026).
+    expect(joined).toBe(42);
     expect(tourKey("Space Drift World Tour")).toBe(tourKey("Space Drift Tour"));
     expect(tourKey("Love, Damini Tour")).not.toBe(tourKey("Space Drift Tour"));
   });
@@ -445,19 +447,40 @@ describe("D-04: /certifications, /records/tours and the map are dated by their d
     // $8.11M from 95,476 tickets over 7 reported shows (TouringData's #Update
     // of 20 Dec 2023), not the press sum of $11.8M (owner, "for the tour gross
     // only box office counts"); the stamp moved.
-    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "1493c424767685cf", stamp: "2026-12-31" });
+    // Re-pinned again the same day: Love, Damini lists its Dallas night (12 Apr
+    // 2023), and Space Drift carries its reported box office, $3.30M from
+    // 36,255 tickets over 3 of its 14 shows (owner, "Fix both"); the stamp was
+    // already that day.
+    expect({ fingerprint, stamp: TOURS_EDITED_ON }).toEqual({ fingerprint: "de069f5219208d49", stamp: "2026-12-31" });
+    // Negative control for that second edit: without the Dallas date and
+    // Space Drift's gross, tickets, shows and note sentence, the data prints
+    // the morning's fingerprint, so that edit alone moved it.
+    const SD_SENTENCE = " Box office was reported for 3 of its 14 shows: $3.30M from 36,255 tickets.";
+    const toursBeforeFixBoth = tours.map((t) => {
+      if (t.name === "Love, Damini Tour") return { ...t, dates: t.dates?.filter((d) => d.venue !== "American Airlines Center") };
+      if (t.name !== "Space Drift World Tour") return t;
+      const sd: typeof t = { ...t, note: t.note?.replace(SD_SENTENCE, "") };
+      delete sd.gross;
+      delete sd.tickets;
+      delete sd.shows;
+      return sd;
+    });
+    expect(tours.find((t) => t.name === "Space Drift World Tour")!.note).toContain(SD_SENTENCE);
+    expect(toursBeforeFixBoth.find((t) => t.name === "Love, Damini Tour")!.dates).toHaveLength(tours.find((t) => t.name === "Love, Damini Tour")!.dates!.length - 1);
+    expect(toursBeforeFixBoth.filter((t, i) => t !== tours[i])).toHaveLength(2);
+    expect(print({ tours: toursBeforeFixBoth, festivals, otherShows, concerts, upcomingShows, performedCountries })).toBe("1493c424767685cf");
     // Negative control for the 31 Dec edit: with Love, Damini's line as it
     // shipped from 1795df22 to e49c589d (the $11.8M press sum, the "Stadium
     // era" label, no tickets or shows, the note's "roughly $11.8M"), the data
     // prints the 23 Dec fingerprint, so that edit alone moved it.
     const LD_NOTE_SHIPPED =
       "The stadium-era run behind the album — off the back of his Madison Square Garden debut, it made him the first African artist to headline a UK stadium (London Stadium) and to sell out a US stadium (Citi Field). The tour grossed roughly $11.8M across its dates.";
-    const toursAsShipped1223 = tours.map((t) => {
+    const toursAsShipped1223 = toursBeforeFixBoth.map((t) => {
       if (t.name !== "Love, Damini Tour") return t;
       const { name, years, partial, partialNote, dates } = t;
       return { name, years, gross: "$11.8M", meta: "Stadium era", partial, partialNote, note: LD_NOTE_SHIPPED, dates };
     });
-    expect(toursAsShipped1223.filter((t, i) => t !== tours[i])).toHaveLength(1);
+    expect(toursAsShipped1223.filter((t, i) => t !== toursBeforeFixBoth[i])).toHaveLength(1);
     expect(print({ tours: toursAsShipped1223, festivals, otherShows, concerts, upcomingShows, performedCountries })).toBe("1e51fd3f53f54be4");
   });
 

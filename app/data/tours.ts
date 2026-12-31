@@ -98,7 +98,11 @@ export interface Tour {
  *  31 Dec 2026: Love, Damini's gross is its reported box office, $8.11M from
  *  95,476 tickets over 7 reported shows (TouringData's #Update of 20 Dec
  *  2023), not a press sum of $11.8M (owner: "for the tour gross only box
- *  office counts"). */
+ *  office counts").
+ *  31 Dec 2026, later: Love, Damini lists its Dallas night (12 Apr 2023),
+ *  and Space Drift carries its reported box office, $3.30M from 36,255
+ *  tickets over 3 of its 14 shows (TouringData's 3/14 total; owner: "Fix
+ *  both"). */
 export const TOURS_EDITED_ON = "2026-12-31";
 
 export const tours: Tour[] = [
@@ -262,6 +266,12 @@ export const tours: Tour[] = [
       { date: "Dec 8, 2022", venue: "Capital One Arena", city: "Washington, D.C.", country: "USA", cap: 20356 },
       { date: "Dec 9, 2022", venue: "Addition Financial Arena", city: "Orlando", country: "USA" },
       { date: "Apr 8, 2023", venue: "Oakland Arena", city: "Oakland", country: "USA", cap: 19500 },
+      // Added 31 Dec 2026 (owner: "Fix both"). TouringData's LOVE, DAMINI post
+      // of 16 Jun 2023, read from the owner's screenshot (love-damini-read.md):
+      // American Airlines Center, Dallas, 12 Apr 2023, 6,050 tickets (79.41%),
+      // $559,332, the board's row in tourRevenue.ts. No cap: the venue's listed
+      // capacity was not read.
+      { date: "Apr 12, 2023", venue: "American Airlines Center", city: "Dallas", country: "USA" },
       // https://www.defense-92.fr/musique/burna-boy-dechaine-la-paris-la-defense-arena-76437
       // https://notjustok.com/news/moments-from-burna-boys-concert-in-france/
       // Read 22 and 23 Dec 2026.
@@ -273,7 +283,19 @@ export const tours: Tour[] = [
   {
     name: "Space Drift World Tour",
     years: "2021–22",
-    note: "His first run as a Grammy winner — a pandemic-forced repackaging of the shelved Twice as Tall tour into a new global trek celebrating both the African Giant and Twice as Tall eras. Highlights: his O2 Arena headline debut, becoming the first African artist to headline the Hollywood Bowl, an Amsterdam night that sold out the Ziggo Dome in 19 minutes — making him the first African artist ever to sell out the venue — a Lagos homecoming, and a Madison Square Garden finale — the first Nigerian artist to sell out the venue.",
+    gross: "$3.30M",
+    tickets: "36,255",
+    // Shows box office was reported for, not dates.length (as I Told Them…).
+    //
+    // TouringData's SPACE DRIFT posts (25 and 27 May 2022, read from the
+    // owner's screenshots; burna-read.md): its 3/14 total is $3,302,776 from
+    // 36,255 tickets, the board's three Space Drift rows in tourRevenue.ts
+    // (Madison Square Garden, The O2 Arena, 3Arena) to the dollar and the
+    // ticket. Added 31 Dec 2026 (owner: "Fix both") under the owner's rule
+    // that a tour's gross is its reported box office;
+    // tests/tourGrossIsBoxOffice.test.ts holds it to its rows.
+    shows: 3,
+    note: "His first run as a Grammy winner — a pandemic-forced repackaging of the shelved Twice as Tall tour into a new global trek celebrating both the African Giant and Twice as Tall eras. Highlights: his O2 Arena headline debut, becoming the first African artist to headline the Hollywood Bowl, an Amsterdam night that sold out the Ziggo Dome in 19 minutes — making him the first African artist ever to sell out the venue — a Lagos homecoming, and a Madison Square Garden finale — the first Nigerian artist to sell out the venue. Box office was reported for 3 of its 14 shows: $3.30M from 36,255 tickets.",
     partial: true,
     dates: [
       { date: "Aug 27, 2021", venue: "The O2 Arena", city: "London", country: "UK", cap: 20000 },

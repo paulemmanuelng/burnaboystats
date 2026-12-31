@@ -65,12 +65,13 @@ function partsFromRows(t: Pick<Tour, "name" | "gross" | "tickets" | "shows">): s
 describe("a tour's gross is its reported box office: the sum of its board rows", () => {
   it("every tour with a gross agrees with its rows: gross and tickets within 0.5%, the show count exactly", () => {
     expect(tours.flatMap(partsFromRows)).toEqual([]);
-    // Not vacuous: the three tours with a gross today are all checked.
-    expect(tours.filter((t) => t.gross).map((t) => t.name)).toEqual(["No Sign of Weakness Tour", "I Told Them… Tour", "Love, Damini Tour"]);
+    // Not vacuous: the four tours with a gross today are all checked.
+    expect(tours.filter((t) => t.gross).map((t) => t.name)).toEqual(["No Sign of Weakness Tour", "I Told Them… Tour", "Love, Damini Tour", "Space Drift World Tour"]);
     expect(tours.filter((t) => t.gross).map((t) => reported(t.name))).toEqual([
       { gross: 9_086_866, tickets: 101_301, shows: 17 },
       { gross: 30_452_307, tickets: 303_432, shows: 22 },
       { gross: 8_107_361, tickets: 95_476, shows: 7 },
+      { gross: 3_302_776, tickets: 36_255, shows: 3 },
     ]);
   });
 
@@ -165,5 +166,30 @@ describe("Love, Damini: the board's rows and the tour's line are TouringData's",
     expect(t.note).toContain("Box office was reported for 7 of its 22 shows");
     expect(t.note).toContain("$8.11M from 95,476 tickets");
     expect(t.note).not.toContain("$11.8M");
+  });
+});
+
+describe("Space Drift: the tour's line is TouringData's 3/14 total", () => {
+  // TouringData's SPACE DRIFT posts, read from the owner's screenshots
+  // (burna-read.md, 3 Oct 2026): Madison Square Garden in the post of 25 May
+  // 2022, The O2 Arena and 3Arena in the post of 27 May 2022, whose running
+  // total reads 3/14: $3,302,776 from 36,255 tickets. Typed here from that
+  // read, not from the rows, so the check is not the data against itself.
+  const SD = "Space Drift World Tour";
+  const TD_3_OF_14 = { gross: 3_302_776, tickets: 36_255, shows: 3 };
+
+  it("the board's three rows are the three shows TD posted, each sourced to its post", () => {
+    expect(revenueShows.filter((r) => r.artist === HIS && r.tour === SD).map((r) => [r.venue, r.revenue, r.tickets, r.source])).toEqual([
+      ["Madison Square Garden", 1_576_641, "13,586", "TouringData, X post of 25 May 2022 (SPACE DRIFT), from the owner's screenshot"],
+      ["The O2 Arena", 1_347_333, "15,165", "TouringData, X post of 27 May 2022 (SPACE DRIFT), from the owner's screenshot"],
+      ["3Arena", 378_802, "7,504", "TouringData, X post of 27 May 2022 (SPACE DRIFT), from the owner's screenshot"],
+    ]);
+    expect(revenueStands.filter((r) => r.tour === SD)).toEqual([]);
+  });
+
+  it("the rows add up to that total, and the tour's line states it", () => {
+    expect(reported(SD)).toEqual(TD_3_OF_14);
+    const t = tours.find((x) => x.name === SD);
+    expect({ gross: t?.gross, tickets: t?.tickets, shows: t?.shows }).toEqual({ gross: "$3.30M", tickets: "36,255", shows: 3 });
   });
 });

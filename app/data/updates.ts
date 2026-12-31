@@ -73,6 +73,16 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    // Owner, 31 Dec 2026: "Fix both". Dallas: TouringData's LOVE, DAMINI post
+    // of 16 Jun 2023, read from the owner's screenshot (12 Apr 2023, 6,050
+    // tickets, $559,332). Space Drift: TouringData's 3/14 total, $3,302,776
+    // from 36,255 tickets, the board's three Space Drift rows exactly.
+    date: "2026-12-31",
+    category: "Tours",
+    text: "The Love, Damini Tour now lists its Dallas night (12 Apr 2023, $559,332), and the Space Drift World Tour shows its reported box office: $3,302,776 from 36,255 tickets, 3 of its 14 shows.",
+    href: "/records/tours",
+  },
+  {
     // TouringData's X posts (LOVE, DAMINI), read from the owner's screenshots:
     // its #Update of 20 Dec 2023 reads "$8,107,361 Revenue ($1,158,194 avg.)
     // / 95,476 Tickets Sold (13,639 avg.) / $84.92 Average Price / 7/22

@@ -43,10 +43,14 @@ describe("Dublin, 17 Mar 2022 (3Arena, Space Drift)", () => {
 
   // Nine until 23 Dec 2026: Stockholm, Hamburg, Manchester and the second Paris
   // night joined.
-  it("/api/v1/tours counts thirteen Space Drift shows and carries the date", async () => {
+  // Since 31 Dec 2026 the tour carries its reported box office, so its
+  // `shows` is the 3 reported shows, as for every tour with a gross; its
+  // dates are still the thirteen.
+  it("/api/v1/tours lists thirteen Space Drift dates and carries the date", async () => {
     const body = await GET().json();
     const sd = body.data.tours.find((t: { name: string }) => t.name === "Space Drift World Tour");
-    expect(sd.shows).toBe(13);
+    expect(sd.dates).toHaveLength(13);
+    expect(sd.shows).toBe(3);
     expect(sd.dates).toContainEqual({ date: "Mar 17, 2022", venue: "3Arena", city: "Dublin", country: "Ireland", capacity: 13000 });
   });
 });
