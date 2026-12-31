@@ -8,7 +8,9 @@
 # visitors paid the cold path for no content change. Nothing the site builds
 # from reads the excluded paths; tests/vercelIgnoreBuild.test.ts guards that.
 #
-# Production only: previews always build, so a PR's checks never change shape.
+# Production only. Since 31 Dec 2026 no preview builds at all (vercel.json
+# git.deploymentEnabled: only main deploys); if previews are ever turned back
+# on, they always build, so a PR's checks never change shape.
 [ "$VERCEL_ENV" != "production" ] && exit 1
 [ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
 # A shallow clone may not hold the previous deploy's commit: build.
