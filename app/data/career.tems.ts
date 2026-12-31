@@ -305,6 +305,7 @@ export const temsCareer: Career = {
     tgj21: ["That Grape Juice", "https://thatgrapejuice.net/2021/12/that-grape-juice-end-year-awards-2021-winners/"],
     tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
+    tgj26: ["That Grape Juice", "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/"],
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2020/11/the-future-awards-africa-3/"],
     aeausa: ["African Entertainment Awards USA", "https://aeausa.net/winners/"],
     aeausa2: ["African Entertainment Awards USA", "https://aeausa.net/press-release/7th-annual-african-entertainment-awards-usa-aeausa-2021-nomination-list/"],
@@ -378,6 +379,7 @@ export const temsCareer: Career = {
         { year: 2022, category: "Best Collaboration", work: "Move", won: false, from: ["tgj22"] },
         { year: 2022, category: "Best International Act", won: false, from: ["tgj22"] },
         { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
+        { year: 2026, category: "Best Collaboration", work: "Raindance", won: false, from: ["tgj26"] },
       ],
     },
     {

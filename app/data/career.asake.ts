@@ -166,6 +166,7 @@ export const asakeCareer: Career = {
     uma26: ["Urban Music Awards", "https://urbanmusicawards.org/uma-2026-winners"],
     uma26n: ["Urban Music Awards nominations", "https://urbanmusicawards.org/Nominees"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
+    tgj26: ["That Grape Juice", "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/"],
     musicinaf: ["Music In Africa", "https://musicinafrica.net/magazine/3music-awards-2024-all-nominees/"],
     turntable: ["TurnTable", "https://www.turntablecharts.com/magazine/6th/134"],
     pulse4: ["Pulse Nigeria", "https://www.pulse.ng/story/asake-makes-history-as-hes-declared-the-biggest-artist-of-2024-in-nigeria-2025040210135803979"],
@@ -247,6 +248,7 @@ export const asakeCareer: Career = {
       ceremony: "That Grape Juice End of Year Awards",
       results: [
         { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
+        { year: 2026, category: "Best Collaboration", work: "Jogodo", won: true, from: ["tgj26"] },
       ],
     },
     {

@@ -93,4 +93,45 @@ describe("awards read after the sweep", () => {
       },
     ]);
   });
+
+  it("counts That Grape Juice's 2026 results on its winners page, wins and nominations alike", () => {
+    // Reader-voted, with named nominees in every category, so a first place is
+    // a win. Most Active Fanbase goes to Wizkid, as in the five years before.
+    const page = "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/";
+    const of2026 = (slug: string) => results(slug, "That Grape Juice End of Year Awards").filter((r) => r.year === 2026);
+    const rows = (slug: string) => of2026(slug).map((r) => [r.category, r.work ?? null, r.won]);
+    expect(rows("tyla")).toEqual([
+      ["Single of the Year", "She Did It Again", true],
+      ["Best Collaboration", "She Did It Again", false],
+      ["Best Female", null, true],
+      ["Best International Act", null, false],
+      ["Tour / Residency of the Year", "A*POP World Tour", true],
+    ]);
+    expect(rows("ayra-starr")).toEqual([
+      ["Best International Act", null, true],
+      ["Underrated Album of the Year", "Starrgirl", true],
+      ["Should Have Been A Hit Award", "Amazing", true],
+    ]);
+    expect(rows("wizkid")).toEqual([
+      ["Best Collaboration", "Jogodo", true],
+      ["Best International Act", null, false],
+      ["Most Active Fanbase", "Wizkid FC", true],
+    ]);
+    expect(rows("asake")).toEqual([["Best Collaboration", "Jogodo", true]]);
+    expect(rows("davido")).toEqual([["Best International Act", null, false]]);
+    expect(rows("tems")).toEqual([["Best Collaboration", "Raindance", false]]);
+    expect(rows("burna-boy")).toEqual([
+      ["Best Collaboration", "Dai Dai (with Shakira)", false],
+      ["Best International Act", null, false],
+    ]);
+    for (const slug of ["tyla", "ayra-starr", "wizkid", "asake", "davido", "tems", "burna-boy"]) {
+      for (const r of of2026(slug)) expect(r.from.map((k) => url(slug, k))).toEqual([page]);
+    }
+    // burnaboystats' own awards list carries Burna Boy's two nominations too
+    const own = ceremonies.find((c) => c.name === "That Grape Juice End of Year Awards")?.noms ?? [];
+    expect(own.filter((n) => n.year === 2026).map((n) => [n.category, n.work ?? null, n.won])).toEqual([
+      ["Best Collaboration", "Dai Dai (with Shakira)", false],
+      ["Best International Act", null, false],
+    ]);
+  });
 });

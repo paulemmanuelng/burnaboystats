@@ -1642,6 +1642,11 @@ export const ceremonies: Ceremony[] = [
       // 22 Dec 2026.
       { year: 2023, category: "Best Male", won: true },
       { year: 2023, category: "Best International Act", won: false },
+      // 2026: That Grape Juice (winners),
+      // https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/. Read
+      // 31 Dec 2026.
+      { year: 2026, category: "Best Collaboration", work: "Dai Dai (with Shakira)", won: false },
+      { year: 2026, category: "Best International Act", won: false },
     ],
   },
   {

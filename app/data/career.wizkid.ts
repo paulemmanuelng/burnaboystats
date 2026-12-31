@@ -738,6 +738,7 @@ export const wizkidCareer: Career = {
     wp_The_Headies_2025: ["Wikipedia", "https://en.wikipedia.org/wiki/The_Headies_2025"],
     gmaa22w: ["Ghanamusicblog.net", "https://ghanamusicblog.net/global-music-awards-africa-2022-full-winners/"],
     tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
+    tgj26: ["That Grape Juice", "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/"],
     bellanaij: ["BellaNaija", "https://www.bellanaija.com/2011/08/dr-sid-asa-sound-sultan-m-i-2face-for-album-of-the-year-find-out-who-else-was-nominated-for-the-2011-headies/"],
     theheadie: ["The Headies", "https://theheadies.com/2011-winners/"],
     bellanaij2: ["BellaNaija", "https://www.bellanaija.com/2012/06/davido-genevieve-nnaji-ice-prince-rita-dominic-ramsey-nouah-chidinma-on-the-nigeria-entertainment-awards-7th-edition-nominees-list-view-the-full-list-photos-from-the-nominations-gala/"],
@@ -1652,6 +1653,9 @@ export const wizkidCareer: Career = {
         { year: 2025, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj25"] },
         { year: 2025, category: "Best Movie", work: "Wizkid: Long Live Lagos", won: true, from: ["tgj25"] },
         { year: 2025, category: "Best International Act", won: false, from: ["tgj25"] },
+        { year: 2026, category: "Best Collaboration", work: "Jogodo", won: true, from: ["tgj26"] },
+        { year: 2026, category: "Best International Act", won: false, from: ["tgj26"] },
+        { year: 2026, category: "Most Active Fanbase", work: "Wizkid FC", won: true, from: ["tgj26"] },
       ],
     },
     {

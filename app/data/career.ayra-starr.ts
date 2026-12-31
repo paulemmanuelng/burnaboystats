@@ -291,6 +291,7 @@ export const ayraStarrCareer: Career = {
     tgj22: ["That Grape Juice", "https://thatgrapejuice.net/2022/12/that-grape-juice-end-year-awards-2022-winners/"],
     tgj23: ["That Grape Juice", "https://thatgrapejuice.net/2023/12/that-grape-juice-end-of-year-awards-2023-winners/"],
     tgj24: ["That Grape Juice", "https://thatgrapejuice.net/2024/12/that-grape-juice-end-of-year-awards-2024-winners/"],
+    tgj26: ["That Grape Juice", "https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-winners/"],
     aeausa: ["African Entertainment Awards USA", "https://aeausa.net/winners/"],
     aeausa2: ["African Entertainment Awards USA", "https://aeausa.net/press-release/7th-annual-african-entertainment-awards-usa-aeausa-2021-nomination-list/"],
     thenet2: ["The NET", "https://thenet.ng/net-honours-class-of-2021/"],
@@ -403,6 +404,9 @@ export const ayraStarrCareer: Career = {
         { year: 2023, category: "Best International Act", won: false, from: ["tgj23"] },
         { year: 2024, category: "Best International Act", won: false, from: ["tgj24"] },
         { year: 2025, category: "Best International Act", won: true, from: ["tgj25"] },
+        { year: 2026, category: "Best International Act", won: true, from: ["tgj26"] },
+        { year: 2026, category: "Underrated Album of the Year", work: "Starrgirl", won: true, from: ["tgj26"] },
+        { year: 2026, category: "Should Have Been A Hit Award", work: "Amazing", won: true, from: ["tgj26"] },
       ],
     },
     {

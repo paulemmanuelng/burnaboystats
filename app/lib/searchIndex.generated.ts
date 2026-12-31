@@ -797,7 +797,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "That Grape Juice End of Year Awards",
     "path": "/records/awards#body=That%20Grape%20Juice%20End%20of%20Year%20Awards",
     "section": "Awards",
-    "description": "1 win from 6 nominations.",
+    "description": "1 win from 8 nominations.",
     "keywords": [
       "award",
       "awards",
