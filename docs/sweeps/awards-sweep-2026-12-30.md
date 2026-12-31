@@ -86,3 +86,10 @@ On 31 December, after those went live:
 Burna Boy goes from 100 wins to 101, on burnaboystats and on his Career page alike. burnaboystats' own awards data goes from 450 rows to 451 and from 65 award bodies to 66.
 
 Tyla's Career page goes from 47 wins to 48, and from 82 awards and honours to 83.
+
+Later on 31 December, from a fan's pointers:
+
+- **Added: Tyla, Gold House's A100 list of the most impactful Asian Pacific leaders, 2025 (honour)**: Variety printed the full list on 1 May 2025, with "Tyla (Music Artist)": <https://variety.com/2025/film/news/jon-m-chu-bong-joon-ho-charli-xcx-gold-house-a100-list-1236382608/>. Gold House's own press release does not name her. The list has no nominees, so it is an honour. She is not on Gold House's 2026 list, renamed the Gold100: <https://goldhouse.org/gold100/>.
+- **Not yet: That Grape Juice End of Year Awards 2026**: its vote page (25 December) says the winners come out on New Year's Eve: <https://thatgrapejuice.net/2026/12/that-grape-juice-end-of-year-awards-2026-vote/>. Its rows go in from the winners page once it is up, not from the vote counts.
+
+Tyla's Career page goes from 35 honours to 36, and from 83 awards and honours to 84.

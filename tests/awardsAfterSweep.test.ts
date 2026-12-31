@@ -80,4 +80,17 @@ describe("awards read after the sweep", () => {
       "https://www.instagram.com/p/DSFTRh9DG05/",
     ]);
   });
+
+  it("lists Tyla's 2025 Gold House A100 as an honour, on Variety's printing of the full list", () => {
+    // The list has no nominees, so it is an honour, not a win. Gold House's own
+    // press release does not name her; she is not on its 2026 list (the Gold100).
+    const honours = careerFor("tyla")?.honours ?? [];
+    expect(honours.filter((h) => h.claim.includes("Gold House"))).toEqual([
+      {
+        date: "2025-05-01",
+        claim: "Gold House’s A100 list of the most impactful Asian Pacific leaders",
+        source: ["Variety", "https://variety.com/2025/film/news/jon-m-chu-bong-joon-ho-charli-xcx-gold-house-a100-list-1236382608/"],
+      },
+    ]);
+  });
 });

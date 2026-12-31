@@ -846,6 +846,7 @@ export const tylaCareer: Career = {
     { date: "2026-07-30", claim: "Barack Obama’s 2026 summer playlist", source: ["REVOLT", "https://www.revolt.tv/article/barack-obama-2026-summer-playlist-drake-doechii-tyla-raye"] },
     { date: "2025-11-04", claim: "Glamour Women of the Year Awards’ Global Woman of the Year", source: ["Glamour South Africa", "https://www.glamour.co.za/lifestyle/icymi-a-look-inside-the-2025-glamour-women-of-the-year-event-21e3b8d8-62be-4a27-a56e-a2c08a1eebaa"] },
     { date: "2025-10", claim: "250 Greatest Songs of the 21st Century: Water, No. 135, Rolling Stone", source: ["Legit.ng", "https://www.legit.ng/entertainment/music/1677701-wizkid-burna-boy-tems-obo-rema-rolling-stones-250-greatest-songs-21st-century-list/"] },
+    { date: "2025-05-01", claim: "Gold House’s A100 list of the most impactful Asian Pacific leaders", source: ["Variety", "https://variety.com/2025/film/news/jon-m-chu-bong-joon-ho-charli-xcx-gold-house-a100-list-1236382608/"] },
     { date: "2025-03-29", claim: "Billboard Women in Music Impact Award", source: ["Cape Argus", "https://capeargus.co.za/entertainment/celebrity-news/international/2025-03-31-tyla-shines-as-she-accepts-the-impact-prize-at-the-2025-billboard-women-in-music-awards/"] },
     { date: "2025-03", claim: "British Vogue cover", source: ["BellaNaija", "https://www.bellanaija.com/2025/02/tyla-british-vogue-march-2025/"] },
     { date: "2025", claim: "Madame Tussauds Hot 100", source: ["Madame Tussauds", "https://www.madametussauds.com/berlin/en/information/news/hot-100-2025/"] },
