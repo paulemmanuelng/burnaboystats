@@ -24,8 +24,10 @@ const hisRuns = revenueStands.filter((r) => r.artist === HIS);
 const entries = Object.entries(box).flatMap(([tour, nights]) => Object.entries(nights).map(([iso, n]) => ({ tour, iso, n })));
 
 /** His board rows no tour lists a date for (Love, Damini is `partial`):
- *  pinned by name, so a new orphan fails rather than vanishing quietly. */
-const DATELESS = ["La Défense Arena 2023", "American Airlines Center 2023"];
+ *  pinned by name, so a new orphan fails rather than vanishing quietly.
+ *  Dallas (American Airlines Center 2023) left the list on 31 Dec 2026, when
+ *  Love, Damini listed its 12 Apr 2023 night (owner, "Fix both"). */
+const DATELESS = ["La Défense Arena 2023"];
 
 describe("every board night lands on one tour date", () => {
   it("the board is ranked by gross, so a row's place is its rank", () => {
