@@ -2763,9 +2763,11 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 12 April",
     "path": "/on-this-day/12-april",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 12 April, 2022.",
+    "description": "2 Burna Boy milestones dated 12 April, 2022–2023.",
     "keywords": [
       "april 12",
+      "american airlines center",
+      "dallas",
       "rotterdam ahoy",
       "rotterdam"
     ],
