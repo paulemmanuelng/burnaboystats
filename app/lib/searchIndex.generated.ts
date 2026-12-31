@@ -290,6 +290,20 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "Entertainment Arts Excellence Awards (EAEA)",
+    "path": "/records/awards#body=Entertainment%20Arts%20Excellence%20Awards%20(EAEA)",
+    "section": "Awards",
+    "description": "1 win from 1 nomination.",
+    "keywords": [
+      "award",
+      "awards",
+      "ceremony",
+      "won",
+      "nomination"
+    ],
+    "generated": true
+  },
+  {
     "title": "Galaxy Music Awards",
     "path": "/records/awards#body=Galaxy%20Music%20Awards",
     "section": "Awards",

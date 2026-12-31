@@ -142,8 +142,13 @@
  *  30 Dec 2026, last: the Nigeria South South Music Awards’ 2013 Best African
  *  Act comes off, and the body with it. No source names him for it, so his
  *  Career page never counted it; /methodology lists the body with those no
- *  source ties to him. */
-export const AWARDS_EDITED_ON = "2026-12-30";
+ *  source ties to him.
+ *  31 Dec 2026: the Entertainment Arts Excellence Awards’ 2025 Overall Male
+ *  Artist of the Year goes in, and the body with it (NotJustOk and Trickle
+ *  Media; the ceremony was on 30 November 2025). It is not the AAEA’s Overall
+ *  Male Artist in Africa: that was April 2025’s ceremony in Nairobi, with its
+ *  own categories and winners. */
+export const AWARDS_EDITED_ON = "2026-12-31";
 
 /** "October 2026", the month of AWARDS_EDITED_ON, as /records/awards prints it. */
 export const AWARDS_EDITED_MONTH = new Date(`${AWARDS_EDITED_ON}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -1269,6 +1274,17 @@ export const ceremonies: Ceremony[] = [
     ],
   },
   {
+    name: "Entertainment Arts Excellence Awards (EAEA)",
+    noms: [
+      // 2025: NotJustOk,
+      // https://notjustok.com/news/nigerian-stars-shine-as-davido-burna-boy-ayra-starr-sweep-top-honors-at-2025-eaea-awards/;
+      // Trickle Media,
+      // https://tricklemedia.net/davido-dominates-the-2025-entertainment-arts-excellence-awards/.
+      // Read 31 Dec 2026.
+      { year: 2025, category: "Overall Male Artist of the Year", won: true },
+    ],
+  },
+  {
     name: "Metro FM Music Awards",
     noms: [
       // 2015: Music In Africa,
@@ -2242,6 +2258,7 @@ export const AWARD_BODY_TIERS: readonly { tier: string; bodies: readonly string[
       "MTN Liberia Music Awards",
       "4Syte TV Music Video Awards",
       "Africa Arts and Entertainment Awards (AAEA)",
+      "Entertainment Arts Excellence Awards (EAEA)",
       "Planet Rap Awards",
       "Galaxy Music Awards",
       "Rocklan One Radio Music Awards",
