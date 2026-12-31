@@ -81,8 +81,8 @@ describe("a moved page's share picture goes to FaveIQ's card for the same page",
       ...certCountryCodes().map((c) => `/compare/in/${countrySlug(c)}`),
       "/records/tours/revenue/countries",
     ];
-    // Burna Boy's 24 pairs since 27 Dec 2026; his other moved pages keep their pictures (below).
-    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it, less his 12 pages").toBe(410 - 3 - 1);
+    // Burna Boy's 24 pairs since 27 Dec 2026, 28 since 31 Dec 2026; his other moved pages keep their pictures (below).
+    expect(pages.length, "the moved section, as tests/faveiqMove.test.ts counts it, less his 12 pages").toBe(528 - 3 - 1);
     for (const page of pages) {
       const twin = new URL(movedTo(page) ?? "").pathname;
       expect(await ask(`${page}/opengraph-image/x1?y2`), page).toEqual({ by: "proxy", status: 308, location: `${FAVEIQ}/api/og${twin}/og.png` });

@@ -209,9 +209,12 @@ describe("a separately-priced programme is its own line (Paul, 23 Sep 2026)", ()
     // Asake) are each one RIAA plaque on two lines. 48 lines and 44 records
     // since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA, 5 Nov 2026). 51
     // lines and 46 records since 23 Dec 2026: "SAD GIRLZ LUV MONEY" (Amaarae and
-    // MOLIY, one plaque) and MOLIY's "Shake It To The Max (FLY) (Remix)".
-    expect(riaa.lines.reduce((n, l) => n + l.plaques, 0)).toBe(51);
-    expect(riaa.plaques).toBe(46);
+    // MOLIY, one plaque) and MOLIY's "Shake It To The Max (FLY) (Remix)". 54
+    // lines and 49 records since 31 Dec 2026: Libianca's "People" Platinum, Fuse
+    // ODG's "Light It Up (Remix)" 2x Platinum and Master KG's "Jerusalema" Gold,
+    // each held by one board artist alone.
+    expect(riaa.lines.reduce((n, l) => n + l.plaques, 0)).toBe(54);
+    expect(riaa.plaques).toBe(49);
     expect(
       riaa.records.filter((r) => r.holders.length > 1).map((r) => r.plaque.title).sort(),
     ).toEqual(["Bandana", "Essence", "Ginger", "Mood", "SAD GIRLZ LUV MONEY"]);
@@ -225,10 +228,11 @@ describe("a separately-priced programme is its own line (Paul, 23 Sep 2026)", ()
     // counts a person once however many programmes certified them.
     expect(us.units).toBe(riaa.units + latin.units);
     expect(us.plaques).toBe(riaa.plaques + latin.plaques);
-    expect(us.artists).toBe(18); // 15 until 23 Dec 2026: + Amaarae, MOLIY and Mr Eazi
+    expect(us.artists).toBe(21); // 15 until 23 Dec 2026: + Amaarae, MOLIY and Mr Eazi; 18 until 31 Dec 2026: + Fuse ODG, Libianca and Master KG
     // 18 since 11 Nov 2026: Ayra Starr now has a line on both programmes;
-    // she was already counted once among the 15 artists. 21 since 23 Dec 2026.
-    expect(riaa.lines.length + latin.lines.length).toBe(21);
+    // she was already counted once among the 15 artists. 21 since 23 Dec 2026,
+    // 24 since 31 Dec 2026.
+    expect(riaa.lines.length + latin.lines.length).toBe(24);
     for (const code of certCountryCodes().filter((c) => c !== "US")) {
       expect(priceCountry(code, OPTS).programs.length, code).toBe(1);
     }

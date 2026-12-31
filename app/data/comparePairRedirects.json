@@ -95,8 +95,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-burna-boy",
+    "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-burna-boy",
     "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-burna-boy",
+    "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-burna-boy",
+    "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-master-kg",
     "permanent": true
   },
   {
@@ -112,6 +127,11 @@
   {
     "source": "/compare/mr-eazi-vs-burna-boy",
     "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-burna-boy",
+    "destination": "https://faveiq.com/afrobeats/compare/burna-boy-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -210,8 +230,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-wizkid",
     "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-master-kg",
     "permanent": true
   },
   {
@@ -227,6 +262,11 @@
   {
     "source": "/compare/mr-eazi-vs-wizkid",
     "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-wizkid",
+    "destination": "https://faveiq.com/afrobeats/compare/wizkid-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -320,8 +360,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-seyi-vibez",
     "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-master-kg",
     "permanent": true
   },
   {
@@ -337,6 +392,11 @@
   {
     "source": "/compare/mr-eazi-vs-seyi-vibez",
     "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-seyi-vibez",
+    "destination": "https://faveiq.com/afrobeats/compare/seyi-vibez-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -425,8 +485,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-davido",
     "destination": "https://faveiq.com/afrobeats/compare/davido-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-master-kg",
     "permanent": true
   },
   {
@@ -442,6 +517,11 @@
   {
     "source": "/compare/mr-eazi-vs-davido",
     "destination": "https://faveiq.com/afrobeats/compare/davido-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-davido",
+    "destination": "https://faveiq.com/afrobeats/compare/davido-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -525,8 +605,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-rema",
     "destination": "https://faveiq.com/afrobeats/compare/rema-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-master-kg",
     "permanent": true
   },
   {
@@ -542,6 +637,11 @@
   {
     "source": "/compare/mr-eazi-vs-rema",
     "destination": "https://faveiq.com/afrobeats/compare/rema-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-rema",
+    "destination": "https://faveiq.com/afrobeats/compare/rema-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -620,8 +720,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-asake",
     "destination": "https://faveiq.com/afrobeats/compare/asake-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-master-kg",
     "permanent": true
   },
   {
@@ -637,6 +752,11 @@
   {
     "source": "/compare/mr-eazi-vs-asake",
     "destination": "https://faveiq.com/afrobeats/compare/asake-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-asake",
+    "destination": "https://faveiq.com/afrobeats/compare/asake-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -710,8 +830,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-tyla",
     "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-master-kg",
     "permanent": true
   },
   {
@@ -727,6 +862,11 @@
   {
     "source": "/compare/mr-eazi-vs-tyla",
     "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-tyla",
+    "destination": "https://faveiq.com/afrobeats/compare/tyla-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -795,8 +935,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-tems",
     "destination": "https://faveiq.com/afrobeats/compare/tems-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-master-kg",
     "permanent": true
   },
   {
@@ -812,6 +967,11 @@
   {
     "source": "/compare/mr-eazi-vs-tems",
     "destination": "https://faveiq.com/afrobeats/compare/tems-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-tems",
+    "destination": "https://faveiq.com/afrobeats/compare/tems-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -875,8 +1035,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-bnxn",
     "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-master-kg",
     "permanent": true
   },
   {
@@ -892,6 +1067,11 @@
   {
     "source": "/compare/mr-eazi-vs-bnxn",
     "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-bnxn",
+    "destination": "https://faveiq.com/afrobeats/compare/bnxn-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -950,8 +1130,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-omah-lay",
     "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-master-kg",
     "permanent": true
   },
   {
@@ -967,6 +1162,11 @@
   {
     "source": "/compare/mr-eazi-vs-omah-lay",
     "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-omah-lay",
+    "destination": "https://faveiq.com/afrobeats/compare/omah-lay-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1020,8 +1220,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-olamide",
     "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-master-kg",
     "permanent": true
   },
   {
@@ -1037,6 +1252,11 @@
   {
     "source": "/compare/mr-eazi-vs-olamide",
     "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-olamide",
+    "destination": "https://faveiq.com/afrobeats/compare/olamide-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1085,8 +1305,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ayra-starr",
     "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-master-kg",
     "permanent": true
   },
   {
@@ -1102,6 +1337,11 @@
   {
     "source": "/compare/mr-eazi-vs-ayra-starr",
     "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-ayra-starr",
+    "destination": "https://faveiq.com/afrobeats/compare/ayra-starr-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1145,8 +1385,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-odumodublvck",
     "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-master-kg",
     "permanent": true
   },
   {
@@ -1162,6 +1417,11 @@
   {
     "source": "/compare/mr-eazi-vs-odumodublvck",
     "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-odumodublvck",
+    "destination": "https://faveiq.com/afrobeats/compare/odumodublvck-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1200,8 +1460,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-fireboy-dml",
     "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-master-kg",
     "permanent": true
   },
   {
@@ -1217,6 +1492,11 @@
   {
     "source": "/compare/mr-eazi-vs-fireboy-dml",
     "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-fireboy-dml",
+    "destination": "https://faveiq.com/afrobeats/compare/fireboy-dml-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1250,8 +1530,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-kizz-daniel",
     "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-master-kg",
     "permanent": true
   },
   {
@@ -1267,6 +1562,11 @@
   {
     "source": "/compare/mr-eazi-vs-kizz-daniel",
     "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-kizz-daniel",
+    "destination": "https://faveiq.com/afrobeats/compare/kizz-daniel-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1295,8 +1595,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ckay",
     "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-master-kg",
     "permanent": true
   },
   {
@@ -1312,6 +1627,11 @@
   {
     "source": "/compare/mr-eazi-vs-ckay",
     "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-ckay",
+    "destination": "https://faveiq.com/afrobeats/compare/ckay-vs-fally-ipupa",
     "permanent": true
   },
   {
@@ -1335,8 +1655,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-black-sherif",
     "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-master-kg",
     "permanent": true
   },
   {
@@ -1355,6 +1690,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-black-sherif",
+    "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-black-sherif",
     "destination": "https://faveiq.com/afrobeats/compare/black-sherif-vs-amaarae",
     "permanent": true
@@ -1370,8 +1710,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-victony",
     "destination": "https://faveiq.com/afrobeats/compare/victony-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-master-kg",
     "permanent": true
   },
   {
@@ -1390,6 +1745,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-victony",
+    "destination": "https://faveiq.com/afrobeats/compare/victony-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-victony",
     "destination": "https://faveiq.com/afrobeats/compare/victony-vs-amaarae",
     "permanent": true
@@ -1400,8 +1760,23 @@
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-ruger",
     "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-master-kg",
     "permanent": true
   },
   {
@@ -1420,13 +1795,33 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-ruger",
+    "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-ruger",
     "destination": "https://faveiq.com/afrobeats/compare/ruger-vs-amaarae",
     "permanent": true
   },
   {
+    "source": "/compare/libianca-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-libianca",
+    "permanent": true
+  },
+  {
     "source": "/compare/oxlade-vs-adekunle-gold",
     "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-master-kg",
     "permanent": true
   },
   {
@@ -1445,8 +1840,63 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-adekunle-gold",
+    "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-adekunle-gold",
     "destination": "https://faveiq.com/afrobeats/compare/adekunle-gold-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/oxlade-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-oxlade",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-master-kg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/tiwa-savage-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-libianca",
+    "destination": "https://faveiq.com/afrobeats/compare/libianca-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fuse-odg-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-fuse-odg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-master-kg",
     "permanent": true
   },
   {
@@ -1465,8 +1915,68 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-oxlade",
+    "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-oxlade",
     "destination": "https://faveiq.com/afrobeats/compare/oxlade-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/master-kg-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-master-kg",
+    "permanent": true
+  },
+  {
+    "source": "/compare/tiwa-savage-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-fuse-odg",
+    "destination": "https://faveiq.com/afrobeats/compare/fuse-odg-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/tiwa-savage-vs-master-kg",
+    "destination": "https://faveiq.com/afrobeats/compare/master-kg-vs-tiwa-savage",
+    "permanent": true
+  },
+  {
+    "source": "/compare/moliy-vs-master-kg",
+    "destination": "https://faveiq.com/afrobeats/compare/master-kg-vs-moliy",
+    "permanent": true
+  },
+  {
+    "source": "/compare/mr-eazi-vs-master-kg",
+    "destination": "https://faveiq.com/afrobeats/compare/master-kg-vs-mr-eazi",
+    "permanent": true
+  },
+  {
+    "source": "/compare/fally-ipupa-vs-master-kg",
+    "destination": "https://faveiq.com/afrobeats/compare/master-kg-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-master-kg",
+    "destination": "https://faveiq.com/afrobeats/compare/master-kg-vs-amaarae",
     "permanent": true
   },
   {
@@ -1480,6 +1990,11 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-tiwa-savage",
+    "destination": "https://faveiq.com/afrobeats/compare/tiwa-savage-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-tiwa-savage",
     "destination": "https://faveiq.com/afrobeats/compare/tiwa-savage-vs-amaarae",
     "permanent": true
@@ -1490,13 +2005,28 @@
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-moliy",
+    "destination": "https://faveiq.com/afrobeats/compare/moliy-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-moliy",
     "destination": "https://faveiq.com/afrobeats/compare/moliy-vs-amaarae",
     "permanent": true
   },
   {
+    "source": "/compare/fally-ipupa-vs-mr-eazi",
+    "destination": "https://faveiq.com/afrobeats/compare/mr-eazi-vs-fally-ipupa",
+    "permanent": true
+  },
+  {
     "source": "/compare/amaarae-vs-mr-eazi",
     "destination": "https://faveiq.com/afrobeats/compare/mr-eazi-vs-amaarae",
+    "permanent": true
+  },
+  {
+    "source": "/compare/amaarae-vs-fally-ipupa",
+    "destination": "https://faveiq.com/afrobeats/compare/fally-ipupa-vs-amaarae",
     "permanent": true
   }
 ]

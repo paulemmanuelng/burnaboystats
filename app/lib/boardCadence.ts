@@ -66,10 +66,18 @@ const COUNT_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", 
 export const boardRereadClause = (apos: "'" | "\u2019" = "'"): string => rereadClause([AFROBEATS_LAST_FULL_SWEEP], apos) + joinedClause();
 
 /** "; the five who joined since, on 23 December 2026", or nothing. `glue` keeps
- *  the date in one piece on a page; plain text takes it as it is. */
+ *  the date in one piece on a page; plain text takes it as it is. Artists who
+ *  joined on different days are counted day by day, so no one's day is moved:
+ *  "; the five who joined since, on 23 December 2026, and the four on 31
+ *  December 2026" (31 Dec 2026, when four more joined). */
 export function joinedClause(glue: (clause: string) => string = nb): string {
   const days = Object.values(AFROBEATS_JOINED_SINCE_SWEEP).sort();
-  return days.length === 0 ? "" : `; the ${COUNT_WORDS[days.length] ?? days.length} who joined since, on ${glue(longDay(days.at(-1)!))}`;
+  if (days.length === 0) return "";
+  const word = (n: number) => COUNT_WORDS[n] ?? String(n);
+  const groups = [...new Set(days)].map((d) => ({ n: days.filter((x) => x === d).length, day: glue(longDay(d)) }));
+  const [first, ...later] = groups;
+  const rest = later.map((g) => `the ${word(g.n)} on ${g.day}`);
+  return `; the ${word(first.n)} who joined since, on ${first.day}` + (rest.length ? `, and ${rest.join(", and ")}` : "");
 }
 
 /** How many of the board's `all` artists the full sweep read: the rest joined

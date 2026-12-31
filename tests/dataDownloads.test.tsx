@@ -532,7 +532,10 @@ describe("register_url links only a register that can show the plaque", () => {
     // certificate: the body's archive ends with 2015, so its row links nothing.
     // Since 23 Dec 2026, eight more from TurnTable's own articles: five of 2024 the
     // register never listed, and three of ODUMODUBLVCK's.
-    const announced = new Set(["BNXN|RnB|NG", "Seyi Vibez|Vibez Incorporation Mixtape, Vol. 1|NG", "Victony|Outlaw|NG", "Kizz Daniel|TZA - EP|NG", "Ruger|RnB|NG", "ODUMODUBLVCK|THE MACHINE IS COMING|NG", "ODUMODUBLVCK|INDUSTRY MACHINE (album)|NG", "ODUMODUBLVCK|MOTION SICKNESS|NG", "Wizkid|One Dance|FI", "Tyla|Tyla|FR", "Ayra Starr|No Love|FR", "Tems|Raindance|NG", "Davido|With You|NG", "Omah Lay|With You|NG", "Davido|Fem|NG", "Davido|B4 B4|NG", "Davido|Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)|NG", "BNXN|Back Outside|NG", "BNXN|The Game Needs Us - EP|NG", "Ayra Starr|treat u right|NG", "Asake|Work of Art|NG", "Asake|Mr. Money With The Vibe|NG"]);
+    // Since 31 Dec 2026, Fally Ipupa's "Trouvez-la moi" Platine in France, SNEP's
+    // own X post (the owner's reading): SNEP's register lists the Platine under
+    // DADJU alone, so it cannot show his plaque, and the row links nothing.
+    const announced = new Set(["Fally Ipupa|Trouvez-la moi|FR", "BNXN|RnB|NG", "Seyi Vibez|Vibez Incorporation Mixtape, Vol. 1|NG", "Victony|Outlaw|NG", "Kizz Daniel|TZA - EP|NG", "Ruger|RnB|NG", "ODUMODUBLVCK|THE MACHINE IS COMING|NG", "ODUMODUBLVCK|INDUSTRY MACHINE (album)|NG", "ODUMODUBLVCK|MOTION SICKNESS|NG", "Wizkid|One Dance|FI", "Tyla|Tyla|FR", "Ayra Starr|No Love|FR", "Tems|Raindance|NG", "Davido|With You|NG", "Omah Lay|With You|NG", "Davido|Fem|NG", "Davido|B4 B4|NG", "Davido|Nakupenda (TxC, Davido, Scotts Maphuma & Shoday ft. Al Xapo & Zlatan)|NG", "BNXN|Back Outside|NG", "BNXN|The Game Needs Us - EP|NG", "Ayra Starr|treat u right|NG", "Asake|Work of Art|NG", "Asake|Mr. Money With The Vibe|NG"]);
     // Turkey has no register: its body is the label that issues its plaques,
     // so the "other issuer" test below cannot see that Dai Dai's Diamond is a
     // label plaque — its `source` says so, and it links nothing (7 Oct 2026).
@@ -583,6 +586,9 @@ describe("source says what each plaque was read from (PR #400 review)", () => {
         "Ayra Starr|No Love|FR|announcement",
         // IFPI Finland's own certificate, since 21 Dec 2026.
         "Wizkid|One Dance|FI|announcement",
+        // SNEP's own X post of 27 Jan 2025, counted on the owner's reading of 31 Dec
+        // 2026: the register lists the same Platine under DADJU alone.
+        "Fally Ipupa|Trouvez-la moi|FR|announcement",
         // TurnTable's own articles, counted as TCSN's announcement (Paul's
         // ruling, 14 Nov 2026): nine records, "With You" on two boards; and
         // Davido's "Nakupenda" 2× Platinum since 18 Dec 2026 (article of 23 Nov).

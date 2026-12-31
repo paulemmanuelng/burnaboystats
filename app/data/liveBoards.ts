@@ -36,6 +36,10 @@ import { liveCharts as adekunleGold, liveChartsUpdated as adekunleGoldAt, liveCh
 import { liveCharts as moliy, liveChartsUpdated as moliyAt, liveChartsBuiltAt as moliyBuilt } from "./liveCharts.moliy";
 import { liveCharts as amaarae, liveChartsUpdated as amaaraeAt, liveChartsBuiltAt as amaaraeBuilt } from "./liveCharts.amaarae";
 import { liveCharts as mrEazi, liveChartsUpdated as mrEaziAt, liveChartsBuiltAt as mrEaziBuilt } from "./liveCharts.mr-eazi";
+import { liveCharts as fuseOdg, liveChartsUpdated as fuseOdgAt, liveChartsBuiltAt as fuseOdgBuilt } from "./liveCharts.fuse-odg";
+import { liveCharts as libianca, liveChartsUpdated as libiancaAt, liveChartsBuiltAt as libiancaBuilt } from "./liveCharts.libianca";
+import { liveCharts as fallyIpupa, liveChartsUpdated as fallyIpupaAt, liveChartsBuiltAt as fallyIpupaBuilt } from "./liveCharts.fally-ipupa";
+import { liveCharts as masterKg, liveChartsUpdated as masterKgAt, liveChartsBuiltAt as masterKgBuilt } from "./liveCharts.master-kg";
 
 export interface LiveBoard {
   slug: string;
@@ -124,6 +128,10 @@ export const LIVE_BOARDS: LiveBoard[] = [
   board("moliy", moliy, moliyAt, moliyBuilt),
   board("amaarae", amaarae, amaaraeAt, amaaraeBuilt),
   board("mr-eazi", mrEazi, mrEaziAt, mrEaziBuilt),
+  board("fuse-odg", fuseOdg, fuseOdgAt, fuseOdgBuilt),
+  board("libianca", libianca, libiancaAt, libiancaBuilt),
+  board("fally-ipupa", fallyIpupa, fallyIpupaAt, fallyIpupaBuilt),
+  board("master-kg", masterKg, masterKgAt, masterKgBuilt),
 ];
 
 /** The same builder for any snapshot in this shape — the FaveIQ board feeds

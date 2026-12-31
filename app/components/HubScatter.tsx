@@ -175,10 +175,22 @@ const PLACE: Record<string, Place> = {
   // before Mr Eazi's column; Mr Eazi's one line drops below on a hairline. Measured
   // like the rest: every label box at every plot width from 1,038 to 1,158.
   odumodublvck: { anchor: "start", dx: 12, dy: -65, leader: [2, -8, 9, -53] },
-  "adekunle-gold": { anchor: "start", dx: 14, dy: 42, leader: [3, 8, 11, 34] },
-  moliy: { anchor: "start", dx: 9, dy: -4 },
+  "adekunle-gold": { anchor: "start", dx: 20, dy: 44, leader: [7, 5, 17, 32] },
+  moliy: { anchor: "start", dx: 20, dy: 12, inline: true, leader: [7, 3, 17, 8] },
   amaarae: { anchor: "end", dx: -36, dy: 12, leader: [-8, 1, -33, 4] },
   "mr-eazi": { anchor: "start", dx: 15, dy: 31, inline: true, leader: [4, 7, 12, 23] },
+  // 31 Dec 2026: four join. Fuse ODG's dot lands in MOLIY's and Amaarae's column
+  // (seven countries), 6.5px above MOLIY's, between Victony's label and Mr Eazi's:
+  // Fuse ODG's one line takes the place beside his dot, and MOLIY's drops to one
+  // line under it, tied by a hairline, since Amaarae's dot sits level with it.
+  // Fally Ipupa's dot (one country) lands 22px under Adekunle Gold's, on his
+  // hairline: that hairline now passes right of Fally Ipupa's dot to a label set
+  // 6px further right, and Fally Ipupa's one line hangs below it on a hairline of
+  // its own. Master KG sits beside his dot, 6px under Oxlade's; Libianca keeps the
+  // fallback. Measured like the rest, at every plot width from 1,038 to 1,158.
+  "fuse-odg": { anchor: "start", dx: 9, dy: 0, inline: true },
+  "fally-ipupa": { anchor: "start", dx: -29, dy: 54, inline: true, leader: [-3, 7, -11, 39] },
+  "master-kg": { anchor: "start", dx: 9, dy: 4 },
 };
 
 const FALLBACK: Place = { anchor: "start", dx: 14, dy: -6 };

@@ -166,9 +166,12 @@ describe("the /compare/in country boards", () => {
     // Boy in it, was Norway's until 13 Nov 2026: Wizkid's "Boom" 2× Platinum
     // (IFPI Norway, 04/11/2026) put him on the board at 120,000 units, over
     // Tyla's 70,000, with Burna Boy and Rema level at 60,000 now third. The
-    // Netherlands has the shape: CKay 232,558; Burna Boy and Tyla 130,232 each.
+    // Netherlands had the shape until 31 Dec 2026: CKay 232,558; Burna Boy and
+    // Tyla 130,232 each. Libianca's "People" 2× Platinum (186,046) put her second,
+    // Burna Boy and Tyla level now third, so Austria's is the case that stands.
     const nl = text(await compare({ mode: "country", country: "netherlands" }));
-    expect(nl).toContain("CKay leads the Netherlands; Burna Boy and Tyla share second.");
+    expect(nl).toContain("CKay and Libianca lead the Netherlands.");
+    expect(nl).not.toContain("CKay leads the Netherlands; Burna Boy and Tyla share second.");
     // Norway's shipped sentence, gone with the tie it described.
     const no = text(await compare({ mode: "country", country: "norway" }));
     expect(no).toContain("Wizkid and Tyla lead Norway.");
@@ -192,9 +195,10 @@ describe("the /compare/in country boards", () => {
     const h = await compare({ mode: "country", country: "united-states" });
     // 44 at RIAA since 11 Nov 2026: Ayra Starr's "Rush" Platinum (RIAA's row
     // default_455979, certified 5 Nov 2026); it had read 43.
-    // 46 and 5 since 23 Dec 2026 (MOLIY, Amaarae and Mr Eazi).
-    expect(h).toMatch(/cbFigureShared[^"]*">46 at RIAA, 5 at RIAA Latin</);
-    expect(h).not.toContain(" · 46 at RIAA");
+    // 46 and 5 since 23 Dec 2026 (MOLIY, Amaarae and Mr Eazi); 49 and 5 since
+    // 31 Dec 2026 (Fuse ODG, Libianca and Master KG).
+    expect(h).toMatch(/cbFigureShared[^"]*">49 at RIAA, 5 at RIAA Latin</);
+    expect(h).not.toContain(" · 49 at RIAA");
   });
 
   it("compareA-05: the UK board's highest plaque for Asake is his Gold", async () => {

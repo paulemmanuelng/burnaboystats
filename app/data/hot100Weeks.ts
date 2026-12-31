@@ -116,6 +116,7 @@ export const HOT100_COUNTRIES = {
   CM: { name: "Cameroon", flag: "🇨🇲" },
   DZ: { name: "Algeria", flag: "🇩🇿" },
   SN: { name: "Senegal", flag: "🇸🇳" },
+  CD: { name: "DR Congo", flag: "🇨🇩" },
 } as const;
 export type Hot100Country = keyof typeof HOT100_COUNTRIES;
 
@@ -472,6 +473,20 @@ export const hot100Artists: Hot100Artist[] = [
     nationality: "Cameroonian, as Wikipedia has her; the Global 200 board's note on the same page already treats her as African.",
   },
   {
+    slug: "fuse-odg",
+    name: "Fuse ODG",
+    country: "GH",
+    // Read by hand on 31 Dec 2026 by the owner: his own address showed no chart
+    // module, and Major Lazer's Hot 100 history prints the song with his name in
+    // the credit line, so it counts for him (as "Sensational" does for Lojay).
+    source: src("major-lazer"),
+    read: "co-artist-page",
+    songs: [
+      { title: "Light It Up", credit: "Major Lazer Featuring Nyla & Fuse ODG", debut: "2016-04-02", peak: 73, peakDate: "2016-06-18", weeks: 20, stillCharting: false },
+    ],
+    nationality: "Ghanaian: the owner's ruling of 31 Dec 2026, when he joined the board. Born in London; raised in Ghana until about 11.",
+  },
+  {
     slug: "john-kongos",
     name: "John Kongos",
     country: "ZA",
@@ -585,6 +600,26 @@ export const hot100Artists: Hot100Artist[] = [
     read: "unreadable",
     songs: [],
     note: "Billboard's page for this artist has not been read.",
+  })),
+  // Two of the four who joined the board on 31 Dec 2026; Libianca and Fuse ODG
+  // have their rows above. Neither has a US Hot 100 peak in the board's own swept
+  // chart data. The owner opened each one's Billboard address by hand on 31 Dec
+  // 2026 and it showed no chart module, which proves nothing either way (see the
+  // header), so each stays unread and unranked, never counted as zero. The
+  // header's earlier check found Master KG and "Jerusalema" off the Hot 100.
+  ...(
+    [
+      ["fally-ipupa", "Fally Ipupa", "CD"],
+      ["master-kg", "Master KG", "ZA"],
+    ] as const
+  ).map(([slug, name, country]): Hot100Artist => ({
+    slug,
+    name,
+    country,
+    source: src(slug),
+    read: "unreadable",
+    songs: [],
+    note: "Billboard's address for this artist showed no chart module when opened on 31 Dec 2026.",
   })),
 ];
 

@@ -75,14 +75,19 @@ export const FEATURED_KIND = "Featured appearances";
  * artist's own `country` field (AfroArtist.country, BURNA.country), never by
  * artist: a new board artist from one of these countries needs nothing, and
  * one from a new country fails tests/certScope.test.ts until a line is added
- * here. The ledger's codes are ISO 3166-1 alpha-2 for all three. The switch is
+ * here. The ledger's codes are ISO 3166-1 alpha-2 for all five. The switch is
  * NAMED by that same `country` field, in full ("Nigeria", "South Africa",
- * "Ghana" — Paul, 3 Oct 2026: "the full country name is perfect").
+ * "Ghana" — Paul, 3 Oct 2026: "the full country name is perfect"). Cameroon
+ * (Libianca) and DR Congo (Fally Ipupa) came with the four who joined on
+ * 31 Dec 2026; neither country has a register or a chart the Board reads, so
+ * their home rows are empty and every plaque they hold is from abroad.
  */
 export const HOME_CODE_BY_COUNTRY: Readonly<Record<string, string>> = {
   Nigeria: "NG",
   "South Africa": "ZA",
   Ghana: "GH",
+  Cameroon: "CM",
+  "DR Congo": "CD",
 };
 
 /** The home country's code for an artist's `country`, or undefined. */

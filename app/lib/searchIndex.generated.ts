@@ -1309,6 +1309,23 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "Burna Boy vs Fally Ipupa",
+    "path": "/compare/burna-boy-vs-fally-ipupa",
+    "section": "Compare",
+    "description": "Burna Boy against Fally Ipupa by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "fally ipupa",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
     "title": "Burna Boy vs Fireboy DML",
     "path": "/compare/burna-boy-vs-fireboy-dml",
     "section": "Compare",
@@ -1326,6 +1343,23 @@ export const generatedDocs: SearchDoc[] = [
     "generated": true
   },
   {
+    "title": "Burna Boy vs Fuse ODG",
+    "path": "/compare/burna-boy-vs-fuse-odg",
+    "section": "Compare",
+    "description": "Burna Boy against Fuse ODG by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "fuse odg",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
     "title": "Burna Boy vs Kizz Daniel",
     "path": "/compare/burna-boy-vs-kizz-daniel",
     "section": "Compare",
@@ -1333,6 +1367,40 @@ export const generatedDocs: SearchDoc[] = [
     "keywords": [
       "burna boy",
       "kizz daniel",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Libianca",
+    "path": "/compare/burna-boy-vs-libianca",
+    "section": "Compare",
+    "description": "Burna Boy against Libianca by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "libianca",
+      "vs",
+      "versus",
+      "compare",
+      "certified units",
+      "head to head",
+      "who has more"
+    ],
+    "generated": true
+  },
+  {
+    "title": "Burna Boy vs Master KG",
+    "path": "/compare/burna-boy-vs-master-kg",
+    "section": "Compare",
+    "description": "Burna Boy against Master KG by certified units — every plaque priced at its own body's threshold, country by country.",
+    "keywords": [
+      "burna boy",
+      "master kg",
       "vs",
       "versus",
       "compare",

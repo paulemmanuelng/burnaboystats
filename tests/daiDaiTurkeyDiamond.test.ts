@@ -140,7 +140,7 @@ describe("Turkey and Colombia on /compare", () => {
     expect(countryCopy(board).description).toBe(
       // Since 18 Dec 2026 one of the three ("Jump" Platinum) has no published level.
       // Two of the three are Epic Records' own, so no body is named for them all.
-      "2 of the Board's 25 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
+      "2 of the Board's 29 Afrobeats artists hold 3 certifications in Turkey, 2 of them priced, at least 300,000 certified units. Tyla leads with 225,000.",
     );
   });
 });
@@ -209,7 +209,10 @@ describe("the CSV, the API and the methodology call them label plaques", () => {
     const ADDED_23_DEC_ANNOUNCED = 8;
     // + 1 the same day: "Dai Dai" 🇿🇦 2× Platinum, Sony Music's own plaque (owner's ruling).
     const ADDED_23_DEC_LABEL = 1;
-    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE + ADDED_23_DEC_ANNOUNCED + ADDED_23_DEC_LABEL);
+    // + 1 on 31 Dec 2026: Fally Ipupa's "Trouvez-la moi" 🇫🇷 Platine, SNEP's own X post
+    // of 27 Jan 2025 (the owner's reading); the register lists it under DADJU alone.
+    const ADDED_31_DEC_ANNOUNCED = 1;
+    expect(boardOffRegisterTotal).toBe(SHIPPED_OFF_REGISTER + 2 - 1 + ADDED_14_NOV_ANNOUNCED + ADDED_9_DEC_ANNOUNCED + ADDED_16_DEC_LABEL + ADDED_18_DEC_ANNOUNCED + ADDED_18_DEC_LABEL + ADDED_21_DEC_CERTIFICATE + ADDED_23_DEC_ANNOUNCED + ADDED_23_DEC_LABEL + ADDED_31_DEC_ANNOUNCED);
   });
 });
 
@@ -292,8 +295,11 @@ describe("Tyla: Water 3× Diamond in Turkey, Epic Records' plaque", () => {
     // + 1 on 29 Dec 2026: Rema's "Charm" 🇵🇹 Gold, on AFP's November 2026 monthly
     // award card (docs/sweeps/rema-certifications-v1.md).
     const ADDED_29_DEC = 1;
+    // + 51 on 31 Dec 2026: the four who joined (Libianca 16, Fuse ODG 13, Master KG 13
+    // and Fally Ipupa 9).
+    const ADDED_31_DEC = 16 + 13 + 13 + 9;
     expect(afrobeatsArtists.reduce((n, a) => n + certCount(a), 0)).toBe(
-      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC + ADDED_29_DEC,
+      SHIPPED_BOARD + 1 + ADDED_4_NOV + ADDED_11_NOV + ADDED_13_NOV + ADDED_14_NOV + ADDED_15_NOV + ADDED_20_NOV + ADDED_21_NOV + ADDED_23_NOV + ADDED_13_DEC + ADDED_16_DEC + ADDED_17_DEC + ADDED_18_DEC + ADDED_21_DEC + ADDED_23_DEC + ADDED_29_DEC + ADDED_31_DEC,
     );
   });
 

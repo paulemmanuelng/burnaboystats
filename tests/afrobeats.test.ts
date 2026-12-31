@@ -65,6 +65,13 @@ const EXPECTED = {
   amaarae: { total: 8, diamond: 0 },
   odumodublvck: { total: 43, diamond: 0 },
   "adekunle-gold": { total: 16, diamond: 0 },
+  // Joined 31 Dec 2026, every certificate reopened at its register or read by the
+  // owner that day (their documents under docs/sweeps). Libianca's Diamond and
+  // Fally Ipupa's are France's; Master KG's two are France's and Poland's.
+  libianca: { total: 16, diamond: 1 },
+  "fuse-odg": { total: 13, diamond: 0 },
+  "fally-ipupa": { total: 9, diamond: 1 },
+  "master-kg": { total: 13, diamond: 2 },
 } as const;
 
 describe("the Afrobeats board", () => {
@@ -609,6 +616,15 @@ describe("records that appear on two boards", () => {
         // stood here already), and "Bad", Omah Lay's (FR 9) against Steel Banglez's of 2018
         // with Mr Eazi on it (UK 29), which no country holds twice.
         "Bad", "Balance", "Gold", "HALLELUJAH", "Ogaranya", "Sinner",
+        // 31 Dec 2026: Fuse ODG, Libianca, Fally Ipupa and Master KG join. The same
+        // record on two boards at the same peak, one sleeve: "IFA" (Oxlade & Fally
+        // Ipupa, NG 46), "Jam" (Fally Ipupa & Wizkid, NG 40) and "Mistaken" (Libianca,
+        // Oxlade & Chloe, NG 96); "People" stood here already and is now on three.
+        // And three titles that are different records, two sleeves, never on the
+        // same chart: Fally Ipupa's "Bad Boy" (FR 69) against Oxlade ft. Mayorkun's
+        // (NG 23), his album "Control" (BE 58, FR 74) against Ayra Starr's single
+        // (NG 81), and Libianca's "Darling" (SR 32) against Seyi Vibez ft. Simi's (NG 31).
+        "Bad Boy", "Control", "Darling", "IFA", "Jam", "Mistaken",
       ].sort(),
     );
   });
@@ -794,8 +810,8 @@ describe("hub scatter", () => {
 
   it("plots every swept artist plus Burna Boy", () => {
     // 16 until 25 Sep 2026, when Kizz Daniel, Ruger, Oxlade and Tiwa Savage joined;
-    // 20 until 23 Dec 2026, when five more did.
-    expect(sweptArtists.length + 1).toBe(25);
+    // 20 until 23 Dec 2026, when five more did; 25 until 31 Dec 2026, when four more did.
+    expect(sweptArtists.length + 1).toBe(29);
   });
 
   it("keeps every pair inside the drawn axes", () => {
@@ -1039,6 +1055,10 @@ describe("cover art", () => {
     "fireboy-dml+olamide", "moliy+mr-eazi", "moliy+tyla", "odumodublvck+omah-lay",
     "odumodublvck+ruger", "odumodublvck+wizkid", "oxlade+tems", "rema+ruger",
     "rema+tiwa-savage", "rema+wizkid",
+    // 31 Dec 2026: chart rows of the four who joined that day, on the sleeve the Board already
+    // carried for the same TurnTable entry. One recording each: IFA (Oxlade & Fally Ipupa),
+    // Jam (Fally Ipupa & Wizkid) and Mistaken (Libianca, Oxlade & Chloe).
+    "fally-ipupa+oxlade", "fally-ipupa+wizkid", "libianca+oxlade",
   ].sort();
 
   it("shares a cover across artists only where the recording is shared, charts included", () => {

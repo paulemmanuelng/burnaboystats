@@ -997,4 +997,28 @@ export const BOARD_ROLES_DATA: Readonly<Record<string, Readonly<Record<string, R
     "Rodo": {"role":"lead","rule":"own-release","ownRelease":"Rodo","billing":"Adekunle Gold","billedFirst":true},
     "Wrong Person": {"role":"lead","rule":"own-release","ownRelease":"Tequila Ever After","spotifyTitle":"Wrong Person (with ODUMODUBLVCK)","billedFirst":true},
   },
+  "fuse-odg": {
+    "Light It Up (Remix)": {"role":"featured","rule":"neither","spotifyTitle":"Light It Up"},
+    "Antenna": {"role":"lead","rule":"own-release","ownRelease":"Antenna (Remixes)","spotifyTitle":"Antenna - UK Radio Edit","billedFirst":true},
+    "Million Pound Girl (Badder Than Bad)": {"role":"lead","rule":"own-release","ownRelease":"T.I.N.A.","spotifyTitle":"Million Pound Girl (Badder Than Bad)","billedFirst":true},
+    "Dangerous Love": {"role":"lead","rule":"own-release","ownRelease":"T.I.N.A.","spotifyTitle":"Dangerous Love","billedFirst":true},
+    "Azonto": {"role":"lead","rule":"own-release","ownRelease":"T.I.N.A.","spotifyTitle":"Azonto","billedFirst":true},
+    "Feels Like Home": {"role":"lead","rule":"own-release","ownRelease":"Feels Like Home (feat. Kent Jones)","spotifyTitle":"Feels Like Home (feat. Kent Jones)"},
+    "T.I.N.A.": {"role":"lead","rule":"own-release","ownRelease":"T.I.N.A.","spotifyTitle":"T.I.N.A. - Radio Edit","billedFirst":true},
+  },
+  "libianca": {
+    "People": {"role":"lead","rule":"own-release","ownRelease":"Walk Away","spotifyTitle":"People","billedFirst":true},
+  },
+  "fally-ipupa": {
+    "À Kinshasa": {"role":"featured","rule":"neither","spotifyTitle":"À Kinshasa (feat. Fally Ipupa)"},
+    "Bad Boy": {"role":"lead","rule":"own-release","ownRelease":"Tokooos","spotifyTitle":"Bad Boy (feat. Aya Nakamura)","billedFirst":true},
+    "Kiname": {"role":"lead","rule":"own-release","ownRelease":"Tokooos","spotifyTitle":"Kiname (feat. Booba)","billedFirst":true},
+    "Trouvez-la moi": {"role":"featured","rule":"neither","spotifyTitle":"Trouvez-la moi"},
+    "FAIS ÇA BIEN": {"role":"featured","rule":"neither","spotifyTitle":"FAIS ÇA BIEN"},
+    "Likolo": {"role":"lead","rule":"own-release","ownRelease":"Tokooos II Gold","spotifyTitle":"Likolo (feat. Ninho)","billedFirst":true},
+    "S U I S - M O I": {"role":"featured","rule":"neither","spotifyTitle":"S U I S - M O I"},
+  },
+  "master-kg": {
+    "Jerusalema": {"role":"lead","rule":"own-release","ownRelease":"Jerusalema (Deluxe)","spotifyTitle":"Jerusalema (feat. Nomcebo Zikode)","billedFirst":true},
+  },
 };

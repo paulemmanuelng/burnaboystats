@@ -259,6 +259,8 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
     const nl = priceCountry("NL");
     expect(nl.lines.map((l) => `${l.artist.slug} ${l.units}`)).toEqual([
       "ckay 232558",
+      // Since 31 Dec 2026: Libianca's "People" 2× Platinum, 40,000,000 streams ÷ 215.
+      "libianca 186046",
       "burna-boy 130232",
       "tyla 130232",
       "rema 93023",
@@ -266,7 +268,9 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
       "tems 93023",
       "wizkid 18604",
     ]);
-    expect(nl.units).toBe(790_697);
+    // 790,697 until 31 Dec 2026 (170,000,000 ÷ 215, floored once); 210,000,000 ÷ 215
+    // since, floored once: 976,744, where the lines' floors would sum to 976,743.
+    expect(nl.units).toBe(976_744);
     // Negative control: what the board printed — Tyla 130,232 above Burna Boy's
     // 130,231, the per-plaque floors summed.
     expect(46_511 * 2 + 37_209).toBe(130_231);
@@ -286,8 +290,22 @@ describe("compareIn-03: a sum of stream-priced plaques is floored once", () => {
     // 11,816,666 since 23 Dec 2026: MOLIY's "Shake It To The Max" Platine and "SAD
     // GIRLZ LUV MONEY" Or (Amaarae and MOLIY, one record).
     const snepPlatinum = unitsForCert({ c: "FR", level: "Platinum" }, "single").units!;
-    expect(Math.abs(priceCountry("FR").units - (11_183_333 + snepGold + (snepDiamond - snepGold) + snepPlatinum + snepGold))).toBeLessThanOrEqual(1);
-    expect(priceCountry("FR").units).toBe(11_816_666);
+    const before31Dec = 11_183_333 + snepGold + (snepDiamond - snepGold) + snepPlatinum + snepGold;
+    // 13,433,333 since 31 Dec 2026, with the four who joined: two Diamant singles
+    // (Libianca's "People", Fally Ipupa's "À Kinshasa"), two Platine singles (his "Bad
+    // Boy", and "Trouvez-la moi" on SNEP's own X post of 27 Jan 2025, read by the
+    // owner), four Or singles (his "Kiname", "Likolo", "FAIS ÇA BIEN" and "S U I S - M
+    // O I") and three Or albums (his "Tokooos" and "Tokooos II", Master KG's
+    // "Jerusalema"). Master KG's "Jerusalema" Diamant is not among them: SNEP prints
+    // it "MASTER KG FEAT. BURNA BOY & NOMCEBO ZIKODE", the one plaque Burna Boy's
+    // "Jerusalema (Remix)" already counts here.
+    const snepAlbumGold = unitsForCert({ c: "FR", level: "Gold" }, "album").units!;
+    const added31Dec = 2 * snepDiamond + 2 * snepPlatinum + 4 * snepGold + 3 * snepAlbumGold;
+    // Each term is floored on its own, so the sum may sit up to one unit per
+    // Diamond below the board's single floor.
+    expect(Math.abs(priceCountry("FR").units - (before31Dec + added31Dec))).toBeLessThanOrEqual(2);
+    expect(priceCountry("FR").units).not.toBe(11_816_666);
+    expect(priceCountry("FR").units).toBe(13_433_333);
   });
 });
 
@@ -453,7 +471,10 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // who joined and five boards that were here. 1,346 the same day: "Dai Dai" in South
     // Africa (Burna Boy, Sony Music's own plaque), a record no other artist holds.
     expect(records).not.toBe(1_345);
-    expect(records).toBe(1_347); // 1,346 until 29 Dec 2026: + Rema's "Charm" 🇵🇹 Gold; 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    // 1,391 since 31 Dec 2026: the four who joined hold 51 certificates, seven of them
+    // records already here (Master KG's six shared with Burna Boy's "Jerusalema
+    // (Remix)", and Libianca's "People" 🇳🇬 Gold, shared with Ayra Starr and Omah Lay).
+    expect(records).toBe(1_391); // 1,347 until 31 Dec 2026; 1,346 until 29 Dec 2026: + Rema's "Charm" 🇵🇹 Gold; 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
     expect(records).not.toBe(1_275);
     expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);

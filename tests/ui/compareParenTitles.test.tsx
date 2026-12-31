@@ -143,10 +143,16 @@ describe("picker chips keep the space before a bracket", () => {
 });
 
 describe("the board's Biggest plaques title keeps its bracket beside its words", () => {
+  // The bug was read on the UK, France ("Jerusalema (Remix)") and Australia
+  // ("Enjoy Yourself (Remix)") boards. Since 31 Dec 2026 neither of the last two
+  // is among its board's ten: Master KG leads the shared "Jerusalema", so France
+  // prints his title, and Libianca's "People" put Australia's ten past "Enjoy
+  // Yourself (Remix)". Belgium (nine records) and Austria (ten) list every record
+  // they have, so their bracketed titles stand in.
   for (const [country, title] of [
     ["united-kingdom", "love nwantiti (ah ah ah)"],
-    ["france", "Jerusalema (Remix)"],
-    ["australia", "Enjoy Yourself (Remix)"],
+    ["belgium", "Light It Up (Remix)"],
+    ["austria", "love nwantiti (ah ah ah)"],
   ] as const) {
     it(`/compare/in/${country}: “${title}” is one grid row over its holders`, async () => {
       const root = await board(country);
