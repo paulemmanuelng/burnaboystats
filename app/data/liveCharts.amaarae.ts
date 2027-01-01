@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-31";
+  export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T19:56Z";
+  export const liveChartsBuiltAt = "2027-01-01T00:06Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = [];

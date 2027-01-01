@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2026-12-31";
+  export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2026-12-31T19:55Z";
+  export const liveChartsBuiltAt = "2027-01-01T00:05Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -208,7 +208,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 100,
+            "position": 105,
             "movement": -16
           }
         ]
@@ -270,8 +270,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 127,
-            "movement": -16
+            "position": 131,
+            "movement": -15
           }
         ]
       }
@@ -372,7 +372,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 107,
+            "position": 112,
             "movement": -16
           }
         ]
@@ -430,7 +430,7 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 177,
+            "position": 181,
             "movement": -17
           }
         ]
@@ -462,8 +462,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 169,
-            "movement": -16
+            "position": 173,
+            "movement": -15
           }
         ]
       }
@@ -889,8 +889,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 156,
-            "movement": -38
+            "position": 149,
+            "movement": 7
           }
         ]
       }
@@ -949,8 +949,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 176,
-            "movement": -14
+            "position": 180,
+            "movement": -13
           }
         ]
       }
