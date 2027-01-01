@@ -48,53 +48,12 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T00:06Z";
+  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
-  {
-    "title": "Jerusalema",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "AG",
-            "name": "Antigua and Barbuda",
-            "position": 20,
-            "movement": -1
-          },
-          {
-            "country": "LT",
-            "name": "Lithuania",
-            "position": 46,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CZ",
-            "name": "Czech Republic",
-            "position": 84,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "EE",
-            "name": "Estonia",
-            "position": 95,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02c675324253a5709469ef5dfa"
-  },
   {
     "title": "Mina Nawe",
     "platforms": [
@@ -123,8 +82,8 @@
           {
             "country": "NA",
             "name": "Namibia",
-            "position": 37,
-            "movement": -27
+            "position": 41,
+            "movement": -29
           }
         ]
       }
@@ -132,6 +91,32 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/e96aeaaa2dd5468d555ac9020ce5865d/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Jerusalema",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "AG",
+            "name": "Antigua and Barbuda",
+            "position": 22,
+            "movement": -2
+          },
+          {
+            "country": "LT",
+            "name": "Lithuania",
+            "position": 51,
+            "movement": -45
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02c675324253a5709469ef5dfa"
   },
   {
     "title": "Ngishutheni",

@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T00:05Z";
+  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -98,17 +98,16 @@
             "movement": -20
           },
           {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 32,
+            "movement": 23
+          },
+          {
             "country": "TZ",
             "name": "Tanzania",
             "position": 45,
             "movement": -6
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 54,
-            "movement": null,
-            "status": "new"
           },
           {
             "country": "NG",
@@ -210,15 +209,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 34,
+            "position": 40,
             "movement": null,
             "status": "new"
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 114,
-            "movement": -17
+            "position": 122,
+            "movement": -18
           }
         ]
       },
@@ -285,8 +284,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 28,
-            "movement": -21
+            "position": 32,
+            "movement": -25
           },
           {
             "country": "CM",
@@ -620,15 +619,14 @@
           {
             "country": "AM",
             "name": "Armenia",
-            "position": 34,
-            "movement": null,
-            "status": "new"
+            "position": 42,
+            "movement": -26
           },
           {
             "country": "ID",
             "name": "Indonesia",
-            "position": 34,
-            "movement": 3
+            "position": 83,
+            "movement": -20
           }
         ]
       }
@@ -645,13 +643,6 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 29,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 33,
@@ -662,6 +653,13 @@
             "name": "Guinea-Bissau",
             "position": 41,
             "movement": -17
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 48,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "SL",
@@ -709,15 +707,15 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 82,
+            "position": 101,
             "movement": null,
             "status": "new"
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 155,
-            "movement": -14
+            "position": 163,
+            "movement": -16
           }
         ]
       },
@@ -772,45 +770,6 @@
     "title": "Calm Down",
     "platforms": [
       {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SA",
-            "name": "Saudi Arabia",
-            "position": 10,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "SZ",
-            "name": "Eswatini",
-            "position": 40,
-            "movement": -3
-          },
-          {
-            "country": "LT",
-            "name": "Lithuania",
-            "position": 79,
-            "movement": -56
-          },
-          {
-            "country": "EE",
-            "name": "Estonia",
-            "position": 98,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "PL",
-            "name": "Poland",
-            "position": 177,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
         "platform": "YouTube",
         "numberOnes": 0,
         "entries": [
@@ -851,6 +810,37 @@
         ]
       },
       {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SE",
+            "name": "Sweden",
+            "position": 18,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "SA",
+            "name": "Saudi Arabia",
+            "position": 19,
+            "movement": -17
+          },
+          {
+            "country": "SZ",
+            "name": "Eswatini",
+            "position": 43,
+            "movement": -5
+          },
+          {
+            "country": "LT",
+            "name": "Lithuania",
+            "position": 84,
+            "movement": -45
+          }
+        ]
+      },
+      {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
@@ -865,6 +855,13 @@
             "country": "QA",
             "name": "Qatar",
             "position": 172,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "NL",
+            "name": "Netherlands",
+            "position": 178,
             "movement": null,
             "status": "new"
           }
@@ -1245,8 +1242,8 @@
           {
             "country": "QA",
             "name": "Qatar",
-            "position": 92,
-            "movement": -25
+            "position": 97,
+            "movement": -24
           }
         ]
       },
@@ -1498,8 +1495,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 87,
-            "movement": -45
+            "position": 89,
+            "movement": -76
           },
           {
             "country": "NG",
@@ -1708,7 +1705,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 52,
+            "position": 63,
             "movement": null,
             "status": "new"
           },
@@ -1771,7 +1768,7 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 57,
+            "position": 52,
             "movement": null,
             "status": "new"
           },
@@ -1943,7 +1940,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 69,
+            "position": 86,
             "movement": null,
             "status": "new"
           }
@@ -1964,14 +1961,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 2,
-            "movement": 2
+            "position": 3,
+            "movement": 20
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 129,
-            "movement": -17
+            "position": 137,
+            "movement": -16
           }
         ]
       },
@@ -2129,6 +2126,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5d6627ee41150f28ed19802781f2ea2f/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Bout U",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 79,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6d2d72d718d4ad08f355e40b0ec94a33/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "OZEBA",
     "platforms": [
       {
@@ -2148,27 +2166,6 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/4891a944de9418f059cabda0c7699160/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Boulevard",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 76,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/933233acfe76868af75bef186c53ac77/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Dumebi",
@@ -2232,6 +2229,26 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e4c2c39678f951dd57f09d2e98cd4062/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Boulevard",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 92,
+            "movement": -81
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/933233acfe76868af75bef186c53ac77/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Hide & Seek",
     "platforms": [
       {
@@ -2241,8 +2258,8 @@
           {
             "country": "NA",
             "name": "Namibia",
-            "position": 51,
-            "movement": -27
+            "position": 55,
+            "movement": -29
           }
         ]
       }

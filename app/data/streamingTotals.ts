@@ -254,7 +254,7 @@ export const CAREER_STREAMS_ANCHOR_READ_ON = "2026-12-30";
  * (design review 8 Oct 2026, fix 23). Its first value is the metric's own
  * `lastChanged`, the day the bot last wrote the figure.
  */
-export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-31";
+export const SPOTIFY_STREAMS_PUBLISHED_ON = "2027-01-01";
 
 // The same daily figure, unrounded.
 //
@@ -264,7 +264,7 @@ export const SPOTIFY_STREAMS_PUBLISHED_ON = "2026-12-31";
 // and rounding the one live input forced its derived figures to be rounded too.
 // Both are written by the SAME metric on the same daily run, so they cannot
 // disagree with each other.
-export const spotifyTotalStreamsExact = "11,746,019,376";
+export const spotifyTotalStreamsExact = "11,753,895,083";
 
 // Every video on Burna Boy's own YouTube channel — the total its about page
 // prints for that channel alone, not his videos on other artists' channels.

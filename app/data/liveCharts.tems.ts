@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T00:05Z";
+  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -116,12 +116,6 @@
             "movement": 2
           },
           {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 22,
-            "movement": 0
-          },
-          {
             "country": "KZ",
             "name": "Kazakhstan",
             "position": 23,
@@ -150,6 +144,12 @@
             "name": "Belize",
             "position": 28,
             "movement": 3
+          },
+          {
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 28,
+            "movement": -8
           },
           {
             "country": "CY",
@@ -194,12 +194,6 @@
             "movement": 97
           },
           {
-            "country": "NL",
-            "name": "Netherlands",
-            "position": 34,
-            "movement": 1
-          },
-          {
             "country": "MN",
             "name": "Mongolia",
             "position": 39,
@@ -216,6 +210,12 @@
             "name": "Tanzania",
             "position": 39,
             "movement": -2
+          },
+          {
+            "country": "NL",
+            "name": "Netherlands",
+            "position": 42,
+            "movement": -6
           },
           {
             "country": "BE",
@@ -235,6 +235,13 @@
             "name": "Switzerland",
             "position": 43,
             "movement": -10
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 46,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "SL",
@@ -316,6 +323,12 @@
             "movement": -15
           },
           {
+            "country": "NZ",
+            "name": "New Zealand",
+            "position": 66,
+            "movement": -2
+          },
+          {
             "country": "CM",
             "name": "Cameroon",
             "position": 67,
@@ -328,23 +341,10 @@
             "movement": -34
           },
           {
-            "country": "NZ",
-            "name": "New Zealand",
-            "position": 68,
-            "movement": -4
-          },
-          {
             "country": "BS",
             "name": "The Bahamas",
             "position": 71,
             "movement": 59
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 72,
-            "movement": null,
-            "status": "new"
           },
           {
             "country": "TT",
@@ -367,8 +367,8 @@
           {
             "country": "AU",
             "name": "Australia",
-            "position": 85,
-            "movement": -12
+            "position": 87,
+            "movement": -13
           },
           {
             "country": "TN",
@@ -578,12 +578,6 @@
             "movement": -28
           },
           {
-            "country": "DE",
-            "name": "Germany",
-            "position": 170,
-            "movement": -36
-          },
-          {
             "country": "KH",
             "name": "Cambodia",
             "position": 171,
@@ -592,8 +586,8 @@
           {
             "country": "CA",
             "name": "Canada",
-            "position": 177,
-            "movement": 10
+            "position": 179,
+            "movement": 4
           },
           {
             "country": "FI",
@@ -943,80 +937,81 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BG",
-            "name": "Bulgaria",
-            "position": 6,
+            "country": "UA",
+            "name": "Ukraine",
+            "position": 5,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "IN",
-            "name": "India",
-            "position": 15,
-            "movement": 12
+            "country": "BG",
+            "name": "Bulgaria",
+            "position": 10,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "MD",
             "name": "Moldova",
             "position": 19,
-            "movement": null,
-            "status": "new"
+            "movement": -13
           },
           {
             "country": "TJ",
             "name": "Tajikistan",
-            "position": 19,
-            "movement": -18
+            "position": 21,
+            "movement": -20
+          },
+          {
+            "country": "IN",
+            "name": "India",
+            "position": 27,
+            "movement": -9
           },
           {
             "country": "SZ",
             "name": "Eswatini",
-            "position": 26,
-            "movement": -4
+            "position": 31,
+            "movement": -7
           },
           {
             "country": "UK",
             "name": "United Kingdom",
-            "position": 29,
-            "movement": 61
+            "position": 43,
+            "movement": 12
           },
           {
             "country": "UZ",
             "name": "Uzbekistan",
-            "position": 39,
-            "movement": -27
+            "position": 45,
+            "movement": -26
           },
           {
             "country": "KZ",
             "name": "Kazakhstan",
-            "position": 42,
+            "position": 51,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "ZA",
-            "name": "South Africa",
-            "position": 46,
+            "country": "PA",
+            "name": "Panama",
+            "position": 59,
             "movement": null,
             "status": "new"
           },
           {
             "country": "LT",
             "name": "Lithuania",
-            "position": 72,
-            "movement": -56
+            "position": 77,
+            "movement": -45
           },
           {
-            "country": "AM",
-            "name": "Armenia",
-            "position": 95,
-            "movement": -31
-          },
-          {
-            "country": "TR",
-            "name": "Turkey",
-            "position": 148,
-            "movement": -1
+            "country": "ZA",
+            "name": "South Africa",
+            "position": 102,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -1073,8 +1068,8 @@
           {
             "country": "US",
             "name": "United States",
-            "position": 10,
-            "movement": -1
+            "position": 12,
+            "movement": -3
           },
           {
             "country": "SR",
@@ -1099,13 +1094,6 @@
             "name": "The Bahamas",
             "position": 30,
             "movement": 9
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 46,
-            "movement": null,
-            "status": "new"
           },
           {
             "country": "KY",
@@ -1240,12 +1228,6 @@
             "status": "new"
           },
           {
-            "country": "CA",
-            "name": "Canada",
-            "position": 192,
-            "movement": 2
-          },
-          {
             "country": "GD",
             "name": "Grenada",
             "position": 194,
@@ -1266,8 +1248,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 77,
-            "movement": -16
+            "position": 86,
+            "movement": -18
           }
         ]
       }
@@ -1305,8 +1287,8 @@
           {
             "country": "US",
             "name": "United States",
-            "position": 116,
-            "movement": 10
+            "position": 122,
+            "movement": 8
           },
           {
             "country": "LR",
@@ -1329,14 +1311,14 @@
           {
             "country": "BM",
             "name": "Bermuda",
-            "position": 36,
-            "movement": -7
+            "position": 38,
+            "movement": -5
           },
           {
             "country": "BS",
             "name": "The Bahamas",
-            "position": 45,
-            "movement": -24
+            "position": 65,
+            "movement": -33
           }
         ]
       },
@@ -1368,6 +1350,88 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/584f40f4d2b62b611a7ab8561b656ff3/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Essence",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 8,
+            "movement": 0
+          },
+          {
+            "country": "DM",
+            "name": "Dominica",
+            "position": 17,
+            "movement": 0
+          },
+          {
+            "country": "BW",
+            "name": "Botswana",
+            "position": 81,
+            "movement": -3
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 86,
+            "movement": -15
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 190,
+            "movement": 9
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SR",
+            "name": "Suriname",
+            "position": 169,
+            "movement": -67
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 191,
+            "movement": -16
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 200,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "YouTube",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 84,
+            "movement": null,
+            "status": "re"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "For Broken Ears",
@@ -1525,20 +1589,20 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 7,
+            "position": 11,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 21,
-            "movement": 146
-          },
-          {
             "country": "PT",
             "name": "Portugal",
-            "position": 62,
+            "position": 20,
+            "movement": -11
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 28,
             "movement": null,
             "status": "new"
           },
@@ -1546,7 +1610,7 @@
             "country": "MU",
             "name": "Mauritius",
             "position": 96,
-            "movement": -3
+            "movement": -2
           }
         ]
       },
@@ -1585,76 +1649,6 @@
     "kind": "song",
     "firstSeen": "2026-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/21ffdcad2bde4b25ba9a5a3a53193b05/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Essence",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SR",
-            "name": "Suriname",
-            "position": 169,
-            "movement": -67
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 191,
-            "movement": -16
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 200,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 8,
-            "movement": 0
-          },
-          {
-            "country": "DM",
-            "name": "Dominica",
-            "position": 17,
-            "movement": 0
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 94,
-            "movement": -2
-          }
-        ]
-      },
-      {
-        "platform": "YouTube",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 84,
-            "movement": null,
-            "status": "re"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ee712ec0084d50159ae6564de833ce12/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "African Love Story",
@@ -1707,23 +1701,51 @@
             "status": "new"
           }
         ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-10",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ce05cbc4b96c6856fa0954980a9ea9e5/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Black Panther: Wakanda Forever - Music From and Inspired By",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 79,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CV",
+            "name": "Cape Verde",
+            "position": 142,
+            "movement": null,
+            "status": "new"
+          }
+        ]
       },
       {
         "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 173,
-            "movement": -166
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 78,
+            "movement": 0
           }
         ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-12-10",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ce05cbc4b96c6856fa0954980a9ea9e5/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6d416dc66a55cc8914425c365c1e7b74/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Free Mind",
@@ -1792,49 +1814,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/d015c74bed325b8928343913858fb3c2/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Black Panther: Wakanda Forever - Music From and Inspired By",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CV",
-            "name": "Cape Verde",
-            "position": 142,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 78,
-            "movement": 0
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6d416dc66a55cc8914425c365c1e7b74/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "Love Me JeJe",
     "platforms": [
       {
         "platform": "iTunes",
-        "numberOnes": 1,
+        "numberOnes": 0,
         "entries": [
           {
             "country": "BZ",
             "name": "Belize",
-            "position": 1,
+            "position": 2,
             "movement": null,
             "status": "new"
           }
@@ -1896,8 +1885,8 @@
           {
             "country": "GD",
             "name": "Grenada",
-            "position": 86,
-            "movement": -1
+            "position": 84,
+            "movement": 2
           }
         ]
       }
