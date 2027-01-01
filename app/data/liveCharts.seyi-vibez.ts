@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","YouTube","iTunes"];
@@ -71,130 +71,123 @@
             "country": "BJ",
             "name": "Benin",
             "position": 4,
-            "movement": -1
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 6,
-            "movement": 3
-          },
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 8,
-            "movement": 19
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 11,
-            "movement": -2
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 20,
-            "movement": 21
+            "movement": 0
           },
           {
             "country": "CY",
             "name": "Cyprus",
-            "position": 21,
-            "movement": null,
-            "status": "new"
+            "position": 10,
+            "movement": 11
           },
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 25,
-            "movement": 47
+            "country": "NE",
+            "name": "Niger",
+            "position": 11,
+            "movement": -3
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 12,
+            "movement": -6
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 18,
+            "movement": -7
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 27,
-            "movement": -2
+            "position": 24,
+            "movement": 3
           },
           {
             "country": "CM",
             "name": "Cameroon",
             "position": 32,
-            "movement": 3
+            "movement": 0
           },
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 89,
-            "movement": 6
+            "country": "ML",
+            "name": "Mali",
+            "position": 37,
+            "movement": -17
           },
           {
-            "country": "IE",
-            "name": "Ireland",
-            "position": 93,
-            "movement": -42
-          },
-          {
-            "country": "KW",
-            "name": "Kuwait",
-            "position": 97,
-            "movement": 82
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 102,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 112,
-            "movement": 23
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 115,
-            "movement": -20
+            "country": "LR",
+            "name": "Liberia",
+            "position": 38,
+            "movement": 56
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 125,
-            "movement": -41
+            "position": 65,
+            "movement": 63
           },
           {
-            "country": "UK",
-            "name": "United Kingdom",
-            "position": 136,
-            "movement": -4
-          },
-          {
-            "country": "KH",
-            "name": "Cambodia",
-            "position": 158,
-            "movement": 22
-          },
-          {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 169,
-            "movement": null,
-            "status": "new"
+            "country": "IE",
+            "name": "Ireland",
+            "position": 66,
+            "movement": 27
           },
           {
             "country": "MW",
             "name": "Malawi",
-            "position": 182,
-            "movement": -31
+            "position": 87,
+            "movement": 95
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 108,
+            "movement": -19
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 185,
-            "movement": -12
+            "position": 119,
+            "movement": 66
+          },
+          {
+            "country": "KH",
+            "name": "Cambodia",
+            "position": 124,
+            "movement": 34
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 133,
+            "movement": -31
+          },
+          {
+            "country": "UK",
+            "name": "United Kingdom",
+            "position": 133,
+            "movement": 3
+          },
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 167,
+            "movement": -52
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 180,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "AE",
+            "name": "United Arab Emirates",
+            "position": 180,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -207,13 +200,6 @@
             "name": "Nigeria",
             "position": 1,
             "movement": 0
-          },
-          {
-            "country": "WW",
-            "name": "Worldwide",
-            "position": 143,
-            "movement": null,
-            "status": "re"
           }
         ]
       },
@@ -224,9 +210,8 @@
           {
             "country": "PT",
             "name": "Portugal",
-            "position": 36,
-            "movement": null,
-            "status": "new"
+            "position": 55,
+            "movement": -37
           }
         ]
       }
@@ -246,62 +231,55 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 7,
-            "movement": 1
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 12,
             "movement": 0
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 15,
-            "movement": 23
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 18,
-            "movement": -5
+            "position": 19,
+            "movement": -1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 19,
+            "position": 21,
             "movement": -2
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 23,
-            "movement": 6
+            "position": 24,
+            "movement": -1
           },
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 52,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 103,
-            "movement": 7
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 25,
+            "movement": -9
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 112,
-            "movement": -36
+            "position": 43,
+            "movement": 69
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 56,
+            "movement": -41
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 80,
+            "movement": 23
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 153,
-            "movement": 1
+            "position": 151,
+            "movement": 2
           }
         ]
       },
@@ -312,8 +290,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 10,
-            "movement": -2
+            "position": 11,
+            "movement": -1
           }
         ]
       },
@@ -324,7 +302,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 38,
+            "position": 101,
             "movement": null,
             "status": "new"
           }
@@ -367,58 +345,65 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 3,
-            "movement": -1
-          },
-          {
             "country": "NG",
             "name": "Nigeria",
             "position": 4,
             "movement": 0
           },
           {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 5,
+            "movement": -2
+          },
+          {
             "country": "GM",
             "name": "Gambia",
-            "position": 10,
-            "movement": 8
+            "position": 26,
+            "movement": -16
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 14,
-            "movement": 4
+            "position": 27,
+            "movement": -13
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 18,
-            "movement": 11
+            "position": 35,
+            "movement": -17
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 28,
-            "movement": 4
+            "position": 42,
+            "movement": -14
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 47,
-            "movement": -2
+            "position": 46,
+            "movement": 1
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 77,
+            "position": 71,
             "movement": 6
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 175,
-            "movement": 6
+            "position": 167,
+            "movement": 8
+          },
+          {
+            "country": "KE",
+            "name": "Kenya",
+            "position": 178,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -429,8 +414,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 12,
-            "movement": 0
+            "position": 13,
+            "movement": -1
           }
         ]
       },
@@ -441,8 +426,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 122,
-            "movement": 10
+            "position": 125,
+            "movement": -3
           }
         ]
       },
@@ -479,62 +464,44 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 9,
-            "movement": -3
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 12,
-            "movement": 1
+            "position": 14,
+            "movement": -5
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 20,
-            "movement": 8
+            "position": 18,
+            "movement": 2
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 34,
+            "movement": -22
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 44,
-            "movement": -11
+            "position": 48,
+            "movement": -4
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 70,
-            "movement": 0
+            "position": 72,
+            "movement": -2
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 93,
-            "movement": -27
+            "position": 99,
+            "movement": -6
           },
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 141,
-            "movement": -6
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 4,
-            "movement": 0
-          },
-          {
-            "country": "WW",
-            "name": "Worldwide",
-            "position": 198,
-            "movement": -32
+            "position": 134,
+            "movement": 7
           }
         ]
       },
@@ -546,6 +513,18 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 3,
+            "movement": 0
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 5,
             "movement": -1
           }
         ]
@@ -565,8 +544,8 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 21,
-            "movement": 11
+            "position": 25,
+            "movement": -4
           },
           {
             "country": "NG",
@@ -577,39 +556,33 @@
           {
             "country": "NE",
             "name": "Niger",
-            "position": 96,
-            "movement": -60
+            "position": 42,
+            "movement": 54
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 97,
+            "country": "MW",
+            "name": "Malawi",
+            "position": 124,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 121,
-            "movement": -35
-          },
-          {
             "country": "GH",
             "name": "Ghana",
-            "position": 123,
-            "movement": 34
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 123,
-            "movement": 63
+            "position": 133,
+            "movement": -10
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 161,
-            "movement": -9
+            "position": 140,
+            "movement": 21
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 178,
+            "movement": -57
           }
         ]
       },
@@ -640,27 +613,20 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 29,
-            "movement": 0
+            "position": 27,
+            "movement": 2
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 39,
-            "movement": -7
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 135,
-            "movement": null,
-            "status": "new"
+            "position": 32,
+            "movement": 7
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 172,
-            "movement": 15
+            "position": 96,
+            "movement": 76
           }
         ]
       },
@@ -671,8 +637,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 33,
-            "movement": 11
+            "position": 32,
+            "movement": 1
           }
         ]
       },
@@ -683,8 +649,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 81,
-            "movement": -1
+            "position": 84,
+            "movement": -3
           }
         ]
       },
@@ -715,20 +681,20 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 33,
-            "movement": -5
+            "position": 31,
+            "movement": 2
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 40,
-            "movement": 0
+            "position": 36,
+            "movement": 4
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 101,
-            "movement": -34
+            "position": 117,
+            "movement": -16
           }
         ]
       },
@@ -739,8 +705,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 42,
-            "movement": -6
+            "position": 50,
+            "movement": -8
           }
         ]
       },
@@ -751,8 +717,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 76,
-            "movement": -4
+            "position": 87,
+            "movement": -11
           }
         ]
       },
@@ -783,26 +749,26 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 21,
+            "position": 22,
             "movement": -1
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 46,
-            "movement": -9
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 102,
-            "movement": 42
+            "position": 41,
+            "movement": 5
           },
           {
             "country": "GM",
             "name": "Gambia",
             "position": 130,
-            "movement": 35
+            "movement": 0
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 135,
+            "movement": -33
           }
         ]
       },
@@ -813,8 +779,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 60,
-            "movement": -4
+            "position": 66,
+            "movement": -6
           }
         ]
       },
@@ -825,8 +791,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 121,
-            "movement": -2
+            "position": 126,
+            "movement": -5
           }
         ]
       }
@@ -836,7 +802,58 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Akpan Akpari",
+    "title": "MY HEALER",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 29,
+            "movement": -14
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 68,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 77,
+            "movement": -1
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 99,
+            "movement": -4
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 112,
+            "movement": -39
+          },
+          {
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 181,
+            "movement": -87
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ff869559b2b6b876cc2b7811bb7e4436/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Thy Kingdom Come",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -845,52 +862,53 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 38,
-            "movement": -11
+            "position": 28,
+            "movement": 2
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 85,
-            "movement": -27
+            "position": 37,
+            "movement": -8
           },
           {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 115,
+            "country": "NE",
+            "name": "Niger",
+            "position": 72,
             "movement": null,
             "status": "new"
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 133,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GH",
+            "name": "Ghana",
+            "position": 153,
+            "movement": 24
           }
         ]
       },
       {
-        "platform": "Spotify",
+        "platform": "Spotify Albums",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 41,
-            "movement": 0
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 44,
-            "movement": 2
+            "position": 27,
+            "movement": -5
           }
         ]
       }
     ],
-    "kind": "song",
-    "firstSeen": "2026-12-22",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6954c3e880713a3d27089b7a0ad8570d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Aza mi",
@@ -902,20 +920,20 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 14,
-            "movement": -2
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 45,
-            "movement": 13
+            "position": 15,
+            "movement": -1
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 66,
-            "movement": -26
+            "position": 54,
+            "movement": 12
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 161,
+            "movement": -116
           }
         ]
       },
@@ -926,8 +944,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 34,
-            "movement": 0
+            "position": 31,
+            "movement": 3
           }
         ]
       },
@@ -938,8 +956,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 55,
-            "movement": -2
+            "position": 66,
+            "movement": -11
           }
         ]
       }
@@ -956,16 +974,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 31,
-            "movement": 4
-          },
-          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 39,
-            "movement": 3
+            "position": 34,
+            "movement": 5
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 44,
+            "movement": -13
           }
         ]
       },
@@ -976,8 +994,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 44,
-            "movement": -6
+            "position": 54,
+            "movement": -10
           }
         ]
       },
@@ -988,8 +1006,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 52,
-            "movement": 5
+            "position": 44,
+            "movement": 8
           }
         ]
       },
@@ -1021,31 +1039,31 @@
             "country": "NG",
             "name": "Nigeria",
             "position": 16,
-            "movement": -1
+            "movement": 0
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 19,
-            "movement": 1
+            "position": 23,
+            "movement": -4
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 78,
-            "movement": -7
+            "position": 100,
+            "movement": -22
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 97,
-            "movement": 26
+            "position": 160,
+            "movement": -63
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 136,
-            "movement": 44
+            "position": 174,
+            "movement": -38
           }
         ]
       }
@@ -1055,99 +1073,54 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "MY HEALER",
+    "title": "Akpan Akpari",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NE",
-            "name": "Niger",
-            "position": 15,
-            "movement": 16
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 73,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 76,
-            "movement": 4
-          },
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 94,
-            "movement": 47
+            "position": 40,
+            "movement": -2
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 95,
-            "movement": 13
+            "position": 75,
+            "movement": 10
+          }
+        ]
+      },
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 40,
+            "movement": 1
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 47,
+            "movement": -3
           }
         ]
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ff869559b2b6b876cc2b7811bb7e4436/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Thy Kingdom Come",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 29,
-            "movement": 25
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 30,
-            "movement": 0
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 175,
-            "movement": -118
-          },
-          {
-            "country": "GH",
-            "name": "Ghana",
-            "position": 177,
-            "movement": -6
-          }
-        ]
-      },
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 22,
-            "movement": 9
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6954c3e880713a3d27089b7a0ad8570d/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2026-12-22",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "VOLUME",
@@ -1157,15 +1130,15 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 47,
+            "movement": 3
+          },
+          {
             "country": "BJ",
             "name": "Benin",
             "position": 49,
-            "movement": -10
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 50,
             "movement": 0
           }
         ]
@@ -1177,8 +1150,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 56,
-            "movement": -3
+            "position": 49,
+            "movement": 7
           }
         ]
       },
@@ -1200,7 +1173,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Billion Dollar Baby 2.0",
+    "title": "Big Big Things",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -1209,40 +1182,35 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 47,
-            "movement": 3
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 52,
-            "movement": -9
+            "position": 124,
+            "movement": 6
           },
           {
             "country": "GM",
             "name": "Gambia",
-            "position": 171,
+            "position": 143,
             "movement": null,
             "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
+          },
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 50,
-            "movement": -3
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 179,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 186,
+            "movement": -46
           }
         ]
       }
     ],
-    "kind": "album",
+    "kind": "song",
     "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bd6ee4f7ca4e570c6a0b6319f7e57730/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6f160ebeb49e3bcae4edadc24aa7d1cc/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Loseyi Professor",
@@ -1252,23 +1220,22 @@
         "numberOnes": 0,
         "entries": [
           {
+            "country": "NE",
+            "name": "Niger",
+            "position": 29,
+            "movement": 86
+          },
+          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 58,
-            "movement": 3
+            "position": 59,
+            "movement": -1
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 73,
-            "movement": 20
-          },
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 115,
-            "movement": null,
-            "status": "new"
+            "position": 77,
+            "movement": -4
           }
         ]
       },
@@ -1279,8 +1246,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 65,
-            "movement": 17
+            "position": 91,
+            "movement": -26
           }
         ]
       }
@@ -1299,14 +1266,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 75,
-            "movement": -13
+            "position": 76,
+            "movement": -1
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 98,
-            "movement": -16
+            "position": 132,
+            "movement": -34
           }
         ]
       },
@@ -1317,8 +1284,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 127,
-            "movement": -11
+            "position": 143,
+            "movement": -16
           }
         ]
       }
@@ -1326,45 +1293,6 @@
     "kind": "song",
     "firstSeen": "2026-12-18",
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Karma",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 104,
-            "movement": 1
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 195,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Spotify",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 78,
-            "movement": -7
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/c8ebad7f5af3f521ca579199d9e05150/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "EL JAJA",
@@ -1376,14 +1304,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 83,
-            "movement": 1
+            "position": 78,
+            "movement": 5
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 97,
-            "movement": -27
+            "position": 121,
+            "movement": -24
           }
         ]
       },
@@ -1394,8 +1322,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 171,
-            "movement": -14
+            "position": 180,
+            "movement": -9
           }
         ]
       }
@@ -1403,39 +1331,6 @@
     "kind": "song",
     "firstSeen": "2026-12-22",
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Swaguu",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 88,
-            "movement": -31
-          },
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 98,
-            "movement": 1
-          },
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 179,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Yolo",
@@ -1447,14 +1342,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 101,
-            "movement": -9
+            "position": 104,
+            "movement": -3
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 154,
-            "movement": -20
+            "position": 192,
+            "movement": -38
           }
         ]
       },
@@ -1465,8 +1360,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 142,
-            "movement": 12
+            "position": 153,
+            "movement": -11
           }
         ]
       }
@@ -1476,7 +1371,45 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Big Big Things",
+    "title": "Billion Dollar Baby 2.0",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 48,
+            "movement": 4
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 53,
+            "movement": -6
+          }
+        ]
+      },
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 52,
+            "movement": -2
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bd6ee4f7ca4e570c6a0b6319f7e57730/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Vibe Till Thy Kingdom Come",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -1485,41 +1418,54 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 130,
-            "movement": 5
+            "position": 72,
+            "movement": -2
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 140,
-            "movement": 55
-          },
-          {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 186,
+            "position": 173,
             "movement": null,
             "status": "new"
           }
         ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6f160ebeb49e3bcae4edadc24aa7d1cc/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "99",
-    "platforms": [
+      },
       {
-        "platform": "Spotify",
+        "platform": "Spotify Albums",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 86,
-            "movement": 56
+            "position": 87,
+            "movement": -16
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6954c3e880713a3d27089b7a0ad8570d/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Nahamciaga - EP",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 105,
+            "movement": 0
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 171,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -1530,16 +1476,73 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 32,
-            "movement": null,
-            "status": "new"
+            "position": 78,
+            "movement": -13
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/7811d182331cada5bb161fbb2edf0f40/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Karma",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 77,
+            "movement": 1
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 111,
+            "movement": -7
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/c8ebad7f5af3f521ca579199d9e05150/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Swaguu",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 86,
+            "movement": 2
+          },
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 98,
+            "movement": 0
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Alubarika",
@@ -1551,14 +1554,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 96,
-            "movement": 0
+            "position": 93,
+            "movement": 3
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 118,
-            "movement": -28
+            "position": 116,
+            "movement": 2
           }
         ]
       }
@@ -1577,14 +1580,14 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 113,
-            "movement": -12
+            "position": 115,
+            "movement": -2
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 123,
-            "movement": -55
+            "position": 117,
+            "movement": 6
           }
         ]
       }
@@ -1592,6 +1595,39 @@
     "kind": "song",
     "firstSeen": "2026-12-26",
     "cover": "https://cdn-images.dzcdn.net/images/cover/cf3225fd6ccebd61ef2d071f59b1a5d9/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "99",
+    "platforms": [
+      {
+        "platform": "Spotify",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 70,
+            "movement": 16
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 95,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3e2739afe89b70d123d223f12e6f5d92/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Oble",
@@ -1603,14 +1639,14 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 137,
-            "movement": -54
+            "position": 114,
+            "movement": 23
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 141,
-            "movement": -13
+            "position": 131,
+            "movement": 10
           }
         ]
       }
@@ -1618,126 +1654,6 @@
     "kind": "song",
     "firstSeen": "2026-12-26",
     "cover": "https://cdn-images.dzcdn.net/images/cover/1d174cb18f0dde9975b2c7e9647717ca/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Pressure",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 121,
-            "movement": -5
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 169,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ee26d796ad7fe0cc761309d449f775ae/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Bad Vibes",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 153,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 169,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e61faaeb59320961cbd17a1ef7f9e6e7/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Where I'm from",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 191,
-            "movement": 5
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 145,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b4fe00e347d44e64c014306d1f5f778b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Vibe Till Thy Kingdom Come",
-    "platforms": [
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 71,
-            "movement": 10
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 70,
-            "movement": -1
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/6954c3e880713a3d27089b7a0ad8570d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "NSNV",
@@ -1749,8 +1665,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 87,
-            "movement": 5
+            "position": 99,
+            "movement": -12
           }
         ]
       },
@@ -1761,8 +1677,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 81,
-            "movement": 7
+            "position": 88,
+            "movement": -7
           }
         ]
       }
@@ -1781,15 +1697,14 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 100,
-            "movement": null,
-            "status": "new"
+            "position": 128,
+            "movement": -28
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 113,
-            "movement": 26
+            "position": 145,
+            "movement": -32
           }
         ]
       }
@@ -1798,48 +1713,36 @@
     "firstSeen": "2026-01-01"
   },
   {
-    "title": "Nahamciaga - EP",
+    "title": "Bad Vibes",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 105,
-            "movement": -2
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 73,
-            "movement": -17
+            "country": "SL",
+            "name": "Sierra Leone",
+            "position": 93,
+            "movement": 60
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/7811d182331cada5bb161fbb2edf0f40/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e61faaeb59320961cbd17a1ef7f9e6e7/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "SHAOLIN",
+    "title": "Man of The Year",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "Spotify",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "NE",
-            "name": "Niger",
-            "position": 120,
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 134,
             "movement": null,
             "status": "new"
           }
@@ -1847,28 +1750,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/aa8d9ee07662959c9f52b4e9282a0f54/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "HOW ARE YOU",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 125,
-            "movement": 8
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/65338596d2138717cab1e115fd412599/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/c8ebad7f5af3f521ca579199d9e05150/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Doha",
@@ -1880,8 +1763,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 184,
-            "movement": -8
+            "position": 158,
+            "movement": 26
           }
         ]
       }
@@ -1900,8 +1783,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 121,
-            "movement": -6
+            "position": 101,
+            "movement": 20
           }
         ]
       }
@@ -1909,6 +1792,66 @@
     "kind": "song",
     "firstSeen": "2026-12-30",
     "cover": "https://cdn-images.dzcdn.net/images/cover/7f89da381e2508e30a82f7dc2d18287f/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Pressure",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 122,
+            "movement": -1
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ee26d796ad7fe0cc761309d449f775ae/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "HOW ARE YOU",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 129,
+            "movement": -4
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/65338596d2138717cab1e115fd412599/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "40 BTC",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 54,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01"
   },
   {
     "title": "FUJI MOTO",
@@ -1920,9 +1863,8 @@
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 172,
-            "movement": null,
-            "status": "new"
+            "position": 177,
+            "movement": -5
           }
         ]
       }
@@ -1930,27 +1872,6 @@
     "kind": "song",
     "firstSeen": "2026-12-30",
     "cover": "https://cdn-images.dzcdn.net/images/cover/48a79953ed1f3df56e1333562e791e66/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "OPERA MINI",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 194,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/5e37e124be45628fb7dfd24df7f1673d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "MARIO KART",
@@ -1962,8 +1883,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 194,
-            "movement": 3
+            "position": 190,
+            "movement": 4
           }
         ]
       }
@@ -1982,8 +1903,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 126,
-            "movement": -17
+            "position": 131,
+            "movement": -18
           }
         ]
       }
@@ -2002,8 +1923,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 127,
-            "movement": -17
+            "position": 132,
+            "movement": -18
           }
         ]
       }
@@ -2011,6 +1932,26 @@
     "kind": "song",
     "firstSeen": "2026-12-27",
     "cover": "https://cdn-images.dzcdn.net/images/cover/bd6ee4f7ca4e570c6a0b6319f7e57730/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Where I'm from",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 197,
+            "movement": -6
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-27",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b4fe00e347d44e64c014306d1f5f778b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "NSNV",
@@ -2022,9 +1963,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 140,
-            "movement": null,
-            "status": "new"
+            "position": 200,
+            "movement": -124
           }
         ]
       }
@@ -2043,8 +1983,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 64,
-            "movement": -4
+            "position": 63,
+            "movement": 1
           }
         ]
       }

@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = [];

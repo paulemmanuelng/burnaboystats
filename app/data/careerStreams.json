@@ -499,38 +499,38 @@
  },
  "davido": {
   "spotify": "0Y3agQaa6g2r0YmHPOO9rh",
-  "updated": "2026-12-30",
-  "total": 3993890335,
+  "updated": "2026-12-31",
+  "total": 3996476164,
   "songs": [
    {
     "id": "2kaH2Z8ezDUKf6fNw250rZ",
     "title": "UNAVAILABLE (feat. Musa Keys)",
-    "streams": 253399602
+    "streams": 253483213
    },
    {
     "id": "7vKXc90NT5WBm3UTT4iTVG",
     "title": "KANTE (feat. Fave)",
-    "streams": 204957645
+    "streams": 205132026
    },
    {
     "id": "4JQIGTLXz4oULctglUDpw6",
     "title": "Sensational (feat. Davido & Lojay)",
-    "streams": 167323120
+    "streams": 167378527
    },
    {
     "id": "1hEXElwyPez2z7m5dZ56Mc",
     "title": "Fall",
-    "streams": 150377239
+    "streams": 150439825
    },
    {
     "id": "5GyaXqMfcIGHfmTUITFacS",
     "title": "With You (feat. Omah Lay)",
-    "streams": 145416273
+    "streams": 145554785
    },
    {
     "id": "1mk8ZC9OeTZMr8Wy31LqRj",
     "title": "FEEL",
-    "streams": 124599563
+    "streams": 124661907
    }
   ],
   "totals": {
@@ -541,7 +541,8 @@
    "2026-12-21": 4002955036,
    "2026-12-22": 4005554474,
    "2026-12-29": 3991380170,
-   "2026-12-30": 3993890335
+   "2026-12-30": 3993890335,
+   "2026-12-31": 3996476164
   }
  },
  "omah-lay": {
@@ -728,28 +729,28 @@
  },
  "ckay": {
   "spotify": "048LktY5zMnakWq7PTtFrz",
-  "updated": "2026-12-30",
-  "total": 3169340027,
+  "updated": "2026-12-31",
+  "total": 3170441394,
   "songs": [
    {
     "id": "2Xr1dTzJee307rmrkt8c0g",
     "title": "love nwantiti (ah ah ah)",
-    "streams": 1103283520
+    "streams": 1103624800
    },
    {
     "id": "4gvrJnKCKIPiacNsWVQwEU",
     "title": "love nwantiti (feat. Dj Yo! & AX'EL) - Remix",
-    "streams": 755334771
+    "streams": 755529793
    },
    {
     "id": "6bW7YnPQQffit1iwule5Vv",
     "title": "emiliana",
-    "streams": 330603828
+    "streams": 330700477
    },
    {
     "id": "1EYeZGTMCjV7uVey5fNWXM",
     "title": "love nwantiti (feat. ElGrande Toto) - North African Remix",
-    "streams": 213900482
+    "streams": 213976608
    }
   ],
   "totals": {
@@ -759,7 +760,8 @@
    "2026-12-26": 3165224092,
    "2026-12-27": 3166234884,
    "2026-12-29": 3168253413,
-   "2026-12-30": 3169340027
+   "2026-12-30": 3169340027,
+   "2026-12-31": 3170441394
   },
   "paired": {
    "day": "2026-12-22",

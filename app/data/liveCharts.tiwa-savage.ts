@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
@@ -64,28 +64,26 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 4,
-            "movement": 2
+            "position": 6,
+            "movement": -2
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 51,
-            "movement": 67
+            "position": 41,
+            "movement": 10
           },
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 173,
-            "movement": null,
-            "status": "new"
+            "position": 144,
+            "movement": 29
           },
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 190,
-            "movement": null,
-            "status": "new"
+            "position": 153,
+            "movement": 37
           }
         ]
       },
@@ -96,8 +94,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 3,
-            "movement": 0
+            "position": 4,
+            "movement": -1
           }
         ]
       }
@@ -116,8 +114,15 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 4,
-            "movement": 0
+            "position": 8,
+            "movement": -4
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 192,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -129,7 +134,7 @@
             "country": "TZ",
             "name": "Tanzania",
             "position": 16,
-            "movement": -1
+            "movement": 0
           }
         ]
       }
@@ -148,8 +153,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 17,
-            "movement": 2
+            "position": 18,
+            "movement": -1
           }
         ]
       }
@@ -159,7 +164,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/bf6ef6a0ff87376e90afb8fe01235ae4/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Water & Garri - EP",
+    "title": "This One Is Personal",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -168,7 +173,7 @@
           {
             "country": "SB",
             "name": "Solomon Islands",
-            "position": 72,
+            "position": 88,
             "movement": null,
             "status": "new"
           }
@@ -176,8 +181,8 @@
       }
     ],
     "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/13bdca0e12011753a0c1912e8c8a63c1/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ce4277e03a5b88cc40761c56f24043ae/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Somebody's Son",
@@ -189,9 +194,8 @@
           {
             "country": "SB",
             "name": "Solomon Islands",
-            "position": 25,
-            "movement": null,
-            "status": "new"
+            "position": 72,
+            "movement": -47
           }
         ]
       }
@@ -221,67 +225,24 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/70ea3139021b354895903f2ce4da79fd/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Energy",
+    "title": "Water & Garri - EP",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 180,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d810fadc02c818d3ed7d6af2d6c8d2de/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "R.E.D",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "MR",
-            "name": "Mauritania",
-            "position": 141,
-            "movement": null,
-            "status": "new"
+            "country": "SB",
+            "name": "Solomon Islands",
+            "position": 102,
+            "movement": -30
           }
         ]
       }
     ],
     "kind": "album",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/b252f8a48b48b46cad51fb34094af136/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Celia",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 179,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d1bc7cce23666bf5bfb91d95768c0b3e/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/13bdca0e12011753a0c1912e8c8a63c1/500x500-000000-80-0-0.jpg"
   }
 ];
   

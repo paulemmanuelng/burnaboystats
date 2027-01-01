@@ -48,50 +48,12 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:58Z";
   
   /** Every platform represented in the current snapshot. */
-  export const livePlatforms: string[] = ["Shazam","iTunes"];
+  export const livePlatforms: string[] = ["Apple Music","Shazam","iTunes"];
   
   export const liveCharts: LiveRelease[] = [
-  {
-    "title": "Mina Nawe",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZM",
-            "name": "Zambia",
-            "position": 74,
-            "movement": -1
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 190,
-            "movement": 1
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NA",
-            "name": "Namibia",
-            "position": 41,
-            "movement": -29
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e96aeaaa2dd5468d555ac9020ce5865d/500x500-000000-80-0-0.jpg"
-  },
   {
     "title": "Jerusalema",
     "platforms": [
@@ -102,14 +64,41 @@
           {
             "country": "AG",
             "name": "Antigua and Barbuda",
-            "position": 22,
-            "movement": -2
+            "position": 23,
+            "movement": -3
+          },
+          {
+            "country": "CA",
+            "name": "Canada",
+            "position": 39,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CZ",
+            "name": "Czech Republic",
+            "position": 57,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "LT",
             "name": "Lithuania",
-            "position": 51,
-            "movement": -45
+            "position": 58,
+            "movement": -18
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "SR",
+            "name": "Suriname",
+            "position": 107,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
@@ -119,30 +108,42 @@
     "cover": "https://i.scdn.co/image/ab67616d00001e02c675324253a5709469ef5dfa"
   },
   {
-    "title": "Ngishutheni",
+    "title": "Mina Nawe",
     "platforms": [
       {
         "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 143,
-            "movement": -2
+            "country": "ZM",
+            "name": "Zambia",
+            "position": 69,
+            "movement": 5
           },
           {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 193,
-            "movement": -8
+            "country": "MZ",
+            "name": "Mozambique",
+            "position": 184,
+            "movement": 6
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NA",
+            "name": "Namibia",
+            "position": 47,
+            "movement": -21
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/26286e5959b28618552f901c9a024325/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e96aeaaa2dd5468d555ac9020ce5865d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tsiri Tsiri",
@@ -154,8 +155,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 59,
-            "movement": 7
+            "position": 46,
+            "movement": 13
           }
         ]
       }
@@ -174,8 +175,8 @@
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 134,
-            "movement": 0
+            "position": 131,
+            "movement": 3
           }
         ]
       }
@@ -183,6 +184,26 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/a25a261bbf9aa8eef230d9e3a7c0ccc6/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Ngishutheni",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 135,
+            "movement": 8
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/26286e5959b28618552f901c9a024325/500x500-000000-80-0-0.jpg"
   }
 ];
   

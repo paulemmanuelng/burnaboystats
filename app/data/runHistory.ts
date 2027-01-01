@@ -2314,25 +2314,19 @@
     "date": "2027-01-01",
     "release": "Dai Dai",
     "platform": "Deezer",
-    "position": 68
+    "position": 54
   },
   {
     "date": "2027-01-01",
     "release": "Dai Dai",
     "platform": "Shazam",
-    "position": 194
+    "position": 143
   },
   {
     "date": "2027-01-01",
     "release": "Dai Dai",
     "platform": "Spotify",
-    "position": 79
-  },
-  {
-    "date": "2027-01-01",
-    "release": "Korin",
-    "platform": "Shazam",
-    "position": 198
+    "position": 26
   }
 ];
   

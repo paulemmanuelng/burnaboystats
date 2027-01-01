@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","Spotify Albums","iTunes"];
@@ -82,14 +82,14 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 90,
-            "movement": 1
+            "position": 81,
+            "movement": 9
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 145,
-            "movement": -7
+            "position": 160,
+            "movement": -15
           }
         ]
       },
@@ -100,8 +100,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 123,
-            "movement": -9
+            "position": 144,
+            "movement": -21
           }
         ]
       },
@@ -112,7 +112,7 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 78,
+            "position": 138,
             "movement": null,
             "status": "new"
           }
@@ -133,8 +133,8 @@
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 44,
-            "movement": 16
+            "position": 46,
+            "movement": -2
           },
           {
             "country": "UG",
@@ -145,8 +145,8 @@
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 146,
-            "movement": -7
+            "position": 122,
+            "movement": 24
           },
           {
             "country": "NG",
@@ -162,6 +162,39 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Catch Me If You Can",
+    "platforms": [
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 160,
+            "movement": -2
+          }
+        ]
+      },
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "QA",
+            "name": "Qatar",
+            "position": 187,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/66950eb4396b58d078631f2e15173895/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Fuji Xtra",
     "platforms": [
       {
@@ -169,24 +202,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "LC",
-            "name": "St. Lucia",
-            "position": 21,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 65,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "NG",
             "name": "Nigeria",
-            "position": 128,
-            "movement": -24
+            "position": 140,
+            "movement": -12
+          },
+          {
+            "country": "LC",
+            "name": "St. Lucia",
+            "position": 147,
+            "movement": -126
           }
         ]
       }
@@ -203,23 +228,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 137,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "UG",
             "name": "Uganda",
-            "position": 153,
-            "movement": -21
+            "position": 148,
+            "movement": 5
           },
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 172,
-            "movement": 1
+            "position": 181,
+            "movement": -9
           }
         ]
       }
@@ -227,72 +245,6 @@
     "kind": "album",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/434ec87b87c3150eb8275b6880b79021/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "PAMI",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 78,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 191,
-            "movement": -14
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Catch Me If You Can",
-    "platforms": [
-      {
-        "platform": "Spotify Albums",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 158,
-            "movement": 6
-          }
-        ]
-      },
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 124,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/66950eb4396b58d078631f2e15173895/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Fast Fast",
@@ -315,6 +267,26 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/2b87ddb8902678a6ad2ee618f8bc6770/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Tequila Ever After",
+    "platforms": [
+      {
+        "platform": "Spotify Albums",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "NG",
+            "name": "Nigeria",
+            "position": 114,
+            "movement": 3
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e86ab7166b57a8cdbf56258f4a2c8ecb/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "Toxic",
     "platforms": [
       {
@@ -324,8 +296,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 166,
-            "movement": -23
+            "position": 179,
+            "movement": -13
           }
         ]
       }
@@ -333,27 +305,6 @@
     "kind": "song",
     "firstSeen": "2026-12-28",
     "cover": "https://cdn-images.dzcdn.net/images/cover/c14112fdf1105bbbd47a466989467149/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Damn, Delilah",
-    "platforms": [
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "NG",
-            "name": "Nigeria",
-            "position": 90,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2027-01-01",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/716f8b297e9b03d6e687ca455b24789d/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Done For Me",
@@ -365,8 +316,8 @@
           {
             "country": "ZW",
             "name": "Zimbabwe",
-            "position": 60,
-            "movement": -4
+            "position": 65,
+            "movement": -7
           }
         ]
       }
@@ -376,44 +327,45 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/01426cbb4f0a651665ea7d8ac6c9d613/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Tequila Ever After",
+    "title": "Damn, Delilah",
     "platforms": [
       {
-        "platform": "Spotify Albums",
+        "platform": "iTunes",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 117,
-            "movement": 18
+            "position": 150,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-23",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e86ab7166b57a8cdbf56258f4a2c8ecb/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/716f8b297e9b03d6e687ca455b24789d/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Gold",
+    "title": "PAMI",
     "platforms": [
       {
-        "platform": "Apple Music",
+        "platform": "Shazam",
         "numberOnes": 0,
         "entries": [
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 180,
-            "movement": -42
+            "position": 192,
+            "movement": -1
           }
         ]
       }
     ],
-    "kind": "album",
-    "firstSeen": "2026-12-27",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/bf6b7199e8fdf78443eb279daa8a6044/500x500-000000-80-0-0.jpg"
+    "kind": "song",
+    "firstSeen": "2026-12-23",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/bd76a1b1daca04cea85edf1c9b022a27/500x500-000000-80-0-0.jpg"
   }
 ];
   

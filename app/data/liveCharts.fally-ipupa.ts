@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:58Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Deezer","Shazam","YouTube","iTunes"];
@@ -59,116 +59,109 @@
     "platforms": [
       {
         "platform": "Apple Music",
-        "numberOnes": 2,
+        "numberOnes": 1,
         "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 1,
-            "movement": 17
-          },
           {
             "country": "TN",
             "name": "Tunisia",
             "position": 1,
-            "movement": 1
+            "movement": 0
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 3,
+            "position": 2,
             "movement": 1
           },
           {
             "country": "GW",
             "name": "Guinea-Bissau",
-            "position": 4,
-            "movement": -3
+            "position": 2,
+            "movement": 2
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 6,
-            "movement": 4
+            "position": 4,
+            "movement": 2
           },
           {
-            "country": "AO",
-            "name": "Angola",
-            "position": 12,
-            "movement": 15
+            "country": "TD",
+            "name": "Chad",
+            "position": 5,
+            "movement": -4
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 12,
+            "position": 13,
             "movement": -1
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 14,
-            "movement": 35
+            "position": 15,
+            "movement": 28
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 17,
+            "movement": -5
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 31,
-            "movement": -2
+            "position": 32,
+            "movement": -1
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 43,
-            "movement": -7
-          },
-          {
-            "country": "CY",
-            "name": "Cyprus",
-            "position": 58,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 62,
-            "movement": 24
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 64,
-            "movement": 6
-          },
-          {
-            "country": "BE",
-            "name": "Belgium",
-            "position": 77,
-            "movement": 7
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 87,
-            "movement": 12
-          },
-          {
-            "country": "QA",
-            "name": "Qatar",
-            "position": 91,
-            "movement": 77
+            "position": 38,
+            "movement": 5
           },
           {
             "country": "ML",
             "name": "Mali",
-            "position": 116,
-            "movement": -17
+            "position": 57,
+            "movement": 59
+          },
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 60,
+            "movement": 2
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 65,
+            "movement": -1
+          },
+          {
+            "country": "BE",
+            "name": "Belgium",
+            "position": 79,
+            "movement": -2
+          },
+          {
+            "country": "CY",
+            "name": "Cyprus",
+            "position": 101,
+            "movement": -43
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 109,
+            "movement": -22
           },
           {
             "country": "FR",
             "name": "France",
-            "position": 163,
-            "movement": -14
+            "position": 153,
+            "movement": 6
           }
         ]
       }
@@ -182,88 +175,92 @@
     "platforms": [
       {
         "platform": "Apple Music",
-        "numberOnes": 0,
+        "numberOnes": 1,
         "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 3,
-            "movement": 2
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 5,
-            "movement": 3
-          },
           {
             "country": "TD",
             "name": "Chad",
-            "position": 10,
-            "movement": 24
+            "position": 1,
+            "movement": 9
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 9,
+            "movement": -6
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 14,
-            "movement": 9
+            "position": 10,
+            "movement": 4
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 12,
+            "movement": 7
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 22,
-            "movement": -1
+            "position": 15,
+            "movement": 7
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 25,
-            "movement": 42
+            "position": 18,
+            "movement": 7
           },
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 45,
-            "movement": -4
+            "position": 34,
+            "movement": 11
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 57,
-            "movement": -8
+            "position": 38,
+            "movement": 19
           },
           {
             "country": "KE",
             "name": "Kenya",
-            "position": 57,
-            "movement": -9
-          },
-          {
-            "country": "UG",
-            "name": "Uganda",
-            "position": 91,
-            "movement": null,
-            "status": "new"
+            "position": 41,
+            "movement": 16
           },
           {
             "country": "AO",
             "name": "Angola",
+            "position": 48,
+            "movement": 44
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
             "position": 92,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "ML",
-            "name": "Mali",
-            "position": 135,
-            "movement": 48
-          },
-          {
             "country": "SN",
             "name": "Senegal",
-            "position": 148,
-            "movement": null,
-            "status": "new"
+            "position": 123,
+            "movement": 25
+          },
+          {
+            "country": "ML",
+            "name": "Mali",
+            "position": 146,
+            "movement": -11
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 159,
+            "movement": -68
           }
         ]
       },
@@ -274,8 +271,8 @@
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 42,
-            "movement": 1
+            "position": 43,
+            "movement": 0
           }
         ]
       }
@@ -285,94 +282,6 @@
     "cover": "https://i.scdn.co/image/ab67616d00001e02e12bb62655e72073a6fbb630"
   },
   {
-    "title": "XX",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 5,
-            "movement": 9
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 12,
-            "movement": 1
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 15,
-            "movement": -6
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 19,
-            "movement": -2
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 30,
-            "movement": -5
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 35,
-            "movement": -21
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 54,
-            "movement": 50
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 61,
-            "movement": 10
-          },
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 66,
-            "movement": -43
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 71,
-            "movement": -9
-          },
-          {
-            "country": "AO",
-            "name": "Angola",
-            "position": 104,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "MZ",
-            "name": "Mozambique",
-            "position": 168,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0211776a43f15f712fdda0d6f8"
-  },
-  {
     "title": "Deux êtres",
     "platforms": [
       {
@@ -380,33 +289,39 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 26,
-            "movement": 7
-          },
-          {
             "country": "CM",
             "name": "Cameroon",
-            "position": 37,
+            "position": 26,
+            "movement": 11
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 51,
             "movement": 5
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 77,
+            "movement": 57
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 107,
+            "movement": 8
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
             "position": 110,
-            "movement": -8
+            "movement": 0
           },
           {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 115,
-            "movement": -41
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 134,
+            "country": "ML",
+            "name": "Mali",
+            "position": 195,
             "movement": null,
             "status": "new"
           }
@@ -443,14 +358,14 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 25,
+            "position": 28,
             "movement": -3
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 35,
-            "movement": -1
+            "position": 33,
+            "movement": 2
           }
         ]
       },
@@ -461,9 +376,8 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 75,
-            "movement": null,
-            "status": "new"
+            "position": 33,
+            "movement": 42
           }
         ]
       }
@@ -471,6 +385,87 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/909f0192583b9a5d73dad28229647332/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "XX",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 8,
+            "movement": 4
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 10,
+            "movement": -5
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 13,
+            "movement": 6
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 20,
+            "movement": 2
+          },
+          {
+            "country": "ML",
+            "name": "Mali",
+            "position": 21,
+            "movement": 40
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 26,
+            "movement": 9
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 26,
+            "movement": 4
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 43,
+            "movement": 28
+          },
+          {
+            "country": "SN",
+            "name": "Senegal",
+            "position": 61,
+            "movement": -7
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 75,
+            "movement": -9
+          },
+          {
+            "country": "UG",
+            "name": "Uganda",
+            "position": 118,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-31",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0211776a43f15f712fdda0d6f8"
   },
   {
     "title": "Doucement",
@@ -482,46 +477,52 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 2,
-            "movement": 50
+            "position": 4,
+            "movement": -2
           },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 38,
-            "movement": 4
+            "position": 28,
+            "movement": 53
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 65,
-            "movement": -16
+            "position": 49,
+            "movement": 16
           },
           {
-            "country": "NE",
-            "name": "Niger",
-            "position": 92,
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 65,
             "movement": null,
             "status": "new"
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 106,
-            "movement": -42
+            "position": 95,
+            "movement": 11
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 128,
-            "movement": 33
+            "position": 122,
+            "movement": 6
           },
           {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 198,
+            "country": "ML",
+            "name": "Mali",
+            "position": 169,
             "movement": null,
             "status": "new"
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 181,
+            "movement": -89
           }
         ]
       },
@@ -532,15 +533,8 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 98,
-            "movement": 4
-          },
-          {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 200,
-            "movement": null,
-            "status": "new"
+            "position": 108,
+            "movement": -10
           }
         ]
       },
@@ -549,16 +543,10 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "SN",
-            "name": "Senegal",
-            "position": 17,
-            "movement": 51
-          },
-          {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 33,
-            "movement": 1
+            "position": 79,
+            "movement": -46
           }
         ]
       }
@@ -566,6 +554,75 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://i.scdn.co/image/ab67616d00001e02ff4048cd2b32080916d46cc6"
+  },
+  {
+    "title": "Tokooos II Gold",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 20,
+            "movement": -9
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 28,
+            "movement": -13
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 52,
+            "movement": 9
+          },
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 56,
+            "movement": -21
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 61,
+            "movement": 4
+          },
+          {
+            "country": "ML",
+            "name": "Mali",
+            "position": 62,
+            "movement": 107
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 97,
+            "movement": 23
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 97,
+            "movement": -15
+          },
+          {
+            "country": "NE",
+            "name": "Niger",
+            "position": 105,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d82029320d51d4377cebab3e85199b6f/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Lost",
@@ -577,27 +634,20 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 49,
-            "movement": 1
+            "position": 53,
+            "movement": -4
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 71,
-            "movement": -50
+            "position": 57,
+            "movement": 14
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 129,
-            "movement": -17
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 180,
-            "movement": null,
-            "status": "new"
+            "position": 138,
+            "movement": -9
           }
         ]
       },
@@ -608,21 +658,20 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 17,
+            "position": 15,
             "movement": 2
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 48,
-            "movement": 0
+            "position": 52,
+            "movement": -4
           },
           {
             "country": "SN",
             "name": "Senegal",
-            "position": 177,
-            "movement": null,
-            "status": "new"
+            "position": 156,
+            "movement": 21
           }
         ]
       },
@@ -650,112 +699,42 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/09422f55197ec57417a5742ce5801f13/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Tokooos II Gold",
+    "title": "Je n'aime que toi",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 11,
-            "movement": -5
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 41,
+            "movement": -1
           },
           {
             "country": "TD",
             "name": "Chad",
-            "position": 15,
-            "movement": -6
+            "position": 68,
+            "movement": null,
+            "status": "new"
           },
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 50,
-            "movement": -8
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 61,
-            "movement": -3
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 65,
-            "movement": 5
+            "country": "TN",
+            "name": "Tunisia",
+            "position": 68,
+            "movement": 102
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 82,
-            "movement": -9
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 120,
-            "movement": 57
-          },
-          {
-            "country": "AO",
-            "name": "Angola",
-            "position": 163,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 169,
-            "movement": -64
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/d82029320d51d4377cebab3e85199b6f/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Alliance",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 42,
-            "movement": 121
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 47,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 90,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 90,
-            "movement": 19
+            "position": 123,
+            "movement": 4
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 176,
-            "movement": -17
+            "position": 192,
+            "movement": -35
           }
         ]
       },
@@ -764,35 +743,36 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 138,
-            "movement": -9
-          },
-          {
             "country": "CM",
             "name": "Cameroon",
-            "position": 154,
-            "movement": -1
+            "position": 11,
+            "movement": 0
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 16,
+            "movement": 0
           }
         ]
       },
       {
-        "platform": "YouTube",
+        "platform": "Deezer",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 14,
-            "movement": -2
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 91,
+            "movement": null,
+            "status": "new"
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Tokooos",
@@ -802,54 +782,52 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 21,
-            "movement": 0
-          },
-          {
             "country": "CM",
             "name": "Cameroon",
-            "position": 27,
-            "movement": 11
+            "position": 30,
+            "movement": -3
           },
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 29,
-            "movement": null,
-            "status": "new"
+            "country": "TD",
+            "name": "Chad",
+            "position": 51,
+            "movement": -30
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 57,
-            "movement": 20
+            "position": 54,
+            "movement": 3
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
             "position": 60,
-            "movement": 9
+            "movement": 0
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 106,
+            "movement": -77
           },
           {
             "country": "ML",
             "name": "Mali",
-            "position": 94,
-            "movement": -41
+            "position": 134,
+            "movement": -40
           },
           {
             "country": "BJ",
             "name": "Benin",
-            "position": 102,
-            "movement": 96
+            "position": 135,
+            "movement": -33
           },
           {
             "country": "NE",
             "name": "Niger",
-            "position": 125,
-            "movement": null,
-            "status": "new"
+            "position": 191,
+            "movement": -66
           }
         ]
       }
@@ -857,6 +835,76 @@
     "kind": "album",
     "firstSeen": "2026-12-31",
     "cover": "https://i.scdn.co/image/ab67616d00001e02b3fe6859a8dfa45482b971b1"
+  },
+  {
+    "title": "Control",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 46,
+            "movement": 24
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 79,
+            "movement": 28
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 84,
+            "movement": -25
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 85,
+            "movement": 5
+          },
+          {
+            "country": "AO",
+            "name": "Angola",
+            "position": 118,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 141,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "BJ",
+            "name": "Benin",
+            "position": 159,
+            "movement": -35
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 35,
+            "movement": 0
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-31",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d818e52afbec6a30eb33c986"
   },
   {
     "title": "Pépélé",
@@ -868,20 +916,21 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 38,
-            "movement": -3
+            "position": 23,
+            "movement": 15
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 135,
-            "movement": -60
+            "position": 60,
+            "movement": 75
           },
           {
-            "country": "NE",
-            "name": "Niger",
-            "position": 158,
-            "movement": -29
+            "country": "TD",
+            "name": "Chad",
+            "position": 90,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -892,14 +941,14 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 30,
-            "movement": -5
+            "position": 32,
+            "movement": -2
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 63,
-            "movement": -1
+            "position": 65,
+            "movement": -2
           }
         ]
       },
@@ -928,8 +977,8 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 10,
-            "movement": 32
+            "position": 48,
+            "movement": -38
           }
         ]
       }
@@ -946,28 +995,22 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 39,
-            "movement": 19
-          },
-          {
             "country": "TN",
             "name": "Tunisia",
-            "position": 65,
-            "movement": 96
+            "position": 42,
+            "movement": 23
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 44,
+            "movement": -5
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 139,
-            "movement": -16
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 175,
-            "movement": -19
+            "position": 128,
+            "movement": 11
           }
         ]
       },
@@ -978,14 +1021,27 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 55,
-            "movement": -1
+            "position": 58,
+            "movement": -3
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 68,
+            "position": 71,
             "movement": -3
+          }
+        ]
+      },
+      {
+        "platform": "Deezer",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 85,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -1007,133 +1063,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Mayday",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 23,
-            "movement": -2
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 132,
-            "movement": 3
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 157,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 197,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "ZM",
-            "name": "Zambia",
-            "position": 100,
-            "movement": -4
-          },
-          {
-            "country": "KE",
-            "name": "Kenya",
-            "position": 114,
-            "movement": -1
-          },
-          {
-            "country": "TZ",
-            "name": "Tanzania",
-            "position": 153,
-            "movement": -8
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Control",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 59,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 70,
-            "movement": -17
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 90,
-            "movement": -15
-          },
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 94,
-            "movement": -43
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 107,
-            "movement": -21
-          },
-          {
-            "country": "BJ",
-            "name": "Benin",
-            "position": 124,
-            "movement": 7
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 35,
-            "movement": 0
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02d818e52afbec6a30eb33c986"
-  },
-  {
     "title": "Miss Lolo",
     "platforms": [
       {
@@ -1141,23 +1070,22 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 21,
-            "movement": null,
-            "status": "new"
-          },
-          {
             "country": "GW",
             "name": "Guinea-Bissau",
-            "position": 49,
-            "movement": -44
+            "position": 24,
+            "movement": 25
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 60,
-            "movement": 8
+            "position": 35,
+            "movement": 25
+          },
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 123,
+            "movement": -102
           }
         ]
       },
@@ -1166,16 +1094,16 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 82,
-            "movement": -6
-          },
-          {
             "country": "CM",
             "name": "Cameroon",
-            "position": 85,
-            "movement": -11
+            "position": 90,
+            "movement": -5
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 123,
+            "movement": -41
           }
         ]
       },
@@ -1203,35 +1131,29 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Je n'aime que toi",
+    "title": "Alliance",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 40,
-            "movement": -3
+            "country": "TD",
+            "name": "Chad",
+            "position": 22,
+            "movement": 25
           },
           {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 127,
-            "movement": -25
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 75,
+            "movement": 15
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 157,
-            "movement": 9
-          },
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 170,
-            "movement": -77
+            "position": 178,
+            "movement": -2
           }
         ]
       },
@@ -1240,48 +1162,61 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 11,
-            "movement": -1
-          },
-          {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 16,
-            "movement": 1
+            "position": 142,
+            "movement": -4
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 157,
+            "movement": -3
+          }
+        ]
+      },
+      {
+        "platform": "YouTube",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 14,
+            "movement": -2
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Jam",
+    "title": "Mayday",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 43,
-            "movement": 24
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 133,
+            "movement": -1
           },
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 66,
-            "movement": 19
+            "position": 169,
+            "movement": 28
           },
           {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 87,
-            "movement": -14
+            "country": "TD",
+            "name": "Chad",
+            "position": 177,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -1292,75 +1227,27 @@
           {
             "country": "ZM",
             "name": "Zambia",
-            "position": 193,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
+            "position": 108,
+            "movement": -8
+          },
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 59,
-            "movement": null,
-            "status": "new"
+            "country": "KE",
+            "name": "Kenya",
+            "position": 120,
+            "movement": -6
+          },
+          {
+            "country": "TZ",
+            "name": "Tanzania",
+            "position": 154,
+            "movement": -1
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/09422f55197ec57417a5742ce5801f13/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Power \"Kosa Leka\", Vol. 1",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 33,
-            "movement": 23
-          },
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 39,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 105,
-            "movement": 0
-          },
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 109,
-            "movement": -10
-          },
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 126,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Arsenal de belles mélodies",
@@ -1372,25 +1259,25 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 28,
-            "movement": 18
+            "position": 29,
+            "movement": -1
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 51,
-            "movement": -15
+            "position": 55,
+            "movement": -4
           },
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 94,
-            "movement": -9
+            "position": 98,
+            "movement": -4
           },
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 167,
+            "country": "BJ",
+            "name": "Benin",
+            "position": 193,
             "movement": null,
             "status": "new"
           }
@@ -1423,16 +1310,14 @@
           {
             "country": "TN",
             "name": "Tunisia",
-            "position": 102,
-            "movement": null,
-            "status": "new"
+            "position": 171,
+            "movement": -69
           },
           {
             "country": "CG",
             "name": "Republic of the Congo",
-            "position": 188,
-            "movement": null,
-            "status": "new"
+            "position": 181,
+            "movement": 7
           }
         ]
       },
@@ -1443,8 +1328,8 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 166,
-            "movement": -2
+            "position": 175,
+            "movement": -9
           }
         ]
       },
@@ -1466,43 +1351,49 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Droit chemin",
+    "title": "Jam",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 20,
-            "movement": 44
-          },
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 72,
-            "movement": 27
-          },
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 85,
+            "country": "BF",
+            "name": "Burkina Faso",
+            "position": 11,
             "movement": null,
             "status": "new"
           },
           {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 88,
-            "movement": -2
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 66,
+            "movement": 0
+          },
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 79,
+            "movement": 8
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "ZM",
+            "name": "Zambia",
+            "position": 200,
+            "movement": -7
           }
         ]
       }
     ],
-    "kind": "album",
+    "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f2ff8af71901375e4e018410edba3b54/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/09422f55197ec57417a5742ce5801f13/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Afsana",
@@ -1514,15 +1405,15 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 61,
-            "movement": null,
-            "status": "new"
+            "position": 67,
+            "movement": -6
           },
           {
-            "country": "ML",
-            "name": "Mali",
-            "position": 128,
-            "movement": 52
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 193,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -1534,80 +1425,7 @@
             "country": "BF",
             "name": "Burkina Faso",
             "position": 6,
-            "movement": -1
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Amore",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 77,
-            "movement": null,
-            "status": "new"
-          },
-          {
-            "country": "ML",
-            "name": "Mali",
-            "position": 191,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "iTunes",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GM",
-            "name": "Gambia",
-            "position": 30,
             "movement": 0
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/93f97fc8b4bf3246af1c38906b8662da/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Ma diva",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 168,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 107,
-            "movement": -6
           }
         ]
       },
@@ -1618,9 +1436,124 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 91,
+            "position": 87,
             "movement": null,
             "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Droit chemin",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 29,
+            "movement": -9
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 47,
+            "movement": 25
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 75,
+            "movement": 13
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 191,
+            "movement": -106
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f2ff8af71901375e4e018410edba3b54/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Power \"Kosa Leka\", Vol. 1",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 38,
+            "movement": 67
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 41,
+            "movement": -8
+          },
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 119,
+            "movement": -10
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 119,
+            "movement": -80
+          }
+        ]
+      }
+    ],
+    "kind": "album",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Ma diva",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 142,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 148,
+            "movement": 20
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 115,
+            "movement": -8
           }
         ]
       }
@@ -1637,9 +1570,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 104,
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 4,
             "movement": null,
             "status": "new"
           }
@@ -1663,97 +1596,81 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Un Jour",
+    "title": "SL",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
-          {
-            "country": "CG",
-            "name": "Republic of the Congo",
-            "position": 41,
-            "movement": 10
-          },
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 76,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "S U I S - M O I",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 86,
-            "movement": -20
-          },
           {
             "country": "BF",
             "name": "Burkina Faso",
-            "position": 97,
+            "position": 92,
             "movement": null,
             "status": "new"
+          }
+        ]
+      },
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 122,
+            "movement": 0
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02f788f9cd52aac713e2816301"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Complices",
+    "title": "Amore",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 67,
-            "movement": 115
-          },
+            "country": "ML",
+            "name": "Mali",
+            "position": 146,
+            "movement": 45
+          }
+        ]
+      },
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 200,
-            "movement": null,
-            "status": "new"
+            "country": "GM",
+            "name": "Gambia",
+            "position": 30,
+            "movement": 0
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/93f97fc8b4bf3246af1c38906b8662da/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Binôme",
+    "title": "MH",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 70,
+            "country": "TD",
+            "name": "Chad",
+            "position": 191,
             "movement": null,
             "status": "new"
           }
@@ -1766,48 +1683,15 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 181,
-            "movement": -8
+            "position": 155,
+            "movement": -10
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Wanna Dance",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 159,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      },
-      {
-        "platform": "Deezer",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 92,
-            "movement": -45
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Na Ye Te",
@@ -1846,8 +1730,8 @@
           {
             "country": "TN",
             "name": "Tunisia",
-            "position": 64,
-            "movement": 45
+            "position": 41,
+            "movement": 23
           }
         ]
       },
@@ -1869,7 +1753,28 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Bonheur parfait",
+    "title": "Choix éternel",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 31,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Complices",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -1878,8 +1783,28 @@
           {
             "country": "TN",
             "name": "Tunisia",
-            "position": 33,
-            "movement": 57
+            "position": 43,
+            "movement": 24
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Un Jour",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CG",
+            "name": "Republic of the Congo",
+            "position": 48,
+            "movement": -7
           }
         ]
       }
@@ -1898,8 +1823,8 @@
           {
             "country": "TN",
             "name": "Tunisia",
-            "position": 63,
-            "movement": 28
+            "position": 52,
+            "movement": 11
           }
         ]
       }
@@ -1909,16 +1834,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Euphorie",
+    "title": "De La Renta",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 69,
+            "country": "TD",
+            "name": "Chad",
+            "position": 62,
             "movement": null,
             "status": "new"
           }
@@ -1926,20 +1851,20 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Ndoki",
+    "title": "Nairobi",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 73,
+            "country": "TD",
+            "name": "Chad",
+            "position": 79,
             "movement": null,
             "status": "new"
           }
@@ -1947,29 +1872,28 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Un coup",
+    "title": "S U I S - M O I",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 74,
-            "movement": null,
-            "status": "new"
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 94,
+            "movement": -8
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/93f97fc8b4bf3246af1c38906b8662da/500x500-000000-80-0-0.jpg"
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f788f9cd52aac713e2816301"
   },
   {
     "title": "cœur Amoureux",
@@ -1979,9 +1903,9 @@
         "numberOnes": 0,
         "entries": [
           {
-            "country": "BF",
-            "name": "Burkina Faso",
-            "position": 82,
+            "country": "TD",
+            "name": "Chad",
+            "position": 109,
             "movement": null,
             "status": "new"
           }
@@ -1993,131 +1917,6 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Service",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 85,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Faya Benz",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 87,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Bakanja",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "GW",
-            "name": "Guinea-Bissau",
-            "position": 90,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/f2ff8af71901375e4e018410edba3b54/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Bad Boy",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TD",
-            "name": "Chad",
-            "position": 90,
-            "movement": -65
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02db3de60185c03e939569d9ee"
-  },
-  {
-    "title": "À Kinshasa",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "MR",
-            "name": "Mauritania",
-            "position": 45,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/ac0ec199892ba83b2f8969a592530a79/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Victoire",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 100,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
     "title": "207",
     "platforms": [
       {
@@ -2127,8 +1926,8 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 75,
-            "movement": 2
+            "position": 80,
+            "movement": -5
           }
         ]
       }
@@ -2138,7 +1937,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/64f2f24b275dca4c692f61f65c9001a8/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Likolo",
+    "title": "Noctambule",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -2147,7 +1946,7 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 113,
+            "position": 124,
             "movement": null,
             "status": "new"
           }
@@ -2155,20 +1954,20 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02f440c667aa267f688ad27dff"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Juste une danse",
+    "title": "8ème merveille",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "TD",
-            "name": "Chad",
-            "position": 150,
+            "country": "ML",
+            "name": "Mali",
+            "position": 159,
             "movement": null,
             "status": "new"
           }
@@ -2176,8 +1975,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/59bafac51ad27cc365786688cf1c3219/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/93f97fc8b4bf3246af1c38906b8662da/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Sans illusion",
@@ -2189,78 +1988,39 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 119,
-            "movement": -5
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Mo perso",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "TN",
-            "name": "Tunisia",
-            "position": 156,
-            "movement": -61
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "SL",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
-            "position": 122,
-            "movement": 6
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Esengo",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CI",
-            "name": "Côte d'Ivoire",
             "position": 127,
-            "movement": -14
+            "movement": -8
           }
         ]
       }
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "Advienne que pourra",
+    "title": "Roi Manitou",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TD",
+            "name": "Chad",
+            "position": 172,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3639f1874fb31a78c46d327d533f0687/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Wanna Dance",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -2269,7 +2029,7 @@
           {
             "country": "TN",
             "name": "Tunisia",
-            "position": 167,
+            "position": 191,
             "movement": null,
             "status": "new"
           }
@@ -2278,6 +2038,47 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Amour Assassin",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 192,
+            "movement": -1
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Prosternez-vous",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "TN",
+            "name": "Tunisia",
+            "position": 195,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01",
     "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
@@ -2290,8 +2091,8 @@
           {
             "country": "CI",
             "name": "Côte d'Ivoire",
-            "position": 140,
-            "movement": -4
+            "position": 153,
+            "movement": -13
           }
         ]
       }
@@ -2301,36 +2102,16 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "MH",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 145,
-            "movement": -10
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3fe8bab2b533ba57ae8fe55465cb2710/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Amour Assassin",
+    "title": "À Kinshasa",
     "platforms": [
       {
         "platform": "Apple Music",
         "numberOnes": 0,
         "entries": [
           {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 191,
+            "country": "ML",
+            "name": "Mali",
+            "position": 129,
             "movement": null,
             "status": "new"
           }
@@ -2339,7 +2120,47 @@
     ],
     "kind": "song",
     "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/1458fcba064daafe1f48caec6e1e0342/500x500-000000-80-0-0.jpg"
+    "cover": "https://cdn-images.dzcdn.net/images/cover/ac0ec199892ba83b2f8969a592530a79/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Esengo",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CI",
+            "name": "Côte d'Ivoire",
+            "position": 157,
+            "movement": -30
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "Binôme",
+    "platforms": [
+      {
+        "platform": "Shazam",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "CM",
+            "name": "Cameroon",
+            "position": 167,
+            "movement": 14
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2026-12-31",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Nourrisson",
@@ -2351,8 +2172,8 @@
           {
             "country": "CM",
             "name": "Cameroon",
-            "position": 169,
-            "movement": 2
+            "position": 170,
+            "movement": -1
           }
         ]
       }
@@ -2371,8 +2192,8 @@
           {
             "country": "TZ",
             "name": "Tanzania",
-            "position": 143,
-            "movement": -2
+            "position": 156,
+            "movement": -13
           }
         ]
       }
@@ -2380,26 +2201,6 @@
     "kind": "song",
     "firstSeen": "2026-12-31",
     "cover": "https://cdn-images.dzcdn.net/images/cover/045fbe65beaac9fba8612f92dcfee8cf/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "Palabre",
-    "platforms": [
-      {
-        "platform": "Shazam",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "CM",
-            "name": "Cameroon",
-            "position": 189,
-            "movement": -10
-          }
-        ]
-      }
-    ],
-    "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/e35f11a02995caf3b2d3b60e48bbb63b/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Fally Ipupa : Live à l'Olympia",
@@ -2411,9 +2212,8 @@
           {
             "country": "TD",
             "name": "Chad",
-            "position": 46,
-            "movement": null,
-            "status": "new"
+            "position": 118,
+            "movement": -72
           }
         ]
       }

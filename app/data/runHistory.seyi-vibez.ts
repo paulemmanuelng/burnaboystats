@@ -528,19 +528,6 @@
     "kind": "album",
     "platform": "Spotify Albums",
     "position": 143
-  },
-  {
-    "date": "2027-01-01",
-    "release": "Korin",
-    "platform": "Shazam",
-    "position": 198
-  },
-  {
-    "date": "2027-01-01",
-    "release": "SWAGUU",
-    "kind": "album",
-    "platform": "Spotify Albums",
-    "position": 143
   }
 ];
   

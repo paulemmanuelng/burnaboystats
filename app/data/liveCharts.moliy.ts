@@ -48,7 +48,7 @@
   export const liveChartsUpdated = "2027-01-01";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T07:00Z";
+  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -64,20 +64,34 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 26,
+            "position": 27,
             "movement": -1
           },
           {
             "country": "SL",
             "name": "Sierra Leone",
-            "position": 47,
-            "movement": -10
+            "position": 45,
+            "movement": 2
           },
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 69,
-            "movement": 4
+            "position": 82,
+            "movement": -13
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 142,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 194,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -89,13 +103,13 @@
             "country": "UG",
             "name": "Uganda",
             "position": 24,
-            "movement": -2
+            "movement": 0
           },
           {
             "country": "KE",
             "name": "Kenya",
             "position": 32,
-            "movement": -2
+            "movement": 0
           }
         ]
       },
@@ -126,8 +140,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 156,
-            "movement": -4
+            "position": 169,
+            "movement": -13
           }
         ]
       },
@@ -138,8 +152,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 132,
-            "movement": -16
+            "position": 137,
+            "movement": -17
           }
         ]
       }
@@ -149,7 +163,7 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/5f674fec10d67282223776f2c7cc369e/500x500-000000-80-0-0.jpg"
   },
   {
-    "title": "SHAKE IT TO THE MAX",
+    "title": "Shake It To The Max",
     "platforms": [
       {
         "platform": "Apple Music",
@@ -158,14 +172,19 @@
           {
             "country": "SB",
             "name": "Solomon Islands",
-            "position": 112,
-            "movement": null,
-            "status": "new"
+            "position": 93,
+            "movement": 19
           },
           {
             "country": "BZ",
             "name": "Belize",
-            "position": 150,
+            "position": 142,
+            "movement": 8
+          },
+          {
+            "country": "SC",
+            "name": "Seychelles",
+            "position": 198,
             "movement": null,
             "status": "new"
           }
@@ -180,11 +199,25 @@
             "name": "Venezuela",
             "position": 20,
             "movement": -1
-          },
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "title": "What I Like",
+    "platforms": [
+      {
+        "platform": "Apple Music",
+        "numberOnes": 0,
+        "entries": [
           {
-            "country": "CO",
-            "name": "Colombia",
-            "position": 195,
+            "country": "SR",
+            "name": "Suriname",
+            "position": 56,
             "movement": null,
             "status": "new"
           }
@@ -192,8 +225,8 @@
       }
     ],
     "kind": "song",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/055a323dcf0943c86f4c1b4ac619b0e3/500x500-000000-80-0-0.jpg"
+    "firstSeen": "2027-01-01",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f7a10f312a003331d412d7089c3a81be/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "BADDIES <3 MOLIY",
@@ -205,9 +238,8 @@
           {
             "country": "SB",
             "name": "Solomon Islands",
-            "position": 16,
-            "movement": null,
-            "status": "new"
+            "position": 39,
+            "movement": -23
           }
         ]
       }
