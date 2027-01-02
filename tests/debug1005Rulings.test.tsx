@@ -433,6 +433,9 @@ describe("otd-01: a featured record's share surfaces carry its credit", () => {
       // 20 Nov 2026: "Ginger" (Wizkid ft. Burna Boy) went Platinum in Canada
       // (Music Canada, dated that day), a new On This Day.
       "20-november: Wizkid ft. Burna Boy",
+      // 2 Jan 2027: RMNZ dates "Play Play"'s New Zealand Gold (J Hus ft. Burna Boy)
+      // 2026-12-17, a new On This Day.
+      "17-december: J Hus ft. Burna Boy",
     ]);
   });
 

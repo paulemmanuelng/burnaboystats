@@ -3211,7 +3211,7 @@ export const generatedDocs: SearchDoc[] = [
     "title": "On this day: 17 December",
     "path": "/on-this-day/17-december",
     "section": "On this day",
-    "description": "1 Burna Boy milestone dated 17 December, 2025.",
+    "description": "2 Burna Boy milestones dated 17 December, 2025–2026.",
     "keywords": [
       "december 17",
       "scotiabank arena",
@@ -6072,9 +6072,9 @@ export const generatedDocs: SearchDoc[] = [
   },
   {
     "title": "Play Play",
-    "path": "/records/charts#song=Play%20Play",
+    "path": "/certifications#release=Play%20Play",
     "section": "Release",
-    "description": "J Hus ft. Burna Boy — 1 certification · 2 chart entries.",
+    "description": "J Hus ft. Burna Boy — 2 certifications · 2 chart entries.",
     "keywords": [
       "hus",
       "burna",

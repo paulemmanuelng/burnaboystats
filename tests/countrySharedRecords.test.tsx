@@ -430,6 +430,9 @@ describe("every board: one record, counted once — and only one", () => {
     // "Dai Dai" South Africa 2× Platinum, 23 Dec 2026: one plaque, none shared.
     const daiDaiZa = 2 * risaPlatinumSingle;
     const rmnzGoldSingle = unitsForCert({ c: "NZ", level: "Gold" }, "single").units!;
+    // "Play Play" (J Hus ft. Burna Boy) New Zealand Gold, 2 Jan 2027 (RMNZ,
+    // 2026-12-17): one plaque, a record no other artist holds.
+    const playPlayNz = rmnzGoldSingle;
     const mcGoldSingle = unitsForCert({ c: "CA", level: "Gold" }, "single").units!;
     const mcPlatinumStep = unitsForCert({ c: "CA", level: "Platinum" }, "single").units! - mcGoldSingle;
     const ifpiDkGoldSingle = unitsForCert({ c: "DK", level: "Gold" }, "single").units!;
@@ -514,7 +517,7 @@ describe("every board: one record, counted once — and only one", () => {
       FR: { lines: 11_283_329 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + 1 + 2 * sadGirlz.FR + alone.FR + frFour + 3 * snepDiamondSingle, units: 11_183_333 + snepGoldSingle + (snepDiamondSingle - snepGoldSingle!) + sadGirlz.FR + alone.FR + frFour + 2 * snepDiamondSingle + 1, shared: 1 + 1 + 1, plaques: 59 + 1 + 2 + 11 },
       CA: { lines: 6_920_000 + mcGoldSingle + 3 * mcPlatinumStep + 2 * mcPlatinumStep + 2 * sadGirlz.CA + four.CA, units: 6_560_000 + mcGoldSingle + 2 * mcPlatinumStep + 2 * mcPlatinumStep + sadGirlz.CA + four.CA, shared: 4 + 1, plaques: 65 + 1 + 1 + 1 },
       ZA: { lines: 2_910_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8 + daiDaiZa, units: 2_690_000 + 2 * risaGoldSingle - risaPlatinumSingle + tylaDec8 + daiDaiZa, shared: 3, plaques: 36 + 2 - 1 + 4 + 1 },
-      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + 2 * sadGirlz.NZ + alone.NZ + four.NZ, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + sadGirlz.NZ + alone.NZ + four.NZ, shared: 3 + 1, plaques: 55 + 1 + 1 + 3 + 2 },
+      NZ: { lines: 2_137_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + 2 * sadGirlz.NZ + alone.NZ + four.NZ + playPlayNz, units: 2_017_500 + rmnzGoldSingle + calmDownNzStep + rmnzGoldSingle + sadGirlz.NZ + alone.NZ + four.NZ + playPlayNz, shared: 3 + 1, plaques: 55 + 1 + 1 + 3 + 2 + 1 },
       CH: { lines: 755_000 + four.CH, units: 710_000 + four.CH, shared: 2, plaques: 25 + 1 },
       DK: { lines: 1_885_000 + 2 * ifpiDkGoldSingle + alone.DK + four.DK, units: 1_885_000 + ifpiDkGoldSingle + alone.DK + four.DK, shared: 1, plaques: 21 + 1 + 1 + 3 },
       // PT, 25 Nov 2026: "Gbona" Gold -> Platinum and "Location" Gold -> 2x Platinum
@@ -728,7 +731,9 @@ describe("a renamed or subtitled title cannot hide a shared record", () => {
     // "Jerusalema" in France, Italy, Belgium, Germany, Portugal and Austria (Burna
     // Boy's "Jerusalema (Remix)") and Libianca's "People" in Nigeria (Ayra Starr's and
     // Omah Lay's). 1,398 would count those seven twice.
-    expect(hub).toBe(1_276 + 47 + 22 + 1 + 1 + 44);
+    // 1,392 since 2 Jan 2027: + Burna Boy's "Play Play" in New Zealand, Gold (RMNZ), a
+    // record no other artist holds.
+    expect(hub).toBe(1_276 + 47 + 22 + 1 + 1 + 44 + 1);
     expect(hub).not.toBe(1_398);
     expect(hub).not.toBe(1_346);
     expect(hub).not.toBe(1_345);

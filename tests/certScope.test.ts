@@ -216,12 +216,16 @@ describe("creditInScope: Burna Boy", () => {
   // 23 Dec 2026: 256 -> 257 and 199 -> 200 — "Dai Dai" South Africa 2× Platinum (Sony
   // Music's own plaque, owner's ruling), his own release, and the lead set's only South
   // African plaque, so the lead views gain that country again.
-  it("257 plaques in all; 200 as lead artist; the 57 on his 13 featured appearances hidden", () => {
+  // 2 Jan 2027: 257 -> 258 and 200 -> 201 — "Play Play" New Zealand Gold (RMNZ,
+  // 2026-12-17). J Hus's record with him featured, but filed with his singles as a
+  // lead by Rule C, so the featured appearances hold at 57; New Zealand was in the
+  // lead set already.
+  it("258 plaques in all; 201 as lead artist; the 57 on his 13 featured appearances hidden", () => {
     const lead = creditInScope(allItems, burnaFeatured, "lead");
-    expect(totalAwards()).toBe(257);
+    expect(totalAwards()).toBe(258);
     expect(plaques(features)).toBe(57);
     expect(features).toHaveLength(13);
-    expect(certTotals(lead).total).toBe(200);
+    expect(certTotals(lead).total).toBe(201);
     expect(certTotals(lead).total).toBe(totalAwards() - plaques(features));
     // The lead view is exactly his albums and singles, in order.
     expect(titles(lead)).toEqual(titles([...albums, ...singles]));
@@ -337,11 +341,12 @@ describe("certsInView: the two switches compose", () => {
     // 129 -> 130 on 9 Dec 2026: "Bank On It" New Zealand Gold (RMNZ), his own release.
     // 130 -> 131 and 24 -> 25 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum, his own release
     // and the view's only South African plaque.
-    expect([t.total, t.countries]).toEqual([131, 25]);
+    // 131 -> 132 on 2 Jan 2027: "Play Play" New Zealand Gold (RMNZ), a lead release by Rule C.
+    expect([t.total, t.countries]).toEqual([132, 25]);
     expect(titles(both.filter((r) => r.certs.some((c) => c.c === "ZA")))).toEqual(["Dai Dai"]);
     expect(both.flatMap((r) => r.certs).some((c) => c.c === "NG")).toBe(false);
     expect(titles(both).some((x) => burnaFeatured.has(x))).toBe(false);
-    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("131 international certifications as lead artist across 25 countries"); // 130 across 24 until 23 Dec 2026
+    expect(certCountPhrase(t.total, t.countries, BOTH)).toBe("132 international certifications as lead artist across 25 countries"); // 131 until 2 Jan 2027; 130 across 24 until 23 Dec 2026
     // The order does not matter.
     expect(certsInScope(creditInScope(allItems, burnaFeatured, "lead"), "NG", "intl")).toEqual(both);
   });
@@ -481,7 +486,9 @@ describe("every view, pinned per artist", () => {
     // "Dai Dai" BE Gold -> Platinum (Ultratop), an upgrade.
     // 23 Dec 2026: + "Dai Dai" South Africa 2× Platinum (Sony Music's plaque), a lead release:
     // one more in every view, and South Africa back in the two lead views.
-    "burna-boy": { all: [257, 27], homeOff: [185, 26], featOff: [200, 26], bothOff: [131, 25] },
+    // 2 Jan 2027: + "Play Play" NZ Gold (RMNZ), a lead release by Rule C, not Nigerian:
+    // one more in every view.
+    "burna-boy": { all: [258, 27], homeOff: [186, 26], featOff: [201, 26], bothOff: [132, 25] },
     // 16 Dec 2026: + "Is It" ZA Platinum and + "She Did It Again", "That Girl" and
     // "Is It Love" ZA Gold (Sony Music Africa's post of 8 Dec 2026), lead singles at
     // home, so only the two views that keep South Africa move; "Chanel" ZA Gold ->

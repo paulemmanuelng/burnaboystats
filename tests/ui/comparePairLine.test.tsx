@@ -194,8 +194,9 @@ describe("the line on the pages", () => {
     // "On the Low" PT Gold and "For My Hand" PT Platinum (Audiogest's emailed
     // reply to a fan, 23 Nov 2026), priced at AFP's 12,000 and 25,000; + 1:
     // "Bank On It" NZ Gold (RMNZ, read 9 Dec 2026), priced at 15,000 units; + 1:
-    // "Dai Dai" ZA 2× Platinum (Sony Music's plaque, 23 Dec 2026), at 2 × RiSA's 40,000.
-    const SINCE_8_OCT = 1 + 1 + 1 - 1 + 2 + 1 + 1;
+    // "Dai Dai" ZA 2× Platinum (Sony Music's plaque, 23 Dec 2026), at 2 × RiSA's 40,000; + 1:
+    // "Play Play" NZ Gold (RMNZ, read 2 Jan 2027), priced at 15,000 units.
+    const SINCE_8_OCT = 1 + 1 + 1 - 1 + 2 + 1 + 1 + 1;
     const counted = Number(live.match(/^(\d+) counted/)![1]) + SINCE_8_OCT;
     const h = held("burna-boy", "wizkid");
     expect(counted).toBe(priceArtist(artistBySlug("burna-boy")!, { includeNigeria: false, includeFeatures: true }).pricedPlaques);

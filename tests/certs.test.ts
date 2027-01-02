@@ -101,7 +101,9 @@ describe("certification data integrity", () => {
     // already (Nigeria, Silver).
     // 256 -> 257 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum, Sony Music's
     // own plaque (owner's ruling). South Africa was his already, and so was the song.
-    expect(totalAwards()).toBe(257);
+    // 257 -> 258 on 2 Jan 2027: "Play Play" New Zealand Gold (RMNZ, 2026-12-17). New
+    // Zealand was his already, and the release was certified already (UK, Platinum).
+    expect(totalAwards()).toBe(258);
     expect(totalAwards()).not.toBe(253);
     expect(countryCount).toBe(27);
     expect(certifiedReleaseCount).toBe(94); // TaTaTa, Update, Love, Dem Dey join via TCSN; + the eight above; + Sekkle Down (BPI Silver, 13 Nov 2026)
@@ -151,7 +153,7 @@ describe("certHistory (certifications by year)", () => {
     expect(dd.find((e) => e.country === "US" && e.platinums === 19)?.date).toBe("2026-10-06");
   });
 
-  it("2026 logs 83 international certifications (101 events with Nigeria)", () => {
+  it("2026 logs 84 international certifications (102 events with Nigeria)", () => {
     // The by-year log is international-only: earlier years predate the TCSN
     // register, so Nigeria's 18 events (8 until the 23 Sep 2026 sweep added ten) would skew the comparison. They still
     // count in the totals. The log counts award EVENTS, so a Gold and a later
@@ -165,7 +167,8 @@ describe("certHistory (certifications by year)", () => {
     // 79 -> 81 on 9 Dec 2026: "Dai Dai" Belgium Platinum (Ultratop, 24/11/2026) and "Bank On It" New Zealand Gold (RMNZ, 2026-12-03).
     // 81 -> 82 later on 9 Dec 2026: "Dai Dai" Italy Platinum (FIMI, week 49/2026).
     // 82 -> 83 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum (Sony Music's plaque of October).
-    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(83);
+    // 83 -> 84 on 2 Jan 2027: "Play Play" New Zealand Gold (RMNZ, 2026-12-17), dated by the register.
+    expect(intlCertHistory.filter((e) => e.year === 2026).length).toBe(84);
     // 54th and 55th: the French Diamant upgrade and Poland's Gold, both
     // awarded 31 Aug 2026 and both missing from this log until 3 Sep.
     // 56th: Austria's Platinum for "Dai Dai", read in IFPI Austria's own
@@ -234,7 +237,7 @@ describe("certHistory (certifications by year)", () => {
     // 98 -> 97 on 25 Nov 2026: "On the Low" Portugal Gold re-dated to 2021 (Audiogest's full list).
     // 97 -> 99 on 9 Dec 2026: the 80th and 81st, "Dai Dai" Belgium Platinum and "Bank On It" New Zealand Gold.
     // 99 -> 100 later on 9 Dec 2026: the 82nd, "Dai Dai" Italy Platinum (FIMI, week 49/2026).
-    expect(certHistory.filter((e) => e.year === 2026).length).toBe(101); // 100 until 23 Dec 2026: + "Dai Dai" ZA
+    expect(certHistory.filter((e) => e.year === 2026).length).toBe(102); // 101 until 2 Jan 2027: + "Play Play" NZ; 100 until 23 Dec 2026: + "Dai Dai" ZA
   });
 
   it("2025 has the published count of 29 certifications", () => {
