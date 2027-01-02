@@ -2327,6 +2327,24 @@
     "release": "Dai Dai",
     "platform": "Spotify",
     "position": 26
+  },
+  {
+    "date": "2027-01-02",
+    "release": "Dai Dai",
+    "platform": "Deezer",
+    "position": 54
+  },
+  {
+    "date": "2027-01-02",
+    "release": "Dai Dai",
+    "platform": "Shazam",
+    "position": 143
+  },
+  {
+    "date": "2027-01-02",
+    "release": "Dai Dai",
+    "platform": "Spotify",
+    "position": 26
   }
 ];
   

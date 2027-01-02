@@ -45,10 +45,10 @@
   }
   
   /** When this snapshot was taken (ISO date). */
-  export const liveChartsUpdated = "2027-01-01";
+  export const liveChartsUpdated = "2027-01-02";
   /** The minute the snapshot was taken, so a reader can tell a 17:20 board
    *  from a fresh one — the job fires a few times a day, not on the hour. */
-  export const liveChartsBuiltAt = "2027-01-01T19:57Z";
+  export const liveChartsBuiltAt = "2027-01-02T06:28Z";
   
   /** Every platform represented in the current snapshot. */
   export const livePlatforms: string[] = ["Apple Music","Shazam","Spotify","YouTube","iTunes"];
@@ -75,16 +75,23 @@
             "movement": 0
           },
           {
-            "country": "LR",
-            "name": "Liberia",
-            "position": 30,
-            "movement": 0
-          },
-          {
             "country": "UG",
             "name": "Uganda",
             "position": 32,
-            "movement": -1
+            "movement": 0
+          },
+          {
+            "country": "LR",
+            "name": "Liberia",
+            "position": 43,
+            "movement": -13
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 101,
+            "movement": null,
+            "status": "new"
           },
           {
             "country": "KE",
@@ -95,15 +102,8 @@
           {
             "country": "NG",
             "name": "Nigeria",
-            "position": 132,
-            "movement": -10
-          },
-          {
-            "country": "NE",
-            "name": "Niger",
-            "position": 140,
-            "movement": null,
-            "status": "new"
+            "position": 137,
+            "movement": -5
           },
           {
             "country": "TZ",
@@ -194,7 +194,7 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 26,
+            "position": 27,
             "movement": -1
           },
           {
@@ -206,8 +206,22 @@
           {
             "country": "LR",
             "name": "Liberia",
-            "position": 69,
-            "movement": 4
+            "position": 82,
+            "movement": -13
+          },
+          {
+            "country": "GM",
+            "name": "Gambia",
+            "position": 142,
+            "movement": null,
+            "status": "new"
+          },
+          {
+            "country": "GW",
+            "name": "Guinea-Bissau",
+            "position": 194,
+            "movement": null,
+            "status": "new"
           }
         ]
       },
@@ -268,8 +282,8 @@
           {
             "country": "GH",
             "name": "Ghana",
-            "position": 137,
-            "movement": -17
+            "position": 146,
+            "movement": -13
           }
         ]
       }
@@ -305,6 +319,27 @@
     "cover": "https://cdn-images.dzcdn.net/images/cover/0914ba59441c6021f464168d5b4f5ba4/500x500-000000-80-0-0.jpg"
   },
   {
+    "title": "Attention",
+    "platforms": [
+      {
+        "platform": "iTunes",
+        "numberOnes": 0,
+        "entries": [
+          {
+            "country": "IN",
+            "name": "India",
+            "position": 60,
+            "movement": null,
+            "status": "new"
+          }
+        ]
+      }
+    ],
+    "kind": "song",
+    "firstSeen": "2027-01-02",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/04fc92712f724ceb3aef570fa09fed48/500x500-000000-80-0-0.jpg"
+  },
+  {
     "title": "BeBe",
     "platforms": [
       {
@@ -314,8 +349,8 @@
           {
             "country": "UG",
             "name": "Uganda",
-            "position": 58,
-            "movement": 20
+            "position": 64,
+            "movement": -6
           }
         ]
       }
@@ -323,27 +358,6 @@
     "kind": "song",
     "firstSeen": "2026-12-23",
     "cover": "https://cdn-images.dzcdn.net/images/cover/ef1cb84fc7b70a390d80af20768cf065/500x500-000000-80-0-0.jpg"
-  },
-  {
-    "title": "See What We've Done",
-    "platforms": [
-      {
-        "platform": "Apple Music",
-        "numberOnes": 0,
-        "entries": [
-          {
-            "country": "SL",
-            "name": "Sierra Leone",
-            "position": 128,
-            "movement": null,
-            "status": "new"
-          }
-        ]
-      }
-    ],
-    "kind": "album",
-    "firstSeen": "2026-12-31",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/63e4c55f3f9e8fadec4a70a2fe1c1884/500x500-000000-80-0-0.jpg"
   },
   {
     "title": "Nobody",
