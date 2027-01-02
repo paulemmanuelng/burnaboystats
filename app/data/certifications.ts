@@ -846,6 +846,15 @@ export const singles: Release[] = [
   ] },
   { title: "Play Play", credit: "J Hus ft. Burna Boy", year: 2020, cover: "https://cdn-images.dzcdn.net/images/cover/fd4f0303fd35a1ecdfaa76ea1a4e29a4/500x500-000000-80-0-0.jpg", certs: [
     { c: "UK", level: "Platinum" },
+    // NZ Gold, read 2 Jan 2027 in RMNZ's own register, RadioScope's single
+    // certification search (radioscope.co.nz/2024/00/00/single-cert-search/,
+    // TablePress table 2052): "J Hus feat. Burna Boy | Play Play | Gold |
+    // 2026-12-17", the register's only Play Play row and its only step, so no
+    // lower tier stands below it. The 17 Dec batch was posted after the 22 Dec
+    // read. A fan post on X (2 Jan) was the lead; the register row is the source
+    // (docs/sweeps/targeted-sweep-2027-01-02.md). RMNZ's single Gold is 15,000
+    // units. The song's first plaque outside the UK; New Zealand was already his.
+    { c: "NZ", level: "Gold" },
   ] },
   // Credited as TCSN prints it, "Tshwala Bam | TitoM, Yuppe & Burna Boy ft.
   // S.N.E" (docs/sourcing/results/burna-raw.json), as charts.ts does (Paul,
@@ -1488,6 +1497,11 @@ export const certHistory: CertEvent[] = [
   // plaque of early October (see the release row; owner's ruling). A new
   // plaque. No award date is printed, so no `date`.
   { title: "Dai Dai", credit: "Shakira & Burna Boy", country: "ZA", level: "Platinum", x: 2, year: 2026, body: "Sony Music" },
+  // 2 Jan 2027 — New Zealand, Gold for "Play Play" (J Hus ft. Burna Boy). RMNZ's
+  // own register: "J Hus feat. Burna Boy | Play Play | Gold | 2026-12-17" (see
+  // the release row). Dated by the register, so it counts in 2026, not 2027; the
+  // batch was posted after the 22 Dec read. A new plaque.
+  { title: "Play Play", credit: "J Hus ft. Burna Boy", country: "NZ", level: "Gold", year: 2026, date: "2026-12-17" }, // RMNZ: "Play Play | Gold | 2026-12-17"
 ];
 
 // Helpers
@@ -1546,7 +1560,7 @@ export const announcedClause = (lead: string): string =>
 /** The most recent day a certifying body's own register was read for this
  *  file. Printed on the page's sources line in place of a typed "as of" month
  *  — bump it on every body read, in the same edit as the row it changes. */
-export const CERTS_VERIFIED_ON = "2026-12-22";
+export const CERTS_VERIFIED_ON = "2027-01-02";
 
 /** The last day EVERY register behind this file was read: the 2 Oct 2026
  *  register sweep (docs/sweeps/sweep-2026-10-02.md — "Certifications only,
@@ -1777,6 +1791,13 @@ export const TARGETED_REGISTER_READS: readonly TargetedRead[] = [
   // AFP and Ultratop stay hand checks.
   // docs/sweeps/targeted-sweep-2026-12-22.md.
   { on: "2026-12-22", codes: ["US", "CA", "NZ", "IT", "DK", "MX", "DE", "NL", "AT", "CH", "NO", "HU", "FR", "ES", "BR", "CZ", "SK", "GR", "CAM", "CO", "NG"] },
+  // 2 Jan 2027 — RMNZ's register alone. Its newest batch, dated 2026-12-17 (78
+  // rows), was posted after the 22 Dec read; its one row for Burna Boy or a board
+  // artist is "Play Play" (J Hus feat. Burna Boy) at Gold, new on Burna Boy's row.
+  // The 10 Dec and 3 Dec batches' board rows (Master KG's "Jerusalema" Plat x1,
+  // "Bank On It" Gold) were already on the site. A fan post on X was the lead.
+  // docs/sweeps/targeted-sweep-2027-01-02.md.
+  { on: "2027-01-02", codes: ["NZ"] },
 ];
 
 /** The day this file's plaques last changed WITHOUT a register read — a

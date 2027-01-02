@@ -73,6 +73,19 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    // RMNZ's own register, read 2 Jan 2027 (RadioScope's single certification
+    // search, TablePress table 2052): "J Hus feat. Burna Boy | Play Play | Gold |
+    // 2026-12-17", its only Play Play row (certifications.ts, the release row;
+    // docs/sweeps/targeted-sweep-2027-01-02.md). Dated the day it was read: the
+    // batch was not in the register at the 22 Dec read. A new plaque, so the
+    // week's headliner.
+    date: "2027-01-02",
+    category: "Certifications",
+    big: true,
+    text: `“Play Play” with J Hus is Gold in New Zealand: RMNZ's register dates the award 17 December 2026, the song's first plaque outside the UK — ${nzSingle.gold!.toLocaleString("en-US")} units.`,
+    href: "/certifications",
+  },
+  {
     // Owner, 31 Dec 2026: "Fix both". Dallas: TouringData's LOVE, DAMINI post
     // of 16 Jun 2023, read from the owner's screenshot (12 Apr 2023, 6,050
     // tickets, $559,332). Space Drift: TouringData's 3/14 total, $3,302,776

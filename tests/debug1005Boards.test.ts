@@ -474,7 +474,9 @@ describe("crossSite-09: the index's plaque total is records, and says so", () =>
     // 1,391 since 31 Dec 2026: the four who joined hold 51 certificates, seven of them
     // records already here (Master KG's six shared with Burna Boy's "Jerusalema
     // (Remix)", and Libianca's "People" 🇳🇬 Gold, shared with Ayra Starr and Omah Lay).
-    expect(records).toBe(1_391); // 1,347 until 31 Dec 2026; 1,346 until 29 Dec 2026: + Rema's "Charm" 🇵🇹 Gold; 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
+    // 1,392 since 2 Jan 2027: "Play Play" in New Zealand (Burna Boy, RMNZ's Gold), a
+    // record no other artist holds.
+    expect(records).toBe(1_392); // 1,391 until 2 Jan 2027; 1,347 until 31 Dec 2026; 1,346 until 29 Dec 2026: + Rema's "Charm" 🇵🇹 Gold; 1,276 until then; 1,274 until 18 Dec 2026: + Tyla's "Jump" 🇹🇷 Platinum (listed, not priced)
     expect(records).not.toBe(1_275);
     expect(records).not.toBe(1_272);
     expect(records).not.toBe(1_270);

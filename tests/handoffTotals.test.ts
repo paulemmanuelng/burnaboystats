@@ -33,7 +33,7 @@ import { cars, totalValueUsd } from "../app/data/cars";
  */
 
 describe("handoff checklist — data integrity", () => {
-  it("counts 257 certifications across 27 countries", () => {
+  it("counts 258 certifications across 27 countries", () => {
     const certs = allItems.reduce((n, item) => n + item.certs.length, 0);
     const countries = new Set(allItems.flatMap((i) => i.certs.map((c) => c.c))).size;
 
@@ -67,14 +67,16 @@ describe("handoff checklist — data integrity", () => {
     // 2026-12-03); New Zealand was his already, so 27 holds.
     // 256 -> 257 on 23 Dec 2026: "Dai Dai" South Africa 2× Platinum, Sony Music's own
     // plaque (owner's ruling); South Africa was his already, so 27 holds.
-    expect(certs).toBe(257);
+    // 257 -> 258 on 2 Jan 2027: "Play Play" New Zealand Gold (RMNZ, 2026-12-17); New
+    // Zealand was his already, so 27 holds.
+    expect(certs).toBe(258);
     expect(countries).toBe(27); // Czechia joined at 26; Turkey makes 27
     // The page-facing helpers must agree with the raw reduce.
     expect(totalAwards()).toBe(certs);
     expect(certCountryCount).toBe(Object.keys(CERT_COUNTRIES).length);
   });
 
-  it("splits into 9 Diamond / 112 Platinum / 101 Gold / 35 Silver", () => {
+  it("splits into 9 Diamond / 112 Platinum / 102 Gold / 35 Silver", () => {
     // 6 Aug 2026: “Dai Dai” Portugal upgraded Gold → Platinum (AFP week-31 PDF).
     const byLevel = (level: string) =>
       allItems.reduce((n, i) => n + i.certs.filter((c) => c.level === level).length, 0);
@@ -144,11 +146,12 @@ describe("handoff checklist — data integrity", () => {
     // 23 Nov 2026: "On the Low" Portugal Gold, a new plaque (Audiogest's emailed reply to a fan): Gold 103 -> 104.
     // 104 -> 102 on 25 Nov 2026: "Gbona" and "Location" in Portugal moved up to Platinum.
     // 102 -> 101 on 9 Dec 2026: "Dai Dai" in Italy moved up to Platinum (FIMI, week 49/2026).
-    expect(byLevel("Gold")).toBe(101); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL, + Dai Dai NZ, − Ginger CA, + On the Low PT, − Gbona PT, − Location PT, − Dai Dai BE, + Bank On It NZ, − Dai Dai IT
+    // 101 -> 102 on 2 Jan 2027: "Play Play" New Zealand Gold, a new plaque (RMNZ, 2026-12-17).
+    expect(byLevel("Gold")).toBe(102); // + 4 NG Golds, + Ye NG, + Dai Dai DE, + Dai Dai BE, + City Boys PT, + "Dai Dai" in Poland (ZPAV), + Ginger CH, − Dai Dai GR, − My Oasis UK, + Dai Dai UK, + Alone PT, + Dai Dai DK, − Dai Dai CO, − Dai Dai CZ, − Dai Dai PL, + Dai Dai NZ, − Ginger CA, + On the Low PT, − Gbona PT, − Location PT, − Dai Dai BE, + Bank On It NZ, − Dai Dai IT, + Play Play NZ
     expect(byLevel("Silver")).toBe(35); // + 5 NG Silvers, − Ye NG; On the Low NG left this tier for Gold; My Oasis UK came back to it; Dai Dai UK left it for Gold; + Sekkle Down UK (13 Nov 2026)
 
     const sum = byLevel("Diamond") + byLevel("Platinum") + byLevel("Gold") + byLevel("Silver");
-    expect(sum).toBe(257); // 256 -> 257 on 23 Dec 2026: + "Dai Dai" ZA 2× Platinum; 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
+    expect(sum).toBe(258); // 257 -> 258 on 2 Jan 2027: + "Play Play" NZ; 256 -> 257 on 23 Dec 2026: + "Dai Dai" ZA 2× Platinum; 255 -> 256 on 9 Dec 2026: + "Bank On It" NZ Gold; "Dai Dai" BE changed tier, not count
   });
 
   // A test NAME is not an assertion, which is how this one came to read "280
