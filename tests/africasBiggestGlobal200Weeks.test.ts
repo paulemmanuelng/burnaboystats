@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { GET } from "../app/api/v1/africas-biggest/route";
 import type { AfricasBiggestData } from "../app/lib/boardFeeds/africasBiggest";
 import { GLOBAL_200_READ_ON, GLOBAL_200_SOURCE, GLOBAL_200_WEEKS } from "../app/data/global200Weeks";
@@ -86,5 +87,21 @@ describe("Africa's Biggest: most weeks on the Billboard Global 200", () => {
     expect(d.questions.find((x) => x.q === q)?.a).toBe("Tems, with 148 weeks over six songs. Wizkid is next with 137.");
     const qs = d.questions.map((x) => x.q);
     expect(qs.indexOf(q)).toBe(qs.indexOf("Which African artist has the most weeks on the Billboard Hot 100?") + 1);
+  });
+
+  it("the weekly monitor issue reads GLOBAL_200_READ_ON from this file", () => {
+    // Pulled out of scripts/check-stats.mjs rather than restated, as the Hot
+    // 100's test does, so a renamed constant or a moved file fails here and
+    // not as a silent "read date not found" row in the Monday issue.
+    const monitor = readFileSync("scripts/check-stats.mjs", "utf8");
+    const at = monitor.indexOf('file: "app/data/global200Weeks.ts"');
+    expect(at, "check-stats.mjs has no HAND_READS entry for the Global 200 weeks board").toBeGreaterThan(-1);
+    const entry = monitor.slice(at);
+    const re = /re: \/(.+?)\/,/.exec(entry)?.[1];
+    expect(re, "the entry has no read-date pattern").toBeTruthy();
+    expect(new RegExp(re!).exec(readFileSync("app/data/global200Weeks.ts", "utf8"))?.[1]).toBe(GLOBAL_200_READ_ON);
+    // A new issue every week: asked about on the Monday after the next one is out.
+    expect([Number(/everyDays: (\d+)/.exec(entry)?.[1]), Number(/slack: (\d+)/.exec(entry)?.[1])]).toEqual([7, 1]);
+    expect(monitor.slice(monitor.lastIndexOf("label:", at))).toMatch(/^label: "Most weeks on the Billboard Global 200[^"]*\/records\/africas-biggest/);
   });
 });
