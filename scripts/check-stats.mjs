@@ -57,6 +57,21 @@ const HAND_READS = [
     slack: 1,
     how: "Open the latest Hot 100 (billboard.com/charts/hot-100/): add a week to each row in app/data/hot100Weeks.ts still on it, add a row for any African act newly on it (credit as Billboard prints it), set `stillCharting` from that chart, then set HOT100_CHART_DATE to its date and HOT100_READ_ON to today.",
   },
+  {
+    // Added 2 Jan 2027 on Paul's yes. Measured from the READING's date: the
+    // file keeps no chart date. The 30 Dec 2026 reading was of the chart dated
+    // 2 Jan 2027 ("Dai Dai" week 31, "Raindance" week 55, no other African act
+    // on it, per Paul's screenshots and word of 2 Jan). Both songs were still
+    // charting, so those two totals grow with every new issue, the cadence is
+    // a week, and one day's slack makes a Monday issue the first to ask, six
+    // days after the next chart came out (the Hot 100's rhythm above).
+    label: "Most weeks on the Billboard Global 200 — African artists, top 5 (/records/africas-biggest)",
+    file: "app/data/global200Weeks.ts",
+    re: /GLOBAL_200_READ_ON = "([\d-]+)"/,
+    everyDays: 7,
+    slack: 1,
+    how: "Open the latest Billboard Global 200 (billboard.com/charts/billboard-global-200/): add a week to each song in app/data/global200Weeks.ts still on it, add any song by an African artist newly on it (and the artist, if their total now makes the top five), then set GLOBAL_200_READ_ON to today and move the figures pinned in tests/africasBiggestGlobal200Weeks.test.ts.",
+  },
 ];
 
 /**
